@@ -90,7 +90,7 @@ from _wayback_helpers import (
 from _wayback_history import format_summary as _format_summary
 from _wayback_history import load_history as load_history  # re-exported
 from _wayback_history import save_history as save_history  # re-exported
-from _wayback_sitemap import USER_AGENT, _collect_urls
+from _wayback_sitemap import USER_AGENT, _collect, _collect_urls, all_dropped_error  # noqa: F401
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_HISTORY = _REPO_ROOT / "data" / "wayback-history.json"
@@ -260,11 +260,16 @@ def _build_parser() -> argparse.ArgumentParser:
 def _main_with_args(args: argparse.Namespace) -> int:
     """Entry point taking parsed args — exposed for integration tests."""
     try:
-        urls = _collect_urls(args)
+        collected = _collect(args)
     except (FileNotFoundError, urllib.error.URLError) as exc:
         print(f"[wayback-save] could not read sitemap: {exc}")
         return 0
 
+    urls = collected.urls
+    failure = all_dropped_error(collected)
+    if failure:
+        print(failure)
+        return 1
     if not urls:
         print("[wayback-save] no URLs to consider; exit 0")
         return 0

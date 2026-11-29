@@ -52,7 +52,10 @@ def test_off_origin_child_not_fetched_nor_returned(monkeypatch, capsys) -> None:
     assert asked == [_ROOT, _SAME]
     assert urls == ["https://pursueindex.com/a"]
     out = capsys.readouterr().out
-    assert f"[wayback-save] WARN skipped off-origin child sitemap {evil}" in out
+    assert (
+        f"::warning::wayback-save: skipped off-origin child sitemap {evil} "
+        "(origin https://pursueindex.com/)"
+    ) in out
 
 
 def test_lookalike_host_not_fetched(monkeypatch) -> None:
@@ -175,7 +178,7 @@ def _main(monkeypatch, tmp_path, pages):
 
 
 def test_all_children_dropped_exits_one(monkeypatch, tmp_path, capsys) -> None:
-    rc = _main(monkeypatch, tmp_path, {_LOCAL: _index(_EVIL, _EVIL + "2")})
+    rc = _main(monkeypatch, tmp_path, {_LOCAL: _index(_EVIL, "https://evil.example/y.xml")})
     assert rc == 1
     assert (
         "::error::wayback-save: every child sitemap was dropped by the origin "

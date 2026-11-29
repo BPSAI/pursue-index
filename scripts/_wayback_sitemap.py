@@ -7,6 +7,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from typing import NamedTuple
 
 from _wayback_helpers import parse_sitemap_urls
 
@@ -16,6 +17,8 @@ from _wayback_helpers import parse_sitemap_urls
 # with ``HTTP Error 403: Forbidden`` on the sitemap fetch for exactly
 # this reason. Mozilla-style UA with our project identifier bypasses
 # the default block while still being honest about who's calling.
+SITE_ORIGIN = "https://pursueindex.com/"
+
 USER_AGENT = (
     "Mozilla/5.0 (compatible; pursueindex-wayback/1.0; "
     "+https://pursueindex.com)"
@@ -53,34 +56,85 @@ def _origin_of(sitemap_arg: str) -> str | None:
     return f"{parts.scheme}://{parts.netloc}/".lower()
 
 
+class Expansion(NamedTuple):
+    """Result of expanding a sitemap-index: URLs plus the dropped-child count."""
+
+    urls: list[str]
+    dropped: int
+
+
 def _expand_sitemap_index(
     initial_urls: list[str], *, sitemap_origin: str | None
-) -> list[str]:
+) -> Expansion:
     """Expand the top-level sitemap-index by following each child once.
 
     Does NOT recurse — nested sub-indexes (rare; we don't emit any)
     are passed through to Wayback as-is. For Astro's 2-level sitemap
     this is correct behavior: the top-level is a sitemapindex whose
     children are urlsets, and we fetch each child once.
+
+    A child ``.xml`` is fetched only when it is on ``sitemap_origin``;
+    an unknown origin (``None``) refuses every child. Each refusal is
+    a ``::warning::`` annotation and is counted in ``Expansion.dropped``.
     """
     expanded: list[str] = []
+    dropped = 0
     for url in initial_urls:
-        if url.endswith(".xml") and not (
-            sitemap_origin is None or _same_origin(url, sitemap_origin)
-        ):
+        if not url.endswith(".xml"):
+            expanded.append(url)
+        elif sitemap_origin is None or not _same_origin(url, sitemap_origin):
+            dropped += 1
             print(
-                "[wayback-save] WARN skipped off-origin child sitemap "
-                f"{url}"
+                "::warning::wayback-save: skipped off-origin child sitemap "
+                f"{url} (origin {sitemap_origin})"
             )
-        elif url.endswith(".xml"):
+        else:
             try:
                 xml = _read_sitemap_text(url)
                 expanded.extend(parse_sitemap_urls(xml))
             except (urllib.error.URLError, OSError) as exc:
                 print(f"[wayback-save] WARN failed to expand {url}: {exc}")
-        else:
-            expanded.append(url)
-    return expanded
+    return Expansion(expanded, dropped)
+
+
+class Collected(NamedTuple):
+    """Collected URLs, plus how the origin check treated child sitemaps."""
+
+    urls: list[str]
+    dropped: int
+    children: int
+    origin: str | None
+
+
+def _effective_origin(args: argparse.Namespace) -> str | None:
+    """Origin for child sitemaps: the URL's own, else ``--sitemap-origin``."""
+    return _origin_of(args.sitemap) or _origin_of(
+        getattr(args, "sitemap_origin", SITE_ORIGIN)
+    )
+
+
+def _collect(args: argparse.Namespace) -> Collected:
+    """Resolve the source URL list and report origin-check drops."""
+    if args.url:
+        return Collected(list(args.url), 0, 0, None)
+    initial = parse_sitemap_urls(_read_sitemap_text(args.sitemap))
+    origin = _effective_origin(args)
+    got = _expand_sitemap_index(initial, sitemap_origin=origin)
+    children = sum(1 for u in initial if u.endswith(".xml"))
+    return Collected(got.urls, got.dropped, children, origin)
+
+
+def all_dropped_error(collected: Collected) -> str | None:
+    """``::error::`` line when the origin check left nothing to save."""
+    if collected.dropped and (
+        collected.dropped == collected.children or not collected.urls
+    ):
+        return (
+            "::error::wayback-save: every child sitemap was dropped by the "
+            f"origin check ({collected.dropped} dropped; origin "
+            f"{collected.origin}); nothing to save"
+        )
+    return None
 
 
 def _collect_urls(args: argparse.Namespace) -> list[str]:
@@ -92,8 +146,4 @@ def _collect_urls(args: argparse.Namespace) -> list[str]:
     slashes. The str type keeps the URL form intact so the http branch
     of ``_read_sitemap_text`` activates.
     """
-    if args.url:
-        return list(args.url)
-    sitemap_text = _read_sitemap_text(args.sitemap)
-    initial = parse_sitemap_urls(sitemap_text)
-    return _expand_sitemap_index(initial, sitemap_origin=_origin_of(args.sitemap))
+    return _collect(args).urls

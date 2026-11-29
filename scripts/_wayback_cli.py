@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from _wayback_sitemap import SITE_ORIGIN
+
 
 def build_parser(
     doc: str | None,
@@ -22,6 +24,15 @@ def build_parser(
         type=str,
         default=sitemap,
         help="Path or URL to sitemap-index.xml (default: web/dist/sitemap-index.xml)",
+    )
+    parser.add_argument(
+        "--sitemap-origin",
+        type=str,
+        default=SITE_ORIGIN,
+        help=(
+            "Origin that child sitemaps must be on when --sitemap is a "
+            f"local file (default: {SITE_ORIGIN}); ignored for URLs"
+        ),
     )
     parser.add_argument(
         "--url",
