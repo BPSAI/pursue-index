@@ -188,8 +188,11 @@ def test_plain_http_remote_sitemap_is_refused(capsys) -> None:
 
 
 def test_sitemap_origin_help_explains_local_builds() -> None:
-    text = wayback_save._build_parser().format_help()
-    flat = " ".join(text.split())
+    # Read the flag's own help string: format_help() wraps to the terminal
+    # width and can break "non-production" at its hyphen on narrow CI runners.
+    parser = wayback_save._build_parser()
+    action = next(a for a in parser._actions if a.dest == "sitemap_origin")
+    flat = " ".join(action.help.split())
     assert "non-production host" in flat
     assert "every child is refused" in flat
 
