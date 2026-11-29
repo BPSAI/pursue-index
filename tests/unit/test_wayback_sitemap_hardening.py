@@ -192,3 +192,49 @@ def test_sitemap_origin_help_explains_local_builds() -> None:
     flat = " ".join(text.split())
     assert "non-production host" in flat
     assert "every child is refused" in flat
+
+
+# --- plain log lines carry no raw line breaks --------------------------
+
+_INJECT = "https://pursueindex.com/a\n::error::injected"
+
+
+def _assert_one_safe_line(out: str, needle: str) -> None:
+    lines = [ln for ln in out.splitlines() if needle in ln]
+    assert len(lines) == 1
+    assert not [ln for ln in out.splitlines() if ln.startswith("::error::injected")]
+
+
+def test_ok_line_escapes_url(capsys) -> None:
+    with patch.object(wayback_save, "_submit_save", return_value=200):
+        wayback_save._run_plan(
+            [_INJECT], delay_seconds=0, history=None, history_path=None
+        )
+    _assert_one_safe_line(capsys.readouterr().out, "OK ")
+
+
+def test_plan_line_escapes_url(capsys) -> None:
+    args = wayback_save._build_parser().parse_args(["--url", _INJECT, "--dry-run"])
+    wayback_save._main_with_args(args)
+    _assert_one_safe_line(capsys.readouterr().out, "PLAN ")
+
+
+def test_warn_failed_to_expand_escapes_url(capsys) -> None:
+    child = "https://pursueindex.com/a\n::error::injected.xml"
+
+    def fake(req, timeout=30):
+        if req.full_url == _ROOT:
+            return _Resp(_index(child).encode(), _ROOT)
+        raise OSError("boom\n::error::injected")
+
+    _collect(_ROOT, fake)
+    _assert_one_safe_line(capsys.readouterr().out, "WARN failed to expand")
+
+
+def test_unreadable_history_warning_escapes_path(capsys, tmp_path) -> None:
+    from _wayback_history import load_history
+
+    bad = tmp_path / "h\n::error::injected.json"
+    bad.write_text("{not json")
+    load_history(bad)
+    _assert_one_safe_line(capsys.readouterr().out, "unreadable")
