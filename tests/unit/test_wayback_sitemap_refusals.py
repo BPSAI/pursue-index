@@ -1,4 +1,4 @@
-"""A refused read of the top-level sitemap fails the run; an unreachable one does not."""
+"""A refused read of the top-level sitemap fails the run."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ import wayback_save  # noqa: E402
 _ROOT = "https://pursueindex.com/sitemap-index.xml"
 _EVIL = "https://evil.example/sitemap-index.xml"
 _NS = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
-_REFUSED = f"::error::wayback-save: refused to read the sitemap {_ROOT}: "
+_REFUSED = f"::error::wayback-save: could not read the sitemap {_ROOT}: "
 
 
 class _Resp:
@@ -88,27 +88,6 @@ def test_refusal_reason_is_escaped(capsys) -> None:
     assert _main(_ROOT, _serving(b"<urlset/>", evil)) == 1
     out = capsys.readouterr().out
     assert out.startswith(_REFUSED) and out.count("\n") == 1
-
-
-@pytest.mark.parametrize(
-    "exc",
-    [TimeoutError("timed out"), OSError("network is unreachable")],
-)
-def test_unreachable_top_level_stays_graceful(exc, capsys) -> None:
-    assert _main(_ROOT, _raising(exc)) == 0
-    assert "could not read sitemap" in capsys.readouterr().out
-
-
-def test_url_error_stays_graceful(capsys) -> None:
-    import urllib.error
-
-    assert _main(_ROOT, _raising(urllib.error.URLError("no route"))) == 0
-    assert "could not read sitemap" in capsys.readouterr().out
-
-
-def test_missing_local_file_stays_graceful(tmp_path, capsys) -> None:
-    assert _main(str(tmp_path / "absent.xml"), _serving(b"")) == 0
-    assert "could not read sitemap" in capsys.readouterr().out
 
 
 def test_every_refusal_shares_one_base_type() -> None:

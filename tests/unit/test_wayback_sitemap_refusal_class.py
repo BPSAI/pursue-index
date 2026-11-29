@@ -177,7 +177,7 @@ def test_root_xml_parse_error_exits_one(capsys) -> None:
         rc, err = _attempt(lambda: _main(_ROOT))
     assert err is None, f"refusal escaped as {err!r}"
     assert rc == 1
-    assert "::error::wayback-save: refused to read the sitemap" in capsys.readouterr().out
+    assert "::error::wayback-save: could not read the sitemap" in capsys.readouterr().out
 
 
 def test_local_root_decode_error_exits_one(tmp_path, capsys) -> None:
@@ -187,7 +187,7 @@ def test_local_root_decode_error_exits_one(tmp_path, capsys) -> None:
     assert err is None, f"refusal escaped as {err!r}"
     assert rc == 1
     out = capsys.readouterr().out
-    assert out.startswith("::error::wayback-save: refused to read the sitemap")
+    assert out.startswith("::error::wayback-save: could not read the sitemap")
     assert "not valid UTF-8" in out
 
 
@@ -198,17 +198,5 @@ def test_local_root_oversize_exits_one(tmp_path, capsys) -> None:
     assert err is None, f"refusal escaped as {err!r}"
     assert rc == 1
     out = capsys.readouterr().out
-    assert out.startswith("::error::wayback-save: refused to read the sitemap")
+    assert out.startswith("::error::wayback-save: could not read the sitemap")
     assert "response exceeds" in out
-
-
-@pytest.mark.parametrize(
-    "exc", [urllib.error.URLError("no route"), TimeoutError("timed out")]
-)
-def test_root_network_errors_stay_graceful(exc, capsys) -> None:
-    def boom(req, timeout=30):
-        raise exc
-
-    with patch.object(_wayback_sitemap, "_open", boom):
-        assert _main(_ROOT) == 0
-    assert "could not read sitemap" in capsys.readouterr().out

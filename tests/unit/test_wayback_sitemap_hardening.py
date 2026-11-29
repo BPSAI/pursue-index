@@ -57,6 +57,11 @@ def _opener(table: dict[str, tuple[str, str]], asked: list[str] | None = None):
     return fake
 
 
+@pytest.fixture(autouse=True)
+def _no_real_sleep(monkeypatch) -> None:
+    monkeypatch.setattr(_wayback_sitemap, "_sleep", lambda s: None, raising=False)
+
+
 def _collect(sitemap: str, opener):
     args = argparse.Namespace(url=None, sitemap=sitemap)
     with patch.object(_wayback_sitemap, "_open", opener):
@@ -165,14 +170,17 @@ def test_timeout_reading_sitemap_is_reported_not_raised(capsys) -> None:
     def boom(req, timeout=30):
         raise TimeoutError("timed out")
 
-    assert _main(_ROOT, boom) == 0
-    assert "could not read sitemap: timed out" in capsys.readouterr().out
+    assert _main(_ROOT, boom) == 1
+    assert (
+        f"::error::wayback-save: could not read the sitemap {_ROOT}: timed out"
+        in capsys.readouterr().out
+    )
 
 
 def test_oversized_top_level_is_reported_not_raised(capsys) -> None:
     big = f"<urlset {_NS}>" + " " * (10 * 1024 * 1024 + 10) + "</urlset>"
     assert _main(_ROOT, _opener({_ROOT: (big, _ROOT)})) == 1
-    assert "refused to read the sitemap" in capsys.readouterr().out
+    assert "could not read the sitemap" in capsys.readouterr().out
 
 
 def test_plain_http_remote_sitemap_is_refused(capsys) -> None:
@@ -308,7 +316,7 @@ def test_non_utf8_child_is_a_failed_expansion(capsys) -> None:
 
 def test_non_utf8_top_level_is_reported_not_raised(capsys) -> None:
     assert _main(_ROOT, _bad_bytes_opener(_ROOT)) == 1
-    assert "refused to read the sitemap" in capsys.readouterr().out
+    assert "could not read the sitemap" in capsys.readouterr().out
 
 
 # --- scheme case ---------------------------------------------------------
