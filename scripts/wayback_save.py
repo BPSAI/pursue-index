@@ -35,6 +35,13 @@ exit 1 is reserved for catastrophic failure (unreadable history file
 post-recovery, etc.). The next scheduled run picks the URL up again
 once its freshness window expires.
 
+History is persisted per accepted save: after each status-200 save the
+merged history is rewritten atomically, so a run that is cancelled or
+dies mid-plan keeps every save it already made. Failed saves write
+nothing. The run ends with a one-line summary of totals (attempted,
+accepted, status 0 for network error/timeout, other HTTP statuses by
+code), printed even when the run is interrupted.
+
 This script is intentionally tiny and pure-stdlib (only ``urllib`` /
 ``http.client``) so it can run on the ``ubuntu-latest`` GitHub runner
 without ``pip install``.
@@ -53,6 +60,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections import Counter
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -259,31 +267,66 @@ def _filter_dead_origins(
     return keep
 
 
+def _format_summary(attempted: int, accepted: int, statuses: Counter[int]) -> str:
+    """One-line run totals: attempted, accepted, status 0, other (per code)."""
+    zero = statuses.get(0, 0)
+    other = {c: n for c, n in statuses.items() if c not in (0, 200)}
+    other_total = sum(other.values())
+    detail = ""
+    if other:
+        parts = ", ".join(f"{c}: {n}" for c, n in sorted(other.items()))
+        detail = f" ({parts})"
+    return (
+        f"[wayback-save] summary: {attempted} attempted; {accepted} accepted; "
+        f"{zero} status 0 (network error/timeout); {other_total} other{detail}"
+    )
+
+
 def _run_plan(
-    plan: list[str], *, delay_seconds: float
+    plan: list[str],
+    *,
+    delay_seconds: float,
+    history: dict[str, datetime] | None = None,
+    history_path: Path | None = None,
 ) -> dict[str, datetime]:
     """Submit each URL in ``plan``. Returns the new-history dict.
+
+    When ``history`` and ``history_path`` are given, each accepted save
+    is merged into ``history`` and written atomically right away, so a
+    cancelled or crashed run keeps every save it already made. Failed
+    saves write nothing.
 
     Per-URL failures are surfaced as ``::warning::`` GH Actions
     annotations (so the operator sees them in the run summary) but do
     not cause exit 1 — Wayback's 429 is recoverable on the next run
     and dropping the workflow on a single throttled URL would lose
     the partial-success history. See H3.
+
+    A totals line is printed in a ``finally`` so it also appears when the
+    run is interrupted; the interrupt itself still propagates.
     """
     new_history: dict[str, datetime] = {}
-    for i, url in enumerate(plan):
-        if i > 0:
-            time.sleep(delay_seconds)
-        save_url = build_save_url(url)
-        status = _submit_save(save_url)
-        if status == 200:
-            new_history[url] = datetime.now(UTC)
-            print(f"[wayback-save] OK  {url}")
-        else:
-            print(
-                f"::warning::wayback-save: {url} returned status {status} "
-                "(will retry on next scheduled run)"
-            )
+    statuses: Counter[int] = Counter()
+    try:
+        for i, url in enumerate(plan):
+            if i > 0:
+                time.sleep(delay_seconds)
+            save_url = build_save_url(url)
+            status = _submit_save(save_url)
+            statuses[status] += 1
+            if status == 200:
+                new_history[url] = datetime.now(UTC)
+                if history is not None and history_path is not None:
+                    history[url] = new_history[url]
+                    save_history(history_path, history)
+                print(f"[wayback-save] OK  {url}")
+            else:
+                print(
+                    f"::warning::wayback-save: {url} returned status {status} "
+                    "(will retry on next scheduled run)"
+                )
+    finally:
+        print(_format_summary(sum(statuses.values()), statuses[200], statuses))
     return new_history
 
 
@@ -375,7 +418,12 @@ def _main_with_args(args: argparse.Namespace) -> int:
         save_history(args.history, history)
         return 0
 
-    new_history = _run_plan(plan, delay_seconds=args.delay_seconds)
+    new_history = _run_plan(
+        plan,
+        delay_seconds=args.delay_seconds,
+        history=history,
+        history_path=args.history,
+    )
     history.update(new_history)
     save_history(args.history, history)
     return 0
