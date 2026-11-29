@@ -57,11 +57,6 @@ def _opener(table: dict[str, tuple[str, str]], asked: list[str] | None = None):
     return fake
 
 
-@pytest.fixture(autouse=True)
-def _no_real_sleep(monkeypatch) -> None:
-    monkeypatch.setattr(_wayback_sitemap, "_sleep", lambda s: None, raising=False)
-
-
 def _collect(sitemap: str, opener):
     args = argparse.Namespace(url=None, sitemap=sitemap)
     with patch.object(_wayback_sitemap, "_open", opener):
@@ -166,7 +161,9 @@ def _main(sitemap: str, opener) -> int:
         return wayback_save._main_with_args(args)
 
 
-def test_timeout_reading_sitemap_is_reported_not_raised(capsys) -> None:
+def test_timeout_reading_sitemap_is_reported_not_raised(capsys, monkeypatch) -> None:
+    monkeypatch.setattr(_wayback_sitemap, "_sleep", lambda s: None)
+
     def boom(req, timeout=30):
         raise TimeoutError("timed out")
 
