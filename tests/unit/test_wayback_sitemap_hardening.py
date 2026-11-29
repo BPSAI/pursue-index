@@ -73,8 +73,7 @@ def test_child_redirected_off_origin_is_dropped(capsys) -> None:
     assert got.urls == []
     assert got.dropped == 1
     out = capsys.readouterr().out
-    assert f"skipped off-origin child sitemap {_CHILD}" in out
-    assert f"redirected off-origin to {evil}" in out
+    assert f"skipped child sitemap {_CHILD}: redirected off-origin to {evil}" in out
 
 
 def test_top_level_redirected_off_origin_is_refused() -> None:
@@ -97,7 +96,8 @@ def test_oversized_child_is_a_failed_fetch(capsys) -> None:
     got = _collect(_ROOT, _opener(table))
     assert got.urls == []
     out = capsys.readouterr().out
-    assert f"WARN failed to expand {_CHILD}: response exceeds 10485760 bytes" in out
+    assert got.dropped == 1
+    assert f"skipped child sitemap {_CHILD}: response exceeds 10485760 bytes" in out
 
 
 # --- row 3: all-dropped wording ---------------------------------------
@@ -110,8 +110,8 @@ def test_all_dropped_with_page_urls_names_the_pass_through() -> None:
     )
     msg = _wayback_sitemap.all_dropped_error(collected)
     assert msg == (
-        "::error::wayback-save: every child sitemap was dropped by the origin "
-        "check (2 dropped; origin https://pursueindex.com/); 2 page URL(s) "
+        "::error::wayback-save: every child sitemap was refused "
+        "(2 refused; origin https://pursueindex.com/); 2 page URL(s) "
         "passed through but the run fails because no child sitemap was read"
     )
 
@@ -222,7 +222,7 @@ def test_plan_line_escapes_url(capsys) -> None:
     _assert_one_safe_line(capsys.readouterr().out, "PLAN ")
 
 
-def test_warn_failed_to_expand_escapes_url(capsys) -> None:
+def test_refused_child_warning_escapes_url(capsys) -> None:
     child = "https://pursueindex.com/a\n::error::injected.xml"
 
     def fake(req, timeout=30):
@@ -231,7 +231,7 @@ def test_warn_failed_to_expand_escapes_url(capsys) -> None:
         raise OSError("boom\n::error::injected")
 
     _collect(_ROOT, fake)
-    _assert_one_safe_line(capsys.readouterr().out, "WARN failed to expand")
+    _assert_one_safe_line(capsys.readouterr().out, "skipped child sitemap")
 
 
 def test_unreadable_history_warning_escapes_path(capsys, tmp_path) -> None:
@@ -303,7 +303,7 @@ def _bad_bytes_opener(bad_url: str):
 def test_non_utf8_child_is_a_failed_expansion(capsys) -> None:
     got = _collect(_ROOT, _bad_bytes_opener(_CHILD))
     assert got.urls == []
-    assert f"WARN failed to expand {_CHILD}" in capsys.readouterr().out
+    assert f"skipped child sitemap {_CHILD}" in capsys.readouterr().out
 
 
 def test_non_utf8_top_level_is_reported_not_raised(capsys) -> None:

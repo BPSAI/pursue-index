@@ -181,8 +181,8 @@ def test_all_children_dropped_exits_one(monkeypatch, tmp_path, capsys) -> None:
     rc = _main(monkeypatch, tmp_path, {_LOCAL: _index(_EVIL, "https://evil.example/y.xml")})
     assert rc == 1
     assert (
-        "::error::wayback-save: every child sitemap was dropped by the origin "
-        "check (2 dropped; origin https://pursueindex.com/); nothing to save"
+        "::error::wayback-save: every child sitemap was refused "
+        "(2 refused; origin https://pursueindex.com/); nothing to save"
     ) in capsys.readouterr().out
 
 
@@ -194,5 +194,5 @@ def test_partly_dropped_exits_zero_with_warning_per_drop(
     )
     assert rc == 0
     out = capsys.readouterr().out
-    assert out.count("::warning::wayback-save: skipped off-origin") == 1
+    assert out.count("::warning::wayback-save: skipped child sitemap") == 1
     assert "::error::" not in out
