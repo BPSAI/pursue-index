@@ -63,6 +63,7 @@ MAX_CHILD_SITEMAPS = 50
 # All child sitemaps together may take at most this long; once it is spent
 # the remaining children are refused unread.
 CHILD_EXPANSION_BUDGET_SECONDS = 600
+_OVER_BUDGET = f"over the child-expansion time budget ({CHILD_EXPANSION_BUDGET_SECONDS} s)"
 
 # One sitemap read may take at most this long in total; the socket timeout
 # only bounds each operation. ``_monotonic`` is a hook so tests never wait.
@@ -218,11 +219,7 @@ def _expand_sitemap_index(
         elif fetched >= MAX_CHILD_SITEMAPS:
             _refuse(url, f"over the child-sitemap limit ({MAX_CHILD_SITEMAPS})", refused)
         elif _monotonic() - started > CHILD_EXPANSION_BUDGET_SECONDS:
-            _refuse(
-                url,
-                f"over the child-expansion time budget ({CHILD_EXPANSION_BUDGET_SECONDS} s)",
-                refused,
-            )
+            _refuse(url, _OVER_BUDGET, refused)
         else:
             fetched += 1
             got = _read_child(url)
