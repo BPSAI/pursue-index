@@ -60,8 +60,8 @@ def _backoffs(sleeps: list[float]) -> list[float]:
 def test_constants() -> None:
     assert wayback_save.SAVE_TIMEOUT_SECONDS == 120
     assert wayback_save.FAST_FAILURE_SECONDS == 10
-    assert wayback_save.BACKOFF_START_SECONDS == 30
-    assert wayback_save.BACKOFF_MAX_SECONDS == 240
+    assert _wayback_backoff.BACKOFF_START_SECONDS == 30
+    assert _wayback_backoff.BACKOFF_MAX_SECONDS == 240
     assert _wayback_backoff.MAX_CONSECUTIVE_FAST_FAILURES == 5
     assert _wayback_backoff.MAX_CONSECUTIVE_FAILURES == 5
 

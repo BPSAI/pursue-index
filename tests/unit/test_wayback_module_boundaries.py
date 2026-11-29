@@ -9,11 +9,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"))
 
-import _wayback_http  # noqa: E402
-import _wayback_origin  # noqa: E402
-import _wayback_read  # noqa: E402
-import _wayback_sitemap  # noqa: E402
-import wayback_save  # noqa: E402
+import _wayback_annotations
+import _wayback_http
+import _wayback_origin
+import _wayback_read
+import _wayback_sitemap
+import wayback_save
 
 
 def test_user_agent_is_owned_by_the_network_layer() -> None:
@@ -25,7 +26,7 @@ def test_user_agent_is_owned_by_the_network_layer() -> None:
 def test_compatibility_reexports_are_gone() -> None:
     assert not hasattr(_wayback_sitemap, "_collect_urls")
     assert not hasattr(wayback_save, "_collect_urls")
-    assert not hasattr(wayback_save, "esc")
+    assert wayback_save.esc is _wayback_annotations.escape_command
     assert "SitemapReadTimeoutError" not in _wayback_read.__all__
     assert _wayback_origin.SitemapReadTimeoutError is not None
 

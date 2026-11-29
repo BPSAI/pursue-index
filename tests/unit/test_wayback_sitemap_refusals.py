@@ -12,6 +12,7 @@ _SCRIPTS = Path(__file__).resolve().parent.parent.parent / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _wayback_origin  # noqa: E402
 import _wayback_sitemap  # noqa: E402
 import wayback_save  # noqa: E402
 
@@ -67,7 +68,7 @@ def test_top_level_redirected_off_origin_fails(capsys) -> None:
 
 
 def test_top_level_redirect_refused_by_the_handler_fails(capsys) -> None:
-    refuse = _raising(_wayback_sitemap.OffOriginRedirectError(_EVIL))
+    refuse = _raising(_wayback_origin.OffOriginRedirectError(_EVIL))
     assert _main(_ROOT, refuse) == 1
     assert capsys.readouterr().out.startswith(_REFUSED)
 
@@ -95,8 +96,8 @@ def test_refusal_reason_is_escaped(capsys) -> None:
 def test_every_refusal_shares_one_base_type() -> None:
     base = getattr(_wayback_sitemap, "SitemapRefusedError", None)
     assert base is not None and issubclass(base, OSError)
-    assert issubclass(_wayback_sitemap.OffOriginRedirectError, base)
-    assert issubclass(_wayback_sitemap.SitemapTooLargeError, base)
+    assert issubclass(_wayback_origin.OffOriginRedirectError, base)
+    assert issubclass(_wayback_origin.SitemapTooLargeError, base)
     with pytest.raises(OSError) as plain:
         _wayback_sitemap._read_sitemap_text("http://pursueindex.com/s.xml")
     assert isinstance(plain.value, base)

@@ -24,6 +24,7 @@ _SCRIPTS = _REPO_ROOT / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _wayback_helpers  # noqa: E402
 import wayback_save  # noqa: E402
 
 
@@ -48,7 +49,7 @@ _SITEMAP_INDEX_XML = """<?xml version="1.0" encoding="UTF-8"?>
 
 def test_parse_sitemap_urlset_returns_loc_values() -> None:
     """A urlset sitemap yields every <loc>."""
-    urls = wayback_save.parse_sitemap_urls(_SITEMAP_XML)
+    urls = _wayback_helpers.parse_sitemap_urls(_SITEMAP_XML)
     assert urls == [
         "https://pursueindex.com/",
         "https://pursueindex.com/about",
@@ -58,7 +59,7 @@ def test_parse_sitemap_urlset_returns_loc_values() -> None:
 
 def test_parse_sitemap_index_returns_sitemap_locs() -> None:
     """A sitemapindex yields each child <sitemap><loc>."""
-    urls = wayback_save.parse_sitemap_urls(_SITEMAP_INDEX_XML)
+    urls = _wayback_helpers.parse_sitemap_urls(_SITEMAP_INDEX_XML)
     assert urls == ["https://pursueindex.com/sitemap-0.xml"]
 
 
@@ -69,7 +70,7 @@ def test_parse_sitemap_strips_whitespace() -> None:
         '  <url><loc>\n    https://pursueindex.com/x  \n  </loc></url>\n'
         '</urlset>'
     )
-    assert wayback_save.parse_sitemap_urls(xml) == ["https://pursueindex.com/x"]
+    assert _wayback_helpers.parse_sitemap_urls(xml) == ["https://pursueindex.com/x"]
 
 
 # --- freshness gating -------------------------------------------------
@@ -79,20 +80,20 @@ def test_is_fresh_returns_true_within_window() -> None:
     """A timestamp inside the freshness window is considered fresh."""
     now = datetime(2026, 5, 17, 12, 0, 0, tzinfo=UTC)
     saved_at = now - timedelta(hours=3)
-    assert wayback_save.is_fresh(saved_at, now=now, window=timedelta(hours=24))
+    assert _wayback_helpers.is_fresh(saved_at, now=now, window=timedelta(hours=24))
 
 
 def test_is_fresh_returns_false_outside_window() -> None:
     """A timestamp older than the window is stale."""
     now = datetime(2026, 5, 17, 12, 0, 0, tzinfo=UTC)
     saved_at = now - timedelta(hours=25)
-    assert not wayback_save.is_fresh(saved_at, now=now, window=timedelta(hours=24))
+    assert not _wayback_helpers.is_fresh(saved_at, now=now, window=timedelta(hours=24))
 
 
 def test_is_fresh_handles_none() -> None:
     """No prior save => not fresh (must save)."""
     now = datetime(2026, 5, 17, 12, 0, 0, tzinfo=UTC)
-    assert not wayback_save.is_fresh(None, now=now, window=timedelta(hours=24))
+    assert not _wayback_helpers.is_fresh(None, now=now, window=timedelta(hours=24))
 
 
 # --- save URL construction -------------------------------------------

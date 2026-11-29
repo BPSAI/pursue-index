@@ -71,12 +71,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from _wayback_backoff import (
-    BACKOFF_MAX_SECONDS as BACKOFF_MAX_SECONDS,  # re-exported
-)
-from _wayback_backoff import (
-    BACKOFF_START_SECONDS as BACKOFF_START_SECONDS,  # re-exported
-)
+from _wayback_annotations import escape_command as esc
 from _wayback_backoff import (
     FAST_FAILURE_SECONDS,
     backoff_seconds,
@@ -89,16 +84,10 @@ from _wayback_helpers import (
     build_save_url,
     should_skip_origin_status,
 )
-from _wayback_helpers import (
-    is_fresh as is_fresh,  # re-exported for callers/tests
-)
-from _wayback_helpers import (
-    parse_sitemap_urls as parse_sitemap_urls,  # re-exported
-)
 from _wayback_history import format_summary as _format_summary
-from _wayback_history import load_history as load_history  # re-exported
-from _wayback_history import save_history as save_history  # re-exported
-from _wayback_sitemap import USER_AGENT, _collect_urls, collect_or_exit, esc  # noqa: F401
+from _wayback_history import load_history, save_history
+from _wayback_http import USER_AGENT
+from _wayback_sitemap import collect_or_exit
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_HISTORY = _REPO_ROOT / "data" / "wayback-history.json"
@@ -267,7 +256,11 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _main_with_args(args: argparse.Namespace) -> int:
     """Entry point taking parsed args — exposed for integration tests."""
-    collected = collect_or_exit(args)
+    # The one place the Namespace is unpacked for collection; ``sitemap_origin``
+    # may be absent on a hand-built Namespace, where ``None`` means the default.
+    collected = collect_or_exit(
+        args.sitemap, getattr(args, "sitemap_origin", None), args.url
+    )
     if isinstance(collected, int):
         return collected
     urls = collected.urls

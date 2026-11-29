@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import argparse
 import sys
 from pathlib import Path
 from unittest.mock import patch
@@ -50,11 +49,10 @@ class _Resp:
 
 
 def _collect(opener):
-    args = argparse.Namespace(url=None, sitemap=_ROOT)
     with patch.object(_wayback_sitemap, "_open", opener), patch.object(
         _wayback_sitemap, "_sleep", lambda s: None
     ):
-        return _wayback_sitemap._collect(args)
+        return _wayback_sitemap._collect(_ROOT, None, None)
 
 
 # --- item 1: child-sitemap cap ------------------------------------------
@@ -167,11 +165,10 @@ def test_slow_root_read_is_retried_then_fails(capsys) -> None:
         opened.append(req.full_url)
         return _dripping(clock, _index(), 200.0, _ROOT)
 
-    args = argparse.Namespace(url=None, sitemap=_ROOT)
     with patch.object(_wayback_sitemap, "_open", opener), patch.object(
         _wayback_sitemap, "_sleep", lambda s: None
     ), patch.object(_wayback_sitemap, "_monotonic", clock, create=True):
-        rc = _wayback_sitemap.collect_or_exit(args)
+        rc = _wayback_sitemap.collect_or_exit(_ROOT, None, None)
     assert rc == 1
     assert len(opened) == _wayback_sitemap.ROOT_FETCH_ATTEMPTS
     out = capsys.readouterr().out
