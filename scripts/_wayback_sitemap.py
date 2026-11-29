@@ -73,7 +73,7 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
     """
     if sitemap_arg.lower().startswith("http://"):
         raise OSError("plain http sitemaps are refused; use https")
-    if sitemap_arg.startswith("https://"):
+    if sitemap_arg.lower().startswith("https://"):
         req = urllib.request.Request(
             sitemap_arg, headers={"User-Agent": USER_AGENT}
         )
