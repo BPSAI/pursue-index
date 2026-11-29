@@ -1,4 +1,14 @@
-"""Sitemap fetching and expansion for ``wayback_save``."""
+"""Sitemap fetching and expansion for ``wayback_save``.
+
+Origin policy: only our own site is archived. Child sitemaps off the sitemap's
+origin are never fetched, and page URLs off that origin (scheme and host,
+compared case-insensitively) are dropped before any request: they are never
+HEAD-probed and never sent to Wayback. An off-origin ``<loc>`` in our own
+sitemap is a misconfiguration, and following it would make the job request and
+archive an arbitrary host. Each drop is annotated with a ``::warning::`` and
+counted in ``Collected.dropped_pages``; when every page URL was dropped the run
+fails. Explicit ``--url`` arguments are exempt: they are an operator choice.
+"""
 
 from __future__ import annotations
 
@@ -24,6 +34,7 @@ from _wayback_origin import (
     _same_origin,
     check_retry_constants,
 )
+from _wayback_pages import all_pages_off_origin_error, drop_off_origin_pages
 
 # Cloudflare's Bot Management blocks the default ``Python-urllib/3.x``
 # User-Agent as a suspected scraper — even on our OWN site. The first
@@ -217,6 +228,7 @@ class Collected(NamedTuple):
     dropped: int
     children: int
     origin: str | None
+    dropped_pages: int = 0
 
 
 def _effective_origin(args: argparse.Namespace) -> str | None:
@@ -234,7 +246,8 @@ def _collect(args: argparse.Namespace) -> Collected:
     origin = _effective_origin(args)
     got = _expand_sitemap_index(initial, sitemap_origin=origin)
     children = sum(1 for u in initial if u.endswith(".xml"))
-    return Collected(got.urls, got.dropped, children, origin)
+    pages, dropped_pages = drop_off_origin_pages(got.urls, origin)
+    return Collected(pages, got.dropped, children, origin, dropped_pages)
 
 
 def all_dropped_error(collected: Collected) -> str | None:
@@ -292,7 +305,9 @@ def collect_or_exit(args: argparse.Namespace) -> Collected | int:
             f"{esc(args.sitemap)}: {esc(exc)}"
         )
         return 1
-    failure = all_dropped_error(collected)
+    failure = all_dropped_error(collected) or all_pages_off_origin_error(
+        collected.dropped_pages, len(collected.urls), collected.origin
+    )
     if failure:
         print(failure)
         return 1

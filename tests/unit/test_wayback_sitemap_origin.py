@@ -74,10 +74,10 @@ def test_origin_match_is_case_insensitive(monkeypatch) -> None:
     assert urls == ["https://pursueindex.com/a"]
 
 
-def test_off_origin_page_urls_still_pass_through(monkeypatch) -> None:
+def test_off_origin_page_urls_are_dropped(monkeypatch) -> None:
     page = "https://other.example/page"
     urls, _ = _run(monkeypatch, _ROOT, {_ROOT: _index(page)})
-    assert urls == [page]
+    assert urls == []
 
 
 _LOCAL = "/tmp/local-sitemap.xml"

@@ -54,6 +54,9 @@ Exit codes:
   1  — every child sitemap was refused (off-origin, oversize, not UTF-8, bad
        XML, unreadable), or the URL list is empty only because of refusals
        (``::error::`` line printed)
+  1  — every page URL in the sitemap was off its origin, so all were dropped
+       before any request (``::error::`` line printed); explicit ``--url``
+       arguments are never origin-filtered
   1  — a remote ``--sitemap`` given as plain ``http://`` (refused)
 """
 
@@ -283,6 +286,11 @@ def _main_with_args(args: argparse.Namespace) -> int:
         f"[wayback-save] {len(urls)} urls; "
         f"{len(plan)} stale (>{args.window_hours}h); "
         f"{len(urls) - len(plan)} skipped fresh or capped"
+        + (
+            f"; {collected.dropped_pages} off-origin page URL(s) dropped"
+            if collected.dropped_pages
+            else ""
+        )
     )
 
     if args.dry_run:
