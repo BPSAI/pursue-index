@@ -82,6 +82,23 @@ def test_child_sitemaps_are_capped(capsys) -> None:
 # --- item 2: --sitemap-origin must be https ------------------------------
 
 
+
+def test_off_origin_child_past_the_cap_is_labelled_off_origin(capsys) -> None:
+    """The origin check runs before the cap: an off-origin child is always
+    reported as off-origin, and only same-origin children count toward it."""
+    kids = [f"https://pursueindex.com/sitemap-{i}.xml" for i in range(50)]
+    evil = "https://evil.example/late.xml"
+
+    def opener(req, timeout=30):
+        body = _index(*kids, evil) if req.full_url == _ROOT else _LEAF
+        return _Resp(body.encode(), req.full_url)
+
+    got = _collect(opener)
+    assert got.dropped == 1
+    out = capsys.readouterr().out
+    assert f"skipped child sitemap {evil}: off-origin" in out
+    assert "over the child-sitemap limit" not in out
+
 def _parser():
     from _wayback_cli import build_parser
 
