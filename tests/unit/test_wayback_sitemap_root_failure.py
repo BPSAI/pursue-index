@@ -94,7 +94,9 @@ _CASES = {
     "connection-refused": (_ROOT, ConnectionRefusedError("refused"), True),
     "http-503": (_ROOT, _http_error(503), True),
     "http-404": (_ROOT, _http_error(404), False),
-    "incomplete-read": (_ROOT, http.client.IncompleteRead(b"x"), False),
+    # http.client protocol errors are transient, as on the child path: retried.
+    "incomplete-read": (_ROOT, http.client.IncompleteRead(b"x"), True),
+    "bad-status-line": (_ROOT, http.client.BadStatusLine("garbage"), True),
     "backstop-parser-raises": (_ROOT, b"<broken/>", False),
     "off-origin-redirect": (_ROOT, (b"<urlset/>", _EVIL), False),
     "oversize": (_ROOT, _BIG, False),
@@ -137,6 +139,15 @@ def test_transient_error_that_clears_still_reads_the_root(fails, sleeps, capsys)
         "[wayback-save] root sitemap fetch failed (timed out); retry 1 of 2 in 30 s"
         in out
     )
+
+
+def test_http_protocol_error_that_clears_still_reads_the_root(sleeps, capsys) -> None:
+    """An http.client.HTTPException on the root is retried like a network error."""
+    opener = _Script(http.client.IncompleteRead(b"x"), _LEAF.encode())
+    assert _main(_ROOT, opener) == 0
+    assert opener.calls == 2
+    assert sleeps == [30]
+    assert "::error::" not in capsys.readouterr().out
 
 
 def test_urls_are_collected_after_a_retry(sleeps) -> None:
