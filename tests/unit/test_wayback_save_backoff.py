@@ -25,6 +25,7 @@ def _run(
     submitted: list[str] = []
 
     def fake(save_url: str, **_kw: object) -> int:
+        assert queue, "submitted past the expected stop"
         status, elapsed = queue.pop(0)
         submitted.append(save_url)
         now[0] += elapsed
@@ -84,13 +85,13 @@ def test_accepted_save_resets_backoff_and_counter(
     assert not any("stopped early" in line for line in lines)
 
 
-def test_slow_failure_causes_no_backoff_and_resets_counter(
+def test_slow_failure_causes_no_backoff_and_resets_fast_counter(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    outcomes = [(0, 1.0)] * 4 + [(0, 10.0)] + [(0, 1.0)] * 4
+    outcomes = [(0, 1.0)] * 3 + [(0, 10.0)]
     sleeps, submitted, lines = _run(monkeypatch, outcomes)
-    assert _backoffs(sleeps) == [30, 60, 120, 240, 30, 60, 120]
-    assert len(submitted) == 9
+    assert _backoffs(sleeps) == [30, 60, 120]
+    assert len(submitted) == 4
     assert not any("stopped early" in line for line in lines)
 
 
@@ -121,3 +122,47 @@ def test_early_stop_exit_code_zero(tmp_path: Path, monkeypatch: pytest.MonkeyPat
         dry_run=False,
     )
     assert wayback_save._main_with_args(args) == 0
+
+
+_ANY = (
+    "::warning::wayback-save: stopped early after 5 consecutive failures; "
+    "{k} of {n} planned URLs not attempted"
+)
+
+
+def test_slow_failures_stop_the_plan(monkeypatch: pytest.MonkeyPatch) -> None:
+    sleeps, submitted, lines = _run(monkeypatch, [(0, 120.0)] * 5, n=8)
+    assert len(submitted) == 5
+    assert _ANY.format(k=3, n=8) in lines
+    assert any(line.startswith("[wayback-save] summary") for line in lines)
+    assert _backoffs(sleeps) == []
+
+
+def test_mixed_failures_stop_the_plan(monkeypatch: pytest.MonkeyPatch) -> None:
+    outcomes = [(429, 1.0), (0, 120.0), (429, 1.0), (0, 120.0), (429, 1.0)]
+    _, submitted, lines = _run(monkeypatch, outcomes, n=8)
+    assert len(submitted) == 5
+    assert _ANY.format(k=3, n=8) in lines
+
+
+def test_success_resets_any_failure_count(monkeypatch: pytest.MonkeyPatch) -> None:
+    outcomes = [(0, 120.0)] * 4 + [(200, 5.0)] + [(0, 120.0)] * 4
+    _, submitted, lines = _run(monkeypatch, outcomes)
+    assert len(submitted) == 9
+    assert not any("stopped early" in line for line in lines)
+
+
+def test_no_warning_when_stop_failure_is_last_url(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _, submitted, lines = _run(monkeypatch, [(0, 120.0)] * 5)
+    assert len(submitted) == 5
+    assert not any("stopped early" in line for line in lines)
+    assert any(line.startswith("[wayback-save] summary") for line in lines)
+
+
+def test_no_fast_warning_when_fast_stop_failure_is_last_url(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _, _, lines = _run(monkeypatch, [(429, 1.0)] * 5)
+    assert not any("stopped early" in line for line in lines)
