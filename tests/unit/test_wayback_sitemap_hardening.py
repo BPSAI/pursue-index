@@ -308,3 +308,27 @@ def test_non_utf8_child_is_a_failed_expansion(capsys) -> None:
 def test_non_utf8_top_level_is_reported_not_raised(capsys) -> None:
     assert _main(_ROOT, _bad_bytes_opener(_ROOT)) == 0
     assert "could not read sitemap" in capsys.readouterr().out
+
+
+# --- scheme case ---------------------------------------------------------
+
+
+def test_upper_case_http_scheme_is_refused(capsys) -> None:
+    asked: list[str] = []
+    rc = _main("HTTP://pursueindex.com/sitemap-index.xml", _opener({}, asked))
+    assert rc == 1
+    assert asked == []
+    assert capsys.readouterr().out.startswith("::error::wayback-save:")
+
+
+def test_upper_case_https_scheme_is_fetched() -> None:
+    asked: list[str] = []
+    url = "HTTPS://pursueindex.com/sitemap-index.xml"
+    got = _collect(url, _opener({url: (_LEAF, url)}, asked))
+    assert asked == [url]
+    assert got.urls == ["https://pursueindex.com/a"]
+
+
+def test_origin_of_ignores_scheme_case() -> None:
+    assert _wayback_sitemap._origin_of("HTTPS://PursueIndex.com/x") == "https://pursueindex.com/"
+    assert _wayback_sitemap._same_origin("HTTPS://pursueindex.com/a", "https://pursueindex.com/")
