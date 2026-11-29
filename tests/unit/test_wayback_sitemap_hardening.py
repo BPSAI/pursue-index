@@ -282,3 +282,29 @@ def test_open_uses_the_guard_for_the_request_origin() -> None:
         _wayback_sitemap._open(_wayback_sitemap.urllib.request.Request(_ROOT), 30)
     guards = [h for h in built if isinstance(h, _wayback_sitemap.OriginGuardRedirectHandler)]
     assert guards and guards[0].origin == "https://pursueindex.com/"
+
+
+# --- non-UTF-8 responses are a failed fetch -----------------------------
+
+
+def _bad_bytes_opener(bad_url: str):
+    def fake(req, timeout=30):
+        url = req.full_url
+        if url == bad_url:
+            return _Resp(b"\xff\xfe<urlset/>", url)
+        if url == _ROOT:
+            return _Resp(_index(_CHILD).encode(), url)
+        return _Resp(_LEAF.encode(), url)
+
+    return fake
+
+
+def test_non_utf8_child_is_a_failed_expansion(capsys) -> None:
+    got = _collect(_ROOT, _bad_bytes_opener(_CHILD))
+    assert got.urls == []
+    assert f"WARN failed to expand {_CHILD}" in capsys.readouterr().out
+
+
+def test_non_utf8_top_level_is_reported_not_raised(capsys) -> None:
+    assert _main(_ROOT, _bad_bytes_opener(_ROOT)) == 0
+    assert "could not read sitemap" in capsys.readouterr().out
