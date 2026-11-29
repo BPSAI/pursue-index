@@ -35,6 +35,13 @@ exit 1 is reserved for catastrophic failure (unreadable history file
 post-recovery, etc.). The next scheduled run picks the URL up again
 once its freshness window expires.
 
+History is persisted per accepted save: after each status-200 save the
+merged history is rewritten atomically, so a run that is cancelled or
+dies mid-plan keeps every save it already made. Failed saves write
+nothing. The run ends with a one-line summary of totals (attempted,
+accepted, status 0 for network error/timeout, other HTTP statuses by
+code), printed even when the run is interrupted.
+
 This script is intentionally tiny and pure-stdlib (only ``urllib`` /
 ``http.client``) so it can run on the ``ubuntu-latest`` GitHub runner
 without ``pip install``.
@@ -48,22 +55,42 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
-import json
-import sys
 import time
 import urllib.error
 import urllib.request
+from collections import Counter
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from _wayback_helpers import (  # noqa: E402  (local module)
+from _wayback_backoff import (
+    BACKOFF_MAX_SECONDS as BACKOFF_MAX_SECONDS,  # re-exported
+)
+from _wayback_backoff import (
+    BACKOFF_START_SECONDS as BACKOFF_START_SECONDS,  # re-exported
+)
+from _wayback_backoff import (
+    FAST_FAILURE_SECONDS,
+    backoff_seconds,
+    stop_warning,
+)
+from _wayback_cli import build_parser
+from _wayback_helpers import (
     apply_max_urls_cap,
-    build_save_url,
     build_plan,
-    is_fresh,
-    parse_sitemap_urls,
+    build_save_url,
     should_skip_origin_status,
 )
+from _wayback_helpers import (
+    is_fresh as is_fresh,  # re-exported for callers/tests
+)
+from _wayback_helpers import (
+    parse_sitemap_urls as parse_sitemap_urls,  # re-exported
+)
+from _wayback_history import format_summary as _format_summary
+from _wayback_history import load_history as load_history  # re-exported
+from _wayback_history import save_history as save_history  # re-exported
+from _wayback_sitemap import USER_AGENT, _collect, _collect_urls, all_dropped_error  # noqa: F401
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_HISTORY = _REPO_ROOT / "data" / "wayback-history.json"
@@ -71,64 +98,8 @@ DEFAULT_SITEMAP = _REPO_ROOT / "web" / "dist" / "sitemap-index.xml"
 DEFAULT_DELAY_SECONDS = 2.0
 DEFAULT_WINDOW_HOURS = 24
 DEFAULT_MAX_URLS = 1000
-SAVE_TIMEOUT_SECONDS = 60
+SAVE_TIMEOUT_SECONDS = 120
 ORIGIN_HEAD_TIMEOUT_SECONDS = 10
-
-# Cloudflare's Bot Management blocks the default ``Python-urllib/3.x``
-# User-Agent as a suspected scraper — even on our OWN site. The first
-# real-world run of this workflow (2026-05-17 commit 21886ca) failed
-# with ``HTTP Error 403: Forbidden`` on the sitemap fetch for exactly
-# this reason. Mozilla-style UA with our project identifier bypasses
-# the default block while still being honest about who's calling.
-USER_AGENT = (
-    "Mozilla/5.0 (compatible; pursueindex-wayback/1.0; "
-    "+https://pursueindex.com)"
-)
-
-
-# --- history persistence ---------------------------------------------
-
-
-def load_history(path: Path) -> dict[str, datetime]:
-    """Load the wayback save history. Returns ``{}`` if missing OR corrupt.
-
-    A crashed prior run could leave a half-written JSON file behind
-    (M1 makes that path atomic, but pre-existing corrupt files still
-    need to be tolerated). We emit a GH Actions ``::warning::`` so the
-    operator sees the recovery and exit 0 from an empty history.
-    """
-    if not path.exists():
-        return {}
-    try:
-        raw: dict[str, str] = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        print(
-            f"::warning::wayback-save: history file at {path} is unreadable "
-            f"({exc}); starting from an empty history"
-        )
-        return {}
-    out: dict[str, datetime] = {}
-    for url, iso in raw.items():
-        out[url] = datetime.fromisoformat(iso)
-    return out
-
-
-def save_history(path: Path, history: dict[str, datetime]) -> None:
-    """Persist the history as ISO-8601 strings.
-
-    Write-temp-then-rename so a partial write can't corrupt the
-    on-disk file. ``Path.replace`` is atomic on POSIX
-    (and on Windows since 3.3 via ``MoveFileExW(REPLACE_EXISTING)``).
-    """
-    path.parent.mkdir(parents=True, exist_ok=True)
-    serialized: dict[str, str] = {
-        url: ts.astimezone(UTC).isoformat() for url, ts in history.items()
-    }
-    body = json.dumps(serialized, indent=2, sort_keys=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(body, encoding="utf-8")
-    tmp.replace(path)
-
 
 # --- network ---------------------------------------------------------
 
@@ -168,64 +139,6 @@ def _head_origin_status(
         return 0
 
 
-def _read_sitemap_text(sitemap_arg: str) -> str:
-    """Read a sitemap from either a local path or an https URL.
-
-    Sets ``USER_AGENT`` on the HTTPS branch because Cloudflare Bot
-    Management blocks the default ``Python-urllib/3.x`` UA — even
-    on our own pursueindex.com. Discovered 2026-05-17 when the first
-    real wayback workflow run got 403'd on its own sitemap fetch.
-    """
-    if sitemap_arg.startswith(("http://", "https://")):
-        req = urllib.request.Request(
-            sitemap_arg, headers={"User-Agent": USER_AGENT}
-        )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return resp.read().decode("utf-8")
-    return Path(sitemap_arg).read_text()
-
-
-def _expand_sitemap_index(
-    initial_urls: list[str], *, sitemap_origin: str | None
-) -> list[str]:
-    """Expand the top-level sitemap-index by following each child once.
-
-    Does NOT recurse — nested sub-indexes (rare; we don't emit any)
-    are passed through to Wayback as-is. For Astro's 2-level sitemap
-    this is correct behavior: the top-level is a sitemapindex whose
-    children are urlsets, and we fetch each child once.
-    """
-    expanded: list[str] = []
-    for url in initial_urls:
-        if url.endswith(".xml") and (
-            sitemap_origin is None or url.startswith(sitemap_origin)
-        ):
-            try:
-                xml = _read_sitemap_text(url)
-                expanded.extend(parse_sitemap_urls(xml))
-            except (urllib.error.URLError, OSError) as exc:
-                print(f"[wayback-save] WARN failed to expand {url}: {exc}")
-        else:
-            expanded.append(url)
-    return expanded
-
-
-def _collect_urls(args: argparse.Namespace) -> list[str]:
-    """Resolve the source URL list from CLI args.
-
-    ``args.sitemap`` is typed as ``str`` at the argparse layer —
-    typing it as Path silently collapses ``https://``
-    to ``https:/`` because ``pathlib.Path`` normalizes consecutive
-    slashes. The str type keeps the URL form intact so the http branch
-    of ``_read_sitemap_text`` activates.
-    """
-    if args.url:
-        return list(args.url)
-    sitemap_text = _read_sitemap_text(args.sitemap)
-    initial = parse_sitemap_urls(sitemap_text)
-    return _expand_sitemap_index(initial, sitemap_origin=None)
-
-
 def _filter_dead_origins(
     plan: list[str], *, skip_origin_check: bool
 ) -> list[str]:
@@ -260,92 +173,103 @@ def _filter_dead_origins(
 
 
 def _run_plan(
-    plan: list[str], *, delay_seconds: float
+    plan: list[str],
+    *,
+    delay_seconds: float,
+    history: dict[str, datetime] | None = None,
+    history_path: Path | None = None,
+    sleep: Callable[[float], None] | None = None,
+    clock: Callable[[], float] | None = None,
 ) -> dict[str, datetime]:
     """Submit each URL in ``plan``. Returns the new-history dict.
+
+    When ``history`` and ``history_path`` are given, each accepted save
+    is merged into ``history`` and written atomically right away, so a
+    cancelled or crashed run keeps every save it already made. Failed
+    saves write nothing.
 
     Per-URL failures are surfaced as ``::warning::`` GH Actions
     annotations (so the operator sees them in the run summary) but do
     not cause exit 1 — Wayback's 429 is recoverable on the next run
     and dropping the workflow on a single throttled URL would lose
     the partial-success history. See H3.
+
+    A totals line is printed in a ``finally`` so it also appears when the
+    run is interrupted; the interrupt itself still propagates.
+
+    A save that fails in under ``FAST_FAILURE_SECONDS`` is a fast
+    failure: a growing backoff is slept before the next request, and
+    after ``MAX_CONSECUTIVE_FAST_FAILURES`` in a row, or after
+    ``MAX_CONSECUTIVE_FAILURES`` failures of any kind in a row, the plan stops
+    early. ``sleep`` and ``clock`` are injectable for tests.
     """
+    sleep = sleep or time.sleep
+    clock = clock or time.monotonic
+    fast_streak = 0
+    fail_streak = 0
     new_history: dict[str, datetime] = {}
-    for i, url in enumerate(plan):
-        if i > 0:
-            time.sleep(delay_seconds)
-        save_url = build_save_url(url)
-        status = _submit_save(save_url)
-        if status == 200:
-            new_history[url] = datetime.now(UTC)
-            print(f"[wayback-save] OK  {url}")
-        else:
-            print(
-                f"::warning::wayback-save: {url} returned status {status} "
-                "(will retry on next scheduled run)"
-            )
+    statuses: Counter[int] = Counter()
+    try:
+        for i, url in enumerate(plan):
+            if i > 0:
+                sleep(delay_seconds)
+            save_url = build_save_url(url)
+            started = clock()
+            status = _submit_save(save_url)
+            elapsed = clock() - started
+            statuses[status] += 1
+            if status == 200:
+                new_history[url] = datetime.now(UTC)
+                if history is not None and history_path is not None:
+                    history[url] = new_history[url]
+                    save_history(history_path, history)
+                print(f"[wayback-save] OK  {url}")
+                fast_streak = 0
+                fail_streak = 0
+            else:
+                print(
+                    f"::warning::wayback-save: {url} returned status {status} "
+                    "(will retry on next scheduled run)"
+                )
+                fast_streak = fast_streak + 1 if elapsed < FAST_FAILURE_SECONDS else 0
+                fail_streak += 1
+                skipped = len(plan) - i - 1
+                stop = stop_warning(fast_streak, fail_streak, skipped, len(plan))
+                if stop is not None:
+                    if skipped:
+                        print(stop)
+                    break
+                if fast_streak and i < len(plan) - 1:
+                    sleep(backoff_seconds(fast_streak))
+    finally:
+        print(_format_summary(sum(statuses.values()), statuses[200], statuses))
     return new_history
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--sitemap",
-        # H1: NOT Path — argparse + Path collapses https:// to https:/.
-        type=str,
-        default=str(DEFAULT_SITEMAP),
-        help="Path or URL to sitemap-index.xml (default: web/dist/sitemap-index.xml)",
+    return build_parser(
+        __doc__,
+        sitemap=str(DEFAULT_SITEMAP),
+        history=DEFAULT_HISTORY,
+        delay=DEFAULT_DELAY_SECONDS,
+        window_hours=DEFAULT_WINDOW_HOURS,
+        max_urls=DEFAULT_MAX_URLS,
     )
-    parser.add_argument(
-        "--url",
-        action="append",
-        help="Explicit URL to save (repeatable); overrides --sitemap",
-    )
-    parser.add_argument(
-        "--history",
-        type=Path,
-        default=DEFAULT_HISTORY,
-        help="Path to wayback history JSON (default: data/wayback-history.json)",
-    )
-    parser.add_argument(
-        "--window-hours",
-        type=int,
-        default=DEFAULT_WINDOW_HOURS,
-        help="Skip URLs saved within this many hours (default: 24)",
-    )
-    parser.add_argument(
-        "--delay-seconds",
-        type=float,
-        default=DEFAULT_DELAY_SECONDS,
-        help="Sleep between save calls (default: 2.0)",
-    )
-    parser.add_argument(
-        "--max-urls",
-        type=int,
-        default=DEFAULT_MAX_URLS,
-        help="Cap on plan length post-freshness (default: 1000)",
-    )
-    parser.add_argument(
-        "--skip-origin-check",
-        action="store_true",
-        help="Skip the origin HEAD probe (save even 404 origins)",
-    )
-    parser.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Print the save plan without submitting",
-    )
-    return parser
 
 
 def _main_with_args(args: argparse.Namespace) -> int:
     """Entry point taking parsed args — exposed for integration tests."""
     try:
-        urls = _collect_urls(args)
+        collected = _collect(args)
     except (FileNotFoundError, urllib.error.URLError) as exc:
         print(f"[wayback-save] could not read sitemap: {exc}")
         return 0
 
+    urls = collected.urls
+    failure = all_dropped_error(collected)
+    if failure:
+        print(failure)
+        return 1
     if not urls:
         print("[wayback-save] no URLs to consider; exit 0")
         return 0
@@ -375,7 +299,12 @@ def _main_with_args(args: argparse.Namespace) -> int:
         save_history(args.history, history)
         return 0
 
-    new_history = _run_plan(plan, delay_seconds=args.delay_seconds)
+    new_history = _run_plan(
+        plan,
+        delay_seconds=args.delay_seconds,
+        history=history,
+        history_path=args.history,
+    )
     history.update(new_history)
     save_history(args.history, history)
     return 0
