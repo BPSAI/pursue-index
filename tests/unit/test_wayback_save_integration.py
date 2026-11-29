@@ -74,9 +74,12 @@ def test_collect_urls_accepts_https_sitemap_arg_without_path_collapse() -> None:
     def fake_urlopen(url_or_req: Any, timeout: float = 30):  # noqa: ANN401, ARG001
         url = url_or_req if isinstance(url_or_req, str) else url_or_req.full_url
         calls.append(url)
-        if url.endswith("sitemap-index.xml"):
-            return _fake_resp(_SITEMAP_INDEX_BODY.encode("utf-8"))
-        return _fake_resp(_SITEMAP_LEAF_BODY.encode("utf-8"))
+        body = (
+            _SITEMAP_INDEX_BODY if url.endswith("sitemap-index.xml") else _SITEMAP_LEAF_BODY
+        )
+        resp = _fake_resp(body.encode("utf-8"))
+        resp.geturl.return_value = url
+        return resp
 
     args = wayback_save._build_parser().parse_args(
         ["--sitemap", "https://pursueindex.com/sitemap-index.xml"]

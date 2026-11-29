@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import argparse
-import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import NamedTuple
 
+from _wayback_annotations import escape_command as esc
 from _wayback_helpers import parse_sitemap_urls
 
 # Cloudflare's Bot Management blocks the default ``Python-urllib/3.x``
@@ -25,6 +25,24 @@ USER_AGENT = (
 )
 
 
+MAX_SITEMAP_BYTES = 10 * 1024 * 1024
+
+
+class OffOriginRedirectError(OSError):
+    """A sitemap fetch ended on a different origin than it was asked for."""
+
+    def __init__(self, final: str) -> None:
+        super().__init__(f"redirected off-origin to {final}")
+        self.final = final
+
+
+class SitemapTooLargeError(OSError):
+    """A sitemap response was larger than ``MAX_SITEMAP_BYTES``."""
+
+    def __init__(self) -> None:
+        super().__init__(f"response exceeds {MAX_SITEMAP_BYTES} bytes")
+
+
 def _read_sitemap_text(sitemap_arg: str) -> str:
     """Read a sitemap from either a local path or an https URL.
 
@@ -33,12 +51,20 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
     on our own pursueindex.com. Discovered 2026-05-17 when the first
     real wayback workflow run got 403'd on its own sitemap fetch.
     """
-    if sitemap_arg.startswith(("http://", "https://")):
+    if sitemap_arg.lower().startswith("http://"):
+        raise OSError("plain http sitemaps are refused; use https")
+    if sitemap_arg.startswith("https://"):
         req = urllib.request.Request(
             sitemap_arg, headers={"User-Agent": USER_AGENT}
         )
         with urllib.request.urlopen(req, timeout=30) as resp:
-            return resp.read().decode("utf-8")
+            final = resp.geturl()
+            if not _same_origin(final, _origin_of(sitemap_arg) or ""):
+                raise OffOriginRedirectError(final)
+            raw = resp.read(MAX_SITEMAP_BYTES + 1)
+            if len(raw) > MAX_SITEMAP_BYTES:
+                raise SitemapTooLargeError
+            return raw.decode("utf-8")
     return Path(sitemap_arg).read_text()
 
 
@@ -86,14 +112,20 @@ def _expand_sitemap_index(
             dropped += 1
             print(
                 "::warning::wayback-save: skipped off-origin child sitemap "
-                f"{url} (origin {sitemap_origin})"
+                f"{esc(url)} (origin {esc(sitemap_origin)})"
             )
         else:
             try:
                 xml = _read_sitemap_text(url)
                 expanded.extend(parse_sitemap_urls(xml))
-            except (urllib.error.URLError, OSError) as exc:
-                print(f"[wayback-save] WARN failed to expand {url}: {exc}")
+            except OffOriginRedirectError as exc:
+                dropped += 1
+                print(
+                    "::warning::wayback-save: skipped off-origin child sitemap "
+                    f"{esc(url)} ({esc(exc)})"
+                )
+            except OSError as exc:
+                print(f"[wayback-save] WARN failed to expand {esc(url)}: {esc(exc)}")
     return Expansion(expanded, dropped)
 
 
@@ -126,15 +158,32 @@ def _collect(args: argparse.Namespace) -> Collected:
 
 def all_dropped_error(collected: Collected) -> str | None:
     """``::error::`` line when the origin check left nothing to save."""
-    if collected.dropped and (
+    if not collected.dropped or not (
         collected.dropped == collected.children or not collected.urls
     ):
-        return (
-            "::error::wayback-save: every child sitemap was dropped by the "
-            f"origin check ({collected.dropped} dropped; origin "
-            f"{collected.origin}); nothing to save"
-        )
-    return None
+        return None
+    head = (
+        "::error::wayback-save: every child sitemap was dropped by the "
+        f"origin check ({collected.dropped} dropped; origin "
+        f"{esc(collected.origin)})"
+    )
+    if not collected.urls:
+        return f"{head}; nothing to save"
+    return (
+        f"{head}; {len(collected.urls)} page URL(s) passed through but the "
+        "run fails because no child sitemap was read"
+    )
+
+
+def insecure_sitemap_error(args: argparse.Namespace) -> str | None:
+    """``::error::`` line when a remote ``--sitemap`` is plain http."""
+    sitemap = getattr(args, "sitemap", "")
+    if getattr(args, "url", None) or not str(sitemap).lower().startswith("http://"):
+        return None
+    return (
+        f"::error::wayback-save: refusing plain-http sitemap {esc(sitemap)}; "
+        "--sitemap must be an https URL or a local file"
+    )
 
 
 def _collect_urls(args: argparse.Namespace) -> list[str]:
@@ -147,3 +196,21 @@ def _collect_urls(args: argparse.Namespace) -> list[str]:
     of ``_read_sitemap_text`` activates.
     """
     return _collect(args).urls
+
+
+def collect_or_exit(args: argparse.Namespace) -> Collected | int:
+    """Collect URLs, or return the exit code for a refused or failed read."""
+    insecure = insecure_sitemap_error(args)
+    if insecure:
+        print(insecure)
+        return 1
+    try:
+        collected = _collect(args)
+    except OSError as exc:
+        print(f"[wayback-save] could not read sitemap: {esc(exc)}")
+        return 0
+    failure = all_dropped_error(collected)
+    if failure:
+        print(failure)
+        return 1
+    return collected

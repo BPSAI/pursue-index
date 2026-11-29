@@ -47,7 +47,7 @@ class _Resp:
 def _opener(table: dict[str, tuple[str, str]], asked: list[str] | None = None):
     """``table[url] = (body, final_url)``; unknown urls serve the leaf."""
 
-    def fake(req, timeout=30):  # noqa: ANN001, ARG001
+    def fake(req, timeout=30):
         url = req if isinstance(req, str) else req.full_url
         if asked is not None:
             asked.append(url)
@@ -81,9 +81,11 @@ def test_top_level_redirected_off_origin_is_refused() -> None:
     evil = "https://evil.example/x.xml"
     table = {_ROOT: (_index(_CHILD), evil)}
     args = argparse.Namespace(url=None, sitemap=_ROOT)
-    with patch.object(_wayback_sitemap.urllib.request, "urlopen", _opener(table)):
-        with pytest.raises(OSError, match="redirected"):
-            _wayback_sitemap._collect(args)
+    with (
+        patch.object(_wayback_sitemap.urllib.request, "urlopen", _opener(table)),
+        pytest.raises(OSError, match="redirected"),
+    ):
+        _wayback_sitemap._collect(args)
 
 
 # --- row 2: size cap ---------------------------------------------------
@@ -106,7 +108,7 @@ def test_all_dropped_with_page_urls_names_the_pass_through() -> None:
         ["https://pursueindex.com/a", "https://pursueindex.com/b"],
         2, 2, "https://pursueindex.com/",
     )
-    msg = wayback_save.all_dropped_error(collected)
+    msg = _wayback_sitemap.all_dropped_error(collected)
     assert msg == (
         "::error::wayback-save: every child sitemap was dropped by the origin "
         "check (2 dropped; origin https://pursueindex.com/); 2 page URL(s) "
@@ -116,7 +118,7 @@ def test_all_dropped_with_page_urls_names_the_pass_through() -> None:
 
 def test_all_dropped_with_no_urls_keeps_old_text() -> None:
     collected = _wayback_sitemap.Collected([], 2, 2, "https://pursueindex.com/")
-    msg = wayback_save.all_dropped_error(collected)
+    msg = _wayback_sitemap.all_dropped_error(collected)
     assert msg is not None and msg.endswith("; nothing to save")
 
 
@@ -160,7 +162,7 @@ def _main(sitemap: str, opener) -> int:
 
 
 def test_timeout_reading_sitemap_is_reported_not_raised(capsys) -> None:
-    def boom(req, timeout=30):  # noqa: ANN001, ARG001
+    def boom(req, timeout=30):
         raise TimeoutError("timed out")
 
     assert _main(_ROOT, boom) == 0
