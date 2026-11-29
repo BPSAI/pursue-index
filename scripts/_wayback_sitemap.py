@@ -56,6 +56,9 @@ ROOT_FETCH_ATTEMPTS = 3
 ROOT_RETRY_WAITS = (30, 90)
 EMPTY_REASON = "empty or not a sitemap"
 
+# At most this many child sitemaps are fetched per run; the rest are refused.
+MAX_CHILD_SITEMAPS = 50
+
 
 check_retry_constants(ROOT_FETCH_ATTEMPTS, ROOT_RETRY_WAITS)
 _sleep = time.sleep
@@ -207,12 +210,16 @@ def _expand_sitemap_index(
     """
     expanded: list[str] = []
     refused = [0]
+    fetched = 0
     for url in initial_urls:
         if not url.endswith(".xml"):
             expanded.append(url)
+        elif fetched >= MAX_CHILD_SITEMAPS:
+            _refuse(url, f"over the child-sitemap limit ({MAX_CHILD_SITEMAPS})", refused)
         elif sitemap_origin is None or not _same_origin(url, sitemap_origin):
             _refuse(url, f"off-origin (origin {sitemap_origin})", refused)
         else:
+            fetched += 1
             got = _read_child(url)
             if isinstance(got, str):
                 _refuse(url, got, refused)
