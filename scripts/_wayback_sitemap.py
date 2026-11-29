@@ -213,10 +213,10 @@ def _expand_sitemap_index(
     for url in initial_urls:
         if not url.endswith(".xml"):
             expanded.append(url)
-        elif fetched >= MAX_CHILD_SITEMAPS:
-            _refuse(url, f"over the child-sitemap limit ({MAX_CHILD_SITEMAPS})", refused)
         elif sitemap_origin is None or not _same_origin(url, sitemap_origin):
             _refuse(url, f"off-origin (origin {sitemap_origin})", refused)
+        elif fetched >= MAX_CHILD_SITEMAPS:
+            _refuse(url, f"over the child-sitemap limit ({MAX_CHILD_SITEMAPS})", refused)
         else:
             fetched += 1
             got = _read_child(url)
