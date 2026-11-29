@@ -77,3 +77,27 @@ def test_child_sitemaps_are_capped(capsys) -> None:
     assert out.count("over the child-sitemap limit (50)") == 2
     assert out.count("::warning::") == 2
     assert _wayback_sitemap.MAX_CHILD_SITEMAPS == 50
+
+
+# --- item 2: --sitemap-origin must be https ------------------------------
+
+
+def _parser():
+    from _wayback_cli import build_parser
+
+    return build_parser(
+        None, sitemap="s.xml", history=Path("h.json"), delay=0.0,
+        window_hours=24, max_urls=10,
+    )
+
+
+def test_http_sitemap_origin_is_an_argument_error(capsys) -> None:
+    with pytest.raises(SystemExit) as err:
+        _parser().parse_args(["--sitemap-origin", "http://staging.example/"])
+    assert err.value.code == 2
+    assert "https" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("origin", ["https://staging.example/", "HTTPS://Staging.Example/"])
+def test_https_sitemap_origin_is_kept(origin: str) -> None:
+    assert _parser().parse_args(["--sitemap-origin", origin]).sitemap_origin == origin
