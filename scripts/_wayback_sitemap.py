@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -38,6 +39,20 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
     return Path(sitemap_arg).read_text()
 
 
+def _same_origin(url: str, origin: str) -> bool:
+    """True when ``url`` is under ``origin`` (``scheme://host/``)."""
+    parts = urllib.parse.urlsplit(url)
+    return f"{parts.scheme}://{parts.netloc}/".lower() == origin
+
+
+def _origin_of(sitemap_arg: str) -> str | None:
+    """Return ``scheme://host/`` for an http(s) sitemap, else ``None``."""
+    parts = urllib.parse.urlsplit(sitemap_arg)
+    if parts.scheme.lower() not in ("http", "https") or not parts.netloc:
+        return None
+    return f"{parts.scheme}://{parts.netloc}/".lower()
+
+
 def _expand_sitemap_index(
     initial_urls: list[str], *, sitemap_origin: str | None
 ) -> list[str]:
@@ -50,9 +65,14 @@ def _expand_sitemap_index(
     """
     expanded: list[str] = []
     for url in initial_urls:
-        if url.endswith(".xml") and (
-            sitemap_origin is None or url.startswith(sitemap_origin)
+        if url.endswith(".xml") and not (
+            sitemap_origin is None or _same_origin(url, sitemap_origin)
         ):
+            print(
+                "[wayback-save] WARN skipped off-origin child sitemap "
+                f"{url}"
+            )
+        elif url.endswith(".xml"):
             try:
                 xml = _read_sitemap_text(url)
                 expanded.extend(parse_sitemap_urls(xml))
@@ -76,4 +96,4 @@ def _collect_urls(args: argparse.Namespace) -> list[str]:
         return list(args.url)
     sitemap_text = _read_sitemap_text(args.sitemap)
     initial = parse_sitemap_urls(sitemap_text)
-    return _expand_sitemap_index(initial, sitemap_origin=None)
+    return _expand_sitemap_index(initial, sitemap_origin=_origin_of(args.sitemap))
