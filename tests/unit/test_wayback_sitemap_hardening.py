@@ -1,0 +1,192 @@
+"""Sitemap fetch hardening: redirects, size cap, annotation escaping."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+
+_SCRIPTS = Path(__file__).resolve().parent.parent.parent / "scripts"
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+
+import _wayback_sitemap  # noqa: E402
+import wayback_save  # noqa: E402
+
+_ROOT = "https://pursueindex.com/sitemap-index.xml"
+_CHILD = "https://pursueindex.com/sitemap-0.xml"
+_NS = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+_LEAF = f'<urlset {_NS}><url><loc>https://pursueindex.com/a</loc></url></urlset>'
+
+
+def _index(*locs: str) -> str:
+    body = "".join(f"<sitemap><loc>{loc}</loc></sitemap>" for loc in locs)
+    return f"<sitemapindex {_NS}>{body}</sitemapindex>"
+
+
+class _Resp:
+    def __init__(self, body: bytes, final: str) -> None:
+        self._body, self._final = body, final
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return None
+
+    def geturl(self) -> str:
+        return self._final
+
+    def read(self, n: int | None = None) -> bytes:
+        return self._body if n is None or n < 0 else self._body[:n]
+
+
+def _opener(table: dict[str, tuple[str, str]], asked: list[str] | None = None):
+    """``table[url] = (body, final_url)``; unknown urls serve the leaf."""
+
+    def fake(req, timeout=30):  # noqa: ANN001, ARG001
+        url = req if isinstance(req, str) else req.full_url
+        if asked is not None:
+            asked.append(url)
+        body, final = table.get(url, (_LEAF, url))
+        return _Resp(body.encode(), final)
+
+    return fake
+
+
+def _collect(sitemap: str, opener):
+    args = argparse.Namespace(url=None, sitemap=sitemap)
+    with patch.object(_wayback_sitemap.urllib.request, "urlopen", opener):
+        return _wayback_sitemap._collect(args)
+
+
+# --- row 1: redirect off-origin ---------------------------------------
+
+
+def test_child_redirected_off_origin_is_dropped(capsys) -> None:
+    evil = "https://evil.example/x.xml"
+    table = {_ROOT: (_index(_CHILD), _ROOT), _CHILD: (_LEAF, evil)}
+    got = _collect(_ROOT, _opener(table))
+    assert got.urls == []
+    assert got.dropped == 1
+    out = capsys.readouterr().out
+    assert f"skipped off-origin child sitemap {_CHILD}" in out
+    assert f"redirected off-origin to {evil}" in out
+
+
+def test_top_level_redirected_off_origin_is_refused() -> None:
+    evil = "https://evil.example/x.xml"
+    table = {_ROOT: (_index(_CHILD), evil)}
+    args = argparse.Namespace(url=None, sitemap=_ROOT)
+    with patch.object(_wayback_sitemap.urllib.request, "urlopen", _opener(table)):
+        with pytest.raises(OSError, match="redirected"):
+            _wayback_sitemap._collect(args)
+
+
+# --- row 2: size cap ---------------------------------------------------
+
+
+def test_oversized_child_is_a_failed_fetch(capsys) -> None:
+    big = f"<urlset {_NS}>" + " " * (10 * 1024 * 1024 + 10) + "</urlset>"
+    table = {_ROOT: (_index(_CHILD), _ROOT), _CHILD: (big, _CHILD)}
+    got = _collect(_ROOT, _opener(table))
+    assert got.urls == []
+    out = capsys.readouterr().out
+    assert f"WARN failed to expand {_CHILD}: response exceeds 10485760 bytes" in out
+
+
+# --- row 3: all-dropped wording ---------------------------------------
+
+
+def test_all_dropped_with_page_urls_names_the_pass_through() -> None:
+    collected = _wayback_sitemap.Collected(
+        ["https://pursueindex.com/a", "https://pursueindex.com/b"],
+        2, 2, "https://pursueindex.com/",
+    )
+    msg = wayback_save.all_dropped_error(collected)
+    assert msg == (
+        "::error::wayback-save: every child sitemap was dropped by the origin "
+        "check (2 dropped; origin https://pursueindex.com/); 2 page URL(s) "
+        "passed through but the run fails because no child sitemap was read"
+    )
+
+
+def test_all_dropped_with_no_urls_keeps_old_text() -> None:
+    collected = _wayback_sitemap.Collected([], 2, 2, "https://pursueindex.com/")
+    msg = wayback_save.all_dropped_error(collected)
+    assert msg is not None and msg.endswith("; nothing to save")
+
+
+# --- row 4: escaping ---------------------------------------------------
+
+
+def test_url_with_newline_cannot_inject_a_command(capsys) -> None:
+    nasty = "https://evil.example/a\n::error::injected.xml"
+    table = {_ROOT: (_index(nasty), _ROOT)}
+    _collect(_ROOT, _opener(table))
+    out = capsys.readouterr().out
+    assert not [ln for ln in out.splitlines() if ln.startswith("::error::")]
+    assert "%0A::error::injected" in out
+    assert len([ln for ln in out.splitlines() if ln.startswith("::warning::")]) == 1
+
+
+def test_save_failure_warning_escapes_url(capsys, tmp_path) -> None:
+    nasty = "https://pursueindex.com/a\r\n::error::x"
+    with patch.object(wayback_save, "_submit_save", return_value=429):
+        wayback_save._run_plan(
+            [nasty], delay_seconds=0, history=None, history_path=None
+        )
+    out = capsys.readouterr().out
+    assert not [ln for ln in out.splitlines() if ln.startswith("::error::")]
+    assert "%0D%0A::error::x" in out
+
+
+def test_percent_is_escaped(capsys) -> None:
+    table = {_ROOT: (_index("https://evil.example/100%.xml"), _ROOT)}
+    _collect(_ROOT, _opener(table))
+    assert "100%25.xml" in capsys.readouterr().out
+
+
+# --- rows 5, 6: main-level errors -------------------------------------
+
+
+def _main(sitemap: str, opener) -> int:
+    args = wayback_save._build_parser().parse_args(["--sitemap", sitemap, "--dry-run"])
+    with patch.object(_wayback_sitemap.urllib.request, "urlopen", opener):
+        return wayback_save._main_with_args(args)
+
+
+def test_timeout_reading_sitemap_is_reported_not_raised(capsys) -> None:
+    def boom(req, timeout=30):  # noqa: ANN001, ARG001
+        raise TimeoutError("timed out")
+
+    assert _main(_ROOT, boom) == 0
+    assert "could not read sitemap: timed out" in capsys.readouterr().out
+
+
+def test_oversized_top_level_is_reported_not_raised(capsys) -> None:
+    big = f"<urlset {_NS}>" + " " * (10 * 1024 * 1024 + 10) + "</urlset>"
+    assert _main(_ROOT, _opener({_ROOT: (big, _ROOT)})) == 0
+    assert "could not read sitemap: response exceeds" in capsys.readouterr().out
+
+
+def test_plain_http_remote_sitemap_is_refused(capsys) -> None:
+    asked: list[str] = []
+    rc = _main("http://pursueindex.com/sitemap-index.xml", _opener({}, asked))
+    assert rc == 1
+    assert asked == []
+    out = capsys.readouterr().out
+    assert out.startswith("::error::wayback-save:") and "https" in out
+
+
+# --- row 7: help text --------------------------------------------------
+
+
+def test_sitemap_origin_help_explains_local_builds() -> None:
+    text = wayback_save._build_parser().format_help()
+    flat = " ".join(text.split())
+    assert "non-production host" in flat
+    assert "every child is refused" in flat
