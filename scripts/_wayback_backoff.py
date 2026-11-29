@@ -29,3 +29,12 @@ def any_failure_stop_warning(skipped: int, planned: int) -> str:
         f"{MAX_CONSECUTIVE_FAILURES} consecutive failures; "
         f"{skipped} of {planned} planned URLs not attempted"
     )
+
+
+def stop_warning(fast_streak: int, fail_streak: int, skipped: int, planned: int) -> str | None:
+    """The early-stop warning when a streak limit is hit, else None."""
+    if fast_streak >= MAX_CONSECUTIVE_FAST_FAILURES:
+        return early_stop_warning(skipped, planned)
+    if fail_streak >= MAX_CONSECUTIVE_FAILURES:
+        return any_failure_stop_warning(skipped, planned)
+    return None

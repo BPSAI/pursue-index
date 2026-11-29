@@ -71,11 +71,9 @@ from _wayback_backoff import (
 )
 from _wayback_backoff import (
     FAST_FAILURE_SECONDS,
-    MAX_CONSECUTIVE_FAILURES,
-    MAX_CONSECUTIVE_FAST_FAILURES,
-    any_failure_stop_warning,
+    MAX_CONSECUTIVE_FAST_FAILURES as MAX_CONSECUTIVE_FAST_FAILURES,  # re-exported
     backoff_seconds,
-    early_stop_warning,
+    stop_warning,
 )
 from _wayback_cli import build_parser
 from _wayback_helpers import (
@@ -237,13 +235,10 @@ def _run_plan(
                 fast_streak = fast_streak + 1 if elapsed < FAST_FAILURE_SECONDS else 0
                 fail_streak += 1
                 skipped = len(plan) - i - 1
-                if fast_streak >= MAX_CONSECUTIVE_FAST_FAILURES:
+                stop = stop_warning(fast_streak, fail_streak, skipped, len(plan))
+                if stop is not None:
                     if skipped:
-                        print(early_stop_warning(skipped, len(plan)))
-                    break
-                if fail_streak >= MAX_CONSECUTIVE_FAILURES:
-                    if skipped:
-                        print(any_failure_stop_warning(skipped, len(plan)))
+                        print(stop)
                     break
                 if fast_streak and i < len(plan) - 1:
                     sleep(backoff_seconds(fast_streak))
