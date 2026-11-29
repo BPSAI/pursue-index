@@ -59,7 +59,7 @@ def _opener(table: dict[str, tuple[str, str]], asked: list[str] | None = None):
 
 def _collect(sitemap: str, opener):
     args = argparse.Namespace(url=None, sitemap=sitemap)
-    with patch.object(_wayback_sitemap.urllib.request, "urlopen", opener):
+    with patch.object(_wayback_sitemap, "_open", opener):
         return _wayback_sitemap._collect(args)
 
 
@@ -82,7 +82,7 @@ def test_top_level_redirected_off_origin_is_refused() -> None:
     table = {_ROOT: (_index(_CHILD), evil)}
     args = argparse.Namespace(url=None, sitemap=_ROOT)
     with (
-        patch.object(_wayback_sitemap.urllib.request, "urlopen", _opener(table)),
+        patch.object(_wayback_sitemap, "_open", _opener(table)),
         pytest.raises(OSError, match="redirected"),
     ):
         _wayback_sitemap._collect(args)
@@ -157,7 +157,7 @@ def test_percent_is_escaped(capsys) -> None:
 
 def _main(sitemap: str, opener) -> int:
     args = wayback_save._build_parser().parse_args(["--sitemap", sitemap, "--dry-run"])
-    with patch.object(_wayback_sitemap.urllib.request, "urlopen", opener):
+    with patch.object(_wayback_sitemap, "_open", opener):
         return wayback_save._main_with_args(args)
 
 

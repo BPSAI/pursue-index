@@ -44,15 +44,23 @@ class SitemapTooLargeError(OSError):
 
 
 class OriginGuardRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Placeholder: follows every redirect (refusal comes with the fix)."""
+    """Refuse a redirect whose target leaves ``origin`` before requesting it."""
 
     def __init__(self, origin: str) -> None:
         self.origin = origin
 
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001
+        target = urllib.parse.urljoin(req.full_url, newurl)
+        if not _same_origin(target, self.origin):
+            raise OffOriginRedirectError(target)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
 
 def _open(req: urllib.request.Request, timeout: float = 30):
-    """Placeholder: opens with the global opener."""
-    return urllib.request.urlopen(req, timeout=timeout)
+    """Open ``req``, refusing redirects off the request's own origin."""
+    origin = _origin_of(req.full_url) or ""
+    opener = urllib.request.build_opener(OriginGuardRedirectHandler(origin))
+    return opener.open(req, timeout=timeout)
 
 
 def _read_sitemap_text(sitemap_arg: str) -> str:

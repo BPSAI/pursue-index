@@ -84,7 +84,7 @@ def test_collect_urls_accepts_https_sitemap_arg_without_path_collapse() -> None:
     args = wayback_save._build_parser().parse_args(
         ["--sitemap", "https://pursueindex.com/sitemap-index.xml"]
     )
-    with patch.object(wayback_save.urllib.request, "urlopen", side_effect=fake_urlopen):
+    with patch.object(sys.modules["_wayback_sitemap"], "_open", side_effect=fake_urlopen):
         urls = wayback_save._collect_urls(args)
 
     # The URL must reach urlopen with both slashes intact.
