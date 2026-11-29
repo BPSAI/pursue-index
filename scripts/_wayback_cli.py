@@ -15,6 +15,15 @@ _ORIGIN_HELP = (
 )
 
 
+def _https_origin(value: str) -> str:
+    """argparse type for ``--sitemap-origin``: fetches are https only."""
+    if not value.lower().startswith("https://"):
+        raise argparse.ArgumentTypeError(
+            f"origins must be https, got {value!r}"
+        )
+    return value
+
+
 def build_parser(
     doc: str | None,
     *,
@@ -34,7 +43,7 @@ def build_parser(
     )
     parser.add_argument(
         "--sitemap-origin",
-        type=str,
+        type=_https_origin,
         default=SITE_ORIGIN,
         help=_ORIGIN_HELP,
     )
