@@ -41,7 +41,9 @@ class _Resp:
         return self._final
 
     def read(self, n: int | None = None) -> bytes:
-        return self._body if n is None or n < 0 else self._body[:n]
+        n = len(self._body) if n is None or n < 0 else n
+        chunk, self._body = self._body[:n], self._body[n:]
+        return chunk
 
 
 def _http_error(code: int) -> urllib.error.HTTPError:

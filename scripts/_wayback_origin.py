@@ -31,6 +31,13 @@ class SitemapTooLargeError(SitemapRefusedError):
         super().__init__(f"response exceeds {MAX_SITEMAP_BYTES} bytes")
 
 
+class SitemapReadTimeoutError(SitemapRefusedError):
+    """A sitemap read ran past its wall-clock budget (transient on the root)."""
+
+    def __init__(self, budget: float) -> None:
+        super().__init__(f"read exceeded {budget:g} s")
+
+
 class OriginGuardRedirectHandler(urllib.request.HTTPRedirectHandler):
     """Refuse a redirect whose target leaves ``origin`` before requesting it."""
 
