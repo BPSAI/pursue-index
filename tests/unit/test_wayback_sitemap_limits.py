@@ -13,6 +13,7 @@ _SCRIPTS = Path(__file__).resolve().parent.parent.parent / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _wayback_read  # noqa: E402
 import _wayback_sitemap  # noqa: E402
 
 _ROOT = "https://pursueindex.com/sitemap-index.xml"
@@ -155,7 +156,7 @@ def test_slow_child_read_is_refused_and_counted(capsys) -> None:
     assert "skipped child sitemap " + kid + ": read exceeded 120 s" in (
         capsys.readouterr().out
     )
-    assert _wayback_sitemap.SITEMAP_READ_BUDGET_SECONDS == 120
+    assert _wayback_read.SITEMAP_READ_BUDGET_SECONDS == 120
 
 
 def test_slow_root_read_is_retried_then_fails(capsys) -> None:
@@ -214,3 +215,27 @@ def test_child_expansion_budget_refuses_the_remaining_children(capsys) -> None:
         f"skipped child sitemap {kids[2]}: over the child-expansion time budget (600 s)"
         in capsys.readouterr().out
     )
+
+
+# --- one source of truth for the per-read budget ---------------------------
+
+
+def test_read_budget_has_one_documented_constant() -> None:
+    assert not hasattr(_wayback_sitemap, "SITEMAP_READ_BUDGET_SECONDS")
+
+
+def test_patching_the_read_budget_changes_the_behaviour(capsys) -> None:
+    clock = _Clock()
+    kid = "https://pursueindex.com/sitemap-0.xml"
+
+    def opener(req, timeout=30):
+        if req.full_url == _ROOT:
+            return _Resp(_index(kid).encode(), _ROOT)
+        return _dripping(clock, _LEAF, 200.0, req.full_url)
+
+    with patch.object(_wayback_sitemap, "_monotonic", clock, create=True), patch.object(
+        _wayback_read, "SITEMAP_READ_BUDGET_SECONDS", 1000
+    ):
+        got = _collect(opener)
+    assert got.dropped == 0
+    assert got.urls == ["https://pursueindex.com/a"]
