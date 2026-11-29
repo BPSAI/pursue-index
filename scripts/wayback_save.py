@@ -71,7 +71,9 @@ from _wayback_backoff import (
 )
 from _wayback_backoff import (
     FAST_FAILURE_SECONDS,
+    MAX_CONSECUTIVE_FAILURES,
     MAX_CONSECUTIVE_FAST_FAILURES,
+    any_failure_stop_warning,
     backoff_seconds,
     early_stop_warning,
 )
@@ -200,12 +202,14 @@ def _run_plan(
 
     A save that fails in under ``FAST_FAILURE_SECONDS`` is a fast
     failure: a growing backoff is slept before the next request, and
-    after ``MAX_CONSECUTIVE_FAST_FAILURES`` in a row the plan stops
+    after ``MAX_CONSECUTIVE_FAST_FAILURES`` in a row, or after
+    ``MAX_CONSECUTIVE_FAILURES`` failures of any kind in a row, the plan stops
     early. ``sleep`` and ``clock`` are injectable for tests.
     """
     sleep = sleep or time.sleep
     clock = clock or time.monotonic
     fast_streak = 0
+    fail_streak = 0
     new_history: dict[str, datetime] = {}
     statuses: Counter[int] = Counter()
     try:
@@ -224,14 +228,22 @@ def _run_plan(
                     save_history(history_path, history)
                 print(f"[wayback-save] OK  {url}")
                 fast_streak = 0
+                fail_streak = 0
             else:
                 print(
                     f"::warning::wayback-save: {url} returned status {status} "
                     "(will retry on next scheduled run)"
                 )
                 fast_streak = fast_streak + 1 if elapsed < FAST_FAILURE_SECONDS else 0
+                fail_streak += 1
+                skipped = len(plan) - i - 1
                 if fast_streak >= MAX_CONSECUTIVE_FAST_FAILURES:
-                    print(early_stop_warning(len(plan) - i - 1, len(plan)))
+                    if skipped:
+                        print(early_stop_warning(skipped, len(plan)))
+                    break
+                if fail_streak >= MAX_CONSECUTIVE_FAILURES:
+                    if skipped:
+                        print(any_failure_stop_warning(skipped, len(plan)))
                     break
                 if fast_streak and i < len(plan) - 1:
                     sleep(backoff_seconds(fast_streak))

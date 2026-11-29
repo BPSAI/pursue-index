@@ -6,6 +6,7 @@ FAST_FAILURE_SECONDS = 10
 BACKOFF_START_SECONDS = 30
 BACKOFF_MAX_SECONDS = 240
 MAX_CONSECUTIVE_FAST_FAILURES = 5
+MAX_CONSECUTIVE_FAILURES = 5
 
 
 def backoff_seconds(consecutive_fast_failures: int) -> float:
@@ -19,4 +20,12 @@ def early_stop_warning(skipped: int, planned: int) -> str:
         "::warning::wayback-save: stopped early after "
         f"{MAX_CONSECUTIVE_FAST_FAILURES} consecutive fast failures "
         f"(likely rate-limited); {skipped} of {planned} planned URLs not attempted"
+    )
+
+
+def any_failure_stop_warning(skipped: int, planned: int) -> str:
+    return (
+        "::warning::wayback-save: stopped early after "
+        f"{MAX_CONSECUTIVE_FAILURES} consecutive failures; "
+        f"{skipped} of {planned} planned URLs not attempted"
     )
