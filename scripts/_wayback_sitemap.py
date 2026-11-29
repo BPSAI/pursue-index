@@ -35,6 +35,7 @@ from _wayback_origin import (
     check_retry_constants,
 )
 from _wayback_pages import all_pages_off_origin_error, drop_off_origin_pages
+from _wayback_read import SitemapReadTimeoutError, _decode, read_bounded
 
 # Cloudflare's Bot Management blocks the default ``Python-urllib/3.x``
 # User-Agent as a suspected scraper — even on our OWN site. The first
@@ -55,6 +56,18 @@ USER_AGENT = (
 ROOT_FETCH_ATTEMPTS = 3
 ROOT_RETRY_WAITS = (30, 90)
 EMPTY_REASON = "empty or not a sitemap"
+
+# At most this many child sitemaps are fetched per run; the rest are refused.
+MAX_CHILD_SITEMAPS = 50
+
+# All child sitemaps together may take at most this long; once it is spent
+# the remaining children are refused unread.
+CHILD_EXPANSION_BUDGET_SECONDS = 600
+_OVER_BUDGET = f"over the child-expansion time budget ({CHILD_EXPANSION_BUDGET_SECONDS} s)"
+
+# One sitemap read may take at most this long in total; the socket timeout
+# only bounds each operation. ``_monotonic`` is a hook so tests never wait.
+_monotonic = time.monotonic
 
 
 check_retry_constants(ROOT_FETCH_ATTEMPTS, ROOT_RETRY_WAITS)
@@ -86,10 +99,7 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
             final = resp.geturl()
             if not _same_origin(final, _origin_of(sitemap_arg) or ""):
                 raise OffOriginRedirectError(final)
-            raw = resp.read(MAX_SITEMAP_BYTES + 1)
-            if len(raw) > MAX_SITEMAP_BYTES:
-                raise SitemapTooLargeError
-            return _decode(raw, "response")
+            return _decode(read_bounded(resp, _monotonic), "response")
     with Path(sitemap_arg).open("rb") as handle:
         raw = handle.read(MAX_SITEMAP_BYTES + 1)
     if len(raw) > MAX_SITEMAP_BYTES:
@@ -106,7 +116,7 @@ def _is_transient(exc: OSError | http.client.HTTPException) -> bool:
     """
     if isinstance(exc, http.client.HTTPException):
         return True
-    if isinstance(exc, EmptySitemapError):
+    if isinstance(exc, EmptySitemapError | SitemapReadTimeoutError):
         return True
     if isinstance(exc, SitemapRefusedError):
         return False
@@ -140,14 +150,6 @@ def _read_root_urls(sitemap_arg: str) -> list[str]:
             )
             _sleep(wait)
     raise AssertionError("unreachable")  # pragma: no cover
-
-
-def _decode(raw: bytes, what: str) -> str:
-    """Decode a sitemap body as UTF-8, or refuse it."""
-    try:
-        return raw.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        raise SitemapRefusedError(f"{what} is not valid UTF-8: {exc.reason}") from exc
 
 
 def _parse_or_refuse(xml: str) -> list[str]:
@@ -207,12 +209,19 @@ def _expand_sitemap_index(
     """
     expanded: list[str] = []
     refused = [0]
+    fetched = 0
+    started = _monotonic()
     for url in initial_urls:
         if not url.endswith(".xml"):
             expanded.append(url)
         elif sitemap_origin is None or not _same_origin(url, sitemap_origin):
             _refuse(url, f"off-origin (origin {sitemap_origin})", refused)
+        elif fetched >= MAX_CHILD_SITEMAPS:
+            _refuse(url, f"over the child-sitemap limit ({MAX_CHILD_SITEMAPS})", refused)
+        elif _monotonic() - started > CHILD_EXPANSION_BUDGET_SECONDS:
+            _refuse(url, _OVER_BUDGET, refused)
         else:
+            fetched += 1
             got = _read_child(url)
             if isinstance(got, str):
                 _refuse(url, got, refused)

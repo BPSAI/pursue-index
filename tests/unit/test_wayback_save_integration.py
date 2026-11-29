@@ -51,7 +51,7 @@ _SITEMAP_LEAF_BODY = """<?xml version="1.0" encoding="UTF-8"?>
 def _fake_resp(body: bytes, status: int = 200) -> MagicMock:
     """Build a context-managed urlopen() return value."""
     resp = MagicMock()
-    resp.read.return_value = body
+    resp.read.side_effect = [body, b""]
     resp.status = status
     resp.__enter__ = lambda self: self
     resp.__exit__ = lambda self, *a: None

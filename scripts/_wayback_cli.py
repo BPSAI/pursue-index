@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import urllib.parse
 from pathlib import Path
 
 from _wayback_sitemap import SITE_ORIGIN
@@ -13,6 +14,20 @@ _ORIGIN_HELP = (
     "sitemaps are on a non-production host must pass --sitemap-origin <that "
     "origin>, or every child is refused and the run fails"
 )
+
+
+def _https_origin(value: str) -> str:
+    """argparse type for ``--sitemap-origin``: an https URL with a host."""
+    try:
+        parts = urllib.parse.urlsplit(value)
+        ok = parts.scheme.lower() == "https" and bool(parts.hostname)
+    except ValueError:
+        ok = False
+    if not ok:
+        raise argparse.ArgumentTypeError(
+            f"origins must be https URLs with a host, got {value!r}"
+        )
+    return value
 
 
 def build_parser(
@@ -34,7 +49,7 @@ def build_parser(
     )
     parser.add_argument(
         "--sitemap-origin",
-        type=str,
+        type=_https_origin,
         default=SITE_ORIGIN,
         help=_ORIGIN_HELP,
     )

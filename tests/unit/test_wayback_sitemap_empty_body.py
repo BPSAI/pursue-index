@@ -48,7 +48,9 @@ class _Resp:
         return _ROOT
 
     def read(self, n: int = -1) -> bytes:
-        return self._body if n < 0 else self._body[:n]
+        n = len(self._body) if n < 0 else n
+        chunk, self._body = self._body[:n], self._body[n:]
+        return chunk
 
 
 def _opener(bodies: dict[str, list[bytes]]):
