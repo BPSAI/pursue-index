@@ -84,7 +84,10 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
             raw = resp.read(MAX_SITEMAP_BYTES + 1)
             if len(raw) > MAX_SITEMAP_BYTES:
                 raise SitemapTooLargeError
-            return raw.decode("utf-8")
+            try:
+                return raw.decode("utf-8")
+            except UnicodeDecodeError as exc:
+                raise OSError(f"response is not valid UTF-8: {exc.reason}") from exc
     return Path(sitemap_arg).read_text()
 
 
