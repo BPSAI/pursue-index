@@ -53,8 +53,8 @@ def test_off_origin_child_not_fetched_nor_returned(monkeypatch, capsys) -> None:
     assert urls == ["https://pursueindex.com/a"]
     out = capsys.readouterr().out
     assert (
-        f"::warning::wayback-save: skipped off-origin child sitemap {evil} "
-        "(origin https://pursueindex.com/)"
+        f"::warning::wayback-save: skipped child sitemap {evil}: "
+        "off-origin (origin https://pursueindex.com/)"
     ) in out
 
 
@@ -96,8 +96,8 @@ def test_local_file_follows_on_origin_child_and_refuses_off_origin(
     assert urls == ["https://pursueindex.com/a"]
     out = capsys.readouterr().out
     assert (
-        "::warning::wayback-save: skipped off-origin child sitemap "
-        f"{_EVIL} (origin https://pursueindex.com/)"
+        f"::warning::wayback-save: skipped child sitemap {_EVIL}: "
+        "off-origin (origin https://pursueindex.com/)"
     ) in out
 
 

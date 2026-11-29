@@ -1,0 +1,54 @@
+"""Origin checks and refusal types for sitemap reads."""
+
+from __future__ import annotations
+
+import urllib.parse
+import urllib.request
+
+MAX_SITEMAP_BYTES = 10 * 1024 * 1024
+
+
+class SitemapRefusedError(OSError):
+    """A sitemap read was refused by one of our own checks (not a network fault)."""
+
+
+class OffOriginRedirectError(SitemapRefusedError):
+    """A sitemap fetch ended on a different origin than it was asked for."""
+
+    def __init__(self, final: str) -> None:
+        super().__init__(f"redirected off-origin to {final}")
+        self.final = final
+
+
+class SitemapTooLargeError(SitemapRefusedError):
+    """A sitemap response was larger than ``MAX_SITEMAP_BYTES``."""
+
+    def __init__(self) -> None:
+        super().__init__(f"response exceeds {MAX_SITEMAP_BYTES} bytes")
+
+
+class OriginGuardRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Refuse a redirect whose target leaves ``origin`` before requesting it."""
+
+    def __init__(self, origin: str) -> None:
+        self.origin = origin
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urllib.parse.urljoin(req.full_url, newurl)
+        if not _same_origin(target, self.origin):
+            raise OffOriginRedirectError(target)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _same_origin(url: str, origin: str) -> bool:
+    """True when ``url`` is under ``origin`` (``scheme://host/``)."""
+    parts = urllib.parse.urlsplit(url)
+    return f"{parts.scheme}://{parts.netloc}/".lower() == origin
+
+
+def _origin_of(sitemap_arg: str) -> str | None:
+    """Return ``scheme://host/`` for an http(s) sitemap, else ``None``."""
+    parts = urllib.parse.urlsplit(sitemap_arg)
+    if parts.scheme.lower() not in ("http", "https") or not parts.netloc:
+        return None
+    return f"{parts.scheme}://{parts.netloc}/".lower()

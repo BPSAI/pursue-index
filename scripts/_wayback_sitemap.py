@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import http.client
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -10,6 +11,15 @@ from typing import NamedTuple
 
 from _wayback_annotations import escape_command as esc
 from _wayback_helpers import parse_sitemap_urls
+from _wayback_origin import (
+    MAX_SITEMAP_BYTES,
+    OffOriginRedirectError,
+    OriginGuardRedirectHandler,
+    SitemapRefusedError,
+    SitemapTooLargeError,
+    _origin_of,
+    _same_origin,
+)
 
 # Cloudflare's Bot Management blocks the default ``Python-urllib/3.x``
 # User-Agent as a suspected scraper — even on our OWN site. The first
@@ -23,41 +33,6 @@ USER_AGENT = (
     "Mozilla/5.0 (compatible; pursueindex-wayback/1.0; "
     "+https://pursueindex.com)"
 )
-
-
-MAX_SITEMAP_BYTES = 10 * 1024 * 1024
-
-
-class SitemapRefusedError(OSError):
-    """A sitemap read was refused by one of our own checks (not a network fault)."""
-
-
-class OffOriginRedirectError(SitemapRefusedError):
-    """A sitemap fetch ended on a different origin than it was asked for."""
-
-    def __init__(self, final: str) -> None:
-        super().__init__(f"redirected off-origin to {final}")
-        self.final = final
-
-
-class SitemapTooLargeError(SitemapRefusedError):
-    """A sitemap response was larger than ``MAX_SITEMAP_BYTES``."""
-
-    def __init__(self) -> None:
-        super().__init__(f"response exceeds {MAX_SITEMAP_BYTES} bytes")
-
-
-class OriginGuardRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Refuse a redirect whose target leaves ``origin`` before requesting it."""
-
-    def __init__(self, origin: str) -> None:
-        self.origin = origin
-
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        target = urllib.parse.urljoin(req.full_url, newurl)
-        if not _same_origin(target, self.origin):
-            raise OffOriginRedirectError(target)
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def _open(req: urllib.request.Request, timeout: float = 30):
@@ -88,34 +63,53 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
             raw = resp.read(MAX_SITEMAP_BYTES + 1)
             if len(raw) > MAX_SITEMAP_BYTES:
                 raise SitemapTooLargeError
-            try:
-                return raw.decode("utf-8")
-            except UnicodeDecodeError as exc:
-                raise SitemapRefusedError(
-                    f"response is not valid UTF-8: {exc.reason}"
-                ) from exc
-    return Path(sitemap_arg).read_text()
+            return _decode(raw, "response")
+    with Path(sitemap_arg).open("rb") as handle:
+        raw = handle.read(MAX_SITEMAP_BYTES + 1)
+    if len(raw) > MAX_SITEMAP_BYTES:
+        raise SitemapTooLargeError
+    return _decode(raw, "file")
 
 
-def _same_origin(url: str, origin: str) -> bool:
-    """True when ``url`` is under ``origin`` (``scheme://host/``)."""
-    parts = urllib.parse.urlsplit(url)
-    return f"{parts.scheme}://{parts.netloc}/".lower() == origin
+def _decode(raw: bytes, what: str) -> str:
+    """Decode a sitemap body as UTF-8, or refuse it."""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise SitemapRefusedError(f"{what} is not valid UTF-8: {exc.reason}") from exc
 
 
-def _origin_of(sitemap_arg: str) -> str | None:
-    """Return ``scheme://host/`` for an http(s) sitemap, else ``None``."""
-    parts = urllib.parse.urlsplit(sitemap_arg)
-    if parts.scheme.lower() not in ("http", "https") or not parts.netloc:
-        return None
-    return f"{parts.scheme}://{parts.netloc}/".lower()
+def _parse_or_refuse(xml: str) -> list[str]:
+    """Parse sitemap XML; whatever the parser raises is a refusal."""
+    try:
+        return parse_sitemap_urls(xml)
+    except Exception as exc:  # noqa: BLE001 - any parser failure is a refusal
+        raise SitemapRefusedError(f"not valid sitemap XML: {exc}") from exc
 
 
 class Expansion(NamedTuple):
-    """Result of expanding a sitemap-index: URLs plus the dropped-child count."""
+    """Result of expanding a sitemap-index: URLs plus the refused-child count."""
 
     urls: list[str]
     dropped: int
+
+
+def _refuse(url: str, reason: object, refused: list[int]) -> None:
+    """The one way a child sitemap goes unread: annotate it and count it."""
+    refused[0] += 1
+    print(
+        f"::warning::wayback-save: skipped child sitemap {esc(url)}: {esc(reason)}"
+    )
+
+
+def _read_child(url: str) -> list[str] | str:
+    """URLs in child ``url``, or the reason it could not be read."""
+    try:
+        return _parse_or_refuse(_read_sitemap_text(url))
+    except SitemapRefusedError as exc:
+        return str(exc)
+    except (OSError, http.client.HTTPException) as exc:
+        return f"fetch failed: {exc}"
 
 
 def _expand_sitemap_index(
@@ -129,37 +123,28 @@ def _expand_sitemap_index(
     children are urlsets, and we fetch each child once.
 
     A child ``.xml`` is fetched only when it is on ``sitemap_origin``;
-    an unknown origin (``None``) refuses every child. Each refusal is
-    a ``::warning::`` annotation and is counted in ``Expansion.dropped``.
+    an unknown origin (``None``) refuses every child. Every child that
+    goes unread, for any reason, passes through ``_refuse`` and is
+    counted in ``Expansion.dropped``.
     """
     expanded: list[str] = []
-    dropped = 0
+    refused = [0]
     for url in initial_urls:
         if not url.endswith(".xml"):
             expanded.append(url)
         elif sitemap_origin is None or not _same_origin(url, sitemap_origin):
-            dropped += 1
-            print(
-                "::warning::wayback-save: skipped off-origin child sitemap "
-                f"{esc(url)} (origin {esc(sitemap_origin)})"
-            )
+            _refuse(url, f"off-origin (origin {sitemap_origin})", refused)
         else:
-            try:
-                xml = _read_sitemap_text(url)
-                expanded.extend(parse_sitemap_urls(xml))
-            except OffOriginRedirectError as exc:
-                dropped += 1
-                print(
-                    "::warning::wayback-save: skipped off-origin child sitemap "
-                    f"{esc(url)} ({esc(exc)})"
-                )
-            except OSError as exc:
-                print(f"[wayback-save] WARN failed to expand {esc(url)}: {esc(exc)}")
-    return Expansion(expanded, dropped)
+            got = _read_child(url)
+            if isinstance(got, str):
+                _refuse(url, got, refused)
+            else:
+                expanded.extend(got)
+    return Expansion(expanded, refused[0])
 
 
 class Collected(NamedTuple):
-    """Collected URLs, plus how the origin check treated child sitemaps."""
+    """Collected URLs, plus how many child sitemaps were refused."""
 
     urls: list[str]
     dropped: int
@@ -175,10 +160,10 @@ def _effective_origin(args: argparse.Namespace) -> str | None:
 
 
 def _collect(args: argparse.Namespace) -> Collected:
-    """Resolve the source URL list and report origin-check drops."""
+    """Resolve the source URL list and report refused children."""
     if args.url:
         return Collected(list(args.url), 0, 0, None)
-    initial = parse_sitemap_urls(_read_sitemap_text(args.sitemap))
+    initial = _parse_or_refuse(_read_sitemap_text(args.sitemap))
     origin = _effective_origin(args)
     got = _expand_sitemap_index(initial, sitemap_origin=origin)
     children = sum(1 for u in initial if u.endswith(".xml"))
@@ -186,15 +171,14 @@ def _collect(args: argparse.Namespace) -> Collected:
 
 
 def all_dropped_error(collected: Collected) -> str | None:
-    """``::error::`` line when the origin check left nothing to save."""
+    """``::error::`` line when refused children left nothing to save."""
     if not collected.dropped or not (
         collected.dropped == collected.children or not collected.urls
     ):
         return None
     head = (
-        "::error::wayback-save: every child sitemap was dropped by the "
-        f"origin check ({collected.dropped} dropped; origin "
-        f"{esc(collected.origin)})"
+        "::error::wayback-save: every child sitemap was refused "
+        f"({collected.dropped} refused; origin {esc(collected.origin)})"
     )
     if not collected.urls:
         return f"{head}; nothing to save"
