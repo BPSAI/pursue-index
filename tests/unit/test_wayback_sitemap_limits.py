@@ -101,3 +101,72 @@ def test_http_sitemap_origin_is_an_argument_error(capsys) -> None:
 @pytest.mark.parametrize("origin", ["https://staging.example/", "HTTPS://Staging.Example/"])
 def test_https_sitemap_origin_is_kept(origin: str) -> None:
     assert _parser().parse_args(["--sitemap-origin", origin]).sitemap_origin == origin
+
+
+# --- item 3: wall-clock budget per sitemap read --------------------------
+
+
+class _Clock:
+    def __init__(self) -> None:
+        self.now = 0.0
+
+    def __call__(self) -> float:
+        return self.now
+
+
+def _dripping(clock: _Clock, body: str, step: float, url: str):
+    """A response whose every read() takes ``step`` seconds of the fake clock."""
+
+    def on_read() -> None:
+        clock.now += step
+
+    return _Resp(body.encode(), url, on_read)
+
+
+def test_slow_child_read_is_refused_and_counted(capsys) -> None:
+    clock = _Clock()
+    kid = "https://pursueindex.com/sitemap-0.xml"
+
+    def opener(req, timeout=30):
+        if req.full_url == _ROOT:
+            return _Resp(_index(kid).encode(), _ROOT)
+        return _dripping(clock, _LEAF, 200.0, req.full_url)
+
+    with patch.object(_wayback_sitemap, "_monotonic", clock, create=True):
+        got = _collect(opener)
+    assert got.dropped == 1
+    assert "skipped child sitemap " + kid + ": read exceeded 120 s" in (
+        capsys.readouterr().out
+    )
+    assert _wayback_sitemap.SITEMAP_READ_BUDGET_SECONDS == 120
+
+
+def test_slow_root_read_is_retried_then_fails(capsys) -> None:
+    clock = _Clock()
+    opened: list[str] = []
+
+    def opener(req, timeout=30):
+        opened.append(req.full_url)
+        return _dripping(clock, _index(), 200.0, _ROOT)
+
+    args = argparse.Namespace(url=None, sitemap=_ROOT)
+    with patch.object(_wayback_sitemap, "_open", opener), patch.object(
+        _wayback_sitemap, "_sleep", lambda s: None
+    ), patch.object(_wayback_sitemap, "_monotonic", clock, create=True):
+        rc = _wayback_sitemap.collect_or_exit(args)
+    assert rc == 1
+    assert len(opened) == _wayback_sitemap.ROOT_FETCH_ATTEMPTS
+    out = capsys.readouterr().out
+    assert "::error::wayback-save: could not read the sitemap" in out
+    assert "read exceeded 120 s" in out
+
+
+def test_read_inside_the_budget_succeeds() -> None:
+    clock = _Clock()
+
+    def opener(req, timeout=30):
+        return _dripping(clock, _LEAF, 1.0, req.full_url)
+
+    with patch.object(_wayback_sitemap, "_monotonic", clock, create=True):
+        got = _collect(opener)
+    assert got.urls == ["https://pursueindex.com/a"]
