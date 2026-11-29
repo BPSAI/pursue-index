@@ -238,3 +238,47 @@ def test_unreadable_history_warning_escapes_path(capsys, tmp_path) -> None:
     bad.write_text("{not json")
     load_history(bad)
     _assert_one_safe_line(capsys.readouterr().out, "unreadable")
+
+
+# --- redirects are refused before they are followed --------------------
+
+
+def _redirect(handler, target: str):
+    req = _wayback_sitemap.urllib.request.Request(_ROOT)
+    return handler.redirect_request(req, None, 302, "Found", {}, target)
+
+
+def test_redirect_handler_refuses_off_origin_target_before_a_request() -> None:
+    handler = _wayback_sitemap.OriginGuardRedirectHandler("https://pursueindex.com/")
+    with pytest.raises(_wayback_sitemap.OffOriginRedirectError) as err:
+        _redirect(handler, "https://evil.example/x.xml")
+    assert err.value.final == "https://evil.example/x.xml"
+
+
+def test_redirect_handler_refuses_downgrade_to_http() -> None:
+    handler = _wayback_sitemap.OriginGuardRedirectHandler("https://pursueindex.com/")
+    with pytest.raises(_wayback_sitemap.OffOriginRedirectError):
+        _redirect(handler, "http://pursueindex.com/x.xml")
+
+
+def test_redirect_handler_follows_same_origin_target() -> None:
+    handler = _wayback_sitemap.OriginGuardRedirectHandler("https://pursueindex.com/")
+    new = _redirect(handler, "https://pursueindex.com/other.xml")
+    assert new is not None
+    assert new.full_url == "https://pursueindex.com/other.xml"
+
+
+def test_open_uses_the_guard_for_the_request_origin() -> None:
+    built: list = []
+    real = _wayback_sitemap.urllib.request.build_opener
+
+    def spy(*handlers):
+        built.extend(handlers)
+        opener = real(*handlers)
+        opener.open = lambda *a, **k: _Resp(_LEAF.encode(), _ROOT)
+        return opener
+
+    with patch.object(_wayback_sitemap.urllib.request, "build_opener", spy):
+        _wayback_sitemap._open(_wayback_sitemap.urllib.request.Request(_ROOT), 30)
+    guards = [h for h in built if isinstance(h, _wayback_sitemap.OriginGuardRedirectHandler)]
+    assert guards and guards[0].origin == "https://pursueindex.com/"

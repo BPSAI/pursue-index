@@ -43,6 +43,18 @@ class SitemapTooLargeError(OSError):
         super().__init__(f"response exceeds {MAX_SITEMAP_BYTES} bytes")
 
 
+class OriginGuardRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Placeholder: follows every redirect (refusal comes with the fix)."""
+
+    def __init__(self, origin: str) -> None:
+        self.origin = origin
+
+
+def _open(req: urllib.request.Request, timeout: float = 30):
+    """Placeholder: opens with the global opener."""
+    return urllib.request.urlopen(req, timeout=timeout)
+
+
 def _read_sitemap_text(sitemap_arg: str) -> str:
     """Read a sitemap from either a local path or an https URL.
 
@@ -57,7 +69,7 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
         req = urllib.request.Request(
             sitemap_arg, headers={"User-Agent": USER_AGENT}
         )
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with _open(req, 30) as resp:
             final = resp.geturl()
             if not _same_origin(final, _origin_of(sitemap_arg) or ""):
                 raise OffOriginRedirectError(final)
