@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import http.client
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -33,6 +35,13 @@ USER_AGENT = (
     "Mozilla/5.0 (compatible; pursueindex-wayback/1.0; "
     "+https://pursueindex.com)"
 )
+
+# The root sitemap is fetched up to ROOT_FETCH_ATTEMPTS times; only transient
+# network errors are retried, waiting ROOT_RETRY_WAITS[k] seconds after
+# failed attempt k. ``_sleep`` is a hook so tests never wait.
+ROOT_FETCH_ATTEMPTS = 3
+ROOT_RETRY_WAITS = (30, 90)
+_sleep = time.sleep
 
 
 def _open(req: urllib.request.Request, timeout: float = 30):
@@ -69,6 +78,32 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
     if len(raw) > MAX_SITEMAP_BYTES:
         raise SitemapTooLargeError
     return _decode(raw, "file")
+
+
+def _is_transient(exc: OSError) -> bool:
+    """Whether retrying could change the outcome of this failed root read."""
+    if isinstance(exc, SitemapRefusedError):
+        return False
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code >= 500
+    return isinstance(exc, urllib.error.URLError | TimeoutError | ConnectionError)
+
+
+def _read_root_text(sitemap_arg: str) -> str:
+    """Read the root sitemap, retrying transient errors a bounded number of times."""
+    for attempt in range(ROOT_FETCH_ATTEMPTS):
+        try:
+            return _read_sitemap_text(sitemap_arg)
+        except OSError as exc:
+            if attempt == ROOT_FETCH_ATTEMPTS - 1 or not _is_transient(exc):
+                raise
+            wait = ROOT_RETRY_WAITS[attempt]
+            print(
+                f"[wayback-save] root sitemap fetch failed ({esc(exc)}); "
+                f"retry {attempt + 1} of {ROOT_FETCH_ATTEMPTS - 1} in {wait} s"
+            )
+            _sleep(wait)
+    raise AssertionError("unreachable")  # pragma: no cover
 
 
 def _decode(raw: bytes, what: str) -> str:
@@ -163,7 +198,7 @@ def _collect(args: argparse.Namespace) -> Collected:
     """Resolve the source URL list and report refused children."""
     if args.url:
         return Collected(list(args.url), 0, 0, None)
-    initial = _parse_or_refuse(_read_sitemap_text(args.sitemap))
+    initial = _parse_or_refuse(_read_root_text(args.sitemap))
     origin = _effective_origin(args)
     got = _expand_sitemap_index(initial, sitemap_origin=origin)
     children = sum(1 for u in initial if u.endswith(".xml"))
@@ -212,22 +247,19 @@ def _collect_urls(args: argparse.Namespace) -> list[str]:
 
 
 def collect_or_exit(args: argparse.Namespace) -> Collected | int:
-    """Collect URLs, or return the exit code for a refused or failed read."""
+    """Collect URLs, or return 1 when the root sitemap or every child went unread."""
     insecure = insecure_sitemap_error(args)
     if insecure:
         print(insecure)
         return 1
     try:
         collected = _collect(args)
-    except SitemapRefusedError as exc:
+    except (OSError, http.client.HTTPException) as exc:
         print(
-            "::error::wayback-save: refused to read the sitemap "
+            "::error::wayback-save: could not read the sitemap "
             f"{esc(args.sitemap)}: {esc(exc)}"
         )
         return 1
-    except OSError as exc:
-        print(f"[wayback-save] could not read sitemap: {esc(exc)}")
-        return 0
     failure = all_dropped_error(collected)
     if failure:
         print(failure)

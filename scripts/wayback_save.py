@@ -47,14 +47,14 @@ This script is intentionally tiny and pure-stdlib (only ``urllib`` /
 without ``pip install``.
 
 Exit codes:
-  0  — normal completion, regardless of per-URL save outcome
-  0  — credentials/network unavailable, or the sitemap was unreachable or missing (graceful)
+  0  — normal completion, including per-URL save failures
+  1  — the root sitemap was not read, for any reason (network error after
+       bounded retries, HTTP error, missing file, off-origin redirect, over
+       the size cap, not UTF-8, not valid XML); ``::error::`` line printed
   1  — every child sitemap was refused (off-origin, oversize, not UTF-8, bad
        XML, unreadable), or the URL list is empty only because of refusals
        (``::error::`` line printed)
   1  — a remote ``--sitemap`` given as plain ``http://`` (refused)
-  1  — the top-level sitemap read was refused (off-origin redirect, over the
-       size cap, not valid UTF-8, or not valid XML); ``::error::`` line printed
 """
 
 from __future__ import annotations
