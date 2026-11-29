@@ -77,13 +77,119 @@ def test_off_origin_page_urls_still_pass_through(monkeypatch) -> None:
     assert urls == [page]
 
 
-def test_local_file_keeps_following_any_child(monkeypatch) -> None:
-    other = "https://evil.example/x.xml"
+_LOCAL = "/tmp/local-sitemap.xml"
+_EVIL = "https://evil.example/x.xml"
+
+
+def test_local_file_follows_on_origin_child_and_refuses_off_origin(
+    monkeypatch, capsys
+) -> None:
     urls, asked = _run(
         monkeypatch,
-        "/tmp/local-sitemap.xml",
-        {"/tmp/local-sitemap.xml": _index(_SAME, other), _SAME: _LEAF,
-         other: _LEAF},
+        _LOCAL,
+        {_LOCAL: _index(_SAME, _EVIL), _SAME: _LEAF, _EVIL: _LEAF},
     )
-    assert asked == ["/tmp/local-sitemap.xml", _SAME, other]
-    assert urls == ["https://pursueindex.com/a"] * 2
+    assert asked == [_LOCAL, _SAME]
+    assert urls == ["https://pursueindex.com/a"]
+    out = capsys.readouterr().out
+    assert (
+        "::warning::wayback-save: skipped off-origin child sitemap "
+        f"{_EVIL} (origin https://pursueindex.com/)"
+    ) in out
+
+
+def test_sitemap_origin_flag_changes_accepted_child(monkeypatch) -> None:
+    www = "https://www.pursueindex.com/sitemap-0.xml"
+    pages = {_LOCAL: _index(_SAME, www), _SAME: _LEAF, www: _LEAF}
+    asked: list[str] = []
+
+    def fake(arg: str) -> str:
+        asked.append(arg)
+        return pages.get(arg, _LEAF)
+
+    monkeypatch.setattr(_wayback_sitemap, "_read_sitemap_text", fake)
+    args = argparse.Namespace(
+        url=None, sitemap=_LOCAL, sitemap_origin="https://www.pursueindex.com/"
+    )
+    _wayback_sitemap._collect_urls(args)
+    assert asked == [_LOCAL, www]
+
+
+def test_http_sitemap_ignores_sitemap_origin_flag(monkeypatch) -> None:
+    pages = {_ROOT: _index(_SAME, "https://www.pursueindex.com/s.xml")}
+    asked: list[str] = []
+
+    def fake(arg: str) -> str:
+        asked.append(arg)
+        return pages.get(arg, _LEAF)
+
+    monkeypatch.setattr(_wayback_sitemap, "_read_sitemap_text", fake)
+    args = argparse.Namespace(
+        url=None, sitemap=_ROOT, sitemap_origin="https://www.pursueindex.com/"
+    )
+    _wayback_sitemap._collect_urls(args)
+    assert asked == [_ROOT, _SAME]
+
+
+def test_none_origin_refuses_every_child(monkeypatch, capsys) -> None:
+    asked: list[str] = []
+    monkeypatch.setattr(
+        _wayback_sitemap,
+        "_read_sitemap_text",
+        lambda arg: asked.append(arg) or _LEAF,
+    )
+    got = _wayback_sitemap._expand_sitemap_index(
+        [_SAME, _EVIL, "https://pursueindex.com/page"], sitemap_origin=None
+    )
+    assert asked == []
+    assert "https://pursueindex.com/page" in got.urls
+    assert got.urls == ["https://pursueindex.com/page"]
+    assert got.dropped == 2
+    assert capsys.readouterr().out.count("::warning::") == 2
+
+
+def test_cli_sitemap_origin_default_and_override() -> None:
+    import _wayback_cli
+
+    parser = _wayback_cli.build_parser(
+        None, sitemap="x", history=Path("h"), delay=0.0,
+        window_hours=1, max_urls=1,
+    )
+    assert parser.parse_args([]).sitemap_origin == "https://pursueindex.com/"
+    got = parser.parse_args(["--sitemap-origin", "https://www.pursueindex.com/"])
+    assert got.sitemap_origin == "https://www.pursueindex.com/"
+
+
+def _main(monkeypatch, tmp_path, pages):
+    import wayback_save
+
+    monkeypatch.setattr(
+        _wayback_sitemap, "_read_sitemap_text", lambda a: pages.get(a, _LEAF)
+    )
+    history = tmp_path / "h.json"
+    history.write_text("{}", encoding="utf-8")
+    args = wayback_save._build_parser().parse_args(
+        ["--sitemap", _LOCAL, "--history", str(history), "--dry-run"]
+    )
+    return wayback_save._main_with_args(args)
+
+
+def test_all_children_dropped_exits_one(monkeypatch, tmp_path, capsys) -> None:
+    rc = _main(monkeypatch, tmp_path, {_LOCAL: _index(_EVIL, _EVIL + "2")})
+    assert rc == 1
+    assert (
+        "::error::wayback-save: every child sitemap was dropped by the origin "
+        "check (2 dropped; origin https://pursueindex.com/); nothing to save"
+    ) in capsys.readouterr().out
+
+
+def test_partly_dropped_exits_zero_with_warning_per_drop(
+    monkeypatch, tmp_path, capsys
+) -> None:
+    rc = _main(
+        monkeypatch, tmp_path, {_LOCAL: _index(_SAME, _EVIL), _SAME: _LEAF}
+    )
+    assert rc == 0
+    out = capsys.readouterr().out
+    assert out.count("::warning::wayback-save: skipped off-origin") == 1
+    assert "::error::" not in out
