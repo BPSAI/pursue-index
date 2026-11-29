@@ -48,8 +48,10 @@ without ``pip install``.
 
 Exit codes:
   0  — normal completion, regardless of per-URL save outcome
-  0  — credentials/network unavailable (graceful)
-  1  — catastrophic failure (reserved; no current paths exercise it)
+  0  — credentials/network unavailable, or the sitemap could not be read (graceful)
+  1  — every child sitemap was dropped by the origin check, or the URL list
+       is empty only because of drops (``::error::`` line printed)
+  1  — a remote ``--sitemap`` given as plain ``http://`` (refused)
 """
 
 from __future__ import annotations
