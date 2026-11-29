@@ -22,20 +22,49 @@ def file_type(asset_filename: Any, asset_url: Any) -> str:
     return PurePosixPath(name).suffix.lower()
 
 
-def rows_of_asset(rows: list[dict[str, Any]] | None, asset_url: Any, asset_filename: Any = None):
+def _id(row: dict[str, Any]) -> str | None:
+    return str(row["dvids_video_id"]) if row.get("dvids_video_id") else None
+
+
+def rows_of_asset(
+    rows: list[dict[str, Any]] | None, asset_url: Any, asset_filename: Any = None,
+    asset_id: Any = None,
+):
     """The earlier rows an asset is compared with, oldest first.
 
-    A card's asset is identified by ``(card_id, asset_url)``. With no row at that URL (the
-    asset moved), fall back to the card's rows of the same file type, newest last; with
-    none of that type either, the asset is net-new (empty)."""
+    An asset is identified per asset, in this order:
+
+    1. the rows at the same ``asset_url``;
+    2. else the rows with the same stable id (``dvids_video_id``; ``asset_id`` is the new
+       asset's), else with the same non-empty ``asset_filename``;
+    3. else, for a moved URL, the card's rows of the same file type, but only when that is
+       unambiguous: rows whose id or filename differs from the new asset's (where both
+       sides have one) are other assets and are dropped, and what is left must be a single
+       prior asset (one URL). Otherwise the asset is net-new (empty)."""
+    rows = rows or []
     url = str(asset_url)
-    same = [r for r in rows or [] if str(r.get("asset_url")) == url]
+    same = [r for r in rows if str(r.get("asset_url")) == url]
     if same:
         return same
+    new_id = str(asset_id) if asset_id else None
+    name = str(asset_filename or "")
+    if new_id:
+        same = [r for r in rows if _id(r) == new_id]
+        if same:
+            return same
+    if name:
+        same = [r for r in rows if str(r.get("asset_filename") or "") == name
+                and not (new_id and _id(r) and _id(r) != new_id)]
+        if same:
+            return same
     kind = file_type(asset_filename, asset_url)
     if not kind:
         return []
-    return [r for r in rows or [] if file_type(r.get("asset_filename"), r.get("asset_url")) == kind]
+    cands = [r for r in rows if file_type(r.get("asset_filename"), r.get("asset_url")) == kind]
+    cands = [r for r in cands
+             if not (new_id and _id(r) and _id(r) != new_id)
+             and not (name and r.get("asset_filename") and str(r["asset_filename"]) != name)]
+    return cands if len({str(r.get("asset_url")) for r in cands}) == 1 else []
 
 
 def type_change(card_rows: list[dict[str, Any]] | None, asset_url: Any, asset_filename: Any = None):

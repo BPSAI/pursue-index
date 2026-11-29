@@ -153,7 +153,9 @@ def drift_and_coverage(
                 skipped[row_id(row)] = (card_id, "outside the window")
                 continue
             covered.add(row_id(row))
-            earlier = rows_of_asset(rows[:i], row.get("asset_url"), row.get("asset_filename"))
+            earlier = rows_of_asset(
+                rows[:i], row.get("asset_url"), row.get("asset_filename"),
+                row.get("dvids_video_id"))
             prev = earlier[-1] if earlier else None
             if prev is None:
                 continue
