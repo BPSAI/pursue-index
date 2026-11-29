@@ -86,12 +86,15 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
     return _decode(raw, "file")
 
 
-def _is_transient(exc: OSError) -> bool:
+def _is_transient(exc: OSError | http.client.HTTPException) -> bool:
     """Whether retrying could change the outcome of this failed root read.
 
     Refusals are never retried, with one exception: a zero-entry body, since
-    a challenge or maintenance page can be transient.
+    a challenge or maintenance page can be transient. An ``http.client``
+    protocol error (e.g. ``IncompleteRead``) is transient, as on the child path.
     """
+    if isinstance(exc, http.client.HTTPException):
+        return True
     if isinstance(exc, EmptySitemapError):
         return True
     if isinstance(exc, SitemapRefusedError):
@@ -112,7 +115,7 @@ def _read_root_urls(sitemap_arg: str) -> list[str]:
     for attempt in range(ROOT_FETCH_ATTEMPTS):
         try:
             return _parse_or_refuse(_read_sitemap_text(sitemap_arg))
-        except OSError as exc:
+        except (OSError, http.client.HTTPException) as exc:
             if (
                 attempt == ROOT_FETCH_ATTEMPTS - 1
                 or not _is_transient(exc)
