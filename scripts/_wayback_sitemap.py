@@ -35,12 +35,7 @@ from _wayback_origin import (
     check_retry_constants,
 )
 from _wayback_pages import all_pages_off_origin_error, drop_off_origin_pages
-from _wayback_read import (  # noqa: F401 - budget re-exported
-    SITEMAP_READ_BUDGET_SECONDS,
-    SitemapReadTimeoutError,
-    _decode,
-    read_bounded,
-)
+from _wayback_read import SitemapReadTimeoutError, _decode, read_bounded
 
 # Cloudflare's Bot Management blocks the default ``Python-urllib/3.x``
 # User-Agent as a suspected scraper — even on our OWN site. The first
