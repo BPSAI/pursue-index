@@ -41,7 +41,10 @@ def build_parser(
     parser.add_argument(
         "--url",
         action="append",
-        help="Explicit URL to save (repeatable); overrides --sitemap",
+        help=(
+            "Explicit URL to save (repeatable); overrides --sitemap. "
+            "Not origin-filtered: sitemap page URLs off the sitemap origin are dropped"
+        ),
     )
     parser.add_argument(
         "--history",
