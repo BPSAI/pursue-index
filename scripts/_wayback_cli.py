@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import urllib.parse
 from pathlib import Path
 
 from _wayback_sitemap import SITE_ORIGIN
@@ -16,10 +17,15 @@ _ORIGIN_HELP = (
 
 
 def _https_origin(value: str) -> str:
-    """argparse type for ``--sitemap-origin``: fetches are https only."""
-    if not value.lower().startswith("https://"):
+    """argparse type for ``--sitemap-origin``: an https URL with a host."""
+    try:
+        parts = urllib.parse.urlsplit(value)
+        ok = parts.scheme.lower() == "https" and bool(parts.hostname)
+    except ValueError:
+        ok = False
+    if not ok:
         raise argparse.ArgumentTypeError(
-            f"origins must be https, got {value!r}"
+            f"origins must be https URLs with a host, got {value!r}"
         )
     return value
 
