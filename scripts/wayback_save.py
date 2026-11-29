@@ -47,9 +47,14 @@ This script is intentionally tiny and pure-stdlib (only ``urllib`` /
 without ``pip install``.
 
 Exit codes:
-  0  — normal completion, regardless of per-URL save outcome
-  0  — credentials/network unavailable (graceful)
-  1  — catastrophic failure (reserved; no current paths exercise it)
+  0  — normal completion, including per-URL save failures
+  1  — the root sitemap was not read, for any reason (network error after
+       bounded retries, HTTP error, missing file, off-origin redirect, over
+       the size cap, not UTF-8, not valid XML); ``::error::`` line printed
+  1  — every child sitemap was refused (off-origin, oversize, not UTF-8, bad
+       XML, unreadable), or the URL list is empty only because of refusals
+       (``::error::`` line printed)
+  1  — a remote ``--sitemap`` given as plain ``http://`` (refused)
 """
 
 from __future__ import annotations
@@ -90,7 +95,7 @@ from _wayback_helpers import (
 from _wayback_history import format_summary as _format_summary
 from _wayback_history import load_history as load_history  # re-exported
 from _wayback_history import save_history as save_history  # re-exported
-from _wayback_sitemap import USER_AGENT, _collect, _collect_urls, all_dropped_error  # noqa: F401
+from _wayback_sitemap import USER_AGENT, _collect_urls, collect_or_exit, esc  # noqa: F401
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_HISTORY = _REPO_ROOT / "data" / "wayback-history.json"
@@ -158,13 +163,13 @@ def _filter_dead_origins(
         if status == 0:
             # Network error HEADing — defer rather than fire a save.
             print(
-                f"::warning::wayback-save: origin HEAD failed for {url}; "
+                f"::warning::wayback-save: origin HEAD failed for {esc(url)}; "
                 "deferring to next run"
             )
             continue
         if should_skip_origin_status(status):
             print(
-                f"::warning::wayback-save: origin status {status} for {url}; "
+                f"::warning::wayback-save: origin status {status} for {esc(url)}; "
                 "skipping Wayback save"
             )
             continue
@@ -223,12 +228,12 @@ def _run_plan(
                 if history is not None and history_path is not None:
                     history[url] = new_history[url]
                     save_history(history_path, history)
-                print(f"[wayback-save] OK  {url}")
+                print(f"[wayback-save] OK  {esc(url)}")
                 fast_streak = 0
                 fail_streak = 0
             else:
                 print(
-                    f"::warning::wayback-save: {url} returned status {status} "
+                    f"::warning::wayback-save: {esc(url)} returned status {status} "
                     "(will retry on next scheduled run)"
                 )
                 fast_streak = fast_streak + 1 if elapsed < FAST_FAILURE_SECONDS else 0
@@ -259,17 +264,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _main_with_args(args: argparse.Namespace) -> int:
     """Entry point taking parsed args — exposed for integration tests."""
-    try:
-        collected = _collect(args)
-    except (FileNotFoundError, urllib.error.URLError) as exc:
-        print(f"[wayback-save] could not read sitemap: {exc}")
-        return 0
-
+    collected = collect_or_exit(args)
+    if isinstance(collected, int):
+        return collected
     urls = collected.urls
-    failure = all_dropped_error(collected)
-    if failure:
-        print(failure)
-        return 1
     if not urls:
         print("[wayback-save] no URLs to consider; exit 0")
         return 0
@@ -289,7 +287,7 @@ def _main_with_args(args: argparse.Namespace) -> int:
 
     if args.dry_run:
         for url in plan:
-            print(f"[wayback-save] PLAN {url}")
+            print(f"[wayback-save] PLAN {esc(url)}")
         return 0
     if not plan:
         return 0

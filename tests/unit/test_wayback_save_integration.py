@@ -74,14 +74,17 @@ def test_collect_urls_accepts_https_sitemap_arg_without_path_collapse() -> None:
     def fake_urlopen(url_or_req: Any, timeout: float = 30):  # noqa: ANN401, ARG001
         url = url_or_req if isinstance(url_or_req, str) else url_or_req.full_url
         calls.append(url)
-        if url.endswith("sitemap-index.xml"):
-            return _fake_resp(_SITEMAP_INDEX_BODY.encode("utf-8"))
-        return _fake_resp(_SITEMAP_LEAF_BODY.encode("utf-8"))
+        body = (
+            _SITEMAP_INDEX_BODY if url.endswith("sitemap-index.xml") else _SITEMAP_LEAF_BODY
+        )
+        resp = _fake_resp(body.encode("utf-8"))
+        resp.geturl.return_value = url
+        return resp
 
     args = wayback_save._build_parser().parse_args(
         ["--sitemap", "https://pursueindex.com/sitemap-index.xml"]
     )
-    with patch.object(wayback_save.urllib.request, "urlopen", side_effect=fake_urlopen):
+    with patch.object(sys.modules["_wayback_sitemap"], "_open", side_effect=fake_urlopen):
         urls = wayback_save._collect_urls(args)
 
     # The URL must reach urlopen with both slashes intact.
@@ -271,8 +274,8 @@ def test_skip_origin_check_flag_bypasses_head(tmp_path: Path) -> None:
 # --- main() smoke paths ----------------------------------------------
 
 
-def test_main_with_args_no_urls_exits_zero(tmp_path: Path) -> None:
-    """main() with an empty sitemap exits 0 (no-op branch)."""
+def test_main_with_args_zero_entry_sitemap_exits_one(tmp_path: Path) -> None:
+    """A well-formed sitemap with zero entries is refused (exit 1), not a no-op."""
     history_path = tmp_path / "wayback-history.json"
     history_path.write_text("{}", encoding="utf-8")
     empty_sitemap = tmp_path / "sitemap.xml"
@@ -291,7 +294,7 @@ def test_main_with_args_no_urls_exits_zero(tmp_path: Path) -> None:
             "--skip-origin-check",
         ]
     )
-    assert wayback_save._main_with_args(args) == 0
+    assert wayback_save._main_with_args(args) == 1
 
 
 def test_main_with_args_no_plan_exits_zero(tmp_path: Path) -> None:

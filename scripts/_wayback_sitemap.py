@@ -3,13 +3,27 @@
 from __future__ import annotations
 
 import argparse
+import http.client
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import NamedTuple
 
+from _wayback_annotations import escape_command as esc
 from _wayback_helpers import parse_sitemap_urls
+from _wayback_origin import (
+    MAX_SITEMAP_BYTES,
+    EmptySitemapError,
+    OffOriginRedirectError,
+    OriginGuardRedirectHandler,
+    SitemapRefusedError,
+    SitemapTooLargeError,
+    _origin_of,
+    _same_origin,
+    check_retry_constants,
+)
 
 # Cloudflare's Bot Management blocks the default ``Python-urllib/3.x``
 # User-Agent as a suspected scraper — even on our OWN site. The first
@@ -24,6 +38,24 @@ USER_AGENT = (
     "+https://pursueindex.com)"
 )
 
+# The root sitemap is fetched up to ROOT_FETCH_ATTEMPTS times; transient
+# network errors and zero-entry bodies are retried, waiting ROOT_RETRY_WAITS[k]
+# seconds after failed attempt k. ``_sleep`` is a hook so tests never wait.
+ROOT_FETCH_ATTEMPTS = 3
+ROOT_RETRY_WAITS = (30, 90)
+EMPTY_REASON = "empty or not a sitemap"
+
+
+check_retry_constants(ROOT_FETCH_ATTEMPTS, ROOT_RETRY_WAITS)
+_sleep = time.sleep
+
+
+def _open(req: urllib.request.Request, timeout: float = 30):
+    """Open ``req``, refusing redirects off the request's own origin."""
+    origin = _origin_of(req.full_url) or ""
+    opener = urllib.request.build_opener(OriginGuardRedirectHandler(origin))
+    return opener.open(req, timeout=timeout)
+
 
 def _read_sitemap_text(sitemap_arg: str) -> str:
     """Read a sitemap from either a local path or an https URL.
@@ -33,34 +65,115 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
     on our own pursueindex.com. Discovered 2026-05-17 when the first
     real wayback workflow run got 403'd on its own sitemap fetch.
     """
-    if sitemap_arg.startswith(("http://", "https://")):
+    if sitemap_arg.lower().startswith("http://"):
+        raise SitemapRefusedError("plain http sitemaps are refused; use https")
+    if sitemap_arg.lower().startswith("https://"):
         req = urllib.request.Request(
             sitemap_arg, headers={"User-Agent": USER_AGENT}
         )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return resp.read().decode("utf-8")
-    return Path(sitemap_arg).read_text()
+        with _open(req, 30) as resp:
+            final = resp.geturl()
+            if not _same_origin(final, _origin_of(sitemap_arg) or ""):
+                raise OffOriginRedirectError(final)
+            raw = resp.read(MAX_SITEMAP_BYTES + 1)
+            if len(raw) > MAX_SITEMAP_BYTES:
+                raise SitemapTooLargeError
+            return _decode(raw, "response")
+    with Path(sitemap_arg).open("rb") as handle:
+        raw = handle.read(MAX_SITEMAP_BYTES + 1)
+    if len(raw) > MAX_SITEMAP_BYTES:
+        raise SitemapTooLargeError
+    return _decode(raw, "file")
 
 
-def _same_origin(url: str, origin: str) -> bool:
-    """True when ``url`` is under ``origin`` (``scheme://host/``)."""
-    parts = urllib.parse.urlsplit(url)
-    return f"{parts.scheme}://{parts.netloc}/".lower() == origin
+def _is_transient(exc: OSError) -> bool:
+    """Whether retrying could change the outcome of this failed root read.
+
+    Refusals are never retried, with one exception: a zero-entry body, since
+    a challenge or maintenance page can be transient.
+    """
+    if isinstance(exc, EmptySitemapError):
+        return True
+    if isinstance(exc, SitemapRefusedError):
+        return False
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code >= 500
+    return isinstance(exc, urllib.error.URLError | TimeoutError | ConnectionError)
 
 
-def _origin_of(sitemap_arg: str) -> str | None:
-    """Return ``scheme://host/`` for an http(s) sitemap, else ``None``."""
-    parts = urllib.parse.urlsplit(sitemap_arg)
-    if parts.scheme.lower() not in ("http", "https") or not parts.netloc:
-        return None
-    return f"{parts.scheme}://{parts.netloc}/".lower()
+def _read_root_urls(sitemap_arg: str) -> list[str]:
+    """Read and parse the root sitemap, retrying transient failures a bounded number of times.
+
+    Retried: transient network errors and a zero-entry body (the one refusal
+    that is retried, and only for a remote root: a local file cannot change
+    between attempts). Every other refusal fails on the first attempt.
+    """
+    remote = sitemap_arg.lower().startswith("https://")
+    for attempt in range(ROOT_FETCH_ATTEMPTS):
+        try:
+            return _parse_or_refuse(_read_sitemap_text(sitemap_arg))
+        except OSError as exc:
+            if (
+                attempt == ROOT_FETCH_ATTEMPTS - 1
+                or not _is_transient(exc)
+                or (isinstance(exc, EmptySitemapError) and not remote)
+            ):
+                raise
+            wait = ROOT_RETRY_WAITS[attempt]
+            print(
+                f"[wayback-save] root sitemap fetch failed ({esc(exc)}); "
+                f"retry {attempt + 1} of {ROOT_FETCH_ATTEMPTS - 1} in {wait} s"
+            )
+            _sleep(wait)
+    raise AssertionError("unreachable")  # pragma: no cover
+
+
+def _decode(raw: bytes, what: str) -> str:
+    """Decode a sitemap body as UTF-8, or refuse it."""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise SitemapRefusedError(f"{what} is not valid UTF-8: {exc.reason}") from exc
+
+
+def _parse_or_refuse(xml: str) -> list[str]:
+    """Parse sitemap XML; a parser failure or zero entries is a refusal.
+
+    The parser is a lenient regex that cannot raise, so an HTML page parses
+    to ``[]``; the exception branch is only a backstop.
+    """
+    try:
+        urls = parse_sitemap_urls(xml)
+    except Exception as exc:  # noqa: BLE001 - any parser failure is a refusal
+        raise SitemapRefusedError(f"not valid sitemap XML: {exc}") from exc
+    if not urls:
+        raise EmptySitemapError(EMPTY_REASON)
+    return urls
 
 
 class Expansion(NamedTuple):
-    """Result of expanding a sitemap-index: URLs plus the dropped-child count."""
+    """Result of expanding a sitemap-index: URLs plus the refused-child count."""
 
     urls: list[str]
     dropped: int
+
+
+def _refuse(url: str, reason: object, refused: list[int]) -> None:
+    """The one way a child sitemap goes unread: annotate it and count it."""
+    refused[0] += 1
+    print(
+        f"::warning::wayback-save: skipped child sitemap {esc(url)}: {esc(reason)}"
+    )
+
+
+def _read_child(url: str) -> list[str] | str:
+    """URLs in child ``url``, or the reason it could not be read."""
+    try:
+        return _parse_or_refuse(_read_sitemap_text(url))
+    except SitemapRefusedError as exc:
+        return str(exc)
+    except (OSError, http.client.HTTPException) as exc:
+        return f"fetch failed: {exc}"
 
 
 def _expand_sitemap_index(
@@ -74,31 +187,28 @@ def _expand_sitemap_index(
     children are urlsets, and we fetch each child once.
 
     A child ``.xml`` is fetched only when it is on ``sitemap_origin``;
-    an unknown origin (``None``) refuses every child. Each refusal is
-    a ``::warning::`` annotation and is counted in ``Expansion.dropped``.
+    an unknown origin (``None``) refuses every child. Every child that
+    goes unread, for any reason, passes through ``_refuse`` and is
+    counted in ``Expansion.dropped``.
     """
     expanded: list[str] = []
-    dropped = 0
+    refused = [0]
     for url in initial_urls:
         if not url.endswith(".xml"):
             expanded.append(url)
         elif sitemap_origin is None or not _same_origin(url, sitemap_origin):
-            dropped += 1
-            print(
-                "::warning::wayback-save: skipped off-origin child sitemap "
-                f"{url} (origin {sitemap_origin})"
-            )
+            _refuse(url, f"off-origin (origin {sitemap_origin})", refused)
         else:
-            try:
-                xml = _read_sitemap_text(url)
-                expanded.extend(parse_sitemap_urls(xml))
-            except (urllib.error.URLError, OSError) as exc:
-                print(f"[wayback-save] WARN failed to expand {url}: {exc}")
-    return Expansion(expanded, dropped)
+            got = _read_child(url)
+            if isinstance(got, str):
+                _refuse(url, got, refused)
+            else:
+                expanded.extend(got)
+    return Expansion(expanded, refused[0])
 
 
 class Collected(NamedTuple):
-    """Collected URLs, plus how the origin check treated child sitemaps."""
+    """Collected URLs, plus how many child sitemaps were refused."""
 
     urls: list[str]
     dropped: int
@@ -114,10 +224,10 @@ def _effective_origin(args: argparse.Namespace) -> str | None:
 
 
 def _collect(args: argparse.Namespace) -> Collected:
-    """Resolve the source URL list and report origin-check drops."""
+    """Resolve the source URL list and report refused children."""
     if args.url:
         return Collected(list(args.url), 0, 0, None)
-    initial = parse_sitemap_urls(_read_sitemap_text(args.sitemap))
+    initial = _read_root_urls(args.sitemap)
     origin = _effective_origin(args)
     got = _expand_sitemap_index(initial, sitemap_origin=origin)
     children = sum(1 for u in initial if u.endswith(".xml"))
@@ -125,16 +235,32 @@ def _collect(args: argparse.Namespace) -> Collected:
 
 
 def all_dropped_error(collected: Collected) -> str | None:
-    """``::error::`` line when the origin check left nothing to save."""
-    if collected.dropped and (
+    """``::error::`` line when refused children left nothing to save."""
+    if not collected.dropped or not (
         collected.dropped == collected.children or not collected.urls
     ):
-        return (
-            "::error::wayback-save: every child sitemap was dropped by the "
-            f"origin check ({collected.dropped} dropped; origin "
-            f"{collected.origin}); nothing to save"
-        )
-    return None
+        return None
+    head = (
+        "::error::wayback-save: every child sitemap was refused "
+        f"({collected.dropped} refused; origin {esc(collected.origin)})"
+    )
+    if not collected.urls:
+        return f"{head}; nothing to save"
+    return (
+        f"{head}; {len(collected.urls)} page URL(s) passed through but the "
+        "run fails because no child sitemap was read"
+    )
+
+
+def insecure_sitemap_error(args: argparse.Namespace) -> str | None:
+    """``::error::`` line when a remote ``--sitemap`` is plain http."""
+    sitemap = getattr(args, "sitemap", "")
+    if getattr(args, "url", None) or not str(sitemap).lower().startswith("http://"):
+        return None
+    return (
+        f"::error::wayback-save: refusing plain-http sitemap {esc(sitemap)}; "
+        "--sitemap must be an https URL or a local file"
+    )
 
 
 def _collect_urls(args: argparse.Namespace) -> list[str]:
@@ -147,3 +273,24 @@ def _collect_urls(args: argparse.Namespace) -> list[str]:
     of ``_read_sitemap_text`` activates.
     """
     return _collect(args).urls
+
+
+def collect_or_exit(args: argparse.Namespace) -> Collected | int:
+    """Collect URLs, or return 1 when the root sitemap or every child went unread."""
+    insecure = insecure_sitemap_error(args)
+    if insecure:
+        print(insecure)
+        return 1
+    try:
+        collected = _collect(args)
+    except (OSError, http.client.HTTPException) as exc:
+        print(
+            "::error::wayback-save: could not read the sitemap "
+            f"{esc(args.sitemap)}: {esc(exc)}"
+        )
+        return 1
+    failure = all_dropped_error(collected)
+    if failure:
+        print(failure)
+        return 1
+    return collected

@@ -7,6 +7,13 @@ from pathlib import Path
 
 from _wayback_sitemap import SITE_ORIGIN
 
+_ORIGIN_HELP = (
+    "Origin that child sitemaps must be on when --sitemap is a local file "
+    f"(default: {SITE_ORIGIN}); ignored for URLs. A local build whose child "
+    "sitemaps are on a non-production host must pass --sitemap-origin <that "
+    "origin>, or every child is refused and the run fails"
+)
+
 
 def build_parser(
     doc: str | None,
@@ -29,10 +36,7 @@ def build_parser(
         "--sitemap-origin",
         type=str,
         default=SITE_ORIGIN,
-        help=(
-            "Origin that child sitemaps must be on when --sitemap is a "
-            f"local file (default: {SITE_ORIGIN}); ignored for URLs"
-        ),
+        help=_ORIGIN_HELP,
     )
     parser.add_argument(
         "--url",
