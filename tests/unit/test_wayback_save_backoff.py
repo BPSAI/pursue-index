@@ -89,7 +89,7 @@ def test_slow_failure_causes_no_backoff_and_resets_counter(
 ) -> None:
     outcomes = [(0, 1.0)] * 4 + [(0, 10.0)] + [(0, 1.0)] * 4
     sleeps, submitted, lines = _run(monkeypatch, outcomes)
-    assert _backoffs(sleeps) == [30, 60, 120, 30, 60, 120]
+    assert _backoffs(sleeps) == [30, 60, 120, 240, 30, 60, 120]
     assert len(submitted) == 9
     assert not any("stopped early" in line for line in lines)
 

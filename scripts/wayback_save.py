@@ -59,9 +59,23 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from _wayback_backoff import (
+    BACKOFF_MAX_SECONDS as BACKOFF_MAX_SECONDS,  # re-exported
+)
+from _wayback_backoff import (
+    BACKOFF_START_SECONDS as BACKOFF_START_SECONDS,  # re-exported
+)
+from _wayback_backoff import (
+    FAST_FAILURE_SECONDS,
+    MAX_CONSECUTIVE_FAST_FAILURES,
+    backoff_seconds,
+    early_stop_warning,
+)
+from _wayback_cli import build_parser
 from _wayback_helpers import (
     apply_max_urls_cap,
     build_plan,
@@ -85,7 +99,7 @@ DEFAULT_SITEMAP = _REPO_ROOT / "web" / "dist" / "sitemap-index.xml"
 DEFAULT_DELAY_SECONDS = 2.0
 DEFAULT_WINDOW_HOURS = 24
 DEFAULT_MAX_URLS = 1000
-SAVE_TIMEOUT_SECONDS = 60
+SAVE_TIMEOUT_SECONDS = 120
 ORIGIN_HEAD_TIMEOUT_SECONDS = 10
 
 # --- network ---------------------------------------------------------
@@ -165,6 +179,8 @@ def _run_plan(
     delay_seconds: float,
     history: dict[str, datetime] | None = None,
     history_path: Path | None = None,
+    sleep: Callable[[float], None] | None = None,
+    clock: Callable[[], float] | None = None,
 ) -> dict[str, datetime]:
     """Submit each URL in ``plan``. Returns the new-history dict.
 
@@ -181,15 +197,25 @@ def _run_plan(
 
     A totals line is printed in a ``finally`` so it also appears when the
     run is interrupted; the interrupt itself still propagates.
+
+    A save that fails in under ``FAST_FAILURE_SECONDS`` is a fast
+    failure: a growing backoff is slept before the next request, and
+    after ``MAX_CONSECUTIVE_FAST_FAILURES`` in a row the plan stops
+    early. ``sleep`` and ``clock`` are injectable for tests.
     """
+    sleep = sleep or time.sleep
+    clock = clock or time.monotonic
+    fast_streak = 0
     new_history: dict[str, datetime] = {}
     statuses: Counter[int] = Counter()
     try:
         for i, url in enumerate(plan):
             if i > 0:
-                time.sleep(delay_seconds)
+                sleep(delay_seconds)
             save_url = build_save_url(url)
+            started = clock()
             status = _submit_save(save_url)
+            elapsed = clock() - started
             statuses[status] += 1
             if status == 200:
                 new_history[url] = datetime.now(UTC)
@@ -197,65 +223,32 @@ def _run_plan(
                     history[url] = new_history[url]
                     save_history(history_path, history)
                 print(f"[wayback-save] OK  {url}")
+                fast_streak = 0
             else:
                 print(
                     f"::warning::wayback-save: {url} returned status {status} "
                     "(will retry on next scheduled run)"
                 )
+                fast_streak = fast_streak + 1 if elapsed < FAST_FAILURE_SECONDS else 0
+                if fast_streak >= MAX_CONSECUTIVE_FAST_FAILURES:
+                    print(early_stop_warning(len(plan) - i - 1, len(plan)))
+                    break
+                if fast_streak and i < len(plan) - 1:
+                    sleep(backoff_seconds(fast_streak))
     finally:
         print(_format_summary(sum(statuses.values()), statuses[200], statuses))
     return new_history
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--sitemap",
-        # H1: NOT Path — argparse + Path collapses https:// to https:/.
-        type=str,
-        default=str(DEFAULT_SITEMAP),
-        help="Path or URL to sitemap-index.xml (default: web/dist/sitemap-index.xml)",
+    return build_parser(
+        __doc__,
+        sitemap=str(DEFAULT_SITEMAP),
+        history=DEFAULT_HISTORY,
+        delay=DEFAULT_DELAY_SECONDS,
+        window_hours=DEFAULT_WINDOW_HOURS,
+        max_urls=DEFAULT_MAX_URLS,
     )
-    parser.add_argument(
-        "--url",
-        action="append",
-        help="Explicit URL to save (repeatable); overrides --sitemap",
-    )
-    parser.add_argument(
-        "--history",
-        type=Path,
-        default=DEFAULT_HISTORY,
-        help="Path to wayback history JSON (default: data/wayback-history.json)",
-    )
-    parser.add_argument(
-        "--window-hours",
-        type=int,
-        default=DEFAULT_WINDOW_HOURS,
-        help="Skip URLs saved within this many hours (default: 24)",
-    )
-    parser.add_argument(
-        "--delay-seconds",
-        type=float,
-        default=DEFAULT_DELAY_SECONDS,
-        help="Sleep between save calls (default: 2.0)",
-    )
-    parser.add_argument(
-        "--max-urls",
-        type=int,
-        default=DEFAULT_MAX_URLS,
-        help="Cap on plan length post-freshness (default: 1000)",
-    )
-    parser.add_argument(
-        "--skip-origin-check",
-        action="store_true",
-        help="Skip the origin HEAD probe (save even 404 origins)",
-    )
-    parser.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Print the save plan without submitting",
-    )
-    return parser
 
 
 def _main_with_args(args: argparse.Namespace) -> int:
