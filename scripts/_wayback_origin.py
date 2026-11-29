@@ -12,6 +12,10 @@ class SitemapRefusedError(OSError):
     """A sitemap read was refused by one of our own checks (not a network fault)."""
 
 
+class EmptySitemapError(SitemapRefusedError):
+    """A sitemap body parsed to zero entries (an HTML page, or an empty urlset)."""
+
+
 class OffOriginRedirectError(SitemapRefusedError):
     """A sitemap fetch ended on a different origin than it was asked for."""
 
@@ -52,3 +56,12 @@ def _origin_of(sitemap_arg: str) -> str | None:
     if parts.scheme.lower() not in ("http", "https") or not parts.netloc:
         return None
     return f"{parts.scheme}://{parts.netloc}/".lower()
+
+
+def check_retry_constants(attempts: int, waits: tuple[int, ...]) -> None:
+    """Fail loudly when there is not exactly one wait between attempts."""
+    if len(waits) != attempts - 1:
+        raise ValueError(
+            f"ROOT_RETRY_WAITS must have ROOT_FETCH_ATTEMPTS - 1 = {attempts - 1} "
+            f"entries, got {len(waits)}"
+        )

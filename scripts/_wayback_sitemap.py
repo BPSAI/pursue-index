@@ -15,12 +15,14 @@ from _wayback_annotations import escape_command as esc
 from _wayback_helpers import parse_sitemap_urls
 from _wayback_origin import (
     MAX_SITEMAP_BYTES,
+    EmptySitemapError,
     OffOriginRedirectError,
     OriginGuardRedirectHandler,
     SitemapRefusedError,
     SitemapTooLargeError,
     _origin_of,
     _same_origin,
+    check_retry_constants,
 )
 
 # Cloudflare's Bot Management blocks the default ``Python-urllib/3.x``
@@ -42,15 +44,6 @@ USER_AGENT = (
 ROOT_FETCH_ATTEMPTS = 3
 ROOT_RETRY_WAITS = (30, 90)
 EMPTY_REASON = "empty or not a sitemap"
-
-
-def check_retry_constants(attempts: int, waits: tuple[int, ...]) -> None:
-    """Fail loudly when there is not exactly one wait between attempts."""
-    if len(waits) != attempts - 1:
-        raise ValueError(
-            f"ROOT_RETRY_WAITS must have ROOT_FETCH_ATTEMPTS - 1 = {attempts - 1} "
-            f"entries, got {len(waits)}"
-        )
 
 
 check_retry_constants(ROOT_FETCH_ATTEMPTS, ROOT_RETRY_WAITS)
@@ -91,10 +84,6 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
     if len(raw) > MAX_SITEMAP_BYTES:
         raise SitemapTooLargeError
     return _decode(raw, "file")
-
-
-class EmptySitemapError(SitemapRefusedError):
-    """A sitemap body parsed to zero entries (an HTML page, or an empty urlset)."""
 
 
 def _is_transient(exc: OSError) -> bool:
