@@ -55,8 +55,6 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
-import json
-import sys
 import time
 import urllib.error
 import urllib.request
@@ -64,14 +62,22 @@ from collections import Counter
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from _wayback_helpers import (  # noqa: E402  (local module)
+from _wayback_helpers import (
     apply_max_urls_cap,
-    build_save_url,
     build_plan,
-    is_fresh,
-    parse_sitemap_urls,
+    build_save_url,
     should_skip_origin_status,
 )
+from _wayback_helpers import (
+    is_fresh as is_fresh,  # re-exported for callers/tests
+)
+from _wayback_helpers import (
+    parse_sitemap_urls as parse_sitemap_urls,  # re-exported
+)
+from _wayback_history import format_summary as _format_summary
+from _wayback_history import load_history as load_history  # re-exported
+from _wayback_history import save_history as save_history  # re-exported
+from _wayback_sitemap import USER_AGENT, _collect_urls
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_HISTORY = _REPO_ROOT / "data" / "wayback-history.json"
@@ -81,62 +87,6 @@ DEFAULT_WINDOW_HOURS = 24
 DEFAULT_MAX_URLS = 1000
 SAVE_TIMEOUT_SECONDS = 60
 ORIGIN_HEAD_TIMEOUT_SECONDS = 10
-
-# Cloudflare's Bot Management blocks the default ``Python-urllib/3.x``
-# User-Agent as a suspected scraper — even on our OWN site. The first
-# real-world run of this workflow (2026-05-17 commit 21886ca) failed
-# with ``HTTP Error 403: Forbidden`` on the sitemap fetch for exactly
-# this reason. Mozilla-style UA with our project identifier bypasses
-# the default block while still being honest about who's calling.
-USER_AGENT = (
-    "Mozilla/5.0 (compatible; pursueindex-wayback/1.0; "
-    "+https://pursueindex.com)"
-)
-
-
-# --- history persistence ---------------------------------------------
-
-
-def load_history(path: Path) -> dict[str, datetime]:
-    """Load the wayback save history. Returns ``{}`` if missing OR corrupt.
-
-    A crashed prior run could leave a half-written JSON file behind
-    (M1 makes that path atomic, but pre-existing corrupt files still
-    need to be tolerated). We emit a GH Actions ``::warning::`` so the
-    operator sees the recovery and exit 0 from an empty history.
-    """
-    if not path.exists():
-        return {}
-    try:
-        raw: dict[str, str] = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        print(
-            f"::warning::wayback-save: history file at {path} is unreadable "
-            f"({exc}); starting from an empty history"
-        )
-        return {}
-    out: dict[str, datetime] = {}
-    for url, iso in raw.items():
-        out[url] = datetime.fromisoformat(iso)
-    return out
-
-
-def save_history(path: Path, history: dict[str, datetime]) -> None:
-    """Persist the history as ISO-8601 strings.
-
-    Write-temp-then-rename so a partial write can't corrupt the
-    on-disk file. ``Path.replace`` is atomic on POSIX
-    (and on Windows since 3.3 via ``MoveFileExW(REPLACE_EXISTING)``).
-    """
-    path.parent.mkdir(parents=True, exist_ok=True)
-    serialized: dict[str, str] = {
-        url: ts.astimezone(UTC).isoformat() for url, ts in history.items()
-    }
-    body = json.dumps(serialized, indent=2, sort_keys=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(body, encoding="utf-8")
-    tmp.replace(path)
-
 
 # --- network ---------------------------------------------------------
 
@@ -176,64 +126,6 @@ def _head_origin_status(
         return 0
 
 
-def _read_sitemap_text(sitemap_arg: str) -> str:
-    """Read a sitemap from either a local path or an https URL.
-
-    Sets ``USER_AGENT`` on the HTTPS branch because Cloudflare Bot
-    Management blocks the default ``Python-urllib/3.x`` UA — even
-    on our own pursueindex.com. Discovered 2026-05-17 when the first
-    real wayback workflow run got 403'd on its own sitemap fetch.
-    """
-    if sitemap_arg.startswith(("http://", "https://")):
-        req = urllib.request.Request(
-            sitemap_arg, headers={"User-Agent": USER_AGENT}
-        )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return resp.read().decode("utf-8")
-    return Path(sitemap_arg).read_text()
-
-
-def _expand_sitemap_index(
-    initial_urls: list[str], *, sitemap_origin: str | None
-) -> list[str]:
-    """Expand the top-level sitemap-index by following each child once.
-
-    Does NOT recurse — nested sub-indexes (rare; we don't emit any)
-    are passed through to Wayback as-is. For Astro's 2-level sitemap
-    this is correct behavior: the top-level is a sitemapindex whose
-    children are urlsets, and we fetch each child once.
-    """
-    expanded: list[str] = []
-    for url in initial_urls:
-        if url.endswith(".xml") and (
-            sitemap_origin is None or url.startswith(sitemap_origin)
-        ):
-            try:
-                xml = _read_sitemap_text(url)
-                expanded.extend(parse_sitemap_urls(xml))
-            except (urllib.error.URLError, OSError) as exc:
-                print(f"[wayback-save] WARN failed to expand {url}: {exc}")
-        else:
-            expanded.append(url)
-    return expanded
-
-
-def _collect_urls(args: argparse.Namespace) -> list[str]:
-    """Resolve the source URL list from CLI args.
-
-    ``args.sitemap`` is typed as ``str`` at the argparse layer —
-    typing it as Path silently collapses ``https://``
-    to ``https:/`` because ``pathlib.Path`` normalizes consecutive
-    slashes. The str type keeps the URL form intact so the http branch
-    of ``_read_sitemap_text`` activates.
-    """
-    if args.url:
-        return list(args.url)
-    sitemap_text = _read_sitemap_text(args.sitemap)
-    initial = parse_sitemap_urls(sitemap_text)
-    return _expand_sitemap_index(initial, sitemap_origin=None)
-
-
 def _filter_dead_origins(
     plan: list[str], *, skip_origin_check: bool
 ) -> list[str]:
@@ -265,21 +157,6 @@ def _filter_dead_origins(
             continue
         keep.append(url)
     return keep
-
-
-def _format_summary(attempted: int, accepted: int, statuses: Counter[int]) -> str:
-    """One-line run totals: attempted, accepted, status 0, other (per code)."""
-    zero = statuses.get(0, 0)
-    other = {c: n for c, n in statuses.items() if c not in (0, 200)}
-    other_total = sum(other.values())
-    detail = ""
-    if other:
-        parts = ", ".join(f"{c}: {n}" for c, n in sorted(other.items()))
-        detail = f" ({parts})"
-    return (
-        f"[wayback-save] summary: {attempted} attempted; {accepted} accepted; "
-        f"{zero} status 0 (network error/timeout); {other_total} other{detail}"
-    )
 
 
 def _run_plan(
