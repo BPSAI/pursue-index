@@ -239,3 +239,24 @@ def test_patching_the_read_budget_changes_the_behaviour(capsys) -> None:
         got = _collect(opener)
     assert got.dropped == 0
     assert got.urls == ["https://pursueindex.com/a"]
+
+
+# --- full --sitemap-origin validation --------------------------------------
+
+
+@pytest.mark.parametrize(
+    "origin", ["https://", "https:///x", "https:pursueindex.com", "https://:443/"]
+)
+def test_malformed_https_sitemap_origin_is_an_argument_error(origin: str, capsys) -> None:
+    try:
+        _parser().parse_args(["--sitemap-origin", origin])
+        code = None
+    except SystemExit as err:
+        code = err.code
+    assert code == 2
+    assert "https" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("origin", ["https://pursueindex.com/", "HTTPS://PursueIndex.com"])
+def test_well_formed_sitemap_origin_is_kept(origin: str) -> None:
+    assert _parser().parse_args(["--sitemap-origin", origin]).sitemap_origin == origin
