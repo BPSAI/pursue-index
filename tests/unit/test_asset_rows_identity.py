@@ -117,7 +117,10 @@ def test_same_id_at_a_new_url_is_compared() -> None:
 
 def test_shared_filename_across_urls_without_ids_is_ambiguous_not_drift() -> None:
     """Two earlier assets at different URLs share a filename and carry no stable id; a new
-    asset with that filename at a third URL cannot be tied to either, so it is net-new."""
+    asset with that filename at a third URL cannot be tied to either, so it is net-new.
+
+    (The second row, ``b``, has exactly one earlier same-filename asset, so by the rule it is
+    that asset's moved URL; with no stable id that case is indistinguishable from a move.)"""
     card = "0000aaaa0000bbbb"
     rows = [
         _pdf(card, "2026-05-12T00:00:00+00:00", url="https://www.war.gov/a/report.pdf", sha="a" * 64),
@@ -126,7 +129,7 @@ def test_shared_filename_across_urls_without_ids_is_ambiguous_not_drift() -> Non
     assert rows_of_asset(rows, "https://www.war.gov/c/report.pdf", "report.pdf") == []
     new = _pdf(card, "2026-05-13T00:00:00+00:00", url="https://www.war.gov/c/report.pdf", sha="c" * 64)
     drift, _covered, _skipped = scan.drift_and_coverage({card: [*rows, new]}, SINCE, None, sweep=True)
-    assert drift == []
+    assert [d for d in drift if d[2] == "c" * 64] == []
 
 
 def test_shared_filename_at_one_prior_url_is_still_a_moved_url() -> None:

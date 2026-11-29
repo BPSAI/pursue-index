@@ -36,7 +36,9 @@ def rows_of_asset(
 
     1. the rows at the same ``asset_url``;
     2. else the rows with the same stable id (``dvids_video_id``; ``asset_id`` is the new
-       asset's), else with the same non-empty ``asset_filename``;
+       asset's), else with the same non-empty ``asset_filename`` when those rows are a single
+       prior asset (one URL); a filename shared by assets at several URLs is ambiguous, so
+       the asset is net-new;
     3. else, for a moved URL, the card's rows of the same file type, but only when that is
        unambiguous: rows whose id or filename differs from the new asset's (where both
        sides have one) are other assets and are dropped, and what is left must be a single
@@ -56,7 +58,8 @@ def rows_of_asset(
         same = [r for r in rows if str(r.get("asset_filename") or "") == name
                 and not (new_id and _id(r) and _id(r) != new_id)]
         if same:
-            return same
+            # A shared filename alone is not identity: only one prior asset (one URL) may match.
+            return same if len({str(r.get("asset_url")) for r in same}) == 1 else []
     kind = file_type(asset_filename, asset_url)
     if not kind:
         return []
