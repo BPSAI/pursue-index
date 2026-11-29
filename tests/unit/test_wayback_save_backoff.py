@@ -11,6 +11,7 @@ _SCRIPTS = Path(__file__).resolve().parent.parent.parent / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _wayback_backoff  # noqa: E402
 import wayback_save  # noqa: E402
 
 _DELAY = 0.5
@@ -61,7 +62,8 @@ def test_constants() -> None:
     assert wayback_save.FAST_FAILURE_SECONDS == 10
     assert wayback_save.BACKOFF_START_SECONDS == 30
     assert wayback_save.BACKOFF_MAX_SECONDS == 240
-    assert wayback_save.MAX_CONSECUTIVE_FAST_FAILURES == 5
+    assert _wayback_backoff.MAX_CONSECUTIVE_FAST_FAILURES == 5
+    assert _wayback_backoff.MAX_CONSECUTIVE_FAILURES == 5
 
 
 def test_backoff_schedule_exact(monkeypatch: pytest.MonkeyPatch) -> None:

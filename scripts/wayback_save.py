@@ -71,7 +71,6 @@ from _wayback_backoff import (
 )
 from _wayback_backoff import (
     FAST_FAILURE_SECONDS,
-    MAX_CONSECUTIVE_FAST_FAILURES as MAX_CONSECUTIVE_FAST_FAILURES,  # re-exported
     backoff_seconds,
     stop_warning,
 )
