@@ -223,7 +223,7 @@ def _run_plan(
                 if history is not None and history_path is not None:
                     history[url] = new_history[url]
                     save_history(history_path, history)
-                print(f"[wayback-save] OK  {url}")
+                print(f"[wayback-save] OK  {esc(url)}")
                 fast_streak = 0
                 fail_streak = 0
             else:
@@ -282,7 +282,7 @@ def _main_with_args(args: argparse.Namespace) -> int:
 
     if args.dry_run:
         for url in plan:
-            print(f"[wayback-save] PLAN {url}")
+            print(f"[wayback-save] PLAN {esc(url)}")
         return 0
     if not plan:
         return 0

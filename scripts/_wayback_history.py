@@ -7,6 +7,8 @@ from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
+from _wayback_annotations import escape_command as esc
+
 
 def load_history(path: Path) -> dict[str, datetime]:
     """Load the wayback save history. Returns ``{}`` if missing OR corrupt.
@@ -22,8 +24,8 @@ def load_history(path: Path) -> dict[str, datetime]:
         raw: dict[str, str] = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         print(
-            f"::warning::wayback-save: history file at {path} is unreadable "
-            f"({exc}); starting from an empty history"
+            f"::warning::wayback-save: history file at {esc(path)} is unreadable "
+            f"({esc(exc)}); starting from an empty history"
         )
         return {}
     out: dict[str, datetime] = {}
