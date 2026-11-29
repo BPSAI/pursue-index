@@ -28,7 +28,11 @@ USER_AGENT = (
 MAX_SITEMAP_BYTES = 10 * 1024 * 1024
 
 
-class OffOriginRedirectError(OSError):
+class SitemapRefusedError(OSError):
+    """A sitemap read was refused by one of our own checks (not a network fault)."""
+
+
+class OffOriginRedirectError(SitemapRefusedError):
     """A sitemap fetch ended on a different origin than it was asked for."""
 
     def __init__(self, final: str) -> None:
@@ -36,7 +40,7 @@ class OffOriginRedirectError(OSError):
         self.final = final
 
 
-class SitemapTooLargeError(OSError):
+class SitemapTooLargeError(SitemapRefusedError):
     """A sitemap response was larger than ``MAX_SITEMAP_BYTES``."""
 
     def __init__(self) -> None:
@@ -72,7 +76,7 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
     real wayback workflow run got 403'd on its own sitemap fetch.
     """
     if sitemap_arg.lower().startswith("http://"):
-        raise OSError("plain http sitemaps are refused; use https")
+        raise SitemapRefusedError("plain http sitemaps are refused; use https")
     if sitemap_arg.lower().startswith("https://"):
         req = urllib.request.Request(
             sitemap_arg, headers={"User-Agent": USER_AGENT}
@@ -87,7 +91,9 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
             try:
                 return raw.decode("utf-8")
             except UnicodeDecodeError as exc:
-                raise OSError(f"response is not valid UTF-8: {exc.reason}") from exc
+                raise SitemapRefusedError(
+                    f"response is not valid UTF-8: {exc.reason}"
+                ) from exc
     return Path(sitemap_arg).read_text()
 
 
@@ -229,6 +235,12 @@ def collect_or_exit(args: argparse.Namespace) -> Collected | int:
         return 1
     try:
         collected = _collect(args)
+    except SitemapRefusedError as exc:
+        print(
+            "::error::wayback-save: refused to read the sitemap "
+            f"{esc(args.sitemap)}: {esc(exc)}"
+        )
+        return 1
     except OSError as exc:
         print(f"[wayback-save] could not read sitemap: {esc(exc)}")
         return 0
