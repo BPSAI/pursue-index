@@ -187,3 +187,30 @@ def test_read_inside_the_budget_succeeds() -> None:
     with patch.object(_wayback_sitemap, "_monotonic", clock, create=True):
         got = _collect(opener)
     assert got.urls == ["https://pursueindex.com/a"]
+
+
+# --- aggregate child-expansion budget -------------------------------------
+
+
+def test_child_expansion_budget_refuses_the_remaining_children(capsys) -> None:
+    clock = _Clock()
+    kids = [f"https://pursueindex.com/sitemap-{i}.xml" for i in range(3)]
+    asked: list[str] = []
+
+    def opener(req, timeout=30):
+        asked.append(req.full_url)
+        if req.full_url == _ROOT:
+            return _Resp(_index(*kids).encode(), _ROOT)
+        clock.now += 400.0
+        return _Resp(_LEAF.encode(), req.full_url)
+
+    with patch.object(_wayback_sitemap, "_monotonic", clock, create=True):
+        got = _collect(opener)
+    assert asked == [_ROOT, kids[0], kids[1]]
+    assert got.dropped == 1
+    assert _wayback_sitemap.all_dropped_error(got) is None
+    assert _wayback_sitemap.CHILD_EXPANSION_BUDGET_SECONDS == 600
+    assert (
+        f"skipped child sitemap {kids[2]}: over the child-expansion time budget (600 s)"
+        in capsys.readouterr().out
+    )
