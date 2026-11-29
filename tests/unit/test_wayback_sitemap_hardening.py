@@ -248,17 +248,15 @@ def _redirect(handler, target: str):
     return handler.redirect_request(req, None, 302, "Found", {}, target)
 
 
-def test_redirect_handler_refuses_off_origin_target_before_a_request() -> None:
+@pytest.mark.parametrize(
+    "target",
+    ["https://evil.example/x.xml", "http://pursueindex.com/x.xml"],
+)
+def test_redirect_handler_refuses_off_origin_target_before_a_request(target) -> None:
     handler = _wayback_sitemap.OriginGuardRedirectHandler("https://pursueindex.com/")
     with pytest.raises(_wayback_sitemap.OffOriginRedirectError) as err:
-        _redirect(handler, "https://evil.example/x.xml")
-    assert err.value.final == "https://evil.example/x.xml"
-
-
-def test_redirect_handler_refuses_downgrade_to_http() -> None:
-    handler = _wayback_sitemap.OriginGuardRedirectHandler("https://pursueindex.com/")
-    with pytest.raises(_wayback_sitemap.OffOriginRedirectError):
-        _redirect(handler, "http://pursueindex.com/x.xml")
+        _redirect(handler, target)
+    assert err.value.final == target
 
 
 def test_redirect_handler_follows_same_origin_target() -> None:
@@ -327,8 +325,5 @@ def test_upper_case_https_scheme_is_fetched() -> None:
     got = _collect(url, _opener({url: (_LEAF, url)}, asked))
     assert asked == [url]
     assert got.urls == ["https://pursueindex.com/a"]
-
-
-def test_origin_of_ignores_scheme_case() -> None:
-    assert _wayback_sitemap._origin_of("HTTPS://PursueIndex.com/x") == "https://pursueindex.com/"
-    assert _wayback_sitemap._same_origin("HTTPS://pursueindex.com/a", "https://pursueindex.com/")
+    assert _wayback_sitemap._origin_of(url) == "https://pursueindex.com/"
+    assert _wayback_sitemap._same_origin("HTTPS://pursueindex.com/a", got.origin)

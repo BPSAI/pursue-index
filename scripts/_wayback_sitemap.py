@@ -49,7 +49,7 @@ class OriginGuardRedirectHandler(urllib.request.HTTPRedirectHandler):
     def __init__(self, origin: str) -> None:
         self.origin = origin
 
-    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
         target = urllib.parse.urljoin(req.full_url, newurl)
         if not _same_origin(target, self.origin):
             raise OffOriginRedirectError(target)
