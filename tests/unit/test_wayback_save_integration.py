@@ -274,8 +274,8 @@ def test_skip_origin_check_flag_bypasses_head(tmp_path: Path) -> None:
 # --- main() smoke paths ----------------------------------------------
 
 
-def test_main_with_args_no_urls_exits_zero(tmp_path: Path) -> None:
-    """main() with an empty sitemap exits 0 (no-op branch)."""
+def test_main_with_args_zero_entry_sitemap_exits_one(tmp_path: Path) -> None:
+    """A well-formed sitemap with zero entries is refused (exit 1), not a no-op."""
     history_path = tmp_path / "wayback-history.json"
     history_path.write_text("{}", encoding="utf-8")
     empty_sitemap = tmp_path / "sitemap.xml"
@@ -294,7 +294,7 @@ def test_main_with_args_no_urls_exits_zero(tmp_path: Path) -> None:
             "--skip-origin-check",
         ]
     )
-    assert wayback_save._main_with_args(args) == 0
+    assert wayback_save._main_with_args(args) == 1
 
 
 def test_main_with_args_no_plan_exits_zero(tmp_path: Path) -> None:

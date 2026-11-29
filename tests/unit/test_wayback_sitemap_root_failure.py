@@ -95,7 +95,7 @@ _CASES = {
     "http-503": (_ROOT, _http_error(503), True),
     "http-404": (_ROOT, _http_error(404), False),
     "incomplete-read": (_ROOT, http.client.IncompleteRead(b"x"), False),
-    "parse-error": (_ROOT, b"<broken/>", False),
+    "backstop-parser-raises": (_ROOT, b"<broken/>", False),
     "off-origin-redirect": (_ROOT, (b"<urlset/>", _EVIL), False),
     "oversize": (_ROOT, _BIG, False),
     "non-utf8": (_ROOT, b"\xff\xfe<urlset/>", False),
@@ -127,8 +127,7 @@ def test_missing_local_file_fails_the_run_without_retry(tmp_path, sleeps, capsys
 
 @pytest.mark.parametrize("fails", [1, 2])
 def test_transient_error_that_clears_still_reads_the_root(fails, sleeps, capsys) -> None:
-    index = f"<sitemapindex {_NS}></sitemapindex>".encode()
-    opener = _Script(*[TimeoutError("timed out")] * fails, index)
+    opener = _Script(*[TimeoutError("timed out")] * fails, _LEAF.encode())
     assert _main(_ROOT, opener) == 0
     assert opener.calls == fails + 1
     assert sleeps == [30, 90][:fails]

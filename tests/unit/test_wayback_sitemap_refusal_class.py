@@ -30,7 +30,7 @@ REASONS = [
     "off-origin-redirect",
     "oversize",
     "non-utf8",
-    "xml-parse-error",
+    "backstop-parser-raises",
     "url-error",
     "timeout",
     "local-decode-error",
@@ -100,7 +100,7 @@ def _world(reason: str, tmp_path: Path, n: int = 1):
             return _Resp(_BIG, url)
         if reason == "non-utf8":
             return _Resp(b"\xff\xfe<urlset/>", url)
-        if reason == "xml-parse-error":
+        if reason == "backstop-parser-raises":
             return _Resp(b"<broken/>", url)
         if reason == "url-error":
             raise urllib.error.URLError("no route")
@@ -168,7 +168,7 @@ def _serving(body: bytes):
     return fake
 
 
-def test_root_xml_parse_error_exits_one(capsys) -> None:
+def test_backstop_root_parser_raising_exits_one(capsys) -> None:
     parse = _raise_on_broken(_wayback_sitemap.parse_sitemap_urls)
     with (
         patch.object(_wayback_sitemap, "_open", _serving(b"<broken/>")),

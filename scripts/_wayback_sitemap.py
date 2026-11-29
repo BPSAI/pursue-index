@@ -36,11 +36,24 @@ USER_AGENT = (
     "+https://pursueindex.com)"
 )
 
-# The root sitemap is fetched up to ROOT_FETCH_ATTEMPTS times; only transient
-# network errors are retried, waiting ROOT_RETRY_WAITS[k] seconds after
-# failed attempt k. ``_sleep`` is a hook so tests never wait.
+# The root sitemap is fetched up to ROOT_FETCH_ATTEMPTS times; transient
+# network errors and zero-entry bodies are retried, waiting ROOT_RETRY_WAITS[k]
+# seconds after failed attempt k. ``_sleep`` is a hook so tests never wait.
 ROOT_FETCH_ATTEMPTS = 3
 ROOT_RETRY_WAITS = (30, 90)
+EMPTY_REASON = "empty or not a sitemap"
+
+
+def check_retry_constants(attempts: int, waits: tuple[int, ...]) -> None:
+    """Fail loudly when there is not exactly one wait between attempts."""
+    if len(waits) != attempts - 1:
+        raise ValueError(
+            f"ROOT_RETRY_WAITS must have ROOT_FETCH_ATTEMPTS - 1 = {attempts - 1} "
+            f"entries, got {len(waits)}"
+        )
+
+
+check_retry_constants(ROOT_FETCH_ATTEMPTS, ROOT_RETRY_WAITS)
 _sleep = time.sleep
 
 
@@ -80,8 +93,18 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
     return _decode(raw, "file")
 
 
+class EmptySitemapError(SitemapRefusedError):
+    """A sitemap body parsed to zero entries (an HTML page, or an empty urlset)."""
+
+
 def _is_transient(exc: OSError) -> bool:
-    """Whether retrying could change the outcome of this failed root read."""
+    """Whether retrying could change the outcome of this failed root read.
+
+    Refusals are never retried, with one exception: a zero-entry body, since
+    a challenge or maintenance page can be transient.
+    """
+    if isinstance(exc, EmptySitemapError):
+        return True
     if isinstance(exc, SitemapRefusedError):
         return False
     if isinstance(exc, urllib.error.HTTPError):
@@ -89,13 +112,23 @@ def _is_transient(exc: OSError) -> bool:
     return isinstance(exc, urllib.error.URLError | TimeoutError | ConnectionError)
 
 
-def _read_root_text(sitemap_arg: str) -> str:
-    """Read the root sitemap, retrying transient errors a bounded number of times."""
+def _read_root_urls(sitemap_arg: str) -> list[str]:
+    """Read and parse the root sitemap, retrying transient failures a bounded number of times.
+
+    Retried: transient network errors and a zero-entry body (the one refusal
+    that is retried, and only for a remote root: a local file cannot change
+    between attempts). Every other refusal fails on the first attempt.
+    """
+    remote = sitemap_arg.lower().startswith("https://")
     for attempt in range(ROOT_FETCH_ATTEMPTS):
         try:
-            return _read_sitemap_text(sitemap_arg)
+            return _parse_or_refuse(_read_sitemap_text(sitemap_arg))
         except OSError as exc:
-            if attempt == ROOT_FETCH_ATTEMPTS - 1 or not _is_transient(exc):
+            if (
+                attempt == ROOT_FETCH_ATTEMPTS - 1
+                or not _is_transient(exc)
+                or (isinstance(exc, EmptySitemapError) and not remote)
+            ):
                 raise
             wait = ROOT_RETRY_WAITS[attempt]
             print(
@@ -115,11 +148,18 @@ def _decode(raw: bytes, what: str) -> str:
 
 
 def _parse_or_refuse(xml: str) -> list[str]:
-    """Parse sitemap XML; whatever the parser raises is a refusal."""
+    """Parse sitemap XML; a parser failure or zero entries is a refusal.
+
+    The parser is a lenient regex that cannot raise, so an HTML page parses
+    to ``[]``; the exception branch is only a backstop.
+    """
     try:
-        return parse_sitemap_urls(xml)
+        urls = parse_sitemap_urls(xml)
     except Exception as exc:  # noqa: BLE001 - any parser failure is a refusal
         raise SitemapRefusedError(f"not valid sitemap XML: {exc}") from exc
+    if not urls:
+        raise EmptySitemapError(EMPTY_REASON)
+    return urls
 
 
 class Expansion(NamedTuple):
@@ -198,7 +238,7 @@ def _collect(args: argparse.Namespace) -> Collected:
     """Resolve the source URL list and report refused children."""
     if args.url:
         return Collected(list(args.url), 0, 0, None)
-    initial = _parse_or_refuse(_read_root_text(args.sitemap))
+    initial = _read_root_urls(args.sitemap)
     origin = _effective_origin(args)
     got = _expand_sitemap_index(initial, sitemap_origin=origin)
     children = sum(1 for u in initial if u.endswith(".xml"))
