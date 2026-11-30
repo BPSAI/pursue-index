@@ -71,6 +71,31 @@ describe("buildByteHistory — pure transform", () => {
     assert.ok(typeof entry.is_current === "boolean");
   });
 
+  test("same-hash rows for a card collapse: a repeated sha is not a change", () => {
+    const h = "d".repeat(64);
+    const rows = [
+      { card_id: "dup", byte_sha256: h, byte_size: 10, fetched_at: "2026-05-12T00:00:00Z", archive_key: "archive/d.pdf", asset_filename: "d.pdf" },
+      { card_id: "dup", byte_sha256: h, byte_size: 10, fetched_at: "2026-11-22T00:57:29Z", archive_key: "archive/d.pdf", asset_filename: "d.pdf" },
+      { card_id: "dup", byte_sha256: h, byte_size: 10, fetched_at: "2026-11-22T01:00:23Z", archive_key: "archive/d.pdf", asset_filename: "d.pdf" },
+    ];
+    assert.equal(buildByteHistory(rows).dup, undefined);
+  });
+
+  test("a repeated sha keeps its earliest fetch and the card keeps its distinct versions", () => {
+    const a = "e".repeat(64), b = "f".repeat(64);
+    const rows = [
+      { card_id: "m", byte_sha256: a, byte_size: 1, fetched_at: "2026-05-12T00:00:00Z", archive_key: "archive/e.pdf", asset_filename: "m.pdf" },
+      { card_id: "m", byte_sha256: b, byte_size: 2, fetched_at: "2026-06-01T00:00:00Z", archive_key: "archive/f.pdf", asset_filename: "m.pdf" },
+      { card_id: "m", byte_sha256: a, byte_size: 1, fetched_at: "2026-11-22T01:00:00Z", archive_key: "archive/e.pdf", asset_filename: "m.pdf" },
+    ];
+    const out = buildByteHistory(rows).m;
+    assert.equal(out.length, 2);
+    assert.deepEqual(out.map((e) => [e.byte_sha256, e.fetched_at]), [
+      [b, "2026-06-01T00:00:00Z"],
+      [a, "2026-05-12T00:00:00Z"],
+    ]);
+  });
+
   test("empty input → empty map", () => {
     assert.deepEqual(buildByteHistory([]), {});
   });
