@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"))
 
 import _wayback_annotations
-import _wayback_http
+import _wayback_identity
 import _wayback_origin
 import _wayback_read
 import _wayback_sitemap
@@ -18,7 +18,7 @@ import wayback_save
 
 
 def test_user_agent_is_owned_by_the_network_layer() -> None:
-    assert _wayback_http.USER_AGENT.startswith("Mozilla/5.0")
+    assert _wayback_identity.USER_AGENT.startswith("Mozilla/5.0")
     assert "USER_AGENT =" not in inspect.getsource(_wayback_sitemap)
     assert "USER_AGENT =" not in inspect.getsource(wayback_save)
 
@@ -67,7 +67,7 @@ def test_site_origin_is_owned_with_the_request_identity() -> None:
     the fetch module for one string."""
     import _wayback_cli
 
-    assert getattr(_wayback_http, "SITE_ORIGIN", None) == "https://pursueindex.com/"
+    assert getattr(_wayback_identity, "SITE_ORIGIN", None) == "https://pursueindex.com/"
     assert "SITE_ORIGIN =" not in inspect.getsource(_wayback_sitemap)
     assert "from _wayback_sitemap" not in inspect.getsource(_wayback_cli)
 

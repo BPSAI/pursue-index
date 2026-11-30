@@ -86,7 +86,7 @@ from _wayback_helpers import (
 )
 from _wayback_history import format_summary as _format_summary
 from _wayback_history import load_history, save_history
-from _wayback_http import USER_AGENT
+from _wayback_identity import USER_AGENT
 from _wayback_sitemap import collect_or_exit
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent

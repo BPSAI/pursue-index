@@ -22,7 +22,7 @@ from typing import NamedTuple
 
 from _wayback_annotations import escape_command as esc
 from _wayback_helpers import parse_sitemap_urls
-from _wayback_http import SITE_ORIGIN, USER_AGENT
+from _wayback_identity import SITE_ORIGIN, USER_AGENT
 from _wayback_origin import (
     MAX_SITEMAP_BYTES,
     EmptySitemapError,
