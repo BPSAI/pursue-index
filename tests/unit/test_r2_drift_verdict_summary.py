@@ -71,3 +71,12 @@ def test_a_bundle_removed_between_check_and_read_yields_no_verdicts(tmp_path, mo
 
     monkeypatch.setattr(Path, "read_text", gone)
     assert _r2_verdict_bundle.load_verdicts(path) == {}
+
+
+def test_notice_escapes_bundle_values_so_no_command_is_injected(capsys):
+    hostile = _v(A, verdict="altered\n::error::injected", category="x%y\r")
+    _run([(A, OLD, NEW)], [hostile])
+    out = capsys.readouterr().out
+    assert not any(line.startswith("::error::") for line in out.splitlines())
+    notice = next(line for line in out.splitlines() if line.startswith("::notice::"))
+    assert "altered%0A::error::injected" in notice and "x%25y%0D" in notice
