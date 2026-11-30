@@ -58,3 +58,16 @@ def test_all_false_positive_emits_no_notice(capsys):
 def test_no_summary_without_fail_on_drift(capsys):
     assert _run([(A, OLD, NEW)], [_v(A)], fail_on_drift=False) == 0
     assert "accepted by /altered verdict pair" not in capsys.readouterr().out
+
+
+def test_a_bundle_removed_between_check_and_read_yields_no_verdicts(tmp_path, monkeypatch):
+    import _r2_verdict_bundle
+
+    path = tmp_path / "verdict-bundle.json"
+    path.write_text("{}")
+
+    def gone(self, *a, **k):
+        raise FileNotFoundError(str(self))
+
+    monkeypatch.setattr(Path, "read_text", gone)
+    assert _r2_verdict_bundle.load_verdicts(path) == {}
