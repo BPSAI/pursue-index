@@ -239,6 +239,7 @@ class Collected(NamedTuple):
     children: int
     origin: str | None
     dropped_pages: int = 0
+    deferred_error: str | None = None
 
 
 def _effective_origin(sitemap: str, sitemap_origin: str | None) -> str | None:
@@ -265,22 +266,32 @@ def _collect(
     return Collected(pages, got.dropped, children, origin, dropped_pages)
 
 
-def all_dropped_error(collected: Collected) -> str | None:
-    """``::error::`` line when refused children left nothing to save."""
+def _refused_head(collected: Collected) -> str | None:
+    """``::error::`` head when every child sitemap was refused, else ``None``."""
     if not collected.dropped or not (
         collected.dropped == collected.children or not collected.urls
     ):
         return None
-    head = (
+    return (
         "::error::wayback-save: every child sitemap was refused "
         f"({collected.dropped} refused; origin {esc(collected.origin)})"
     )
-    if not collected.urls:
-        return f"{head}; nothing to save"
-    return (
-        f"{head}; {len(collected.urls)} page URL(s) passed through but the "
-        "run fails because no child sitemap was read"
-    )
+
+
+def all_dropped_error(collected: Collected) -> str | None:
+    """``::error::`` line when refused children left nothing to save.
+
+    ``None`` when direct page URLs survived the refusals: that mixed case is
+    deferred (see ``defer_all_dropped``) so they are saved first.
+    """
+    head = _refused_head(collected)
+    return f"{head}; nothing to save" if head and not collected.urls else None
+
+
+def defer_all_dropped(collected: Collected) -> Collected:
+    """Carry the mixed-case failure on ``collected`` so the page URLs get saved."""
+    head = _refused_head(collected)
+    return collected._replace(deferred_error=head) if head and collected.urls else collected
 
 
 def insecure_sitemap_error(sitemap: str, urls: list[str] | None) -> str | None:
@@ -298,6 +309,9 @@ def collect_or_exit(
 ) -> Collected | int:
     """Collect URLs, or return 1 when the root sitemap or every child went unread.
 
+    When every child was refused but page URLs remain, ``deferred_error`` is
+    set instead so the caller saves them first and fails afterwards.
+
     ``sitemap`` is a ``str`` (never a ``Path``): ``pathlib`` collapses
     ``https://`` to ``https:/``, which would stop the https branch of
     ``_read_sitemap_text`` from activating.
@@ -314,6 +328,7 @@ def collect_or_exit(
             f"{esc(sitemap)}: {esc(exc)}"
         )
         return 1
+    collected = defer_all_dropped(collected)
     failure = all_dropped_error(collected) or all_pages_off_origin_error(
         collected.dropped_pages, len(collected.urls), collected.origin
     )

@@ -53,7 +53,9 @@ Exit codes:
        the size cap, not UTF-8, not valid XML); ``::error::`` line printed
   1  — every child sitemap was refused (off-origin, oversize, not UTF-8, bad
        XML, unreadable), or the URL list is empty only because of refusals
-       (``::error::`` line printed)
+       (``::error::`` line printed); when direct page URLs passed the origin
+       check they are saved first and history is written, then the run exits
+       1 and the ``::error::`` line (printed last) names how many were saved
   1  — every page URL in the sitemap was off its origin, so all were dropped
        before any request (``::error::`` line printed); explicit ``--url``
        arguments are never origin-filtered
@@ -87,7 +89,7 @@ from _wayback_helpers import (
 from _wayback_history import format_summary as _format_summary
 from _wayback_history import load_history, save_history
 from _wayback_identity import USER_AGENT
-from _wayback_sitemap import collect_or_exit
+from _wayback_sitemap import Collected, collect_or_exit
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_HISTORY = _REPO_ROOT / "data" / "wayback-history.json"
@@ -254,6 +256,12 @@ def _build_parser() -> argparse.ArgumentParser:
     )
 
 
+def deferred_failure_line(head: str, count: int, *, dry_run: bool) -> str:
+    """Final ``::error::`` line for a deferred failure, naming the saved count."""
+    tail = "would have been saved" if dry_run else "were still saved before failing the run"
+    return f"{head}; {count} page URL(s) {tail}"
+
+
 def _main_with_args(args: argparse.Namespace) -> int:
     """Entry point taking parsed args — exposed for integration tests."""
     # The one place the Namespace is unpacked for collection; ``sitemap_origin``
@@ -263,10 +271,20 @@ def _main_with_args(args: argparse.Namespace) -> int:
     )
     if isinstance(collected, int):
         return collected
+    rc, count = _run_collected(args, collected)
+    head = collected.deferred_error
+    if head is None:
+        return rc
+    print(deferred_failure_line(head, count, dry_run=args.dry_run))
+    return 1
+
+
+def _run_collected(args: argparse.Namespace, collected: Collected) -> tuple[int, int]:
+    """Plan and save; return the exit code and the saved (or planned) count."""
     urls = collected.urls
     if not urls:
         print("[wayback-save] no URLs to consider; exit 0")
-        return 0
+        return 0, 0
 
     history = load_history(args.history)
     now = datetime.now(UTC)
@@ -289,14 +307,14 @@ def _main_with_args(args: argparse.Namespace) -> int:
     if args.dry_run:
         for url in plan:
             print(f"[wayback-save] PLAN {esc(url)}")
-        return 0
+        return 0, len(plan)
     if not plan:
-        return 0
+        return 0, 0
 
     plan = _filter_dead_origins(plan, skip_origin_check=args.skip_origin_check)
     if not plan:
         save_history(args.history, history)
-        return 0
+        return 0, 0
 
     new_history = _run_plan(
         plan,
@@ -306,7 +324,7 @@ def _main_with_args(args: argparse.Namespace) -> int:
     )
     history.update(new_history)
     save_history(args.history, history)
-    return 0
+    return 0, len(new_history)
 
 
 def main() -> int:
