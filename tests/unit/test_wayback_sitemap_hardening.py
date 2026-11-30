@@ -103,16 +103,16 @@ def test_oversized_child_is_a_failed_fetch(capsys) -> None:
 # --- row 3: all-dropped wording ---------------------------------------
 
 
-def test_all_dropped_with_page_urls_names_the_pass_through() -> None:
+def test_all_dropped_with_page_urls_defers_the_failure() -> None:
     collected = _wayback_sitemap.Collected(
         ["https://pursueindex.com/a", "https://pursueindex.com/b"],
         2, 2, "https://pursueindex.com/",
     )
-    msg = _wayback_sitemap.all_dropped_error(collected)
-    assert msg == (
+    assert _wayback_sitemap.all_dropped_error(collected) is None
+    deferred = _wayback_sitemap.defer_all_dropped(collected)
+    assert deferred.deferred_error == (
         "::error::wayback-save: every child sitemap was refused "
-        "(2 refused; origin https://pursueindex.com/); 2 page URL(s) "
-        "passed through but the run fails because no child sitemap was read"
+        "(2 refused; origin https://pursueindex.com/)"
     )
 
 
