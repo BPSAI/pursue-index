@@ -1,13 +1,51 @@
-"""Operator verdicts the byte-drift gate reads (interface only; behaviour follows)."""
+"""Operator verdicts the byte-drift gate reads (read only; the file is never written).
+
+``web/src/data/verdict-bundle.json`` holds, per card, the operator's verdict on one
+exact byte change (``pre_byte_sha256`` -> ``post_byte_sha256``). A drift pair is
+covered only when a verdict names that exact card and both hashes.
+"""
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
+from typing import Any
+
+SUPPORTED_SCHEMA_VERSION = 2
 
 
 class VerdictBundleError(Exception):
     """The verdict bundle is unreadable or of an unsupported schema."""
 
 
-def load_verdicts(path: Path) -> dict:
-    return {}
+def load_verdicts(path: Path) -> dict[tuple[str, str, str], dict[str, Any]]:
+    """Verdicts keyed ``(card_id, pre sha, post sha)``; a missing file yields none.
+
+    Anything malformed, or any schema version other than 2, raises ``VerdictBundleError``
+    so the gate fails closed instead of covering drift by accident."""
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError) as exc:
+        raise VerdictBundleError(f"verdict bundle {path} is unreadable: {exc}") from exc
+    if not isinstance(data, dict):
+        raise VerdictBundleError(f"verdict bundle {path} is not a JSON object")
+    version = data.get("bundle_schema_version")
+    if version != SUPPORTED_SCHEMA_VERSION or isinstance(version, bool):
+        raise VerdictBundleError(
+            f"verdict bundle {path} has bundle_schema_version {version!r}; "
+            f"only {SUPPORTED_SCHEMA_VERSION} is supported"
+        )
+    raw = data.get("verdicts")
+    if not isinstance(raw, dict):
+        raise VerdictBundleError(f"verdict bundle {path} has no 'verdicts' object")
+    out: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for card_id, v in raw.items():
+        if not isinstance(v, dict):
+            raise VerdictBundleError(f"verdict bundle {path}: verdict for {card_id} is not an object")
+        pre, post = v.get("pre_byte_sha256"), v.get("post_byte_sha256")
+        if not isinstance(pre, str) or not isinstance(post, str):
+            raise VerdictBundleError(f"verdict bundle {path}: verdict for {card_id} lacks its sha256 pair")
+        out[(card_id, pre, post)] = v
+    return out

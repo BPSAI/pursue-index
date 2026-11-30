@@ -16,6 +16,7 @@ if str(_SCRIPTS) not in sys.path:
 import _r2_run_state  # noqa: E402
 import _r2_verdict_bundle  # noqa: E402
 import r2_archive_assets as r2  # noqa: E402
+
 from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, sha  # noqa: E402
 
 CARD = "a" * 16
