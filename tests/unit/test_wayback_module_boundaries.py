@@ -60,3 +60,13 @@ def test_empty_sitemap_is_transient_but_other_refusals_are_not() -> None:
     assert not _wayback_sitemap._is_transient(_wayback_origin.SitemapRefusedError("x"))
     assert not _wayback_sitemap._is_transient(_wayback_origin.SitemapTooLargeError())
     assert _wayback_sitemap._is_transient(http.client.IncompleteRead(b""))
+
+
+def test_site_origin_is_owned_with_the_request_identity() -> None:
+    """The site's identity constants live together, so the CLI need not import
+    the fetch module for one string."""
+    import _wayback_cli
+
+    assert getattr(_wayback_http, "SITE_ORIGIN", None) == "https://pursueindex.com/"
+    assert "SITE_ORIGIN =" not in inspect.getsource(_wayback_sitemap)
+    assert "from _wayback_sitemap" not in inspect.getsource(_wayback_cli)
