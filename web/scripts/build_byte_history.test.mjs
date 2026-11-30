@@ -96,6 +96,23 @@ describe("buildByteHistory — pure transform", () => {
     ]);
   });
 
+  test("N same-sha rows yield no change; one real sha change among them yields exactly one", () => {
+    const a = "1".repeat(64), b = "2".repeat(64);
+    const row = (card, sha, at) => ({ card_id: card, byte_sha256: sha, byte_size: 1, fetched_at: at, archive_key: `archive/${sha.slice(0, 4)}.pdf`, asset_filename: "n.pdf" });
+    const same = ["2026-05-11", "2026-07-11", "2026-11-22", "2026-11-29"].map((d) => row("same", a, `${d}T00:00:00Z`));
+    const changed = [
+      row("changed", a, "2026-05-11T00:00:00Z"), row("changed", a, "2026-07-11T00:00:00Z"),
+      row("changed", b, "2026-09-24T00:00:00Z"), row("changed", b, "2026-11-22T00:00:00Z"), row("changed", b, "2026-11-29T00:00:00Z"),
+    ];
+    const out = buildByteHistory([...same, ...changed]);
+    assert.equal(out.same, undefined);
+    assert.equal(out.changed.length, 2, "two versions = one change");
+    assert.deepEqual(out.changed.map((e) => [e.byte_sha256, e.fetched_at, e.is_current]), [
+      [b, "2026-09-24T00:00:00Z", true],
+      [a, "2026-05-11T00:00:00Z", false],
+    ]);
+  });
+
   test("empty input → empty map", () => {
     assert.deepEqual(buildByteHistory([]), {});
   });

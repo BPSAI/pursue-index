@@ -281,6 +281,11 @@ def _process_card(
         state.note_growth(card.card_id, last_known_size(rows), size, byte_cap(rows))
         state.note_hashed(size, encoded=getattr(head, "encoded", False))
         # Only the LATEST row decides: bytes equal to an older row are a revert.
+        # Same-hash rows are expected in the registry: it is an append-only record
+        # of what each run observed, and earlier runs (before each asset was compared
+        # with its own rows) appended rows whose sha repeats that asset's previous
+        # one. They record no change, so readers collapse rows by sha before
+        # calling anything changed (web/scripts/build_byte_history.mjs does).
         if rows and rows[-1].get("byte_sha256") == byte_sha:
             return "unchanged"
         fetched = (body, byte_sha, size, (etag, last_modified))
