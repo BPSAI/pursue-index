@@ -3,6 +3,10 @@
 ``web/src/data/verdict-bundle.json`` holds, per card, the operator's verdict on one
 exact byte change (``pre_byte_sha256`` -> ``post_byte_sha256``). A drift pair is
 covered only when a verdict names that exact card and both hashes.
+
+The bundle under ``web/src/data/`` is published data by design: the same file the site
+builds ``/altered/`` from, committed and changed only through a reviewed pull request.
+That review is its trust boundary, as for the byte-change dispositions file.
 """
 
 from __future__ import annotations
@@ -35,10 +39,10 @@ def load_verdicts(path: Path) -> dict[tuple[str, str, str], dict[str, Any]]:
 
     Anything malformed, or any schema version other than 2, raises ``VerdictBundleError``
     so the gate fails closed instead of covering drift by accident."""
-    if not path.exists():
-        return {}
     try:
         data = json.loads(path.read_text())
+    except FileNotFoundError:
+        return {}
     except (OSError, ValueError) as exc:
         raise VerdictBundleError(f"verdict bundle {path} is unreadable: {exc}") from exc
     if not isinstance(data, dict):
