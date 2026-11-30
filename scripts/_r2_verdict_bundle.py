@@ -7,11 +7,23 @@ covered only when a verdict names that exact card and both hashes.
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 from typing import Any
 
 SUPPORTED_SCHEMA_VERSION = 2
+
+
+def add_verdict_bundle_arg(parser: argparse.ArgumentParser, default: Path) -> None:
+    """The ``--verdict-bundle`` option of the byte-drift gate."""
+    parser.add_argument(
+        "--verdict-bundle",
+        type=Path,
+        default=default,
+        help="Curate verdict bundle (read only). With --fail-on-drift, a drift pair is "
+        "covered when a verdict names that exact card, old sha and new sha.",
+    )
 
 
 class VerdictBundleError(Exception):

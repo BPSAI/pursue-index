@@ -130,7 +130,7 @@ from _r2_run_state import (
     staleness_outcome,
     write_run_record,
 )
-from _r2_verdict_bundle import VerdictBundleError, load_verdicts
+from _r2_verdict_bundle import VerdictBundleError, add_verdict_bundle_arg, load_verdicts
 
 from pursue_index.byte_dispositions import (
     ByteDispositionError,
@@ -409,13 +409,7 @@ def _verify_args(parser: argparse.ArgumentParser) -> None:
         "resave-content-verified disposition covers it.",
     )
     parser.add_argument("--dispositions", type=Path, default=DEFAULT_DISPOSITIONS)
-    parser.add_argument(
-        "--verdict-bundle",
-        type=Path,
-        default=DEFAULT_VERDICT_BUNDLE,
-        help="Curate verdict bundle (read only). With --fail-on-drift, a drift pair is "
-        "covered when a verdict names that exact card, old sha and new sha.",
-    )
+    add_verdict_bundle_arg(parser, DEFAULT_VERDICT_BUNDLE)
     parser.add_argument(
         "--gate-marker",
         type=Path,
@@ -503,17 +497,22 @@ def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -
             return
 
 
+def _drift_coverage(args: argparse.Namespace) -> tuple[dict, dict]:
+    """The dispositions and /altered verdicts that may cover byte drift; both
+    empty unless ``--fail-on-drift`` is set. Raises on an unreadable source."""
+    if not args.fail_on_drift:
+        return {}, {}
+    return load_byte_change_dispositions(args.dispositions), load_verdicts(args.verdict_bundle)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
 
-    dispositions, verdicts = {}, {}
-    if args.fail_on_drift:
-        try:
-            dispositions = load_byte_change_dispositions(args.dispositions)
-            verdicts = load_verdicts(args.verdict_bundle)
-        except (ByteDispositionError, VerdictBundleError) as exc:
-            print(f"[r2-archive] ERROR: {exc}", file=sys.stderr)
-            return 1
+    try:
+        dispositions, verdicts = _drift_coverage(args)
+    except (ByteDispositionError, VerdictBundleError) as exc:
+        print(f"[r2-archive] ERROR: {exc}", file=sys.stderr)
+        return 1
 
     try:
         approved = load_approved_hosts(args.approved_hosts)
