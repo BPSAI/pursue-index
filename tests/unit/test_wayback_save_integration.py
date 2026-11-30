@@ -1,7 +1,7 @@
 """Integration tests for ``scripts/wayback_save.py``.
 
 These tests monkey-patch ``urllib.request.urlopen`` and exercise the
-top-level ``main()`` and ``_collect_urls()`` paths end-to-end. They
+top-level ``main()`` and ``_collect()`` paths end-to-end. They
 cover the bug findings raised in review of
 PR #65:
 
