@@ -70,3 +70,11 @@ def test_site_origin_is_owned_with_the_request_identity() -> None:
     assert getattr(_wayback_http, "SITE_ORIGIN", None) == "https://pursueindex.com/"
     assert "SITE_ORIGIN =" not in inspect.getsource(_wayback_sitemap)
     assert "from _wayback_sitemap" not in inspect.getsource(_wayback_cli)
+
+
+def test_identity_module_is_named_for_what_it_holds() -> None:
+    """The module holds the site's identity constants and no HTTP code."""
+    import importlib.util
+
+    assert importlib.util.find_spec("_wayback_identity") is not None
+    assert importlib.util.find_spec("_wayback_http") is None
