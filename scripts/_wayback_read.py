@@ -14,7 +14,7 @@ from _wayback_origin import (
 SITEMAP_READ_BUDGET_SECONDS = 120
 READ_CHUNK = 64 * 1024
 
-__all__ = ["SITEMAP_READ_BUDGET_SECONDS", "SitemapReadTimeoutError", "read_bounded"]
+__all__ = ["SITEMAP_READ_BUDGET_SECONDS", "decode_body", "read_bounded"]
 
 
 def read_bounded(resp, clock: Callable[[], float]) -> bytes:
@@ -34,7 +34,7 @@ def read_bounded(resp, clock: Callable[[], float]) -> bytes:
             raise SitemapReadTimeoutError(SITEMAP_READ_BUDGET_SECONDS)
 
 
-def _decode(raw: bytes, what: str) -> str:
+def decode_body(raw: bytes, what: str) -> str:
     """Decode a sitemap body as UTF-8, or refuse it."""
     try:
         return raw.decode("utf-8")

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import argparse
 import sys
 from pathlib import Path
 from unittest.mock import patch
@@ -13,6 +12,7 @@ _SCRIPTS = Path(__file__).resolve().parent.parent.parent / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _wayback_origin  # noqa: E402
 import _wayback_sitemap  # noqa: E402
 import wayback_save  # noqa: E402
 
@@ -60,9 +60,8 @@ def _opener(table: dict[str, tuple[str, str]], asked: list[str] | None = None):
 
 
 def _collect(sitemap: str, opener):
-    args = argparse.Namespace(url=None, sitemap=sitemap)
     with patch.object(_wayback_sitemap, "_open", opener):
-        return _wayback_sitemap._collect(args)
+        return _wayback_sitemap._collect(sitemap, None, None)
 
 
 # --- row 1: redirect off-origin ---------------------------------------
@@ -81,12 +80,11 @@ def test_child_redirected_off_origin_is_dropped(capsys) -> None:
 def test_top_level_redirected_off_origin_is_refused() -> None:
     evil = "https://evil.example/x.xml"
     table = {_ROOT: (_index(_CHILD), evil)}
-    args = argparse.Namespace(url=None, sitemap=_ROOT)
     with (
         patch.object(_wayback_sitemap, "_open", _opener(table)),
         pytest.raises(OSError, match="redirected"),
     ):
-        _wayback_sitemap._collect(args)
+        _wayback_sitemap._collect(_ROOT, None, None)
 
 
 # --- row 2: size cap ---------------------------------------------------
@@ -264,7 +262,7 @@ def _redirect(handler, target: str):
 )
 def test_redirect_handler_refuses_off_origin_target_before_a_request(target) -> None:
     handler = _wayback_sitemap.OriginGuardRedirectHandler("https://pursueindex.com/")
-    with pytest.raises(_wayback_sitemap.OffOriginRedirectError) as err:
+    with pytest.raises(_wayback_origin.OffOriginRedirectError) as err:
         _redirect(handler, target)
     assert err.value.final == target
 

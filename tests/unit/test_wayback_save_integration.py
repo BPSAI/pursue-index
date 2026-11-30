@@ -1,7 +1,7 @@
 """Integration tests for ``scripts/wayback_save.py``.
 
 These tests monkey-patch ``urllib.request.urlopen`` and exercise the
-top-level ``main()`` and ``_collect_urls()`` paths end-to-end. They
+top-level ``main()`` and ``_collect()`` paths end-to-end. They
 cover the bug findings raised in review of
 PR #65:
 
@@ -85,7 +85,9 @@ def test_collect_urls_accepts_https_sitemap_arg_without_path_collapse() -> None:
         ["--sitemap", "https://pursueindex.com/sitemap-index.xml"]
     )
     with patch.object(sys.modules["_wayback_sitemap"], "_open", side_effect=fake_urlopen):
-        urls = wayback_save._collect_urls(args)
+        urls = sys.modules["_wayback_sitemap"]._collect(
+            args.sitemap, args.sitemap_origin, args.url
+        ).urls
 
     # The URL must reach urlopen with both slashes intact.
     assert calls, "urlopen was not called — args.sitemap likely still typed as Path"

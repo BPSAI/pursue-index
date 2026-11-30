@@ -12,7 +12,6 @@ fails. Explicit ``--url`` arguments are exempt: they are an operator choice.
 
 from __future__ import annotations
 
-import argparse
 import http.client
 import time
 import urllib.error
@@ -23,11 +22,13 @@ from typing import NamedTuple
 
 from _wayback_annotations import escape_command as esc
 from _wayback_helpers import parse_sitemap_urls
+from _wayback_identity import SITE_ORIGIN, USER_AGENT
 from _wayback_origin import (
     MAX_SITEMAP_BYTES,
     EmptySitemapError,
     OffOriginRedirectError,
     OriginGuardRedirectHandler,
+    SitemapReadTimeoutError,
     SitemapRefusedError,
     SitemapTooLargeError,
     _origin_of,
@@ -35,20 +36,7 @@ from _wayback_origin import (
     check_retry_constants,
 )
 from _wayback_pages import all_pages_off_origin_error, drop_off_origin_pages
-from _wayback_read import SitemapReadTimeoutError, _decode, read_bounded
-
-# Cloudflare's Bot Management blocks the default ``Python-urllib/3.x``
-# User-Agent as a suspected scraper — even on our OWN site. The first
-# real-world run of this workflow (2026-05-17 commit 21886ca) failed
-# with ``HTTP Error 403: Forbidden`` on the sitemap fetch for exactly
-# this reason. Mozilla-style UA with our project identifier bypasses
-# the default block while still being honest about who's calling.
-SITE_ORIGIN = "https://pursueindex.com/"
-
-USER_AGENT = (
-    "Mozilla/5.0 (compatible; pursueindex-wayback/1.0; "
-    "+https://pursueindex.com)"
-)
+from _wayback_read import decode_body, read_bounded
 
 # The root sitemap is fetched up to ROOT_FETCH_ATTEMPTS times; transient
 # network errors and zero-entry bodies are retried, waiting ROOT_RETRY_WAITS[k]
@@ -60,8 +48,10 @@ EMPTY_REASON = "empty or not a sitemap"
 # At most this many child sitemaps are fetched per run; the rest are refused.
 MAX_CHILD_SITEMAPS = 50
 
-# All child sitemaps together may take at most this long; once it is spent
-# the remaining children are refused unread.
+# A gate checked before each child fetch, not a hard ceiling: once this much
+# time has passed the remaining children are refused unread, but a fetch that
+# starts just under the gate still runs to its own read budget. Worst case is
+# this budget plus one read (600 s + up to SITEMAP_READ_BUDGET_SECONDS = 120 s).
 CHILD_EXPANSION_BUDGET_SECONDS = 600
 _OVER_BUDGET = f"over the child-expansion time budget ({CHILD_EXPANSION_BUDGET_SECONDS} s)"
 
@@ -99,20 +89,27 @@ def _read_sitemap_text(sitemap_arg: str) -> str:
             final = resp.geturl()
             if not _same_origin(final, _origin_of(sitemap_arg) or ""):
                 raise OffOriginRedirectError(final)
-            return _decode(read_bounded(resp, _monotonic), "response")
+            return decode_body(read_bounded(resp, _monotonic), "response")
     with Path(sitemap_arg).open("rb") as handle:
         raw = handle.read(MAX_SITEMAP_BYTES + 1)
     if len(raw) > MAX_SITEMAP_BYTES:
         raise SitemapTooLargeError
-    return _decode(raw, "file")
+    return decode_body(raw, "file")
 
 
 def _is_transient(exc: OSError | http.client.HTTPException) -> bool:
     """Whether retrying could change the outcome of this failed root read.
 
-    Refusals are never retried, with one exception: a zero-entry body, since
-    a challenge or maintenance page can be transient. An ``http.client``
-    protocol error (e.g. ``IncompleteRead``) is transient, as on the child path.
+    Refusals are never retried, with two exceptions: a zero-entry body, since
+    a challenge or maintenance page can be transient, and a read that ran past
+    its time budget. An ``http.client`` protocol error (e.g. ``IncompleteRead``)
+    is transient, as on the child path.
+
+    The order of the ``isinstance`` checks matters. ``EmptySitemapError`` and
+    ``SitemapReadTimeoutError`` both subclass ``SitemapRefusedError``, so they
+    must be tested BEFORE the blanket ``SitemapRefusedError`` check below; if
+    that check came first, both would be classed as permanent refusals and a
+    slow or empty root would never be retried.
     """
     if isinstance(exc, http.client.HTTPException):
         return True
@@ -206,6 +203,10 @@ def _expand_sitemap_index(
     an unknown origin (``None``) refuses every child. Every child that
     goes unread, for any reason, passes through ``_refuse`` and is
     counted in ``Expansion.dropped``.
+
+    Children are fetched while ``CHILD_EXPANSION_BUDGET_SECONDS`` has not
+    elapsed. The budget is checked before each fetch, so the last fetch may run
+    past it: the worst case is the budget plus one read, not a hard ceiling.
     """
     expanded: list[str] = []
     refused = [0]
@@ -240,19 +241,24 @@ class Collected(NamedTuple):
     dropped_pages: int = 0
 
 
-def _effective_origin(args: argparse.Namespace) -> str | None:
-    """Origin for child sitemaps: the URL's own, else ``--sitemap-origin``."""
-    return _origin_of(args.sitemap) or _origin_of(
-        getattr(args, "sitemap_origin", SITE_ORIGIN)
+def _effective_origin(sitemap: str, sitemap_origin: str | None) -> str | None:
+    """Origin for child sitemaps: the URL's own, else ``sitemap_origin``.
+
+    ``None`` means the default site origin.
+    """
+    return _origin_of(sitemap) or _origin_of(
+        SITE_ORIGIN if sitemap_origin is None else sitemap_origin
     )
 
 
-def _collect(args: argparse.Namespace) -> Collected:
+def _collect(
+    sitemap: str, sitemap_origin: str | None, urls: list[str] | None
+) -> Collected:
     """Resolve the source URL list and report refused children."""
-    if args.url:
-        return Collected(list(args.url), 0, 0, None)
-    initial = _read_root_urls(args.sitemap)
-    origin = _effective_origin(args)
+    if urls:
+        return Collected(list(urls), 0, 0, None)
+    initial = _read_root_urls(sitemap)
+    origin = _effective_origin(sitemap, sitemap_origin)
     got = _expand_sitemap_index(initial, sitemap_origin=origin)
     children = sum(1 for u in initial if u.endswith(".xml"))
     pages, dropped_pages = drop_off_origin_pages(got.urls, origin)
@@ -277,10 +283,9 @@ def all_dropped_error(collected: Collected) -> str | None:
     )
 
 
-def insecure_sitemap_error(args: argparse.Namespace) -> str | None:
+def insecure_sitemap_error(sitemap: str, urls: list[str] | None) -> str | None:
     """``::error::`` line when a remote ``--sitemap`` is plain http."""
-    sitemap = getattr(args, "sitemap", "")
-    if getattr(args, "url", None) or not str(sitemap).lower().startswith("http://"):
+    if urls or not str(sitemap).lower().startswith("http://"):
         return None
     return (
         f"::error::wayback-save: refusing plain-http sitemap {esc(sitemap)}; "
@@ -288,30 +293,25 @@ def insecure_sitemap_error(args: argparse.Namespace) -> str | None:
     )
 
 
-def _collect_urls(args: argparse.Namespace) -> list[str]:
-    """Resolve the source URL list from CLI args.
+def collect_or_exit(
+    sitemap: str, sitemap_origin: str | None, urls: list[str] | None
+) -> Collected | int:
+    """Collect URLs, or return 1 when the root sitemap or every child went unread.
 
-    ``args.sitemap`` is typed as ``str`` at the argparse layer —
-    typing it as Path silently collapses ``https://``
-    to ``https:/`` because ``pathlib.Path`` normalizes consecutive
-    slashes. The str type keeps the URL form intact so the http branch
-    of ``_read_sitemap_text`` activates.
+    ``sitemap`` is a ``str`` (never a ``Path``): ``pathlib`` collapses
+    ``https://`` to ``https:/``, which would stop the https branch of
+    ``_read_sitemap_text`` from activating.
     """
-    return _collect(args).urls
-
-
-def collect_or_exit(args: argparse.Namespace) -> Collected | int:
-    """Collect URLs, or return 1 when the root sitemap or every child went unread."""
-    insecure = insecure_sitemap_error(args)
+    insecure = insecure_sitemap_error(sitemap, urls)
     if insecure:
         print(insecure)
         return 1
     try:
-        collected = _collect(args)
+        collected = _collect(sitemap, sitemap_origin, urls)
     except (OSError, http.client.HTTPException) as exc:
         print(
             "::error::wayback-save: could not read the sitemap "
-            f"{esc(args.sitemap)}: {esc(exc)}"
+            f"{esc(sitemap)}: {esc(exc)}"
         )
         return 1
     failure = all_dropped_error(collected) or all_pages_off_origin_error(

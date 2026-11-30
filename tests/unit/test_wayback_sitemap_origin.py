@@ -40,8 +40,7 @@ def _run(
         return pages.get(arg, _LEAF)
 
     monkeypatch.setattr(_wayback_sitemap, "_read_sitemap_text", fake)
-    args = argparse.Namespace(url=None, sitemap=sitemap)
-    return _wayback_sitemap._collect_urls(args), asked
+    return _wayback_sitemap._collect(sitemap, None, None).urls, asked
 
 
 def test_off_origin_child_not_fetched_nor_returned(monkeypatch, capsys) -> None:
@@ -114,7 +113,7 @@ def test_sitemap_origin_flag_changes_accepted_child(monkeypatch) -> None:
     args = argparse.Namespace(
         url=None, sitemap=_LOCAL, sitemap_origin="https://www.pursueindex.com/"
     )
-    _wayback_sitemap._collect_urls(args)
+    _wayback_sitemap._collect(args.sitemap, args.sitemap_origin, args.url)
     assert asked == [_LOCAL, www]
 
 
@@ -130,7 +129,7 @@ def test_http_sitemap_ignores_sitemap_origin_flag(monkeypatch) -> None:
     args = argparse.Namespace(
         url=None, sitemap=_ROOT, sitemap_origin="https://www.pursueindex.com/"
     )
-    _wayback_sitemap._collect_urls(args)
+    _wayback_sitemap._collect(args.sitemap, args.sitemap_origin, args.url)
     assert asked == [_ROOT, _SAME]
 
 

@@ -156,7 +156,7 @@ def test_urls_are_collected_after_a_retry(sleeps) -> None:
     opener = _Script(urllib.error.URLError("flap"), _LEAF.encode())
     args = wayback_save._build_parser().parse_args(["--sitemap", _ROOT])
     with patch.object(_wayback_sitemap, "_open", opener):
-        urls = _wayback_sitemap._collect_urls(args)
+        urls = _wayback_sitemap._collect(args.sitemap, args.sitemap_origin, args.url).urls
     assert urls == ["https://pursueindex.com/a"]
     assert sleeps == [30]
 
