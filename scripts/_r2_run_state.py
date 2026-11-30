@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import json
 import sys
-from collections import Counter
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
+
+from _r2_verdict_bundle import covered_line, print_accepted_summary
 
 from pursue_index.byte_dispositions import RESAVE_CONTENT_VERIFIED
 
@@ -192,25 +193,6 @@ def staleness_outcome(args) -> int:
     return 0
 
 
-def _print_accepted_summary(accepted) -> None:
-    """How many drift pairs an /altered verdict accepted, by verdict value and category;
-    a ``::notice::`` names each card accepted on a verdict other than false_positive."""
-    def tally(field):
-        counts = Counter(str(v.get(field)) for _, v in accepted)
-        return ", ".join(f"{k}={counts[k]}" for k in sorted(counts))
-
-    line = f"[r2-archive] accepted by /altered verdict pair: {len(accepted)}"
-    if accepted:
-        line += f" (verdict: {tally('verdict')}; category: {tally('category')})"
-    print(line)
-    for card_id, v in accepted:
-        if v.get("verdict") != "false_positive":
-            print(
-                f"::notice::byte drift on {card_id} accepted on a /altered verdict of "
-                f"{v.get('verdict')} ({v.get('category')})"
-            )
-
-
 def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdicts=None) -> int:
     """1 when ``--fail-on-drift`` and a drifted card has no covering disposition.
 
@@ -226,15 +208,11 @@ def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdic
         if disp is not None and disp.disposition == RESAVE_CONTENT_VERIFIED:
             print(f"[r2-archive] drift covered by a disposition: {card_id} {old} -> {new}")
         elif (verdict := (verdicts or {}).get((card_id, old, new))) is not None:
-            print(
-                f"[r2-archive] covered by /altered verdict: {card_id} {old[:12]} -> {new[:12]} "
-                f"({verdict.get('category')}, {verdict.get('verdict')}, "
-                f"decided {str(verdict.get('decided_at', ''))[:10]})"
-            )
+            print(covered_line(card_id, old, new, verdict))
             accepted.append((card_id, verdict))
         else:
             uncovered.append((card_id, old, new))
-    _print_accepted_summary(accepted)
+    print_accepted_summary(accepted)
     for card_id, old, new in uncovered:
         print(
             f"[r2-archive] BYTE DRIFT: {card_id} old sha {old} -> new sha {new} "
