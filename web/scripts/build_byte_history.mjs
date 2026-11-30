@@ -131,21 +131,26 @@ export function buildByteHistory(rows, exclusionKeys = new Set()) {
     // assumption is enforced here.
     if (!row.byte_sha256) continue;
     if (exclusionKeys.has(`${cardId}|${row.byte_sha256}`)) continue;
-    const list = byCard.get(cardId) ?? [];
-    list.push({
-      byte_sha256: row.byte_sha256,
-      byte_size: row.byte_size,
-      fetched_at: row.fetched_at,
-      archive_key: row.archive_key,
-      asset_filename: row.asset_filename ?? null,
-    });
-    byCard.set(cardId, list);
+    // One entry per distinct sha: a re-fetch that recorded the same bytes is
+    // not a change, so a repeated sha keeps only its earliest fetch.
+    const bySha = byCard.get(cardId) ?? new Map();
+    const prior = bySha.get(row.byte_sha256);
+    if (!prior || String(row.fetched_at ?? "") < String(prior.fetched_at ?? "")) {
+      bySha.set(row.byte_sha256, {
+        byte_sha256: row.byte_sha256,
+        byte_size: row.byte_size,
+        fetched_at: row.fetched_at,
+        archive_key: row.archive_key,
+        asset_filename: row.asset_filename ?? null,
+      });
+    }
+    byCard.set(cardId, bySha);
   }
   const out = {};
   // Sort card_ids so the JSON output is deterministic.
   const sortedCardIds = [...byCard.keys()].sort();
   for (const cardId of sortedCardIds) {
-    const entries = byCard.get(cardId);
+    const entries = [...byCard.get(cardId).values()];
     // Skip single-sha cards — banner doesn't fire on them.
     if (entries.length <= 1) continue;
     // Newest-first by fetched_at. ISO-8601 strings sort lexically so
