@@ -14,6 +14,8 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from _r2_verdict_bundle import covered_line, print_accepted_summary
+
 from pursue_index.byte_dispositions import RESAVE_CONTENT_VERIFIED
 
 RUN_RECORD_NAME = "full-hash-runs.jsonl"
@@ -200,19 +202,17 @@ def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdic
     is covered only by a verdict naming that exact pair."""
     if not args.fail_on_drift:
         return 0
-    uncovered = []
+    uncovered, accepted = [], []
     for card_id, old, new in dict.fromkeys([*state.drift, *registry_drift]):
         disp = dispositions.get((card_id, new))
         if disp is not None and disp.disposition == RESAVE_CONTENT_VERIFIED:
             print(f"[r2-archive] drift covered by a disposition: {card_id} {old} -> {new}")
         elif (verdict := (verdicts or {}).get((card_id, old, new))) is not None:
-            print(
-                f"[r2-archive] covered by /altered verdict: {card_id} {old[:12]} -> {new[:12]} "
-                f"({verdict.get('category')}, {verdict.get('verdict')}, "
-                f"decided {str(verdict.get('decided_at', ''))[:10]})"
-            )
+            print(covered_line(card_id, old, new, verdict))
+            accepted.append((card_id, verdict))
         else:
             uncovered.append((card_id, old, new))
+    print_accepted_summary(accepted)
     for card_id, old, new in uncovered:
         print(
             f"[r2-archive] BYTE DRIFT: {card_id} old sha {old} -> new sha {new} "
