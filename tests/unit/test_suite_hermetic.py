@@ -83,3 +83,16 @@ def test_without_the_switch_a_subprocess_does_read_that_dotenv(tmp_path: Path) -
         check=False,
     )
     assert "data_root=/canary" in result.stdout, result.stdout + result.stderr
+
+
+def test_suite_pins_a_wide_terminal_for_itself_and_subprocesses() -> None:
+    """CLI output (argparse, rich/typer) wraps to ``COLUMNS``. A narrow shell
+    split asserted phrases across lines, failing tests that pass in CI."""
+    assert os.environ.get("COLUMNS") == "200"
+    child = subprocess.run(
+        [sys.executable, "-c", "import os; print(os.environ.get('COLUMNS'))"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert child.stdout.strip() == "200"

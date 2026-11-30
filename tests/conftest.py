@@ -11,7 +11,10 @@ this module:
 * sets ``NO_PURSUE_DOTENV=1``, the test-only switch ``Settings`` reads when
   its class is defined, so neither this interpreter nor any subprocess it
   spawns (scripts, the ``pursue`` CLI) reads a ``.env`` file. The name is
-  deliberately outside the ``PURSUE_`` prefix so the strip never removes it.
+  deliberately outside the ``PURSUE_`` prefix so the strip never removes it;
+* sets ``COLUMNS=200``, so CLI output (argparse help, rich/typer messages)
+  wraps the same way whatever the invoking terminal's width. A narrow shell
+  otherwise splits asserted phrases across lines.
 
 Every test then additionally starts with no ``PURSUE_*`` variable (a test's
 own ``monkeypatch.setenv`` runs after this and wins) and an unbuilt lazy
@@ -29,6 +32,7 @@ for _name in list(os.environ):
     if _name.upper().startswith("PURSUE_"):
         del os.environ[_name]
 os.environ["NO_PURSUE_DOTENV"] = "1"
+os.environ["COLUMNS"] = "200"
 
 from collections.abc import Iterator  # noqa: E402
 from pathlib import Path  # noqa: E402
