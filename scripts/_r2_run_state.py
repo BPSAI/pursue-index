@@ -191,7 +191,7 @@ def staleness_outcome(args) -> int:
     return 0
 
 
-def drift_outcome(args, state: RunState, dispositions, registry_drift=()) -> int:
+def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdicts=None) -> int:
     """1 when ``--fail-on-drift`` and a drifted card has no covering disposition.
 
     ``registry_drift`` is the registry scan (rows any lane appended since the previous

@@ -407,6 +407,7 @@ def _verify_args(parser: argparse.ArgumentParser) -> None:
         "resave-content-verified disposition covers it.",
     )
     parser.add_argument("--dispositions", type=Path, default=DEFAULT_DISPOSITIONS)
+    parser.add_argument("--verdict-bundle", type=Path, default=None)
     parser.add_argument(
         "--gate-marker",
         type=Path,
