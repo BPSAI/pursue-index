@@ -76,43 +76,97 @@ def test_commit_step_stages_before_diff_check() -> None:
     )
 
 
-def test_commit_step_rebases_before_push() -> None:
-    """H4: race-safety against concurrent writers to main."""
-    step = _commit_back_step()
-    run = step["run"]
-    rebase_idx = run.find("git pull --rebase")
-    push_idx = run.find("git push")
-    assert rebase_idx >= 0, "H4: expected `git pull --rebase` before push"
-    assert push_idx >= 0
-    assert rebase_idx < push_idx, (
-        "H4: rebase must precede push to avoid non-fast-forward failures "
-        "when another workflow has written to main during this run"
-    )
+def _step(name_part: str) -> dict:
+    steps = _load()["jobs"]["wayback-save"]["steps"]
+    for step in steps:
+        if name_part in (step.get("name") or ""):
+            return step
+    raise AssertionError(f"step containing {name_part!r} not found")
 
 
-def test_commit_step_rebases_before_staging() -> None:
-    """Rebase before stage (2026-05-17).
+def test_commit_step_pushes_only_to_the_rolling_branch() -> None:
+    """Replaces the old H4 rebase-then-push-to-main test.
 
-    Git refuses to rebase with an uncommitted index — ``cannot pull
-    with rebase: Your index contains uncommitted changes``. The
-    fix-pass initially put ``git add`` before ``git pull --rebase``,
-    which broke the workflow in the exact case it was supposed to
-    handle (non-empty history changes). Order must be:
-        1. ``git pull --rebase origin main``  (clean tree)
-        2. ``git add data/wayback-history.json``
-        3. diff check + commit + push
+    A ruleset on main rejects the bot's direct push, so history goes to
+    the rolling ``wayback/history`` branch: fast-forward only, never
+    main, never forced.
     """
-    step = _commit_back_step()
-    run = step["run"]
-    rebase_idx = run.find("git pull --rebase")
+    run = _commit_back_step()["run"]
+    pushes = [
+        ln
+        for ln in run.splitlines()
+        if "git push" in ln and not ln.lstrip().startswith("#")
+    ]
+    assert len(pushes) == 1, "expected exactly one git push in the commit step"
+    push = pushes[0]
+    assert "refs/heads/${WAYBACK_BRANCH}" in push
+    assert "wayback/history" in str(_commit_back_step().get("env", {}))
+    assert "main" not in push
+    # ``git checkout --force`` elsewhere only discards the local tree; the
+    # push itself must never be forced.
+    for flag in ("--force", "--force-with-lease", " -f ", "+refs", ":+"):
+        assert flag not in push, f"never force-push: found {flag!r}"
+
+
+def test_commit_step_no_longer_rebases_onto_main() -> None:
+    """Replaces the old rebase-before-staging test: nothing pulls main."""
+    run = _commit_back_step()["run"]
+    assert "git pull" not in run
+    assert "origin main" not in run
+
+
+def test_commit_step_builds_on_branch_tip_when_it_exists() -> None:
+    """The commit lands on the branch tip (or HEAD when the branch is new)."""
+    run = _commit_back_step()["run"]
+    assert "git ls-remote --exit-code --heads origin" in run
+    assert "FETCH_HEAD" in run
+    ls_idx = run.find("git ls-remote")
     add_idx = run.find("git add data/wayback-history.json")
-    assert rebase_idx >= 0, "expected `git pull --rebase` in commit step"
-    assert add_idx >= 0, "expected `git add` in commit step"
-    assert rebase_idx < add_idx, (
-        "`git pull --rebase` must precede `git add` so the "
-        "rebase runs on a clean index (git refuses rebase with staged "
-        "changes)"
+    assert 0 <= ls_idx < add_idx
+
+
+def test_history_is_read_from_branch_tip_when_branch_exists() -> None:
+    """The save step reads history from wayback/history's tip, so a run never
+    re-saves URLs whose history is still awaiting merge."""
+    steps = _load()["jobs"]["wayback-save"]["steps"]
+    names = [s.get("name") or "" for s in steps]
+    seed = _step("Read history from wayback/history")
+    run = seed["run"]
+    assert "git ls-remote --exit-code --heads origin" in run
+    assert "refs/heads/${WAYBACK_BRANCH}" in run
+    assert "data/wayback-history.json" in run
+    # exit 2 = no branch; any other error fails loudly
+    assert "2)" in run and "exit 1" in run
+    assert names.index(seed["name"]) < next(
+        i for i, n in enumerate(names) if "Submit live sitemap" in n
     )
+
+
+def test_pr_step_opens_one_pr_only_when_none_is_open() -> None:
+    step = _step("open wayback/history PR")
+    run = step["run"]
+    assert "gh pr list" in run and "--head" in run and "--base main" in run
+    assert "--state open" in run
+    list_idx = run.find("gh pr list")
+    create_idx = run.find("gh pr create")
+    assert 0 <= list_idx < create_idx
+    assert "--label needs-operator" in run
+    assert step["env"]["GH_TOKEN"] == "${{ secrets.GITHUB_TOKEN }}"
+    assert "always()" in step["if"]
+
+
+def test_permissions_allow_pr_but_not_more() -> None:
+    perms = _load()["permissions"]
+    assert perms["pull-requests"] == "write"
+    assert perms["contents"] == "write"
+
+
+def test_header_does_not_claim_history_goes_to_main() -> None:
+    text = WORKFLOW.read_text()
+    assert "committed\n# back to the repo" not in text
+    assert "wayback/history" in text
+    assert "write to main (mirrors" not in text
+    assert "git push origin main" not in text
 
 
 def test_commit_step_guards_against_missing_history_file() -> None:
@@ -217,3 +271,61 @@ def test_a_new_run_never_cancels_one_in_progress() -> None:
     concurrency = _load()["concurrency"]
     assert concurrency["group"] == "wayback-after-deploy"
     assert concurrency["cancel-in-progress"] is False
+
+
+def _save_cmd() -> str:
+    return _step("Submit live sitemap URLs to Wayback")["run"]
+
+
+def _flag(name: str) -> str:
+    tokens = _save_cmd().replace("\\\n", " ").split()
+    assert name in tokens, f"{name} missing from the save command"
+    return tokens[tokens.index(name) + 1]
+
+
+def test_save_run_fits_the_job_timeout_budget() -> None:
+    """225 URLs at the measured worst case (67 s save + 5 s delay = 72 s)
+    must fit within 75 % of the job timeout."""
+    max_urls = int(_flag("--max-urls"))
+    timeout_min = _load()["jobs"]["wayback-save"]["timeout-minutes"]
+    assert max_urls == 225
+    assert max_urls * 72 <= 0.75 * timeout_min * 60
+
+
+def test_save_delay_is_at_least_the_measured_minimum() -> None:
+    assert int(_flag("--delay-seconds")) >= 5
+
+
+def test_weekly_window_sits_between_two_and_three_weeks() -> None:
+    """A full pass is 3 weekly runs: a saved URL stays fresh for the next
+    two runs (14 days) and is stale before the third (21 days)."""
+    env = _step("Submit live sitemap URLs to Wayback").get("env") or {}
+    expr = env.get("WINDOW_HOURS", "")
+    assert "||" in expr, "WINDOW_HOURS must come from the step env"
+    weekly = int(expr.split("||")[1].replace("}}", "").strip().strip("'"))
+    assert 14 * 24 < weekly < 21 * 24
+
+
+def test_window_hours_comes_from_env_with_release_24() -> None:
+    step = _step("Submit live sitemap URLs to Wayback")
+    assert (
+        (step.get("env") or {}).get("WINDOW_HOURS")
+        == "${{ github.event_name == 'release' && '24' || '480' }}"
+    )
+    assert _flag("--window-hours") == '"$WINDOW_HOURS"'
+
+
+def test_deploy_wait_runs_on_release_runs() -> None:
+    """The workflow has no ``push`` trigger, so a wait gated on ``push`` never
+    runs. A release-triggered run is the one that can race the deploy."""
+    steps = _load()["jobs"]["wayback-save"]["steps"]
+    wait = next(s for s in steps if "Wait for CF Workers Builds" in (s.get("name") or ""))
+    assert wait.get("if") == "github.event_name == 'release'"
+
+
+def test_header_does_not_call_an_unread_sitemap_a_soft_failure() -> None:
+    """The save script fails the run when the sitemap can't be read, so the
+    header must not describe that as a soft failure that exits 0."""
+    text = WORKFLOW.read_text()
+    assert "soft-\n# failure: the script logs the issue and exits 0" not in text
+    assert "sitemap unreachable, IA outage) is a soft" not in text
