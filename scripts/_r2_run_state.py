@@ -191,11 +191,13 @@ def staleness_outcome(args) -> int:
     return 0
 
 
-def drift_outcome(args, state: RunState, dispositions, registry_drift=()) -> int:
+def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdicts=None) -> int:
     """1 when ``--fail-on-drift`` and a drifted card has no covering disposition.
 
     ``registry_drift`` is the registry scan (rows any lane appended since the previous
-    complete run); it is merged with what this run detected itself."""
+    complete run); it is merged with what this run detected itself. ``verdicts`` maps
+    ``(card_id, old, new)`` to an operator verdict (see ``_r2_verdict_bundle``); a pair
+    is covered only by a verdict naming that exact pair."""
     if not args.fail_on_drift:
         return 0
     uncovered = []
@@ -203,12 +205,18 @@ def drift_outcome(args, state: RunState, dispositions, registry_drift=()) -> int
         disp = dispositions.get((card_id, new))
         if disp is not None and disp.disposition == RESAVE_CONTENT_VERIFIED:
             print(f"[r2-archive] drift covered by a disposition: {card_id} {old} -> {new}")
+        elif (verdict := (verdicts or {}).get((card_id, old, new))) is not None:
+            print(
+                f"[r2-archive] covered by /altered verdict: {card_id} {old[:12]} -> {new[:12]} "
+                f"({verdict.get('category')}, {verdict.get('verdict')}, "
+                f"decided {str(verdict.get('decided_at', ''))[:10]})"
+            )
         else:
             uncovered.append((card_id, old, new))
     for card_id, old, new in uncovered:
         print(
             f"[r2-archive] BYTE DRIFT: {card_id} old sha {old} -> new sha {new} "
-            "(no resave-content-verified disposition covers it)",
+            "(no resave-content-verified disposition or /altered verdict covers it)",
             file=sys.stderr,
         )
     return 1 if uncovered else 0

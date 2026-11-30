@@ -130,6 +130,7 @@ from _r2_run_state import (
     staleness_outcome,
     write_run_record,
 )
+from _r2_verdict_bundle import VerdictBundleError, add_verdict_bundle_arg, load_verdicts
 
 from pursue_index.byte_dispositions import (
     ByteDispositionError,
@@ -141,6 +142,7 @@ from pursue_index.scrape.manifest import load_manifest
 DEFAULT_MANIFEST = _REPO_ROOT / "data" / "manifests" / "latest.json"
 DEFAULT_REGISTRY = _REPO_ROOT / "data" / "asset-bytes-registry.jsonl"
 DEFAULT_DISPOSITIONS = _REPO_ROOT / "data" / "byte-change-dispositions.jsonl"
+DEFAULT_VERDICT_BUNDLE = _REPO_ROOT / "web" / "src" / "data" / "verdict-bundle.json"
 DEFAULT_APPROVED_HOSTS = _REPO_ROOT / "data" / "approved-asset-hosts.json"
 DEFAULT_BUCKET = "pursue-pdfs"
 # Every asset type the registry tracks.
@@ -407,6 +409,7 @@ def _verify_args(parser: argparse.ArgumentParser) -> None:
         "resave-content-verified disposition covers it.",
     )
     parser.add_argument("--dispositions", type=Path, default=DEFAULT_DISPOSITIONS)
+    add_verdict_bundle_arg(parser, DEFAULT_VERDICT_BUNDLE)
     parser.add_argument(
         "--gate-marker",
         type=Path,
@@ -494,16 +497,22 @@ def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -
             return
 
 
+def _drift_coverage(args: argparse.Namespace) -> tuple[dict, dict]:
+    """The dispositions and /altered verdicts that may cover byte drift; both
+    empty unless ``--fail-on-drift`` is set. Raises on an unreadable source."""
+    if not args.fail_on_drift:
+        return {}, {}
+    return load_byte_change_dispositions(args.dispositions), load_verdicts(args.verdict_bundle)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
 
-    dispositions = {}
-    if args.fail_on_drift:
-        try:
-            dispositions = load_byte_change_dispositions(args.dispositions)
-        except ByteDispositionError as exc:
-            print(f"[r2-archive] ERROR: {exc}", file=sys.stderr)
-            return 1
+    try:
+        dispositions, verdicts = _drift_coverage(args)
+    except (ByteDispositionError, VerdictBundleError) as exc:
+        print(f"[r2-archive] ERROR: {exc}", file=sys.stderr)
+        return 1
 
     try:
         approved = load_approved_hosts(args.approved_hosts)
@@ -547,7 +556,7 @@ def main(argv: list[str] | None = None) -> int:
     # The registry itself, not only this run's own findings: the poll lane appends
     # new-sha rows without --fail-on-drift, so the fetched sha can equal the latest row.
     seen, gated_ids = scan_registry(args, since, gated)
-    drift_rc = drift_outcome(args, state, dispositions, seen)
+    drift_rc = drift_outcome(args, state, dispositions, seen, verdicts)
     if args.fail_on_drift and not drift_rc and not args.dry_run:
         write_run_record(
             gate_marker_path(args),
