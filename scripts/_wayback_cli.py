@@ -6,7 +6,7 @@ import argparse
 import urllib.parse
 from pathlib import Path
 
-from _wayback_sitemap import SITE_ORIGIN
+from _wayback_http import SITE_ORIGIN
 
 _ORIGIN_HELP = (
     "Origin that child sitemaps must be on when --sitemap is a local file "

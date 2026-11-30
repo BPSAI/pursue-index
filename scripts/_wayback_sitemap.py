@@ -22,7 +22,7 @@ from typing import NamedTuple
 
 from _wayback_annotations import escape_command as esc
 from _wayback_helpers import parse_sitemap_urls
-from _wayback_http import USER_AGENT
+from _wayback_http import SITE_ORIGIN, USER_AGENT
 from _wayback_origin import (
     MAX_SITEMAP_BYTES,
     EmptySitemapError,
@@ -37,8 +37,6 @@ from _wayback_origin import (
 )
 from _wayback_pages import all_pages_off_origin_error, drop_off_origin_pages
 from _wayback_read import decode_body, read_bounded
-
-SITE_ORIGIN = "https://pursueindex.com/"
 
 # The root sitemap is fetched up to ROOT_FETCH_ATTEMPTS times; transient
 # network errors and zero-entry bodies are retried, waiting ROOT_RETRY_WAITS[k]

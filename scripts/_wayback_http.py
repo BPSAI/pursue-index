@@ -1,8 +1,12 @@
-"""Request identity for the Wayback script's outbound HTTP calls."""
+"""The site's identity for the Wayback script: who we are and which origin is ours."""
 
 from __future__ import annotations
 
-__all__ = ["USER_AGENT"]
+__all__ = ["SITE_ORIGIN", "USER_AGENT"]
+
+# The production site's origin: the default ``--sitemap-origin`` for a local
+# sitemap file, and the origin child sitemaps and page URLs must share.
+SITE_ORIGIN = "https://pursueindex.com/"
 
 # Cloudflare's Bot Management blocks the default ``Python-urllib/3.x``
 # User-Agent as a suspected scraper — even on our OWN site. The first
