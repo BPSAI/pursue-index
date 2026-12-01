@@ -162,18 +162,22 @@ def test_the_poll_lane_runs_the_archive_without_vid_and_aud():
 
 
 def _corpus_bytes() -> int:
-    reg: dict[str, dict] = {}
+    """Bytes of every published asset at its latest registry row, keyed per asset
+    (card + asset URL), so a card's other asset never stands in for this one."""
+    reg: dict[tuple[str, str], dict] = {}
     for line in (ROOT / "data/asset-bytes-registry.jsonl").read_text().splitlines():
         if line.strip():
             row = json.loads(line)
-            if row["card_id"] not in reg or row["fetched_at"] >= reg[row["card_id"]]["fetched_at"]:
-                reg[row["card_id"]] = row
+            key = (row["card_id"], row["asset_url"])
+            if key not in reg or row["fetched_at"] >= reg[key]["fetched_at"]:
+                reg[key] = row
     cards = json.loads((ROOT / "data/manifests/latest.json").read_text())["cards"]
-    return sum(
-        reg[c["card_id"]]["byte_size"]
+    keys = [
+        (c["card_id"], str(c["asset_url"]))
         for c in cards
-        if c.get("asset_url") and c.get("asset_type") in r2.ASSET_TYPES and c["card_id"] in reg
-    )
+        if c.get("asset_url") and c.get("asset_type") in r2.ASSET_TYPES
+    ]
+    return sum(reg[k]["byte_size"] for k in keys if k in reg)
 
 
 def test_the_weekly_default_budget_exceeds_the_corpus_with_headroom():

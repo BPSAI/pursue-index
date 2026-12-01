@@ -22,9 +22,14 @@ CID = "c1c59236394f7b14"
 
 
 def _data():
-    registry = [json.loads(line) for line in
-                (_REPO / "data" / "asset-bytes-registry.jsonl").read_text().splitlines()
-                if CID in line]
+    """The card's committed rows up to its newest DVIDS (video) row: the scenario this
+    replay pins. Later appends (e.g. a re-observation of the PDF) must not move it."""
+    rows = [json.loads(line) for line in
+            (_REPO / "data" / "asset-bytes-registry.jsonl").read_text().splitlines()
+            if CID in line]
+    last_video = max(i for i, r in enumerate(rows)
+                     if r["asset_url"].startswith("https://www.dvidshub.net/"))
+    registry = rows[: last_video + 1]
     cards = json.loads((_REPO / "data" / "manifests" / "latest.json").read_text())["cards"]
     return registry, [c for c in cards if c["card_id"] == CID]
 
