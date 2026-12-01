@@ -7269,7 +7269,749 @@ Excerpt (page 1):
 
 ## Finds
 
-52 curated reading guides authored from specific cards and pages.
+62 curated reading guides authored from specific cards and pages.
+
+### aawsap-dird-shelf-2009-2010 — The AAWSAP Report Shelf: 37 Defense Intelligence Reference Documents, 2009–2011
+
+- URL: https://pursueindex.com/finds/aawsap-dird-shelf-2009-2010
+- Published: 2026-12-01
+- Cards: 65bf775b2dfd9f61, 4afde1c0cbccf94e, d6220a5956fb219b, 5338a8eba1537603, b1a2a12d04e5784e, 972621a74b470223, 1cc0bf60aba6d0eb, 468222f8338376d2, d7db401d52ec0bfc, dfec531c907eaa8c, aad2f416c0513745, 171b0f8c71e0ae7d, b73a7101dc25e2ad, c9a17def8cbea854, 28f551c3ef1a3d55, 1c87b710594da1f8, ae790d0f8fc88afb, c094d943b5fcf8a2, 9967c1c0868ab289, 1b4f11abb8ce89e0, 90fb386c2e32f003, 628ebe1fba435604, 22e9a98032b28fc5, 619c9d455bbb6bb5, 79507cf7383f8c6b, 519c181f4a5aede0, 347808dc9e66aa78, 79fc255ea64dc7be, fd42060875c9ee92, 47785325ca6c118d, b4916a5d2b6d8f0f, 0824ea3832738511, ac9f24575bf2c5de, 57b9d4711a5ad034, 052b7e0358386432, aca09795e3f15ada, aa5c76b65d29b476, e19fbb338efc608c, 2c859e85c982478e
+
+DOW-UAP-D117 to D153 are Defense Intelligence Reference Documents (DIRDs) produced under DIA's Advanced Aerospace Weapon System Applications program, dated between December 2009 and January 2011. Their subjects are metallic glasses, programmable matter, invisibility cloaking, positron and nuclear propulsion, warp drives, traversable wormholes, antigravity, vacuum energy, gravitational-wave communication, the Drake equation, cockpit design, brain-machine interfaces and more. Each carries the same series note tying it to the program, and the papers change issuing office partway through. Only one, D128 on field effects on human tissue, takes UAP encounters as its subject. This entry lists all 37 by their cover-page titles and describes what kind of documents they are, so a reader knows what the shelf holds before opening it.
+
+## What the documents are
+
+Release 6 published 37 cards, DOW-UAP-D117 to DOW-UAP-D153, each a single Defense Intelligence Reference Document (DIRD). The format describes itself in one of them: "The Defense Intelligence Reference Document provides nonsubstantive but authoritative reference information related to intelligence topics or methodologies." [cite: card 0824ea3832738511 p.2 "The Defense Intelligence Reference Document provides nonsubstantive but authoritative reference information related to intelligence topics or methodologies."]
+
+Each paper carries a series note tying it to the contract. The earlier form reads: "This product is one in a series of advanced technology reports produced in FY 2009" [cite: card 171b0f8c71e0ae7d p.2 "This product is one in a series of advanced technology reports produced in FY 2009"] under DIA's Defense Warning Office program. A later form reads "This product is one of a series of advanced technology reports produced in FY 2010" [cite: card 0824ea3832738511 p.2 "This product is one of a series of advanced technology reports produced in FY 2010"]. In the released OCR, 27 of the 37 carry the FY 2009 note and 10 carry the FY 2010 note. The FY 2009 group includes D144, although that paper is dated November 2010 [cite: card 79fc255ea64dc7be p.2 "produced in FY 2009"].
+
+The cover pages change too. Papers from December 2009 to April 2010 name "Acquisition Threat Support" [cite: card 65bf775b2dfd9f61 p.1 "Acquisition Threat Support"] on the cover; papers from November 2010 on name "Defense Futures" [cite: card 347808dc9e66aa78 p.1 "Defense Futures"]. The preparing office moves at the same point: the 26 earlier papers name the "Acquisition Support Division (DWO-3)" [cite: card 171b0f8c71e0ae7d p.2 "Acquisition Support Division (DWO-3)"], and the 11 from November 2010 on name the "Technology Warning Division (DWO-4)" [cite: card 0824ea3832738511 p.2 "Technology Warning Division (DWO-4)"], both in the Defense Warning Office. Every author appears as a numbered "AAP Person" label. This entry does not try to identify any of them.
+
+## The 37 titles
+
+Titles are given as printed on each cover page; dates are the cover dates. D145 and D146 have the same printed title and are parts I and II.
+
+| No. | Report (title as printed on its cover page) | Dated |
+| --- | --- | --- |
+| D117 | *Metallic Glasses: Status and Prospects for Aerospace Applications* [cite: card 65bf775b2dfd9f61 p.1 "Metallic Glasses: Status and Prospects for Aerospace Applications"] | 14 December 2009 |
+| D118 | *Aerospace Applications of Programmable Matter* [cite: card 4afde1c0cbccf94e p.1 "Aerospace Applications of Programmable Matter"] | 14 December 2009 |
+| D119 | *Biomaterials* [cite: card d6220a5956fb219b p.1 "Biomaterials"] | 7 January 2010 |
+| D120 | *Materials for Advanced Aerospace Platforms* [cite: card 5338a8eba1537603 p.1 "Materials for Advanced Aerospace Platforms"] | 12 January 2010 |
+| D121 | *Pulsed High-Power Microwave Source Technology* [cite: card b1a2a12d04e5784e p.1 "Pulsed High-Power Microwave Source Technology"] | 28 January 2010 |
+| D122 | *Invisibility Cloaking: Theory and Experiments* [cite: card 972621a74b470223 p.1 "Invisibility Cloaking: Theory and Experiments"] | 2 March 2010 |
+| D123 | *Positron Aerospace Propulsion* [cite: card 1cc0bf60aba6d0eb p.1 "Positron Aerospace Propulsion"] | 2 March 2010 |
+| D124 | *Space Access: Where We've Been . . . and Where We Could Go* [cite: card 468222f8338376d2 p.1 "Space Access: Where We've Been . . . and Where We Could Go"] | 8 March 2010 |
+| D125 | *Inertial Electrostatic Confinement Fusion* [cite: card d7db401d52ec0bfc p.1 "Inertial Electrostatic Confinement Fusion"] | 10 March 2010 |
+| D126 | *Advanced Nuclear Propulsion for Manned Deep Space Missions* [cite: card dfec531c907eaa8c p.1 "Advanced Nuclear Propulsion for Manned Deep Space Missions"] | 11 March 2010 |
+| D127 | *An Introduction to the Statistical Drake Equation* [cite: card aad2f416c0513745 p.1 "An Introduction to the Statistical Drake Equation"] | 11 March 2010 |
+| D128 | *Anomalous Acute and Subacute Field Effects on Human Biological Tissues* [cite: card 171b0f8c71e0ae7d p.1 "Anomalous Acute and Subacute Field Effects on Human Biological Tissues"] | 11 March 2010 |
+| D129 | *Metallic Spintronics* [cite: card b73a7101dc25e2ad p.1 "Metallic Spintronics"] | 23 March 2010 |
+| D130 | *Technological Approaches to Controlling External Devices in the Absence of Limb-Operated Interfaces* [cite: card c9a17def8cbea854 p.1 "Technological Approaches to Controlling External Devices in the Absence of Limb-Operated Interfaces"] | 23 March 2010 |
+| D131 | *The Role of Superconductors in Gravity Research* [cite: card 28f551c3ef1a3d55 p.1 "The Role of Superconductors in Gravity Research"] | 23 March 2010 |
+| D132 | *Advanced Space Propulsion Based on Vacuum (Spacetime Metric) Engineering* [cite: card 1c87b710594da1f8 p.1 "Advanced Space Propulsion Based on Vacuum (Spacetime Metric) Engineering"] | 29 March 2010 |
+| D133 | *The Space-Communication Implications of Quantum Entanglement and Nonlocality* [cite: card ae790d0f8fc88afb p.1 "The Space-Communication Implications of Quantum Entanglement and Nonlocality"] | 30 March 2010 |
+| D134 | *Maverick Inventor Versus Corporate Inventor: Where Will the Next Major Innovations Arise?* [cite: card c094d943b5fcf8a2 p.1 "Maverick Inventor Versus Corporate Inventor: Where Will the Next Major Innovations Arise?"] | 30 March 2010 |
+| D135 | *Antigravity for Aerospace Applications* [cite: card 9967c1c0868ab289 p.1 "Antigravity for Aerospace Applications"] | 30 March 2010 |
+| D136 | *Biosensors and BioMEMS: A Survey of the Present Field* [cite: card 1b4f11abb8ce89e0 p.1 "Biosensors and BioMEMS: A Survey of the Present Field"] | 31 March 2010 |
+| D137 | *State of the Art and Evolution of High-Energy Laser Weapons* [cite: card 90fb386c2e32f003 p.1 "State of the Art and Evolution of High-Energy Laser Weapons"] | 31 March 2010 |
+| D138 | *Warp Drive, Dark Energy, and the Manipulation of Extra Dimensions* [cite: card 628ebe1fba435604 p.1 "Warp Drive, Dark Energy, and the Manipulation of Extra Dimensions"] | 2 April 2010 |
+| D139 | *Traversable Wormholes, Stargates, and Negative Energy* [cite: card 22e9a98032b28fc5 p.1 "Traversable Wormholes, Stargates, and Negative Energy"] | 6 April 2010 |
+| D140 | *High-Frequency Gravitational Wave Communications* [cite: card 619c9d455bbb6bb5 p.1 "High-Frequency Gravitational Wave Communications"] | 6 April 2010 |
+| D141 | *Metamaterials for Aerospace Applications* [cite: card 79507cf7383f8c6b p.1 "Metamaterials for Aerospace Applications"] | 6 April 2010 |
+| D142 | *Concepts for Extracting Energy From the Quantum Vacuum* [cite: card 519c181f4a5aede0 p.1 "Concepts for Extracting Energy From the Quantum Vacuum"] | 6 April 2010 |
+| D143 | *Laser Lightcraft Nanosatellites* [cite: card 347808dc9e66aa78 p.1 "Laser Lightcraft Nanosatellites"] | 1 November 2010 |
+| D144 | *Cockpits in the Era of Breakthrough Flight* [cite: card 79fc255ea64dc7be p.1 "Cockpits in the Era of Breakthrough Flight"] | 1 November 2010 |
+| D145 | *Aneutronic Fusion Propulsion (I)* [cite: card fd42060875c9ee92 p.1 "Aneutronic Fusion Propulsion"] | 1 November 2010 |
+| D146 | *Aneutronic Fusion Propulsion (II)* [cite: card 47785325ca6c118d p.1 "Aneutronic Fusion Propulsion"] | 1 November 2010 |
+| D147 | *Ultracapacitors as Energy and Power Storage Devices for Commercial and Military Applications* [cite: card b4916a5d2b6d8f0f p.1 "Ultracapacitors as Energy and Power Storage Devices for Commercial and Military Applications"] | 1 November 2010 |
+| D148 | *Detection and High Resolution Tracking of Vehicles at Hypersonic Velocities* [cite: card 0824ea3832738511 p.1 "Detection and High Resolution Tracking of Vehicles at Hypersonic Velocities"] | 20 November 2010 |
+| D149 | *MHD Air Breathing Propulsion and Power for Aerospace Applications* [cite: card ac9f24575bf2c5de p.1 "MHD Air Breathing Propulsion and Power for Aerospace Applications"] | 21 November 2010 |
+| D150 | *Quantum Computing and Utilizing Organic Molecules in Automation Technology* [cite: card 57b9d4711a5ad034 p.1 "Quantum Computing and Utilizing Organic Molecules in Automation Technology"] | 10 December 2010 |
+| D151 | *Cognitive Limits on Simultaneous Control of Multiple Unmanned Spacecraft* [cite: card 052b7e0358386432 p.1 "Cognitive Limits on Simultaneous Control of Multiple Unmanned Spacecraft"] | 15 December 2010 |
+| D152 | *Negative Mass Propulsion* [cite: card aca09795e3f15ada p.1 "Negative Mass Propulsion"] | 3 January 2011 |
+| D153 | *Quantum Tomography of Negative Energy States in the Vacuum* [cite: card aa5c76b65d29b476 p.1 "Quantum Tomography of Negative Energy States in the Vacuum"] | 11 January 2011 |
+
+## What kind of reading this is
+
+The set is literature review and forward speculation about technologies, written by specialists in each field. Some papers say so plainly. The cockpit paper builds on a book of propulsion physics and notes: "Although the breakthroughs discussed in this book are not imminent, enough progress has been made to allow for thoughtful speculation about their characteristics and possible implementations." [cite: card 79fc255ea64dc7be p.5 "Although the breakthroughs discussed in this book are not imminent, enough progress has been made to allow for thoughtful speculation about their characteristics and possible implementations."]
+
+The wormhole paper frames its subject as an open engineering problem: "The identification, magnitude, and production of exotic matter are seen to be a key technical challenge, however." [cite: card 22e9a98032b28fc5 p.5 "The identification, magnitude, and production of exotic matter are seen to be a key technical challenge, however."] The warp-drive paper opens with the speed of light and says that "In recent years, however, physicists have discovered two loopholes to Einstein's ultimate speed limit" [cite: card 628ebe1fba435604 p.5 "In recent years, however, physicists have discovered two loopholes to Einstein's ultimate speed limit"], the wormhole and the warp drive.
+
+The Drake-equation paper is about radio searches for distant civilizations, not visitors. "As of 2009, the only physical tools we know that could help us get in touch with aliens are the electromagnetic waves an alien civilization could emit and we could detect." [cite: card aad2f416c0513745 p.4 "As of 2009, the only physical tools we know that could help us get in touch with aliens are the electromagnetic waves an alien civilization could emit and we could detect."] It records that "in the past 50 years of SETI searches, NO extraterrestrial civilization was discovered." [cite: card aad2f416c0513745 p.4 "in the past 50 years of SETI searches, NO extraterrestrial civilization was discovered."]
+
+The paper nearest to a sensor question is D148, on tracking hypersonic vehicles. One of its recommendations is to "Explore the Detection of Vehicles Designed To Be Undetectable" [cite: card 0824ea3832738511 p.3 "Explore the Detection of Vehicles Designed To Be Undetectable"]. The section under that heading is about missiles: "Over the next 30 years, hypersonic cruise missiles will have the ability to travel at speeds of" [cite: card 0824ea3832738511 p.34 "Over the next 30 years, hypersonic cruise missiles will have the ability to travel at speeds of"] up to Mach 8.
+
+## The one paper about encounters
+
+D128 is the exception. Its abstract says: "This paper relates, summarizes, and analyzes evidence of unintended injury to human observers by anomalous advanced aerospace systems." [cite: card 171b0f8c71e0ae7d p.5 "This paper relates, summarizes, and analyzes evidence of unintended injury to human observers by anomalous advanced aerospace systems."] In a text search of the released OCR of all 37 papers, D128 is the only one in which the words UFO or UAP occur. It has its own entry: [DIRD D128 on unintended injury](/finds/dird-d128-unintended-injury-2010). Its appendix case list also includes Levelland, Texas, 1957, which is covered in [Levelland and the fall-1957 wave](/finds/levelland-fall-1957-wave). Its front matter carries a notice that "Further dissemination of the photographs in this publication is not authorized." [cite: card 171b0f8c71e0ae7d p.2 "COPYRIGHT WARNING: Further dissemination of the photographs in this publication is not authorized."]; this entry reproduces no figures from any paper.
+
+## How the count compares with DIA's
+
+DIA's own memos count the reports differently from the shelf. In October 2009 the Defense Warning Office wrote that "The table in Enclosure 1 lists the 26 extensive technical reports delivered to DIA in FY 2009." [cite: card 2c859e85c982478e p.1 "The table in Enclosure 1 lists the 26 extensive technical reports delivered to DIA in FY 2009."] The DIA Director's later memo says that after those 26, "Twelve additional reports were produced and delivered." [cite: card e19fbb338efc608c p.1 "Twelve additional reports were produced and delivered."] That makes 38. The archive holds 37 DIRDs, and the series notes divide them 27 and 10. This entry states the counts and does not try to reconcile them.
+
+## Where this sits in the archive
+
+- The contract these papers were written under, and the 2009 request to place part of the program under a restricted special access program, are in [A Senator Asks for a Restricted Program, and DIA Says No](/finds/aawsap-reid-restricted-sap-2009).
+- The contractor's own plans and monthly reports, which describe how the papers were commissioned, are in [What BAASS Told DIA](/finds/baass-aawsap-contractor-reports-2008-2010).
+- For other material in the archive that turns out not to be about UAP at all, see [What's not UAP](/finds/whats-not-uap).
+
+## What we're not claiming
+
+We are not claiming that these papers describe technologies anyone has built, or that any of them was written about an observed object. With the single exception of D128, their subjects are physics, materials, propulsion, communication and human-machine engineering, and they are written as reviews and projections. We are not judging the science in any paper. We do not identify any author behind an "AAP Person" label, we reproduce no figures, and we do not explain the difference between DIA's count of 38 reports and the 37 in the archive. The word-search statement about D128 is our own search of the released OCR, which may miss words the OCR misread. Every quotation above is verbatim from the released OCR, pinned to its card and page. The selection and framing are ours.
+
+### aawsap-reid-restricted-sap-2009 — A Senator Asks for a Restricted Program, and DIA Says No: The Government Side of AAWSAP, 2008–2010
+
+- URL: https://pursueindex.com/finds/aawsap-reid-restricted-sap-2009
+- Published: 2026-12-01
+- Cards: 2d5ef2241949cd51, 87e825d57fc835d5, 419ad0ffefd1343c, eb84be089be1d2ad, 7b0ca66a91c704d1, 3450511c8f84fe3d, 2c859e85c982478e, 85845b4df2788776, 3bccb95aaaf026b3, be0a81d67c57548d, e19fbb338efc608c
+
+Release 6 published the founding paperwork of DIA's Advanced Aerospace Weapon System Applications Program: the July 2008 Statement of Objectives, the September 2008 order to Bigelow Aerospace Advanced Space Studies (BAASS), and the modifications that took the contract to $21,948,810 and extended it to December 2010. Release 8 adds the political and security side. In June 2009 Senator Harry Reid wrote to the Deputy Secretary of Defense asking for a 'Restricted Special-Access-Program' with a 'Bigoted Access List' for parts of what his letter calls AATIP. DIA's November 2009 review found no adequate justification: the first year's deliverables were unclassified, and the information in them was not owned or controlled by the government. A DIA memo released with the set gives the funding history (a $10 million add sponsored by Senators Reid and Inouye, then $12 million) and says that at a November 2009 meeting the reports were judged of limited value to DIA. This entry reads the documents in date order and states what each says.
+
+## What the documents are
+
+From Release 6 (September 2026):
+
+- **DOW-UAP-D110** (`2d5ef2241949cd51`): *AAWSAP Statement of Objectives*, July 18, 2008.
+- **DOW-UAP-D111** (`419ad0ffefd1343c`): *AAWSAP Solicitation and Original Order*, September 22, 2008.
+- **DOW-UAP-D113** (`3bccb95aaaf026b3`): *AAWSAP Contract Modification P00002*, effective February 2, 2010.
+- **DOW-UAP-D116** (`be0a81d67c57548d`): *AAWSAP Contract Modification P00005*, September 28, 2010.
+
+From Release 8 (November 2026):
+
+- **DOW-UAP-D182** (`87e825d57fc835d5`): the August 2008 public solicitation notice, released as *AAWSAP Statement of Work*.
+- **DOW-UAP-D187** (`eb84be089be1d2ad`): DIA talking paper for the Director, January 2, 2009, ahead of a visit by Senator Reid.
+- **DOW-UAP-D184** (`7b0ca66a91c704d1`): DIA talking paper for the Director, May 4, 2009, for the same purpose.
+- **DOW-UAP-D183** (`3450511c8f84fe3d`): Senator Harry Reid's letter to the Deputy Secretary of Defense, June 24, 2009, with an attachment.
+- **DOW-UAP-D188** (`2c859e85c982478e`): DIA info memo reviewing the first-year deliverables, October 30, 2009.
+- **DOW-UAP-D185** (`85845b4df2788776`): DIA info memo reviewing the special access program request, November 13, 2009.
+- **DOW-UAP-D186** (`e19fbb338efc608c`): DIA Director's info memo on the program. The page carries no date; the release titles it December 2010.
+
+People below the level of the two senators appear in these papers either by office or as numbered "AAP Person" labels, and many names and phone lines are redacted. This entry names the senators, who are named throughout the documents as the program's sponsors, refers to everyone else by role, and does not try to identify anyone behind a label.
+
+## The objectives and the award, 2008
+
+The Statement of Objectives sets the program's frame: "The objective of this program is to understand the physics and engineering of these applications as they apply to the foreign threat out to the far term, i.e., from now through the year 2050." [cite: card 2d5ef2241949cd51 p.1 "The objective of this program is to understand the physics and engineering of these applications as they apply to the foreign threat out to the far term, i.e., from now through the year 2050."] It adds that "The focus is not on extrapolations of current aerospace technology." [cite: card 2d5ef2241949cd51 p.1 "The focus is not on extrapolations of current aerospace technology."] It lists twelve study areas, from lift and propulsion to signature reduction and human effects; the fifth is "spatial/temporal translation" [cite: card 2d5ef2241949cd51 p.1 "spatial/temporal translation"].
+
+The Release 8 copy of the public notice shows how it was advertised. It was posted on "August 18, 2008" [cite: card 87e825d57fc835d5 p.1 "August 18, 2008"] as a "Total Small Business" set-aside [cite: card 87e825d57fc835d5 p.1 "Total Small Business"], and it reproduces the same objectives text word for word [cite: card 87e825d57fc835d5 p.2 "The objective of this program is to understand the physics and engineering of these applications as they apply to the foreign threat out to the far term"].
+
+The January 2009 talking paper records the result: "DIA received only one bid, from Bigelow Aerospace Advanced Space Studies (BAASS), in response to the RFP." [cite: card eb84be089be1d2ad p.1 "DIA received only one bid, from Bigelow Aerospace Advanced Space Studies (BAASS), in response to the RFP."] The order of September 22, 2008 incorporates the BAASS proposal by reference and shows a total award amount of "$21,948,810.00" [cite: card 419ad0ffefd1343c p.1 "$21,948,810.00"]. Its base-year line items include "Monthly Status Reports" [cite: card 419ad0ffefd1343c p.3 "Monthly Status Reports"] and a "Research Report for Tasks 3.a.1. - 3.a.12" [cite: card 419ad0ffefd1343c p.3 "Research Report for Tasks 3.a.1. - 3.a.12"], one research line for each of the twelve areas.
+
+## Talking papers for the Director before the Senator's visits
+
+The two talking papers were written so the DIA Director would be current "should Senator Reid raise the topic" [cite: card eb84be089be1d2ad p.1 "should Senator Reid raise the topic"]. They give the origin of the program in congressional language: "Senator Inouye (D-HI) and Senator Reid (D-Nev) sponsored language in the July 2008 Supplemental Appropriation bill" [cite: card eb84be089be1d2ad p.1 "Senator Inouye (D-HI) and Senator Reid (D-Nev) sponsored language in the July 2008 Supplemental Appropriation bill"]. They describe the senator's motive in the agency's words: "Senator Reid has a deep interest in the potential threat posed by unconventional aerospace technologies" [cite: card eb84be089be1d2ad p.1 "Senator Reid has a deep interest in the potential threat posed by unconventional aerospace technologies"]. The January paper reports that "The Defense Security Service conducted a site inspection on the BAASS facility on 17 December 2008." [cite: card eb84be089be1d2ad p.1 "The Defense Security Service conducted a site inspection on the BAASS facility on 17 December 2008."]
+
+The May 2009 paper reports favorably on the contractor. DIA "reviewed the PMPs and rated them as very good to excellent." [cite: card 7b0ca66a91c704d1 p.1 "DIA reviewed the PMPs and rated them as very good to excellent."] The paper reports that "BAASS performance has been excellent." [cite: card 7b0ca66a91c704d1 p.2 "BAASS performance has been excellent."] It mentions planning for "a FY10 university grant program for advanced aerospace research and experimentation" [cite: card 7b0ca66a91c704d1 p.2 "The establishment of a FY10 university grant program for advanced aerospace research and experimentation"], and it closes: "The continued support and guidance of Senator Reid and Senator Inouye is crucial to the success of this endeavor." [cite: card 7b0ca66a91c704d1 p.2 "The continued support and guidance of Senator Reid and Senator Inouye is crucial to the success of this endeavor."]
+
+## The letter, June 24, 2009
+
+Senator Reid's letter to the Deputy Secretary of Defense uses a different name for the program. It first calls it the "Advanced Aerospace Threat and Identification Program (AAITP)" [cite: card 3450511c8f84fe3d p.1 "Advanced Aerospace Threat and Identification Program (AAITP)"], then AATIP. It says "much progress has been made with the identification of several highly sensitive, unconventional aerospace-related findings" [cite: card 3450511c8f84fe3d p.1 "much progress has been made with the identification of several highly sensitive, unconventional aerospace-related findings"], and makes its request:
+
+> "I require your assistance in establishing a Restricted Special-Access-Program (SAP) with a Bigoted Access List for specific portions of the AATIP." [cite: card 3450511c8f84fe3d p.1 "I require your assistance in establishing a Restricted Special-Access-Program (SAP) with a Bigoted Access List for specific portions of the AATIP."]
+
+"Bigoted" [sic] is the letter's own word, here and in the attachment. The letter argues that "Even the use of conventional SAP protocols will not adequately ensure that all aspects of the project are properly secured." [cite: card 3450511c8f84fe3d p.1 "Even the use of conventional SAP protocols will not adequately ensure that all aspects of the project are properly secured."] One of its reasons concerns industry: "Public awareness of an industry's AATIP affiliation may discourage that industry's further participation with the U.S. Government in this program." [cite: card 3450511c8f84fe3d p.2 "Public awareness of an industry's AATIP affiliation may discourage that industry's further participation with the U.S. Government in this program."]
+
+The attachment sketches the program as proposed. It gives an "Unclassified Nickname: Advanced Aerospace Threat Identification Program (AATIP)" [cite: card 3450511c8f84fe3d p.4 "Unclassified Nickname: Advanced Aerospace Threat Identification Program (AATIP)"] and a "Program Length: FY09-FY13 (Preliminary)" [cite: card 3450511c8f84fe3d p.4 "Program Length: FY09-FY13 (Preliminary)"]. It then has two rosters. The "FY 10 Preliminary Bigoted List of Government Personnel" [cite: card 3450511c8f84fe3d p.4 "FY 10 Preliminary Bigoted List of Government Personnel:"] has eleven entries: the Deputy Secretary, the two senators, a Senate staff member and seven pseudonymized government, Navy and Marine Corps entries. The "FY 10 Preliminary Bigoted List of Contractor Personnel funded under the AATIP" [cite: card 3450511c8f84fe3d p.4 "FY 10 Preliminary Bigoted List of Contractor Personnel funded under the AATIP:"] has three pseudonymized BAASS entries.
+
+## DIA's review of the first year, October 2009
+
+Two weeks before it answered the letter, DIA's Defense Warning Office sent its Director a review of the deliverables. "The table in Enclosure 1 lists the 26 extensive technical reports delivered to DIA in FY 2009." [cite: card 2c859e85c982478e p.1 "The table in Enclosure 1 lists the 26 extensive technical reports delivered to DIA in FY 2009."] Those reading the papers from outside DIA included "three research staff members at Sandia National Laboratories" [cite: card 2c859e85c982478e p.1 "including three research staff members at Sandia National Laboratories"], and the memo reports that "all of the reviews were positive, some exceptionally so." [cite: card 2c859e85c982478e p.1 "all of the reviews were positive, some exceptionally so."] It says "DWO intends to publish them in coming weeks as Defense Intelligence Studies." [cite: card 2c859e85c982478e p.1 "DWO intends to publish them in coming weeks as Defense Intelligence Studies."] It also expects that "Congress apparently will fund the contract's option year one at $12 million." [cite: card 2c859e85c982478e p.2 "Congress apparently will fund the contract's option year one at $12 million."] The enclosure table lists the 26 titles with pseudonymized authors, among them an "Improved Statistical Approach to Drake Equation" [cite: card 2c859e85c982478e p.3 "Improved Statistical Approach to Drake Equation"].
+
+## The answer, November 13, 2009
+
+DIA's Deputy Director answered in a memo to the director of special programs in the Office of the Under Secretary of Defense for Intelligence. The memo names the program twice, as the contract and as "referred to in Senator Reid's letter as the Advanced Aerospace Threat and Identification Program" [cite: card 85845b4df2788776 p.1 "referred to in Senator Reid's letter as the Advanced Aerospace Threat and Identification Program"]. Its conclusion is in the first paragraph: "DIA cannot find adequate justification to establish a restricted SAP." [cite: card 85845b4df2788776 p.1 "DIA cannot find adequate justification to establish a restricted SAP."]
+
+The reasons are practical. The first year's documents "were unclassified because the contractor had not established a secure facility, and program employees were being vetted for clearances." [cite: card 85845b4df2788776 p.1 "were unclassified because the contractor had not established a secure facility, and program employees were being vetted for clearances."] For FY 2010, "four to six of the original technical reports will be expanded to included classified data." [cite: card 85845b4df2788776 p.1 "four to six of the original technical reports will be expanded to included classified data."] Classifying the whole program by original authority was inadvisable because "Information contained in the reports is not owned by, produced by or for, or under control of the U.S. government" [cite: card 85845b4df2788776 p.1 "Information contained in the reports is not owned by, produced by or for, or under control of the U.S. government"].
+
+The memo then addresses the letter's claim of sensitive findings directly. "DIA is unaware of any report containing information sufficiently sensitive and vulnerable to require extra protection" [cite: card 85845b4df2788776 p.2 "DIA is unaware of any report containing information sufficiently sensitive and vulnerable to require extra protection"]. It offers its own reading of the letter: "DIA assumes these statements are in reference to future phases of this program" [cite: card 85845b4df2788776 p.2 "DIA assumes these statements are in reference to future phases of this program"].
+
+## The money and the end of the contract
+
+The contract modification of February 2010 provided "funding in the amount of $11,948,810.00 for the Exercise of Option Year I of Contract HHM402-08-C-0072" [cite: card 3bccb95aaaf026b3 p.2 "Provide funding in the amount of $11,948,810.00 for the Exercise of Option Year I of Contract HHM402-08-C-0072"]. The same modification was to "Identify impacts to deliverables as a result of reduced funding for Option Year 1." [cite: card 3bccb95aaaf026b3 p.2 "Identify impacts to deliverables as a result of reduced funding for Option Year 1."] With it, "the total obligated amount for this contract is $21,948,810.00." [cite: card 3bccb95aaaf026b3 p.2 "the total obligated amount for this contract is $21,948,810.00."] In September 2010 a further modification would "Bilaterally extend the POP from 09/22/2010 to 12/21/2010." [cite: card be0a81d67c57548d p.1 "Bilaterally extend the POP from 09/22/2010 to 12/21/2010."] It added: "No funding is required for this extension." [cite: card be0a81d67c57548d p.1 "No funding is required for this extension."]
+
+The DIA Director's memo, the last paper in the set, summarizes the program in two pages. The program was first funded "by Senators Reid and Inouye with a $10 million add." [cite: card e19fbb338efc608c p.1 "by Senators Reid and Inouye with a $10 million add."] BAASS was "the only bid" [cite: card e19fbb338efc608c p.1 "the only bid"]. "BAASS identified and worked with academics and scientists to produce 26 technical reports by June, 2009." [cite: card e19fbb338efc608c p.1 "BAASS identified and worked with academics and scientists to produce 26 technical reports by June, 2009."] One of them, *Advanced Space Propulsion Based on Vacuum (Spacetime Metric) Engineering*, "was published in March, 2010." [cite: card e19fbb338efc608c p.1 "Advanced Space Propulsion Based on Vacuum (Spacetime Metric) Engineering was published in March, 2010."] Then "The FY 2010 Defense Appropriations Act included a $12 million add for the project." [cite: card e19fbb338efc608c p.1 "The FY 2010 Defense Appropriations Act included a $12 million add for the project."] and "Twelve additional reports were produced and delivered." [cite: card e19fbb338efc608c p.1 "Twelve additional reports were produced and delivered."]
+
+On the letter, the memo repeats that "insufficient grounds existed to classify the program, invoke an ACCM, or establish a restricted SAP." [cite: card e19fbb338efc608c p.2 "insufficient grounds existed to classify the program, invoke an ACCM, or establish a restricted SAP."] It then reports a meeting in November 2009 between the Deputy Secretary of Defense, the DIA Director and Senator Reid: "At that time, we determined the reports were of limited value to DIA" [cite: card e19fbb338efc608c p.2 "we determined the reports were of limited value to DIA"]. The Director suggested that after the contract ended "the project could be transitioned to another agency or component better suited to oversee the project." [cite: card e19fbb338efc608c p.2 "the project could be transitioned to another agency or component better suited to oversee the project."]
+
+Two counts are worth setting side by side. The memo's figures give 26 reports plus 12 more, 38 in all; its list of titles, enclosure 1, is not in the release [cite: card e19fbb338efc608c p.1 "A list of these first 26 technical reports is enclosure 1."]. The archive holds 37 of the reports themselves, as DOW-UAP-D117 to D153. This entry states the two numbers and does not try to reconcile them.
+
+## Where this sits in the archive
+
+- The contractor's side of the same contract (BAASS's plan, monthly reports and 2010 summary) has its own entry: [What BAASS Told DIA](/finds/baass-aawsap-contractor-reports-2008-2010).
+- The 37 reports are read as a set in [the AAWSAP report shelf](/finds/aawsap-dird-shelf-2009-2010).
+- BAASS's own 2009 write-ups of two military cases are in [BAASS on the Nimitz encounter and RAF Lakenheath](/finds/baass-nimitz-lakenheath-2009).
+
+## What we're not claiming
+
+We are not claiming that the "highly sensitive" findings Senator Reid's letter mentions exist, or that they do not. The letter asserts them; DIA's review says it is unaware of any such report and assumes the letter refers to future work. We are not claiming the restricted program was ever set up: these papers show the request and DIA's refusal, restated in the later memo, and nothing in the set shows a later decision. We do not explain why the reports number 38 in DIA's arithmetic and 37 in the archive, and we do not say who is behind any "AAP Person" label or redaction. The documents also disagree about their own program's name (AAWSAP, AAITP, AATIP); we report each as written. Every quotation above is verbatim from the released OCR, pinned to its card and page. The selection and framing are ours.
+
+### baass-nimitz-lakenheath-2009 — BAASS on the Nimitz 'Tic Tac' and RAF Lakenheath: Two Military Cases in the Contractor's 2009 Ten Month Report
+
+- URL: https://pursueindex.com/finds/baass-nimitz-lakenheath-2009
+- Published: 2026-12-01
+- Cards: 38c1c66ea5d971c9
+
+DOW-UAP-D172 is Bigelow Aerospace Advanced Space Studies' Ten Month Report to DIA, dated July 30, 2009. Its investigations section holds two cases BAASS calls examples of interactions between U.S. military pilots and advanced aerospace vehicles. The first is a recollection, written about four years later by a Marine squadron commander who flew that day, of the late-2004 events off Southern California: an ocean disturbance, a two-ship of F/A-18Fs that saw a 'Tic Tac'-shaped object without getting a radar or sensor track on it, and a second two-ship whose radar showed jamming indications before its targeting pod recorded the object. The second is an interview with the lead F-15C pilot in a January 2007 encounter near RAF Lakenheath, who by 2009 believed the small black object was most likely a weather balloon. A third write-up, a May 2009 near-miss reported by an airline pilot over Texas, records a local official's view that the object was a rocket. This entry reads the three write-ups as what they are: a contractor's summaries of recollections, gathered years after the events.
+
+## What the documents are
+
+- **DOW-UAP-D172** (`38c1c66ea5d971c9`): *BAASS Ten Month Report*, July 30, 2009, 538 pages. The title page reads "Ten Month Report" over the date [cite: card 38c1c66ea5d971c9 p.3 "Ten Month Report"].
+
+The report sits between the June and November 2009 monthly reports that Release 7 published. Its table of contents lists a section on "BAASS Investigations" beginning at report page 50 [cite: card 38c1c66ea5d971c9 p.5 "2A BAASS Investigations"], alongside progress reports on the nine projects, including Blue Book Materials and Oral History [cite: card 38c1c66ea5d971c9 p.5 "Project Oral History"]. This entry reads only the case write-ups at PDF pages 85 to 101.
+
+Every page carries the same notice: "This information is proprietary and cannot be disseminated or used without prior written consent from the Operating Manager of BAASS" [cite: card 38c1c66ea5d971c9 p.85 "This information is proprietary and cannot be disseminated or used without prior written consent from the Operating Manager of BAASS"]. Names of the aircrew, controllers and BAASS staff are withheld under 1843(a) throughout. This entry does not try to identify anyone. Several pages of the report, including its cover, are images with no text of their own, and this entry cites none of them.
+
+## Why BAASS put these two cases together
+
+The report introduces the pair as "examples of cases involving the interactions between United States military pilots and advanced aerospace vehicles" [cite: card 38c1c66ea5d971c9 p.87 "involving the interactions between United States military pilots and advanced aerospace vehicles."]. It adds that "When initially investigated, both cases were deemed of potential national security interest." [cite: card 38c1c66ea5d971c9 p.87 "When initially investigated, both cases were deemed of"] The phrase "advanced aerospace vehicles" is BAASS's framing. As the write-ups show, one of the two pilots later settled on an ordinary explanation.
+
+## The Nimitz account, late 2004
+
+The first write-up is "summarized by BAASS Lead Program Manager" [cite: card 38c1c66ea5d971c9 p.87 "summarized by BAASS Lead Program Manager"], who was commanding officer of the Marine F/A-18C squadron VMFA-232 at the time [cite: card 38c1c66ea5d971c9 p.87 "Commanding Officer of VMFA-232 at the time of the incident."]. BAASS calls it "a sentinel case for BAASS in that it directly intersects national security" [cite: card 38c1c66ea5d971c9 p.87 "considered a sentinel case for BAASS in that it directly intersects national security"] and says "A full report on this investigation will be forthcoming." [cite: card 38c1c66ea5d971c9 p.87 "A full report on this investigation"] That fuller report is not in this release.
+
+The writer is plain about his sources: "The details in this report are from my recollection and from a telephonic discussion with the pilot of the lead aircraft" [cite: card 38c1c66ea5d971c9 p.87 "The details in this report are from my recollection and from a telephonic discussion with the pilot of the lead aircraft"]. He does not know the date: "Exact dates are unknown." [cite: card 38c1c66ea5d971c9 p.87 "Exact dates are unknown."] From his log book he narrows it to "November 12, November 14, or December 8, 2004" [cite: card 38c1c66ea5d971c9 p.88 "November 12, November 14, or December 8, 2004"]. The squadron belonged to Carrier Air Wing 11, assigned to "the USS Nimitz Strike Group" [cite: card 38c1c66ea5d971c9 p.88 "the USS Nimitz Strike Group"].
+
+### What the writer saw
+
+Flying alone on a post-maintenance check flight, he was asked by his controller to investigate "an unidentified airborne contact" [cite: card 38c1c66ea5d971c9 p.88 "investigate an unidentified airborne contact"]. The controller asked whether he had ordnance aboard, which he found "very odd" [cite: card 38c1c66ea5d971c9 p.89 "very odd since no controller had ever asked me this"]. Approaching the reference point he saw "a rather large disturbance in the ocean surface" [cite: card 38c1c66ea5d971c9 p.89 "I could see a rather large disturbance in the ocean"], which he estimated at "between 50-100 meters in diameter and close to round" [cite: card 38c1c66ea5d971c9 p.89 "The ocean disturbance appeared to be between 50-100 meters in diameter and close"]. He offers two comparisons, a submarine or ship going under, or "a possible area of shoal water" [cite: card 38c1c66ea5d971c9 p.89 "It also looked like a possible area of shoal"]. He saw nothing else: "I did not see any object or vessel associated with the disturbance" [cite: card 38c1c66ea5d971c9 p.89 "I did not see any object or vessel associated with the"].
+
+### What he was told afterwards
+
+The rest of the account is second-hand. Back aboard, in the carrier intelligence center, his intelligence officer asked whether he had seen "the supersonic Tic Tac?" [cite: card 38c1c66ea5d971c9 p.90 "the supersonic Tic Tac?"]. He was told the ships' radars had been observing a contact in about the same location "for several days" [cite: card 38c1c66ea5d971c9 p.90 "for several days"]. The commanding officer of VFA-41 then told him the story of his own two-ship, with details "supplemented by information provided" in a phone call on January 6, 2009 [cite: card 38c1c66ea5d971c9 p.90 "by information provided by"].
+
+As relayed, the object "was described as the shape of a" Tic Tac breath mint [cite: card 38c1c66ea5d971c9 p.91 "The object was described as the shape of a"], about the size of "an AV-8B aircraft – 46 ft. in length" [cite: card 38c1c66ea5d971c9 p.91 "an AV-8B aircraft – 46 ft. in length"], with no visible aerodynamic surfaces. It is said to have turned with them and then departed "at acceleration rates that he could not conceive" [cite: card 38c1c66ea5d971c9 p.91 "at acceleration rates that he could not conceive."], with "all four aircrew" losing sight of it within seconds [cite: card 38c1c66ea5d971c9 p.91 "Within seconds, all four aircrew lost visual contact with the object."].
+
+### Two two-ships, two different sensor records
+
+The account is specific about sensors, and the two flights differ.
+
+The two-ship that saw the object did not track it: they "did not gain a radar or sensor track on the object, nor did they attempt to once they saw the object visually" [cite: card 38c1c66ea5d971c9 p.91 "did not gain a radar or sensor track on the object, nor did they attempt to once they saw the object visually."]. They were also "not recording their" Helmet Targeting System displays [cite: card 38c1c66ea5d971c9 p.91 "not recording their"]. The account says an airborne E-2C then reported the object at their CAP point, and that "Apparently, the E-2C was able to track the object with their onboard surveillance radar." [cite: card 38c1c66ea5d971c9 p.92 "Apparently, the E-2C was able to"]
+
+A second two-ship of F/A-18Fs was then vectored toward the object. One of its aircrew "was able to gain a radar contact of the unidentified object" [cite: card 38c1c66ea5d971c9 p.92 "was able to gain a radar contact of the unidentified object"]. When the radar was commanded to single-target track, it "displayed jamming indications and was unable to maintain track" [cite: card 38c1c66ea5d971c9 p.92 "the radar displayed jamming indications and was unable to maintain track."]; the details are said to be "above the classification of this document" [cite: card 38c1c66ea5d971c9 p.92 "above the classification of this document"]. The aircraft then tracked the object with its ATFLIR pod "for 2-3 minutes and recorded the ATFLIR display" [cite: card 38c1c66ea5d971c9 p.92 "minutes and recorded the ATFLIR display."]. Before anyone in that flight saw it, "the ATFLIR broke track, and the object was not observed by any additional aircraft sensors" [cite: card 38c1c66ea5d971c9 p.92 "the ATFLIR broke track, and the object was not observed by any additional aircraft"].
+
+So, as BAASS records it, the crew that saw the object had no track, and the crew that had a track (radar briefly, infrared for two to three minutes) did not see it.
+
+### What was and was not reported
+
+The writer says no one he knew of was asked about it officially: the lead pilot "was never officially asked about the incident" beyond the people he reported to on the carrier [cite: card 38c1c66ea5d971c9 p.92 "states that he was never officially asked about the"]. "However, none of us know if there was an official report of the events released by CSG-11, USS Nimitz, or any other commands." [cite: card 38c1c66ea5d971c9 p.92 "none of us know if"] The account closes on the mood aboard: intelligence staff in foil hats, and "For the next several days the ship's crew played stereotypical UFO movies on the closed circuit television." [cite: card 38c1c66ea5d971c9 p.93 "For the next several days the ship's crew played stereotypical UFO movies on the closed circuit television."] The writer's last line is his own judgment of how it will be remembered, that those present "will remember its occurrence for the rest of their lives." [cite: card 38c1c66ea5d971c9 p.93 "will remember its occurrence for the rest of their lives."]
+
+## RAF Lakenheath, January 12, 2007
+
+The second case starts from a recording. Radio hobbyists in England recorded "airborne U.S. Air Force F-15C aircraft stationed at RAF Base Lakenheath" [cite: card 38c1c66ea5d971c9 p.94 "airborne U.S. Air Force F-15C aircraft stationed"] on "the afternoon of January 12, 2007" [cite: card 38c1c66ea5d971c9 p.94 "On the afternoon of January 12, 2007"]. BAASS spoke by phone with a former commanding officer of the 493rd Fighter Squadron and interviewed the lead pilot face to face, and says these "confirmed that the recording is authentic and the event did take place" [cite: card 38c1c66ea5d971c9 p.94 "confirmed that the recording is authentic and the event did"]. It also corrects the press version: "The F-15Cs were the first to detect the unidentified object via their airborne radar." [cite: card 38c1c66ea5d971c9 p.94 "The F-15Cs were the first to detect the unidentified object via"]
+
+BAASS's summary is short. "Two separate F-15Cs tracked the object on radar numerous times." [cite: card 38c1c66ea5d971c9 p.94 "Two separate F-15Cs tracked the object on radar numerous times."] The object was seen or tracked between 17,000 and 18,000 feet and described as "a very small black object" [cite: card 38c1c66ea5d971c9 p.95 "a very small black"], "softball to watermelon" in size [cite: card 38c1c66ea5d971c9 p.95 "softball to watermelon"]. "The flight made (at least) four passes by the object to try and identify it." [cite: card 38c1c66ea5d971c9 p.95 "The flight made (at least) four passes by the object to try and identify it."]
+
+The summary also carries the explanation. "The object the pilots observed may have been some type of balloon." [cite: card 38c1c66ea5d971c9 p.95 "The object the pilots observed may have been some type of balloon."] In the interview of April 18, 2009, the lead pilot "now believes that the object he observed was most likely a weather balloon" [cite: card 38c1c66ea5d971c9 p.100 "now believes that the object he observed was most"], reasoning that it "appeared to be traveling with the wind, and no other logical explanation exists for the sighting" [cite: card 38c1c66ea5d971c9 p.100 "wind, and no other logical explanation exists for the sighting."]. The interview notes that he "openly stated that he does not believe in UFOs" [cite: card 38c1c66ea5d971c9 p.97 "openly stated that he does not believe in UFOs."].
+
+BAASS checked his memory against the tape and found gaps. "Some of" his "current recollection does not appear to correlate with the information transmitted during the recording" [cite: card 38c1c66ea5d971c9 p.100 "current recollection does not appear to"]. One example: "The recording states the radar depicted the object traveling at 80 knots at times," while his recollection "was that the object never exceeded 60 knots" [cite: card 38c1c66ea5d971c9 p.101 "The recording states the radar depicted the object traveling at 80"]. The radar's breaks in lock "would not be abnormal for very slow speed targets and does not necessarily indicate any unusual conditions, such as jamming" [cite: card 38c1c66ea5d971c9 p.101 "does not necessarily indicate any unusual conditions, such as jamming."]. Nothing else from the flight survives: he recorded over his cockpit tapes on the next mission, and "No authentic cockpit media exists today." [cite: card 38c1c66ea5d971c9 p.99 "No authentic cockpit media exists today."]
+
+BAASS's own forecast for the case was modest: even if more records turned up and the object stayed unidentified, "it is unlikely that any additional technological information will be acquired regarding the observed object" [cite: card 38c1c66ea5d971c9 p.96 "information will be acquired regarding the observed object."].
+
+## A third write-up: a near-miss over Texas, May 2009
+
+Just before the two military cases, the report logs a civil case. On May 29, 2009, the pilot of an airliner that had just left Houston "reported to the Control Tower, that at around 11,000 feet, an object had passed within 150 feet of the craft" [cite: card 38c1c66ea5d971c9 p.85 "reported to the Control Tower, that at around 11,000 feet, an object had passed within 150 feet of the craft."]. Local and federal agencies would not release reports because it was "a 'active' investigation" [cite: card 38c1c66ea5d971c9 p.85 "because it is a 'active' investigation"]. The local official BAASS met "is fairly confident, that the 'object' was in-fact a rocket, as described by the Pilot of the aircraft" [cite: card 38c1c66ea5d971c9 p.86 "is fairly confident, that the 'object' was"]. The write-up ends: "To date, no launch site has been determined, and no retrieval of the rocket has been made." [cite: card 38c1c66ea5d971c9 p.86 "To date, no launch site has been determined, and no retrieval of the"]
+
+## Where this sits in the archive
+
+- The rest of this contractor's paper trail, including its November 2010 summary report that runs modeling software on the Nimitz encounter using speed figures it calls parametric, is in [What BAASS Told DIA](/finds/baass-aawsap-contractor-reports-2008-2010). The Ten Month Report falls between the June and November 2009 monthly reports read there.
+- BAASS's field work at the Utah ranch, which the same report covers at length, has its own entry: [the BAASS Utah ranch investigation](/finds/baass-utah-ranch-investigation-2010).
+- The contract's government side, and the 2009 attempt to restrict access to it, is in [AAWSAP and the request for a restricted program](/finds/aawsap-reid-restricted-sap-2009).
+- For how Navy aircrew encounters were being written down a decade and a half later, see [Range Foulers](/finds/navy-range-fouler-debriefs-2019-2020).
+
+## What we're not claiming
+
+We are not claiming that anything in these write-ups happened as described, or that any object in them was an advanced vehicle. That phrase is BAASS's. The Nimitz account is one participant's recollection, written down about four years later, and most of it is what he was told by others; no ATFLIR recording, radar data or official report is in this release, and the writer says he does not know whether one exists. Its two flights give different sensor records, and we report both without reconciling them. The Lakenheath lead pilot thought the object was most likely a weather balloon, BAASS found his memory at odds with the recording in places, and no cockpit media survives. The Texas object was thought by a local official to be a rocket. We do not name or try to identify anyone whose name was withheld. Every quotation above is verbatim from the released OCR, pinned to its card and page. The selection and framing are ours.
+
+### centcom-misrep-uap-2022-2025 — CENTCOM Mission Reports, 2022 and 2025: Two Squadrons, the Same Words, and Then a Form
+
+- URL: https://pursueindex.com/finds/centcom-misrep-uap-2022-2025
+- Published: 2026-12-01
+- Cards: 022308e774bc2f25, c0bf728e03f3f8c2, 1f5dcf09c3bcc614, b02c9d82381561f8
+
+Four MISREPs in Release 6 show two ways a CENTCOM crew writes down a UAP. On 5 May 2022, two attack squadrons, the 196th and the 20th, each logged UAPs 'flying sporatically' over a target area at 80 to 180 mph and 1 to 2 meters in size, in sentences that are close to word for word; the 196th's report codes the observed activity as 'UAS'. In 2025, two more reports from the same operation fill in the structured UAP block that earlier finds already read in 2023 and 2024 reports: physical state, propulsion, intelligent control, advanced capabilities, effects on persons. The answers are mostly UNKNOWN, NO, blank or redacted. This entry reads the four forms field by field and does not decide what any of the objects were.
+
+## What the documents are
+
+- **DOW-UAP-D106** (`022308e774bc2f25`): Mission Report 7468013, 196th Attack Squadron, 5–6 May 2022, 6 pages.
+- **DOW-UAP-D109** (`c0bf728e03f3f8c2`): Mission Report 7467030, 20th Attack Squadron, 4–5 May 2022, 6 pages.
+- **DOW-UAP-D108** (`1f5dcf09c3bcc614`): Mission Report prod-dod-11604218, 29–30 July 2025, 8 pages.
+- **DOW-UAP-D107** (`b02c9d82381561f8`): Mission Report prod-dod-11937169, 28–29 October 2025, 8 pages.
+
+All four were declassified by USCENTCOM's chief of staff in June and July 2026 [cite: card 022308e774bc2f25 p.1 "Declassified on: 30 June 2026"] [cite: card b02c9d82381561f8 p.1 "Declassified on: 20260608"]. Each names the operation: "Operation: INHERENT RESOLVE" [cite: card 022308e774bc2f25 p.1 "Operation: INHERENT RESOLVE"]. The originators are listed as "196 ATKS" [cite: card 022308e774bc2f25 p.1 "Originator (Unit or Squadron): 196 ATKS"] and "20 ATKS" [cite: card c0bf728e03f3f8c2 p.2 "Originator (Unit or Squadron): 20 ATKS"] for the 2022 pair, and "65 SOS" [cite: card 1f5dcf09c3bcc614 p.2 "Originator (Unit or Squadron): 65 SOS"] and "11 ATKS" [cite: card b02c9d82381561f8 p.2 "Originator (Unit or Squadron): 11 ATKS"] for the 2025 pair.
+
+Large parts of every report are withheld. Aircraft, callsigns, locations, sensors and observers' names are marked (b)(1)(B), 1.4a, 1.4g or (b)(6), and whole lines read only "[REDACTED]". What follows is what is left legible.
+
+## May 2022: the activity is coded "UAS"
+
+The 196th's report is the clearer of the two 2022 forms, and its structured fields come first. Its observation block gives the time and the method, then classifies what was seen: "Observed Activity Description: UAS" [cite: card 022308e774bc2f25 p.6 "Observed Activity Description: UAS"], "Method of Observation: FMV" [cite: card 022308e774bc2f25 p.6 "Method of Observation: FMV"]. UAS is the military term for an uncrewed aircraft system. The same block puts the observing aircraft at "Range: 4.98NM" from the activity [cite: card 022308e774bc2f25 p.6 "Range: 4.98NM"].
+
+The free-text narrative, written by the crew, uses a different word for the same objects. While scanning a point of interest, the crew "PERIODICALLY OBSERVED UAPS FLYING SPORATICALLY WITHIN THE TARGET AREA OF 92AS" [cite: card 022308e774bc2f25 p.6 "PERIODICALLY OBSERVED UAPS FLYING SPORATICALLY WITHIN THE TARGET AREA OF 92AS."] (sporadically is misspelled in the original). The narrative continues:
+
+> "THE UAPs WERE TRAVELLING AT VARIOUS SPEEDS BETWEEN 80-180 MPH. WE WERE UNABLE TO DETERMINE ALTITUDE. THE SIZE OF THE UAPs WERE APPROXIMATELY 1-2 METERS. THE UAPs DID NOT HINDER THE MISSION." [cite: card 022308e774bc2f25 p.6 "THE UAPs WERE TRAVELLING AT VARIOUS SPEEDS BETWEEN 80-180 MPH. WE WERE UNABLE TO DETERMINE ALTITUDE. THE SIZE OF THE UAPs WERE APPROXIMATELY 1-2 METERS. THE UAPs DID NOT HINDER THE MISSION."]
+
+The observation time is given as "052026:00ZMAY22" [cite: card 022308e774bc2f25 p.6 "Observation DTG: 052026:00ZMAY22"], that is 20:26 UTC on 5 May 2022. The 2022 form has no UAP-specific fields at all. The crew's words are the only description, and the form's own activity code for the same observation is UAS.
+
+## The same day, another squadron, the same sentences
+
+The 20th's report was filed for a sortie that took off on 4 May [cite: card c0bf728e03f3f8c2 p.4 "Takeoff Time DTG: 042149:00ZMAY22"]. Its narrative says that at 05:24 UTC on 5 May the crew "OBSERVED [REDACTED] PROB UAPS TRAVELING SW AT ROUGHLY 80-180 MPH" [cite: card c0bf728e03f3f8c2 p.1 "PROB UAPS TRAVELING SW AT ROUGHLY 80-180 MPH"]. Its observation block, unlike the 196th's, has the activity description redacted.
+
+Its observation narrative then runs close to the 196th's, sentence by sentence. It has the crew "PERIODICALLY OBSERVED [REDACTED] UAPS FLYING SPORATICALLY" [cite: card c0bf728e03f3f8c2 p.6 "PERIODICALLY OBSERVED [REDACTED] UAPS FLYING SPORATICALLY"], followed by the same speed, altitude and size sentences:
+
+> "THE UAPs WERE TRAVELLING AT VARIOUS SPEEDS BETWEEN 80-180 MPH. WE WERE UNABLE TO DETERMINE ALTITUDE. THE SIZE OF THE UAPs WERE APPROXIMATELY 1-2 METERS." [cite: card c0bf728e03f3f8c2 p.6 "THE UAPs WERE TRAVELLING AT VARIOUS SPEEDS BETWEEN 80-180 MPH. WE WERE UNABLE TO DETERMINE ALTITUDE. THE SIZE OF THE UAPs WERE APPROXIMATELY 1-2"]
+
+It ends on the same line as the other report, "THE UAPs DID NOT HINDER THE MISSION" [cite: card c0bf728e03f3f8c2 p.6 "THE UAPs DID NOT HINDER THE MISSION"]. Two things are new. The crew "WOULD REACQUIRE THE UAPs AFTER RETURNING THE SENSOR BACK TO THE ORIGIONAL POI LOCATIONS" [cite: card c0bf728e03f3f8c2 p.6 "WOULD REACQUIRE THE UAPs AFTER"] (original is misspelled in the report), and the weather field notes "DUE TO DUST STORMS SOME COLLECTION ON UAPS WAS AFFECTED BETWEEN 0524Z AND 0704Z" [cite: card c0bf728e03f3f8c2 p.5 "DUE TO DUST STORMS SOME COLLECTION ON"]. Its observation is timed "050524:00ZMAY22" [cite: card c0bf728e03f3f8c2 p.6 "Observation DTG: 050524:00ZMAY22"], about fifteen hours before the 196th's.
+
+The reports do not say why two squadrons used nearly the same words. One possibility is that crews saw the same kind of small objects over the same area on the same day and described them the same way. Another is that the wording was carried from one report into the other as a template. The redacted locations and the missing activity code in the 20th's report make the two impossible to compare further, and this entry does not choose between them.
+
+## 2025: the structured UAP block
+
+By 2025 these reports carry a separate UAP section with fixed fields. It is not new in the archive: the same block appears in mission reports from October 2023 and October 2024 that have their own entries, linked below. What the 2025 pair adds is two more completed examples from the same operation as the 2022 reports.
+
+The July 2025 report's narrative records that the crew "OBSERVED AN UAP (SEE UAP 1)" [cite: card 1f5dcf09c3bcc614 p.1 "OBSERVED AN UAP (SEE UAP 1)"]. The UAP block describes the object as "6X SMALL SPHERICAL OBJECTS GROUPED TOGETHER" [cite: card 1f5dcf09c3bcc614 p.7 "6X SMALL SPHERICAL OBJECTS GROUPED TOGETHER"]. Under maneuverability it reads "SEEMED TO BE AGILE, FREQUENTLY CHNAGING DIRECTION" [cite: card 1f5dcf09c3bcc614 p.6 "SEEMED TO BE AGILE, FREQUENTLY CHNAGING"] (changing is misspelled), and under anomalous behaviors "ABLE TO CHANGE DIRECTIONS QUICKLY AND SIMULTANEOUSLY" [cite: card 1f5dcf09c3bcc614 p.7 "ABLE TO CHANGE DIRECTIONS QUICKLY AND"]. The speed field is "Kinetic Velocity: 480MPH" [cite: card 1f5dcf09c3bcc614 p.7 "Kinetic Velocity: 480MPH"], and its accuracy is marked "Estimated" [cite: card 1f5dcf09c3bcc614 p.7 "Kinetic Velocity Accuracy: Estimated"].
+
+The answers to the form's harder questions are restrained:
+
+- "UAP Physical State: Solid" [cite: card 1f5dcf09c3bcc614 p.6 "UAP Physical State: Solid"]
+- "UAP Propulsion Means: UNKNOWN" [cite: card 1f5dcf09c3bcc614 p.6 "UAP Propulsion Means: UNKNOWN"]
+- "UAP Under Intelligent Control (yes/no; if yes, describe): UNKNOWN" [cite: card 1f5dcf09c3bcc614 p.7 "UAP Under Intelligent Control (yes/no; if yes, describe): UNKNOWN"]
+- "UAP Advanced Capabilities And/Or Materials (yes/no; if yes, describe): NO" [cite: card 1f5dcf09c3bcc614 p.7 "UAP Advanced Capabilities And/Or Materials (yes/no; if yes, describe): NO"]
+- "UAP Effects on Persons: NO" [cite: card 1f5dcf09c3bcc614 p.7 "UAP Effects on Persons: NO"]
+- "UAP Response to Observer Actions: NONE" [cite: card 1f5dcf09c3bcc614 p.6 "UAP Response to Observer Actions: NONE"]
+
+The field that would carry the crew's judgment is withheld: "Observer Assessment of UAP: (b) (1) (B)" [cite: card 1f5dcf09c3bcc614 p.6 "Observer Assessment of UAP: (b) (1) (B)"]. So is the signatures field [cite: card 1f5dcf09c3bcc614 p.7 "UAP Signatures: (b) (1) (B)"].
+
+The October 2025 report fills in less. Its maneuverability field reads "FAST MOVING SPEEDS UP TO 500MPH" [cite: card b02c9d82381561f8 p.6 "FAST MOVING SPEEDS UP TO 500MPH"]. Its narrative says a crew member "STATED IT LOOKED LIKE A WHITE ROUND ORBIT" [cite: card b02c9d82381561f8 p.8 "STATED IT LOOKED LIKE A WHITE ROUND ORBIT"], over an observation lasting from 01:41 to 01:50 UTC. It gives "UAP Physical State: Solid" [cite: card b02c9d82381561f8 p.7 "UAP Physical State: Solid"], but the intelligent-control and advanced-capabilities fields hold only a dash [cite: card b02c9d82381561f8 p.7 "UAP Under Intelligent Control (yes/no; if yes, describe): -"]. The narrative ends: "THERE IS NO ADDITIONAL INFORMATION TO BE PROVIDED AT THIS TIME." [cite: card b02c9d82381561f8 p.8 "THERE IS NO ADDITIONAL INFORMATION TO BE PROVIDED AT THIS TIME."]
+
+## What the forms show side by side
+
+The 2022 reports describe the objects only in a crew's prose, and in one of them the form's own activity field calls the observation UAS. The 2025 reports ask a set of fixed questions about control, propulsion, materials and effects, and the crews mostly answer that they do not know, answer no, or leave the field blank, while the observer's assessment is redacted. In all four, the speeds given are crew estimates, from 80 to 500 mph.
+
+## Where this sits in the archive
+
+- The structured UAP block, read field by field, in an October 2024 report from Syria: [DOW-UAP-D32](/finds/dow-d32-syria-october-2024).
+- The same block in October 2023 reports: [DOW-UAP-D33, Aegean Sea](/finds/dow-d33-aegean-sea-october-2023) and [DOW-UAP-D23, Arabian Gulf](/finds/dow-d23-arabian-gulf-october-2023).
+- Another INHERENT RESOLVE report, from Iraq in 2023: [DOW-UAP-D20](/finds/dow-uap-d20-iraq-2023-replaced).
+- On reading the archive's records for what they are, and what in it is not about UAP at all: [What's not actually UAP in the archive](/finds/whats-not-uap).
+
+## What we're not claiming
+
+We are not claiming that the 2022 objects were drones, though one report's activity field says UAS, and we are not claiming they were anything else. We are not claiming the two 2022 reports describe the same objects, or that either copied the other; the reports do not say, and their redactions prevent a closer comparison. We are not claiming the structured UAP block began in 2025; earlier reports in the archive already use it. The speeds, sizes and descriptions are crew estimates as the forms record them, and the observers' own assessments are withheld. We do not reproduce the names, ranks or contact details of anyone in these reports. Every quotation above is verbatim from the released OCR, pinned to its card and page. The selection and framing are ours.
+
+### cia-saucer-file-1952-1953 — CIA's 1952 Saucer File: From a Study Group to the 1953 Panel, and the Agency's Own Scorecard
+
+- URL: https://pursueindex.com/finds/cia-saucer-file-1952-1953
+- Published: 2026-12-01
+- Cards: 92ae35347234224a, 82159bfd9c8a37a2, 02e22fd004affc47, fa93265239231a44, 0fc485e6efefdd92, e7fe45b51f32ed87, 626d8e51b2efc972, 878ff82834953ea7, 811e54fbf8cff4cc
+
+Release 3 published the CIA's January 1953 scientific panel on unidentified flying objects and a December 1953 memo on the state of the agency's project. Release 8 supplies the paper trail between them. A July 1952 note forms a study group in the Office of Scientific Intelligence. A 1 August assessment finds fewer than 100 credible reports unexplained and urges that no sign of CIA interest reach the press. A 14 August briefing reviews the subject's history and four theories. An October 1952 memo from the Director of Central Intelligence frames the problem as one of psychological warfare as well as intelligence; a 13 October memo says it is far too early for psychological-warfare planners to plan around saucers. A late-1952 request seeks approval in principle for an ad hoc panel of scientists at about $5,000. A year after the panel, the agency's own status memo says the drop in reported sightings in 1953 could be attributed to actions following the panel's recommendations. This entry reads the documents in date order and quotes what each one says.
+
+## What the documents are
+
+Six of these cards arrived in Release 8 (20 November 2026). Three came earlier, in Release 3.
+
+- **CIA-UAP-D026** (`92ae35347234224a`): *Summary Assessment of "Flying Saucers,"* 1 August 1952, with a 29 July 1952 memo on its third page. Release 8.
+- **CIA-UAP-D027** (`82159bfd9c8a37a2`): *Office of Scientific Intelligence Briefing on "Flying Saucers,"* 14 August 1952. Release 8.
+- **CIA-UAP-D025** (`02e22fd004affc47`): a memo from the Director of Central Intelligence to the Director of the Psychological Strategy Board, with a draft National Security Council directive and a background study, about 2 October 1952. Release 8.
+- **CIA-UAP-D028** (`fa93265239231a44`): *Assessment of National Security Issues Relating to "Flying Saucers,"* 13 October 1952. Release 8.
+- **CIA-UAP-D029** (`0fc485e6efefdd92`): an official diary entry for 28 October 1952. Release 8.
+- **CIA-UAP-D024** (`e7fe45b51f32ed87`): *Approval in Principle, Research Concerned with UFOs*, late 1952. Release 8.
+- **CIA-UAP-014** (`626d8e51b2efc972`): *British Activity in the Field of "Unidentified Flying Objects,"* 18 December 1952. Release 3.
+- **CIA-UAP-007** (`878ff82834953ea7`): *Current Status of Unidentified Flying Objects (UFOB) Project*, 17 December 1953. Release 3.
+- **CIA-UAP-002** (`811e54fbf8cff4cc`): the file of the Scientific Advisory Panel on Unidentified Flying Objects, 1952–1953. Release 3. Its panel report has its own entry: [the 1953 Robertson Panel](/finds/robertson-panel-1953-strip-special-status).
+
+The papers name the officials who wrote and received them. This entry refers to them by office.
+
+## July and August 1952: a study group, and a request for quiet
+
+The earliest paper is a 29 July 1952 memo to the Deputy Director for Intelligence. It records that "a special study group has been formed to review this subject to date" [cite: card 92ae35347234224a p.3 "a special study group has been formed to review this subject to date."], after "a number of radar and visual sightings of unidentified aerial objects have been reported" [cite: card 92ae35347234224a p.3 "sightings of unidentified aerial objects have been reported."] in the preceding weeks.
+
+On 1 August an acting division chief in the Office of Scientific Intelligence (OSI) sent his superior an overall evaluation. Of the reports the Air Force had received, he wrote, "a large percentage are clearly" fake [cite: card 92ae35347234224a p.1 "large percentage are clearly"], and many others were known aircraft, balloons or natural phenomena. What remained was small: "Less than 100 reasonably credible reports remain" unexplained [cite: card 92ae35347234224a p.1 "Less than 100 reasonably credible reports remain"]. He thought it "probable that if complete information were available" these too could be explained [cite: card 92ae35347234224a p.1 "It is probable"]. He still recommended that "intelligence continue coverage of the subject" [cite: card 92ae35347234224a p.1 "caution requires that intelligence continue coverage of the subject."], and added a condition:
+
+> "It is strongly urged, however, that no indication of CIA interest or concern reach the press or public, in view of their probable alarmist tendencies to accept such interest as 'confirmatory' of the soundness of 'unpublished facts' in the hands of the U. S. Government." [cite: card 92ae35347234224a p.1 "of CIA interest or concern reach the press or public, in view of their"]
+
+The memo also arranged an Air Force briefing at Wright-Patterson Air Force Base "on 8 August 1952" [cite: card 92ae35347234224a p.1 "subject on 8 August 1952."].
+
+## 14 August 1952: the OSI briefing
+
+The briefing text of 14 August opens with the Air Force's press conference of 29 July. In the briefing's words, an Air Force general "held a press conference" on 29 July [cite: card 82159bfd9c8a37a2 p.1 "held a press conference"] and said analysis showed "no pattern of anything remotely consistent with any menace to the United States" [cite: card 82159bfd9c8a37a2 p.1 "consistent with any menace to the United States"]. The second page restates the request for quiet as an agreement between the two services:
+
+> "It must be mentioned that outside knowledge of Agency interest in Flying Saucers carries the risk of making the problem even more serious in the public mind than it already is, which we and Air Force agree must be avoided." [cite: card 82159bfd9c8a37a2 p.2 "which we and Air Force agree must be"]
+
+The briefers say they reviewed CIA's own intelligence "going back to the Swedish sightings of 1946" [cite: card 82159bfd9c8a37a2 p.2 "going back to the Swedish sightings of"], spent a day with the officers running the Air Force study at Wright Field, and consulted "a selected group of our own consultants" [cite: card 82159bfd9c8a37a2 p.2 "a selected group of our own"]. They state: "We make no recommendations of action." [cite: card 82159bfd9c8a37a2 p.3 "We make no recommendations of action."]
+
+The briefing then sets out "four major theories in explanation of the Flying Saucer" [cite: card 82159bfd9c8a37a2 p.9 "there are four major theories in explanation of the Flying Saucer."]: a U.S. secret weapon, a Russian development, interplanetary craft, and the Air Force's view. On the third, it says that even granting that life may exist elsewhere, "there is no shred of evidence to support this theory at present" [cite: card 82159bfd9c8a37a2 p.10 "no shred of evidence to support this theory at present."]. The fourth, "now held by the Air Force" [cite: card 82159bfd9c8a37a2 p.11 "now held by the Air Force"], is that the sightings can be explained as misinterpretation of known objects or of little-understood natural phenomena [cite: card 82159bfd9c8a37a2 p.11 "Misinterpretation of known objects, or of as yet little understood"]. The card's seventh page is a blank "best copy available" sheet [cite: card 82159bfd9c8a37a2 p.7 "BEST COPY"].
+
+## October 1952: psychological warfare, and a step back from it
+
+D025 is a memo from the Director of Central Intelligence to the Director of the Psychological Strategy Board. Its typed header carries the year 1950 [sic] under "OFFICE OF THE DIRECTOR" [cite: card 02e22fd004affc47 p.1 "OFFICE OF THE DIRECTOR"]; the card's catalog date is about 2 October 1952. The memo says he is transmitting to the National Security Council a proposal concluding that the problem appears "to have implications for psychological warfare as well as for intelligence and operations" [cite: card 02e22fd004affc47 p.1 "have implications for psychological warfare as well as for"]. He suggests discussing "the possible offensive or defensive utilization of these phenomena for psychological warfare purposes" [cite: card 02e22fd004affc47 p.1 "the possible offensive or defensive utilization of these"].
+
+The background study attached to it gives the numbers as OSI then understood them: "Since 1947, there have been about 1500 official reports of sightings" [cite: card 02e22fd004affc47 p.4 "Since 1947, there have been about 1500 official reports of sightings"], and the Air Force carried about 20 percent as unexplained. The Air Force unit doing the work is described as "a small section headed by an Air Force Reserve Captain" [cite: card 02e22fd004affc47 p.4 "a small section headed by an Air Force Reserve Captain"]. The study quotes the Air Force's own description of the residue: "incredible reports from credible observers" [cite: card 02e22fd004affc47 p.4 "incredible reports from"]. Its draft conclusions call it "a national security problem of concern to operations as well as to intelligence" [cite: card 02e22fd004affc47 p.6 "national security problem of concern to operations as well as to intelligence."], and list among the questions "what if any utilization should be made of these phenomena by US psychological warfare planners" [cite: card 02e22fd004affc47 p.6 "phenomena by US psychological warfare planners"].
+
+Eleven days later the Assistant Director for Intelligence Coordination wrote to the Deputy Director for Intelligence. His memo says that OSI's review "does not lead to the conclusion that the saucers are USSR created or controlled" [cite: card fa93265239231a44 p.1 "does not lead to the conclusion that the saucers are USSR created or"], and that intelligence on the subject cannot be effective until "there is adequate fundamental scientific research" [cite: card fa93265239231a44 p.1 "cannot be very effective until there is adequate fundamental scientific"]. On psychological warfare it pulls back:
+
+> "It is far too early in view of the present state of our knowledge regarding Flying Saucers for psychological warfare planners to start planning how the United States might use U.S. Flying Saucers against the enemy." [cite: card fa93265239231a44 p.2 "planners to start planning how the United States might use U.S."]
+
+A routing note on the card says the memo "Should be held" with the saucer working papers [cite: card fa93265239231a44 p.3 "Should be held"]. The same memo also sits in the Release 3 panel file, CIA-UAP-002, on its pages 38 and 39 [cite: card 811e54fbf8cff4cc p.39 "planners to start planning how the United States might use U.S."].
+
+On 28 October an official diary entry records that "additional information had been obtained on flying saucers" [cite: card 0fc485e6efefdd92 p.2 "obtained on flying saucers"], including reports of sightings on the ground "by relatively reliable observers" [cite: card 0fc485e6efefdd92 p.2 "on the ground by relatively reliable observers."]. It proposes a briefing on papers "indicating a possible means of propulsion which would not involve noise and flare" [cite: card 0fc485e6efefdd92 p.2 "means of propulsion which would not involve noise and flare."]. The diary concurs.
+
+## Late 1952: approval in principle for a panel
+
+D024 asks the Deputy Director for Intelligence to approve "in principle" an external research project, "so that the available evidence on Unidentified Flying Objects can be analyzed and evaluated by an Ad Hoc Panel of top-level scientists" [cite: card e7fe45b51f32ed87 p.2 "Flying Objects can be analyzed and evaluated by an Ad Hoc Panel"]. It says the project would support "the O/SI Task Force" that had been working with the Air Force at the Director's request "since 20 August 1952" [cite: card e7fe45b51f32ed87 p.2 "Air Force at the request of the DCI since 20 August 1952."]. The panel would be set up "through CENIS" [cite: card e7fe45b51f32ed87 p.2 "established through CENIS"] and "would cost approximately $5,000" [cite: card e7fe45b51f32ed87 p.2 "The proposed project would cost approximately $5,000"] for members' expenses and overhead. Its classification "would be SECRET" [cite: card e7fe45b51f32ed87 p.2 "Classification of the proposed project would be SECRET."]. The approval block on the third page is unsigned in the released copy [cite: card e7fe45b51f32ed87 p.3 "Approved (disapproved) in principle."].
+
+## December 1952: a word to the British
+
+CIA-UAP-014, from Release 3, is a memo for the record of 18 December 1952. A courier from Britain reported talking with a senior British scientific intelligence official, and that "The British have had a standing committee created about sixteen months ago on flying saucers" [cite: card 626d8e51b2efc972 p.1 "The British have had a standing committee created about sixteen"]. The traveler told the British official of CIA's interest and "mentioned the film which had been taken by the Naval non-commissioned officer (Tremonton incident)" [cite: card 626d8e51b2efc972 p.1 "the film which had been taken by the Naval non-commissioned officer (Tremonton"]. That film has its own entry: [the Tremonton film, 1952–1953](/finds/tremonton-film-1952-1953).
+
+## January 1953: the panel
+
+The panel met in January 1953. Its report, with the recommendation to strip the subject of its "special status," is read in [the Robertson Panel entry](/finds/robertson-panel-1953-strip-special-status). The released panel file, CIA-UAP-002, also contains withdrawal sheets for two documents that are not in the archive: one "DATED 16 FEB 53" [cite: card 811e54fbf8cff4cc p.35 "DOCUMENT NO. 400165     DATED 16 FEB 53"] and one "DATED 17 JAN 53" [cite: card 811e54fbf8cff4cc p.42 "DOCUMENT NO. 400169     DATED 17 JAN 53"], described as a "Report & attached memos" [cite: card 811e54fbf8cff4cc p.42 "25 pp -- Report & attached memos"].
+
+## December 1953: the agency's own scorecard
+
+CIA-UAP-007, from Release 3, is a status memo of 17 December 1953 from the chief of OSI's Physics and Electronics Division. By then the project "has been confined to maintaining awareness of the activities of other agencies" [cite: card 878ff82834953ea7 p.1 "The project has been confined to maintaining awareness of the activities of other agencies"] and to keeping files. The Air Force interest had "apparently decreasing emphasis" [cite: card 878ff82834953ea7 p.1 "apparently decreasing emphasis"], and "approximately ten percent of the reported sightings have been tagged as unsolved" [cite: card 878ff82834953ea7 p.1 "approximately ten percent of the reported sightings have been tagged"].
+
+Section 5, "Results of OSI Panel Recommendations," [cite: card 878ff82834953ea7 p.3 "Results of OSI Panel Recommendations."] sums up the panel's advice as that the objects "be stripped of special status and aura of mystery" [cite: card 878ff82834953ea7 p.3 "stripped of special status and aura of mystery"], then makes its claim:
+
+> "The definite drop in the number of 'sightings' reported during 1953 over 1952 could be attributed to actions following these recommendations." [cite: card 878ff82834953ea7 p.3 "could be attributed to actions following these recommendations."]
+
+It closes the section: "There are no other as yet apparent results of these recommendations." [cite: card 878ff82834953ea7 p.3 "There are no other"]
+
+## Where this sits in the archive
+
+- The panel report itself, in two copies: [the 1953 Robertson Panel](/finds/robertson-panel-1953-strip-special-status).
+- The Air Force's own press posture in the same months: [Blue Book's 1952 press posture](/finds/blue-book-press-posture-1952).
+- The film mentioned to the British: [the Tremonton film, 1952–1953](/finds/tremonton-film-1952-1953).
+- The Air Force briefing of March 1952 that preceded the summer's sightings: [Ruppelt's March 1952 briefing](/finds/ruppelt-briefing-march-1952).
+
+## What we're not claiming
+
+We are not claiming that the panel's recommendations caused the fall in reports during 1953. The December 1953 memo says the drop "could be attributed" to them; it gives no analysis, and this entry offers none. We are not claiming the October 1952 psychological-warfare proposal was adopted: D025 is a transmittal and a draft directive, and the 13 October memo says such planning is far too early. The approval request in D024 is unsigned in the released copy, and the two withdrawn panel-file documents are not in the archive. Where the papers name officials, this entry gives their offices. Every quotation above is verbatim from the released OCR, pinned to its card and page, with OCR spelling kept. The selection and framing are ours.
+
+### cooper-ufo-interview-1962 — An Astronaut Asked About UFOs, November 1962: 'Each and Every One of Them Does Have an Explanation,' and Yet
+
+- URL: https://pursueindex.com/finds/cooper-ufo-interview-1962
+- Published: 2026-12-01
+- Cards: 79efc12f4c2ebae9, ef779c3f0f7ba4d3
+
+Card 79efc12f4c2ebae9 (NASA-UAP-D023) is a 124-second audio excerpt that the card's title identifies as an interview with astronaut Gordon Cooper, dated November 1962 in the card metadata. On the tape the interviewer addresses him as 'Gordo' and asks whether he still feels 'there might be something to all these stories.' His answer runs both ways in one breath: well-qualified people have seen objects without 'any really logical explanation,' and 'maybe in fact each and every one of them does have an explanation,' but with so many possible planets he 'would hate to rule out the possibility' of life elsewhere. He adds that a Mercury flight, at about 100 miles up, is too short a step into space to observe anything of the kind. The excerpt ends with the interviewer turning to the 'Glenn effect,' the snowflakes and fireflies, and the debate over frost off the capsule. This entry reads the excerpt as an opinion given on the record, not as a report of anything seen.
+
+## What the recording is
+
+`79efc12f4c2ebae9` (**NASA-UAP-D023**) is a short audio card in Release 3. The government's title for it is *Interview Excerpt with Astronaut Gordon Cooper, 1962*, and the card metadata dates the interview to November 1962. The archive's text for it is a one-page automatic speech-to-text transcript with two voices: an interviewer and the astronaut.
+
+Cooper's name comes from the card's title, not from the recording. On the tape the interviewer calls him by a nickname, "Gordo" [cite: card 79efc12f4c2ebae9 p.1 "Gordo, you expressed interest at one time in unidentified flying objects"]. The metadata also names the interviewer. This entry refers to that person only as the interviewer.
+
+The excerpt is undated on the tape itself. It refers to "the Mercury flight" as something still ahead of the speaker [cite: card 79efc12f4c2ebae9 p.1 "the comparatively short step out into space that the Mercury flight will take you on"], which fits the card's November 1962 date. Cooper's own orbital flight, *Faith 7*, is in the archive as Mercury-Atlas 9 audio dated May 15, 1963 (NASA-UAP-D011, `ef779c3f0f7ba4d3`), and its air-to-ground tapes are read in [the Mercury "fireflies" entry](/finds/mercury-fireflies).
+
+## The question
+
+The interviewer opens by recalling an earlier interest: "you expressed interest at one time in unidentified flying objects, the feeling that there might be something to all these stories. Do you still feel that way?" [cite: card 79efc12f4c2ebae9 p.1 "you expressed interest at one time in unidentified flying objects, the feeling that there might be something to all these stories. Do you still feel that way?"]
+
+## The answer, both halves
+
+The answer starts with the witnesses. He says there have been "a large number of fairly well-qualified— or exceptionally well-qualified, I should say— people Who have seen objects that have not, have not had any really logical explanation other than this." [cite: card 79efc12f4c2ebae9 p.1 "a large number of fairly well-qualified— or exceptionally well-qualified, I should say— people Who have seen objects that have not, have not had any really logical explanation other than this."]
+
+The next sentence turns at once to the opposite possibility: "I think that maybe in fact each and every one of them does have an explanation" [cite: card 79efc12f4c2ebae9 p.1 "I think that maybe in fact each and every one of them does have an explanation"].
+
+Only then does he move from the sightings to the size of the universe, "so many thousands of possibilities of other planets out somewhere in the universe that would have a livable atmosphere" [cite: card 79efc12f4c2ebae9 p.1 "so many thousands of possibilities of other planets out somewhere in the universe that would have a livable atmosphere"], and to the line most often quoted from this kind of interview:
+
+> "I would hate to rule out the possibility that maybe there are people or some type of human life on some of these." [cite: card 79efc12f4c2ebae9 p.1 "I would hate to rule out the possibility that maybe there are people or some type of human life on some of these."]
+
+He closes the thought conditionally: "And if this is the case, then it's not too unfeasible to think that perhaps some of these objects might have been something of this type." [cite: card 79efc12f4c2ebae9 p.1 "And if this is the case, then it's not too unfeasible to think that perhaps some of these objects might have been something of this type."]
+
+Read in order, the answer is hedged at every step: maybe every sighting has an explanation; he would not rule out life elsewhere; if there is, perhaps some objects were of that kind. It is a statement about what he is unwilling to exclude, not a claim that anything has been seen.
+
+## Not from 100 miles up
+
+The interviewer asks whether the Mercury flight will take him far enough out "to make any observations in this area" [cite: card 79efc12f4c2ebae9 p.1 "is far enough out to make any observations in this area?"]. The answer is no. "I think we're still at a fairly low order of getting out into space" [cite: card 79efc12f4c2ebae9 p.1 "I think we're still at a fairly low order of getting out into space"], he says, set against distances of millions of miles: "We're only getting out 100 miles or so." [cite: card 79efc12f4c2ebae9 p.1 "We're only getting out 100 miles or so."]
+
+## The fireflies, as a question
+
+The excerpt ends on a different subject. The interviewer asks, "What about the so-called Glenn effect, Gordo?" [cite: card 79efc12f4c2ebae9 p.1 "What about the so-called Glenn effect, Gordo?"], glossing it as "the snowflakes, the fireflies" [cite: card 79efc12f4c2ebae9 p.1 "the snowflakes, the fireflies"]. The interviewer then sums up where the astronauts stood: "both Schirra and Carpenter seem to feel that it's frost of some nature off of the capsule, but apparently Glenn still sort of casts doubt on that theory." [cite: card 79efc12f4c2ebae9 p.1 "both Schirra and Carpenter seem to feel that it's frost of some nature off of the capsule, but apparently Glenn still sort of casts doubt on that theory."]
+
+The released excerpt stops there, before any answer. On the *Faith 7* tape the following May, the astronaut reports: "Each time I fire a pitch-down thruster, I get a shower of these little fireflies." [cite: card ef779c3f0f7ba4d3 p.2 "Each time I fire a pitch-down thruster, I get a shower of these little fireflies."] That tape, with Carpenter's and Schirra's, is read in [the Mercury "fireflies" entry](/finds/mercury-fireflies).
+
+## Where this sits in the archive
+
+- Most NASA cards in the archive are mission records: air-to-ground audio, debriefings and transcripts of what crews saw. This one is different. It is an astronaut's opinion, given to an interviewer, about other people's sightings.
+- For the fireflies question the interviewer raises, see [the Mercury "fireflies"](/finds/mercury-fireflies), which includes two Cooper *Faith 7* cards.
+
+## What we're not claiming
+
+We are not claiming the astronaut saw anything unexplained, and the recording does not say he did. He speaks about other people's sightings and about the possibility of life elsewhere. In the same answer he says each sighting may well have an explanation, and he says his own flight would go too short a distance to observe anything of the kind. We do not present "I would hate to rule out the possibility" as a claim, and we quote it only beside the sentence that precedes it. The speaker's name and the interview date come from the card's title and metadata, not from the recording, and the excerpt does not show what came before or after it. The archive's text for this card is a single automatic speech-to-text transcript that has not yet been checked against a second transcription, so small wording differences from the audio are possible. Every quotation above is verbatim from the released transcript, pinned to its card and page. The selection and framing are ours.
+
+### dird-d128-unintended-injury-2010 — DIRD D128: A DIA Reference Document on 'Unintended Injury' from Anomalous Aerospace Systems, 2010
+
+- URL: https://pursueindex.com/finds/dird-d128-unintended-injury-2010
+- Published: 2026-12-01
+- Cards: 171b0f8c71e0ae7d
+
+DOW-UAP-D128 is a Defense Intelligence Reference Document dated 11 March 2010, prepared for DIA's Defense Warning Office under the AAWSA program, by an author the release labels 'AAP Person 81.' It 'relates, summarizes, and analyzes evidence of unintended injury to human observers by anomalous advanced aerospace systems,' draws on 42 cases from the medical literature and 300 unpublished ones, and argues that clinical findings could help 'reverse engineer' properties of such systems. It frames its strongest conclusion as a hypothesis, states that it makes no attempt to validate any claims, and leans heavily on laboratory and occupational radio-frequency injury studies. Its appendices list older case inputs, including Levelland, Texas in 1957. This entry reads the document as a 2009-era literature review and leaves its cases unverified.
+
+## What the document is
+
+- **DOW-UAP-D128** (`171b0f8c71e0ae7d`): *Anomalous Acute and Subacute Field Effects on Human Biological Tissues*, a Defense Intelligence Reference Document (DIRD) dated 11 March 2010, 38 pages. Release 6.
+
+The cover gives the date and form: "Defense Intelligence Reference Document" [cite: card 171b0f8c71e0ae7d p.1 "Reference"], "11 March 2010" [cite: card 171b0f8c71e0ae7d p.1 "11 March 2010"]. It was "Prepared by" the Acquisition Support Division (DWO-3) of DIA's Defense Warning Office [cite: card 171b0f8c71e0ae7d p.2 "Acquisition Support Division (DWO-3)"]. The author line reads "AAP Person 81" [cite: card 171b0f8c71e0ae7d p.2 "AAP Person 81"]: the releaser replaced the name with a numbered label, and this entry does not try to identify anyone behind it.
+
+The administrative note places it in a series: "This product is one in a series of advanced technology reports produced in FY 2009 under the Defense Intelligence Agency, Defense Warning Office's Advanced Aerospace Weapon System Applications (AAWSA) Program." [cite: card 171b0f8c71e0ae7d p.2 "This product is one in a series of advanced technology reports produced in FY 2009"] The same page carries a warning: "COPYRIGHT WARNING: Further dissemination of the photographs in this publication is not authorized." [cite: card 171b0f8c71e0ae7d p.2 "COPYRIGHT WARNING: Further dissemination of the photographs in this publication is not authorized."] This entry quotes text only and reproduces no figure or photograph from the document.
+
+## What it says it is about
+
+The summary states the subject in one sentence:
+
+> "This paper relates, summarizes, and analyzes evidence of unintended injury to human observers by anomalous advanced aerospace systems." [cite: card 171b0f8c71e0ae7d p.5 "This paper relates, summarizes, and analyzes evidence of unintended injury to"]
+
+It adds a second aim: "an argument is made that the subsequent work can inform (e.g., reverse engineer), through clinical diagnoses, certain physical characteristics of possible future advanced aerospace systems" [cite: card 171b0f8c71e0ae7d p.5 "engineer), through clinical diagnoses, certain physical characteristics of"]. Later the author restates it: "the purpose of this paper is to argue that data exists to" reverse engineer the propulsion systems of anomalous vehicles from biology [cite: card 171b0f8c71e0ae7d p.24 "As the purpose of this paper is to argue that data exists to"].
+
+Chapter One ties the paper to the program's wider objective, "to understand the physics and the engineering of advanced aerospace weapons system applications" out to 2050 [cite: card 171b0f8c71e0ae7d p.8 "The objective of the overall program for which this paper has been prepared is to understand the physics and the engineering of advanced aerospace weapons system applications"]. The study itself "addresses the clinical medical signs and symptoms and biophysics of injury known and expected from unintended exposure to anomalous systems." [cite: card 171b0f8c71e0ae7d p.8 "This study addresses the clinical medical signs and symptoms and biophysics of injury known and expected from unintended exposure to anomalous systems."]
+
+It also says what it is not doing. "We make no attempt herein to validate any claims." [cite: card 171b0f8c71e0ae7d p.8 "We make no attempt herein to validate any claims."] And it sets aside whole categories: "We will not address psychophysics, paranormal, explicit pre-existing or chronic psychiatric, or abnormal psychological effects from exposures." [cite: card 171b0f8c71e0ae7d p.9 "not address psychophysics, paranormal, explicit pre-existing or chronic psychiatric, or"]
+
+## The case base: 3, 42 and 300
+
+The preface opens with an occupational accident, not an encounter. It describes three people who suffered symptoms after "an accidental exposure in the near-field [meters] to a broad-band ultrahigh radiofrequency mixed radiation" [cite: card 171b0f8c71e0ae7d p.5 "subjected to an accidental exposure in the near-field [meters] to a broad-band"], and identifies them as "antennae engineers subjected to an anomalous" accident, with the word accident in quotation marks [cite: card 171b0f8c71e0ae7d p.5 "These three persons were antennae engineers subjected to an anomalous"]. The first reference is a 1997 journal paper on that occupational exposure [cite: card 171b0f8c71e0ae7d p.26 "three antenna engineers"]. This entry does not repeat the clinical details the preface lists for them.
+
+From there the paper widens. "An extensive review of the medical literature and a compilation of a database has revealed an additional relevant but less dramatic 42 cases from the peer-reviewed medical literature, and an additional un-published similar 300 cases" [cite: card 171b0f8c71e0ae7d p.5 "an additional un-published similar 300 cases,"]. By the document's own description, those cases come "primarily when fields were measured or emitters were known" [cite: card 171b0f8c71e0ae7d p.5 "primarily when fields were measured or emitters were known of mixed"]. In other words, the measured cases it counts are exposures to known emitters. The paper does not present 342 measured injuries from anomalous craft.
+
+## The hypothesis, in the author's words
+
+The summary's bullet points move from the literature to the conclusion. The first says: "Based on historical cases, humans have been found to have been injured from exposures to anomalous vehicles, especially airborne, and when in relatively close proximity." [cite: card 171b0f8c71e0ae7d p.6 "Based on historical cases, humans have been found to have been injured"] Two more follow: "The biophysical characteristics of the injuries are well understood." [cite: card 171b0f8c71e0ae7d p.6 "The biophysical characteristics of the injuries are well understood."] and "The energy related propulsion systems are not well understood." [cite: card 171b0f8c71e0ae7d p.6 "The energy related propulsion systems are not well understood."]
+
+The strongest statement is worded as a hypothesis:
+
+> "Sufficient incidents/accidents have been accurately reported, and medical data acquired, as to support a hypothesis that some advanced systems are already deployed, and opaque to full US understanding." [cite: card 171b0f8c71e0ae7d p.6 "data acquired, as to support a hypothesis that some advanced systems are"]
+
+The paper's own word is hypothesis, and this entry keeps it. The page that closes the summary adds that the medical analyses, "while not requiring the invention of an alternative biophysics, do indicate the use of (to us) unconventional and advanced energy systems." [cite: card 171b0f8c71e0ae7d p.7 "The medical analyses while not requiring the invention of an alternative biophysics, do indicate the use of (to us) unconventional and advanced energy systems."]
+
+When the paper reaches for an exotic mechanism, it labels that too: "To give but one hypothesis with regard to exotic mechanisms, there is the possibility that those are effects predicted by General Relativity Theory" [cite: card 171b0f8c71e0ae7d p.14 "To give but one hypothesis with regard to exotic mechanisms, there is the possibility"], in which a craft's heat spectrum would be "blue-shifted" by "spacetime manipulation for lift and propulsion" [cite: card 171b0f8c71e0ae7d p.14 "spacetime manipulation for lift and propulsion"].
+
+## What most of the paper actually reviews
+
+Most of the body is the established literature on radio-frequency and microwave effects, much of it in animals. The author lists the limits of that literature, starting with: "Much of the literature is with animals, of necessity" [cite: card 171b0f8c71e0ae7d p.24 "Much of the literature is with animals, of necessity"]. Another listed problem is that "Most of the effects across thousands of subjects show no injury." [cite: card 171b0f8c71e0ae7d p.24 "Most of the effects across thousands of subjects show no injury."] And: "Sometimes the best research shows contradictory results." [cite: card 171b0f8c71e0ae7d p.24 "Sometimes the best research shows contradictory results."]
+
+The two worked examples are rat-brain studies at UHF frequencies [cite: card 171b0f8c71e0ae7d p.25 "application methods in rat brain."], which the author says "are typical of hundreds this author has reviewed" [cite: card 171b0f8c71e0ae7d p.25 "These two cases are typical of hundreds this author has reviewed"]. The links to human encounter reports are framed as conditional: "One can hypothesize that in humans" certain signs "are consistent with the animal studies at UHF" [cite: card 171b0f8c71e0ae7d p.25 "One can hypothesize that in humans signs of erythema"].
+
+Where the paper does draw on the encounter literature, it says the reports are of "deleterious effects from exposure at close ranges to perceived anomalous aircraft" [cite: card 171b0f8c71e0ae7d p.9 "exposure at close ranges to perceived anomalous aircraft of apparent advanced design"], and that "Some of the claimed physiological effects include such phenomena as paralysis, electrical shocks, feeling of heat, burns, perception of odors, etc." [cite: card 171b0f8c71e0ae7d p.9 "Some of the claimed physiological effects include such phenomena as"] Whether any such harm was intended "is yet to be determined" [cite: card 171b0f8c71e0ae7d p.9 "be determined, though evidence for the latter can be inferred in certain cases"].
+
+## The sources and the appendices
+
+The reference list mixes peer-reviewed journals, popular books and private material. Some entries are marked "Unpublished Personal Archives" [cite: card 171b0f8c71e0ae7d p.27 "Unpublished Personal Archives"]. The text also cites "unpublished findings" of individual patients [cite: card 171b0f8c71e0ae7d p.14 "unpublished findings of a pair of well-documented human"]. Readers cannot check those sources from the released document, and this entry does not attempt to.
+
+Appendix A reproduces the frequency table of a privately compiled catalogue of reported physiological effects, "Covering the time period 1873 – 1994" [cite: card 171b0f8c71e0ae7d p.30 "Covering the time period 1873"]. Its categories run from "Apparent abductions" [cite: card 171b0f8c71e0ae7d p.30 "Apparent abductions"] to "Perceived teleportation" [cite: card 171b0f8c71e0ae7d p.31 "Perceived teleportation"]. The table counts what witnesses reported. It does not test any of it.
+
+Appendix B is a list of dates and places described as older "ICD Case Inputs From Multiple Data Sources" [cite: card 171b0f8c71e0ae7d p.32 "Breadth of Available Older ICD Case Inputs From Multiple"]. It includes "1957/11/02 TEXAS, nr. LEVELLAND" [cite: card 171b0f8c71e0ae7d p.32 "1957/11/02 TEXAS, nr. LEVELLAND"]. The Air Force's own 1957 investigation of that night is now in Release 8, and it forwarded the case as unresolved; see the Levelland entry linked below. Appendix C is a draft cross-tabulation of diagnostic codes against case ratings, which the paper calls "in draft- progress" [cite: card 171b0f8c71e0ae7d p.34 "germane) in draft- progress."]. Chapter One notes that the draft code project includes "medical sequelae from perceived abductions" [cite: card 171b0f8c71e0ae7d p.9 "physician, and medical sequelae from perceived abductions are included for"]. This entry reproduces none of the appendix tables.
+
+## Where this sits in the archive
+
+- D128 is one of 37 research papers in the same series; the rest are read in [the AAWSAP DIRD shelf](/finds/aawsap-dird-shelf-2009-2010).
+- The contract under which the series was commissioned, and the 2009 dispute over restricting the program, are in [Senator Reid's 2009 request for a restricted program](/finds/aawsap-reid-restricted-sap-2009). The contractor's own reports are in [What BAASS Told DIA](/finds/baass-aawsap-contractor-reports-2008-2010).
+- Appendix B's Levelland line points to a case whose 1957 investigation file is now released: [Levelland, November 1957](/finds/levelland-fall-1957-wave).
+
+## What we're not claiming
+
+We are not claiming that anyone was injured by an anomalous vehicle, that the cases the paper counts are verified, or that any advanced system is deployed. The paper itself calls that last idea a hypothesis and says it makes no attempt to validate any claims. Its measured cases come mostly from known emitters, its encounter cases from reports and unpublished archives that the release does not include, and its proposed mechanism is offered as one hypothesis among possibilities. We do not identify the author behind "AAP Person 81" or any patient, and we reproduce no figure, photograph or case table. Every quotation above is verbatim from the released OCR, pinned to its card and page. The selection and framing are ours.
+
+### gemini-7-bogey-1965 — Gemini 7's 'Bogey at 10 O'Clock High': One Tape, Two Transcripts, No Resolution
+
+- URL: https://pursueindex.com/finds/gemini-7-bogey-1965
+- Published: 2026-12-01
+- Cards: 167f6a21c7238d0c, 48e4bc1bdb5a66e8
+
+Two Release 1 cards hold the same five-minute stretch of Gemini 7 air-to-ground audio. NASA-UAP-D003A (167f6a21c7238d0c) is the audio itself, with Gemini Control commentary explaining that the tape was replayed after a line breakdown and that it 'contains references to sighting not only some particles but as well as an unidentified object, plus the booster.' NASA-UAP-D003 (48e4bc1bdb5a66e8) is a typed Public Affairs transcript of the same replay, followed by a handwritten copy headed 'UFO SIGHTING' and 'BY BORMAN.' On every version the crew reports 'a bogey at 10 o'clock high,' then the booster in sight, then hundreds of particles three to four miles away. Houston asks whether the bogey is the booster or a sighting; the automatic transcript of the audio hears 'an actual sighting,' while both NASA transcripts read 'a natural sighting.' The tape never says what the bogey was. This entry sets the versions side by side and leaves the question where the recording leaves it.
+
+## What these documents are
+
+Two cards in Release 1 cover the same moment of the Gemini 7 flight, December 5, 1965:
+
+- `167f6a21c7238d0c` (**NASA-UAP-D003A**): *Gemini 7 Audio Excerpt, 1965*, about six minutes of the NASA Public Affairs feed, including air-to-ground audio and Gemini Control commentary. The archive's text for it is an automatic speech-to-text transcript in three pages.
+- `48e4bc1bdb5a66e8` (**NASA-UAP-D003**): *Gemini 7 Transcript, 1965*, four pages. Page 1 is a typed Public Affairs transcript, tape number T-00763. Pages 2 to 4 are a handwritten copy of the same exchange.
+
+The audio opens with Gemini Control explaining why the tape is being played late. Earlier in the flight, "we had a reference to several objects that the crew spotted" [cite: card 167f6a21c7238d0c p.1 "we had a reference to several objects that the crew spotted"], but "Due to a mechanical breakdown, we did not have that portion of the tape available for you." [cite: card 167f6a21c7238d0c p.1 "Due to a mechanical breakdown, we did not have that portion of the tape available for you."] The commentator says the tape was then dubbed from the master in the Control Center [cite: card 167f6a21c7238d0c p.1 "we have dubbed the tape off the master tape here in the Control Center"] and describes what is on it: "It contains references to sighting not only some particles but as well as an unidentified object, plus the booster." [cite: card 167f6a21c7238d0c p.1 "It contains references to sighting not only some particles but as well as an unidentified object, plus the booster."] The typed transcript begins at the same point, with the same sentence in capitals [cite: card 48e4bc1bdb5a66e8 p.1 "TO SIGHTING NOT ONLY SOME  PARTICLES BUT AS WELL AS AN UNIDENTIFIED OBJECT"].
+
+The handwritten copy carries a heading the typed page does not: "UFO SIGHTING" [cite: card 48e4bc1bdb5a66e8 p.2 "UFO SIGHTING"], beside "BY BORMAN" [cite: card 48e4bc1bdb5a66e8 p.2 "BY BORMAN"]. That is a label written on NASA's copy. It is not something said on the tape.
+
+## The exchange
+
+After a radio check the crew reports: "We have a bogey at 10 o'clock high." [cite: card 167f6a21c7238d0c p.1 "We have a bogey at 10 o'clock high."] Houston asks the crew to say again, and the report is repeated [cite: card 167f6a21c7238d0c p.1 "I said we have a bogey at 10 o'clock high."]. The typed transcript attributes both lines to Borman [cite: card 48e4bc1bdb5a66e8 p.1 "(BORMAN) I SAID WE HAVE A BOGEY AT TEN O'CLOCK HIGH."].
+
+Houston's next question is the one the versions disagree on (see the next section). Houston then asks for "any more information, estimated distance or size?" [cite: card 167f6a21c7238d0c p.1 "Do you have any more information, estimated distance or size?"]. The answer is not a size or a distance. It is a second object: "We also have the booster in sight." [cite: card 167f6a21c7238d0c p.1 "We also have the booster in sight."]
+
+A third observation follows. The crew reports "hundreds of little particles going down the left out about 3 to 4 miles" [cite: card 167f6a21c7238d0c p.2 "it looks like hundreds of little particles going down the left out about 3 to 4 miles"], and shortly afterwards, "They're past now. They're in a polar orbit." [cite: card 167f6a21c7238d0c p.2 "They're past now. They're in a polar orbit."] Houston then asks the question that sorts the objects: "were these particles in addition to the booster and the, the, uh, Bogey at 10 o'clock high." [cite: card 167f6a21c7238d0c p.2 "were these particles in addition to the booster and the, the, uh, Bogey at 10 o'clock high."] The reply that comes back describes the booster: "I have the booster on my side as a brilliant body in the sun against a black background with billions of particles around it." [cite: card 167f6a21c7238d0c p.3 "I have the booster on my side as a brilliant body in the sun against a black background with billions of particles around it."] The typed transcript gives that line to Lovell [cite: card 48e4bc1bdb5a66e8 p.1 "(LOVELL) ROGER. I HAVE THE BOOSTER ON MY SIDE."] and places the booster "AT TWO O'CLOCK, SLOWLY TUMBLING" [cite: card 48e4bc1bdb5a66e8 p.1 "ITS AHEAD OF US AT TWO O'CLOCK, SLOWLY TUMBLING"].
+
+On the recording, then, the crew reports three things in a few minutes: a bogey at ten o'clock high, the booster at two o'clock, and a field of particles off to the left. No one on the tape says that any two of them are the same thing.
+
+Gemini Control closes the replay with its own summary. "There were several references to the bogey. This is the unidentified object in addition to particles which appear to be headed in a polar orbit" [cite: card 167f6a21c7238d0c p.3 "There were several references to the bogey. This is the unidentified object in addition to particles which appear to be headed in a polar orbit"], and "It was Borman who reported sighting the bogey." [cite: card 167f6a21c7238d0c p.3 "It was Borman who reported sighting the bogey."] The commentator dates the replay by mission time: "at 4 hours, 24 minutes into the flight." [cite: card 167f6a21c7238d0c p.3 "at 4 hours, 24 minutes into the flight."]
+
+## Where the transcripts differ
+
+The automatic transcript of the audio and NASA's two written transcripts follow the same sequence, line for line. They differ on several words, and two of the differences fall on the question that matters most.
+
+**Houston's question.** In the automatic transcript, Houston asks: "Gemini 7, is that the booster or is that an actual sighting?" [cite: card 167f6a21c7238d0c p.1 "Gemini 7, is that the booster or is that an actual sighting?"] The typed page reads "NATURAL SIGHTING?" [cite: card 48e4bc1bdb5a66e8 p.1 "NATURAL SIGHTING?"], and the handwritten copy agrees: "a natural sighting?" [cite: card 48e4bc1bdb5a66e8 p.2 "a natural sighting?"]. This entry does not choose between them. Both readings are in the archive, and the audio card is where a listener can check.
+
+**The crew's reply.** The written transcripts have the crew answer "A WHAT?" before replying [cite: card 48e4bc1bdb5a66e8 p.1 "A WHAT?"]. The automatic transcript has no such line. Its reply reads "looks like the tree up there, actual sighting." [cite: card 167f6a21c7238d0c p.1 "looks like the tree up there, actual sighting."] The typed page has "WE HAVE DEBRIS UP HERE - THIS IS AN ACTUAL SIGHTING." [cite: card 48e4bc1bdb5a66e8 p.1 "WE HAVE DEBRIS UP HERE - THIS IS AN ACTUAL SIGHTING."] Matching these two lines to each other is our own alignment of the two texts. We do not say which word the crew spoke.
+
+**Smaller differences.** Where the automatic transcript has "Looks like a blast of a vehicle that's disintegrated." [cite: card 167f6a21c7238d0c p.2 "Looks like a blast of a vehicle that's disintegrated."], the typed page marks the passage partly garbled and reads "IT LOOKS LIKE A" … "PATH OF THE VEHICLE AT 90 DEGREES" [cite: card 48e4bc1bdb5a66e8 p.1 "PATH OF THE VEHICLE AT 90 DEGREES"]. The particles around the booster are "billions" on the audio transcript and the handwritten copy [cite: card 48e4bc1bdb5a66e8 p.3 "background with billions of particles on it."], and "TRILLIONS" on the typed page [cite: card 48e4bc1bdb5a66e8 p.1 "SUN AGAINST A BLACK BACKGROUND WITH TRILLIONS OF PARTICLES ON IT."]. The booster is "slowly doubling" in the automatic transcript [cite: card 167f6a21c7238d0c p.3 "slowly doubling"] and "SLOWLY TUMBLING" on paper. The handwritten copy records the end of the tape as "two garbled transmissions" [cite: card 48e4bc1bdb5a66e8 p.3 "two garbled transmissions"]. The few call-sign fragments the automatic transcript renders at that point are not quoted here.
+
+## Where this sits in the archive
+
+- The particles drifting past Gemini 7 belong to a family of reports the archive already covers from Mercury: the [Mercury "fireflies"](/finds/mercury-fireflies), which the astronauts traced on the same kind of air-to-ground tape to frost and debris shed by the spacecraft.
+- Four years later the [Apollo 11 crew](/finds/apollo-11-debriefing) faced a similar question about a trailing object and its booster, and asked Houston for the S-IVB's range. That crew also left its object unidentified.
+
+## What we're not claiming
+
+We are not claiming the bogey was the booster, and we are not claiming it was not. The crew reports the booster separately, Houston asks whether the bogey and the booster are different, and the tape ends without an answer. Nothing on the recording describes the bogey's shape, size or distance, and we add nothing. "Unidentified object" is the commentator's phrase, and "UFO SIGHTING" is a heading on NASA's handwritten copy. We are not claiming either is an assessment. We do not choose between "actual sighting" and "natural sighting", or between "tree" and "DEBRIS". The audio card's text is a single automatic speech-to-text transcript that has not yet been checked against a second transcription, so its wording is a reading of the tape, not a certified record. The typed and handwritten pages are NASA's own transcripts, and they also disagree with each other in places. Every quotation above is verbatim from the released transcript or OCR, pinned to its card and page. The selection and framing are ours.
+
+### kelly-johnson-point-mugu-1953 — 'Lenticular Cloud': Kelly Johnson's Flying Saucer Report, 16 December 1953
+
+- URL: https://pursueindex.com/finds/kelly-johnson-point-mugu-1953
+- Published: 2026-12-01
+- Cards: ba7b99c93f272808, 8dfcf1050947c6d3, 41b2beb95f631614
+
+DOW-UAP-D206 opens with the Air Force's one-line answer: an index card whose conclusion reads 'Lenticular Cloud.' Behind it is the file the answer was given to. Clarence L. Johnson, Lockheed's chief engineer, writes that on the evening of 16 December 1953 he watched a dark elliptical object over the sea toward Point Mugu: stationary for at least three minutes, then gone within 90 seconds in a long shallow climb. A Lockheed test crew flying a Navy WV-2 off the coast reported an object in the same direction at about the same time and watched it for several minutes. A lieutenant general's cover letter says Johnson was reluctant to write the report at all. Johnson writes that he had believed in the possibility of saucers for at least five years and was now more convinced. The accounts disagree with one another on duration, distance and shape, and the pilot's first impression was a cloud. This entry reads the file as it stands: the card, the cover letter, and the five reports.
+
+## What the documents are
+
+- **DOW-UAP-D206** (`ba7b99c93f272808`): *Unresolved UAP Report, California, 1953*, incident date 16 December 1953, 15 pages. Release 8 (20 November 2026). It holds an Air Force index card, a cover letter of 15 February 1954, a Lockheed transmittal of 20 January 1954, and five first-person reports with sketches.
+- **CIA-UAP-003** (`8dfcf1050947c6d3`): *The Central Intelligence Agency and Overhead Reconnaissance; The U-2 and OXCART Programs, 1954–1974*. Release 3. Context for who the chief engineer was.
+- **DOW-UAP-D213** (`41b2beb95f631614`): *Unresolved UAP Report, California, 1949*. Release 8. Mentioned below for one name it carries.
+
+Johnson is named here because he signs the report as Lockheed's chief engineer. The four members of the flight crew were private employees; this entry refers to them by their jobs on the flight.
+
+## The Air Force's answer comes first
+
+The first page of D206 is an Air Force index card. It records the date as "16 Dec 53" [cite: card ba7b99c93f272808 p.1 "16 Dec 53"], the location as "Agoura, Calif" [cite: card ba7b99c93f272808 p.1 "Agoura, Calif"], one object, and an observation of "5-7 mins" [cite: card ba7b99c93f272808 p.1 "5-7 mins"] from the ground and the air [cite: card ba7b99c93f272808 p.1 "ground & air visual"]. Its conclusion is a cloud:
+
+> "Lenticular Cloud." [cite: card ba7b99c93f272808 p.1 "Lenticular Cloud."]
+
+The card's summary reads "First appeared as black stationary cloud, then rapid movement in long shallow climb" [cite: card ba7b99c93f272808 p.1 "First appeared as black stationary cloud, then rapid"]. The form it is printed on is footed "SEP 63" [cite: card ba7b99c93f272808 p.1 "FTD  SEP 63"], so the card in the file was filled out on a form printed nearly ten years after the sighting. The file does not show who wrote the conclusion, when, or on what reasoning.
+
+## How the report reached the Air Force
+
+The second page is a cover letter of 15 February 1954 to the commander of the Air Technical Intelligence Center, signed by a lieutenant general. It says the report was "prepared by Clarence L. Johnson, Chief Engineer of Lockheed Aircraft Corporation and some of his associates" [cite: card ba7b99c93f272808 p.2 "I am inclosing a report, prepared by Clarence L. Johnson,"]. It explains why it came this way:
+
+> "Mr. Johnson was most reluctant to write the report in the first place and then refused to forward it on to you because of his belief that those who profess to have seen flying saucers are not usually considered to be logical and practical hard-headed engineers." [cite: card ba7b99c93f272808 p.2 "usually considered to be logical and practical hard-headed"]
+
+A Lockheed transmittal of 20 January 1954, also over Johnson's signature, says the information "has not been released to the press" [cite: card ba7b99c93f272808 p.5 "information has not been released to the press"] and asks for the Air Technical Intelligence Center's comments [cite: card ba7b99c93f272808 p.5 "Your comments on the sightings reported will be"]. The file holds no reply.
+
+## Johnson's account, from the ground
+
+Johnson's own report is dated 18 December 1953. He writes that at about 5 p.m., at his ranch west of Agoura, he saw "what I first thought to be a black cloud" [cite: card ba7b99c93f272808 p.6 "what I first thought to be a black cloud"] above a mountain to the west. He considered and set aside a cloud of the kind the card later named: "Thinking it was a lenticular cloud, I continued to study it, but it did not move at all for three minutes." [cite: card ba7b99c93f272808 p.6 "Thinking it was a lenticular cloud, I continued to study it, but it did not"]
+
+Through binoculars the object "appeared black and distinct, but I could make out no detail" [cite: card ba7b99c93f272808 p.6 "appeared black and distinct, but I could make out no detail"], because he was looking toward the set sun. Then it left: "In 90 seconds from the time it started to move, the object had completely disappeared, in a long shallow climb" [cite: card ba7b99c93f272808 p.6 "In 90 seconds from the time it started to move, the object had completely"]. He says he "could not estimate its dimensions" [cite: card ba7b99c93f272808 p.6 "from me, I could not estimate its dimensions"] without knowing its distance, and places it "roughly over Point Mugu" [cite: card ba7b99c93f272808 p.6 "be roughly over Point Mugu"]. His sketch gives the shape as an ellipse with a ratio of "7:1 to 10:1" [cite: card ba7b99c93f272808 p.8 "Ratio b/a = 7:1 to 10:1"].
+
+He adds an earlier sighting, about two years before, of a light-blue "flame or emanation" [cite: card ba7b99c93f272808 p.7 "the object itself but saw a clearly defined flame or emanation"] on a dark night. And he states his own position plainly:
+
+> "I should state that for at least five years I have definitely believed in the possibility that flying saucers exist" [cite: card ba7b99c93f272808 p.7 "I should state that for at least five years I have definitely believed in the"]
+>
+> "Having seen this particular object on December 16th, I am now more firmly convinced than ever that such devices exist" [cite: card ba7b99c93f272808 p.7 "I am now more firmly convinced than ever that such"]
+
+## The flight crew, from the air
+
+The next day, Johnson writes, the company's chief flight test engineer told him he had seen a flying saucer, and Johnson "immediately broke in, without letting him say what time and where" [cite: card ba7b99c93f272808 p.7 "I immediately broke in, without letting him say what time and"], to describe his own sighting first. Four people in the cockpit of a Navy WV-2 Super Constellation on a test flight wrote accounts.
+
+- **The co-pilot** (the chief flight test engineer) writes that the crew watched it "for at least five minutes" [cite: card ba7b99c93f272808 p.9 "viewed this thing for at least five minutes"] and that the pilot's "first impression was that it was a small cloud" [cite: card ba7b99c93f272808 p.9 "first impression was that it was a small"]. He concluded it was not a cloud "because it had too definite sharp edges" [cite: card ba7b99c93f272808 p.9 "not a cloud because it had too definite sharp edges"]. He writes that he first guessed it was "probably seven miles away" [cite: card ba7b99c93f272808 p.9 "probably seven miles away"] and later thought it larger and farther. He says he had been "very skeptical of flying saucer stories" [cite: card ba7b99c93f272808 p.10 "very skeptical of flying saucer stories"].
+- **The pilot** writes that he first saw "what I thought was a small cloud" [cite: card ba7b99c93f272808 p.11 "what I thought was a small cloud"], that it "appeared to me like a crescent" [cite: card ba7b99c93f272808 p.11 "appeared to me like"], and that he put it "at least fifty or sixty miles and possibly much farther" [cite: card ba7b99c93f272808 p.11 "at least fifty or sixty miles and possibly much farther"] away. "In the space of about one minute it grew smaller and disappeared." [cite: card ba7b99c93f272808 p.11 "In the space of about one minute it grew"]
+- **The chief aerodynamicist** writes that the object "appeared as a thin black line" [cite: card ba7b99c93f272808 p.12 "The object appeared as a thin black line"], hovered "for about ten minutes" [cite: card ba7b99c93f272808 p.12 "hovering in our sight for about ten minutes"], and then disappeared "in a time, in the order of 10 seconds" [cite: card ba7b99c93f272808 p.12 "in the order of 10 seconds"]. He argues that the difference between his position and Johnson's shows the object "had sufficient depth" to rule out a cloud [cite: card ba7b99c93f272808 p.12 "had sufficient depth to eliminate the possi"], while noting "the blackness made it impossible to discern anything but the basic outline" [cite: card ba7b99c93f272808 p.12 "the blackness made it impossible to discern anything but the basic outline"].
+- **The flight test engineer** writes that his "first thought was that it was a large airplane, possibly a C-124" [cite: card ba7b99c93f272808 p.13 "My first thought was"], and that it then looked like an object "without wings with a maximum thickness in the middle" [cite: card ba7b99c93f272808 p.13 "without wings with a maximum"].
+
+The accounts agree that something dark was seen to the west at about the same time and then went away westward. They do not agree on how long it hovered (about five minutes against about ten), how fast it left (about a minute against about ten seconds), how far away it was (seven miles against fifty or more), or what shape it had (a flying wing, a crescent, a thin line, a wingless body). Two of the five observers first took it for a cloud.
+
+## The name in other files
+
+Release 3's CIA history of the U-2 calls the same man "Clarence L. (Kelly) Johnson" [cite: card 8dfcf1050947c6d3 p.23 "Clarence L. (Kelly) Johnson"] and says that early in 1954 he began work on the design "later to become famous under its Air Force designator—the U-2" [cite: card 8dfcf1050947c6d3 p.23 "later to become famous under its Air Force designator"]. That is a few weeks after the sighting. The history says nothing about the sighting.
+
+A separate Release 8 file, D213, on two 1949 Southern California reports, includes a Lockheed memo of 8 July 1949 from a "Clarence L. Johnson" [cite: card 41b2beb95f631614 p.12 "FROM   Clarence L. Johnson"] signing as "Chief Research Engineer" [cite: card 41b2beb95f631614 p.12 "Chief Research Engineer"]. Neither file says whether this is the same person, and this entry does not assume it.
+
+## Where this sits in the archive
+
+- Other Air Force case files of the period: [Air Force UFO reports, 1949–1957: a reader's guide](/finds/air-force-ufo-reports-1949-1957-readers-guide).
+- The CIA's own handling of saucer reports in the year before: [CIA's 1952 saucer file](/finds/cia-saucer-file-1952-1953).
+- A 1964 case filed in the CIA's OXCART channel: [Puerto Rico radar, 1964](/finds/puerto-rico-radar-1964).
+
+## What we're not claiming
+
+We are not claiming the object was or was not a lenticular cloud. The Air Force card says it was; the file shows no analysis behind that conclusion, and the observers' own accounts both raise and reject the cloud explanation. We are not claiming the five observers saw the same thing; they describe something seen at about the same time and in about the same direction, with different durations, distances and shapes, and the matching was made in conversation the next day. We are not claiming that the 1949 Clarence L. Johnson in D213 is the chief engineer. Johnson's belief in saucers is quoted as his own statement, not as evidence. The flight crew are described by role, not name. Every quotation above is verbatim from the released OCR, pinned to its card and page. The selection and framing are ours.
+
+### levelland-fall-1957-wave — Levelland, November 1957: The Air Force Investigation, the Wire Story in the FBI File, and a Contractor's Case List
+
+- URL: https://pursueindex.com/finds/levelland-fall-1957-wave
+- Published: 2026-12-01
+- Cards: aabeb328d198e646, 410d4f43f987ebe0, 1692a5ac126b1882, 12fdfdceb484077d, d7fb87e7264437e1, e897e67f95bc1e1b, 8bfd94484138d59b, 171b0f8c71e0ae7d
+
+On the night of 2–3 November 1957, drivers near Levelland, Texas reported an object and stalled engines. Release 8 holds the Air Force's own investigation: a 19-page Air Intelligence Information Report with six accounts, weather and traffic checks, an interview with a college astronomy professor, and a preparing officer who lists weather phenomena and ball lightning as possibilities but forwards the case 'as unresolved.' Release 1's FBI file already held the same night as a United Press wire item and a 12 November 1957 memo tying the rise in reports to Sputnik. Release 6's DIA injury study lists Levelland and nearby Orogrande in an appendix of older case inputs. Release 8 also carries other reports from the same weeks, from a control tower at Kirtland AFB to two Army patrols at White Sands. This entry reads the records side by side and does not decide what anyone saw.
+
+## What the documents are
+
+- **DOW-UAP-D191** (`aabeb328d198e646`): *Air Intelligence Information Report, Texas, 1957*, report AISS-UFOB-386-57 from the 1006th Air Intelligence Service Squadron, dated 8 November 1957, 21 pages. Release 8.
+- **DOW-UAP-D194** (`410d4f43f987ebe0`): *Air Intelligence Information Report, New Mexico, 1957*, Orogrande, 4 November 1957. Release 8.
+- **DOW-UAP-D195** (`1692a5ac126b1882`): *Air Intelligence Information Report, New Mexico, 1957*, the Kirtland AFB control tower, 4 November 1957. Release 8.
+- **DOW-UAP-D193** (`12fdfdceb484077d`): *Air Intelligence Information Report, New Mexico, 1957*, two patrols near White Sands Proving Grounds, 3 November 1957. Release 8.
+- **DOW-UAP-D189** (`d7fb87e7264437e1`): *Air Intelligence Information Report, Virginia, 1957*, Great Falls, 13 October 1957. Release 8.
+- **FBI 62-HQ-83894, Sub A** (`e897e67f95bc1e1b`), page 14: a United Press wire item of 3 November 1957. Release 1.
+- **FBI 62-HQ-83894, Section 009** (`8bfd94484138d59b`), page 6: an internal Bureau memo of 12 November 1957. Release 1.
+- **DOW-UAP-D128** (`171b0f8c71e0ae7d`): *Anomalous Acute and Subacute Field Effects on Human Biological Tissues*, a Defense Intelligence Reference Document of 11 March 2010; Appendix B, page 32. Release 6.
+
+The Air Force reports name their civilian witnesses and give their ages, home addresses and the interviewer's view of each one's reliability. This entry reproduces none of that. Witnesses appear by what they were doing that night, and officials by their role.
+
+## The Air Force report: six accounts
+
+D191 is the field investigation. Its summary gives the core of the case: between "02/1100MST and 03/0130MST" (as the report writes the times), "an oval shaped object" about two hundred feet long was seen around Levelland [cite: card aabeb328d198e646 p.4 "an oval shaped object, approxi-"], and "Two witnesses observed the object hovering or resting on the ground for from three to five minutes." [cite: card aabeb328d198e646 p.4 "Two witnesses observed the object hovering or resting on the ground for from three"] The report says its information "was obtained from interviews with the SOURCES during an investigation conducted to determine the possible cause of the sighting" [cite: card aabeb328d198e646 p.4 "the SOURCES during an investigation conducted to determine the possible cause of the"].
+
+The report is built in eight parts: six witness accounts, a part on "Supplementary Investigative Efforts" and the "Comments of the Preparing Officer" [cite: card aabeb328d198e646 p.3 "PART SEVEN:  Supplementary Investigative Efforts"]. The six accounts are not alike.
+
+- **Part One**, a motorist driving home from Lubbock, gives the account the report treats as central. On Texas Highway 116 his "ampmeter" showed discharge, and then "the engine of the automobile began cutting out as if it were not getting any gas" [cite: card aabeb328d198e646 p.5 "meter to normal, the engine of the automobile began cutting out as if it were not"]. He described the object as "oval shaped" and estimated it at "seventy-five to one hundred feet at its longest dimension" [cite: card aabeb328d198e646 p.5 "seventy-five to one hundred feet at its longest dimension"]. When it left, "the lights and radio of the car came on and the motor started with no difficulty" [cite: card aabeb328d198e646 p.5 "the car came on and the motor started with no difficulty"]. The same account records "heavy clouds in the area and a light rain falling" [cite: card aabeb328d198e646 p.5 "heavy clouds in the area and a light rain falling"].
+- **Part Two**, a driver four miles from Levelland, described something "shaped like a torpedo" with "yellow flame coming out of the rear" [cite: card aabeb328d198e646 p.8 "like a torpedo."], and said his truck engine and lights went out as it passed [cite: card aabeb328d198e646 p.8 "truck engine and lights went out"].
+- **Part Three** is the county sheriff, who went out "looking for objects that had been reported in the area" and saw "just a streak of light one time" [cite: card aabeb328d198e646 p.11 "just a streak of light one time"].
+- **Part Five**, a motorist driving with his wife, saw a flash for about three seconds, and the lights and radio of his car "went out for approximately one to three seconds" [cite: card aabeb328d198e646 p.13 "went out for approximately one to three seconds"]. The couple put it down at the time to lightning: it "was certainly a strong bolt of lightning to put out our lights and radio." [cite: card aabeb328d198e646 p.13 "was certainly a strong bolt of lightning to put out our lights and radio."]
+- **Part Six**, two days later near Sundown, is a red light "swinging in about a quarter mile arc" that seemed attached to something like a balloon [cite: card aabeb328d198e646 p.15 "mile arc from north to south"].
+
+## What the investigators checked
+
+Part Seven lists the checks. Flight services, Reese AFB operations and the Lubbock CAA reported no traffic: the check produced a negative reply [cite: card aabeb328d198e646 p.18 "AFB Operations, and Lubbock, Texas CAA for any traffic in the area produced a nega-"]. Weather balloons from Amarillo and Midland "were not likely to be in the area" [cite: card aabeb328d198e646 p.18 "were not likely to be in the area."]. The weather check found "A complete overcast existed with a 400 foot observed ceiling" [cite: card aabeb328d198e646 p.18 "A complete overcast existed with a 400 foot observed ceiling"] and "a drizzle or light rain throughout the period" [cite: card aabeb328d198e646 p.18 "There was a drizzle or light rain throughout the period."]. Oil companies said "a limited amount of excess gas from oil operations was being burned" [cite: card aabeb328d198e646 p.18 "of excess gas from oil operations was being burned."], and a check for downed power lines came back negative [cite: card aabeb328d198e646 p.18 "A check for downed power lines during the period was made with negative re-"].
+
+A professor of mathematics and astronomy at Texas Technological College offered three possibilities. The rain and crops "could have developed a phenomenon similar to St. Elmo fire" [cite: card aabeb328d198e646 p.18 "crops, could have developed a phenomenon similar to St. Elmo fire."]. Gas burned off at oil sites might reflect off low clouds [cite: card aabeb328d198e646 p.18 "The possibility of burning excess gas from nearby oil operations re-"]. Lightning might stall a car and put out its lights, "however, the possibility decreases as the number of such incidents increase." [cite: card aabeb328d198e646 p.18 "lights existed; however, the possibility decreases as the number of such incidents"]
+
+The investigators could not reach everyone. Other witnesses named in newspaper accounts "had either disappeared or returned to their homes", leaving no forwarding addresses [cite: card aabeb328d198e646 p.19 "object had either disappeared or returned to their homes, leaving no forwarding ad-"].
+
+## The preparing officer: "forwarded as unresolved"
+
+The squadron's operations officer wrote the closing comments. He did not treat the six accounts as one event. Parts Three and Four saw "only a streak of light", and "no basis exist for linking these sightings" with the others [cite: card aabeb328d198e646 p.21 "these sightings with the sightings treated in Parts One, Two, Five and Six."]. Part Six came two days later and, in his view, "is not connected with the other sightings" [cite: card aabeb328d198e646 p.21 "Officer feels that it is not connected with the other sightings"]. Part Five was included "only as a possible explanation for the other sightings" [cite: card aabeb328d198e646 p.21 "only as a possible explanation for the other sightings."], since its brief loss of radio and lights "indicates that lightning could have entered into the other sightings" [cite: card aabeb328d198e646 p.21 "that lightning could have entered into the other sightings."].
+
+He then listed possible causes: "Weather phenomena, such as St. Elmo Fire" [cite: card aabeb328d198e646 p.21 "Weather phenomena, such as St. Elmo Fire"], "Ball lightning" [cite: card aabeb328d198e646 p.21 "Ball lightning."], "Reflection of excess burning gas from a very low cloud cover" [cite: card aabeb328d198e646 p.21 "Reflection of excess burning gas from a very low cloud cover."], or a combination. His last paragraph is the report's conclusion:
+
+> "It is felt that insufficient knowledge of the above phenomena exists at this organization to completely resolve this sighting. Therefore, this sighting is forwarded as unresolved." [cite: card aabeb328d198e646 p.21 "It is felt that insufficient knowledge of the above phenomena exists at"] [cite: card aabeb328d198e646 p.21 "Therefore, this sighting is"]
+
+The report offers possible explanations and declines to choose one. This entry does the same.
+
+## The same night in the FBI file
+
+Release 1's FBI file holds the night as the public first read it. A United Press item datelined Levelland is clipped into Sub A: "FIVE PERSONS INCLUDING A SHERIFF REPORTED TODAY SEEING A MYSTERIOUS EGG-SHAPED OBJECT WHICH LOOKED LIKE A BLINDING-RED SUNSET" [cite: card e897e67f95bc1e1b p.14 "SEEING A MYSTERIOUS EGG-SHAPED OBJECT WHICH LOOKED LIKE A BLINDING-RED"]. It reports that "THREE MOTORISTS SAID IT KILLED THEIR AUTO ENGINES AND PUT OUT THEIR HEADLIGHTS" [cite: card e897e67f95bc1e1b p.14 "THREE MOTORISTS SAID IT KILLED"]. The wire's version of the sheriff's sighting is an object that "STREAKED NOISELESS ACROSS THE ROAD" [cite: card e897e67f95bc1e1b p.14 "STREAKED NOISELESS ACROSS THE ROAD"]. The Air Force interview recorded the sheriff's own words as "just a streak of light one time" [cite: card aabeb328d198e646 p.11 "just a streak of light one time"].
+
+Nine days later an internal Bureau memo put the wave in context. It opens by saying that since the Soviet launch of Sputnik there "has been a great increase in the number of" saucer and UFO reports [cite: card 8bfd94484138d59b p.6 "has been a great increase in the number of"]. It lists reports including persons in the Southwest whose UFOs "caused the engines in their automobiles to stop" [cite: card 8bfd94484138d59b p.6 "cars have allegedly seen UFO's that caused the engines in their"]. The Bureau's liaison was told by Air Force Intelligence that "all the cases mentioned above have for all practical purposes been resolved as being nonauthentic or there was no basis for the sightings" [cite: card 8bfd94484138d59b p.6 "resolved as being nonauthentic or there was no basis for the"], while the field investigators "have not submitted their complete reports" [cite: card 8bfd94484138d59b p.6 "field investigating these matters have not submitted their complete"]. The Levelland report in D191 is dated 8 November 1957 [cite: card aabeb328d198e646 p.3 "Operations Officer                    8 Nov 57"], four days before the memo, and it calls the case unresolved. The two documents do not refer to each other.
+
+## The same weeks in Release 8
+
+D191 sits among other reports of the same form from the same weeks, several by the same squadron and the same preparing officer. Each reaches its own conclusion.
+
+- **Orogrande, New Mexico, 4 November.** A technician at the Air Force Missile Development Center, driving on US Highway 54, said his radio faded and his car "began to slow up" as other drivers stopped to point at "an egg-shaped object" [cite: card 410d4f43f987ebe0 p.4 "ed suit, left his car, and saw an egg-shaped object in the northeast sky"]. The preparing officer's view is that the witness "possibly witnessed an optical phenomenon" [cite: card 410d4f43f987ebe0 p.7 "The opinion of the Preparing Officer is that SOURCE possibly witnessed an"], noting that "mirages cannot be considered unusual occurrences" on that terrain [cite: card 410d4f43f987ebe0 p.7 "Due to the flat white sandy terrain, mirages cannot be considered unusual"].
+- **Kirtland AFB control tower, 4 November.** Two tower controllers saw "a white light travelling east" [cite: card 1692a5ac126b1882 p.4 "and noticed a white light travelling east between 150-200 miles per hour"] and called the radar station; "The object was tracked on a radar scope by a competent operator." [cite: card 1692a5ac126b1882 p.7 "The object was tracked on a radar scope by a competent operator."] Here the officer's opinion is that it "may possibly have been an unidentified aircraft, possibly confused by the runways at Kirtland AFB" [cite: card 1692a5ac126b1882 p.7 "been an unidentified aircraft, possibly confused by the runways at Kirtland AFB."].
+- **White Sands, 3 November.** Two Army military police patrols near the Stallion Site camp reported an object [cite: card 12fdfdceb484077d p.3 "Object sighted on two occasions by two separate MP motor patrols in the vicinity"]. The officer's opinion: "the first patrol mistook moon-set for an unidentified flying object, and that the second patrol merely witnessed the planet Venus." [cite: card 12fdfdceb484077d p.8 "the planet Venus."]
+- **Great Falls, Virginia, 13 October.** Two people "attempting to locate Sputnik" saw a "moving black speck" pass overhead for five or six seconds [cite: card d7fb87e7264437e1 p.4 "Observers were attempting to locate Sputnik, when the moving black"]. That report carries "No comment by preparing officer." [cite: card d7fb87e7264437e1 p.5 "No comment by preparing officer."]
+
+## Fifty-three years later: a line in an appendix
+
+Release 6 brought the case back in an unexpected place. DOW-UAP-D128, a 2010 reference document produced under DIA's Advanced Aerospace Weapon System Applications program, has an Appendix B described as an example "to Show the Global Breadth of Available Older ICD Case Inputs From Multiple Data Sources" [cite: card 171b0f8c71e0ae7d p.32 "Breadth of Available Older ICD Case Inputs From Multiple"]. Item 38 is "1957/11/02 TEXAS, nr. LEVELLAND" [cite: card 171b0f8c71e0ae7d p.32 "1957/11/02 TEXAS, nr. LEVELLAND"], and item 40 is "1957/11/04 NEW MEXICO, near OROGRANDE" [cite: card 171b0f8c71e0ae7d p.32 "1957/11/04 NEW MEXICO, near OROGRANDE"]. The appendix gives only a date and a place for each. It does not say which records it drew on, and it does not cite the Air Force reports now in Release 8. (The list keeps its own typing: item 29 is dated "1054/11/14" [cite: card 171b0f8c71e0ae7d p.32 "1054/11/14 ITALY, ISOLA"].)
+
+## Where this sits in the archive
+
+- The Air Force reporting form these reports use, and an earlier run of them from Release 7, are covered in [the 1949–1957 Air Force reports reader's guide](/finds/air-force-ufo-reports-1949-1957-readers-guide).
+- The FBI file the wire copy and the 1957 memo come from is described in [the 62-HQ-83894 reader's guide](/finds/fbi-62-hq-83894-readers-guide).
+- The DIA document whose appendix lists Levelland has its own entry: [DIRD D128 on "unintended injury"](/finds/dird-d128-unintended-injury-2010). The series it belongs to is read in [the AAWSAP DIRD shelf](/finds/aawsap-dird-shelf-2009-2010).
+
+## What we're not claiming
+
+We are not claiming that anything landed near Levelland, that an object stopped any engine, or that the explanations the investigators listed are right or wrong. The Air Force's own investigator forwarded the case as unresolved, and the Bureau memo records Air Force Intelligence calling the recent cases nonauthentic before the field reports were in. We report both. We have left out the witnesses' names, ages, addresses and the interviewer's ratings of them, which the released reports include. The 2010 appendix is a list of dates and places; we do not read it as evidence about the 1957 case. Every quotation above is verbatim from the released OCR, pinned to its card and page. The selection and framing are ours.
 
 ### ac-130-gulf-of-oman-2021 — The AC-130 Report: Twenty-Five "Cold Orbs" Over the Gulf of Oman (2021)
 
@@ -7716,7 +8458,7 @@ We are not claiming any of these reports describes something extraordinary. The 
 
 - URL: https://pursueindex.com/finds/baass-aawsap-contractor-reports-2008-2010
 - Published: 2026-10-24
-- Cards: b87355e7ab051114, 9bd42e0157fe4697, 149f0e075ae4517d, 85fd315af4b25993, 12a7f37083cf2b87, 6a7a525ada83a4d6, ffea128d68063d60, 82f2e60220d94740, 419ad0ffefd1343c
+- Cards: b87355e7ab051114, 9bd42e0157fe4697, 149f0e075ae4517d, 85fd315af4b25993, 12a7f37083cf2b87, 6a7a525ada83a4d6, ffea128d68063d60, 82f2e60220d94740, 419ad0ffefd1343c, 38c1c66ea5d971c9
 
 Release 6 published the DIA side of the AAWSAP contract. Release 7 adds the contractor's side. In its December 2008 plan, Bigelow Aerospace Advanced Space Studies (BAASS) set out nine projects and asked DIA to obtain material for it: clearances, film, files it said were held at Los Alamos, Brazilian Air Force records and NORAD data. Its 2009 monthly reports track staffing, a paid reporting pipeline from MUFON whose funding BAASS cut twice after MUFON spent well under its allocation, and a data warehouse built from existing civilian catalogues. By November 2009 BAASS wrote that Northern Tier, classified archives and Oral History were on hold because it lacked the Need to Know. The November 2010 summary report inventories equipment and demonstrates modeling software on the 2004 Nimitz 'Tic Tac' encounter, using speed figures it calls parametric. This entry reads the eight documents as what they are: a contractor's plans, claims and progress reports.
 
@@ -7803,6 +8545,7 @@ That number is an assumed distance divided by an assumed time. The fluid-flow pl
 
 - The DIA side of this contract, the Statement of Objectives and the order, came out in Release 6 (DOW-UAP-D110 and D111), along with the 37 research papers that Project Physics commissioned. The March 2009 report lists the Earthtech contributors and topics due that spring.
 - By late 2009, D173 says, much of BAASS's field work was at the Utah ranch. That work has its own entry: [the BAASS Utah ranch investigation](/finds/baass-utah-ranch-investigation-2010).
+- Release 8 adds the contractor's July 2009 "Ten Month Report" [cite: card 38c1c66ea5d971c9 p.3 "Ten Month Report"], which falls between the June and November monthly reports above. It carries case write-ups on the 2004 Nimitz encounter and the 2007 RAF Lakenheath incident; BAASS called the Nimitz incident "a sentinel case" [cite: card 38c1c66ea5d971c9 p.87 "considered a sentinel case for BAASS in that it directly intersects national security"]. Both write-ups are covered in [BAASS on the Nimitz and Lakenheath cases](/finds/baass-nimitz-lakenheath-2009).
 - For how Navy aircrew reports were collected fifteen years after the Nimitz encounter, see [Range Foulers](/finds/navy-range-fouler-debriefs-2019-2020).
 
 ## What we're not claiming
@@ -9431,7 +10174,7 @@ operator's, and the quotations above stand on their hash-pinned citations.
 
 - URL: https://pursueindex.com/finds/robertson-panel-1953-strip-special-status
 - Published: 2026-06-12
-- Cards: 811e54fbf8cff4cc, a83dedef9d19fcb5
+- Cards: 811e54fbf8cff4cc, a83dedef9d19fcb5, 92ae35347234224a, 878ff82834953ea7
 
 Two cards in Release 3 hold the same Cold-War policy document from different agency files: CIA-UAP-002 (the CIA transmittal and recommendations) and DOW-UAP-D085 (the War Department copy). Both record the 1953 Scientific Advisory Panel — convened at the direction of DCI Walter Bedell Smith, known in the literature as the Robertson Panel — which found 'no evidence' that UFOs were 'foreign artifacts capable of hostile acts,' yet recommended that national security agencies 'strip the Unidentified Flying Objects of the special status they have been given' through public education, training, and debunking. This entry reads the document that set U.S. UFO posture for a generation — and pairs naturally with the modern case it foreshadows.
 
@@ -9498,6 +10241,10 @@ analysts could not close — see [the Western U.S. Event](/finds/western-united-
 where AARO records ~40 percent of the reported phenomena as lacking a plausible
 explanation. The 70-year-old order to strip such cases of their "special status," sitting
 beside a present-day case the government itself files as unresolved.
+
+## What later releases added
+
+Release 8 published the CIA's 1952 working papers that led to the panel. The earliest, a 1 August 1952 assessment, already asked that "no indication of CIA interest or concern reach the press or public" [cite: card 92ae35347234224a p.1 "of CIA interest or concern reach the press or public, in view of their"]. Release 3 also holds the agency's own look back, a status memo of 17 December 1953. It summarizes the panel's advice as that the objects "be stripped of special status and aura of mystery" [cite: card 878ff82834953ea7 p.3 "stripped of special status and aura of mystery"], and says a drop in reported sightings during 1953 "could be attributed to actions following these recommendations." [cite: card 878ff82834953ea7 p.3 "could be attributed to actions following these recommendations."] The memo offers this as a possibility, not a measured effect. Both are read in full, with the papers in between, in [CIA's 1952 saucer file](/finds/cia-saucer-file-1952-1953).
 
 ## What it is, and isn't
 
