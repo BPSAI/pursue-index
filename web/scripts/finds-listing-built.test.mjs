@@ -22,7 +22,7 @@ function frontmatter(text) {
   const list = (key) => {
     const inline = fm.match(new RegExp(`^${key}:\\s*\\[(.*)\\]\\s*$`, "m"));
     if (inline) return inline[1].split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
-    const block = fm.match(new RegExp(`^${key}:\\s*\\n((?:[ \\t]+-[^\\n]*\\n?)+)`, "m"));
+    const block = fm.match(new RegExp(`^${key}:\\s*\\n((?:[ \\t]*-[^\\n]*\\n?)+)`, "m"));
     if (!block) return [];
     return block[1].split("\n").map((l) => l.replace(/^\s*-\s*/, "").trim().replace(/^["']|["']$/g, "")).filter(Boolean);
   };
