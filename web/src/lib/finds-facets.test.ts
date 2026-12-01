@@ -71,3 +71,11 @@ describe("findFacets", () => {
     assert.equal(f.earliestDate, "1947");
   });
 });
+
+describe("contract with the entry page", () => {
+  test("findFacets takes (entry, manifest, displayDates) and returns exactly releases, agencies, earliestDate", () => {
+    assert.equal(findFacets.length, 3);
+    const f = findFacets(entry(["aaaa000000000001"]), manifest, approved({}));
+    assert.deepEqual(Object.keys(f).sort(), ["agencies", "earliestDate", "releases"]);
+  });
+});
