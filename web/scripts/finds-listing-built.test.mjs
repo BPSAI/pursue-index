@@ -31,7 +31,9 @@ function frontmatter(text) {
 }
 
 const dir = join(web, "src/content/finds");
-const published = readdirSync(dir)
+// Recursive, like the content collection's `**/*.{md,mdx}` glob loader.
+const published = readdirSync(dir, { recursive: true })
+  .map(String)
   .filter((f) => /\.mdx?$/.test(f))
   .map((f) => {
     const fm = frontmatter(readFileSync(join(dir, f), "utf8"));

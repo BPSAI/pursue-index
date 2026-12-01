@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import fnmatch
 import json
 import re
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -34,3 +37,22 @@ def _expand(names: set[str], scripts: dict[str, str]) -> str:
 def test_release_gate_runs_the_built_finds_listing_check() -> None:
     commands = _expand(_gate_npm_scripts(), _scripts())
     assert "scripts/finds-listing-built.test.mjs" in commands
+
+
+LISTING_FILES = (
+    "web/src/lib/finds-facets.ts",
+    "web/src/lib/finds-facets.test.ts",
+    "web/src/lib/finds-listing.ts",
+    "web/src/lib/finds-listing.test.ts",
+    "web/src/pages/finds/index.astro",
+    "web/scripts/finds-listing-built.test.mjs",
+    "web/package.json",
+)
+
+
+def test_release_gate_triggers_on_the_finds_listing_files() -> None:
+    workflow = yaml.safe_load((ROOT / ".github/workflows/release-gate.yml").read_text())
+    on = workflow.get("on") or workflow.get(True)  # PyYAML reads a bare `on:` as True
+    paths = on["pull_request"]["paths"]
+    missing = [f for f in LISTING_FILES if not any(fnmatch.fnmatchcase(f, p) for p in paths)]
+    assert missing == []
