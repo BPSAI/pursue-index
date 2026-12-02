@@ -21,9 +21,26 @@ yaml = pytest.importorskip("yaml")
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "poll-pursue.yml"
 _OBSERVE = "Archive CSV bytes on every poll"
-# Any write of CSV bytes: a copy out of data/raw/csv, or a `git add` of it,
-# in the main checkout or in a worktree (`git -C <dir> add`).
-_CSV_WRITE = re.compile(r'(\bcp\s+"?data/raw/csv|\bgit\s+(?:-C\s+\S+\s+)?add\b[^\n]*data/raw/csv)')
+# Any write of CSV bytes into data/raw/csv, in the main checkout or in a
+# worktree: a copy/move/install/sync/link/tee/dd or download naming the
+# directory, a shell redirect into it, a `git add` of it, or a `git add` too
+# broad to exclude it (`.`, `*`, `data`, `data/raw`, or only flags such as
+# `-A`/`-u`). `git add -A data/stale-edge-notes` is a scoped add, not a match.
+_DIR = r"data/raw/csv"
+_END = r"""(?=["']?(?:\s|$|[;&|)]))"""
+_BROAD = rf"""["']?(?:\.|\./|\*|:/|\./?data|data/?|data/raw/?|\./data/raw/?){_END}"""
+_ADD = r"\bgit\s+(?:-C\s+\S+\s+)*add\b"
+_CSV_WRITE = re.compile(
+    "|".join([
+        rf"(?<![\w-])(?:cp|mv|install|rsync|ln|tee|dd)\b[^\n]*{_DIR}",
+        rf"(?<![\w-])(?:curl|wget)\b[^\n]*(?:-\w*[oO]|--output|--output-document)\b[^\n]*{_DIR}",
+        rf"(?<![\w&>])>>?\|?\s*[\"']?[^\s;|&\"']*{_DIR}",
+        rf"{_ADD}[^\n]*{_DIR}",
+        rf"{_ADD}(?:\s+[^\s;&|]+)*?\s+{_BROAD}",
+        rf"{_ADD}(?:\s+-[\w-]+)*\s*(?=$|[;&|)])",
+    ]),
+    re.M,
+)
 _VERIFY = "python scripts/verify_csv_artifact.py"
 
 
@@ -31,7 +48,12 @@ def _run(name_part: str) -> str:
     steps = yaml.safe_load(WORKFLOW.read_text())["jobs"]["poll"]["steps"]
     matches = [s for s in steps if name_part in str(s.get("name", ""))]
     assert len(matches) == 1
-    return matches[0]["run"]
+    return _join_continuations(matches[0]["run"])
+
+
+def _join_continuations(run: str) -> str:
+    """A backslash-continued command reads as one line."""
+    return re.sub(r"\\[ \t]*\n[ \t]*", " ", run)
 
 
 def _stale_and_rest(run: str) -> tuple[str, str]:
@@ -136,3 +158,62 @@ def test_stale_branch_pushes_only_the_note_to_the_observations_branch(tmp_path: 
     changed = _git(origin, "diff", "--name-only", "main", "poll/observations").split()
     assert changed == [f"data/stale-edge-notes/{'a' * 64}.json"]
     assert _git(origin, "rev-parse", "main") == main_before
+
+
+@pytest.mark.parametrize("line", [
+    'cp "data/raw/csv/${SHA}.csv" "$obs/data/raw/csv/${SHA}.csv"',
+    'cp /tmp/x.csv data/raw/csv/${SHA}.csv',
+    'mv "$tmp" "data/raw/csv/${SHA}.csv"',
+    'git mv /tmp/x.csv data/raw/csv/${SHA}.csv',
+    'install -m 644 "$tmp" "$obs/data/raw/csv/${SHA}.csv"',
+    'rsync -a "$tmp" data/raw/csv/',
+    'curl -sSo "data/raw/csv/${SHA}.csv" "$URL"',
+    'wget -O data/raw/csv/${SHA}.csv "$URL"',
+    'cat "$tmp" > "data/raw/csv/${SHA}.csv"',
+    'cat "$tmp" >> data/raw/csv/${SHA}.csv',
+    'printf x >"$obs/data/raw/csv/${SHA}.csv"',
+    'echo x | tee data/raw/csv/${SHA}.csv',
+    'dd if="$tmp" of="data/raw/csv/${SHA}.csv"',
+    'git add "data/raw/csv/${SHA}.csv"',
+    'git -C "$obs" add data/raw/csv/*.csv',
+    'git add .',
+    'git add ./',
+    'git add -A',
+    'git add --all',
+    'git -C "$obs" add -u',
+    'git add *',
+    'git add -A .',
+    'git add data',
+    'git add data/',
+    'git add data/raw',
+    'git -C "$obs" add "data/raw/"',
+    'git add data/poll-state.json .',
+    'git add -A :/',
+    'git add -f "."',
+])
+def test_csv_write_pattern_catches_each_write_form(line: str) -> None:
+    assert _CSV_WRITE.search(line), line
+
+
+@pytest.mark.parametrize("line", [
+    'cp data/poll-state.json "$obs/data/poll-state.json"',
+    'mv "$tmp" data/poll-state.json',
+    'mkdir -p "$obs/data/raw/csv"',
+    'git add data/last-known-csv-sha.txt data/poll-state.json',
+    'git -C "$obs" add -A data/stale-edge-notes',
+    'git add "$p"',
+    'python scripts/stale_edge_note.py "$SHA" --notes-dir "$obs/data/stale-edge-notes" --csv-dir data/raw/csv || true',
+    'python scripts/verify_csv_artifact.py "data/raw/csv/${SHA}.csv"',
+    'echo "name=${name}" >> "$GITHUB_OUTPUT"',
+    'cat data/raw/csv/${SHA}.csv | sha256sum',
+    'test 1 -gt 2 && echo x > /dev/null',
+    'git add data/stale-edge-notes data/other.json',
+])
+def test_csv_write_pattern_leaves_benign_lines_alone(line: str) -> None:
+    assert not _CSV_WRITE.search(line), line
+
+
+def test_a_continued_write_is_read_as_one_line() -> None:
+    joined = _join_continuations('cp "$tmp" \\\n    data/raw/csv/x.csv')
+    assert "\n" not in joined and _CSV_WRITE.search(joined)
+    assert not _CSV_WRITE.search('cp "$tmp" \\\n    data/raw/csv/x.csv')
