@@ -79,16 +79,16 @@ def test_without_confirm_the_engine_never_runs(tmp_path, no_model) -> None:
 
 def test_confirm_runs_pending_rows_and_records_the_engine_name(tmp_path, monkeypatch) -> None:
     manifest, ocr, audio = _setup(tmp_path)
-    heard: list[Path] = []
+    heard: list[bytes] = []
 
     def fake_factory(device):
         assert device == "cuda"
-        return lambda path: heard.append(path) or "Roger, I see it. Copy that."
+        return lambda path: heard.append(path.read_bytes()) or "Roger, I see it. Copy that."
 
     monkeypatch.setattr(asr_diff_live_cli, "engine_factory", fake_factory)
     result = runner.invoke(app, _args(manifest, ocr, audio, "--confirm"))
     assert result.exit_code == 0, result.output
-    assert heard == [audio / "by-card" / f"{A}.mp4"]  # B has no staged audio
+    assert heard == [b"x"]  # A's staged bytes (via a private copy); B has no staged audio
     assert "audio not staged" in result.output
     row = sidecar.load_existing(ocr / A / sidecar.SIDECAR_FILE)[""]
     assert row["engine_b"] == ENGINE_B_NAME and row["engine_a"] == "assemblyai"
