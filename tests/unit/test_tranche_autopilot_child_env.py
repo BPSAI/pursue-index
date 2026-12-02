@@ -104,3 +104,37 @@ def test_a_local_url_rewrite_cannot_run_code_during_the_fetch(tmp_path: Path) ->
         assert not marker.exists()
         subprocess.run(["git", "-C", str(repo), "config", "--unset-all",
                         f"url.{rewrite}.insteadOf"], check=True)
+
+
+def _step_envs(tmp_path: Path) -> dict[str, dict[str, str]]:
+    """The environment each child command got, keyed by the step's command."""
+    repo = make_checkout(tmp_path, receipt())
+    runner = FakeRunner(repo)
+    (tmp_path / "root").mkdir()
+    code = run_autopilot(AutopilotConfig(
+        SHA, tmp_path / "result.json", repo, runner,
+        base_env(_PARENT | {"PURSUE_DATA_ROOT": str(tmp_path / "root")}, "/pkg/src"),
+        lambda _r: 0, storage_env=storage_env(_PARENT)))
+    assert code == ExitCode.DONE
+    seen: dict[str, dict[str, str]] = {}
+    for argv, env in zip(runner.calls, runner.envs, strict=True):
+        if env is not None and argv[0] != "git":
+            seen[" ".join(argv[:3])] = dict(env)
+    return seen
+
+
+def test_each_step_gets_only_the_home_and_path_it_needs(tmp_path: Path) -> None:
+    seen = _step_envs(tmp_path)
+
+    # Release builds and the web tests run tools found on PATH and keep caches in HOME.
+    for name in ("make ship-ready", "npm run test"):
+        env = next(e for k, e in seen.items() if k.startswith(name))
+        assert env["PATH"] == "/usr/bin" and env["HOME"] == "/home/op", name
+    # The ingest commands find git on PATH; nothing they run reads HOME.
+    for name in ("pursue ingest approve", "pursue ingest run"):
+        env = next(e for k, e in seen.items() if k.startswith(name))
+        assert env["PATH"] == "/usr/bin" and "HOME" not in env, name
+    # The storage check holds the storage credentials and needs neither.
+    env = next(e for k, e in seen.items() if k.startswith("pursue storage verify"))
+    assert "PATH" not in env and "HOME" not in env
+    assert "R2_SECRET_ACCESS_KEY" in env
