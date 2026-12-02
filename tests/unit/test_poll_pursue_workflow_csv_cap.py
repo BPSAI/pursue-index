@@ -136,3 +136,56 @@ def test_stale_branch_pushes_only_the_note_to_the_observations_branch(tmp_path: 
     changed = _git(origin, "diff", "--name-only", "main", "poll/observations").split()
     assert changed == [f"data/stale-edge-notes/{'a' * 64}.json"]
     assert _git(origin, "rev-parse", "main") == main_before
+
+
+@pytest.mark.parametrize("line", [
+    'cp "data/raw/csv/${SHA}.csv" "$obs/data/raw/csv/${SHA}.csv"',
+    'cp /tmp/x.csv data/raw/csv/${SHA}.csv',
+    'mv "$tmp" "data/raw/csv/${SHA}.csv"',
+    'git mv /tmp/x.csv data/raw/csv/${SHA}.csv',
+    'install -m 644 "$tmp" "$obs/data/raw/csv/${SHA}.csv"',
+    'rsync -a "$tmp" data/raw/csv/',
+    'curl -sSo "data/raw/csv/${SHA}.csv" "$URL"',
+    'wget -O data/raw/csv/${SHA}.csv "$URL"',
+    'cat "$tmp" > "data/raw/csv/${SHA}.csv"',
+    'cat "$tmp" >> data/raw/csv/${SHA}.csv',
+    'printf x >"$obs/data/raw/csv/${SHA}.csv"',
+    'echo x | tee data/raw/csv/${SHA}.csv',
+    'dd if="$tmp" of="data/raw/csv/${SHA}.csv"',
+    'git add "data/raw/csv/${SHA}.csv"',
+    'git -C "$obs" add data/raw/csv/*.csv',
+    'git add .',
+    'git add ./',
+    'git add -A',
+    'git add --all',
+    'git -C "$obs" add -u',
+    'git add *',
+    'git add -A .',
+    'git add data',
+    'git add data/',
+    'git add data/raw',
+    'git -C "$obs" add "data/raw/"',
+    'git add data/poll-state.json .',
+    'git add -A :/',
+    'git add -f "."',
+])
+def test_csv_write_pattern_catches_each_write_form(line: str) -> None:
+    assert _CSV_WRITE.search(line), line
+
+
+@pytest.mark.parametrize("line", [
+    'cp data/poll-state.json "$obs/data/poll-state.json"',
+    'mv "$tmp" data/poll-state.json',
+    'mkdir -p "$obs/data/raw/csv"',
+    'git add data/last-known-csv-sha.txt data/poll-state.json',
+    'git -C "$obs" add -A data/stale-edge-notes',
+    'git add "$p"',
+    'python scripts/stale_edge_note.py "$SHA" --notes-dir "$obs/data/stale-edge-notes" --csv-dir data/raw/csv || true',
+    'python scripts/verify_csv_artifact.py "data/raw/csv/${SHA}.csv"',
+    'echo "name=${name}" >> "$GITHUB_OUTPUT"',
+    'cat data/raw/csv/${SHA}.csv | sha256sum',
+    'test 1 -gt 2 && echo x > /dev/null',
+    'git add data/stale-edge-notes data/other.json',
+])
+def test_csv_write_pattern_leaves_benign_lines_alone(line: str) -> None:
+    assert not _CSV_WRITE.search(line), line
