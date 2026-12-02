@@ -74,6 +74,7 @@ def test_disposition_covered_line_escapes_its_values(capsys) -> None:
     args = SimpleNamespace(fail_on_drift=True)
     assert _r2_run_state.drift_outcome(args, state, {("card\n::error::boom", "new"): disp}) == 0
     out = capsys.readouterr().out
-    assert out.count("\n") == 1
-    assert "%0A" in out and "%25" in out
+    covered = [line for line in out.splitlines() if "drift covered by a disposition" in line]
+    assert len(covered) == 1
+    assert "%0A" in covered[0] and "%25" in covered[0]
     assert _no_command_lines(out)

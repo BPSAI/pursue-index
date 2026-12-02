@@ -105,7 +105,7 @@ class RunState:
         """Alert, without failing the card, when an asset with a known size passed its cap."""
         if isinstance(known, int) and known > 0 and size > cap:
             self.size_alerts += 1
-            print(f"[r2-archive] SIZE ALERT: {card_id} {known} -> {size} (over the 2x growth cap)")
+            print(f"[r2-archive] SIZE ALERT: {_log_value(card_id)} {known} -> {size} (over the 2x growth cap)")
 
 
 def write_run_record(path: Path, entry: dict[str, Any]) -> None:
@@ -213,7 +213,7 @@ def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdic
     for card_id, old, new in dict.fromkeys([*state.drift, *registry_drift]):
         disp = dispositions.get((card_id, new))
         if disp is not None and disp.disposition == RESAVE_CONTENT_VERIFIED:
-            print(f"[r2-archive] drift covered by a disposition: {card_id} {old} -> {new}")
+            print(f"[r2-archive] drift covered by a disposition: {_log_value(card_id)} {_log_value(old)} -> {_log_value(new)}")
         elif (verdict := (verdicts or {}).get((card_id, old, new))) is not None:
             print(covered_line(card_id, old, new, verdict))
             accepted.append((card_id, verdict))
