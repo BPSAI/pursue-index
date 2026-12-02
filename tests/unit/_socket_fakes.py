@@ -80,8 +80,15 @@ def install(monkeypatch: pytest.MonkeyPatch, answers: list[str], responses: list
     ``answers`` gives the address of the 1st, 2nd... lookup; the last one repeats."""
     net = Network(list(answers), list(responses))
 
-    def wrap_socket(ctx, sock, server_side=False, do_handshake_on_connect=True,
-                    suppress_ragged_eofs=True, server_hostname=None, session=None):
+    def wrap_socket(
+        ctx,
+        sock,
+        server_side=False,
+        do_handshake_on_connect=True,
+        suppress_ragged_eofs=True,
+        server_hostname=None,
+        session=None,
+    ):
         net.tls.append(
             {
                 "server_hostname": server_hostname,
@@ -97,7 +104,9 @@ def install(monkeypatch: pytest.MonkeyPatch, answers: list[str], responses: list
     return net
 
 
-def http_response(status: int = 200, body: bytes = b"<urlset/>", headers: dict[str, str] | None = None) -> bytes:
+def http_response(
+    status: int = 200, body: bytes = b"<urlset/>", headers: dict[str, str] | None = None
+) -> bytes:
     """One HTTP/1.1 response that closes its connection."""
     reason = {200: "OK", 301: "Moved Permanently", 302: "Found"}.get(status, "Status")
     lines = [f"HTTP/1.1 {status} {reason}", f"Content-Length: {len(body)}", "Connection: close"]

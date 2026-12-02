@@ -44,17 +44,26 @@ class SitemapReadTimeoutError(SitemapRefusedError):
 
 class OriginGuardRedirectHandler(urllib.request.HTTPRedirectHandler):
     """Refuse a redirect whose target leaves ``origin``, or whose host resolves to a
-    non-public address, before requesting it."""
+    non-public address, before requesting it.
 
-    def __init__(self, origin: str) -> None:
+    The target's first checked address is recorded in ``pins`` (host name to address), which
+    the pinned HTTPS handler dials for the redirected request."""
+
+    def __init__(self, origin: str, pins: dict[str, str] | None = None) -> None:
         self.origin = origin
+        self.pins = {} if pins is None else pins
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         target = urllib.parse.urljoin(req.full_url, newurl)
         if not _same_origin(target, self.origin):
             raise OffOriginRedirectError(target)
-        require_public_host(target)
+        self.pins[_host_of(target)] = require_public_host(target)[0]
         return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _host_of(url: str) -> str:
+    """The lower-cased host name of ``url``, the key ``pins`` uses."""
+    return (urllib.parse.urlsplit(url).hostname or "").lower()
 
 
 def _same_origin(url: str, origin: str) -> bool:
@@ -63,9 +72,10 @@ def _same_origin(url: str, origin: str) -> bool:
     return f"{parts.scheme}://{parts.netloc}/".lower() == origin
 
 
-def require_public_host(url: str) -> None:
+def require_public_host(url: str) -> list[str]:
     """Refuse ``url`` before any request when its host resolves to an address that is not
-    globally routable (the shared check in ``_address_check``).
+    globally routable (the shared check in ``_address_check``). Returns the checked
+    addresses, in answer order, for the caller to connect to.
 
     A name that does not resolve raises ``urllib.error.URLError``, the same network fault the
     request itself would have raised, so a root read is still retried."""
@@ -75,7 +85,7 @@ def require_public_host(url: str) -> None:
     except ValueError as exc:
         raise SitemapRefusedError(f"bad port in {url}") from exc
     try:
-        public_addresses(parts.hostname or "", port, socket.getaddrinfo)
+        return public_addresses(parts.hostname or "", port, socket.getaddrinfo)
     except UnresolvedHostError as exc:
         raise urllib.error.URLError(str(exc)) from exc
     except NonPublicAddressError as exc:

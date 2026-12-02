@@ -76,7 +76,9 @@ def test_a_followed_redirect_dials_the_address_its_own_request_checked(monkeypat
         [_PUBLIC, _OTHER_PUBLIC, "93.184.216.36", "127.0.0.1"],
         [http_response(301, b"", {"Location": new}), http_response(200, b"<urlset/>")],
     )
-    fetcher = CourteousFetcher(get=_default_get, sleep=lambda s: None, allowed_hosts=("www.theblackvault.com",))
+    fetcher = CourteousFetcher(
+        get=_default_get, sleep=lambda s: None, allowed_hosts=("www.theblackvault.com",)
+    )
     got = fetcher.fetch(old)
     assert got.url == new
     assert net.connects == [(_PUBLIC, 443), ("93.184.216.36", 443)]
