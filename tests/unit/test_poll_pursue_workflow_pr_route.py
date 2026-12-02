@@ -156,7 +156,7 @@ def _push_targets(workflow: dict) -> list[tuple[str, str]]:
 def _check_pushes(workflow: dict) -> list[tuple[str, str]]:
     """Every push resolves to a ``poll/`` or ``verify/`` branch, never main."""
     updates = _gh_api_ref_updates(workflow)
-    assert not updates, f"gh api ref update bypasses the push guard: {updates[0]!r}"
+    assert not updates, f"gh api ref update outside the PR route:{updates[0]!r}"
     targets = _push_targets(workflow)
     for push, branch in targets:
         assert branch not in _FORBIDDEN, f"{push!r} targets {branch!r}"
