@@ -52,7 +52,14 @@ def _main_jobs() -> dict:
         ).stdout
     except (OSError, subprocess.CalledProcessError):
         pytest.skip("origin/main is not available in this checkout")
-    return _jobs(text)
+    jobs = _jobs(text)
+    if "new-bytes-notice" in jobs:
+        # Once the notice is on main, this comparison has done its job (it pins the
+        # change that added the notice). Skipping then keeps it from failing every
+        # later pull request that changes job ``poll`` for an unrelated reason; the
+        # isolation tests below keep holding on every change.
+        pytest.skip("the notice is already on origin/main")
+    return jobs
 
 
 def _without_notice_parts(poll: dict) -> dict:
