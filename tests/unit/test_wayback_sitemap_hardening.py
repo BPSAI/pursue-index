@@ -267,14 +267,22 @@ def test_redirect_handler_refuses_off_origin_target_before_a_request(target) -> 
     assert err.value.final == target
 
 
-def test_redirect_handler_follows_same_origin_target() -> None:
+def test_redirect_handler_follows_same_origin_target(dns) -> None:
     handler = _wayback_sitemap.OriginGuardRedirectHandler("https://pursueindex.com/")
     new = _redirect(handler, "https://pursueindex.com/other.xml")
     assert new is not None
     assert new.full_url == "https://pursueindex.com/other.xml"
 
 
-def test_open_uses_the_guard_for_the_request_origin() -> None:
+@pytest.mark.parametrize("ip", ["127.0.0.1", "10.1.2.3", "169.254.169.254", "::1"])
+def test_redirect_handler_refuses_a_same_origin_target_resolving_to_a_non_public_address(dns, ip) -> None:
+    dns["pursueindex.com"] = ip
+    handler = _wayback_sitemap.OriginGuardRedirectHandler("https://pursueindex.com/")
+    with pytest.raises(_wayback_origin.SitemapRefusedError, match="non-public"):
+        _redirect(handler, "https://pursueindex.com/other.xml")
+
+
+def test_open_uses_the_guard_for_the_request_origin(dns) -> None:
     built: list = []
     real = _wayback_sitemap.urllib.request.build_opener
 

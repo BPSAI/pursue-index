@@ -168,7 +168,7 @@ ship-env:
 # release record that ship-ready leaves for the commit.
 # Ceiling on cards whose OCR input has no recorded sha: warned and counted at or below it,
 # failing only above it. Measured on the real corpus 2026-11-21 (PURSUE_DATA_ROOT=
-# /mnt/nas/personal/pursue): 0 unverifiable cards; the default is that count + 5, so a
+# <the mirror>) 0 unverifiable cards; the default is that count + 5, so a
 # few unprovenanced cards warn instead of gating the release. 0 would make the class a
 # gate. Lower it as cards are re-OCR'd (see docs/runbooks/ship-tranche.md, step 12).
 OCR_MAX_UNVERIFIABLE ?= 5

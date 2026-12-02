@@ -31,10 +31,11 @@ from pursue_index.card_id import CARD_ID_PATTERN
 from pursue_index.config import settings
 from pursue_index.download.downloader import asset_path_for
 from pursue_index.release.exclusive_publish import (
-    EXISTING_MATCH,
+    EXISTING_UNSAFE,
     PUBLISHED,
     publish_exclusive,
     sha256_file,
+    sha256_regular_nofollow,
 )
 from pursue_index.release.image_mirror_io import (
     open_source_nofollow,
@@ -169,14 +170,22 @@ def _source_path(card, images_root: Path) -> Path | str:
     return src
 
 
+def _existing_outcome(name: str, actual: str | None, sha: str) -> tuple[str, str]:
+    """The outcome for a target that already exists, from its no-follow sha
+    (``None``: a symlink or not a regular file, so never read through)."""
+    if actual is None:
+        return UNSAFE_TARGET, f"{name} is a symlink or not a regular file; never followed"
+    if actual == sha:
+        return ALREADY_PRESENT, ""
+    return TARGET_MISMATCH, f"{name} holds sha {actual[:12]}, expected {sha[:12]}"
+
+
 def _publish_exclusive(tmp: Path, target: Path, sha: str) -> tuple[str, str]:
     """Publish ``tmp`` as ``target`` without overwriting; map to a mirror outcome."""
     status, actual = publish_exclusive(tmp, target, sha)
     if status == PUBLISHED:
         return MIRRORED, ""
-    if status == EXISTING_MATCH:
-        return ALREADY_PRESENT, ""
-    return TARGET_MISMATCH, f"{target.name} holds sha {actual[:12]}, expected {sha[:12]}"
+    return _existing_outcome(target.name, None if status == EXISTING_UNSAFE else actual, sha)
 
 
 def _mirror_one(card, rows, images_root: Path, mirror_root: Path) -> tuple[str, str]:
@@ -193,10 +202,7 @@ def _mirror_one(card, rows, images_root: Path, mirror_root: Path) -> tuple[str, 
     if target.is_symlink():
         return UNSAFE_TARGET, f"{target.name} is a symlink; never followed or written through"
     if target.is_file():
-        actual = sha256_file(target)
-        if actual == sha:
-            return ALREADY_PRESENT, ""
-        return TARGET_MISMATCH, f"{target.name} holds sha {actual[:12]}, expected {sha[:12]}"
+        return _existing_outcome(target.name, sha256_regular_nofollow(target), sha)
     if not src or not src.is_file():
         return SOURCE_MISSING, f"no source at images/{card.card_id}/{card.asset_filename}"
     inp = open_source_nofollow(src)
@@ -249,9 +255,14 @@ def _verify_one(card, rows, mirror_root: Path) -> str:
     if not CARD_ID_PATTERN.fullmatch(str(card.card_id)):
         return f"card_id {str(card.card_id)[:40]!r} is not 16 lowercase hex characters"
     target = mirror_root / exp.key
+    if target.is_symlink():
+        return f"{UNSAFE_TARGET}: r2-mirror/{exp.key} is a symlink; never followed"
     if not target.is_file():
         return f"missing r2-mirror/{exp.key}"
-    if sha256_file(target) != exp.sha:
+    actual = sha256_regular_nofollow(target)
+    if actual is None:
+        return f"{UNSAFE_TARGET}: r2-mirror/{exp.key} is not a regular file"
+    if actual != exp.sha:
         return f"r2-mirror/{exp.key} sha mismatch"
     return ""
 

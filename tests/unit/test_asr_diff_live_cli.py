@@ -79,16 +79,16 @@ def test_without_confirm_the_engine_never_runs(tmp_path, no_model) -> None:
 
 def test_confirm_runs_pending_rows_and_records_the_engine_name(tmp_path, monkeypatch) -> None:
     manifest, ocr, audio = _setup(tmp_path)
-    heard: list[Path] = []
+    heard: list[bytes] = []
 
     def fake_factory(device):
         assert device == "cuda"
-        return lambda path: heard.append(path) or "Roger, I see it. Copy that."
+        return lambda path: heard.append(path.read_bytes()) or "Roger, I see it. Copy that."
 
     monkeypatch.setattr(asr_diff_live_cli, "engine_factory", fake_factory)
     result = runner.invoke(app, _args(manifest, ocr, audio, "--confirm"))
     assert result.exit_code == 0, result.output
-    assert heard == [audio / "by-card" / f"{A}.mp4"]  # B has no staged audio
+    assert heard == [b"x"]  # A's staged bytes (via a private copy); B has no staged audio
     assert "audio not staged" in result.output
     row = sidecar.load_existing(ocr / A / sidecar.SIDECAR_FILE)[""]
     assert row["engine_b"] == ENGINE_B_NAME and row["engine_a"] == "assemblyai"
@@ -169,3 +169,80 @@ def test_audio_with_no_registered_sha_never_reaches_the_engine(tmp_path, monkeyp
     heard = _engine_spy(monkeypatch)
     result = runner.invoke(app, _args(manifest, ocr, audio, "--confirm"))
     assert heard == [] and "does not match the registry" in result.output
+
+
+def test_the_engine_reads_the_bytes_that_were_hashed(tmp_path, monkeypatch) -> None:
+    """Replacing the staged file after it was hashed does not change what the
+    engine reads: the engine gets a private copy of the hashed bytes."""
+    manifest, ocr, audio = _setup(tmp_path)
+    staged = audio / "by-card" / f"{A}.mp4"
+    heard: list[tuple[Path, bytes]] = []
+
+    def engine(path: Path) -> str:
+        staged.write_bytes(b"substituted")  # the staged path changes after the check
+        heard.append((path, path.read_bytes()))
+        return "Roger, I see it. Copy that."
+
+    monkeypatch.setattr(asr_diff_live_cli, "engine_factory", lambda _device: engine)
+    result = runner.invoke(app, _args(manifest, ocr, audio, "--confirm"))
+    assert result.exit_code == 0, result.output
+    assert [data for _path, data in heard] == [b"x"]
+    (path, _data), = heard
+    assert path != staged and path.suffix == ".mp4"
+    assert not path.exists()  # the private copy is removed after the row
+
+
+def test_the_private_copy_is_readable_only_by_this_user(tmp_path, monkeypatch) -> None:
+    manifest, ocr, audio = _setup(tmp_path)
+    modes: list[int] = []
+
+    def engine(path: Path) -> str:
+        modes.append(path.parent.stat().st_mode & 0o777)
+        return "Roger, I see it. Copy that."
+
+    monkeypatch.setattr(asr_diff_live_cli, "engine_factory", lambda _device: engine)
+    runner.invoke(app, _args(manifest, ocr, audio, "--confirm"))
+    assert modes == [0o700]
+
+
+def test_a_failed_audio_copy_fails_that_row_and_the_rest_still_run(tmp_path, monkeypatch) -> None:
+    sha = hashlib.sha256(b"x").hexdigest()
+    ocr = tmp_path / "ocr"
+    rows = []
+    for cid, dur in ((A, 60.0), (B, 60.0)):
+        d = ocr / cid
+        d.mkdir(parents=True)
+        (d / "meta.json").write_text(json.dumps({
+            "card_id": cid, "engine": "assemblyai", "status": "ok", "finished_at": "v1",
+            "audio_duration_s": dur, "speakers": ["A"],
+        }))
+        (d / "pages.jsonl").write_text(json.dumps({"page": 1, "text": "Speaker A: Roger."}) + "\n")
+        staged = tmp_path / f"{cid}.mp4"
+        staged.write_bytes(b"x")
+        rows.append(asr_diff_live.LiveRow(cid, "r0", "pending", dur, staged, "assemblyai"))
+    real = asr_diff_live._copy_hashed
+    calls: list[Path] = []
+
+    def flaky(src: Path, dest_dir: Path, *args):
+        calls.append(src)
+        if len(calls) == 1:
+            raise OSError(28, "No space left on device", str(dest_dir / "audio.mp4"))
+        return real(src, dest_dir, *args)
+
+    monkeypatch.setattr(asr_diff_live, "_copy_hashed", flaky)
+    heard: list[Path] = []
+    seen: list[tuple[str, bool, str]] = []
+
+    def on_row(row, report, note) -> None:
+        seen.append((row.card_id, report is not None, note))
+
+    reports = asr_diff_live.run_pending(
+        rows, ocr, "parakeet", lambda p: heard.append(p) or "Roger.", on_row,
+        expected_sha={A: sha, B: sha})
+    assert len(calls) == 2 and len(heard) == 1
+    assert [r.card_id for r in reports] == [B]
+    first = seen[0]
+    assert first[0] == A and first[1] is False
+    assert "OSError" in first[2]
+    assert str(tmp_path) not in first[2] and "audio.mp4" not in first[2]
+    assert seen[1][:2] == (B, True)

@@ -25,6 +25,7 @@ class ParsedUrl(NamedTuple):
 
 _URL_RE = re.compile(r"(?P<scheme>[A-Za-z][A-Za-z0-9+.-]*)://(?P<authority>[^/?#]*)(?P<rest>.*)", re.S)
 _SCHEME_RE = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*(?=:)")
+_LOOSE_AUTHORITY_RE = re.compile(r"(?:[A-Za-z][A-Za-z0-9+.-]*:/+|/*)(?P<authority>[^/?#]*)(?P<rest>.*)", re.S)
 _LABEL_RE = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 
 
@@ -40,8 +41,12 @@ def _clean_host(authority: str) -> str:
 
 def _without_userinfo(url: str) -> str:
     """``url`` with everything up to the last ``@`` of its authority removed, so a fingerprint
-    never depends on a credential."""
-    m = _URL_RE.match(url)
+    never depends on a credential. The authority is read loosely, as whatever follows a
+    ``scheme:`` with one or more slashes, or else any leading slashes, up to the next ``/``,
+    ``?`` or ``#``. A string the strict parse refuses (no scheme, one slash, no slash) so loses
+    its userinfo too; a ``scheme:`` with no slash is read as part of the authority, since it
+    cannot be told apart from a user name."""
+    m = _LOOSE_AUTHORITY_RE.match(url)
     if not m or "@" not in m["authority"]:
         return url
     return url[: m.start("authority")] + m["authority"].rpartition("@")[2] + m["rest"]

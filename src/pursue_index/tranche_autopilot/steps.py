@@ -12,14 +12,13 @@ then re-proves it.
 from __future__ import annotations
 
 import shlex
-import tempfile
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from pursue_index.poll_freshness import PollCheckError
-from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, fetch_argv, fetch_env, step_env
+from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, step_env
 from pursue_index.tranche_autopilot.eligibility import Eligibility
 from pursue_index.tranche_autopilot.fetch_target import fetch_target_problem
 from pursue_index.tranche_autopilot.gitops import (
@@ -30,6 +29,7 @@ from pursue_index.tranche_autopilot.gitops import (
     path_summary,
     untracked_paths,
 )
+from pursue_index.tranche_autopilot.isolated_fetch import fetch_main
 from pursue_index.tranche_autopilot.outcome import AutopilotStopError, ExitCode, Outcome
 from pursue_index.tranche_autopilot.result import Step, commit_message, redact
 from pursue_index.tranche_autopilot.runner import PURSUE, CommandResult, Runner
@@ -229,7 +229,9 @@ def freshness_recheck(ctx: Context) -> None:
     # seen even if nothing else fetched; a failed or timed-out fetch fails the
     # step closed rather than comparing against a stale origin/main.
     # The target is re-checked first, in case a step changed the checkout's
-    # config; the fetch gets an empty HOME so no ~/.netrc is in reach.
+    # config, and the fetch itself never reads that config: it runs against a
+    # private git dir (isolated_fetch) with an empty HOME, so no ~/.netrc is in
+    # reach either.
     step = ctx.steps["freshness-recheck"]
     step.start()
     problem = fetch_target_problem(ctx.runner, ctx.repo_root, ctx.fetch_slug,
@@ -237,9 +239,7 @@ def freshness_recheck(ctx: Context) -> None:
     if problem is not None:
         step.finish("failed", problem)
         raise AutopilotStopError(ExitCode.GATE_FAILED, f"step freshness-recheck failed: {problem}")
-    with tempfile.TemporaryDirectory(prefix="pursue-fetch-home-") as home:
-        fetched = ctx.runner(fetch_argv(ctx.fetch_slug), cwd=ctx.repo_root,
-                             timeout=FETCH_TIMEOUT_S, env=fetch_env(ctx.env, home))
+    fetched = fetch_main(ctx.runner, ctx.repo_root, ctx.fetch_slug, ctx.env, FETCH_TIMEOUT_S)
     if fetched.returncode != 0:
         detail = (f"git fetch of {ctx.fetch_slug} main failed "
                   f"(exit {fetched.returncode}): {_tail(fetched)}")

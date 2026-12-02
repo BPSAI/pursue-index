@@ -29,6 +29,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { RATE_LIMIT, DAILY_BUDGET_USD } from "../../worker/chat_kv.js";
+import { statesBudgetAmount } from "./budget-amount-pattern.mjs";
 
 const PAGE_PATH = resolve(
   new URL(".", import.meta.url).pathname,
@@ -99,11 +100,8 @@ const BUDGET_STATED = "global daily";
 const FORBIDDEN_CONSTANTS = [
   {
     label: "worker DAILY_BUDGET_USD",
-    // "$N", "$ N", "$N.00", "N USD", "N dollars" (any case). Matched, never printed.
-    pattern: new RegExp(
-      String.raw`\$\s*${DAILY_BUDGET_USD}(?:\.0+)?\b|\b${DAILY_BUDGET_USD}(?:\.0+)?\s*(?:USD|dollars?)\b`,
-      "i",
-    ),
+    // Formats and normalisation: see budget-amount-pattern.mjs. Matched, never printed.
+    states: (html) => statesBudgetAmount(html, DAILY_BUDGET_USD),
     hint: "Remove the amount from web/src/pages/api.astro; say only that a global daily cap applies",
   },
 ];
@@ -122,7 +120,7 @@ async function main() {
   const failedConstants = CONSTANT_ASSERTIONS.filter(
     (c) => !html.includes(c.needle),
   );
-  const leakedConstants = FORBIDDEN_CONSTANTS.filter((c) => c.pattern.test(html));
+  const leakedConstants = FORBIDDEN_CONSTANTS.filter((c) => c.states(html));
   if (!html.toLowerCase().includes(BUDGET_STATED)) {
     missingFragments.push(`"${BUDGET_STATED}" (the page must say a daily budget cap applies)`);
   }

@@ -34,6 +34,7 @@ from _wayback_origin import (
     _origin_of,
     _same_origin,
     check_retry_constants,
+    require_public_host,
 )
 from _wayback_pages import all_pages_off_origin_error, drop_off_origin_pages
 from _wayback_read import decode_body, read_bounded
@@ -65,7 +66,9 @@ _sleep = time.sleep
 
 
 def _open(req: urllib.request.Request, timeout: float = 30):
-    """Open ``req``, refusing redirects off the request's own origin."""
+    """Open ``req``, refusing a host that resolves to a non-public address and any redirect off
+    the request's own origin."""
+    require_public_host(req.full_url)
     origin = _origin_of(req.full_url) or ""
     opener = urllib.request.build_opener(OriginGuardRedirectHandler(origin))
     return opener.open(req, timeout=timeout)
