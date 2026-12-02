@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from pursue_index.poll_freshness import PollCheckError
-from pursue_index.tranche_autopilot.child_env import INDEX_SLUG
+from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, step_env
 from pursue_index.tranche_autopilot.eligibility import Eligibility
 from pursue_index.tranche_autopilot.fetch_target import fetch_target_problem
 from pursue_index.tranche_autopilot.gitops import (
@@ -93,7 +93,7 @@ def _run(ctx: Context, step: Step, argv: Sequence[str], timeout: float,
     step.command = shlex.join(argv)
     step.start()
     result = ctx.runner(argv, cwd=cwd or ctx.repo_root, timeout=timeout,
-                        env=ctx.env if env is None else env)
+                        env=step_env(ctx.env, step.name) if env is None else env)
     if result.returncode != 0:
         step.finish("failed", _tail(result), result.returncode)
         raise AutopilotStopError(ExitCode.GATE_FAILED,
@@ -107,7 +107,7 @@ def approve(ctx: Context) -> None:
     check = [PURSUE, "ingest", "check", "--tranche", ctx.tranche_sha]
     step.command = shlex.join(check)
     step.start()
-    probe = ctx.runner(check, cwd=ctx.repo_root, timeout=120, env=ctx.env)
+    probe = ctx.runner(check, cwd=ctx.repo_root, timeout=120, env=step_env(ctx.env, step.name))
     if probe.returncode == 0:
         step.finish("skipped", "already approved", 0)
         return
@@ -142,7 +142,7 @@ def dry_run_scope(ctx: Context) -> None:
 def storage_verify(ctx: Context) -> None:
     # The only step that gets the storage credentials.
     _run(ctx, ctx.steps["storage-verify"], [PURSUE, "storage", "verify"], timeout=300,
-         env={**ctx.env, **ctx.storage_env})
+         env={**step_env(ctx.env, "storage-verify"), **ctx.storage_env})
 
 
 def ocr_preflight(ctx: Context) -> None:

@@ -107,11 +107,21 @@ def test_unknown_package_counts_as_runtime():
     assert not d.ok
 
 
-def test_moderate_and_low_do_not_fail():
-    d = gate.decide(
-        _report(_vuln("preact", "moderate"), _vuln("minisearch", "low")), ALLOW
-    )
+def test_a_moderate_runtime_advisory_fails():
+    d = gate.decide(_report(_vuln("preact", "moderate")), ALLOW, lock=LOCK, today=TODAY)
+    assert not d.ok
+    assert any("preact" in f and "moderate" in f for f in d.failures)
+
+
+def test_a_low_runtime_advisory_does_not_fail():
+    d = gate.decide(_report(_vuln("minisearch", "low")), ALLOW, lock=LOCK, today=TODAY)
     assert d.ok
+
+
+def test_moderate_and_low_in_a_listed_build_only_package_do_not_fail():
+    for sev in ("moderate", "low"):
+        d = gate.decide(_report(_vuln("postcss", sev)), ALLOW, lock=LOCK, today=TODAY)
+        assert d.ok, sev
 
 
 def test_transitive_entry_is_covered_by_its_source_package():

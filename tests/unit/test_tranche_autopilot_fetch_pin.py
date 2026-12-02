@@ -193,7 +193,9 @@ def test_only_the_fetch_gets_a_fresh_empty_home(tmp_path: Path) -> None:
     assert fetch_env_seen["GIT_CONFIG_GLOBAL"] == "/dev/null"
     others = [e for a, e in zip(runner.calls, runner.envs, strict=True)
               if a[0] != "git" and e is not None]
-    assert others and all(e.get("HOME") == str(real_home) for e in others)
+    # A step that gets HOME gets the real one; the steps that don't use it get none.
+    assert others and all(e.get("HOME", str(real_home)) == str(real_home) for e in others)
+    assert any(e.get("HOME") == str(real_home) for e in others)
     assert all("GIT_TERMINAL_PROMPT" not in e for e in others)
 
 

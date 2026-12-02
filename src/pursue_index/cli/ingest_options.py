@@ -19,8 +19,13 @@ _OPT_APPROVE_RENAME = typer.Option(
 _OPT_SKIP_AUDIT = typer.Option(
     False,
     "--skip-audit",
-    help="Skip the TOCTOU re-fetch audit. NOT RECOMMENDED. Requires --reason, which is "
-    "recorded on the approval row.",
+    help="Skip the TOCTOU re-fetch audit. NOT RECOMMENDED. Requires --skip-audit-reason, "
+    "which is recorded on the approval row.",
+)
+_OPT_SKIP_AUDIT_REASON = typer.Option(
+    None,
+    "--skip-audit-reason",
+    help="Why the audit is skipped; required with --skip-audit (12+ characters).",
 )
 _OPT_FROM_DIFF_COST_CAP = typer.Option(
     None,
@@ -80,11 +85,17 @@ _OPT_ALLOW_BEHIND = typer.Option(
     False,
     "--allow-behind",
     help="Proceed even though this checkout is behind origin/main on poll-written "
-    "paths. Requires --reason (12+ characters); recorded as an audited exception.",
+    "paths. Requires --behind-reason (12+ characters); recorded as an audited exception.",
+)
+_OPT_ALLOW_BEHIND_REASON = typer.Option(
+    None,
+    "--behind-reason",
+    help="Why it is safe to proceed behind the poller; required with --allow-behind "
+    "(12+ characters), recorded.",
 )
 _OPT_BEHIND_REASON = typer.Option(
     None,
     "--reason",
-    help="Required with --allow-behind (why it is safe to proceed behind the poller) and "
-    "with --skip-audit (why the audit is skipped); 12+ characters, recorded.",
+    help="Shared reason, accepted only when exactly one of --allow-behind / --skip-audit "
+    "is set; with both, use --behind-reason and --skip-audit-reason.",
 )

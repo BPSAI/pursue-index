@@ -27,6 +27,32 @@ from pursue_index.poll_freshness import (
 from pursue_index.scrape.variants import VariantMismatchError
 
 
+def split_override_reasons(
+    allow_behind: bool, skip_audit: bool, shared: str | None,
+    behind_reason: str | None, skip_audit_reason: str | None,
+) -> tuple[str | None, str | None]:
+    """The reason recorded for each override flag: ``(behind, skip_audit)``.
+
+    Each flag takes its own option. The shared ``--reason`` is accepted only
+    when exactly one override is set; with both set, each needs its own reason
+    (12+ characters) and a shared one is refused (exit 2).
+    """
+    if allow_behind and skip_audit:
+        if shared is not None:
+            typer.echo("--reason is ambiguous with both --allow-behind and --skip-audit; "
+                       "pass --behind-reason and --skip-audit-reason", err=True)
+            raise typer.Exit(2)
+        for flag, option, value in (("--allow-behind", "--behind-reason", behind_reason),
+                                    ("--skip-audit", "--skip-audit-reason", skip_audit_reason)):
+            try:
+                require_reason(value)
+            except ValueError as exc:
+                typer.echo(f"{flag} needs {option}: {exc}", err=True)
+                raise typer.Exit(2) from exc
+        return behind_reason, skip_audit_reason
+    return behind_reason or shared, skip_audit_reason or shared
+
+
 def enforce_poll_freshness(
     allow_behind: bool, reason: str | None, tranche_sha: str | None = None,
 ) -> None:
@@ -50,7 +76,7 @@ def enforce_poll_freshness(
         )
     except BehindPollerError as exc:
         typer.echo(
-            f"refusing — {exc}. Use --allow-behind --reason <text> to override.",
+            f"refusing — {exc}. Use --allow-behind --behind-reason <text> to override.",
             err=True,
         )
         raise typer.Exit(4) from exc

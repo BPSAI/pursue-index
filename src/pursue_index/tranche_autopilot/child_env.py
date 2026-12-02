@@ -2,7 +2,9 @@
 whole parent environment.
 
 Every child gets the base allowlist below plus ``NO_PURSUE_DOTENV=1``, so a
-child that loads settings does not read the checkout's ``.env`` either. Only
+child that loads settings does not read the checkout's ``.env`` either.
+``PATH`` and ``HOME`` are passed per step (``step_env``), only to the steps
+that use them. Only
 ``pursue storage verify`` also gets the storage credentials, which it checks
 for by name. The scheduler must export every variable a step needs; see
 ``EXPORTED_BY_SCHEDULER``. This module handles names only and never logs or
@@ -55,6 +57,24 @@ def base_env(environ: Mapping[str, str], pythonpath: str) -> dict[str, str]:
     env["NO_PURSUE_DOTENV"] = "1"
     env["PYTHONPATH"] = pythonpath
     return env
+
+
+# Which of PATH and HOME each step's command uses. The ingest commands find
+# git (and the media tools the builders call) on PATH and read nothing from
+# HOME; the storage check needs neither; the release build and the web tests
+# run node, make and the like, which need both. A step not listed gets neither.
+_PATH_ONLY = ("PATH",)
+STEP_PATH_HOME: dict[str, tuple[str, ...]] = {
+    "approve": _PATH_ONLY, "dry-run-scope": _PATH_ONLY, "promote": _PATH_ONLY,
+    "storage-verify": (),
+    "ship-ready": ("PATH", "HOME"), "web-tests": ("PATH", "HOME"),
+}
+
+
+def step_env(env: Mapping[str, str], step_name: str) -> dict[str, str]:
+    """``env`` without the ``PATH`` / ``HOME`` the named step does not use."""
+    keep = STEP_PATH_HOME.get(step_name, ())
+    return {k: v for k, v in env.items() if k not in ("PATH", "HOME") or k in keep}
 
 
 def storage_env(environ: Mapping[str, str]) -> dict[str, str]:

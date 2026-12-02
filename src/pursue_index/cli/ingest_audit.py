@@ -65,7 +65,7 @@ def _load_new_manifest(tranche_sha: str, snapshots_dir: Path,
 
 
 def _refuse(why: str) -> NoReturn:
-    typer.echo(f"refusing to approve — {why}. Pass --skip-audit --reason <why> to approve "
+    typer.echo(f"refusing to approve — {why}. Pass --skip-audit --skip-audit-reason <why> to approve "
                "without the audit; the reason is recorded on the approval row.", err=True)
     raise typer.Exit(3)
 
@@ -75,7 +75,7 @@ def _skip_reason(reason: str | None) -> str:
     try:
         return require_reason(reason)
     except ValueError as exc:
-        typer.echo(f"--skip-audit needs --reason: {exc}", err=True)
+        typer.echo(f"--skip-audit needs --skip-audit-reason: {exc}", err=True)
         raise typer.Exit(2) from exc
 
 
@@ -146,7 +146,7 @@ def _run_pre_approval_audit(
             "refusing to approve — audit detected upstream sha mismatch. "
             "Bytes changed between tranche-diff and approval. "
             "Review the mismatched cards before re-attempting "
-            "(or use --skip-audit --reason <why> if you have an explicit reason).",
+            "(or use --skip-audit --skip-audit-reason <why> if you have an explicit reason).",
             err=True,
         )
         raise typer.Exit(3)

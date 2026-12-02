@@ -70,12 +70,12 @@ def _write_diff_artifact(repo_root: Path) -> None:
 
 def _approve_args(repo_root: Path, *, extra: list[str] | None = None,
                   reason: bool = True) -> list[str]:
-    # --reason serves both --skip-audit and --allow-behind; reason=False drops it.
+    # --skip-audit takes --skip-audit-reason; reason=False drops it.
     args = [
         "ingest", "approve",
         "--tranche", _SHA,
         "--note", "test approval",
-        "--skip-audit", *(["--reason", "fixture approval: no live audit"] if reason else []),
+        "--skip-audit", *(["--skip-audit-reason", "fixture approval: no live audit"] if reason else []),
         "--log", str(repo_root / "data" / "tranche-approval-log.jsonl"),
         "--aliases", str(repo_root / "data" / "card-aliases.json"),
         "--diff-dir", str(repo_root / "data" / "tranche-diffs"),
@@ -147,7 +147,7 @@ def test_approve_allow_behind_with_reason_proceeds_and_writes_audit_row(
     result = runner.invoke(
         app,
         _approve_args(
-            behind_fixture, extra=["--allow-behind", "--reason", "verified by hand twice"]
+            behind_fixture, extra=["--allow-behind", "--behind-reason", "verified by hand twice"]
         ),
     )
 
@@ -194,7 +194,7 @@ def test_approve_proceeds_normally_when_caught_up(tmp_path: Path, monkeypatch: p
 
 def test_approve_allow_behind_with_a_short_reason_is_rejected(behind_fixture: Path) -> None:
     result = runner.invoke(
-        app, _approve_args(behind_fixture, extra=["--allow-behind", "--reason", "  ok  "])
+        app, _approve_args(behind_fixture, extra=["--allow-behind", "--behind-reason", "  ok  "])
     )
 
     assert result.exit_code == 2, result.output
@@ -218,3 +218,85 @@ def test_approve_refuses_when_the_freshness_check_cannot_run(
     assert result.exit_code == 4, result.output
     assert "could not verify poll freshness" in result.output
     assert not (behind_fixture / "data" / "tranche-approval-log.jsonl").exists()
+
+
+# --- one reason per override ------------------------------------------------
+
+def _audit_rows(repo_root: Path) -> list[dict]:
+    path = repo_root / "data" / "poll-behind-audit-log.jsonl"
+    return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+def _approval_rows(repo_root: Path) -> list[dict]:
+    path = repo_root / "data" / "tranche-approval-log.jsonl"
+    return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+def test_each_override_records_its_own_reason(behind_fixture: Path) -> None:
+    args = _approve_args(
+        behind_fixture, reason=False,
+        extra=["--allow-behind", "--behind-reason", "poll commit reviewed by hand",
+               "--skip-audit-reason", "upstream host is offline today"],
+    )
+    result = runner.invoke(app, args)
+
+    assert result.exit_code == 0, result.output
+    assert _audit_rows(behind_fixture)[0]["reason"] == "poll commit reviewed by hand"
+    audit = json.dumps(_approval_rows(behind_fixture))
+    assert "upstream host is offline today" in audit
+    assert "poll commit reviewed by hand" not in audit
+
+
+def test_both_overrides_refuse_the_shared_reason(behind_fixture: Path) -> None:
+    args = _approve_args(behind_fixture, reason=False,
+                         extra=["--allow-behind", "--reason", "one reason for both flags"])
+    result = runner.invoke(app, args)
+
+    assert result.exit_code == 2, result.output
+    assert "--behind-reason" in result.output or "--skip-audit-reason" in result.output
+    assert not (behind_fixture / "data" / "tranche-approval-log.jsonl").exists()
+    assert not (behind_fixture / "data" / "poll-behind-audit-log.jsonl").exists()
+
+
+def test_both_overrides_refuse_when_one_reason_is_missing(behind_fixture: Path) -> None:
+    args = _approve_args(behind_fixture, reason=False,
+                         extra=["--allow-behind", "--behind-reason", "poll commit reviewed by hand"])
+    result = runner.invoke(app, args)
+
+    assert result.exit_code == 2, result.output
+    assert "--skip-audit-reason" in result.output
+    assert not (behind_fixture / "data" / "tranche-approval-log.jsonl").exists()
+
+
+def test_both_overrides_refuse_a_short_own_reason(behind_fixture: Path) -> None:
+    args = _approve_args(
+        behind_fixture, reason=False,
+        extra=["--allow-behind", "--behind-reason", "poll commit reviewed by hand",
+               "--skip-audit-reason", "  ok  "])
+    result = runner.invoke(app, args)
+
+    assert result.exit_code == 2, result.output
+    assert "at least 12" in result.output
+
+
+def test_single_override_still_accepts_the_shared_reason(behind_fixture: Path) -> None:
+    args = _approve_args(behind_fixture, reason=False,
+                         extra=["--allow-behind", "--reason", "verified by hand twice"])
+    # --skip-audit is still part of the base args; drop it by approving without it
+    args = [a for a in args if a != "--skip-audit"]
+    result = runner.invoke(app, args)
+    # The audit then needs a snapshot the fixture lacks; the behind override itself passed.
+    assert _audit_rows(behind_fixture)[0]["reason"] == "verified by hand twice"
+    assert result.exit_code == 3, result.output
+
+
+def test_run_allow_behind_takes_its_own_reason(behind_fixture: Path) -> None:
+    result = runner.invoke(app, [
+        "ingest", "run", "--tranche", _SHA, "--dry-run", "--allow-behind",
+        "--behind-reason", "poll commit reviewed by hand",
+        "--log", str(behind_fixture / "data" / "tranche-approval-log.jsonl"),
+        "--diff-dir", str(behind_fixture / "data" / "tranche-diffs"),
+        "--snapshots-dir", str(behind_fixture / "data" / "manifests" / "snapshots"),
+    ])
+    assert "no such option" not in result.output.lower(), result.output
+    assert _audit_rows(behind_fixture)[0]["reason"] == "poll commit reviewed by hand"
