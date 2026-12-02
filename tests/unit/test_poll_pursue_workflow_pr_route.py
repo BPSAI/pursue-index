@@ -130,6 +130,59 @@ def test_push_guard_rejects_a_branch_variable_missing_from_the_step_env() -> Non
         _check_pushes(_one_step(_PUSH_VAR))
 
 
+def test_push_guard_joins_backslash_continuations() -> None:
+    """``git`` and ``push`` on different physical lines are one command."""
+    split_words = 'git \\\n  push origin HEAD:refs/heads/main'
+    with pytest.raises(AssertionError, match="accepted refs/heads"):
+        _check_pushes(_one_step(split_words, {"B": "poll/x"}))
+    split_dest = 'git -C "$wt" push origin \\\n  "HEAD:refs/heads/${B}"'
+    [(line, branch)] = _check_pushes(_one_step(split_dest, {"B": "poll/x"}))
+    assert branch == "poll/x" and "\\" not in line
+
+
+def test_push_guard_joins_a_command_inside_a_multi_line_quote() -> None:
+    wrapped = "bash -c 'git \\\n  push origin HEAD:refs/heads/main'"
+    with pytest.raises(AssertionError, match="accepted refs/heads"):
+        _check_pushes(_one_step(wrapped, {"B": "poll/x"}))
+    block = 'sh -c "\n  set -e\n  git push origin HEAD:refs/heads/main\n"'
+    with pytest.raises(AssertionError, match="accepted refs/heads"):
+        _check_pushes(_one_step(block, {"B": "poll/x"}))
+
+
+def test_push_guard_reads_a_multi_line_run_block_as_separate_commands() -> None:
+    run = 'echo start\n# git push origin HEAD:main\n' + _PUSH_VAR + "\necho \"it's done\"\n"
+    assert _check_pushes(_one_step(run, {"B": "poll/x"})) == [(_PUSH_VAR, "poll/x")]
+
+
+@pytest.mark.parametrize("run", [
+    "gh api -X PATCH repos/o/r/git/refs/heads/main -f sha=$SHA -F force=true",
+    "gh api --method PATCH /repos/o/r/git/refs/heads/main -f sha=abc",
+    "gh api repos/o/r/git/refs -f ref=refs/heads/main -f sha=abc",
+    "gh api -X DELETE repos/o/r/git/refs/heads/main",
+    "gh api -X PUT repos/o/r/contents/data/x.json -f message=m -f content=Zg==",
+    'gh api -X PATCH "repos/${GITHUB_REPOSITORY}/git/${REF}" -f sha="$SHA"',
+    "gh api -X POST repos/o/r/merges -f base=main -f head=poll/x",
+    "gh api graphql -f query='mutation { updateRef(input: {}) { clientMutationId } }'",
+    "gh api graphql -f query='mutation { createCommitOnBranch(input: {}) { commit { oid } } }'",
+    'gh api -X PATCH "$ENDPOINT" -f sha="$SHA"',
+    "gh \\\n  api -X PATCH repos/o/r/git/refs/heads/main -f sha=abc",
+])
+def test_push_guard_rejects_ref_updates_made_through_gh_api(run: str) -> None:
+    with pytest.raises(AssertionError, match="gh api ref update"):
+        _check_pushes(_one_step(run, {"B": "poll/x"}))
+
+
+@pytest.mark.parametrize("run", [
+    "gh api repos/o/r/git/refs/heads/main --jq .object.sha",
+    "gh api -X GET repos/o/r/git/refs/heads/main",
+    "gh api repos/o/r/pulls/1/comments --jq '.[].id'",
+    'gh api -X POST repos/o/r/issues/1/comments -f body="hi"',
+    "gh pr list --head poll/x",
+])
+def test_push_guard_leaves_reads_and_unrelated_gh_calls_alone(run: str) -> None:
+    assert _check_pushes(_one_step(run, {"B": "poll/x"})) == []
+
+
 def _poll_steps() -> list[dict]:
     return _load("poll-pursue.yml")["jobs"]["poll"]["steps"]
 
