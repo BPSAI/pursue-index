@@ -1,15 +1,18 @@
 """The suite guard: changes to the suite's own workflow or classifier need a label.
 
-The guard script decides from the changed-file list and the PR labels alone.
+The guard script decides from the changed-file list, the PR labels and who applied the label.
 The workflow file is checked structurally: it runs from the base branch and
 never checks out or executes pull-request code.
 """
 
 from __future__ import annotations
 
+import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -21,15 +24,56 @@ WORKFLOW = ROOT / ".github" / "workflows" / "suite-guard.yml"
 LABEL = "suite-change-approved"
 
 
-def _run(files: list[str], labels: list[str]) -> subprocess.CompletedProcess:
-    """Run the guard with the changed files in a list file and the labels comma-joined."""
-    import tempfile
+REPO = "owner/repo"
+PR = "7"
+EVENTS = f"repos/{REPO}/issues/{PR}/events"
+ADMIN = "maintainer"
+
+
+def _labeled(login: str, kind: str = "User", event: str = "labeled", name: str = LABEL) -> dict:
+    return {"event": event, "label": name, "login": login, "type": kind}
+
+
+def _perm(login: str) -> str:
+    return f"repos/{REPO}/collaborators/{login}/permission"
+
+
+def _gh_map(events: list[dict] | None, permissions: dict[str, str] | None = None) -> dict:
+    """Canned ``gh api`` answers by path; a missing path makes the fake gh fail."""
+    out: dict = {}
+    if events is not None:
+        out[EVENTS] = "".join(json.dumps(e) + "\n" for e in events)
+    for login, level in (permissions or {ADMIN: "admin"}).items():
+        out[_perm(login)] = level + "\n"
+    return out
+
+
+FAKE_GH = '''import json, os, sys
+answers = json.load(open(os.environ["FAKE_GH_ANSWERS"]))
+path = next(a for a in sys.argv[1:] if a.startswith("repos/"))
+if path not in answers:
+    sys.exit(1)
+sys.stdout.write(answers[path])
+'''
+
+
+def _run(files: list[str], labels: list[str], events: list[dict] | None = None,
+         permissions: dict[str, str] | None = None) -> subprocess.CompletedProcess:
+    """Run the guard: changed files in a list file, labels comma-joined, gh faked."""
+    if events is None and LABEL in labels:
+        events = [_labeled(ADMIN)]
     with tempfile.TemporaryDirectory() as d:
         listing = Path(d) / "changed.txt"
         listing.write_text("".join(f + "\n" for f in files))
+        answers = Path(d) / "answers.json"
+        answers.write_text(json.dumps(_gh_map(events, permissions)))
+        gh = Path(d) / "gh"
+        gh.write_text(f"#!{sys.executable}\n" + FAKE_GH)
+        gh.chmod(0o755)
         return subprocess.run(
-            [sys.executable, str(SCRIPT), "--changed-files", str(listing), "--labels", ",".join(labels)],
-            capture_output=True, text=True,
+            [sys.executable, str(SCRIPT), "--changed-files", str(listing), "--labels", ",".join(labels),
+             "--repo", REPO, "--pr", PR, "--gh", str(gh)],
+            capture_output=True, text=True, env={**os.environ, "FAKE_GH_ANSWERS": str(answers)},
         )
 
 
@@ -47,7 +91,7 @@ def test_other_labels_do_not_satisfy_the_guard() -> None:
 @pytest.mark.parametrize("path", [
     ".github/workflows/tests.yml", "scripts/ci_code_paths_changed.py",
 ])
-def test_a_protected_change_with_the_label_passes(path: str) -> None:
+def test_a_protected_change_with_the_label_from_an_admin_passes(path: str) -> None:
     assert _run([path], ["x", LABEL]).returncode == 0
 
 
@@ -75,9 +119,55 @@ def test_the_guard_s_own_files_are_protected(path: str) -> None:
 
 
 def test_a_missing_change_list_fails() -> None:
-    res = subprocess.run([sys.executable, str(SCRIPT), "--changed-files", "/nonexistent/changed.txt", "--labels", ""],
-                         capture_output=True, text=True)
+    res = subprocess.run([sys.executable, str(SCRIPT), "--changed-files", "/nonexistent/changed.txt", "--labels", "",
+                          "--repo", REPO, "--pr", PR], capture_output=True, text=True)
     assert res.returncode != 0
+
+
+# --- who applied the label ----------------------------------------------------
+
+TESTS_YML = [".github/workflows/tests.yml"]
+
+
+@pytest.mark.parametrize("login,kind", [
+    ("some-app[bot]", "Bot"), ("some-app[bot]", "User"), ("plain-login", "Bot"),
+])
+def test_a_label_applied_by_an_app_or_bot_is_refused(login: str, kind: str) -> None:
+    res = _run(TESTS_YML, [LABEL], [_labeled(login, kind)], {login: "admin"})
+    assert res.returncode == 1
+
+
+def test_a_label_applied_by_an_admin_user_is_accepted() -> None:
+    assert _run(TESTS_YML, [LABEL], [_labeled(ADMIN)], {ADMIN: "admin"}).returncode == 0
+
+
+@pytest.mark.parametrize("level", ["write", "maintain", "read", "none"])
+def test_a_label_applied_by_a_user_without_admin_is_refused(level: str) -> None:
+    assert _run(TESTS_YML, [LABEL], [_labeled("contributor")], {"contributor": level}).returncode == 1
+
+
+def test_the_label_present_with_no_matching_event_is_refused() -> None:
+    other = _labeled(ADMIN, name="documentation")
+    assert _run(TESTS_YML, [LABEL], [other], {ADMIN: "admin"}).returncode == 1
+
+
+def test_unreadable_events_are_refused() -> None:
+    assert _run(TESTS_YML, [LABEL], None, {ADMIN: "admin"}).returncode == 1
+
+
+def test_an_unreadable_permission_is_refused() -> None:
+    assert _run(TESTS_YML, [LABEL], [_labeled(ADMIN)], {}).returncode == 1
+
+
+def test_the_latest_application_decides() -> None:
+    # An admin applied it, it was removed, then an App re-applied it.
+    events = [_labeled(ADMIN), _labeled(ADMIN, event="unlabeled"), _labeled("some-app[bot]", "Bot")]
+    assert _run(TESTS_YML, [LABEL], events, {ADMIN: "admin", "some-app[bot]": "admin"}).returncode == 1
+
+
+def test_a_later_admin_application_counts() -> None:
+    events = [_labeled("some-app[bot]", "Bot"), _labeled("some-app[bot]", "Bot", event="unlabeled"), _labeled(ADMIN)]
+    assert _run(TESTS_YML, [LABEL], events, {ADMIN: "admin"}).returncode == 0
 
 
 # --- structural checks on the workflow file ---------------------------------

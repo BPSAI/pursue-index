@@ -28,6 +28,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--changed-files", type=Path, required=True)
     parser.add_argument("--labels", default="")
+    parser.add_argument("--repo")  # interface stub (red): not used yet
+    parser.add_argument("--pr")
+    parser.add_argument("--gh", default="gh")
     args = parser.parse_args(argv)
     try:
         files = set(args.changed_files.read_text().splitlines())
