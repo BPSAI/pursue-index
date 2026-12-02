@@ -22,10 +22,15 @@ LABEL = "suite-change-approved"
 
 
 def _run(files: list[str], labels: list[str]) -> subprocess.CompletedProcess:
-    return subprocess.run(
-        [sys.executable, str(SCRIPT), *files, "--labels", *labels],
-        capture_output=True, text=True,
-    )
+    """Run the guard with the changed files in a list file and the labels comma-joined."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        listing = Path(d) / "changed.txt"
+        listing.write_text("".join(f + "\n" for f in files))
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), "--changed-files", str(listing), "--labels", ",".join(labels)],
+            capture_output=True, text=True,
+        )
 
 
 @pytest.mark.parametrize("path", [
@@ -56,6 +61,23 @@ def test_similar_names_are_not_protected() -> None:
 
 def test_an_empty_change_set_passes() -> None:
     assert _run([], []).returncode == 0
+
+
+@pytest.mark.parametrize("name", ["-h", "--help", "--labels", "--version"])
+def test_a_file_name_that_looks_like_an_option_is_read_as_a_file(name: str) -> None:
+    assert _run([name, ".github/workflows/tests.yml"], []).returncode == 1
+
+
+@pytest.mark.parametrize("path", [".github/workflows/suite-guard.yml", "scripts/suite_guard.py"])
+def test_the_guard_s_own_files_are_protected(path: str) -> None:
+    assert _run([path], []).returncode == 1
+    assert _run([path], [LABEL]).returncode == 0
+
+
+def test_a_missing_change_list_fails() -> None:
+    res = subprocess.run([sys.executable, str(SCRIPT), "--changed-files", "/nonexistent/changed.txt", "--labels", ""],
+                         capture_output=True, text=True)
+    assert res.returncode != 0
 
 
 # --- structural checks on the workflow file ---------------------------------
