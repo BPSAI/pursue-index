@@ -99,3 +99,21 @@ def emit_bytes_changed_notice(
         return NoticeResult("already-closed", number)
     _gh(run, ["issue", "comment", str(number), "--body", body])
     return NoticeResult("commented", number)
+
+
+@dataclass(frozen=True)
+class NoticePlan:
+    action: str  # file | comment | skip-closed | ignore
+    key: tuple[str, str, str]
+    title: str
+    body: str
+    issue: int | None = None
+
+
+def dedupe_key(card_id: str, pre_sha: str, post_sha: str) -> tuple[str, str, str]:
+    return ("", "", "")  # stub
+
+
+def plan_notice(card_id: str, pre_sha: str, post_sha: str, observed_at: str,
+                lookup: Callable[[str], Any]) -> NoticePlan:
+    return NoticePlan("ignore", ("", "", ""), "", "")  # stub
