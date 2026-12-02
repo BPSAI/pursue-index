@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from _r2_verdict_bundle import covered_line, print_accepted_summary
+from _wayback_annotations import escape_command
 
 from pursue_index.byte_dispositions import RESAVE_CONTENT_VERIFIED
 
@@ -193,6 +194,12 @@ def staleness_outcome(args) -> int:
     return 0
 
 
+def _log_value(value: object) -> str:
+    """``value`` for a log line: ``%``, CR and LF escaped, and a leading ``::`` defused."""
+    text = escape_command(value)
+    return "\\" + text if text.startswith("::") else text
+
+
 def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdicts=None) -> int:
     """1 when ``--fail-on-drift`` and a drifted card has no covering disposition.
 
@@ -215,7 +222,8 @@ def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdic
     print_accepted_summary(accepted)
     for card_id, old, new in uncovered:
         print(
-            f"[r2-archive] BYTE DRIFT: {card_id} old sha {old} -> new sha {new} "
+            f"[r2-archive] BYTE DRIFT: {_log_value(card_id)} old sha {_log_value(old)} "
+            f"-> new sha {_log_value(new)} "
             "(no resave-content-verified disposition or /altered verdict covers it)",
             file=sys.stderr,
         )

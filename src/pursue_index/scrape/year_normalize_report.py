@@ -119,12 +119,18 @@ _WWW = re.compile(r"\b(www)\.", re.I)
 _GH_REF = re.compile(r"\b(gh)-(?=\d)", re.I)
 # A 7-40 character hex run at word boundaries (any case, also after "owner/repo@") is a
 # commit reference; plain words and plain numbers are not, so one letter and one digit.
-_SHA = re.compile(r"\b(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{7,40}\b", re.I)
+# Underscore is a word character, so ``\b`` would not split ``_abc1234_``; the edges are
+# "not next to another hex or letter or digit" instead.
+_EDGE_BEFORE = r"(?<![0-9a-z])"
+_EDGE_AFTER = r"(?![0-9a-z])"
+_SHA = re.compile(
+    _EDGE_BEFORE + r"(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{7,40}" + _EDGE_AFTER, re.I)
 # An all-letter run (a word such as "deadbeef") counts only right after a SHA cue:
 # "commit", "sha" or "@" (``neutralize`` has made that last one fullwidth by then),
 # with at most three separator characters between. All-digit runs are never SHAs.
 _CUED_SHA = re.compile(
-    r"((?:\b(?:commit|sha)|[@\uff20])[^0-9a-z]{0,3})\b((?=[0-9a-f]*[a-f])[0-9a-f]{7,40})\b",
+    r"((?:\b(?:commit|sha)|[@\uff20])[^0-9a-z]{0,3})" + _EDGE_BEFORE
+    + r"((?=[0-9a-f]*[a-f])[0-9a-f]{7,40})" + _EDGE_AFTER,
     re.I)
 
 
