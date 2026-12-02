@@ -39,6 +39,25 @@ def test_a_redirect_to_a_host_resolving_to_a_public_address_is_followed(dns):
     assert redirect_target(_OLD, {"Location": _NEW}, _HOSTS, _listing) == _NEW
 
 
+def test_redirect_target_takes_an_injected_resolver():
+    seen: list[tuple] = []
+
+    def resolve(host, port, *rest):
+        seen.append((host, port))
+        return [(2, 1, 6, "", ("10.0.0.1", port))]
+
+    with pytest.raises(RedirectRefusedError, match="non-public"):
+        redirect_target(_OLD, {"Location": _NEW}, _HOSTS, _listing, resolve)
+    assert seen == [("www.theblackvault.com", 443)]
+
+
+def test_redirect_target_accepts_a_public_answer_from_an_injected_resolver():
+    def resolve(host, port, *rest):
+        return [(2, 1, 6, "", ("93.184.216.34", port))]
+
+    assert redirect_target(_OLD, {"Location": _NEW}, _HOSTS, _listing, resolve) == _NEW
+
+
 def test_the_fetcher_makes_no_request_to_a_non_public_redirect_target(dns):
     dns["www.theblackvault.com"] = "127.0.0.1"
     asked: list[str] = []
