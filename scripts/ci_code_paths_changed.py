@@ -22,7 +22,7 @@ import sys
 
 # Allowlist: only these paths never need the suite. Everything else, including
 # any new top-level directory, runs it.
-SKIP_SAFE_PREFIXES = ("data/", "web/public/data/", "web/src/data/", "docs/")
+SKIP_SAFE_PREFIXES = ("docs/",)
 
 
 def needs_tests(path: str) -> bool:
