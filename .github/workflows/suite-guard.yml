@@ -1,0 +1,38 @@
+name: suite-guard
+
+# Runs the base branch's copy (pull_request_target). It reads only the list of
+# changed files, the PR labels and the label events (who applied the label, and
+# that account's permission); it never checks out or runs PR code.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  suite-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v4.4.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.12"
+      - name: Check the change set
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          gh api --paginate "repos/${REPO}/pulls/${PR}/files" --jq '.[].filename' > changed.txt
+          # Include the previous name of a renamed file.
+          gh api --paginate "repos/${REPO}/pulls/${PR}/files" --jq '.[] | select(.previous_filename) | .previous_filename' >> changed.txt
+          python scripts/suite_guard.py --changed-files changed.txt --labels "${LABELS}" \
+            --repo "${REPO}" --pr "${PR}"
