@@ -170,9 +170,11 @@ def test_approve_allow_behind_without_reason_is_rejected(behind_fixture: Path) -
                                               reason=False))
 
     assert result.exit_code != 0, result.output
-    # The behind check refused it, before the audit's own --reason check ran.
-    assert "--skip-audit needs --reason" not in result.output
-    assert "--reason must be at least" in result.output
+    # With both overrides set, split_override_reasons checks each in turn and
+    # refuses the first, --allow-behind, naming the flag that takes its reason.
+    assert "--skip-audit-reason must be at least" not in result.output
+    assert "--behind-reason must be at least" in result.output
+    assert "--reason must be at least" not in result.output
     assert not (behind_fixture / "data" / "tranche-approval-log.jsonl").exists()
 
 

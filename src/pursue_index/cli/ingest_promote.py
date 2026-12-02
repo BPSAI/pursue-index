@@ -45,23 +45,30 @@ def split_override_reasons(
         for flag, option, value in (("--allow-behind", "--behind-reason", behind_reason),
                                     ("--skip-audit", "--skip-audit-reason", skip_audit_reason)):
             try:
-                require_reason(value)
+                require_reason(value, option)
             except ValueError as exc:
-                typer.echo(f"{flag} needs {option}: {exc}", err=True)
+                typer.echo(f"{flag}: {exc}", err=True)
                 raise typer.Exit(2) from exc
         return behind_reason, skip_audit_reason
     return behind_reason or shared, skip_audit_reason or shared
 
 
+def behind_option(shared: str | None, behind_reason: str | None) -> str:
+    """The flag the ``--allow-behind`` reason came from, for error messages."""
+    return "--reason" if shared is not None and behind_reason is None else "--behind-reason"
+
+
 def enforce_poll_freshness(
     allow_behind: bool, reason: str | None, tranche_sha: str | None = None,
+    option: str = "--behind-reason",
 ) -> None:
     """Refuse the calling command if this checkout is behind origin/main on
     the paths the poller writes, or if that cannot be determined. See
-    `pursue_index.poll_freshness`."""
+    `pursue_index.poll_freshness`. ``option`` is the flag the reason came
+    from, named if it is too short."""
     if allow_behind:
         try:
-            reason = require_reason(reason)
+            reason = require_reason(reason, option)
         except ValueError as exc:
             typer.echo(str(exc), err=True)
             raise typer.Exit(2) from exc
@@ -96,12 +103,12 @@ def _resolve_root_or_exit() -> Path:
 def gate_resolve_and_promote(
     tranche: str, log: Path, snapshots_dir: Path, diff_dir: Path, manifest: Path,
     dry_run: bool, allow_behind: bool, reason: str | None,
-    date_resolutions: Path | None = None,
+    date_resolutions: Path | None = None, option: str = "--behind-reason",
 ) -> Path:
     """Poll-freshness + approval gate, snapshot resolution, and -- for a
     real (non-dry) run -- promotion. Returns the resolved snapshot."""
     check_tranche(tranche)
-    enforce_poll_freshness(allow_behind, reason, tranche)
+    enforce_poll_freshness(allow_behind, reason, tranche, option)
     snapshot = resolve_approved_snapshot(tranche, log, snapshots_dir, diff_dir, date_resolutions)
     if not dry_run:
         promote_and_report(snapshot, manifest)

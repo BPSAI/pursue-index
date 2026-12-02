@@ -73,7 +73,7 @@ def _refuse(why: str) -> NoReturn:
 def _skip_reason(reason: str | None) -> str:
     """The recorded reason for --skip-audit; too thin a reason is a usage error."""
     try:
-        return require_reason(reason)
+        return require_reason(reason, "--skip-audit-reason")
     except ValueError as exc:
         typer.echo(f"--skip-audit needs --skip-audit-reason: {exc}", err=True)
         raise typer.Exit(2) from exc

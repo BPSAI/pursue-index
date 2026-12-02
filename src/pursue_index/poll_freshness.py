@@ -73,15 +73,16 @@ class PollCheckError(RuntimeError):
     """The freshness check could not be completed; the gate must refuse."""
 
 
-def require_reason(reason: str | None) -> str:
+def require_reason(reason: str | None, option: str = "--reason") -> str:
     """The override reason with non-printable characters (control and ANSI
     escape bytes, newlines) removed and whitespace trimmed, or ``ValueError``
     if what is left is too thin. It is echoed to the terminal and recorded in
-    the audit logs, so it must not carry terminal control sequences."""
+    the audit logs, so it must not carry terminal control sequences. ``option``
+    is the flag the reason came from, named in the error."""
     cleaned = "".join(ch for ch in (reason or "") if ch.isprintable()).strip()
     if len(cleaned) < MIN_REASON_LENGTH:
         raise ValueError(
-            f"--reason must be at least {MIN_REASON_LENGTH} characters "
+            f"{option} must be at least {MIN_REASON_LENGTH} characters "
             "(after trimming whitespace)"
         )
     return cleaned
