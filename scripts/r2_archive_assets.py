@@ -100,6 +100,7 @@ from pursue_index.paths import repo_root
 _REPO_ROOT = repo_root()
 
 from _r2_archive_put import put_archive_and_current
+from _r2_drift_out import add_drift_out_arg, write_drift_out
 from _r2_drift_scan import (
     drift_window_start,
     gate_marker_path,
@@ -415,6 +416,7 @@ def _verify_args(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument("--dispositions", type=Path, default=DEFAULT_DISPOSITIONS)
     add_verdict_bundle_arg(parser, DEFAULT_VERDICT_BUNDLE)
+    add_drift_out_arg(parser)
     parser.add_argument(
         "--gate-marker",
         type=Path,
@@ -562,6 +564,7 @@ def main(argv: list[str] | None = None) -> int:
     # new-sha rows without --fail-on-drift, so the fetched sha can equal the latest row.
     seen, gated_ids = scan_registry(args, since, gated)
     drift_rc = drift_outcome(args, state, dispositions, seen, verdicts)
+    write_drift_out(args.drift_out, state.drift)
     if args.fail_on_drift and not drift_rc and not args.dry_run:
         write_run_record(
             gate_marker_path(args),
