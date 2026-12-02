@@ -7,7 +7,7 @@ stdin). The allowlist (default ``web/audit-build-only.json``) holds:
 ``build_only``
     ``{"name@version": reason}``. Exact installed versions of packages whose
     code runs only while the site is built, never in the browser bundle or the
-    Worker. A high advisory in one of these does not fail the gate. The match
+    Worker. A high or moderate advisory in one of these does not fail the gate. The match
     is on the version in the lockfile, so a bump to another version of the same
     name is runtime again until someone lists it.
 
@@ -25,12 +25,13 @@ stdin). The allowlist (default ``web/audit-build-only.json``) holds:
 
 The gate fails on:
   * any critical advisory that is not individually accepted;
-  * any high advisory in a package that is not listed as build-only (so a
-    package nobody classified counts as runtime);
+  * any high or moderate advisory in a package that is not listed as build-only
+    (so a package nobody classified counts as runtime);
   * a severity outside info/low/moderate/high/critical (fail closed);
   * an audit report that is missing, empty, errored or malformed.
 
-Moderate and low findings are reported by npm but do not fail the gate.
+Low findings, and moderate ones in build-only packages, are reported by npm
+but do not fail the gate. The runtime threshold is moderate and above.
 
 Exit status: 0 pass, 1 fail.
 
@@ -131,7 +132,7 @@ def _entry_advisories(name: str, entry: dict, vulns: dict, d: Decision) -> list[
     ]
     for a in unknown:
         d.failures.append(f"{name}: unknown severity {a.get('severity')!r} on an advisory")
-    if unknown or severity not in ("high", "critical"):
+    if unknown or severity not in ("moderate", "high", "critical"):
         return []
     advisories = [v for v in via if isinstance(v, dict)]
     if advisories:
@@ -152,13 +153,13 @@ def _judge_advisory(adv: dict, name: str, allowlist: dict, lock: dict | None, d:
         _add(d.accepted, ghsa)
     elif sev == "critical":
         d.failures.append(f"{pkg}: critical advisory {ghsa} is not accepted")
-    elif sev == "high":
+    elif sev in ("high", "moderate"):
         why = not_build_only(pkg, allowlist, lock)
         if why is None:
             _add(d.build_only, pkg)
         else:
             d.failures.append(
-                f"{pkg}: high advisory {ghsa} in a package not classified"
+                f"{pkg}: {sev} advisory {ghsa} in a package not classified"
                 f" build-only (treated as runtime): {why}"
             )
 
@@ -221,7 +222,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--runtime",
         action="store_true",
-        help="runtime package (the Worker): any high or critical fails, no allowlist",
+        help="runtime package (the Worker): any moderate, high or critical fails, no allowlist",
     )
     args = ap.parse_args(argv)
     if args.runtime:
@@ -247,7 +248,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     d = decide(report, allowlist, lock)
     if d.build_only:
-        print("build-only high advisories (allowed): " + ", ".join(d.build_only))
+        print("build-only advisories (allowed): " + ", ".join(d.build_only))
     if d.accepted:
         print("accepted advisories: " + ", ".join(d.accepted))
     if d.ok:
