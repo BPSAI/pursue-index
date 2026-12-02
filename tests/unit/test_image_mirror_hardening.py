@@ -211,3 +211,14 @@ def test_legacy_row_is_still_sha_verified(tmp_path):
     rep = run_image_mirror([_card(A, "p.png")], **_kw(tmp_path, reg))
     assert rep.counts["sha_mismatch"] == 1
     assert not _archive(tmp_path).exists()
+
+
+def test_verify_does_not_follow_a_link_at_the_archive_path(tmp_path):
+    reg = _registry(tmp_path / "reg.jsonl", (A, JPG_SHA, f"archive/{JPG_SHA}.jpg"))
+    _archive(tmp_path).mkdir(parents=True)
+    real = tmp_path / "elsewhere.jpg"
+    real.write_bytes(JPG)  # the bytes match, but the archive path is a link
+    (_archive(tmp_path) / f"{JPG_SHA}.jpg").symlink_to(real)
+    pf = verify_image_mirror([_card(A)], mirror_root=tmp_path / "r2-mirror", registry_path=reg)
+    assert not pf.ok
+    assert "unsafe_target" in _row(pf.details, A)
