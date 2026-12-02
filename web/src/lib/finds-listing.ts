@@ -103,11 +103,16 @@ export function groupByDecade(
     .map(([label, its]) => ({ label, items: its }));
 }
 
-/** Interface stub (red): today's behaviour, decade groups whatever the sort. */
+/**
+ * How the list is laid out for a sort. "Newest published" is one flat, unlabelled
+ * list, newest first across the whole page; decade groups appear only in the
+ * document-date view the visitor picks.
+ */
 export function layoutListing(
   items: readonly ListingItem[],
   sort: SortKey,
 ): { label: string | null; items: ListingItem[] }[] {
+  if (sort === "published") return [{ label: null, items: orderListing(items, "published") }];
   return groupByDecade(orderListing(items, sort));
 }
 

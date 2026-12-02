@@ -4,11 +4,7 @@ import { getCollection } from "astro:content";
 import { manifest } from "../../data/manifest-loader";
 import displayDatesJson from "../../../../data/display_dates.json";
 import { findFacets, releaseNumbers, releaseLabel } from "../../lib/finds-facets";
-import {
-  groupByDecade,
-  orderListing,
-  type ListingItem,
-} from "../../lib/finds-listing";
+import { layoutListing, type ListingItem } from "../../lib/finds-listing";
 
 // Filter out drafts; the default order is newest published first.
 const all = await getCollection("finds", ({ data }) => !data.draft);
@@ -27,7 +23,8 @@ const items: ListingItem[] = all.map((entry) => {
     published: entry.data.published.toISOString().slice(0, 10),
   };
 });
-const groups = groupByDecade(orderListing(items, "published"));
+// The default view: one flat list, newest published first (no decade headers).
+const groups = layoutListing(items, "published");
 
 // The newest release in the manifest; entries citing it get a marker.
 const releaseCount = Math.max(0, ...releaseNumbers(manifest).values());
@@ -136,8 +133,10 @@ const facetGroups = [
       <p id="finds-empty" hidden class="text-sm text-[color:var(--color-signal-amber)]">No entries match these filters.</p>
       <div id="finds-list" class="space-y-6">
         {groups.map((group) => (
-          <section class="finds-group space-y-3" aria-labelledby={`decade-${group.label}`}>
-            <h2 id={`decade-${group.label}`} class="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-signal-green)] border-b border-[color:var(--color-border)] pb-1">{group.label}</h2>
+          <section class="finds-group space-y-3" aria-labelledby={group.label ? `decade-${group.label}` : undefined}>
+            {group.label && (
+              <h2 id={`decade-${group.label}`} class="finds-decade font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-signal-green)] border-b border-[color:var(--color-border)] pb-1">{group.label}</h2>
+            )}
             <ul class="space-y-3">
               {group.items.map((it) => (
                   <li data-id={it.id} class="finds-item border border-[color:var(--color-border)] bg-[color:var(--color-bg-elevated)] hover:border-[color:var(--color-signal-green)]/50 transition-colors">
@@ -172,10 +171,13 @@ const facetGroups = [
     parseListingQuery,
     serializeListingQuery,
     matchesListing,
-    orderListing,
+    layoutListing,
     type ListingItem,
     type ListingState,
   } from "../../lib/finds-listing";
+
+  const DECADE_CLASS =
+    "finds-decade font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-signal-green)] border-b border-[color:var(--color-border)] pb-1";
 
   const dataEl = document.getElementById("finds-data");
   const controls = document.getElementById("finds-controls");
@@ -195,21 +197,34 @@ const facetGroups = [
 
     const render = () => {
       const shown = new Set(items.filter((i) => matchesListing(i, state)).map((i) => i.id));
-      // Order inside each decade group follows the sort toggle.
-      list.querySelectorAll<HTMLElement>("section.finds-group").forEach((sec) => {
-        const ul = sec.querySelector("ul") as HTMLElement;
-        const inGroup = Array.from(ul.querySelectorAll<HTMLElement>("li[data-id]")).map(
-          (li) => items.find((i) => i.id === li.dataset.id)!,
-        );
-        for (const it of orderListing(inGroup, state.sort)) ul.appendChild(rows.get(it.id)!);
-        let visible = 0;
-        for (const it of inGroup) {
-          const on = shown.has(it.id);
-          rows.get(it.id)!.hidden = !on;
-          if (on) visible++;
+      // Rebuild the sections for the chosen sort: one flat list for "Newest
+      // published", decade groups only for the document-date view.
+      const sections = layoutListing(items, state.sort).map((group) => {
+        const sec = document.createElement("section");
+        sec.className = "finds-group space-y-3";
+        if (group.label) {
+          const h2 = document.createElement("h2");
+          h2.id = `decade-${group.label}`;
+          h2.className = DECADE_CLASS;
+          h2.textContent = group.label;
+          sec.setAttribute("aria-labelledby", h2.id);
+          sec.appendChild(h2);
         }
+        const ul = document.createElement("ul");
+        ul.className = "space-y-3";
+        let visible = 0;
+        for (const it of group.items) {
+          const li = rows.get(it.id)!;
+          const on = shown.has(it.id);
+          li.hidden = !on;
+          if (on) visible++;
+          ul.appendChild(li);
+        }
+        sec.appendChild(ul);
         sec.hidden = visible === 0;
+        return sec;
       });
+      list.replaceChildren(...sections);
       const n = shown.size;
       count.textContent = `${n} ${n === 1 ? "entry" : "entries"}`;
       empty.hidden = n !== 0;
