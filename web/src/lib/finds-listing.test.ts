@@ -9,6 +9,7 @@ import {
   groupByDecade,
   decadeOf,
   latestRelease,
+  layoutListing,
   type ListingItem,
 } from "./finds-listing.ts";
 
@@ -94,5 +95,31 @@ describe("ordering and grouping", () => {
   test("latestRelease picks the highest release number across a list", () => {
     assert.equal(latestRelease(["Release 3", "Release 8", "Release 10"]), "Release 10");
     assert.equal(latestRelease([]), null);
+  });
+});
+
+
+describe("layoutListing: the default view is one flat, newest-published list", () => {
+  // Published order crosses decade boundaries: the newest entry is about the 1950s,
+  // the next about the 2020s, the oldest about the 1970s.
+  const mixed: ListingItem[] = [
+    item({ id: "p3", earliestDate: "1972-01-01", published: "2026-03-01" }),
+    item({ id: "p1", earliestDate: "1952-07-01", published: "2026-12-01" }),
+    item({ id: "p2", earliestDate: "2023-10-01", published: "2026-09-15" }),
+    item({ id: "p4", earliestDate: null, published: "2025-01-01" }),
+  ];
+
+  test("published: a single unlabelled group, strictly newest-first across decades", () => {
+    const groups = layoutListing(mixed, "published");
+    assert.equal(groups.length, 1);
+    assert.equal(groups[0].label, null);
+    const dates = groups[0].items.map((i) => i.published);
+    assert.deepEqual(groups[0].items.map((i) => i.id), ["p1", "p2", "p3", "p4"]);
+    for (let i = 1; i < dates.length; i++) assert.ok(dates[i - 1] > dates[i], "strictly newest-first");
+  });
+
+  test("document: decade groups, newest decade first, Undated last", () => {
+    const groups = layoutListing(mixed, "document");
+    assert.deepEqual(groups.map((g) => g.label), ["2020s", "1970s", "1950s", "Undated"]);
   });
 });

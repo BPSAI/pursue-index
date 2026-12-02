@@ -103,6 +103,14 @@ export function groupByDecade(
     .map(([label, its]) => ({ label, items: its }));
 }
 
+/** Interface stub (red): today's behaviour, decade groups whatever the sort. */
+export function layoutListing(
+  items: readonly ListingItem[],
+  sort: SortKey,
+): { label: string | null; items: ListingItem[] }[] {
+  return groupByDecade(orderListing(items, sort));
+}
+
 export function latestRelease(labels: readonly string[]): string | null {
   let best: string | null = null;
   let bestN = -1;

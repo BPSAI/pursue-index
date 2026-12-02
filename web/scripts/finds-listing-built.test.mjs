@@ -52,6 +52,15 @@ describe("built /finds/ page", { skip: !built && "dist/ not built" }, () => {
     assert.deepEqual([...rendered].sort(), published.map((e) => e.id).sort());
   });
 
+  test("the default list is one flat list, strictly newest published first", () => {
+    const byId = new Map(data.map((d) => [d.id, d.published]));
+    const dates = rendered.map((id) => byId.get(id));
+    for (let i = 1; i < dates.length; i++) {
+      assert.ok(dates[i - 1] >= dates[i], `${rendered[i - 1]} (${dates[i - 1]}) before ${rendered[i]} (${dates[i]})`);
+    }
+    assert.ok(!/<h2\b[^>]*\bid="decade-/.test(html), "no decade headers in the default view");
+  });
+
   test("the filter controls ship hidden, so the full list needs no script", () => {
     assert.match(html, /<section[^>]*id="?finds-controls"?[^>]*\bhidden\b/);
     assert.ok(!/<li\b[^>]*\bdata-id[^>]*\bhidden\b/.test(html));
