@@ -4,6 +4,12 @@ The asset fetcher (``scripts/_r2_hosts.py``), the sitemap redirect hop
 (``redirect_hop``) and the Wayback sitemap reads (``scripts/_wayback_*``) all
 apply this one check, so it lives here once.
 
+What each caller does with the answer differs. The asset fetcher checks the
+name and then connects to the checked address, so the connection cannot be
+pointed elsewhere by a second lookup. The sitemap redirect hop and the Wayback
+reads (including their redirects) check the name, and their HTTP clients then
+resolve it again when they connect.
+
 This module imports nothing outside the standard library, so a script can load
 it by file path (``importlib.util.spec_from_file_location``) without running
 the ``pursue_index`` package ``__init__`` and its third-party deps. Keep it
@@ -19,6 +25,7 @@ from typing import Any
 
 __all__ = [
     "NonPublicAddressError",
+    "Resolver",
     "UnresolvedHostError",
     "is_public_address",
     "literal_address",

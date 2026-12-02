@@ -43,7 +43,8 @@ class SitemapReadTimeoutError(SitemapRefusedError):
 
 
 class OriginGuardRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Refuse a redirect whose target leaves ``origin`` before requesting it."""
+    """Refuse a redirect whose target leaves ``origin``, or whose host resolves to a
+    non-public address, before requesting it."""
 
     def __init__(self, origin: str) -> None:
         self.origin = origin
@@ -52,6 +53,7 @@ class OriginGuardRedirectHandler(urllib.request.HTTPRedirectHandler):
         target = urllib.parse.urljoin(req.full_url, newurl)
         if not _same_origin(target, self.origin):
             raise OffOriginRedirectError(target)
+        require_public_host(target)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
