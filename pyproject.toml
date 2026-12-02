@@ -4,7 +4,7 @@ version = "0.2.0"
 description = "Searchable index of DOW PURSUE UAP document releases"
 readme = "README.md"
 requires-python = ">=3.12"
-authors = [{ name = "BPS AI Software", email = "david@bpsaisoftware.com" }]
+authors = [{ name = "BPS AI Software", email = "bpsaisupport@bpsaisoftware.com" }]
 license = "Apache-2.0"
 
 dependencies = [
