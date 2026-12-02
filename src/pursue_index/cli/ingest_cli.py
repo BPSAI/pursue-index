@@ -31,7 +31,11 @@ from pursue_index.cli.ingest_audit import _run_pre_approval_audit, check_tranche
 from pursue_index.cli.ingest_defaults import __getattr__  # noqa: F401
 from pursue_index.cli.ingest_estimate import ingest_estimate_record, ingest_estimate_text
 from pursue_index.cli.ingest_from_diff import execute_from_diff
-from pursue_index.cli.ingest_promote import enforce_poll_freshness, gate_resolve_and_promote
+from pursue_index.cli.ingest_promote import (
+    enforce_poll_freshness,
+    gate_resolve_and_promote,
+    split_override_reasons,
+)
 from pursue_index.config import settings
 from pursue_index.ingest_run import render_next_steps, summarize_ingest_work
 from pursue_index.scrape.variants import VariantMismatchError, current_digest, variant_path
@@ -191,6 +195,8 @@ def approve_cmd(
     skip_audit: bool = opt._OPT_SKIP_AUDIT,
     allow_behind: bool = opt._OPT_ALLOW_BEHIND,
     reason: str = opt._OPT_BEHIND_REASON,
+    behind_reason: str = opt._OPT_ALLOW_BEHIND_REASON,
+    skip_audit_reason: str = opt._OPT_SKIP_AUDIT_REASON,
 ) -> None:
     """Record an approval row + materialize the approved aliases.
 
@@ -201,12 +207,14 @@ def approve_cmd(
     and approval. Refuses approval if any sha mismatches.
     """
     check_tranche(tranche)
-    enforce_poll_freshness(allow_behind, reason, tranche)
+    behind_why, skip_why = split_override_reasons(
+        allow_behind, skip_audit, reason, behind_reason, skip_audit_reason)
+    enforce_poll_freshness(allow_behind, behind_why, tranche)
     diff = _load_diff_or_exit(tranche, diff_dir, snapshots_dir, date_resolutions)
     diff_summary = diff.get("summary", {})
     auto_renames, manual_renames, enriched = _resolve_renames(diff, tranche, approve_rename)
     audit_results, audit_label = _run_pre_approval_audit(
-        enriched, diff, tranche, snapshots_dir, skip_audit, reason, date_resolutions)
+        enriched, diff, tranche, snapshots_dir, skip_audit, skip_why, date_resolutions)
     work = summarize_ingest_work(diff)
     _persist_approval(tranche, note, log, aliases, diff_summary, enriched, audit_results,
                       ingest_estimate_record(diff, work), audit_label)
@@ -242,6 +250,7 @@ def run_cmd(
     concurrency: int = opt._OPT_RUN_CONCURRENCY,
     allow_behind: bool = opt._OPT_ALLOW_BEHIND,
     reason: str = opt._OPT_BEHIND_REASON,
+    behind_reason: str = opt._OPT_ALLOW_BEHIND_REASON,
 ) -> None:
     """Promote an approved tranche to the deployed manifest + report next steps.
 
@@ -261,8 +270,9 @@ def run_cmd(
     scoped stages itself; ``--dry-run`` shows the work-list without spending
     or promoting.
     """
+    behind_why, _ = split_override_reasons(allow_behind, False, reason, behind_reason, None)
     gate_resolve_and_promote(tranche, log, snapshots_dir, diff_dir, manifest, dry_run,
-                             allow_behind, reason, date_resolutions)
+                             allow_behind, behind_why, date_resolutions)
     diff_payload, summary = _load_diff_and_summarize(tranche, diff_dir, snapshots_dir,
                                                      date_resolutions)
     _report_or_drive(

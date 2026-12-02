@@ -70,12 +70,12 @@ def _write_diff_artifact(repo_root: Path) -> None:
 
 def _approve_args(repo_root: Path, *, extra: list[str] | None = None,
                   reason: bool = True) -> list[str]:
-    # --reason serves both --skip-audit and --allow-behind; reason=False drops it.
+    # --skip-audit takes --skip-audit-reason; reason=False drops it.
     args = [
         "ingest", "approve",
         "--tranche", _SHA,
         "--note", "test approval",
-        "--skip-audit", *(["--reason", "fixture approval: no live audit"] if reason else []),
+        "--skip-audit", *(["--skip-audit-reason", "fixture approval: no live audit"] if reason else []),
         "--log", str(repo_root / "data" / "tranche-approval-log.jsonl"),
         "--aliases", str(repo_root / "data" / "card-aliases.json"),
         "--diff-dir", str(repo_root / "data" / "tranche-diffs"),
@@ -147,7 +147,7 @@ def test_approve_allow_behind_with_reason_proceeds_and_writes_audit_row(
     result = runner.invoke(
         app,
         _approve_args(
-            behind_fixture, extra=["--allow-behind", "--reason", "verified by hand twice"]
+            behind_fixture, extra=["--allow-behind", "--behind-reason", "verified by hand twice"]
         ),
     )
 
@@ -194,7 +194,7 @@ def test_approve_proceeds_normally_when_caught_up(tmp_path: Path, monkeypatch: p
 
 def test_approve_allow_behind_with_a_short_reason_is_rejected(behind_fixture: Path) -> None:
     result = runner.invoke(
-        app, _approve_args(behind_fixture, extra=["--allow-behind", "--reason", "  ok  "])
+        app, _approve_args(behind_fixture, extra=["--allow-behind", "--behind-reason", "  ok  "])
     )
 
     assert result.exit_code == 2, result.output
