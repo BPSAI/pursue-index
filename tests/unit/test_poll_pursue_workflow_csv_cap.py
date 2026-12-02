@@ -21,9 +21,26 @@ yaml = pytest.importorskip("yaml")
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "poll-pursue.yml"
 _OBSERVE = "Archive CSV bytes on every poll"
-# Any write of CSV bytes: a copy out of data/raw/csv, or a `git add` of it,
-# in the main checkout or in a worktree (`git -C <dir> add`).
-_CSV_WRITE = re.compile(r'(\bcp\s+"?data/raw/csv|\bgit\s+(?:-C\s+\S+\s+)?add\b[^\n]*data/raw/csv)')
+# Any write of CSV bytes into data/raw/csv, in the main checkout or in a
+# worktree: a copy/move/install/sync/link/tee/dd or download naming the
+# directory, a shell redirect into it, a `git add` of it, or a `git add` too
+# broad to exclude it (`.`, `*`, `data`, `data/raw`, or only flags such as
+# `-A`/`-u`). `git add -A data/stale-edge-notes` is a scoped add, not a match.
+_DIR = r"data/raw/csv"
+_END = r"""(?=["']?(?:\s|$|[;&|)]))"""
+_BROAD = rf"""["']?(?:\.|\./|\*|:/|\./?data|data/?|data/raw/?|\./data/raw/?){_END}"""
+_ADD = r"\bgit\s+(?:-C\s+\S+\s+)*add\b"
+_CSV_WRITE = re.compile(
+    "|".join([
+        rf"(?<![\w-])(?:cp|mv|install|rsync|ln|tee|dd)\b[^\n]*{_DIR}",
+        rf"(?<![\w-])(?:curl|wget)\b[^\n]*(?:-\w*[oO]|--output|--output-document)\b[^\n]*{_DIR}",
+        rf"(?<![\w&>])>>?\|?\s*[\"']?[^\s;|&\"']*{_DIR}",
+        rf"{_ADD}[^\n]*{_DIR}",
+        rf"{_ADD}(?:\s+[^\s;&|]+)*?\s+{_BROAD}",
+        rf"{_ADD}(?:\s+-[\w-]+)*\s*(?=$|[;&|)])",
+    ]),
+    re.M,
+)
 _VERIFY = "python scripts/verify_csv_artifact.py"
 
 
@@ -31,7 +48,12 @@ def _run(name_part: str) -> str:
     steps = yaml.safe_load(WORKFLOW.read_text())["jobs"]["poll"]["steps"]
     matches = [s for s in steps if name_part in str(s.get("name", ""))]
     assert len(matches) == 1
-    return matches[0]["run"]
+    return _join_continuations(matches[0]["run"])
+
+
+def _join_continuations(run: str) -> str:
+    """A backslash-continued command reads as one line."""
+    return re.sub(r"\\[ \t]*\n[ \t]*", " ", run)
 
 
 def _stale_and_rest(run: str) -> tuple[str, str]:
@@ -189,3 +211,9 @@ def test_csv_write_pattern_catches_each_write_form(line: str) -> None:
 ])
 def test_csv_write_pattern_leaves_benign_lines_alone(line: str) -> None:
     assert not _CSV_WRITE.search(line), line
+
+
+def test_a_continued_write_is_read_as_one_line() -> None:
+    joined = _join_continuations('cp "$tmp" \\\n    data/raw/csv/x.csv')
+    assert "\n" not in joined and _CSV_WRITE.search(joined)
+    assert not _CSV_WRITE.search('cp "$tmp" \\\n    data/raw/csv/x.csv')
