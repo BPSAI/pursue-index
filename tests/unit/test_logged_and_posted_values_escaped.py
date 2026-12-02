@@ -53,3 +53,27 @@ def test_underscore_wrapped_sha_after_cue_is_neutralized() -> None:
 def test_double_underscore_wrapped_sha_is_neutralized() -> None:
     out = _inert("__abc1234__")
     assert any(f in out for f in _FW)
+
+
+def _no_command_lines(out: str) -> bool:
+    return all(not line.startswith("::") for line in out.splitlines())
+
+
+def test_size_alert_line_escapes_its_values(capsys) -> None:
+    _r2_run_state.RunState().note_growth("card\n::error::boom%", 10, 100, 20)
+    out = capsys.readouterr().out
+    assert out.count("\n") == 1
+    assert "%0A" in out and "%25" in out
+    assert _no_command_lines(out)
+
+
+def test_disposition_covered_line_escapes_its_values(capsys) -> None:
+    state = _r2_run_state.RunState()
+    state.drift.append(("card\n::error::boom", "old%", "new"))
+    disp = SimpleNamespace(disposition=_r2_run_state.RESAVE_CONTENT_VERIFIED)
+    args = SimpleNamespace(fail_on_drift=True)
+    assert _r2_run_state.drift_outcome(args, state, {("card\n::error::boom", "new"): disp}) == 0
+    out = capsys.readouterr().out
+    assert out.count("\n") == 1
+    assert "%0A" in out and "%25" in out
+    assert _no_command_lines(out)
