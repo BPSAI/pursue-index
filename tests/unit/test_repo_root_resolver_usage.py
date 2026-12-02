@@ -25,7 +25,10 @@ interpreter. They keep the plain ``__file__``-counting form on purpose.
 ``_search_pages.py`` is allowlisted for the same reason: it loads the
 stdlib-only ``src/pursue_index/page_text.py`` from its own checkout by file
 path, so it imports without the package (``test_page_text_is_a_leaf.py``).
-It locates code, not a data root.
+It locates code, not a data root. ``_address_check.py`` is allowlisted for the
+same reason: it loads the stdlib-only ``src/pursue_index/address_class.py`` by
+file path so the Wayback scripts can use it on a bare interpreter
+(``test_address_class.py``).
 """
 
 from __future__ import annotations
@@ -49,6 +52,7 @@ _ALLOWLIST = {
     _SCRIPTS / "wayback_save.py",
     _SCRIPTS / "registry_root.py",
     _SCRIPTS / "_search_pages.py",
+    _SCRIPTS / "_address_check.py",
 }
 
 # Two or more ``.parent`` hops, or any ``.parents[...]`` indexing, off

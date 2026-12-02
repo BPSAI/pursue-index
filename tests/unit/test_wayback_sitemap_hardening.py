@@ -274,7 +274,7 @@ def test_redirect_handler_follows_same_origin_target() -> None:
     assert new.full_url == "https://pursueindex.com/other.xml"
 
 
-def test_open_uses_the_guard_for_the_request_origin() -> None:
+def test_open_uses_the_guard_for_the_request_origin(dns) -> None:
     built: list = []
     real = _wayback_sitemap.urllib.request.build_opener
 

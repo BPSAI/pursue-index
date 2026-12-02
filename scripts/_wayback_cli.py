@@ -6,6 +6,7 @@ import argparse
 import urllib.parse
 from pathlib import Path
 
+from _address_check import is_public_address, literal_address
 from _wayback_identity import SITE_ORIGIN
 
 _ORIGIN_HELP = (
@@ -16,8 +17,20 @@ _ORIGIN_HELP = (
 )
 
 
+def _non_public(host: str) -> bool:
+    """True for an address literal that is not globally routable, and for ``localhost`` names.
+
+    Other names are not looked up here: every sitemap read resolves its host and refuses a
+    non-public answer before the request (``require_public_host``)."""
+    name = host.lower().rstrip(".")
+    if name == "localhost" or name.endswith(".localhost"):
+        return True
+    ip = literal_address(name)
+    return ip is not None and not is_public_address(ip)
+
+
 def _https_origin(value: str) -> str:
-    """argparse type for ``--sitemap-origin``: an https URL with a host."""
+    """argparse type for ``--sitemap-origin``: an https URL with a public host."""
     try:
         parts = urllib.parse.urlsplit(value)
         ok = parts.scheme.lower() == "https" and bool(parts.hostname)
@@ -26,6 +39,10 @@ def _https_origin(value: str) -> str:
     if not ok:
         raise argparse.ArgumentTypeError(
             f"origins must be https URLs with a host, got {value!r}"
+        )
+    if _non_public(parts.hostname or ""):
+        raise argparse.ArgumentTypeError(
+            f"origins must be on a public host, got {value!r}"
         )
     return value
 

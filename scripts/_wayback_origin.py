@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import socket
+import urllib.error
 import urllib.parse
 import urllib.request
+
+from _address_check import NonPublicAddressError, UnresolvedHostError, public_addresses
 
 MAX_SITEMAP_BYTES = 10 * 1024 * 1024
 
@@ -55,6 +59,25 @@ def _same_origin(url: str, origin: str) -> bool:
     """True when ``url`` is under ``origin`` (``scheme://host/``)."""
     parts = urllib.parse.urlsplit(url)
     return f"{parts.scheme}://{parts.netloc}/".lower() == origin
+
+
+def require_public_host(url: str) -> None:
+    """Refuse ``url`` before any request when its host resolves to an address that is not
+    globally routable (the shared check in ``_address_check``).
+
+    A name that does not resolve raises ``urllib.error.URLError``, the same network fault the
+    request itself would have raised, so a root read is still retried."""
+    parts = urllib.parse.urlsplit(url)
+    try:
+        port = parts.port or 443
+    except ValueError as exc:
+        raise SitemapRefusedError(f"bad port in {url}") from exc
+    try:
+        public_addresses(parts.hostname or "", port, socket.getaddrinfo)
+    except UnresolvedHostError as exc:
+        raise urllib.error.URLError(str(exc)) from exc
+    except NonPublicAddressError as exc:
+        raise SitemapRefusedError(str(exc)) from exc
 
 
 def _origin_of(sitemap_arg: str) -> str | None:

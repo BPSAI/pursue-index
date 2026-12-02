@@ -1,9 +1,10 @@
 """The one-redirect-hop rule for the sitemap fetcher.
 
 A listing request may be answered by a single redirect. The target is accepted
-only when it is https on the default port, on a pinned source host, and
-itself a listing; anything else is refused so the scope decision stays in this
-repo rather than with the server. Kept apart from the fetcher so the policy is read and tested on its own.
+only when it is https on the default port, on a pinned source host whose every
+resolved address is public (``address_class``), and itself a listing; anything
+else is refused so the scope decision stays in this repo rather than with the
+server. Kept apart from the fetcher so the policy is read and tested on its own.
 """
 
 from __future__ import annotations
@@ -11,6 +12,8 @@ from __future__ import annotations
 from collections.abc import Callable, Collection, Mapping
 from typing import Any
 from urllib.parse import urljoin, urlparse
+
+from pursue_index.address_class import NonPublicAddressError, public_addresses
 
 __all__ = ["REDIRECT_STATUSES", "RedirectRefusedError", "fetch_counts", "redirect_target"]
 
@@ -30,7 +33,9 @@ def redirect_target(
     """Resolve ``Location`` against ``url`` and return it, or raise.
 
     ``listing_ok`` says whether a URL is an admissible listing; ``allowed_hosts``
-    holds lower-cased hostnames, matched exactly.
+    holds lower-cased hostnames, matched exactly. The target host is then resolved and
+    refused when any address is not public; the check runs last, so a target refused on
+    its shape is never looked up.
     """
     get_list = getattr(headers, "get_list", None)
     if get_list is not None and len(get_list("location")) > 1:
@@ -53,6 +58,10 @@ def redirect_target(
         raise RedirectRefusedError(f"{target!r} does not use the default https port")
     if not listing_ok(target):
         raise RedirectRefusedError(f"{target!r} is not a listing")
+    try:
+        public_addresses(host, 443)
+    except NonPublicAddressError as exc:
+        raise RedirectRefusedError(f"{target!r}: {exc}") from exc
     return target
 
 

@@ -69,7 +69,7 @@ class _StreamResp:
 
 
 @pytest.mark.parametrize("ext", ["pdf", "jpg", "mp4", "mp3"])
-def test_fetch_streams_into_the_hash_in_chunks_for_every_type(monkeypatch, tmp_path, ext):
+def test_fetch_streams_into_the_hash_in_chunks_for_every_type(monkeypatch, tmp_path, ext, dns):
     import _r2_fetch
 
     chunks = [b"a" * 10, b"b" * 7, b"c" * 3]
