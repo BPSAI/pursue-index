@@ -22,7 +22,7 @@ The OCR cache is at `<PURSUE_DATA_ROOT>/ocr/.llm-cache/` — one JSON
 file per image-content hash. With the default `PURSUE_DATA_ROOT=./data`
 this is `data/ocr/.llm-cache/` (relative to the repo root).
 
-The current operator's setup pins `PURSUE_DATA_ROOT=/mnt/nas/...`, so
+The current operator's setup pins `PURSUE_DATA_ROOT` at the mirror, so
 the cache lives on the NAS rather than inside the repo checkout. Both
 arrangements are valid; the cache's location is purely a function of
 `PURSUE_DATA_ROOT`.
