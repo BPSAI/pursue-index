@@ -8,7 +8,13 @@ from typing import Any
 import pytest
 
 from pursue_index.bytes_changed_detect import changed_pairs
-from pursue_index.bytes_changed_notice import LABEL, dedupe_key, issue_body, issue_title, plan_notice
+from pursue_index.bytes_changed_notice import (
+    LABEL,
+    dedupe_key,
+    issue_body,
+    issue_title,
+    plan_notice,
+)
 
 A = "a" * 64
 B = "b" * 64
@@ -137,7 +143,7 @@ def test_the_modules_have_no_io_of_their_own() -> None:
         calls = {n.func.id for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
         assert "subprocess" not in imported, name
         assert "print" not in calls, name
-        assert "::warning" not in src and "::error" not in src, name
+        assert "::" + "warning" not in src and "::" + "error" not in src, name
 
 
 def test_no_poll_script_remains() -> None:
