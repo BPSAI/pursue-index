@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from _r2_verdict_bundle import covered_line, print_accepted_summary
+from _wayback_annotations import escape_command
 
 from pursue_index.byte_dispositions import RESAVE_CONTENT_VERIFIED
 
@@ -104,7 +105,7 @@ class RunState:
         """Alert, without failing the card, when an asset with a known size passed its cap."""
         if isinstance(known, int) and known > 0 and size > cap:
             self.size_alerts += 1
-            print(f"[r2-archive] SIZE ALERT: {card_id} {known} -> {size} (over the 2x growth cap)")
+            print(f"[r2-archive] SIZE ALERT: {_log_value(card_id)} {known} -> {size} (over the 2x growth cap)")
 
 
 def write_run_record(path: Path, entry: dict[str, Any]) -> None:
@@ -193,6 +194,12 @@ def staleness_outcome(args) -> int:
     return 0
 
 
+def _log_value(value: object) -> str:
+    """``value`` for a log line: ``%``, CR and LF escaped, and a leading ``::`` defused."""
+    text = escape_command(value)
+    return "\\" + text if text.startswith("::") else text
+
+
 def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdicts=None) -> int:
     """1 when ``--fail-on-drift`` and a drifted card has no covering disposition.
 
@@ -206,7 +213,7 @@ def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdic
     for card_id, old, new in dict.fromkeys([*state.drift, *registry_drift]):
         disp = dispositions.get((card_id, new))
         if disp is not None and disp.disposition == RESAVE_CONTENT_VERIFIED:
-            print(f"[r2-archive] drift covered by a disposition: {card_id} {old} -> {new}")
+            print(f"[r2-archive] drift covered by a disposition: {_log_value(card_id)} {_log_value(old)} -> {_log_value(new)}")
         elif (verdict := (verdicts or {}).get((card_id, old, new))) is not None:
             print(covered_line(card_id, old, new, verdict))
             accepted.append((card_id, verdict))
@@ -215,7 +222,8 @@ def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdic
     print_accepted_summary(accepted)
     for card_id, old, new in uncovered:
         print(
-            f"[r2-archive] BYTE DRIFT: {card_id} old sha {old} -> new sha {new} "
+            f"[r2-archive] BYTE DRIFT: {_log_value(card_id)} old sha {_log_value(old)} "
+            f"-> new sha {_log_value(new)} "
             "(no resave-content-verified disposition or /altered verdict covers it)",
             file=sys.stderr,
         )
