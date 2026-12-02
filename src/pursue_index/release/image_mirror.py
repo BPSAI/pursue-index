@@ -255,9 +255,14 @@ def _verify_one(card, rows, mirror_root: Path) -> str:
     if not CARD_ID_PATTERN.fullmatch(str(card.card_id)):
         return f"card_id {str(card.card_id)[:40]!r} is not 16 lowercase hex characters"
     target = mirror_root / exp.key
+    if target.is_symlink():
+        return f"{UNSAFE_TARGET}: r2-mirror/{exp.key} is a symlink; never followed"
     if not target.is_file():
         return f"missing r2-mirror/{exp.key}"
-    if sha256_file(target) != exp.sha:
+    actual = sha256_regular_nofollow(target)
+    if actual is None:
+        return f"{UNSAFE_TARGET}: r2-mirror/{exp.key} is not a regular file"
+    if actual != exp.sha:
         return f"r2-mirror/{exp.key} sha mismatch"
     return ""
 

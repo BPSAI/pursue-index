@@ -121,14 +121,14 @@ def test_oserror_in_the_verifier_is_a_failing_row_not_an_abort(tmp_path, monkeyp
     (_archive(tmp_path)).mkdir(parents=True)
     (_archive(tmp_path) / f"{JPG_SHA}.jpg").write_bytes(JPG)
     (_archive(tmp_path) / f"{PNG_SHA}.png").write_bytes(b"wrong")
-    real = im.sha256_file
+    real = im.sha256_regular_nofollow
 
     def flaky(path):
         if path.name.startswith(JPG_SHA):
             raise OSError(5, "Input/output error")
         return real(path)
 
-    monkeypatch.setattr(im, "sha256_file", flaky)
+    monkeypatch.setattr(im, "sha256_regular_nofollow", flaky)
     pf = verify_image_mirror(
         [_card(A), _card(B, "q.png")], mirror_root=tmp_path / "r2-mirror", registry_path=reg
     )

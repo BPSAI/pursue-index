@@ -225,7 +225,10 @@ def _row_call(
         if want is None:
             return _skip(row, on_row, _SHA_MISMATCH)
         with tempfile.TemporaryDirectory(prefix="pursue-asr-diff-") as private:
-            audio, got = _copy_hashed(row.audio_path, Path(private))
+            try:
+                audio, got = _copy_hashed(row.audio_path, Path(private))
+            except OSError as exc:  # a failed row, not an aborted pass
+                return _skip(row, on_row, f"audio copy failed: {type(exc).__name__}")
             if got != want:
                 return _skip(row, on_row, _SHA_MISMATCH)
             return _run(row, audio, ocr_dir, engine_b, engine, budget, on_row)
