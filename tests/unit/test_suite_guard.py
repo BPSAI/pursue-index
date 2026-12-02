@@ -38,12 +38,15 @@ def _perm(login: str) -> str:
     return f"repos/{REPO}/collaborators/{login}/permission"
 
 
-def _gh_map(events: list[dict] | None, permissions: dict[str, str] | None = None) -> dict:
+_DEFAULT = object()
+
+
+def _gh_map(events: list[dict] | None, permissions: dict[str, str]) -> dict:
     """Canned ``gh api`` answers by path; a missing path makes the fake gh fail."""
     out: dict = {}
     if events is not None:
         out[EVENTS] = "".join(json.dumps(e) + "\n" for e in events)
-    for login, level in (permissions or {ADMIN: "admin"}).items():
+    for login, level in permissions.items():
         out[_perm(login)] = level + "\n"
     return out
 
@@ -57,11 +60,16 @@ sys.stdout.write(answers[path])
 '''
 
 
-def _run(files: list[str], labels: list[str], events: list[dict] | None = None,
-         permissions: dict[str, str] | None = None) -> subprocess.CompletedProcess:
-    """Run the guard: changed files in a list file, labels comma-joined, gh faked."""
-    if events is None and LABEL in labels:
+def _run(files: list[str], labels: list[str], events: object = _DEFAULT,
+         permissions: object = _DEFAULT) -> subprocess.CompletedProcess:
+    """Run the guard: changed files in a list file, labels comma-joined, gh faked.
+
+    ``events=None`` or ``permissions={}`` makes that lookup fail in the fake gh.
+    """
+    if events is _DEFAULT:
         events = [_labeled(ADMIN)]
+    if permissions is _DEFAULT:
+        permissions = {ADMIN: "admin"}
     with tempfile.TemporaryDirectory() as d:
         listing = Path(d) / "changed.txt"
         listing.write_text("".join(f + "\n" for f in files))
