@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -120,12 +121,18 @@ def registry_shas(registry_path: Path) -> dict[str, str]:
     return out
 
 
-def file_sha256(path: Path, chunk: int = 1 << 20) -> str:
+def _copy_hashed(src: Path, dest_dir: Path, chunk: int = 1 << 20) -> tuple[Path, str]:
+    """Copy ``src`` into ``dest_dir``, hashing the bytes as they are copied.
+
+    The copy keeps ``src``'s suffix, and its sha256 is the sha of exactly the
+    bytes it holds, whatever happens to ``src`` afterwards."""
+    dest = dest_dir / f"audio{src.suffix}"
     digest = hashlib.sha256()
-    with path.open("rb") as fh:
+    with src.open("rb") as fh, dest.open("xb") as out:
         for block in iter(lambda: fh.read(chunk), b""):
             digest.update(block)
-    return digest.hexdigest()
+            out.write(block)
+    return dest, digest.hexdigest()
 
 
 def _card_rows(
@@ -180,8 +187,8 @@ def run_pending(
     """Run ``engine`` over every pending row whose audio is staged.
 
     With ``expected_sha`` (the registry's ``byte_sha256`` per card), a row's
-    audio is hashed first and only bytes matching the registry reach the
-    engine: anything else -- including a substituted file, or one ffmpeg
+    audio is copied and hashed first and only a copy matching the registry
+    reaches the engine: anything else -- including a substituted file, or one ffmpeg
     would follow as a playlist -- is skipped and reported.
     """
     budget = AsrDiffBudget(cap_usd=0.0)
@@ -202,29 +209,52 @@ def _row_call(
     on_row: Callable[[LiveRow, RowAsrDiffReport | None, str], None] | None,
     expected_sha: dict[str, str] | None,
 ) -> Callable[[], RowAsrDiffReport | None]:
-    """One row's call for ``run_rows``. The audio is checked inside the call, just
-    before the engine reads it, so the check-to-read gap stays small. A row
-    that fails a check is reported and yields ``None``."""
+    """One row's call for ``run_rows``. A row that fails a check is reported
+    and yields ``None``.
+
+    With ``expected_sha``, the audio is copied into a private temporary
+    directory and hashed as it is copied; the engine reads that copy, so the
+    bytes it decodes are the bytes that matched the registry. The copy is
+    removed when the row is done."""
     def call() -> RowAsrDiffReport | None:
         if row.audio_path is None or not row.audio_path.is_file():
             return _skip(row, on_row, "audio not staged")
-        if expected_sha is not None:
-            want = expected_sha.get(row.card_id)
-            if want is None or file_sha256(row.audio_path) != want:
-                return _skip(row, on_row, "audio sha256 does not match the registry")
-        card_dir = ocr_dir / row.card_id
-        meta = sidecar.read_meta(card_dir) or {}
-        report = run_row(
-            card_id=row.card_id, row_key=row.row_key, engine_a=row.engine_a, engine_b=engine_b,
-            text_a=transcript_text(card_dir, meta), audio_path=row.audio_path,
-            sidecar_path=card_dir / sidecar.SIDECAR_FILE, second_engine_fn=engine,
-            audio_duration_s=row.duration_s, rate_usd_per_minute=RATE_USD_PER_MINUTE,
-            budget=budget,
-        )
-        if on_row:
-            on_row(row, report, "")
-        return report
+        if expected_sha is None:
+            return _run(row, row.audio_path, ocr_dir, engine_b, engine, budget, on_row)
+        want = expected_sha.get(row.card_id)
+        if want is None:
+            return _skip(row, on_row, _SHA_MISMATCH)
+        with tempfile.TemporaryDirectory(prefix="pursue-asr-diff-") as private:
+            try:
+                audio, got = _copy_hashed(row.audio_path, Path(private))
+            except OSError as exc:  # a failed row, not an aborted pass
+                return _skip(row, on_row, f"audio copy failed: {type(exc).__name__}")
+            if got != want:
+                return _skip(row, on_row, _SHA_MISMATCH)
+            return _run(row, audio, ocr_dir, engine_b, engine, budget, on_row)
     return call
+
+
+_SHA_MISMATCH = "audio sha256 does not match the registry"
+
+
+def _run(
+    row: LiveRow, audio: Path, ocr_dir: Path, engine_b: str, engine: SecondEngineFn,
+    budget: AsrDiffBudget,
+    on_row: Callable[[LiveRow, RowAsrDiffReport | None, str], None] | None,
+) -> RowAsrDiffReport:
+    card_dir = ocr_dir / row.card_id
+    meta = sidecar.read_meta(card_dir) or {}
+    report = run_row(
+        card_id=row.card_id, row_key=row.row_key, engine_a=row.engine_a, engine_b=engine_b,
+        text_a=transcript_text(card_dir, meta), audio_path=audio,
+        sidecar_path=card_dir / sidecar.SIDECAR_FILE, second_engine_fn=engine,
+        audio_duration_s=row.duration_s, rate_usd_per_minute=RATE_USD_PER_MINUTE,
+        budget=budget,
+    )
+    if on_row:
+        on_row(row, report, "")
+    return report
 
 
 def _skip(row: LiveRow, on_row: Callable | None, reason: str) -> None:

@@ -81,10 +81,15 @@ def test_a_successful_run_never_publishes(tmp_path: Path) -> None:
         assert not _FORBIDDEN_TOKENS & set(argv[:2]), argv
     git_verbs = {next(a for i, a in enumerate(argv[1:], 1) if argv[i - 1] != "-c" and a != "-c")
                  for argv in runner.calls if argv[0] == "git"}
-    # fetch reads the index for the freshness recheck; config only reads the
-    # checkout's url rewrites. Neither publishes anything.
+    # fetch reads the index for the freshness recheck, and update-ref then moves
+    # the local origin/main to what it fetched; config only reads the
+    # checkout's url rewrites. None of them publishes anything.
     assert git_verbs <= {"status", "symbolic-ref", "add", "commit", "rev-parse", "remote",
-                         "fetch", "config"}
+                         "fetch", "config", "update-ref"}
+    updates = [argv for argv in runner.calls if argv[0] == "git" and "update-ref" in argv]
+    assert updates and all(
+        argv[:5] == ["git", "-c", "core.hooksPath=/dev/null", "update-ref",
+                     "refs/remotes/origin/main"] and len(argv) == 6 for argv in updates)
     configs = [argv for argv in runner.calls if argv[:2] == ["git", "config"]]
     assert configs and all("--get-regexp" in argv for argv in configs)
     fetches = [argv for argv in runner.calls if argv[0] == "git" and "fetch" in argv]
