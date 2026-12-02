@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import ipaddress
 import json
 import socket
 import sys
@@ -12,8 +11,12 @@ from contextvars import ContextVar
 from pathlib import Path
 from typing import Any
 
-# libcurl's CURLOPT_RESOLVE (curl_cffi's CurlOpt.RESOLVE), inlined like the other option numbers.
+# libcurl's CURLOPT_RESOLVE and CURLOPT_PROXY (curl_cffi's CurlOpt.RESOLVE and .PROXY), inlined
+# like the other option numbers.
 CURLOPT_RESOLVE = 10203
+CURLOPT_PROXY = 10004
+
+from _address_check import NonPublicAddressError, public_addresses
 
 # Test-only seam (see _r2_local_seam): on only inside ``allow_local_for_tests()``.
 from _r2_local_seam import _ALLOW_LOCAL, allow_local_for_tests  # noqa: F401
@@ -117,28 +120,14 @@ def check_scheme(url: str) -> None:
         raise FetchLimitError(f"scheme {scheme or '(none)'!r} is refused: a fetch must start on https")
 
 
-# Ranges ``is_global`` still lets through but a fetch must not reach: NAT64 and 6to4 embed an
-# IPv4 address that the gateway then connects to, which could be an internal one.
-_TRANSLATION_NETS = (ipaddress.ip_network("64:ff9b::/96"), ipaddress.ip_network("2002::/16"))
-
-
-def _public(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
-    """Globally routable only: ``is_global`` (so CGNAT, benchmarking, documentation and the other
-    reserved ranges are out), minus the NAT64 and 6to4 translation prefixes."""
-    mapped = getattr(ip, "ipv4_mapped", None)
-    if mapped is not None:
-        ip = mapped
-    if ip.version == 6 and any(ip in net for net in _TRANSLATION_NETS):
-        return False
-    return ip.is_global
-
-
 def check_resolved(
     url: str | ParsedUrl, allowed_hosts: Collection[str] | AnyHost | None = None
 ) -> list[str]:
     """Refuse a URL whose host resolves to any address that is not globally routable.
 
-    Every address the name resolves to must be public; a host that does not resolve is refused.
+    Every address the name resolves to must pass the shared check (``_address_check``:
+    multicast, private, loopback, link-local, site-local, unspecified, reserved and the
+    IPv4-embedding prefixes are refused); a host that does not resolve is refused.
     Returns the checked addresses (de-duplicated, in answer order) for the caller to pin the
     connection to, so the request cannot resolve the name a second time to something else.
     Skipped, returning ``[]``, with ``ANY_HOST`` (the explicit no-restriction opt-out) and
@@ -147,38 +136,27 @@ def check_resolved(
     parts = _parsed(url)
     if allowed_hosts is ANY_HOST or _ALLOW_LOCAL.get():
         return []
-    host = parts.host
     try:
-        infos = socket.getaddrinfo(host, parts.port)
-    except (OSError, UnicodeError) as exc:
-        raise FetchLimitError(f"host {host!r} could not be resolved: {exc}") from exc
-    checked: list[str] = []
-    for info in infos:
-        addr = str(info[4][0]).split("%", 1)[0]
-        try:
-            ip = ipaddress.ip_address(addr)
-        except ValueError as exc:
-            raise FetchLimitError(f"host {host!r} resolved to an unreadable address") from exc
-        if not _public(ip):
-            raise FetchLimitError(f"host {host!r} resolves to a non-public address ({ip})")
-        if addr not in checked:
-            checked.append(addr)
-    if not checked:
-        raise FetchLimitError(f"host {host!r} could not be resolved")
-    return checked
+        return public_addresses(parts.host, parts.port, socket.getaddrinfo)
+    except NonPublicAddressError as exc:
+        raise FetchLimitError(str(exc)) from exc
 
 
 def pinned(kw: dict[str, Any], url: str | ParsedUrl, addresses: list[str]) -> dict[str, Any]:
     """``kw`` with curl told to connect to the addresses that passed the check.
 
     ``CURLOPT_RESOLVE`` only fixes where the name goes: TLS still validates the certificate
-    against the host name. Nothing is pinned when the address check was skipped."""
+    against the host name. ``CURLOPT_PROXY`` is set empty, which turns off any proxy, including
+    one named in the environment (``https_proxy``, ``ALL_PROXY``...): a proxy would resolve the
+    name itself and connect wherever that answer points. Nothing is pinned when the address
+    check was skipped."""
     if not addresses:
         return kw
     options = dict(kw.get("curl_options") or {})
     parts = _parsed(url)
     shown = ",".join(f"[{a}]" if ":" in a else a for a in addresses)
     options[CURLOPT_RESOLVE] = [f"{parts.host}:{parts.port}:{shown}"]
+    options[CURLOPT_PROXY] = ""
     return {**kw, "curl_options": options}
 
 
