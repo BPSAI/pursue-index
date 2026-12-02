@@ -127,7 +127,19 @@ class FakeRunner:
             done = subprocess.run(list(argv), cwd=cwd, capture_output=True, text=True,
                                   check=False, timeout=timeout)
             return CommandResult(done.returncode, done.stdout, done.stderr)
-        return self._handler(argv)(argv, cwd)
+        result = self._handler(argv)(argv, cwd)
+        if argv[0] == "git" and result.returncode == 0 and env and env.get("GIT_DIR"):
+            self._fetched(Path(env["GIT_DIR"]))
+        return result
+
+    def _fetched(self, git_dir: Path) -> None:
+        """What a real fetch leaves in its git dir: the fetched main (here, the
+        checkout's HEAD, so it exists in the checkout's object store)."""
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.repo, check=True,
+                              capture_output=True, text=True).stdout.strip()
+        ref = git_dir / "refs" / "remotes" / "origin" / "main"
+        ref.parent.mkdir(parents=True, exist_ok=True)
+        ref.write_text(f"{head}\n")
 
     def release_calls(self) -> list[list[str]]:
         return [c for c in self.calls if c[0] != "git"]
