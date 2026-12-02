@@ -136,6 +136,13 @@ on:
       - "web/scripts/build_csv_archive.mjs"
       - "web/scripts/build_csv_archive.test.mjs"
       - "web/src/pages/cite.astro"
+      # The /finds listing: its facet and listing logic, their tests, the page,
+      # the built-page check (run by step 5c via test:lib), and the npm scripts.
+      - "web/src/lib/finds-facets*.ts"
+      - "web/src/lib/finds-listing*.ts"
+      - "web/src/pages/finds/**"
+      - "web/scripts/finds-listing-built.test.mjs"
+      - "web/package.json"
       # Vaivora PR #79 round-7 P1 + round-9 P1 #1: the lockstep
       # test in web/src/lib/byte-display.test.ts imports
       # ARCHIVE_EXT_TO_CONTENT_TYPE from worker/pdf.js. Use a
