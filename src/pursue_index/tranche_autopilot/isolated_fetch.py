@@ -40,28 +40,35 @@ def fetch_main(runner: Runner, repo: Path, slug: str, base_env: Mapping[str, str
 
     Returns the fetch's result, or the result of the first step that failed.
     """
-    common = _rev_parse(runner, repo, "--git-common-dir")
+    with tempfile.TemporaryDirectory(prefix="pursue-fetch-home-") as home:
+        env = fetch_env(base_env, home)
+        return _fetch_in(runner, repo, slug, env, timeout)
+
+
+def _fetch_in(runner: Runner, repo: Path, slug: str, env: Mapping[str, str],
+              timeout: float) -> CommandResult:
+    common = _rev_parse(runner, repo, env, "--git-common-dir")
     if common is None:
         return CommandResult(1, "", "cannot locate the checkout's git dir")
     common_dir = Path(common) if Path(common).is_absolute() else repo / common
-    tips = {ORIGIN_MAIN: _sha(_rev_parse(runner, repo, "--verify", "--quiet", ORIGIN_MAIN)),
-            _SEED_HEAD: _sha(_rev_parse(runner, repo, "--verify", "--quiet", "HEAD"))}
-    with (tempfile.TemporaryDirectory(prefix="pursue-fetch-home-") as home,
-          tempfile.TemporaryDirectory(prefix="pursue-fetch-git-") as private):
+    tips = {ORIGIN_MAIN: _sha(_rev_parse(runner, repo, env, "--verify", "--quiet", ORIGIN_MAIN)),
+            _SEED_HEAD: _sha(_rev_parse(runner, repo, env, "--verify", "--quiet", "HEAD"))}
+    with tempfile.TemporaryDirectory(prefix="pursue-fetch-git-") as private:
         git_dir = Path(private)
         _write_git_dir(git_dir, tips, common_dir / "shallow")
-        env = {**fetch_env(base_env, home), "GIT_DIR": private,
-               "GIT_OBJECT_DIRECTORY": str(common_dir / "objects")}
-        fetched = runner(fetch_argv(slug), cwd=git_dir, timeout=timeout, env=env)
+        private_env = {**env, "GIT_DIR": private,
+                       "GIT_OBJECT_DIRECTORY": str(common_dir / "objects")}
+        fetched = runner(fetch_argv(slug), cwd=git_dir, timeout=timeout, env=private_env)
         if fetched.returncode != 0:
             return fetched
-        sha = _read_ref(git_dir / ORIGIN_MAIN)
+        # Through git, not the file: the ref may be packed rather than loose.
+        sha = _sha(_rev_parse(runner, git_dir, private_env, "--verify", "--quiet", ORIGIN_MAIN))
         fetch_head = git_dir / "FETCH_HEAD"
         record = fetch_head.read_bytes() if fetch_head.is_file() else None
     if sha is None:
         return CommandResult(1, "", "the fetch left no main ref")
-    moved = runner(["git", "-c", "core.hooksPath=/dev/null", "update-ref", ORIGIN_MAIN, sha],
-                   cwd=repo, timeout=_GIT_TIMEOUT)
+    moved = runner(["git", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false",
+                    "update-ref", ORIGIN_MAIN, sha], cwd=repo, timeout=_GIT_TIMEOUT, env=env)
     if moved.returncode != 0:
         return moved
     if record is not None:
@@ -69,8 +76,8 @@ def fetch_main(runner: Runner, repo: Path, slug: str, base_env: Mapping[str, str
     return fetched
 
 
-def _rev_parse(runner: Runner, repo: Path, *args: str) -> str | None:
-    result = runner(["git", "rev-parse", *args], cwd=repo, timeout=_GIT_TIMEOUT)
+def _rev_parse(runner: Runner, cwd: Path, env: Mapping[str, str], *args: str) -> str | None:
+    result = runner(["git", "rev-parse", *args], cwd=cwd, timeout=_GIT_TIMEOUT, env=env)
     out = result.stdout.strip()
     return out if result.returncode == 0 and out else None
 
@@ -92,10 +99,3 @@ def _write_git_dir(git_dir: Path, tips: Mapping[str, str | None], shallow: Path)
             path.write_text(f"{sha}\n")
     if shallow.is_file():  # a shallow checkout's boundary, so history walks stop there
         shutil.copyfile(shallow, git_dir / "shallow")
-
-
-def _read_ref(path: Path) -> str | None:
-    try:
-        return _sha(path.read_text().strip())
-    except (FileNotFoundError, NotADirectoryError):
-        return None

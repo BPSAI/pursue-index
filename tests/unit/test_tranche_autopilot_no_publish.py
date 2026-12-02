@@ -88,8 +88,9 @@ def test_a_successful_run_never_publishes(tmp_path: Path) -> None:
                          "fetch", "config", "update-ref"}
     updates = [argv for argv in runner.calls if argv[0] == "git" and "update-ref" in argv]
     assert updates and all(
-        argv[:5] == ["git", "-c", "core.hooksPath=/dev/null", "update-ref",
-                     "refs/remotes/origin/main"] and len(argv) == 6 for argv in updates)
+        argv[:7] == ["git", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false",
+                     "update-ref", "refs/remotes/origin/main"] and len(argv) == 8
+        for argv in updates)
     configs = [argv for argv in runner.calls if argv[:2] == ["git", "config"]]
     assert configs and all("--get-regexp" in argv for argv in configs)
     fetches = [argv for argv in runner.calls if argv[0] == "git" and "fetch" in argv]
