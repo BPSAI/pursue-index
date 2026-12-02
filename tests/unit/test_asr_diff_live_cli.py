@@ -169,3 +169,37 @@ def test_audio_with_no_registered_sha_never_reaches_the_engine(tmp_path, monkeyp
     heard = _engine_spy(monkeypatch)
     result = runner.invoke(app, _args(manifest, ocr, audio, "--confirm"))
     assert heard == [] and "does not match the registry" in result.output
+
+
+def test_the_engine_reads_the_bytes_that_were_hashed(tmp_path, monkeypatch) -> None:
+    """Replacing the staged file after it was hashed does not change what the
+    engine reads: the engine gets a private copy of the hashed bytes."""
+    manifest, ocr, audio = _setup(tmp_path)
+    staged = audio / "by-card" / f"{A}.mp4"
+    heard: list[tuple[Path, bytes]] = []
+
+    def engine(path: Path) -> str:
+        staged.write_bytes(b"substituted")  # the staged path changes after the check
+        heard.append((path, path.read_bytes()))
+        return "Roger, I see it. Copy that."
+
+    monkeypatch.setattr(asr_diff_live_cli, "engine_factory", lambda _device: engine)
+    result = runner.invoke(app, _args(manifest, ocr, audio, "--confirm"))
+    assert result.exit_code == 0, result.output
+    assert [data for _path, data in heard] == [b"x"]
+    (path, _data), = heard
+    assert path != staged and path.suffix == ".mp4"
+    assert not path.exists()  # the private copy is removed after the row
+
+
+def test_the_private_copy_is_readable_only_by_this_user(tmp_path, monkeypatch) -> None:
+    manifest, ocr, audio = _setup(tmp_path)
+    modes: list[int] = []
+
+    def engine(path: Path) -> str:
+        modes.append(path.parent.stat().st_mode & 0o777)
+        return "Roger, I see it. Copy that."
+
+    monkeypatch.setattr(asr_diff_live_cli, "engine_factory", lambda _device: engine)
+    runner.invoke(app, _args(manifest, ocr, audio, "--confirm"))
+    assert modes == [0o700]
