@@ -52,10 +52,10 @@ import re
 from pathlib import Path
 from typing import Any
 
-from pursue_index.finds_v2_rules import PublishedText, load_published_text, v2_warnings
 from pursue_index.finds_frontmatter import body_text as _body_text
 from pursue_index.finds_frontmatter import extract_frontmatter as _extract_frontmatter
 from pursue_index.finds_overlap import check_finds_overlap
+from pursue_index.finds_v2_rules import PublishedText, load_published_text, v2_warnings
 from pursue_index.paths import repo_root as _resolve_repo_root
 
 __all__ = ["check_finds_overlap", "validate_finds_entry"]
@@ -265,6 +265,11 @@ def main() -> int:
     entries: dict[str, str] = {p.stem: p.read_text() for p in corpus}
     # Published page text is read once for the whole run.
     published = load_published_text(_resolve_repo_root())
+    if published is None:
+        print(
+            "NOTE: published page text not found; quote, page and transcript checks skipped",
+            file=sys.stderr,
+        )
     any_failed = False
     for p in paths:
         text = p.read_text()

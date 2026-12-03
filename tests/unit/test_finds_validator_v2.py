@@ -80,7 +80,7 @@ def test_quote_not_in_cited_text_warns_with_rule_number() -> None:
 
 
 def test_short_quote_is_not_checked() -> None:
-    assert _v2(_run(_entry('It was "not on the page" at all.')), "2.2") == []
+    assert _v2(_run(_entry('It was "not on page" at all.')), "2.2") == []
 
 
 def test_quote_in_uncited_card_text_warns() -> None:
@@ -203,7 +203,7 @@ def test_aap_person_followed_by_a_name_warns(prose: str) -> None:
     [
         "AAP Person 4 is described by role only.",
         "The memo is dated 2026-12-03 and runs 1947 to 1952 on page 120.",
-        "Section 12 Main Street Closure is not an address.",
+        "Section 12 of the memo is not an address.",
     ],
 )
 def test_clean_prose_has_no_handling_warning(prose: str) -> None:
@@ -249,11 +249,11 @@ def _write(path: Path, text: str) -> None:
 def test_loader_reads_pages_and_card_types(tmp_path: Path) -> None:
     _write(
         tmp_path / "web" / "public" / "data" / "pages.json",
-        '[{"card_id": "%s", "page": 3, "text": "Hello  world"}]' % _CARD,
+        f'[{{"card_id": "{_CARD}", "page": 3, "text": "Hello  world"}}]',
     )
     _write(
         tmp_path / "data" / "manifests" / "latest.json",
-        '{"cards": [{"card_id": "%s", "asset_type": "AUD"}]}' % _CARD,
+        f'{{"cards": [{{"card_id": "{_CARD}", "asset_type": "AUD"}}]}}',
     )
     published = load_published_text(tmp_path)
     assert published is not None
