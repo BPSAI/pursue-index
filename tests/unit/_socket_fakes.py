@@ -20,9 +20,11 @@ import pytest
 class FakeSocket:
     """Enough of a socket for ``http.client`` and ``httpcore``: send, recv, makefile."""
 
-    def __init__(self, response: bytes) -> None:
+    def __init__(self, response: bytes, address: str = "") -> None:
         self._reader = io.BytesIO(response)
         self.sent = b""
+        self.address = address
+        self.closed = False
 
     def sendall(self, data: bytes) -> None:
         self.sent += bytes(data)
@@ -44,7 +46,7 @@ class FakeSocket:
         return None
 
     def close(self) -> None:
-        return None
+        self.closed = True
 
 
 @dataclass
@@ -59,6 +61,8 @@ class Network:
     sockets: list[FakeSocket] = field(default_factory=list)
     refused: set[str] = field(default_factory=set)
     timed_out: set[str] = field(default_factory=set)
+    #: Addresses whose connection succeeds but whose TLS handshake raises ``ssl.SSLError``.
+    handshake_failed: set[str] = field(default_factory=set)
     #: When set, one lookup answers with all of these addresses, in order.
     multi: list[str] = field(default_factory=list)
 
@@ -82,7 +86,8 @@ class Network:
             raise ConnectionRefusedError(f"refused {address[0]}")
         if str(address[0]) in self.timed_out:
             raise TimeoutError(f"timed out {address[0]}")
-        sock = FakeSocket(self.responses.pop(0))
+        failing = str(address[0]) in self.handshake_failed
+        sock = FakeSocket(b"" if failing else self.responses.pop(0), str(address[0]))
         self.sockets.append(sock)
         return sock
 
@@ -98,19 +103,22 @@ def install(
     multi: list[str] | None = None,
     refuse: tuple[str, ...] = (),
     timeout: tuple[str, ...] = (),
+    handshake_fail: tuple[str, ...] = (),
 ) -> Network:
     """Route lookups, connects and TLS wraps for this test through a ``Network``.
 
     ``answers`` gives the address of the 1st, 2nd... lookup; the last one repeats. ``multi``
     makes every lookup answer with all of those addresses at once. A connect to an address in
     ``refuse`` is recorded and then raises ``ConnectionRefusedError``; one in ``timeout``
-    raises ``TimeoutError``."""
+    raises ``TimeoutError``; one in ``handshake_fail`` connects, then its TLS wrap raises
+    ``ssl.SSLError``."""
     net = Network(
         list(answers),
         list(responses),
         multi=list(multi or []),
         refused=set(refuse),
         timed_out=set(timeout),
+        handshake_failed=set(handshake_fail),
     )
 
     def wrap_socket(
@@ -129,6 +137,8 @@ def install(
                 "verify_mode": ctx.verify_mode,
             }
         )
+        if getattr(sock, "address", "") in net.handshake_failed:
+            raise ssl.SSLError("handshake failure")
         return sock
 
     monkeypatch.setattr(socket, "getaddrinfo", net.getaddrinfo)
