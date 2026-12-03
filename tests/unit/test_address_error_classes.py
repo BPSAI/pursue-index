@@ -55,7 +55,9 @@ def test_a_bare_script_load_then_a_package_import_gives_one_class() -> None:
         "assert _address_check.NonPublicAddressError is address_class.NonPublicAddressError\n"
         "assert _address_check.UnresolvedHostError is address_class.UnresolvedHostError\n"
     )
-    out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=60)
+    out = subprocess.run(
+        [sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=60
+    )
     assert out.returncode == 0, out.stderr
 
 
@@ -67,5 +69,7 @@ def test_a_script_load_with_the_package_blocked_still_works() -> None:
         "import _address_check\n"
         "assert issubclass(_address_check.UnresolvedHostError, _address_check.NonPublicAddressError)\n"
     )
-    out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=60)
+    out = subprocess.run(
+        [sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=60
+    )
     assert out.returncode == 0, out.stderr

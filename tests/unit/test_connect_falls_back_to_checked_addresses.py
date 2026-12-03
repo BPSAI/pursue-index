@@ -58,7 +58,9 @@ def test_pinned_get_dials_nothing_beyond_the_checked_addresses(monkeypatch):
 
 
 def test_a_wayback_read_tries_the_second_address_when_the_first_refuses(monkeypatch):
-    net = install(monkeypatch, [], [http_response(200, b"<urlset/>")], multi=[_V6, _V4], refuse=(_V6,))
+    net = install(
+        monkeypatch, [], [http_response(200, b"<urlset/>")], multi=[_V6, _V4], refuse=(_V6,)
+    )
     assert _wayback_read() == b"<urlset/>"
     assert net.connects == [(_V6, 443), (_V4, 443)]
     assert net.lookups == [_HOST]

@@ -65,7 +65,13 @@ class Network:
         self.lookups.append(str(host))
         ips = self.multi or [self.answers[min(len(self.lookups), len(self.answers)) - 1]]
         return [
-            (socket.AF_INET6 if ":" in ip else socket.AF_INET, socket.SOCK_STREAM, 6, "", (ip, port or 0))
+            (
+                socket.AF_INET6 if ":" in ip else socket.AF_INET,
+                socket.SOCK_STREAM,
+                6,
+                "",
+                (ip, port or 0),
+            )
             for ip in ips
         ]
 
