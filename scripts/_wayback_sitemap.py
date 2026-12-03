@@ -42,6 +42,11 @@ from _wayback_read import decode_body, read_bounded
 # The root sitemap is fetched up to ROOT_FETCH_ATTEMPTS times; transient
 # network errors and zero-entry bodies are retried, waiting ROOT_RETRY_WAITS[k]
 # seconds after failed attempt k. ``_sleep`` is a hook so tests never wait.
+#
+# Worst case for the root read: each attempt may try 3 checked addresses at a 30 s connect
+# timeout (3 x 30 x 3 attempts = 270 s) plus the 120 s of waits, about 390 s on connects and
+# waits; with a read taking up to SITEMAP_READ_BUDGET_SECONDS (120 s) on each attempt, about
+# 750 s. The scheduled workflow's job timeout is 360 minutes, so that bound fits.
 ROOT_FETCH_ATTEMPTS = 3
 ROOT_RETRY_WAITS = (30, 90)
 EMPTY_REASON = "empty or not a sitemap"

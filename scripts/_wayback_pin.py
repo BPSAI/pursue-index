@@ -13,6 +13,7 @@ import contextlib
 import functools
 import http.client
 import socket
+import ssl
 import urllib.request
 
 from _address_check import MAX_ADDRESSES_TRIED
@@ -35,23 +36,32 @@ class PinnedHTTPSConnection(http.client.HTTPSConnection):
         addresses = self._pins.get(self.host.lower())
         if not addresses:
             raise SitemapRefusedError(f"no checked address for host {self.host!r}")
-        sock = self._dial(addresses)
-        with contextlib.suppress(OSError):
-            sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-        self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
+        self.sock = self._dial(addresses)
 
-    def _dial(self, addresses: list[str]) -> socket.socket:
-        """Connect to the first of the first ``MAX_ADDRESSES_TRIED`` checked ``addresses``
-        that accepts; raise the last connection error when none does."""
+    def _dial(self, addresses: list[str]) -> ssl.SSLSocket:
+        """Connect and complete the TLS handshake with the first of the first
+        ``MAX_ADDRESSES_TRIED`` checked ``addresses`` that accepts both; raise the last error
+        when none does. A failure on one address, the handshake included, moves on to the
+        next; the certificate is verified against the host name on every one. What happens
+        after the handshake is not retried here."""
         last: OSError | None = None
         for address in addresses[:MAX_ADDRESSES_TRIED]:
             try:
-                return socket.create_connection(
+                sock = socket.create_connection(
                     (address, self.port), self.timeout, self.source_address
                 )
             except OSError as exc:
                 last = exc
-        assert last is not None
+                continue
+            try:
+                with contextlib.suppress(OSError):
+                    sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+                return self._context.wrap_socket(sock, server_hostname=self.host)
+            except OSError as exc:
+                sock.close()
+                last = exc
+        if last is None:
+            raise SitemapRefusedError(f"no checked address to connect to for host {self.host!r}")
         raise last
 
 
