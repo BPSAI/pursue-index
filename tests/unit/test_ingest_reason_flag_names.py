@@ -91,6 +91,12 @@ def test_behind_option_names_the_shared_flag_when_the_own_reason_is_empty() -> N
     assert ingest_promote.behind_option(None, None) == "--behind-reason"
 
 
+def test_allow_behind_with_an_empty_shared_reason_is_still_rejected(tmp_path: Path) -> None:
+    result = _approve(tmp_path, "--allow-behind", "--reason", "")
+    assert result.exit_code != 0, result.output
+    assert "--reason must be at least 12 characters" in result.output
+
+
 def test_an_empty_own_reason_falls_back_to_the_shared_flag_by_name(tmp_path: Path) -> None:
     result = _approve(tmp_path, "--skip-audit", "--skip-audit-reason", "", "--reason", "short")
     assert result.exit_code == 2, result.output
