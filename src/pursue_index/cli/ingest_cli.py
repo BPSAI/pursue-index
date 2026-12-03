@@ -24,19 +24,17 @@ from pathlib import Path
 import typer
 
 from pursue_index import ingest as ing
+from pursue_index.cli import ingest_estimate as estimate
 from pursue_index.cli import ingest_options as opt
+from pursue_index.cli import ingest_promote as promote
 from pursue_index.cli.ingest_audit import _run_pre_approval_audit, check_tranche
 
 # Re-exports the DEFAULT_* data paths (resolved on access) for importers.
 from pursue_index.cli.ingest_defaults import __getattr__  # noqa: F401
-from pursue_index.cli.ingest_estimate import ingest_estimate_record, ingest_estimate_text
 from pursue_index.cli.ingest_from_diff import execute_from_diff
-from pursue_index.cli.ingest_promote import (
-    behind_option,
-    enforce_poll_freshness,
-    gate_resolve_and_promote,
-    split_override_reasons,
-)
+
+# Named here, and called by these names, so callers can replace them on this module.
+from pursue_index.cli.ingest_promote import enforce_poll_freshness, gate_resolve_and_promote
 from pursue_index.config import settings
 from pursue_index.ingest_run import render_next_steps, summarize_ingest_work
 from pursue_index.scrape.variants import VariantMismatchError, current_digest, variant_path
@@ -137,8 +135,8 @@ def _load_diff_and_summarize(tranche: str, diff_dir: Path, snapshots_dir: Path |
 
 def _echo_estimate(diff_payload: dict, summary: dict) -> None:
     """Print the per-page cost estimate when the tranche has OCR work."""
-    if estimate := ingest_estimate_text(diff_payload, summary):
-        typer.echo("\n" + estimate)
+    if text := estimate.ingest_estimate_text(diff_payload, summary):
+        typer.echo("\n" + text)
 
 
 def _resolve_renames(
@@ -208,19 +206,19 @@ def approve_cmd(
     and approval. Refuses approval if any sha mismatches.
     """
     check_tranche(tranche)
-    behind_why, skip_why = split_override_reasons(
+    behind_why, skip_why, behind_flag, skip_flag = promote.override_reasons(
         allow_behind, skip_audit, reason, behind_reason, skip_audit_reason)
-    enforce_poll_freshness(allow_behind, behind_why, tranche, behind_option(reason, behind_reason))
+    enforce_poll_freshness(allow_behind, behind_why, tranche, behind_flag)
     diff = _load_diff_or_exit(tranche, diff_dir, snapshots_dir, date_resolutions)
     diff_summary = diff.get("summary", {})
     auto_renames, manual_renames, enriched = _resolve_renames(diff, tranche, approve_rename)
     audit_results, audit_label = _run_pre_approval_audit(
-        enriched, diff, tranche, snapshots_dir, skip_audit, skip_why, date_resolutions)
+        enriched, diff, tranche, snapshots_dir, skip_audit, skip_why, date_resolutions, skip_flag)
     work = summarize_ingest_work(diff)
     _persist_approval(tranche, note, log, aliases, diff_summary, enriched, audit_results,
-                      ingest_estimate_record(diff, work), audit_label)
+                      estimate.ingest_estimate_record(diff, work), audit_label)
     _emit_approval_summary(tranche, auto_renames, len(manual_renames), diff_summary,
-                           ingest_estimate_text(diff, work))
+                           estimate.ingest_estimate_text(diff, work))
 
 
 def _report_or_drive(summary, diff_payload, from_diff: bool, **drive_kwargs) -> None:
@@ -271,10 +269,10 @@ def run_cmd(
     scoped stages itself; ``--dry-run`` shows the work-list without spending
     or promoting.
     """
-    behind_why, _ = split_override_reasons(allow_behind, False, reason, behind_reason, None)
+    behind_why, _ = promote.split_override_reasons(allow_behind, False, reason, behind_reason, None)
     gate_resolve_and_promote(tranche, log, snapshots_dir, diff_dir, manifest, dry_run,
                              allow_behind, behind_why, date_resolutions,
-                             behind_option(reason, behind_reason))
+                             promote.behind_option(reason, behind_reason))
     diff_payload, summary = _load_diff_and_summarize(tranche, diff_dir, snapshots_dir,
                                                      date_resolutions)
     _report_or_drive(
