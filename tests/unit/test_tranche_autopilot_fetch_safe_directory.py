@@ -1,68 +1,66 @@
-"""The fetch's ref reads in the checkout name that checkout as a safe directory.
+"""The fetch trusts no checkout it does not own, and says so plainly.
 
-The fetch's environment ignores global git config, which drops any ``safe.directory`` entry
-there; a checkout owned by another user would then fail every ref read. The reads in the
-checkout pass ``-c safe.directory=<its path>`` for that call only, never ``*``.
+The fetch's environment ignores global git config, so a ``safe.directory`` entry there does
+not apply. A checkout owned by another user is refused by git, and the fetch fails closed with
+a message that names the checkout and says it is owned by another user. No call passes a
+``safe.directory`` setting of its own.
 """
 
 from __future__ import annotations
 
 import os
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from pursue_index.tranche_autopilot.child_env import INDEX_SLUG
 from pursue_index.tranche_autopilot.isolated_fetch import fetch_main
+from pursue_index.tranche_autopilot.runner import CommandResult
 from tests.support.autopilot_fakes import FakeRunner, make_checkout, receipt
 
 _BASE = {"PATH": os.environ["PATH"], "HOME": "/nonexistent-home"}
-
-
-def _checkout_rev_parses(runner: FakeRunner) -> list[list[str]]:
-    """The ``rev-parse`` calls that run in the checkout (not in the private git dir)."""
-    return [
-        argv
-        for argv, env in zip(runner.calls, runner.envs, strict=True)
-        if "rev-parse" in argv and not (env or {}).get("GIT_DIR")
-    ]
 
 
 def _settings(argv: list[str]) -> list[str]:
     return [argv[i + 1] for i, a in enumerate(argv[:-1]) if a == "-c"]
 
 
-def test_the_checkout_ref_reads_carry_exactly_the_checkout_as_safe_directory(
-    tmp_path: Path,
-) -> None:
+class _OwnedByAnotherUser(FakeRunner):
+    """git's refusal of a checkout owned by another user, on the checkout's first read."""
+
+    def __call__(self, argv: Sequence[str], *, cwd: Path, timeout: float,
+                 env: Mapping[str, str] | None = None) -> CommandResult:
+        if "rev-parse" in argv and "--git-common-dir" in argv and not (env or {}).get("GIT_DIR"):
+            self.calls.append(list(argv))
+            self.envs.append(env)
+            return CommandResult(
+                128, "",
+                f"fatal: detected dubious ownership in repository at '{cwd}'\n"
+                "To add an exception for this directory, call:\n")
+        return super().__call__(argv, cwd=cwd, timeout=timeout, env=env)
+
+
+def test_no_call_names_a_safe_directory(tmp_path: Path) -> None:
     repo = make_checkout(tmp_path, receipt())
     runner = FakeRunner(repo)
     done = fetch_main(runner, repo, INDEX_SLUG, _BASE, 30.0)
     assert done.returncode == 0, done.stderr
-    reads = _checkout_rev_parses(runner)
-    assert len(reads) == 3, reads
-    for argv in reads:
-        assert f"safe.directory={repo}" in _settings(argv), argv
-
-
-def test_no_call_names_a_wildcard_safe_directory(tmp_path: Path) -> None:
-    repo = make_checkout(tmp_path, receipt())
-    runner = FakeRunner(repo)
-    fetch_main(runner, repo, INDEX_SLUG, _BASE, 30.0)
     for argv in runner.calls:
-        assert "safe.directory=*" not in argv, argv
-        assert "safe.directory=*" not in _settings(argv), argv
-
-
-def test_the_private_git_dir_read_does_not_get_the_checkout_as_safe_directory(
-    tmp_path: Path,
-) -> None:
-    repo = make_checkout(tmp_path, receipt())
-    runner = FakeRunner(repo)
-    fetch_main(runner, repo, INDEX_SLUG, _BASE, 30.0)
-    private = [
-        argv
-        for argv, env in zip(runner.calls, runner.envs, strict=True)
-        if "rev-parse" in argv and (env or {}).get("GIT_DIR")
-    ]
-    assert private
-    for argv in private:
         assert not any(s.startswith("safe.directory") for s in _settings(argv)), argv
+
+
+def test_a_checkout_owned_by_another_user_fails_with_a_plain_message(tmp_path: Path) -> None:
+    repo = make_checkout(tmp_path, receipt())
+    runner = _OwnedByAnotherUser(repo)
+    done = fetch_main(runner, repo, INDEX_SLUG, _BASE, 30.0)
+    assert done.returncode != 0
+    assert "owned by another user" in done.stderr
+    assert str(repo) in done.stderr
+    assert not any("fetch" in argv for argv in runner.calls), "no fetch after the refusal"
+
+
+def test_any_other_unreadable_checkout_keeps_its_existing_message(tmp_path: Path) -> None:
+    repo = tmp_path / "not-a-checkout"
+    repo.mkdir()
+    done = fetch_main(FakeRunner(repo), repo, INDEX_SLUG, _BASE, 30.0)
+    assert done.returncode != 0
+    assert "owned by another user" not in done.stderr
