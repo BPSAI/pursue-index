@@ -7,6 +7,7 @@ faked (``tests/unit/_socket_fakes``); no real network or DNS.
 
 from __future__ import annotations
 
+import http.client
 import sys
 import urllib.request
 from pathlib import Path
@@ -85,6 +86,58 @@ def test_a_wayback_redirect_target_also_falls_back(monkeypatch):
     )
     assert _wayback_read() == b"<urlset/>"
     assert net.connects == [(_V6, 443), (_V4, 443), (_V6, 443), (_V4, 443)]
+
+
+_SIX = [f"93.184.216.{n}" for n in range(40, 46)]
+
+
+def test_pinned_get_tries_at_most_three_addresses(monkeypatch):
+    net = install(monkeypatch, [], [], multi=_SIX, refuse=tuple(_SIX))
+    with pytest.raises(httpx.ConnectError):
+        pinned_get(_URL)
+    assert net.connects == [(a, 443) for a in _SIX[:3]]
+    assert net.lookups == [_HOST]
+
+
+def test_a_wayback_read_tries_at_most_three_addresses(monkeypatch):
+    net = install(monkeypatch, [], [], multi=_SIX, refuse=tuple(_SIX))
+    with pytest.raises(OSError):
+        _wayback_read()
+    assert net.connects == [(a, 443) for a in _SIX[:3]]
+    assert net.lookups == [_HOST]
+
+
+def test_pinned_get_falls_back_when_the_first_connect_times_out(monkeypatch):
+    net = install(monkeypatch, [], [http_response(200, b"ok")], multi=[_V6, _V4], timeout=(_V6,))
+    assert pinned_get(_URL).content == b"ok"
+    assert net.connects == [(_V6, 443), (_V4, 443)]
+
+
+def test_a_wayback_read_falls_back_when_the_first_connect_times_out(monkeypatch):
+    net = install(
+        monkeypatch, [], [http_response(200, b"<urlset/>")], multi=[_V6, _V4], timeout=(_V6,)
+    )
+    assert _wayback_read() == b"<urlset/>"
+    assert net.connects == [(_V6, 443), (_V4, 443)]
+
+
+_NOT_HTTP = b"this is not an http response\r\n\r\n"
+
+
+def test_pinned_get_does_not_fall_back_on_a_protocol_error(monkeypatch):
+    net = install(monkeypatch, [], [_NOT_HTTP, http_response(200, b"ok")], multi=[_V6, _V4])
+    with pytest.raises(httpx.ProtocolError):
+        pinned_get(_URL)
+    assert net.connects == [(_V6, 443)]
+
+
+def test_a_wayback_read_does_not_fall_back_on_a_protocol_error(monkeypatch):
+    net = install(
+        monkeypatch, [], [_NOT_HTTP, http_response(200, b"<urlset/>")], multi=[_V6, _V4]
+    )
+    with pytest.raises(http.client.HTTPException):
+        _wayback_read()
+    assert net.connects == [(_V6, 443)]
 
 
 def test_a_bare_ipv6_checked_address_keeps_the_name_for_host_and_sni(monkeypatch):

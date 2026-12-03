@@ -58,6 +58,7 @@ class Network:
     tls: list[dict] = field(default_factory=list)
     sockets: list[FakeSocket] = field(default_factory=list)
     refused: set[str] = field(default_factory=set)
+    timed_out: set[str] = field(default_factory=set)
     #: When set, one lookup answers with all of these addresses, in order.
     multi: list[str] = field(default_factory=list)
 
@@ -79,6 +80,8 @@ class Network:
         self.connects.append((str(address[0]), int(address[1])))
         if str(address[0]) in self.refused:
             raise ConnectionRefusedError(f"refused {address[0]}")
+        if str(address[0]) in self.timed_out:
+            raise TimeoutError(f"timed out {address[0]}")
         sock = FakeSocket(self.responses.pop(0))
         self.sockets.append(sock)
         return sock
@@ -94,13 +97,21 @@ def install(
     *,
     multi: list[str] | None = None,
     refuse: tuple[str, ...] = (),
+    timeout: tuple[str, ...] = (),
 ) -> Network:
     """Route lookups, connects and TLS wraps for this test through a ``Network``.
 
     ``answers`` gives the address of the 1st, 2nd... lookup; the last one repeats. ``multi``
     makes every lookup answer with all of those addresses at once. A connect to an address in
-    ``refuse`` is recorded and then raises ``ConnectionRefusedError``."""
-    net = Network(list(answers), list(responses), multi=list(multi or []), refused=set(refuse))
+    ``refuse`` is recorded and then raises ``ConnectionRefusedError``; one in ``timeout``
+    raises ``TimeoutError``."""
+    net = Network(
+        list(answers),
+        list(responses),
+        multi=list(multi or []),
+        refused=set(refuse),
+        timed_out=set(timeout),
+    )
 
     def wrap_socket(
         ctx,

@@ -61,6 +61,25 @@ def test_a_bare_script_load_then_a_package_import_gives_one_class() -> None:
     assert out.returncode == 0, out.stderr
 
 
+def test_a_failed_load_leaves_no_module_entry(monkeypatch, tmp_path) -> None:
+    name = "pursue_index.address_class"
+    monkeypatch.delitem(sys.modules, name, raising=False)
+    monkeypatch.setattr(_address_check, "__file__", str(tmp_path / "scripts" / "_address_check.py"))
+    leaf = tmp_path / "src" / "pursue_index"
+    leaf.mkdir(parents=True)
+    (leaf / "address_class.py").write_text("raise RuntimeError('load fails')\n")
+    with pytest.raises(RuntimeError, match="load fails"):
+        _address_check._load()
+    assert name not in sys.modules
+
+
+def test_a_load_does_not_remove_an_entry_that_was_already_there(monkeypatch) -> None:
+    sentinel = object()
+    monkeypatch.setitem(sys.modules, "pursue_index.address_class", sentinel)
+    assert _address_check._load() is sentinel
+    assert sys.modules["pursue_index.address_class"] is sentinel
+
+
 def test_a_script_load_with_the_package_blocked_still_works() -> None:
     code = (
         "import sys\n"
