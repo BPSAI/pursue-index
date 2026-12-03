@@ -1,8 +1,8 @@
 """One HTTP GET that connects to the address its own check accepted.
 
 The host name is resolved once and every answer checked (``address_class``). The request
-is then sent to the first checked address, so a second lookup at connect time cannot point
-it elsewhere. The name still travels with it: it is the ``Host`` header, and the TLS server
+is then sent to the checked addresses in order (the next one when a connection fails), so a
+second lookup at connect time cannot point it elsewhere. The name still travels with it: it is the ``Host`` header, and the TLS server
 name (``sni_hostname``) the certificate is verified against, with verification left on.
 
 Proxies named in the environment are not used: a proxy would resolve the name itself.
@@ -29,21 +29,34 @@ def pinned_get(
     timeout: float = 30.0,
     resolve: Resolver | None = None,
 ) -> httpx.Response:
-    """GET ``url`` without following redirects, dialing the first checked address.
+    """GET ``url`` without following redirects, dialing the checked addresses in order.
 
     Raises ``NonPublicAddressError`` (``UnresolvedHostError`` when the name does not
     resolve) before any connection when an answer is not public. ``resolve`` is passed to
-    ``public_addresses``."""
+    ``public_addresses``. When a connection to an address fails, the next checked address is
+    tried; the last connection error is raised once every address has failed."""
     target = httpx.URL(url)
     port = target.port or (443 if target.scheme == "https" else 80)
-    address = public_addresses(target.host, port, resolve)[0]
+    addresses = public_addresses(target.host, port, resolve)
     sent = {**(headers or {}), "Host": target.netloc.decode("ascii")}
     with httpx.Client(trust_env=False, timeout=timeout, follow_redirects=False) as client:
-        return client.get(
-            target.copy_with(host=address),
-            headers=sent,
-            extensions={"sni_hostname": target.host},
-        )
+        for address in addresses[:-1]:
+            try:
+                return _get_at(client, target, address, sent)
+            except (httpx.ConnectError, httpx.ConnectTimeout):
+                continue
+        return _get_at(client, target, addresses[-1], sent)
+
+
+def _get_at(
+    client: httpx.Client, target: httpx.URL, address: str, headers: Mapping[str, str]
+) -> httpx.Response:
+    """One GET of ``target`` sent to ``address``, the name kept as TLS server name."""
+    return client.get(
+        target.copy_with(host=address),
+        headers=headers,
+        extensions={"sni_hostname": target.host},
+    )
 
 
 def listing_get(url: str) -> httpx.Response:
