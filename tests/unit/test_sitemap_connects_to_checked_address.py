@@ -82,6 +82,7 @@ def test_a_followed_redirect_dials_the_address_its_own_request_checked(monkeypat
     got = fetcher.fetch(old)
     assert got.url == new
     assert net.connects == [(_PUBLIC, 443), ("93.184.216.36", 443)]
+    assert len(net.lookups) == 3
     assert [t["server_hostname"] for t in net.tls] == ["www.theblackvault.com"] * 2
 
 
