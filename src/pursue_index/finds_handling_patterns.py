@@ -33,7 +33,11 @@ _HANDLING_PATTERNS = (
 
 
 def handling_warnings(text: str) -> list[str]:
-    """One `v2 4.3` warning per line and pattern kind found."""
+    """One `v2 4.3` warning per line and pattern kind found.
+
+    Reports only: published records are kept as the source has them; this
+    check never drives redaction.
+    """
     warnings: list[str] = []
     for number, line in enumerate(text.splitlines(), 1):
         for label, pattern in _HANDLING_PATTERNS:

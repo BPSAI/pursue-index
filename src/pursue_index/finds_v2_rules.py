@@ -23,7 +23,7 @@ from __future__ import annotations
 import html
 import json
 import re
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -57,6 +57,8 @@ def load_published_text(root: Path) -> PublishedText | None:
         rows = read_asset_json(root / "web" / "public" / "data" / "pages.json")
         pages: dict[str, dict[int, str]] = {}
         for row in rows:
+            if not isinstance(row["text"], str):
+                continue
             pages.setdefault(row["card_id"], {}).setdefault(int(row["page"]), row["text"])
     except (OSError, ValueError, KeyError, TypeError):
         return None
@@ -248,9 +250,20 @@ def _transcript_status_warnings(text: str, published: PublishedText) -> list[str
 def v2_warnings(text: str, published: PublishedText | None = None) -> list[str]:
     """Every warning the checks above raise for one entry's text."""
     warnings: list[str] = []
+    checks: list[Callable[[], list[str]]] = []
     if published is not None:
-        warnings += _prose_quote_warnings(text, published)
-        warnings += _image_page_warnings(text, published)
-        warnings += _transcript_status_warnings(text, published)
-    warnings += handling_warnings(text)
+        pub = published
+        checks += [
+            lambda: _prose_quote_warnings(text, pub),
+            lambda: _image_page_warnings(text, pub),
+            lambda: _transcript_status_warnings(text, pub),
+        ]
+    checks.append(lambda: handling_warnings(text))
+    for check in checks:
+        # A check that raises is skipped with one warning; it never changes
+        # the result's ok, errors or the exit code.
+        try:
+            warnings += check()
+        except Exception as exc:
+            warnings.append(f"v2: check skipped ({type(exc).__name__})")
     return warnings
