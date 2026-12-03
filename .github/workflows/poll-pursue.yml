@@ -106,6 +106,8 @@ jobs:
       # (already there, or pushed now). The snapshot + promote jobs gate on it.
       poll_branch: ${{ steps.branch.outputs.name }}
       branch_ready: ${{ steps.branch.outputs.exists == 'true' || steps.sha_commit.outcome == 'success' }}
+      # Read only by the last job, new-bytes-notice.
+      new_bytes: ${{ steps.new_bytes.outputs.triples }}
     steps:
       # actions/checkout v6.0.2 — pinned to SHA per SEC-001.
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -436,8 +438,27 @@ jobs:
         # PDF and IMG only: large VID/AUD fetches stay out of the 30-minute tick.
         # The daily HEAD pass and the weekly full hash cover them. Missing R2
         # credentials warn and skip here (exit 0); only the weekly fails closed.
-        run: python scripts/r2_archive_assets.py --asset-types PDF,IMG
+        run: python scripts/r2_archive_assets.py --asset-types PDF,IMG --drift-out "$RUNNER_TEMP/new-bytes.txt"
         continue-on-error: true
+
+      - name: Expose changed published bytes
+        # One "<card_id> <previous sha> <new sha>" line per published card whose
+        # bytes changed in this run, for the last job (new-bytes-notice). Only
+        # well-formed lines are kept; no step of this job reads the output.
+        id: new_bytes
+        if: steps.r2_archive.outcome != 'skipped'
+        continue-on-error: true
+        run: |
+          f="$RUNNER_TEMP/new-bytes.txt"
+          [ -f "$f" ] || exit 0
+          lines=$(grep -xE '^[0-9a-f]{16} [0-9a-f]{64} [0-9a-f]{64}$' "$f" || true)
+          [ -n "$lines" ] || exit 0
+          delim="NEW_BYTES_$(openssl rand -hex 16)"
+          {
+            echo "triples<<${delim}"
+            printf '%s\n' "$lines"
+            echo "${delim}"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Commit registry updates (when archive ran)
         # The registry is append-only. Commit any new rows the archive
@@ -1002,3 +1023,37 @@ jobs:
           if [ -n "$issue" ]; then
             gh issue comment "$issue" --body "Promote PR for ${short_sha}: ${url} (needs-operator; merging it records this sha on main)."
           fi
+
+  # ==================================================================
+  # new-bytes-notice: the LAST job, and nothing depends on it.
+  #
+  # When this run's archive found published cards whose bytes differ from
+  # their previous registry row, it prints one line per card (card id, the
+  # previous sha and the new sha) and exits 1, so the run's failure email
+  # carries the notice within the same poll tick. It runs after the commit,
+  # the tranche-detected issue and the promote PR, and changes none of them.
+  #
+  # A change is recorded as a resave-content-verified row in
+  # data/byte-change-dispositions.jsonl or an /altered verdict for the exact
+  # pair; either one also covers it in the daily and weekly drift gate.
+  #
+  # Credentials: none. No checkout, no gh, no git.
+  # ==================================================================
+  new-bytes-notice:
+    name: NOTICE - published bytes changed, operator review (not a pipeline failure)
+    needs: [poll, snapshot, promote]
+    if: always() && needs.poll.outputs.new_bytes != ''
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: NOTICE - published bytes changed (not a pipeline failure)
+        env:
+          NEW_BYTES: ${{ needs.poll.outputs.new_bytes }}
+        run: |
+          echo "NOTICE: published bytes changed and need operator review. This is not a pipeline failure: the commit, issue and PR of this run are unaffected."
+          printf '%s\n' "$NEW_BYTES" \
+            | { grep -xE '^[0-9a-f]{16} [0-9a-f]{64} [0-9a-f]{64}$' || true; } \
+            | while read -r card prev new; do
+                echo "NOTICE published bytes changed: card ${card} previous ${prev} new ${new}"
+              done
+          exit 1
