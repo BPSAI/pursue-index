@@ -46,10 +46,10 @@ class OriginGuardRedirectHandler(urllib.request.HTTPRedirectHandler):
     """Refuse a redirect whose target leaves ``origin``, or whose host resolves to a
     non-public address, before requesting it.
 
-    The target's first checked address is recorded in ``pins`` (host name to address), which
-    the pinned HTTPS handler dials for the redirected request."""
+    The target's checked addresses are recorded in ``pins`` (host name to addresses, in answer
+    order), which the pinned HTTPS handler dials for the redirected request."""
 
-    def __init__(self, origin: str, pins: dict[str, str] | None = None) -> None:
+    def __init__(self, origin: str, pins: dict[str, list[str]] | None = None) -> None:
         self.origin = origin
         self.pins = {} if pins is None else pins
 
@@ -57,7 +57,7 @@ class OriginGuardRedirectHandler(urllib.request.HTTPRedirectHandler):
         target = urllib.parse.urljoin(req.full_url, newurl)
         if not _same_origin(target, self.origin):
             raise OffOriginRedirectError(target)
-        self.pins[_host_of(target)] = require_public_host(target)[0]
+        self.pins[_host_of(target)] = require_public_host(target)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 

@@ -8,9 +8,9 @@ All three connect to an address this check accepted, so a second lookup cannot
 point the connection elsewhere, and TLS is still verified against the host name.
 The asset fetcher pins curl to the checked addresses (``CURLOPT_RESOLVE``). The
 sitemap getter (``pinned_get``, used for the first request and the redirect hop)
-sends each request to the first checked address with the name as ``Host`` and
-TLS server name. The Wayback reads, redirects included, dial the first checked
-address through a pinned HTTPS connection (``scripts/_wayback_pin.py``).
+sends each request to the checked addresses in order, with the name as ``Host`` and
+TLS server name. The Wayback reads, redirects included, dial the checked
+addresses in order through a pinned HTTPS connection (``scripts/_wayback_pin.py``).
 
 This module imports nothing outside the standard library, so a script can load
 it by file path (``importlib.util.spec_from_file_location``) without running
@@ -26,6 +26,7 @@ from collections.abc import Callable
 from typing import Any
 
 __all__ = [
+    "MAX_ADDRESSES_TRIED",
     "NonPublicAddressError",
     "Resolver",
     "UnresolvedHostError",
@@ -35,6 +36,10 @@ __all__ = [
 ]
 
 Address = ipaddress.IPv4Address | ipaddress.IPv6Address
+
+#: Most checked addresses one connect tries, in answer order. One IPv6 + one IPv4 + one spare
+#: covers dual-stack fallback, and bounds a worst case to about 90 s per call.
+MAX_ADDRESSES_TRIED = 3
 
 # Ranges ``is_global`` still lets through but a fetch must not reach: NAT64 and 6to4 embed an
 # IPv4 address that the gateway then connects to, which could be an internal one; ``::/96``

@@ -11,7 +11,9 @@ import importlib.util
 import sys
 from pathlib import Path
 
-_NAME = "_pursue_address_class"
+#: The package's own module name. The path load is registered under it, so a later
+#: ``import pursue_index.address_class`` finds this module and the exception classes are one.
+_NAME = "pursue_index.address_class"
 
 
 def _load():
@@ -21,11 +23,16 @@ def _load():
     spec = importlib.util.spec_from_file_location(_NAME, path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[_NAME] = module
-    spec.loader.exec_module(module)
+    try:
+        spec.loader.exec_module(module)
+    except BaseException:
+        sys.modules.pop(_NAME, None)
+        raise
     return module
 
 
 _leaf = _load()
+MAX_ADDRESSES_TRIED = _leaf.MAX_ADDRESSES_TRIED
 NonPublicAddressError = _leaf.NonPublicAddressError
 UnresolvedHostError = _leaf.UnresolvedHostError
 is_public_address = _leaf.is_public_address
