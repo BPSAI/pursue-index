@@ -148,8 +148,8 @@ def pinned(kw: dict[str, Any], url: str | ParsedUrl, addresses: list[str]) -> di
     ``CURLOPT_RESOLVE`` only fixes where the name goes: TLS still validates the certificate
     against the host name. ``CURLOPT_PROXY`` is set empty, which turns off any proxy, including
     one named in the environment (``https_proxy``, ``ALL_PROXY``...): a proxy would resolve the
-    name itself and connect wherever that answer points. Nothing is pinned when the address
-    check was skipped."""
+    name itself and connect wherever that answer points. The fetch therefore ignores proxy
+    environment variables on purpose. Nothing is pinned when the address check was skipped."""
     if not addresses:
         return kw
     options = dict(kw.get("curl_options") or {})

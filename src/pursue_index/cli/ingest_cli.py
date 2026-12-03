@@ -32,6 +32,7 @@ from pursue_index.cli.ingest_defaults import __getattr__  # noqa: F401
 from pursue_index.cli.ingest_estimate import ingest_estimate_record, ingest_estimate_text
 from pursue_index.cli.ingest_from_diff import execute_from_diff
 from pursue_index.cli.ingest_promote import (
+    behind_option,
     enforce_poll_freshness,
     gate_resolve_and_promote,
     split_override_reasons,
@@ -209,7 +210,7 @@ def approve_cmd(
     check_tranche(tranche)
     behind_why, skip_why = split_override_reasons(
         allow_behind, skip_audit, reason, behind_reason, skip_audit_reason)
-    enforce_poll_freshness(allow_behind, behind_why, tranche)
+    enforce_poll_freshness(allow_behind, behind_why, tranche, behind_option(reason, behind_reason))
     diff = _load_diff_or_exit(tranche, diff_dir, snapshots_dir, date_resolutions)
     diff_summary = diff.get("summary", {})
     auto_renames, manual_renames, enriched = _resolve_renames(diff, tranche, approve_rename)
@@ -272,7 +273,8 @@ def run_cmd(
     """
     behind_why, _ = split_override_reasons(allow_behind, False, reason, behind_reason, None)
     gate_resolve_and_promote(tranche, log, snapshots_dir, diff_dir, manifest, dry_run,
-                             allow_behind, behind_why, date_resolutions)
+                             allow_behind, behind_why, date_resolutions,
+                             behind_option(reason, behind_reason))
     diff_payload, summary = _load_diff_and_summarize(tranche, diff_dir, snapshots_dir,
                                                      date_resolutions)
     _report_or_drive(

@@ -467,18 +467,17 @@ def _no_credentials(args) -> int:
     return staleness_outcome(args)
 
 
-def _selection(manifest, args) -> tuple[list[Any], list[Any]]:
-    """``(in_scope, selected)``: the cards of the chosen asset types, and those of them
-    with an upstream URL, cut to ``--limit``."""
+def _selection(manifest, args) -> tuple[list[Any], list[Any], list[Any]]:
+    """``(in_scope, eligible, selected)``: the cards of the chosen asset types, those of them
+    with an upstream URL, and those cut to ``--limit``."""
     in_scope = [c for c in manifest.cards if c.asset_type in args.asset_types]
     eligible = [c for c in in_scope if c.asset_url]
-    return in_scope, eligible[: args.limit] if args.limit else eligible
+    return in_scope, eligible, eligible[: args.limit] if args.limit else eligible
 
 
 def _select_cards(manifest, args, state: RunState) -> list[Any]:
     """The cards this run covers; records why a ``--full-hash`` run is not a complete one."""
-    in_scope, selected = _selection(manifest, args)
-    eligible = [c for c in in_scope if c.asset_url]
+    in_scope, eligible, selected = _selection(manifest, args)
     state.no_upstream_url = len(in_scope) - len(eligible)
     if set(args.asset_types) != set(ASSET_TYPES):
         state.partial_reason = f"--asset-types {','.join(args.asset_types)} is a subset"
@@ -549,7 +548,7 @@ def main(argv: list[str] | None = None) -> int:
     if client is None and not args.dry_run:
         # The skip must not hide an unlisted host: name each one and fail the run.
         # Only the cards this run would have processed count; others' hosts neither block nor allow.
-        selected = _selection(manifest, args)[1]
+        selected = _selection(manifest, args)[2]
         unlisted = [c for c in selected if unlisted_card_hosts(c, approved, args.approved_hosts)]
         return max(_no_credentials(args), 1 if unlisted else 0)
 
