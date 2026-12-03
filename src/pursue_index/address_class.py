@@ -26,6 +26,7 @@ from collections.abc import Callable
 from typing import Any
 
 __all__ = [
+    "MAX_ADDRESSES_TRIED",
     "NonPublicAddressError",
     "Resolver",
     "UnresolvedHostError",
@@ -35,6 +36,10 @@ __all__ = [
 ]
 
 Address = ipaddress.IPv4Address | ipaddress.IPv6Address
+
+#: Most checked addresses one connect tries, in answer order. One IPv6 + one IPv4 + one spare
+#: covers dual-stack fallback, and bounds a worst case to about 90 s per call.
+MAX_ADDRESSES_TRIED = 3
 
 # Ranges ``is_global`` still lets through but a fetch must not reach: NAT64 and 6to4 embed an
 # IPv4 address that the gateway then connects to, which could be an internal one; ``::/96``

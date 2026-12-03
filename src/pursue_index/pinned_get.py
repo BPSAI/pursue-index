@@ -14,7 +14,12 @@ from collections.abc import Mapping
 
 import httpx
 
-from pursue_index.address_class import NonPublicAddressError, Resolver, public_addresses
+from pursue_index.address_class import (
+    MAX_ADDRESSES_TRIED,
+    NonPublicAddressError,
+    Resolver,
+    public_addresses,
+)
 from pursue_index.sitemap_fetch import SitemapFetchError
 
 __all__ = ["LISTING_USER_AGENT", "listing_get", "pinned_get"]
@@ -34,10 +39,11 @@ def pinned_get(
     Raises ``NonPublicAddressError`` (``UnresolvedHostError`` when the name does not
     resolve) before any connection when an answer is not public. ``resolve`` is passed to
     ``public_addresses``. When a connection to an address fails, the next checked address is
-    tried; the last connection error is raised once every address has failed."""
+    tried, up to ``MAX_ADDRESSES_TRIED``; the last connection error is raised once those have
+    failed, with no fresh lookup."""
     target = httpx.URL(url)
     port = target.port or (443 if target.scheme == "https" else 80)
-    addresses = public_addresses(target.host, port, resolve)
+    addresses = public_addresses(target.host, port, resolve)[:MAX_ADDRESSES_TRIED]
     sent = {**(headers or {}), "Host": target.netloc.decode("ascii")}
     with httpx.Client(trust_env=False, timeout=timeout, follow_redirects=False) as client:
         for address in addresses[:-1]:

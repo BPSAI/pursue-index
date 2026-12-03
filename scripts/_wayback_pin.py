@@ -15,6 +15,7 @@ import http.client
 import socket
 import urllib.request
 
+from _address_check import MAX_ADDRESSES_TRIED
 from _wayback_origin import (
     OriginGuardRedirectHandler,
     SitemapRefusedError,
@@ -40,10 +41,10 @@ class PinnedHTTPSConnection(http.client.HTTPSConnection):
         self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
 
     def _dial(self, addresses: list[str]) -> socket.socket:
-        """Connect to the first of the checked ``addresses`` that accepts; raise the last
-        connection error when none does."""
+        """Connect to the first of the first ``MAX_ADDRESSES_TRIED`` checked ``addresses``
+        that accepts; raise the last connection error when none does."""
         last: OSError | None = None
-        for address in addresses:
+        for address in addresses[:MAX_ADDRESSES_TRIED]:
             try:
                 return socket.create_connection(
                     (address, self.port), self.timeout, self.source_address

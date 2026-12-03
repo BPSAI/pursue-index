@@ -23,11 +23,16 @@ def _load():
     spec = importlib.util.spec_from_file_location(_NAME, path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[_NAME] = module
-    spec.loader.exec_module(module)
+    try:
+        spec.loader.exec_module(module)
+    except BaseException:
+        sys.modules.pop(_NAME, None)
+        raise
     return module
 
 
 _leaf = _load()
+MAX_ADDRESSES_TRIED = _leaf.MAX_ADDRESSES_TRIED
 NonPublicAddressError = _leaf.NonPublicAddressError
 UnresolvedHostError = _leaf.UnresolvedHostError
 is_public_address = _leaf.is_public_address

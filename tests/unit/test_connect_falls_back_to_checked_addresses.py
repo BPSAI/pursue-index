@@ -132,9 +132,7 @@ def test_pinned_get_does_not_fall_back_on_a_protocol_error(monkeypatch):
 
 
 def test_a_wayback_read_does_not_fall_back_on_a_protocol_error(monkeypatch):
-    net = install(
-        monkeypatch, [], [_NOT_HTTP, http_response(200, b"<urlset/>")], multi=[_V6, _V4]
-    )
+    net = install(monkeypatch, [], [_NOT_HTTP, http_response(200, b"<urlset/>")], multi=[_V6, _V4])
     with pytest.raises(http.client.HTTPException):
         _wayback_read()
     assert net.connects == [(_V6, 443)]
