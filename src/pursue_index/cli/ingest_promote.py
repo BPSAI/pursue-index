@@ -39,8 +39,12 @@ def split_override_reasons(
     """
     if allow_behind and skip_audit:
         if shared is not None:
-            typer.echo("--reason is ambiguous with both --allow-behind and --skip-audit; "
-                       "pass --behind-reason and --skip-audit-reason", err=True)
+            if behind_reason and skip_audit_reason:
+                typer.echo("--reason cannot be combined with --behind-reason and "
+                           "--skip-audit-reason; remove --reason", err=True)
+            else:
+                typer.echo("--reason is ambiguous with both --allow-behind and --skip-audit; "
+                           "pass --behind-reason and --skip-audit-reason", err=True)
             raise typer.Exit(2)
         for flag, option, value in (("--allow-behind", "--behind-reason", behind_reason),
                                     ("--skip-audit", "--skip-audit-reason", skip_audit_reason)):
@@ -55,7 +59,25 @@ def split_override_reasons(
 
 def behind_option(shared: str | None, behind_reason: str | None) -> str:
     """The flag the ``--allow-behind`` reason came from, for error messages."""
-    return "--reason" if shared is not None and behind_reason is None else "--behind-reason"
+    return "--reason" if shared is not None and not behind_reason else "--behind-reason"
+
+
+def skip_audit_option(shared: str | None, skip_audit_reason: str | None) -> str:
+    """The flag the ``--skip-audit`` reason came from, for error messages."""
+    return "--reason" if shared is not None and not skip_audit_reason else "--skip-audit-reason"
+
+
+def override_reasons(
+    allow_behind: bool, skip_audit: bool, shared: str | None,
+    behind_reason: str | None, skip_audit_reason: str | None,
+) -> tuple[str | None, str | None, str, str]:
+    """``(behind reason, skip-audit reason, behind flag, skip-audit flag)`` for ``approve``:
+    the reason recorded for each override (``split_override_reasons``) and the flag each came
+    from, for error messages."""
+    behind_why, skip_why = split_override_reasons(
+        allow_behind, skip_audit, shared, behind_reason, skip_audit_reason)
+    return (behind_why, skip_why, behind_option(shared, behind_reason),
+            skip_audit_option(shared, skip_audit_reason))
 
 
 def enforce_poll_freshness(

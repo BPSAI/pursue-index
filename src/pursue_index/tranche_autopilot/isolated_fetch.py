@@ -47,8 +47,14 @@ def fetch_main(runner: Runner, repo: Path, slug: str, base_env: Mapping[str, str
 
 def _fetch_in(runner: Runner, repo: Path, slug: str, env: Mapping[str, str],
               timeout: float) -> CommandResult:
-    common = _rev_parse(runner, repo, env, "--git-common-dir")
-    if common is None:
+    located = runner(["git", "rev-parse", "--git-common-dir"], cwd=repo, timeout=_GIT_TIMEOUT,
+                     env=env)
+    common = located.stdout.strip() if located.returncode == 0 else ""
+    if not common:
+        if "dubious ownership" in located.stderr:
+            # Fail closed: the fetch trusts no checkout it does not own.
+            return CommandResult(1, "", f"the checkout at {repo} is owned by another user; "
+                                        "the fetch does not trust it. Run as the checkout's owner.")
         return CommandResult(1, "", "cannot locate the checkout's git dir")
     common_dir = Path(common) if Path(common).is_absolute() else repo / common
     tips = {ORIGIN_MAIN: _sha(_rev_parse(runner, repo, env, "--verify", "--quiet", ORIGIN_MAIN)),
