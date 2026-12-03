@@ -11,7 +11,9 @@ import importlib.util
 import sys
 from pathlib import Path
 
-_NAME = "_pursue_address_class"
+#: The package's own module name. The path load is registered under it, so a later
+#: ``import pursue_index.address_class`` finds this module and the exception classes are one.
+_NAME = "pursue_index.address_class"
 
 
 def _load():
