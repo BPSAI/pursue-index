@@ -23,8 +23,7 @@ import tempfile
 from pathlib import Path
 
 import pytest
-
-yaml = pytest.importorskip("yaml")
+import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW_REL = ".github/workflows/poll-pursue.yml"
@@ -126,12 +125,34 @@ def _output_value(text: str, name: str) -> str:
     return match.group(2) if match else ""
 
 
+DELIMITER_RE = re.compile(r"NEW_BYTES_[0-9a-f]{32}")
+
+
+def _delimiter(text: str, name: str) -> str:
+    match = re.search(rf"^{name}<<(\S+)$", text, re.M)
+    return match.group(1) if match else ""
+
+
 def test_the_exposing_step_keeps_only_well_formed_lines(jobs):
     good = f"{CID} {OLD} {NEW}"
     done, written = _expose(jobs, f"{good}\n::error::x {OLD} {NEW}\nnot hex\n{CID} {OLD}\n")
     assert done.returncode == 0, done.stderr
     assert _output_value(written, "triples") == f"{good}\n"
     assert "::error::" not in done.stdout + done.stderr + written
+    assert DELIMITER_RE.fullmatch(_delimiter(written, "triples")), written
+
+
+@pytest.mark.parametrize("delimiter", ["EOF", "NEW_BYTES_", "NEW_BYTES_" + "a" * 31,
+                                       "NEW_BYTES_" + "a" * 33, "NEW_BYTES_" + "A" * 32,
+                                       "NEW_BYTES_" + "g" * 32])
+def test_the_delimiter_check_rejects_a_fixed_or_malformed_delimiter(delimiter):
+    written = f"triples<<{delimiter}\nline\n{delimiter}\n"
+    assert not DELIMITER_RE.fullmatch(_delimiter(written, "triples"))
+
+
+def test_the_delimiter_check_accepts_a_random_delimiter():
+    written = "triples<<NEW_BYTES_" + "0123456789abcdef" * 2 + "\nline\n"
+    assert DELIMITER_RE.fullmatch(_delimiter(written, "triples"))
 
 
 @pytest.mark.parametrize("content", [None, "", "junk only\n"])
@@ -166,6 +187,25 @@ def test_the_notice_job_has_no_checkout_tools_or_write_permissions(jobs):
         assert "uses" not in step
         assert not re.search(r"\b(gh|git)\b", step.get("run", ""))
         assert not any("TOKEN" in k for k in step.get("env", {}))
+
+
+_INTERPOLATION = "${{"
+
+
+def test_the_notice_job_run_bodies_hold_no_expression_interpolation(jobs):
+    for step in _notice(jobs)["steps"]:
+        assert _INTERPOLATION not in step["run"], step["run"]
+        assert "NEW_BYTES" in step.get("env", {}), "values come through env"
+
+
+@pytest.mark.parametrize("run", [
+    'echo "${{ needs.poll.outputs.new_bytes }}"',
+    "printf '%s' ${{needs.poll.outputs.new_bytes}}",
+])
+def test_the_interpolation_check_catches_an_expression_in_a_run_body(run):
+    broken = {"steps": [{"run": run, "env": {"NEW_BYTES": "x"}}]}
+    with pytest.raises(AssertionError):
+        test_the_notice_job_run_bodies_hold_no_expression_interpolation({NOTICE_JOB: broken})
 
 
 def test_the_notice_job_name_says_notice_not_a_pipeline_failure(jobs):
