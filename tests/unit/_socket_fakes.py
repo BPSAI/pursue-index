@@ -1,0 +1,114 @@
+"""Socket and TLS fakes for tests that check where an outbound fetch connects.
+
+``install`` replaces ``socket.getaddrinfo``, ``socket.create_connection`` and
+``ssl.SSLContext.wrap_socket`` for one test: name lookups answer from a script, each
+connection records the address it was asked to dial and plays back one canned HTTP
+response, and each TLS wrap records the server name and the context's verification
+settings. Nothing here opens a real socket or asks a real resolver.
+"""
+
+from __future__ import annotations
+
+import io
+import socket
+import ssl
+from dataclasses import dataclass, field
+
+import pytest
+
+
+class FakeSocket:
+    """Enough of a socket for ``http.client`` and ``httpcore``: send, recv, makefile."""
+
+    def __init__(self, response: bytes) -> None:
+        self._reader = io.BytesIO(response)
+        self.sent = b""
+
+    def sendall(self, data: bytes) -> None:
+        self.sent += bytes(data)
+
+    def send(self, data: bytes) -> int:
+        self.sent += bytes(data)
+        return len(data)
+
+    def recv(self, n: int) -> bytes:
+        return self._reader.read(n)
+
+    def makefile(self, mode: str = "rb", *args, **kwargs):
+        return self._reader
+
+    def settimeout(self, timeout) -> None:
+        return None
+
+    def setsockopt(self, *args) -> None:
+        return None
+
+    def close(self) -> None:
+        return None
+
+
+@dataclass
+class Network:
+    """What the fakes saw: lookups, dialed addresses, TLS wraps and the bytes sent."""
+
+    answers: list[str]
+    responses: list[bytes]
+    lookups: list[str] = field(default_factory=list)
+    connects: list[tuple[str, int]] = field(default_factory=list)
+    tls: list[dict] = field(default_factory=list)
+    sockets: list[FakeSocket] = field(default_factory=list)
+
+    def getaddrinfo(self, host, port=None, *args, **kwargs):
+        self.lookups.append(str(host))
+        ip = self.answers[min(len(self.lookups), len(self.answers)) - 1]
+        family = socket.AF_INET6 if ":" in ip else socket.AF_INET
+        return [(family, socket.SOCK_STREAM, 6, "", (ip, port or 0))]
+
+    def create_connection(self, address, *args, **kwargs):
+        self.connects.append((str(address[0]), int(address[1])))
+        sock = FakeSocket(self.responses.pop(0))
+        self.sockets.append(sock)
+        return sock
+
+    def sent(self) -> bytes:
+        return b"".join(s.sent for s in self.sockets)
+
+
+def install(monkeypatch: pytest.MonkeyPatch, answers: list[str], responses: list[bytes]) -> Network:
+    """Route lookups, connects and TLS wraps for this test through a ``Network``.
+
+    ``answers`` gives the address of the 1st, 2nd... lookup; the last one repeats."""
+    net = Network(list(answers), list(responses))
+
+    def wrap_socket(
+        ctx,
+        sock,
+        server_side=False,
+        do_handshake_on_connect=True,
+        suppress_ragged_eofs=True,
+        server_hostname=None,
+        session=None,
+    ):
+        net.tls.append(
+            {
+                "server_hostname": server_hostname,
+                "check_hostname": ctx.check_hostname,
+                "verify_mode": ctx.verify_mode,
+            }
+        )
+        return sock
+
+    monkeypatch.setattr(socket, "getaddrinfo", net.getaddrinfo)
+    monkeypatch.setattr(socket, "create_connection", net.create_connection)
+    monkeypatch.setattr(ssl.SSLContext, "wrap_socket", wrap_socket)
+    return net
+
+
+def http_response(
+    status: int = 200, body: bytes = b"<urlset/>", headers: dict[str, str] | None = None
+) -> bytes:
+    """One HTTP/1.1 response that closes its connection."""
+    reason = {200: "OK", 301: "Moved Permanently", 302: "Found"}.get(status, "Status")
+    lines = [f"HTTP/1.1 {status} {reason}", f"Content-Length: {len(body)}", "Connection: close"]
+    lines += [f"{k}: {v}" for k, v in (headers or {}).items()]
+    return ("\r\n".join(lines) + "\r\n\r\n").encode("ascii") + body

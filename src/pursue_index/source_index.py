@@ -41,11 +41,10 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-import httpx
-
 from pursue_index.era_dates import parse_year
 from pursue_index.era_models import era_for_year
 from pursue_index.paths import repo_root as _resolve_repo_root
+from pursue_index.pinned_get import listing_get as _default_get
 from pursue_index.provenance import DateBasis, require_web_url
 from pursue_index.redirect_hop import fetch_counts
 from pursue_index.sitemap_fetch import (
@@ -349,20 +348,6 @@ def build_output(catalogue: Catalogue, robots_url: str) -> dict[str, Any]:
         "era_counts": dict(Counter(e.era for e in catalogue.entries)),
         "entries": [e.to_dict() for e in catalogue.entries],
     }
-
-
-def _default_get(url: str) -> httpx.Response:
-    """Live HTTP GET for a listing — one request, courteous UA, no retries.
-
-    ``follow_redirects=False`` is load-bearing: a 3xx is surfaced so the
-    fetcher can apply the pinned-host and listing rules to its target.
-    """
-    return httpx.get(
-        url,
-        timeout=30.0,
-        follow_redirects=False,
-        headers={"User-Agent": "pursue-index-source-catalogue/1.0 (provenance Phase A; index only)"},
-    )
 
 
 def main() -> int:

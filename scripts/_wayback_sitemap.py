@@ -34,9 +34,9 @@ from _wayback_origin import (
     _origin_of,
     _same_origin,
     check_retry_constants,
-    require_public_host,
 )
 from _wayback_pages import all_pages_off_origin_error, drop_off_origin_pages
+from _wayback_pin import pinned_opener
 from _wayback_read import decode_body, read_bounded
 
 # The root sitemap is fetched up to ROOT_FETCH_ATTEMPTS times; transient
@@ -67,11 +67,12 @@ _sleep = time.sleep
 
 def _open(req: urllib.request.Request, timeout: float = 30):
     """Open ``req``, refusing a host that resolves to a non-public address and any redirect off
-    the request's own origin."""
-    require_public_host(req.full_url)
-    origin = _origin_of(req.full_url) or ""
-    opener = urllib.request.build_opener(OriginGuardRedirectHandler(origin))
-    return opener.open(req, timeout=timeout)
+    the request's own origin.
+
+    Each connection, the redirected ones included, dials the first address its host's check
+    returned, and TLS is verified against the host name (``_wayback_pin``)."""
+    guard = OriginGuardRedirectHandler(_origin_of(req.full_url) or "")
+    return pinned_opener(req.full_url, guard).open(req, timeout=timeout)
 
 
 def _read_sitemap_text(sitemap_arg: str) -> str:
