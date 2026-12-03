@@ -23,11 +23,13 @@ def _load():
     spec = importlib.util.spec_from_file_location(_NAME, path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[_NAME] = module
+    loaded = False
     try:
         spec.loader.exec_module(module)
-    except BaseException:
-        sys.modules.pop(_NAME, None)
-        raise
+        loaded = True
+    finally:
+        if not loaded:
+            sys.modules.pop(_NAME, None)
     return module
 
 
