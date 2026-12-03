@@ -261,6 +261,18 @@ def test_loader_reads_pages_and_card_types(tmp_path: Path) -> None:
     assert published.card_types[_CARD] == "AUD"
 
 
+def test_loader_skips_a_row_whose_text_is_not_a_string(tmp_path: Path) -> None:
+    _write(
+        tmp_path / "web" / "public" / "data" / "pages.json",
+        f'[{{"card_id": "{_CARD}", "page": 1, "text": 42}},'
+        f' {{"card_id": "{_CARD}", "page": 2, "text": null}},'
+        f' {{"card_id": "{_CARD}", "page": 3, "text": "Kept text"}}]',
+    )
+    published = load_published_text(tmp_path)
+    assert published is not None
+    assert published.pages[_CARD] == {3: "Kept text"}
+
+
 def test_loader_returns_none_when_data_is_absent(tmp_path: Path) -> None:
     assert load_published_text(tmp_path) is None
 
@@ -308,6 +320,49 @@ def test_cli_reads_published_text_once_per_run(
     monkeypatch.setattr(sys, "argv", ["finds_validator", *paths])
     finds_validator.main()
     assert len(calls) == 1
+
+
+def _multi_rule_file(tmp_path: Path) -> Path:
+    cites = (
+        _CITES
+        + f'<Cite card="{_CARD}" page={{2}} q="hangar" />\n'
+        + f'<Cite card="{_AUDIO}" page={{1}} q="roger" />\n'
+    )
+    path = tmp_path / "multi-entry.mdx"
+    path.write_text(_entry('He wrote "an invented sentence that is nowhere in the cards".', cites))
+    return path
+
+
+def test_cli_rules_2_2_2_3_and_3_1_warn_together_and_exit_zero(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(finds_validator, "load_published_text", lambda root: _PUBLISHED)
+    monkeypatch.setattr(sys, "argv", ["finds_validator", str(_multi_rule_file(tmp_path))])
+    code = finds_validator.main()
+    out = capsys.readouterr().out
+    assert "WARN: v2 2.2" in out
+    assert "WARN: v2 2.3" in out
+    assert "WARN: v2 3.1" in out
+    assert "PASS" in out
+    assert code == 0
+
+
+def test_cli_a_raising_check_is_skipped_with_one_warning_and_exit_zero(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def boom(text: str, published: PublishedText) -> list[str]:
+        raise RuntimeError("check bug")
+
+    monkeypatch.setattr("pursue_index.finds_v2_rules._image_page_warnings", boom)
+    monkeypatch.setattr(finds_validator, "load_published_text", lambda root: _PUBLISHED)
+    monkeypatch.setattr(sys, "argv", ["finds_validator", str(_multi_rule_file(tmp_path))])
+    code = finds_validator.main()
+    captured = capsys.readouterr()
+    assert code == 0
+    assert captured.out.count("WARN: v2: check skipped (RuntimeError)") == 1
+    assert "Traceback" not in captured.out + captured.err
+    assert "WARN: v2 2.2" in captured.out
+    assert "WARN: v2 3.1" in captured.out
 
 
 def test_cli_module_run_exits_zero_on_a_bad_sample(tmp_path: Path) -> None:
