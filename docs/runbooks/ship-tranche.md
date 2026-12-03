@@ -248,17 +248,37 @@ $ARGUMENTS
     (Native CF Workers Builds fire on merge; do NOT use `git push origin main`.)
     After merge, auto-fires close-tranche, registry-root, post-deploy-verify, indexnow.
     Then purge/confirm the live card count (edge cache may lag).
-14. **Finds + tag:** fan out finds reviewers over the new cards. Before any entry is
-    drafted, check every candidate against every existing `/finds` entry and against the
-    cross-tranche tables of earlier digests, and record "new entry" or "supplements `<slug>`"
-    for each candidate (the coverage audit pattern: a card- and event-level overlap table with
-    one decision per pair). The finds overlap gate (`finds_validator`, R7C.37) enforces it at
-    build time: two entries sharing a card need a cross-link or a declared `supplements:`.
-    Then publish quote-verified, cross-linked `/finds` (astro build re-validates every `<Cite>`) and
-    `git tag vX.Y.Z && gh release create vX.Y.Z --latest` (both — a tag alone is not the release).
-    Then, with the release commit checked out, `make release-intermediates TAG=vX.Y.Z`
-    attaches the archive packed in step 12 and its `SHA256SUMS`; it refuses unless the
-    stamp at `HEAD` pins that archive. Paste the sha256 line it prints into the release notes.
+14. **Finds + tag:** the identification pass, then drafting, checks and publication. The pass
+    runs on the merged `main` commit right after step 13, not earlier: quotes must verify
+    against the page data the deployed site builds from, and the merged commit is a stable pin.
+    - **14a. Identification pass (automated).** Run the identification pass (see the private
+      operations runbook) pinned to the merged commit. It checks the reassembled page data against
+      its recorded hash, builds the per-release coverage table (cited by a find, named in a digest,
+      or neither), assigns every new card to an event in the carried-forward event index and flags
+      unassigned cards, runs the cross-release text-overlap and duplicate-card-id checks, and lists
+      the existing finds and digest candidates the new cards touch.
+    - **14b. Rank and decide (automated).** Rank the new candidates into tiers A, B and C. Before
+      any entry is drafted, check every candidate against every existing `/finds` entry and against
+      the cross-tranche tables of earlier digests, and record "new entry" or "supplements `<slug>`"
+      for each candidate (the coverage audit pattern: a card- and event-level overlap table with
+      one decision per pair). The finds overlap gate (`finds_validator`, R7C.37) enforces it at
+      build time: two entries sharing a card need a cross-link or a declared `supplements:`.
+    - **14c. Auto-draft (automated).** Draft tier A and B candidates and every enrichment to the
+      written finds standard. Tier C candidates are banked, not drafted, unless asked.
+    - **14d. Validate (automated).** Every draft passes the finds validator, and the private
+      drafting checks. A draft that fails any check is left out of the PR and is listed in the
+      report with the failure.
+    - **14e. Draft PR and review packet (automated).** Open one draft PR per tranche, labelled
+      `editorial-review-required`. The review packet goes in the private report, not in the PR.
+    - **14f. Publish (human).** Publishing is a human step: a reviewer reads the packet and merges
+      the finds PR, or declines entries with a reason. Merging is never automated. Only quote-verified,
+      cross-linked `/finds` are published (astro build re-validates every `<Cite>`).
+
+    After the finds PR is merged: `git tag vX.Y.Z && gh release create vX.Y.Z --latest` (both — a tag
+    alone is not the release). Then, with the release commit checked out,
+    `make release-intermediates TAG=vX.Y.Z` attaches the archive packed in step 12 and its
+    `SHA256SUMS`; it refuses unless the stamp at `HEAD` pins that archive. Paste the sha256 line
+    it prints into the release notes.
 15. **Record:** update the private operations checkout's session record + write the finds digest (see the private ops runbook).
 
 ## Metadata-only tranches (autopilot)
@@ -266,7 +286,8 @@ $ARGUMENTS
 A tranche whose receipt shows nothing but edits to allowlisted metadata fields
 (dates, description, title and other display text, agency, location, pairing
 and accessibility text) on cards that already exist needs no OCR, no A/V
-fetch and no spend. For such a tranche, steps 3-12 may run unattended:
+fetch and no spend. Step 14 runs in delta mode for such a tranche: it only reports field edits
+on cards that existing finds cite, and drafts nothing. For such a tranche, steps 3-12 may run unattended:
 
 ```
 pursue tranche autopilot --tranche "$SHA" --result <path outside the checkout>.json
