@@ -47,14 +47,12 @@ def fetch_main(runner: Runner, repo: Path, slug: str, base_env: Mapping[str, str
 
 def _fetch_in(runner: Runner, repo: Path, slug: str, env: Mapping[str, str],
               timeout: float) -> CommandResult:
-    common = _rev_parse(runner, repo, env, "--git-common-dir", safe_directory=repo)
+    common = _rev_parse(runner, repo, env, "--git-common-dir")
     if common is None:
         return CommandResult(1, "", "cannot locate the checkout's git dir")
     common_dir = Path(common) if Path(common).is_absolute() else repo / common
-    tips = {ORIGIN_MAIN: _sha(_rev_parse(runner, repo, env, "--verify", "--quiet", ORIGIN_MAIN,
-                                         safe_directory=repo)),
-            _SEED_HEAD: _sha(_rev_parse(runner, repo, env, "--verify", "--quiet", "HEAD",
-                                        safe_directory=repo))}
+    tips = {ORIGIN_MAIN: _sha(_rev_parse(runner, repo, env, "--verify", "--quiet", ORIGIN_MAIN)),
+            _SEED_HEAD: _sha(_rev_parse(runner, repo, env, "--verify", "--quiet", "HEAD"))}
     with tempfile.TemporaryDirectory(prefix="pursue-fetch-git-") as private:
         git_dir = Path(private)
         _write_git_dir(git_dir, tips, common_dir / "shallow")
@@ -78,13 +76,8 @@ def _fetch_in(runner: Runner, repo: Path, slug: str, env: Mapping[str, str],
     return fetched
 
 
-def _rev_parse(runner: Runner, cwd: Path, env: Mapping[str, str], *args: str,
-               safe_directory: Path | None = None) -> str | None:
-    """One ``git rev-parse``. The fetch's environment ignores global git config, which drops
-    any ``safe.directory`` entry there, so a read in the checkout names that one path for this
-    call (``safe_directory``): the checkout only, never ``*``."""
-    trust = ["-c", f"safe.directory={safe_directory}"] if safe_directory is not None else []
-    result = runner(["git", *trust, "rev-parse", *args], cwd=cwd, timeout=_GIT_TIMEOUT, env=env)
+def _rev_parse(runner: Runner, cwd: Path, env: Mapping[str, str], *args: str) -> str | None:
+    result = runner(["git", "rev-parse", *args], cwd=cwd, timeout=_GIT_TIMEOUT, env=env)
     out = result.stdout.strip()
     return out if result.returncode == 0 and out else None
 
