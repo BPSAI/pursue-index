@@ -55,6 +55,7 @@ from typing import Any
 from pursue_index.finds_frontmatter import body_text as _body_text
 from pursue_index.finds_frontmatter import extract_frontmatter as _extract_frontmatter
 from pursue_index.finds_overlap import check_finds_overlap
+from pursue_index.finds_v2_rules import PublishedText, load_published_text, v2_warnings
 from pursue_index.paths import repo_root as _resolve_repo_root
 
 __all__ = ["check_finds_overlap", "validate_finds_entry"]
@@ -167,11 +168,14 @@ def _has_methodology_block(body: str) -> bool:
     return bool(_METHODOLOGY_HEADING_PATTERN.search(body))
 
 
-def validate_finds_entry(text: str) -> dict[str, Any]:
+def validate_finds_entry(text: str, *, published: PublishedText | None = None) -> dict[str, Any]:
     """Validate a single `.mdx` finds entry against the structural AC.
 
     Returns a dict with ``ok``, ``errors``, ``warnings``, ``stats``.
-    See module docstring for field semantics.
+    See module docstring for field semantics. ``published`` carries the
+    page text and card types the quote, page and transcript checks read;
+    without it only the text-pattern check runs. Those checks only ever
+    add to ``warnings``.
     """
     errors: list[str] = []
     warnings: list[str] = []
@@ -212,6 +216,8 @@ def validate_finds_entry(text: str) -> dict[str, Any]:
             f"word count {words} is above the soft maximum {_WORD_COUNT_SOFT_MAX}; "
             "consider splitting into multiple entries"
         )
+
+    warnings.extend(v2_warnings(text, published))
 
     return {
         "ok": not errors,
@@ -257,11 +263,18 @@ def main() -> int:
     # alone is still checked against every existing one; a given path
     # replaces the corpus copy of the same slug.
     entries: dict[str, str] = {p.stem: p.read_text() for p in corpus}
+    # Published page text is read once for the whole run.
+    published = load_published_text(_resolve_repo_root())
+    if published is None:
+        print(
+            "NOTE: published page text not found; quote, page and transcript checks skipped",
+            file=sys.stderr,
+        )
     any_failed = False
     for p in paths:
         text = p.read_text()
         entries[p.stem] = text
-        result = validate_finds_entry(text)
+        result = validate_finds_entry(text, published=published)
         print(_format_report(p, result))
         if not result["ok"]:
             any_failed = True
