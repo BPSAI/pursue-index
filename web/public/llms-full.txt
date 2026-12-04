@@ -8291,7 +8291,7 @@ We are not claiming Project Sign found extraterrestrial craft, and neither did i
 
 - URL: https://pursueindex.com/finds/puerto-rico-radar-1964
 - Published: 2026-10-27
-- Cards: 7b2fec96cf493ed7, 64b4b5770a796616
+- Cards: 7b2fec96cf493ed7, 64b4b5770a796616, 8dfcf1050947c6d3
 
 Between 16 and 24 November 1964 the Atlantic Fleet Weapons Range near Puerto Rico reported a fast, high-flying unidentified object. On 19 November the destroyer USS Gyatt tracked a contact at more than 3,800 knots while working with a Navy Crusader, and the pilot described a delta-shaped object about the size of a jet fighter. Two CIA documents from February 1965, a TOP SECRET memo filed in the BYEMAN/OXCART control channel and a SECRET set of briefing notes, record the exchange. The program office that flew the A-12 asked the CIA's scientific intelligence office to analyze the radar film, said it believed it had talked the Navy out of calling the object a YF-12A, and received the answer that there was no ultra-high-speed object but probably an unidentified delta-wing fighter. This entry reads the two documents and keeps their disagreements visible.
 
@@ -8344,6 +8344,14 @@ The released title says 1965, which is the date of the memos. The events are in 
 
 The CIA's own history of overhead reconnaissance, released earlier in the archive, says that U-2 and OXCART flights accounted for a large share of UFO reports in these years, which is the context for why the OXCART office was in the loop at all. For a different CIA file about how one high-grade report was handled, see [the 1955 Russell sighting](/finds/cia-russell-ussr-sighting-1955). For Navy aircrews describing performance they could not explain, decades later, see [the Navy range debriefs of 2019 to 2020](/finds/navy-range-fouler-debriefs-2019-2020).
 
+## What later releases added
+
+The "large share" mentioned above has a number in the CIA history itself. **CIA-UAP-003** (`8dfcf1050947c6d3`), a release 3 card, says that the Air Force's Blue Book investigators "regularly called on the Agency's Project Staff in Washington to check reported UFO sightings against U-2 flight logs" [cite: card 8dfcf1050947c6d3 p.86 "regularly called on the Agency's Project Staff in Washington to check reported UFO sightings against U-2 flight logs"], and then states:
+
+> "U-2 and later OXCART flights accounted for more than one-half of all UFO reports during the late 1950s and most of the 1960s." [cite: card 8dfcf1050947c6d3 p.86 "U-2 and later OXCART flights accounted for more than one-half of all UFO reports during the late 1950s and most of the 1960s."]
+
+The page's footnote attributes the statement to information supplied to the history's author, not to a count of cases, so we report it as the history's statement. It is the general context for the Puerto Rico papers: an office that flew high-altitude aircraft was routinely asked whether a sighting was one of its own.
+
 ## What we're not claiming
 
 We are not claiming the object was anything exotic, and the CIA's own analyst concluded it was not. What the documents show is narrower: a Navy destroyer and a Navy pilot reported something fast, the radar film was handed to CIA analysts, and the office that flew the A-12 told its own side that it did not think the object was its aircraft. Whether the object was a delta-wing fighter, a Cuban or Soviet reconnaissance flight, or a radar artifact, the documents do not settle. The 3,800-knot figure is the Navy's report as relayed, not something this entry verifies. Every quotation above is verbatim from the released OCR, pinned to its card and page. The selection and framing are ours.
@@ -8352,7 +8360,7 @@ We are not claiming the object was anything exotic, and the CIA's own analyst co
 
 - URL: https://pursueindex.com/finds/air-force-ufo-reports-1949-1957-readers-guide
 - Published: 2026-10-24
-- Cards: cb5426fe2a0b512d, 338995394c698b33, 3d74932e77e7868e, e5c4575f838f0175, 2570557981d64cc7, fc95f65e81965edf, f52425adaa32c4f2, d3cb04b8e4d55dc1, 81fe3a1b9cd4bf42, 6f5beb626837fa74, 55f5f0db04de21f2, 1af7a333fa99bdd9, a3a9754af3184c3b, b63bea0452d1d4b3
+- Cards: cb5426fe2a0b512d, 338995394c698b33, 3d74932e77e7868e, e5c4575f838f0175, 2570557981d64cc7, fc95f65e81965edf, f52425adaa32c4f2, d3cb04b8e4d55dc1, 81fe3a1b9cd4bf42, 6f5beb626837fa74, 55f5f0db04de21f2, 1af7a333fa99bdd9, a3a9754af3184c3b, b63bea0452d1d4b3, f2ddd70dd412e9a6
 
 DOW-UAP-D155 to D164, D177 to D179, and D181 are short field reports: nine Air Intelligence Information Reports on AF Form 112, two letter-format reports under AFR 200-2, two teletypes, and a private letter to Kenneth Arnold that ended up in an Air Force file. This guide reads them as a set. The header code (A-1, B-2, C-3, D-4, 'None') rates the source and the information, not the object: the one A-1 report is a radar return the division put down to anomalous propagation, jamming or birds. The outcomes run from a Guam interceptor case left conditionally unexplained, through radar-only returns and border-watch lights, to a planet and a meteor. Several titles and dates in the release do not match the documents, and the four Catalina Island files labeled 'Unresolved' carry evaluations of insufficient data, none, Jupiter and a probable meteor.
 
@@ -8442,6 +8450,14 @@ Canada closes on "Cause unknown." [cite: card e5c4575f838f0175 p.4 "Intelligence
 **1953 (D178).** An airman in San Pedro watched a purplish-white light over Catalina move northwest for ten minutes. The record card concludes "Astronomical (JUPITER)" [cite: card a3a9754af3184c3b p.1 "Astronomical (JUPITER)"] and notes "Movement of object does not coincide with winds aloft." [cite: card a3a9754af3184c3b p.1 "Movement of object does not coincide with winds aloft."] The teletype ends "ASTRONOMERS OBSERVATION MAY ACCOUNT FOR THE APPERANCE OF THE SUBJECT" [sic] [cite: card a3a9754af3184c3b p.5 "ASTRONOMERS OBSERVATION MAY ACCOUNT FOR THE APPERANCE OF THE SUBJECT"].
 
 **1955 (D177).** A very bright orange light fell straight down near Avalon for two seconds. The teletype, sent "IN ACCORD WITH AFR 200-2 PAR 7D" [cite: card b63bea0452d1d4b3 p.3 "IN ACCORD WITH AFR 200-2 PAR 7D"] for a visual sighting, concludes "FLIGHT PATH AND LENGTH OF TIME IN SIGHT, SUGGEST UFOB WAS PROBABLY A METEOR." [cite: card b63bea0452d1d4b3 p.4 "FLIGHT PATH AND LENGTH OF TIME IN SIGHT, SUGGEST UFOB WAS PROBABLY A METEOR."] The record card says "Probable meteor." [cite: card b63bea0452d1d4b3 p.1 "Probable meteor."] A second index card marks it "Possibly astronomical" [cite: card b63bea0452d1d4b3 p.2 "Possibly astronomical, but due to the"] and not worth further investigation.
+
+## What later releases added
+
+The 1955 Avalon record (D177) was released a second time. Release 8 card **DOW-UAP-D209** (`f2ddd70dd412e9a6`) is a four-page copy of the same record: the same Project 10073 record card, the same index card, and the same teletype sent under AFR 200-2. Its record card gives the same date, place and course, and the same comment, "Probable meteor." [cite: card f2ddd70dd412e9a6 p.1 "Probable meteor."], and its teletype ends with the same conclusion, "FLIGHT PATH AND LENGTH OF TIME IN SIGHT, SUGGEST UFOB WAS" [cite: card f2ddd70dd412e9a6 p.4 "FLIGHT PATH AND LENGTH OF TIME IN SIGHT, SUGGEST UFOB WAS"] probably a meteor. This is one record under two card ids, not a second sighting, and a reader should not count it twice.
+
+The two copies differ only in how the OCR reads them. One is a location code on the teletype, which reads "BAKER DOG 3920 AVALON, CATALINA ISLE" in D177 [cite: card b63bea0452d1d4b3 p.3 "BAKER DOG 3920 AVALON, CATALINA ISLE"] and "BAKER BOX 3920 AVALON, CATALINA ISLE" in D209 [cite: card f2ddd70dd412e9a6 p.3 "BAKER BOX 3920 AVALON, CATALINA ISLE"]. A digit in a witness telephone number on the same page also reads differently between the two. We do not choose between the readings, and they show why this guide asks readers to cite the page they are looking at. Whether D209's title and its place in Release 8 differ from D177's is a question for the labels, not the pages.
+
+Release 8 also holds a run of further Project 10073 California cards. Two of them, one from 1965 and one from 1966, fall after this guide's 1957 end date, so we have not folded them in.
 
 ## Where this sits in the archive
 
@@ -9368,7 +9384,7 @@ A code-assistant agent tightened the two channel-separated transcripts, re-integ
 
 - URL: https://pursueindex.com/finds/mercury-fireflies
 - Published: 2026-07-11
-- Cards: 6b12c3ddc6a96008, 35e0a7cff95a3e93, 1bc28d0e03b79e35, ef779c3f0f7ba4d3
+- Cards: 6b12c3ddc6a96008, 35e0a7cff95a3e93, 1bc28d0e03b79e35, ef779c3f0f7ba4d3, e6d06ce60662cdcf
 
 Four NASA audio cards — 6b12c3ddc6a96008 (Carpenter, Aurora 7, May 1962), 35e0a7cff95a3e93 (Schirra, Sigma 7, October 1962), and 1bc28d0e03b79e35 / ef779c3f0f7ba4d3 (Cooper, Faith 7, May 1963) — preserve the Mercury 'fireflies' across the last three orbital Mercury flights. The phenomenon was first reported by John Glenn on Friendship 7 in February 1962: a cloud of glowing particles outside the capsule at orbital sunrise. These excerpts capture the resolution. Carpenter watches particles that 'look exactly like snowflakes'; Schirra sees 'little white objects that seem to come from the capsule itself'; Cooper reports 'John's fireflies' drifting away and, decisively, 'each time I fire a pitch-down thruster, I get a shower of these little fireflies.' The tapes record trained observers converging on the correct explanation — frost and debris shed by the spacecraft — that later became the textbook account.
 
@@ -9431,6 +9447,12 @@ On the same tape, then, are two lights: the "fireflies," initially unexplained a
 ## Why surface these
 
 The Mercury fireflies are a **resolved** phenomenon — the standard account, that they were ice and frost particles shed from the capsule and lit by the sun, is exactly what these four astronauts are describing as they watch. That is precisely why the cards are worth surfacing. Included in a government UAP release, they could read as four astronauts reporting an unexplained luminous swarm. Heard in sequence, they are the opposite: a mystery being *closed*, on the record, by the observers themselves — Carpenter's "snowflakes," Schirra's "from the capsule itself," Cooper's thruster-triggered "shower." The archive keeps them for the same reason it keeps the [Apollo 11 debriefing](/finds/apollo-11-debriefing)'s sun-glint "laser" and the [Apollo 17 debriefing](/finds/apollo-17)'s three identified phenomena: they show trained observers handling the unexplained well. They are the Mercury-era companion to the Apollo light-flash cluster — the [Apollo 12](/finds/apollo-12-light-flashes) and [Apollo 14](/finds/apollo-14-light-flashes) crews reasoning their way to "internal, not external," a decade of astronauts reasoning carefully about lights they could not immediately place.
+
+## What later releases added
+
+The same word turns up again in the next program. A Release 3 card, `e6d06ce60662cdcf` (**NASA-UAP-D017**), is the Gemini 4 flight crew debriefing transcript, Part II (the June 1965 flight, with a classification-change stamp of 1973). In a typed transcript of the crew talking to debriefers, one of the two crew members, answering a question about other celestial observations, says: "The fire flies that we had around the spacecraft con-" [cite: card e6d06ce60662cdcf p.211 "flies that we had around the spacecraft con-"] tinually. He adds that you could see them "in the daylight occa-" sionally [cite: card e6d06ce60662cdcf p.211 "You could see them in the daylight occa-"] but not at night, and that the best place to see them was at sunrise and sundown, against a black background.
+
+This is a typed page, not one of the audio transcripts above, and it is the crew's recollection in a debriefing rather than a live air-to-ground call. It shows that the name from the Mercury flights was still in use among astronauts three years later, and that the pattern described (best seen near sunrise and sunset) matches the earlier flights. It does not by itself say what the particles were on Gemini 4, and we do not extend the Mercury explanation to it.
 
 ## A note on method and its limits
 
@@ -9717,7 +9739,7 @@ its page on card `8c22358135a85824` for verification.
 
 - URL: https://pursueindex.com/finds/cia-russell-ussr-sighting-1955
 - Published: 2026-07-10
-- Cards: 2b98fd7cde9b31bc, e277f0b4d0fa62b9
+- Cards: 2b98fd7cde9b31bc, e277f0b4d0fa62b9, ed585fe68e3c4e7e, 38ee227f22a33772
 
 In October 1955, Senator Richard Russell and three traveling companions watched glowing objects rise from the ground beside their train in Soviet Azerbaijan. The CIA debriefed all four witnesses. Two cards in this release hold the resulting TOP SECRET memoranda, both signed by Herbert Scoville, Jr., Assistant Director for Scientific Intelligence: CIA-UAP-D020 (`2b98fd7cde9b31bc`), the four-witness debrief, and CIA-UAP-D021 (`e277f0b4d0fa62b9`), the earlier single-witness analysis. Together they show the intelligence community weighing a spectacular first-hand account by a sitting senator — and deciding the evidence was 'not sufficiently firm.' The analysis reaches for two terrestrial anchors: the 1953 Robertson Panel, invoked by name, and a real USAF-backed flying-disc program, Avro's 'Project Y.'
 
@@ -9818,6 +9840,18 @@ aerial phenomena — a thread this archive picks up again eighteen years later i
 [CIA-UAP-D001 (USSR, 1973)](/finds/cia-uap-d001-ussr-1973-iir). Across two decades the
 posture is consistent: collect the report, weigh it soberly, resist the spectacular reading
 unless the evidence forces it.
+
+## What later releases added
+
+Three more records of the same train journey have since been released. They do not change what the two memoranda above say; they add the Air Force's version and a first-hand text.
+
+**The air attaché's report (Release 1).** Card `ed585fe68e3c4e7e` is an Air Force information report, IR 193-55 (9 pages), prepared by the U.S. Air Attaché in Prague on 14 October 1955 from what three of the travelers told the attaché's office. It quotes a TOP SECRET cable of 13 October (control number C-103). The cable's account is of discs, not of a glowing ball or a triangle: its text reads "AIRCRAFT ASCENDED NEAR DUSK WITH OUTER SURFACE REVOLVING SLOWLY TO RIGHT" [cite: card ed585fe68e3c4e7e p.3 "AIRCRAFT ASCENDED NEAR DUSK WITH OUTER SURFACE REVOLVING SLOWLY TO RIGHT"], "AND WITH TWO LIGHTS STATIONARY ON TOP NEAR MIDDLE PART." [cite: card ed585fe68e3c4e7e p.3 "AND WITH TWO LIGHTS STATIONARY ON TOP NEAR MIDDLE PART."] It describes two such aircraft taking off about a minute apart, and says that afterwards "SOVIET TRAINMEN BECAME EXCITED AND LOWERED CURTAINS" [cite: card ed585fe68e3c4e7e p.3 "AFTER SIGHTING SOVIET TRAINMEN BECAME EXCITED AND LOWERED CURTAINS"]. The attaché's own comment on the report's significance for the Air Force's UFO project is that it "is remarkable and lends" credence to saucer reports [cite: card ed585fe68e3c4e7e p.2 "is remarkable and lends"]. That is the attaché's judgment in the Air Force channel, set beside the CIA's much more guarded one above.
+
+**A traveler's own report (Release 3).** Card `38ee227f22a33772` (CIA-UAP-006) is a CIA information report distributed on 15 November 1955 from a U.S. national who says he boarded the Baku train with three other U.S. nationals. It is the first-hand text behind the "triangular object with three lights" in the debrief summary. In it, a searchlight "on the field itself, shone on a triangular object on the" ground [cite: card 38ee227f22a33772 p.1 "searchlight, on the field itself, shone on a triangular object on the"], and the object was then ejected from its launching site in fast spirals before climbing. The source calls it "more like a missile ejection" than an ordinary take-off [cite: card 38ee227f22a33772 p.1 "procedure more like a missile ejection"], and says the steward pulled down the blinds. This report is unevaluated by its own heading, and it describes a different object from the attaché's discs.
+
+**A copy inside an FBI file (Release 1).** The debrief memorandum itself also appears as a copy, with the same text and the same signature, in a Release 1 section of the FBI's omnibus UFO file (62-HQ-83894), which [the reader's guide to that file](/finds/fbi-62-hq-83894-readers-guide) describes. It adds no new account; it shows the memorandum was distributed to the FBI among the Intelligence Advisory Committee members.
+
+Taken together, the released papers carry at least three descriptions of what was seen: a glowing ball with other lights (the memoranda), two revolving discs (the attaché), and a triangle ejected from an airfield (the traveler's report). We do not choose among them.
 
 ## What it is, and isn't
 
@@ -10261,7 +10295,7 @@ released text and hash-pinned to the two cards for verification.
 
 - URL: https://pursueindex.com/finds/western-united-states-event-october-2023
 - Published: 2026-06-12
-- Cards: 88479e3245f9bf15, 323b9443e6f5ea56, c2da7eaaedbf533a, d7f72a4106a917f6, ccb9a10f4d8b2c3d, bf08008b8a1aa79e, 907982561e907539
+- Cards: 88479e3245f9bf15, 323b9443e6f5ea56, c2da7eaaedbf533a, d7f72a4106a917f6, ccb9a10f4d8b2c3d, bf08008b8a1aa79e, 907982561e907539, 8d0b85ce46109d06
 
 Release 3 carries a self-contained investigation — DOW-UAP-D077 through D083 — of an October 2023 event in the western United States. AARO's own case analysis (D077) states that six federal law enforcement special agents reported 'orbs launching other orbs' over two days, walks each conventional hypothesis (flares, drones, celestial bodies, aircraft exhaust), and concludes that ~40 percent of the reported phenomena 'lack a plausible explanation' and that the case 'remains unresolved' as of June 2026. The five witness statements (D079–D083) are the agents in their own words. This entry reads what the documents commit to — and what they explicitly leave open.
 
@@ -10361,6 +10395,12 @@ the file does establish, on the government's own letterhead, is narrower and har
 wave off: there is a 2023 multi-witness event that the agency tasked with explaining it
 cannot, yet, fully explain. Everything above is quoted from the released documents and
 hash-pinned to the cards for verification.
+
+## What later releases added
+
+A four-page summary from an earlier release covers the same case. Card `8d0b85ce46109d06`, "Western US Event" (Release 1), is a structured summary that sets out the same four episodes under the headings "Orbs Launching Orbs", "Large, Fiery Orb", "Dark Kite" and "Transparent Kite". Each section gives a location ("Western U.S.") and a time of day. It is the earliest released summary of this case, and the seven cards above are the fuller file behind it.
+
+Two details are worth reading against the file. On the large orb, the summary says that "Measurements later gathered by AARO assess the object to have been ~1050 meters away from the observers" [cite: card 8d0b85ce46109d06 p.2 "Measurements later gathered by AARO assess the object to have been ~1050 meters away from the observers."], while the agents' own estimate, as the summary gives it, was a few hundred meters. And on the "dark kite", a footnote adds: "In later discussions with AARO, the object is described as being triangular." [cite: card 8d0b85ce46109d06 p.3 "In later discussions with AARO, the object is described as being triangular."] The agents' accounts in the summary describe a thin line or an ill-defined kite shape; the later description is AARO's record of a later conversation, and the summary does not say who gave it. We report both and do not reconcile them.
 
 ## Related: Colorado, October 2023
 
@@ -10542,7 +10582,7 @@ The augment-from VLM corpus that orients the index's gallery and reader-mode des
 
 - URL: https://pursueindex.com/finds/cia-uap-d001-ussr-1973-iir
 - Published: 2026-05-22
-- Cards: 0f469fcf6fb42875
+- Cards: 0f469fcf6fb42875, 076e3a3c73273efe
 
 Card 0f469fcf6fb42875 is the first Central Intelligence Agency document indexed in PURSUE. It is an Intelligence Information Report (IIR) — raw collection, explicitly marked 'not finally evaluated intelligence' — describing the Sary Shagan Weapons Testing Range in the USSR, sourced from a former Soviet citizen who served there. The report's summary on page 1 catalogues facilities, security fencing, the regional headquarters V/Ch 03080, a warhead checkout unit V/Ch 03142, System-75 [SA-2] and System-300/Aldan [ABM-1 GALOSH] warhead details, rumored laser research — and, listed in the same sentence, 'an unidentified aerial phenomenon.' Section 14, spanning pages 2 and 3, records that observation: late summer 1973, at Site 7, a bright green circular object seen at roughly 70 degrees elevation, around which several green concentric circles formed and dissipated within minutes, with no sound. The historical interest is the embedding — a UAP report surfacing inside a standard Cold War collection product, not as a stand-alone study.
 
@@ -10613,6 +10653,12 @@ A reader should hold three things at once:
 This is not a CIA UAP study. The CIA has not, in this document, opened an investigation into the observation. The CIA has done what its Directorate of Operations does — collected what a foreign source said while debriefing him on a topic of operational interest, and transmitted the collection to consumers — and the observation happens to be on the list.
 
 That is the editorial frame. The page-1 summary line — "and an unidentified aerial phenomenon" — is the single most informative phrase on the card, because it shows where in the intelligence cycle this kind of report can surface. It surfaces in collection. Whether anything was done with it after collection is not knowable from this document alone.
+
+## What later releases added
+
+The same report was released a second time. Card `076e3a3c73273efe` (**CIA-UAP-011**, Release 3) is a second copy of the Sary Shagan report: the same report number, the same subject and the same three pages, each page matching the card above. Its page-1 summary has the same closing item, "unidentified aerial phenomenon." [cite: card 076e3a3c73273efe p.1 "unidentified aerial phenomenon."], and its page 3 has the same account of a "green circular object or mass in the sky." [cite: card 076e3a3c73273efe p.3 "green circular object or mass in the sky."] So this is one report under two card ids, not a second source, and it adds no second observation.
+
+Compared side by side, the two copies differ in small ways only. The OCR reads some characters differently (for example the distribution date and a few punctuation marks). The distribution block at the foot of page 1 also differs: two slots that the OCR of the card above reads as redaction boxes read as stray characters in the later copy, not as a readable agency name. We have not tried to read more into it than that. Citing either card for the account is equivalent; this entry keeps citing the first.
 
 ## Provenance of this entry
 
@@ -11879,7 +11925,7 @@ Readers looking for substantive primary-source UFO testimony from the same archi
 
 - URL: https://pursueindex.com/finds/dow-incidents-1-100
 - Published: 2026-05-09
-- Cards: b60b84a66715204a
+- Cards: b60b84a66715204a, 98c1575170956515, a4f1672d4f893c75
 
 The Department of War's Box 7 contains 100 numbered Unidentified Flying Object incident reports filed in CHECK-LIST format — the same standardized intake sheet, with the same 26 numbered fields, used across the first eighteen months of organized U.S. military UFO reporting. We pick six representative incidents to characterize the corpus shape: a famous early sighting, a multi-witness pilot report, a brief civilian report that closed quickly, a fatal-pursuit case, a meticulously-investigated photographer report, and a mass observation.
 
@@ -12068,6 +12114,14 @@ What the box *does* establish, when read as a whole:
 - Cross-references between incidents (e.g., "See Legge account (Incident 60) and Albert Samms' account (Incident 60b)" [cite: card b60b84a66715204a p.130 "Legge"]) show the file was consciously linked, not just sequentially numbered.
 
 Box 8 (incidents 101–172, card `7fd3d2656cbc83a6`) and Box 9 (incidents 173–233, card `be226374e719c729`) continue the same numbering and the same form. This entry covers Box 7 only. Future curated entries may walk through specific notable incidents from those continuations.
+
+## What later releases added
+
+The same incident summaries were released a second time. Two Release 3 cards carry them under a different title: **DOW-UAP-D087** (`98c1575170956515`, *U.S. Air Force Analysis of Flying Objects in the United States, 1-100*, 253 pages in the archive's OCR) and **DOW-UAP-D088** (`a4f1672d4f893c75`, the same title for incidents 101-172, 210 pages). They overlap closely with Box 7 and Box 8 above without being page-for-page copies, so we treat them as another release of the same material, not as new incidents.
+
+What D087 adds is a cover page. Its first page is a forwarding sheet whose subject is "Incident Summaries of Unidentified" [cite: card 98c1575170956515 p.1 "Incident Summaries of Unidentified"] Flying Objects, with enclosures, and it gives a date of 3-14-49 for the forwarding document it refers to. D088 opens with its own cover page headed "101 - 172 Incl." [cite: card a4f1672d4f893c75 p.1 "101 - 172 Incl."]. Incident #1 reads the same in both copies, with the same observer, time and altitude [cite: card 98c1575170956515 p.2 "1st Lt Joseph C. McHenry"], [cite: card b60b84a66715204a p.2 "1st Lt Joseph C. McHenry"]. The OCR reads the page's top marking as SECRET in D087 [cite: card 98c1575170956515 p.2 "SECRET"] and CONFIDENTIAL in the Box 7 card [cite: card b60b84a66715204a p.2 "CONFIDENTIAL"]. We have not examined the page images to say whether that is a real difference in the markings or an artifact of the scans.
+
+So a reader citing an incident can check it in either release, and the two will not always agree on small details such as markings and OCR. The incident walk-throughs above are drawn from the Box 7 card only.
 
 ### fbi-62-hq-83894-readers-guide — FBI 62-HQ-83894 — A Reader's Guide
 
