@@ -12,23 +12,28 @@ read; exits 2, with a message on stderr, when one cannot be read. Writes nothing
 
 from __future__ import annotations
 
-import argparse
-import json
 import sys
 from pathlib import Path
 
-_REPO_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(_REPO_ROOT / "src"))
+# Code is loaded from where this script lives, never from the data root
+# (cwd / PURSUE_REPO_ROOT), so this runs before any pursue_index import.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from _r2_verdict_bundle import VerdictBundleError, load_verdicts  # noqa: E402
+import argparse
+import json
+from itertools import pairwise
 
-from pursue_index.byte_dispositions import (  # noqa: E402
+from _r2_verdict_bundle import VerdictBundleError, load_verdicts
+
+from pursue_index.byte_dispositions import (
     RESAVE_CONTENT_VERIFIED,
     ByteDispositionError,
     load_byte_change_dispositions,
 )
+from pursue_index.paths import repo_root
 
+_REPO_ROOT = repo_root()
 DEFAULT_BYTE_HISTORY = _REPO_ROOT / "web" / "src" / "data" / "byte-history.json"
 DEFAULT_DISPOSITIONS = _REPO_ROOT / "data" / "byte-change-dispositions.jsonl"
 DEFAULT_VERDICT_BUNDLE = _REPO_ROOT / "web" / "src" / "data" / "verdict-bundle.json"
@@ -52,7 +57,7 @@ def changes(history: dict[str, list[dict]]):
     """Each ``(card_id, pre, post)`` where consecutive entries differ; entries are newest first."""
     for card_id in sorted(history):
         entries = history[card_id]
-        for newer, older in zip(entries, entries[1:]):
+        for newer, older in pairwise(entries):
             pre, post = older.get("byte_sha256"), newer.get("byte_sha256")
             if not isinstance(pre, str) or not isinstance(post, str):
                 raise InputError(f"byte history entry for {card_id} lacks byte_sha256")
