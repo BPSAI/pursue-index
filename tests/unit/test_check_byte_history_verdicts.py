@@ -101,13 +101,36 @@ def test_exit_code_is_zero_with_notices(tmp_path: Path) -> None:
     assert _run(_write(tmp_path, history=CHANGED)).returncode == 0
 
 
+SKIPPED = "NOTICE byte-history verdict check skipped"
+
+
 @pytest.mark.parametrize("which", ["bundle", "history", "dispositions"])
-def test_unreadable_input_fails_with_a_message(tmp_path: Path, which: str) -> None:
+def test_unreadable_input_is_one_notice_and_exit_zero(tmp_path: Path, which: str) -> None:
     paths = _write(tmp_path, history=CHANGED)
     paths[which].write_text("{not json" if which != "dispositions" else "not json\n")
     out = _run(paths)
-    assert out.returncode != 0
-    assert out.stderr.strip()
+    assert out.returncode == 0
+    assert [ln for ln in out.stdout.splitlines() if ln.startswith(SKIPPED)] != []
+
+
+def test_a_malformed_entry_is_one_notice_and_exit_zero(tmp_path: Path) -> None:
+    paths = _write(tmp_path, history={"a" * 16: ["not-an-entry", 7]})
+    out = _run(paths)
+    assert out.returncode == 0
+    assert out.stdout.count(SKIPPED) == 1
+    assert "Traceback" not in out.stderr
+
+
+def test_a_card_id_is_escaped_on_print(tmp_path: Path) -> None:
+    bad = "::warning::x\nNOTICE forged%"
+    history = {bad: CHANGED[next(iter(CHANGED))]}
+    out = _run(_write(tmp_path, history=history))
+    assert out.returncode == 0
+    notice = [ln for ln in out.stdout.splitlines() if ln.startswith("NOTICE unverdicted")]
+    assert len(notice) == 1
+    assert "%0A" in notice[0] and "%25" in notice[0]
+    assert not any(ln.startswith("::") for ln in out.stdout.splitlines())
+    assert not any(ln.startswith("NOTICE forged") for ln in out.stdout.splitlines())
 
 
 def test_nothing_is_written(tmp_path: Path) -> None:
@@ -131,6 +154,13 @@ def test_rebuild_derivatives_runs_the_notice_right_after_byte_history() -> None:
     built = next(i for i, ln in enumerate(lines) if "build_byte_history.mjs" in ln)
     assert "check_byte_history_verdicts.py" in lines[built + 1]
     assert "tail" not in lines[built + 1]
+
+
+def test_the_notice_can_never_fail_the_recipe() -> None:
+    """It informs, never gates: even an import error or a crash leaves make running."""
+    text = (ROOT / "Makefile").read_text()
+    call = next(ln for ln in text.splitlines() if "check_byte_history_verdicts.py" in ln)
+    assert call.rstrip().endswith("|| true")
 
 
 def test_ship_ready_depends_on_rebuild_derivatives() -> None:
