@@ -8867,7 +8867,7 @@ Every quotation above is verbatim from the released text and pinned to its card 
 
 - URL: https://pursueindex.com/finds/blue-book-press-posture-1952
 - Published: 2026-09-28
-- Cards: e7f5382c5349c6e8, 208d494dece9b545, fec5b139eb7b0a4f
+- Cards: e7f5382c5349c6e8, 208d494dece9b545, fec5b139eb7b0a4f, 82159bfd9c8a37a2
 
 The question-and-answer session at the end of the March 1952 Ruppelt recording (DOW-UAP-D154 transcript, DOW-UAP-PR160 audio) is a candid account of how the Air Force's UFO project was managing public attention. The briefers say they have been 'working closely with Life', which they expect to 'print what we told them to'. They are reluctant to alert the 100,000-member Ground Observer Corps in case 'everybody in the United States will get excited again'. They expect a True magazine article to 'give us no end of trouble'. And they 'carry it as confidential, the overall project', while trying to downgrade it because Life will print material that was classified. A November 1952 memo in the Air Force Flying Discs file (D105) shows the other side of the True relationship: a ghostwritten thank-you from the Director of Intelligence to True's editor.
 
@@ -8922,6 +8922,10 @@ The last exchange is about classification. Asked whether the subject is "still c
 The audio transcript agrees [cite: card 208d494dece9b545 p.4 "we carry it as confidential, the overall project."]. The reason for wanting a downgrade is the magazine: "to get it dropped down to restricted now because Life is going to come out with a lot of material we've given them that is classified, or was classified at one time" [cite: card e7f5382c5349c6e8 p.18 "to get it dropped down to restricted now because Life is going to come out with a lot of"]. The briefer describes the failure mode they want to avoid. A paper asks for results, is told they are classified, and runs "a big story about, 'The Air Force just picked up a spaceship somewhere and they won't tell us about it.'" [cite: card e7f5382c5349c6e8 p.18 "a big story about, 'The Air Force just picked up a spaceship somewhere and they won't"]
 
 The second briefer adds one area that stays classified: "that's where we have reports on people" [cite: card e7f5382c5349c6e8 p.18 "There is one other area that's classified, and that's where we have reports on people."], meaning background checks on witnesses' reliability. The session ends on a tone of openness: "we're not trying to hide anything, we're trying to get help" [cite: card e7f5382c5349c6e8 p.19 "we're not trying to hide anything, we're trying to get help."]. One briefer also concedes that "newspapers surpass the Air Force in their intelligence channels" [cite: card e7f5382c5349c6e8 p.19 "newspapers surpass the Air Force in their intelligence channels."].
+
+## What later releases added
+
+Release 8 adds a second agency's paper on the same summer. **CIA-UAP-D027** (`82159bfd9c8a37a2`) is a CIA briefing dated 14 August 1952. Its first page retells the Air Force side: "on July 29, General Samford held a press conference" [cite: card 82159bfd9c8a37a2 p.1 "General Samford held a press conference"]. Its second page says that outside knowledge of the Agency's interest in the subject risked making the problem "even more serious in the public mind", which the briefing says CIA and the Air Force agree "must be avoided" [cite: card 82159bfd9c8a37a2 p.2 "which we and Air Force agree must be"].
 
 ## Where this sits in the archive
 
@@ -9079,7 +9083,7 @@ We are not claiming the "20%" is a count of anything extraordinary. By Ruppelt's
 
 - URL: https://pursueindex.com/finds/tremonton-film-1952-1953
 - Published: 2026-09-28
-- Cards: 6c3f5372eae29724, 49e0690a6f5bb74f, fec5b139eb7b0a4f, 2fde9a0c4dee513c, b77560f5f255a661
+- Cards: 6c3f5372eae29724, 49e0690a6f5bb74f, fec5b139eb7b0a4f, 2fde9a0c4dee513c, b77560f5f255a661, 626d8e51b2efc972
 
 On 2 July 1952 a Navy chief photographer, Delbert C. Newhouse, filmed a group of bright objects near Tremonton, Utah. Release 6 holds the Air Force's Blue Book file on the film (DOW-UAP-D102), the photo file that goes with it (D103), and the October 1952 Air Force memo that sent the film to the Navy as 'possibly the best documentary evidence yet obtained' (D105). The file records an Air Force lab and the Navy's photo-interpretation center both judging the images brighter than any bird. It then records an 11 February 1953 Memorandum for Record that plans to release the movies with no comment on what they showed and 'hope that no questions were asked about the Navy report', and a press line worded to mention gulls and balloons without claiming proof. By 1956 the file calls the case seagulls, on the 'unanimity of opinion' of all evaluations. This entry reads the file in order and leaves the verdict open.
 
@@ -9182,6 +9186,10 @@ The same page gives Utah speeds of 2,457 and 378 mph as the maximum and minimum.
 The report ends by saying the work was limited. Experts in astronomy and physics who saw the preliminary data offered natural explanations "under certain conditions" but could not make them fit the conditions of the filming, "nor were they able to recognize these objects as man-made" [cite: card b77560f5f255a661 p.9 "nor were they able to recognize these objects as man-made."]. The final paragraph blames "the lack of proper equipment, money and personnel" and says there are obvious tests that could prove or disprove the findings [cite: card b77560f5f255a661 p.9 "lack of proper equipment, money and personnel, the investigation"].
 
 Our reading: with D098 in hand, the February 1953 plan above can be read against the report it was written about. The report is more tentative than the memo's summary of it (it says "majority opinion" and asks for more tests), and it is also firmer than the 1956 "unanimity" memo allows. That is our interpretation. The report's own caveats, the unmeasured distance above all, apply to every number it gives.
+
+### A December 1952 mention in a CIA memo
+
+Release 3 adds one line about the film from outside the Air Force and Navy files. **CIA-UAP-014** (`626d8e51b2efc972`) is an 18 December 1952 CIA Memorandum for Record on British activity in the field. It reports that a messenger arriving from Britain had told R. V. Jones of American interest in the subject and "mentioned the film which had been taken by the Naval non-commissioned officer (Tremonton incident)" [cite: card 626d8e51b2efc972 p.1 "the film which had been taken by the Naval non-commissioned officer (Tremonton"]. The memo adds that Jones might write asking for a copy of the film. It says nothing about what the film shows.
 
 ## Where this sits in the archive
 
