@@ -8925,7 +8925,7 @@ The second briefer adds one area that stays classified: "that's where we have re
 
 ## What later releases added
 
-Release 8 adds a second agency's paper on the same summer. **CIA-UAP-D027** (`82159bfd9c8a37a2`) is a CIA briefing dated 14 August 1952. Its first page retells the Air Force side: "on July 29, General Samford held a press conference" [cite: card 82159bfd9c8a37a2 p.1 "General Samford held a press conference"]. Its second page says that outside knowledge of the Agency's interest in the subject risked making the problem "even more serious in the public mind", which the briefing says CIA and the Air Force agree "must be avoided" [cite: card 82159bfd9c8a37a2 p.2 "which we and Air Force agree must be"].
+Release 8 adds a second agency's paper on the same summer. **CIA-UAP-D027** (`82159bfd9c8a37a2`) is a CIA briefing dated 14 August 1952. Its first page retells the Air Force side: "on July 29, General Samford held a press conference" [cite: card 82159bfd9c8a37a2 p.1 "General Samford held a press conference"]. Its second page says that outside knowledge of the Agency's interest "carries the risk of making the problem even more serious" [cite: card 82159bfd9c8a37a2 p.2 "carries the risk of making the problem even more serious"] in the public mind, and that CIA and the Air Force agreed this must be avoided [cite: card 82159bfd9c8a37a2 p.2 "which we and Air Force agree must be"].
 
 ## Where this sits in the archive
 
@@ -9083,7 +9083,7 @@ We are not claiming the "20%" is a count of anything extraordinary. By Ruppelt's
 
 - URL: https://pursueindex.com/finds/tremonton-film-1952-1953
 - Published: 2026-09-28
-- Cards: 6c3f5372eae29724, 49e0690a6f5bb74f, fec5b139eb7b0a4f, 2fde9a0c4dee513c, b77560f5f255a661, 626d8e51b2efc972
+- Cards: 6c3f5372eae29724, 49e0690a6f5bb74f, fec5b139eb7b0a4f, 2fde9a0c4dee513c, b77560f5f255a661, 626d8e51b2efc972, 8c22358135a85824
 
 On 2 July 1952 a Navy chief photographer, Delbert C. Newhouse, filmed a group of bright objects near Tremonton, Utah. Release 6 holds the Air Force's Blue Book file on the film (DOW-UAP-D102), the photo file that goes with it (D103), and the October 1952 Air Force memo that sent the film to the Navy as 'possibly the best documentary evidence yet obtained' (D105). The file records an Air Force lab and the Navy's photo-interpretation center both judging the images brighter than any bird. It then records an 11 February 1953 Memorandum for Record that plans to release the movies with no comment on what they showed and 'hope that no questions were asked about the Navy report', and a press line worded to mention gulls and balloons without claiming proof. By 1956 the file calls the case seagulls, on the 'unanimity of opinion' of all evaluations. This entry reads the file in order and leaves the verdict open.
 
@@ -9189,7 +9189,11 @@ Our reading: with D098 in hand, the February 1953 plan above can be read against
 
 ### A December 1952 mention in a CIA memo
 
-Release 3 adds one line about the film from outside the Air Force and Navy files. **CIA-UAP-014** (`626d8e51b2efc972`) is an 18 December 1952 CIA Memorandum for Record on British activity in the field. It reports that a messenger arriving from Britain had told R. V. Jones of American interest in the subject and "mentioned the film which had been taken by the Naval non-commissioned officer (Tremonton incident)" [cite: card 626d8e51b2efc972 p.1 "the film which had been taken by the Naval non-commissioned officer (Tremonton"]. The memo adds that Jones might write asking for a copy of the film. It says nothing about what the film shows.
+Release 3 adds one line about the film from outside the Air Force and Navy files. **CIA-UAP-014** (`626d8e51b2efc972`) is an 18 December 1952 CIA Memorandum for Record on British activity in the field. It reports that a messenger arriving from Britain had told R. V. Jones of American interest in the subject and mentioned "the film which had been taken by the Naval non-commissioned officer" [cite: card 626d8e51b2efc972 p.1 "the film which had been taken by the Naval non-commissioned officer"], which the memo identifies as the Tremonton incident. The memo adds that Jones might write asking for a copy of the film. It says nothing about what the film shows.
+
+### The scientific panel saw the film
+
+A copy of the January 1953 scientific advisory panel's report is filed with the Air Force's 1966–67 review of Project Blue Book (**DOW-UAP-D092**, `8c22358135a85824`). Its minutes of the panel's first meeting, on 14 January [cite: card 8c22358135a85824 p.50 "initial meeting (0930 Wednesday, 14 January)"], record that "the motion pictures of the sightings at Tremonton, Utah (2 July 1952)" [cite: card 8c22358135a85824 p.51 "the motion pictures of the sightings at Tremonton, Utah (2 July 1952)"] and at Great Falls, Montana, were shown.
 
 ## Where this sits in the archive
 
