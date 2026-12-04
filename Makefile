@@ -224,6 +224,7 @@ rebuild-derivatives:
 	@# data/card-aliases.json (where the ingest gate appends them).
 	@cp data/card-aliases.json web/public/data/card-aliases.json
 	@cd web && node scripts/build_byte_history.mjs > /dev/null
+	@$(PYTHON) scripts/check_byte_history_verdicts.py
 	@cd web && node scripts/build_cards_summary.mjs > /dev/null
 	@cd web && node scripts/build_csv_archive.mjs > /dev/null
 	@# build_search_data refuses a shrinking corpus (exit 1, ids on stderr). A
