@@ -6,8 +6,10 @@ exact ``/altered`` verdict nor a ``resave-content-verified`` disposition: the sa
 two sources, loaded the same way, and the same coverage rule as the daily drift gate
 (``drift_outcome`` in ``_r2_run_state.py``).
 
-One line per uncovered pair, then a summary line. Always exits 0 when the inputs
-read; exits 2, with a message on stderr, when one cannot be read. Writes nothing.
+One line per uncovered pair, then a summary line. It informs and never gates: it
+always exits 0, and an input it cannot read, or any other error, becomes a single
+``NOTICE byte-history verdict check skipped`` line. Card ids are escaped on print the
+way the daily gate escapes them. Writes nothing.
 """
 
 from __future__ import annotations
@@ -24,11 +26,11 @@ import argparse
 import json
 from itertools import pairwise
 
-from _r2_verdict_bundle import VerdictBundleError, load_verdicts
+from _r2_run_state import _log_value
+from _r2_verdict_bundle import load_verdicts
 
 from pursue_index.byte_dispositions import (
     RESAVE_CONTENT_VERIFIED,
-    ByteDispositionError,
     load_byte_change_dispositions,
 )
 from pursue_index.paths import repo_root
@@ -88,11 +90,11 @@ def main(argv: list[str] | None = None) -> int:
         verdicts = load_verdicts(args.verdict_bundle)
         dispositions = load_byte_change_dispositions(args.dispositions)
         pairs = uncovered(history, dispositions, verdicts)
-    except (InputError, VerdictBundleError, ByteDispositionError, OSError, ValueError) as exc:
-        print(f"check_byte_history_verdicts: {exc}", file=sys.stderr)
-        return 2
+    except Exception as exc:  # noqa: BLE001 - a notice never fails the rebuild
+        print(f"NOTICE byte-history verdict check skipped: {type(exc).__name__}: {_log_value(exc)}")
+        return 0
     for card_id, pre, post in pairs:
-        print(f"NOTICE unverdicted byte change: {card_id} {pre} {post}")
+        print(f"NOTICE unverdicted byte change: {_log_value(card_id)} {_log_value(pre)} {_log_value(post)}")
     print(f"byte-history verdict notice: {len(pairs)} uncovered pair(s)")
     return 0
 
