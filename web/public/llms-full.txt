@@ -7269,7 +7269,292 @@ Excerpt (page 1):
 
 ## Finds
 
-62 curated reading guides authored from specific cards and pages.
+68 curated reading guides authored from specific cards and pages.
+
+### aaro-unresolved-radar-slide-2023 — One AARO Slide: Eight Radar Detections in 84 Seconds, a 1,650 mph Minimum, and the Sentence That Qualifies It
+
+- URL: https://pursueindex.com/finds/aaro-unresolved-radar-slide-2023
+- Published: 2026-12-03
+- Cards: ca4a3d21010eda4b
+
+DOW-UAP-D165 (ca4a3d21010eda4b), released in Release 8, is one slide titled for an unresolved radar detection in the United States in 2023. It says a civil air-surveillance radar recorded eight detections over 84 seconds at an estimated 55,000 to 70,000 feet, that the point-to-point distance between them sums to about 38.5 miles, and that if they belonged to a single object the minimum mean horizontal ground speed would be 1,650 mph, about Mach 2.5 at that altitude. It also shows an apparent 39-degree change in bearing after about 48 seconds. The same slide says the 12-second sweep interval is not sufficient to independently establish that the eight detections came from one object or represent a continuous track. The entry reads the number and its caveat together, and does not say what the detections were.
+
+## What this document is
+
+`ca4a3d21010eda4b` (**DOW-UAP-D165**) is a single page in Release 8 (November 20, 2026). It is a slide, not a report. Its title is "Unresolved Radar Detection, United States, 2023" [cite: card ca4a3d21010eda4b p.1 "Unresolved Radar Detection, United States, 2023"], and its subtitle reads "Apparent supersonic kinematics* reported during an 84-second radar track" [cite: card ca4a3d21010eda4b p.1 "Apparent supersonic kinematics* reported during an 84-second radar track"].
+
+The slide has a map graphic and a short summary. The graphic marks the detections, commercial air traffic and weather data on a scale of miles. The text under it is what this entry reads. The release's description of the card says it summarizes the All-domain Anomaly Resolution Office's preliminary analysis of an unresolved radar event, and places it in the western United States. The slide's own text says only "United States", and gives the year but no date and no location.
+
+## What the slide says
+
+The summary has five bullets.
+
+1. The detections: "a civil air-surveillance radar system recorded eight detections over 84 seconds" [cite: card ca4a3d21010eda4b p.1 "a civil air-surveillance radar system recorded eight detections over 84 seconds"] at an estimated altitude of 55,000 to 70,000 feet.
+2. The distance: "The summed point-to-point distance between the eight detections is approximately 38.5 miles." [cite: card ca4a3d21010eda4b p.1 "The summed point-to-point distance between the eight detections is approximately 38.5 miles."]
+3. The speed, under a condition. If the detections were associated with a single object, 38.5 miles over 84 seconds "yields a minimum mean horizontal ground-speed estimate of 1,650 mph" [cite: card ca4a3d21010eda4b p.1 "yields a minimum mean horizontal ground-speed estimate of 1,650 mph"], which the slide puts at approximately Mach 2.5 at the reported altitude.
+4. A turn. The segments between detections show an apparent 39-degree counter-clockwise change in bearing "after approximately 48 seconds." [cite: card ca4a3d21010eda4b p.1 "after approximately 48 seconds."]
+5. The caveat: "The 12-second radar sweep interval is not sufficient to independently establish that all eight reported detections originated from the same object or represent a continuous track." [cite: card ca4a3d21010eda4b p.1 "The 12-second radar sweep interval is not sufficient to independently establish that all eight reported detections originated from the same object or represent a continuous track."]
+
+The speed and the caveat sit on the same page, and the condition in the third bullet ("If associated with a single object") is the one the fifth bullet says the data cannot meet. The arithmetic is checkable: 38.5 miles in 84 seconds is 1,650 miles per hour. Eight detections at 12-second intervals make seven gaps, which is the 84 seconds. Those are our calculations from the slide's numbers, not statements in the slide.
+
+## How the slide qualifies itself
+
+The slide qualifies its numbers in two places beyond the fifth bullet. Under the map, a note reads: "Red line connects detections in sequence using the shortest straight-line distance to show displacement over time; not a reconstructed trajectory." [cite: card ca4a3d21010eda4b p.1 "Red line connects detections in sequence using the shortest straight-line distance to show displacement over time; not a reconstructed trajectory."] The line on the graphic is a straight-line connection between detections. It is not a path the slide says an object flew. An asterisk note adds: "*Apparent speed and bearing are bounded estimates derived from discontinuous detections." [cite: card ca4a3d21010eda4b p.1 "*Apparent speed and bearing are bounded estimates derived from discontinuous detections."]
+
+The release's description says the nature and origin of the detections remain unresolved because the data are insufficient, and that the data do not independently establish a single object or a continuous track.
+
+## What the slide leaves out
+
+The page does not give a date, a location, the radar system's name, the number of aircraft shown near the detections, or any explanation. It does not say what the detections were, whether they were checked against known traffic beyond the map's legend, or what analysis produced the altitude estimate. It is one slide of a larger analysis the release does not include.
+
+## Related
+
+The release's description places this slide in the western United States, and the archive has an entry on an October 2023 event in the western United States, [The Western U.S. Event](/finds/western-united-states-event-october-2023). No document in either says the two are connected, and the slide gives no date or place. This entry is filed beside the western-event entry because the release's description places both in the same region and year. That is a filing relationship, not a claim that the radar detections and that event are one event.
+
+## What we're not claiming
+
+We are not claiming the detections were one object, and we are not claiming they were not. The slide does not claim it either: its own caveat says the radar cannot establish that. We are not claiming anything traveled at 1,650 mph, or at any speed. The figure is a minimum mean speed under a condition the slide itself says is not established. We do not say the detections were aircraft, weather, a radar artifact or anything else, and we do not link them to any other event in the archive. Every quotation above is verbatim from the released text, pinned to its card and page. The selection and framing are ours.
+
+### astronaut-ufo-study-1976-nasa-file-copy — NASA's File Copy of a 1976 'Astronaut UFOs' Study: A Magazine Article, a 1998 Reply, and the Gemini 7 Tape Beside Them
+
+- URL: https://pursueindex.com/finds/astronaut-ufo-study-1976-nasa-file-copy
+- Published: 2026-12-03
+- Cards: 7c0e38a8a433ebaa, 48e4bc1bdb5a66e8, 167f6a21c7238d0c
+
+Inside USG-UAP-D001 (7c0e38a8a433ebaa), a Release 3 file of 1998 letters, NASA's legislative affairs office answers a senator's forwarded constituent question about UFO sightings by astronauts. The reply says most such objects 'were later identified by photographs or NORAD records' and encloses a 1976 magazine study, headed 'File Copy', whose author argues that the standard astronaut cases are invalid. Another attachment, a constituent's list of stories, retells the Gemini 7 exchange. NASA-UAP-D003 (48e4bc1bdb5a66e8) and NASA-UAP-D003A (167f6a21c7238d0c) hold NASA's typed transcript and the audio of that exchange, and the retelling does not match either word for word. The entry sets out what each document says and does not decide between them.
+
+## What these documents are
+
+Three cards are involved, from two releases.
+
+- `7c0e38a8a433ebaa` (**USG-UAP-D001**), Release 3: a collection of draft and final correspondence, mostly from 1998, between the White House, members of Congress and agencies, answering constituents' questions about UFOs. Pages 2 to 5 are a NASA action record, a reply letter and a routing note. Pages 6 to 31 are a magazine study NASA enclosed. Pages 32 onward are the senator's forwarding letter of August 3, 1998 and the constituent's emails and attachments it forwarded.
+- `48e4bc1bdb5a66e8` (**NASA-UAP-D003**), Release 1: a typed NASA Public Affairs transcript of the Gemini 7 air-to-ground tape of December 5, 1965, followed by a handwritten copy.
+- `167f6a21c7238d0c` (**NASA-UAP-D003A**), Release 1: the audio itself, with an automatic speech-to-text transcript as its page text.
+
+The Gemini 7 exchange is read in full in [the Gemini 7 bogey entry](/finds/gemini-7-bogey-1965). This entry does not repeat that reading. It adds a second-hand account of the same exchange and a 1976 argument about how such accounts should be read.
+
+## NASA's reply and what it enclosed
+
+The reply is signed by NASA's associate administrator for legislative affairs and is addressed to a senator, on behalf of a constituent whose name is redacted. The constituent was "requesting information about the possible sightings of Unidentified Flying" [cite: card 7c0e38a8a433ebaa p.4 "is requesting information about the possible sightings of Unidentified Flying"] objects by NASA astronauts.
+
+The reply gives NASA's position in four sentences. "Over the years there have been many objects sighted by the astronauts during" [cite: card 7c0e38a8a433ebaa p.4 "Over the years there have been many objects sighted by the astronauts during"] space missions, and "Most of these items were later identified by photographs or" [cite: card 7c0e38a8a433ebaa p.4 "space missions. Most of these items were later identified by photographs or"] NORAD records as material from launch vehicles or spacecraft, or as water droplets. "No unidentified materials were seen on missions to the" [cite: card 7c0e38a8a433ebaa p.4 "No unidentified materials were seen on missions to the"] moon. NASA "has no program for investigating UFOs and has not withheld information on" [cite: card 7c0e38a8a433ebaa p.4 "has no program for investigating UFOs and has not withheld information on"] sightings.
+
+For the detail, the reply points to a 1976 magazine article by a space writer, which it describes as the result of thorough research, and says NASA is "enclosing that" [cite: card 7c0e38a8a433ebaa p.4 "published an article about it in SEARCH magazine. We are enclosing that"] article. The article follows on page 6. It carries the heading "File Copy" [cite: card 7c0e38a8a433ebaa p.6 "File Copy"] and a masthead giving "WINTER 1976 (Issue #129)" [cite: card 7c0e38a8a433ebaa p.6 "WINTER 1976 (Issue #129)"]. A note from the magazine above the text describes the study as one in which "the entire set of cases is invalid" [cite: card 7c0e38a8a433ebaa p.6 "the entire set of cases is invalid"], says it will be received with skepticism by UFO enthusiasts, and invites critics to answer it. That is the magazine's framing of its author's thesis, not NASA's. NASA's letter sends the article as information.
+
+## What the 1976 article argues
+
+The article is an argument by one author. Everything in this section is that author's reading, quoted from the page, and this entry does not adopt it.
+
+**Gemini 4.** The author describes the 1965 sighting by the Gemini 4 command pilot: "McDivitt reported that he had seen an object in space near his space capsule." [cite: card 7c0e38a8a433ebaa p.8 "McDivitt reported that he had seen an object in space near his space capsule."] The author argues that the object was the crew's own Titan booster, and concludes: "I have no doubt that McDivitt was seeing his own Titan booster stage." [cite: card 7c0e38a8a433ebaa p.11 "own minds. I have no doubt that McDivitt was seeing his own Titan booster stage."] The article says that NASA's query to NORAD had left the booster out of the list it returned, and that this explains why no known object matched. Those are claims about records the article cites. This entry does not check them against the Gemini 4 debriefing cards, which are outside it.
+
+**Gemini 7.** The article treats the Gemini 7 debris report as an ordinary event: "The report of sightings of a cloud of debris right at the moment of booster separation" [cite: card 7c0e38a8a433ebaa p.11 "The report of sightings of a cloud of debris right at the moment of booster separation"] is called "not very impressive". The author notes the crew's guess that the particles "were in polar orbit" [cite: card 7c0e38a8a433ebaa p.11 "were in polar orbit"] and calls the guess wrong. The paragraph is about the debris. It does not mention the "bogey". The same section turns to a photograph of two glowing objects that circulated among UFO lecturers, and says flatly that "The photograph is a forgery. It is a hoax." [cite: card 7c0e38a8a433ebaa p.11 "The photograph is a forgery. It is a hoax."] That claim is about a photograph, not about the tape.
+
+The article is advocacy in a strong voice, and it speaks sharply of UFO writers. It is a secondary study from 1976. It is not a NASA assessment, and the file does not say NASA adopted it, only that NASA enclosed it.
+
+## What the tape cards say
+
+The article's phrase about the crew's guess matches words on the audio card. In the automatic transcript a speaker says: "They're past now. They're in a polar orbit." [cite: card 167f6a21c7238d0c p.2 "They're past now. They're in a polar orbit."] The audio card's text is a single automatic speech-to-text transcript that has not yet been checked against a second transcription, so its wording is a reading of the tape, not a certified record. The article does not cite the tape, and this entry does not claim that its paragraph is about exactly the same minutes.
+
+On the key words NASA's typed transcript reads differently from the audio card. Houston's question ends "NATURAL SIGHTING?" [cite: card 48e4bc1bdb5a66e8 p.1 "NATURAL SIGHTING?"], and the crew's reply in the typed text is "WE HAVE DEBRIS UP HERE - THIS IS AN ACTUAL SIGHTING." [cite: card 48e4bc1bdb5a66e8 p.1 "WE HAVE DEBRIS UP HERE - THIS IS AN ACTUAL SIGHTING."] The typed page speaks of debris. Whether the debris and the bogey are one thing is the question the tape leaves open, and [the Gemini 7 entry](/finds/gemini-7-bogey-1965) says so.
+
+## A third version: the constituent's list
+
+Page 36 is part of the constituent material that follows the study. It is a list of astronaut stories, and the person who sent it is redacted. It says the Gemini 4 crew "saw a weird-looking metallic object. The UFO had long arms sticking out" [cite: card 7c0e38a8a433ebaa p.36 "saw a weird-looking metallic object. The UFO had long arms sticking out"] and that photographs of it have never been released. The article's own account of the same report, on page 8, has the crew describing a cylinder with "an arm sticking out" [cite: card 7c0e38a8a433ebaa p.8 "an arm sticking out"], one arm rather than long arms. We note the difference and do not resolve it.
+
+The same list retells the Gemini 7 exchange as a transcript. In that retelling the crew's answer is "WE HAVE SEVERAL...ACTUAL SIGHTINGS." [cite: card 7c0e38a8a433ebaa p.36 "WE HAVE SEVERAL...ACTUAL SIGHTINGS."] The control line before it reads "Gemini 7, is that the booster or is that an actual sighting?" [cite: card 7c0e38a8a433ebaa p.36 "Gemini 7, is that the booster or is that an actual sighting?"] The control line uses the audio card's reading, "actual sighting", where NASA's typed copy has "natural". The crew's reply matches neither the audio card nor the typed copy. The list does not say where its text came from.
+
+## What we're not claiming
+
+We are not claiming the 1976 article is right, and we are not claiming it is wrong. It is an author's argument. We quote it as the author's reading and have checked none of its factual claims against the primary record beyond the Gemini 7 words cited above. We are not claiming NASA endorsed the article; the file shows NASA sending it to an inquirer. We are not claiming the Gemini 7 bogey was, or was not, the booster, or that the article's paragraph on debris describes it. We do not say which version of the Gemini 7 exchange is correct: the typed transcript, the audio card's text and the constituent's list differ, and the file does not settle it. The Gemini 4 debriefing cards are not read here. Every quotation above is verbatim from the released text, pinned to its card and page. The selection and framing are ours.
+
+### cheyenne-mountain-february-2022 — Cheyenne Mountain, February 2022: Five Soldiers, a 'Bean' and a 'Potato', and Three Different Clock Times
+
+- URL: https://pursueindex.com/finds/cheyenne-mountain-february-2022
+- Published: 2026-12-03
+- Cards: 2cd799fd0c70eda2, 8e4cbdbd3583feba, ea18e274b06b352e
+
+Three Release 3 cards describe one reported sighting over Cheyenne Mountain, Colorado, in February 2022. FBI-UAP-D001 (2cd799fd0c70eda2), an FD-302 of a March 2025 interview, puts it at about 1:00 or 2:00 in the afternoon for three to five minutes and calls the object bean-shaped. FBI-UAP-D002 (8e4cbdbd3583feba), an FD-1057 of a June 2024 sketch interview with a former Army intelligence officer, puts it at about 11:25 in the morning for about two minutes and calls it potato-shaped with shifting panels. ICA-UAP-D001 (ea18e274b06b352e), an analysis by an intelligence-community partner of AARO, gives 15 February 2022 at 0935 or 0945 for 30 to 180 seconds, and offers sunlight backscattered from snow onto low cloud, at low confidence. This entry sets the three side by side and settles none of the differences.
+
+## What these documents are
+
+Release 3 (June 12, 2026) holds four cards about one February 2022 sighting near Colorado Springs. Three are text and are read here.
+
+- `2cd799fd0c70eda2` (**FBI-UAP-D001**): an FBI FD-302, the form the Bureau uses to record an interview. The interview was held by video call in March 2025. The page says the person "was interviewed via Microsoft Teams by" [cite: card 2cd799fd0c70eda2 p.1 "was interviewed via Microsoft Teams by"] FBI personnel. The interviewee's name and role are redacted. The card's description calls the interviewee a U.S. military service member.
+- `8e4cbdbd3583feba` (**FBI-UAP-D002**): an FBI FD-1057, an electronic communication, recording a forensic-sketch interview in June 2024. The interviewee "provided the following information to aid" [cite: card 8e4cbdbd3583feba p.1 "provided the following information to aid"] in the forensic recreation of the phenomenon. The text calls the interviewee "a former U.S. Army intelligence officer" [cite: card 8e4cbdbd3583feba p.2 "a former U.S. Army intelligence"] and the card carries a redacted sketch enclosure.
+- `ea18e274b06b352e` (**ICA-UAP-D001**): an analysis written by an intelligence-community partner of AARO. Its subject line reads "An Airborne Object Over Cheyenne Mountain in February 2022 was" [cite: card ea18e274b06b352e p.1 "An Airborne Object Over Cheyenne Mountain in February 2022 was"] possibly backscattered sunlight. Most of pages 1, 2 and 4 is redacted, and the analysis proper is on page 3.
+
+The fourth card, `464f81c988dcee9e` (**FBI-UAP-D003**), is a digital rendering of the object made from D002's description. Its page text is a machine-written image description and is not cited here.
+
+The cards redact the witnesses' names and most of the officials'. This entry refers to the witnesses by role, as the records do, and does not try to identify anyone. It is not known from the text whether D001 and D002 record the same person.
+
+## What the interviews describe
+
+The FD-302 places the interviewee at Fort Carson with "four other persons from his unit" [cite: card 2cd799fd0c70eda2 p.1 "Fort Carson. He and four other persons from his unit"], and the analysis describes "five U.S. Army service members at Fort Carson" [cite: card ea18e274b06b352e p.3 "five U.S. Army service members at Fort Carson,"]. Both interviews describe a still object over the mountain, watched for a few minutes. Each record gives its own account of the color and the sky. The FD-302 says the interviewee described the object as "matte white, or off-white in color" [cite: card 2cd799fd0c70eda2 p.1 "matte white, or off-white in color"] and the day as one of "clear blue skies." [cite: card 2cd799fd0c70eda2 p.1 "clear blue skies."] The FD-1057 describes a "creamy/whitish opalescent color" [cite: card 8e4cbdbd3583feba p.2 "creamy/whitish opalescent color"] and a sky in which "there were no clouds." [cite: card 8e4cbdbd3583feba p.2 "there were no clouds"] The analysis, below, cites weather reports that point the other way.
+
+**The FD-302, interviewed March 2025.** The sighting "occurred on a workday in early February 2022, at" and was "approximately 1:00 or 2:00PM in the afternoon." [cite: card 2cd799fd0c70eda2 p.1 "approximately 1:00 or 2:00PM in the afternoon."] The five men were walking toward a building when they looked west. The object "was oval shaped and in a horizontal position, with a" [cite: card 2cd799fd0c70eda2 p.1 "The object was oval shaped and in a horizontal position, with a"] curved indentation on the bottom, and the interviewee called it "bean-shaped". "The object was completely motionless and no sound could be heard" [cite: card 2cd799fd0c70eda2 p.1 "The object was completely motionless and no sound could be heard"]. The group "observed the object for approximately 3-5 minutes, and it did not change its" [cite: card 2cd799fd0c70eda2 p.2 "observed the object for approximately 3-5 minutes, and it did not change its"] position against a low point in the mountain. The surface "was covered in intersecting lines or ridges which formed an abstract polygon" [cite: card 2cd799fd0c70eda2 p.2 "was covered in intersecting lines or ridges which formed an abstract polygon"] pattern. When the group looked away to decide whether to fetch a phone and looked back, the object had gone.
+
+The interviewee also says they were never questioned by AARO: "he was never interviewed by AARO or anyone" [cite: card 2cd799fd0c70eda2 p.2 "he was never interviewed by AARO or anyone"] else about it.
+
+**The FD-1057, interviewed June 2024.** This record puts the sighting at "at approximately 11:25 am," [cite: card 8e4cbdbd3583feba p.2 "at approximately 11:25 am,"] on a February day, with the interviewee and "four other members of his unit" [cite: card 8e4cbdbd3583feba p.2 "along with four other members of his unit, observed a UAP over"] outside an office building. The object was potato-shaped, "shaped with distinct edges and appeared to" [cite: card 8e4cbdbd3583feba p.2 "shaped with distinct edges and appeared to"] look painted in a whitish color, and was made up of "articulating fish scales or panels that were non-" [cite: card 8e4cbdbd3583feba p.2 "articulating fish scales or panels that were non-"] symmetrical. The panels shifted in slow waves while the object stayed still. "After approximately two minutes, the object vanished." [cite: card 8e4cbdbd3583feba p.2 "After approximately two minutes, the object vanished."]
+
+## The three accounts side by side
+
+| | FD-302 (interview March 2025) | FD-1057 (interview June 2024) | Analysis |
+|---|---|---|---|
+| Time of day | about 1:00 or 2:00 in the afternoon | about 11:25 in the morning | 0935 and 0945 on 15 February 2022 |
+| Duration | about 3 to 5 minutes | about 2 minutes | 30 to 180 seconds |
+| Shape | "bean-shaped" | "potato" shaped | "angular, non-symmetrical potato" |
+| Surface | lines forming a polygon pattern | shifting scale-like panels | uneven panels |
+
+The two interview records differ on the hour by several hours and on the length of the sighting. The text does not say whether they describe the same minutes, the same witness or the same day, and this entry does not say either. The analysis gives its own time and does not reconcile the others. Each source gives a different clock time, and none of them is checked against another in the file.
+
+## The analysis and its low confidence
+
+The analysis fixes the sighting as "Colorado at 0935 MNT on 15 February 2022, was possibly" [cite: card ea18e274b06b352e p.3 "Colorado at 0935 MNT on 15 February 2022, was possibly"] backscattering of sunlight. Elsewhere on the same page it gives the sun's position for "At 0945 MST on February 15, 2022, in Colorado Springs," [cite: card ea18e274b06b352e p.3 "At 0945 MST on February 15, 2022, in Colorado Springs,"] as printed. The two time zone labels differ in the document, and we repeat them as they appear.
+
+Its reasoning is that the sun's position would allow backscattering of "sunlight reflecting off snow-covered ground." [cite: card ea18e274b06b352e p.3 "sunlight reflecting off snow-covered ground."] That reflection could light low cloud, which "might" account for the object's visibility, and a small shift of the cloud or the sun could make the reflection vanish. The analysis notes that the witnesses reported clear skies while weather sources show the sky was "partly to mostly cloudy that morning." [cite: card ea18e274b06b352e p.3 "partly to mostly cloudy that morning."] It states that "No anomalous data or characteristics were recorded or" [cite: card ea18e274b06b352e p.3 "No anomalous data or characteristics were recorded or"] assessed, and that no aircraft or balloons were noted in the area [cite: card ea18e274b06b352e p.4 "No aircraft or balloons were noted active in or around"]. The analysis says it "has low confidence in this" [cite: card ea18e274b06b352e p.3 "has low confidence in this"] assessment, because of uncertainty about the witnesses' fields of view, the snow cover and the cloud cover. The release's description of the card says AARO regards the incident as unresolved as of June 2026.
+
+## Related
+
+A different set of cards in this archive concerns October 2023 sightings reported in Colorado Springs, in [Colorado, October 2023](/finds/colorado-october-2023). The cards read here do not mention that period, and this entry does not link the two.
+
+## What we're not claiming
+
+We are not claiming the object was real, and we are not claiming it was not. We do not say the analysis is right or that the witnesses were wrong. It offers a possible explanation at low confidence, and the interview records describe a surface pattern, a shifting-panel texture and a disappearance that the explanation would have to cover, and they describe them differently. We do not say the two interviews record the same witness; the text does not say. Neither interview is checked against the other, and the file does not say whether the March 2025 interview or the June 2024 sketch interview is closer to the original report to AARO. The witnesses are described by role and nothing here points to anyone. Every quotation above is verbatim from the released text, pinned to its card and page. The selection and framing are ours.
+
+### cia-harare-airport-object-july-2008 — Harare, 2 July 2008: A CIA Report of a Disc Over the Airport, and a Decision to Go on High Alert
+
+- URL: https://pursueindex.com/finds/cia-harare-airport-object-july-2008
+- Published: 2026-12-03
+- Cards: 8533936c8107767b
+
+CIA-UAP-017 (8533936c8107767b), in Release 3, is a SECRET//NOFORN CIA information report marked as not finally evaluated, distributed to a long list of agencies on 3 July 2008 under a subject line about a placement on high alert attributed to perceived aggressive foreign posturing. Its text says that an unidentified object hovered at high altitude over Harare International Airport on the afternoon of 2 July 2008, observed possibly by both radar and optical means, with 'beams' emanating from it at one point. People who knew of the incident debated whether it was an advanced foreign reconnaissance device or an object of extraterrestrial origin. Observers described a disc with a hollow center and rotating lights on its underside, which changed colors before the object rose out of sight. The report says the incident resulted in a decision to place a redacted party on high alert. The source of the report is redacted; the entry does not choose between the two explanations the report records.
+
+## What this document is
+
+`8533936c8107767b` (**CIA-UAP-017**), released in Release 3 on June 12, 2026, is a three-page CIA message. It is stamped "Approved for Release 2026 Under Section 1842 of the" [cite: card 8533936c8107767b p.1 "Approved for Release 2026 Under Section 1842 of the"] National Defense Authorization Act for Fiscal Year 2024, and carries a SECRET//NOFORN marking. Page 3 is only the end-of-message line.
+
+The header tells a reader what kind of document it is. It is an "INFORMATION REPORT, NOT FINALLY EVALUATED INTELLIGENCE" [cite: card 8533936c8107767b p.1 "INFORMATION REPORT, NOT FINALLY EVALUATED INTELLIGENCE"]: the agency passing on what a source said, not its own assessment. The distribution runs from the White House Situation Room and the Director of National Intelligence to a long list of military commands and civilian agencies, among them the FAA, the Department of Transportation and the Secret Service [cite: card 8533936c8107767b p.1 "TO: WHITE HOUSE SITUATION ROOM WASHINGTON DC, DNI WASHINGTON DC, SECSTATE"]. The report class is secret, with a distribution date of "DIST: 3 JULY 2008" [cite: card 8533936c8107767b p.1 "DIST: 3 JULY 2008"] and the country "COUNTRY: ZIMBABWE" [cite: card 8533936c8107767b p.1 "COUNTRY: ZIMBABWE"].
+
+The subject line is mostly about something else. It records a placement, with the party redacted, "ALERT DUE TO PERCEIVED AGGRESSIVE FOREIGN POSTURING" [cite: card 8533936c8107767b p.1 "ALERT DUE TO PERCEIVED AGGRESSIVE FOREIGN POSTURING"]. The sighting is reported inside that frame, as an event behind the alert.
+
+## What the report says happened
+
+The text opens with a source, redacted, who "was reporting from Zimbabwe" [cite: card 8533936c8107767b p.2 "was reporting from Zimbabwe"] about an unidentified object hovering at high altitude over Harare International Airport. The object was "observed, possibly by both radar" [cite: card 8533936c8107767b p.2 "Airport. This object was observed, possibly by both radar"] and optical means, in the skies above Harare "during the afternoon of 2 July 2008" [cite: card 8533936c8107767b p.2 "afternoon of 2 July 2008. Reporting"] by the source's account. It hovered at an undetermined altitude directly over the airport [cite: card 8533936c8107767b p.2 "indicated that the object hovered at an undetermined"], and at one point during the observation, "beams" were observed emanating from it [cite: card 8533936c8107767b p.2 "were observed emanating from"].
+
+Paragraph 3 records what was said about it. People aware of the incident "had debated whether the object" [cite: card 8533936c8107767b p.2 "debated whether the object"] was "an advanced reconnaissance device belonging to a foreign" [cite: card 8533936c8107767b p.2 "an advanced reconnaissance device belonging to a foreign"] government or an "unidentified flying object of extraterrestrial origins." [cite: card 8533936c8107767b p.2 "flying object of extraterrestrial origins. According to"] The report does not say who those people were or which view prevailed.
+
+The description is attributed to observers whose identity is redacted. The object was "disc-like in shape with" [cite: card 8533936c8107767b p.2 "observers [REDACTED] the object was disc-like in shape with"] a hollow center, and it "had a series of rotating lights on" [cite: card 8533936c8107767b p.2 "a hollow center, and had a series of rotating lights on"] its underside. After a period under observation from the ground, the lights "shifted colors and the object quickly ascended" [cite: card 8533936c8107767b p.2 "the object shifted colors and the object quickly ascended"] out of visual range.
+
+The paragraph ends with the reason for the report's subject line: "Regardless of the origins," the incident "had resulted in the decision to place the Zimbabwe" [cite: card 8533936c8107767b p.2 "had resulted in the decision to place the Zimbabwe"] on high alert. The word after "Zimbabwe" is not in the text, and the party placed on alert is redacted in the subject line.
+
+## What is redacted
+
+Most of the report is blacked out. Redacted passages include the source, the people who debated the explanations, the observers, the party placed on alert and the paragraph that opens the text. The page does not say who saw the object, whether the radar or the optical observation was the stronger, or how the source learned of it. This entry does not guess at any of that.
+
+## What we're not claiming
+
+We are not claiming an object of unknown origin was over Harare on 2 July 2008, and we are not claiming nothing was. The document is a CIA information report that passes on a source's account and carries the warning that it is not finally evaluated. It records two views among people aware of the incident, a foreign reconnaissance device and a craft of extraterrestrial origin, and does not endorse either. We do not say the radar and optical observation was real; the report says "possibly." We do not say why the alert was ordered beyond what the report states, and we do not infer who made the report or who was placed on alert. Every quotation above is verbatim from the released text, pinned to its card and page. The selection and framing are ours.
+
+### northeastern-orb-site-fbi-2024-2026 — The Northeastern Orb Site: Two FBI Agents on a Patio, a Site Walk That Found Nothing Unusual, and a Red Sphere With a 'White Plasma Sun'
+
+- URL: https://pursueindex.com/finds/northeastern-orb-site-fbi-2024-2026
+- Published: 2026-12-03
+- Cards: ce9a5971eec321e8, 31064dd56886eae1, 7838ea3bee6bd8a7
+
+Three Release 3 cards follow reports from one area in the northeastern United States. FBI-UAP-D007 (ce9a5971eec321e8) records two FBI special agents visiting a homeowner in November 2024 to confirm three years of reports and video, and what the agents themselves saw from the patio: a white pulsating light at or below the tree line and, at about 5:30 pm, a white light above a red one hovering at treetop height. Five photographs were taken, mostly blurry. FBI-UAP-D008 (31064dd56886eae1) records a December 2024 walk of the same ground, which found nothing unusual on the ground or at treetop level, and an assessment that flying a drone or other craft there at night would be unrealistic. FBI-UAP-D009 (7838ea3bee6bd8a7) is a February 2026 interview in which the interviewee describes two identical red spheres, each with what is called a 'white plasma sun'. The entry reads them together and does not try to place the site.
+
+## What these documents are
+
+Release 3 (June 12, 2026) carries a run of FBI documents about reports from one general area in the northeastern United States. The release's own descriptions say the subject matter of the documents and videos in that run corresponds to reports from the same general area. Three of the text cards are read here.
+
+- `ce9a5971eec321e8` (**FBI-UAP-D007**), an FBI FD-1057 electronic communication, November 2024: "UAP Observations at" a redacted location. It records first-hand observations by two FBI special agents.
+- `31064dd56886eae1` (**FBI-UAP-D008**), an FD-1057, December 2024: a site survey of the ground where the agents had seen the lights.
+- `7838ea3bee6bd8a7` (**FBI-UAP-D009**), an FBI FD-302, February 2026: an interview, by video call, with a person who describes seeing two red spheres at their home.
+
+Four short videos in the same release have no transcript, and a fourth text card in the run, FBI-UAP-D004, is not read here. Place names, street details, the homeowners and the agents are redacted throughout. This entry refers to private persons by role, as the records do, and does not infer the site from anything on the pages.
+
+## The agents' visit, November 2024
+
+The record says the agents went to a homeowner's residence. "The purpose of the visit was confirm reports and video that" [cite: card ce9a5971eec321e8 p.3 "The purpose of the visit was confirm reports and video that"] the homeowner had given of unidentified aerial phenomena "over the last three years." [cite: card ce9a5971eec321e8 p.3 "over the last three years."] The evening was overcast, and the first lights the homeowner pointed out from the patio were thought by the homeowner to be homes and other structures.
+
+About twenty minutes later one agent saw what the record calls a "white pulsation of light appear." [cite: card ce9a5971eec321e8 p.3 "white pulsation of light appear."] The light "appeared to an altitude at or below the tree line." [cite: card ce9a5971eec321e8 p.3 "appeared to an altitude at or below the tree line."] It moved horizontally with somewhat erratic movements, and "around less than ten seconds, moving side to side, and then disappeared." [cite: card ce9a5971eec321e8 p.3 "around less than ten seconds, moving side to side, and then disappeared."] The agent also noted other white lights that pulsed at the top of the tree line and then vanished.
+
+The agent took photographs. The record says five were taken, and "however the photos were mostly blurry and do not provide much context." [cite: card ce9a5971eec321e8 p.3 "however the photos were mostly blurry and do not provide much context."] A tripod or other stable platform would be needed for clearer images.
+
+At about 5:30 pm both agents watched a second event. "The UAP appeared as a bright white light above" [cite: card ce9a5971eec321e8 p.4 "The UAP appeared as a bright white light above"] a bright red light, hovering at about treetop height. It then moved quickly from right to left and disappeared, and it reappeared where it started, moved again and disappeared again. The text puts it as "tree-top height, moved quickly from right to left, disappeared, then re-" [cite: card ce9a5971eec321e8 p.4 "tree-top height, moved quickly from right to left, disappeared, then re-"] appeared at its first position. The agents stayed until about 6:10 pm.
+
+## The site walk, December 2024
+
+The December record says the purpose was to photograph and survey the places where the agents had seen the lights. The agents followed a marked trail, about a two-mile loop around a redacted place [cite: card 31064dd56886eae1 p.2 "Agents followed a marked trail which was approximately a"] [cite: card 31064dd56886eae1 p.2 "two mile loop around"], and went down to the water's edge [cite: card 31064dd56886eae1 p.2 "descended to the water's edge"]. In the vicinity of the November observations, the record says there did not appear to be "anything unusual present on the ground or at treetop level." [cite: card 31064dd56886eae1 p.2 "anything unusual present on the ground or at treetop level."] The same finding is recorded for the north side. The record notes an area once used as a fire pit [cite: card 31064dd56886eae1 p.2 "that appeared to be a once used as a fire pit"], with no "evidence of recent burns" [cite: card 31064dd56886eae1 p.2 "evidence of recent burns as the ground was blanketed with leaves"].
+
+The agents also gave an assessment of tree cover: they "assessed that it would be unrealistic for someone to fly a drone or other craft" [cite: card 31064dd56886eae1 p.2 "assessed that it would be unrealistic for someone to fly a drone or other craft"] at night, given the risk of "crashing into tree limbs." [cite: card 31064dd56886eae1 p.2 "at night without the risk of crashing into tree limbs."] That is the agents' assessment of one explanation, about the ground they walked. The record does not offer another explanation.
+
+## The interview, February 2026
+
+The February 2026 interview is with a person who, on arriving home one night, saw an intense bright light hovering below the tree line in the backyard. A second person came out to look. The interviewee described a red sphere "that was about one meter in diameter." [cite: card 7838ea3bee6bd8a7 p.1 "that was about one meter in diameter."] Inside it, at the center, was what the interviewee called a "white plasma sun" [cite: card 7838ea3bee6bd8a7 p.1 "white plasma sun"] about the size of a basketball.
+
+A second, identical sphere hovered above the first. The record says "The orbs were silent and moved in a smooth motion." [cite: card 7838ea3bee6bd8a7 p.2 "The orbs were silent and moved in a smooth motion."] and that they "moved in tandem as if they were flying in formation or were tethered" [cite: card 7838ea3bee6bd8a7 p.2 "moved in tandem as if they were flying in formation or were tethered"] together. A video was taken once they were above the trees, and the record attaches it; this archive has no text for video. A few weeks later the interviewee says several white orbs crossed much higher, each about the size of a dime held at arm's length.
+
+The interview's date, the person's background and the address are redacted, and the page does not say whether the interviewee is the homeowner of the November 2024 visit.
+
+## What the records have in common, and what they leave out
+
+All three records are about lights at or near the tree line in one redacted area. The November record has two agents who report their own sightings, and the December survey is a check by agents of the ground those sightings came from. The February interview is a separate account about spheres. The records do not say that the interviewee and the homeowner are the same person, that the sphere and the lights are the same phenomenon, or what any of them was.
+
+## What we're not claiming
+
+We are not claiming the lights were an unknown craft, and we are not claiming they were ordinary lights. The agents' note on drones is their assessment of one idea, based on trees on one December morning. It does not rule out other explanations, and the record does not discuss any. The agents' blurry photographs and the interview's video are not in the text this entry reads, and we do not assess them. The phrase "white plasma sun" is the interview's phrase. We do not infer the site, the homeowners or the agents, and we do not link these records to any other part of the archive. The records are the Bureau's own summaries and we do not know what was left out. Every quotation above is verbatim from the released text, pinned to its card and page. The selection and framing are ours.
+
+### state-department-uap-cables-1985-2023 — Five State Department 'UAP' Cables, 1985–2023: A Crew's Forty Minutes of Corkscrews, a Radar Contact, and Three Cables That Are Not About Objects
+
+- URL: https://pursueindex.com/finds/state-department-uap-cables-1985-2023
+- Published: 2026-12-03
+- Cards: 9877727cd0d1bbfe, 8f354cf1d1f821f0, ff30c985595153f3, 5847028ebb855cf8, c48c078b811c0fd7
+
+Release 1 carries five State Department cables, State Department UAP Cable 001 to 005, from 1985 to 2023. Cable 002 (9877727cd0d1bbfe), from the embassy in Dushanbe on 31 January 1994, reports that an airline's chief pilot and two American pilot colleagues saw a light of enormous intensity at 41,000 feet over Kazakhstan, watched it for about forty minutes as it moved in circles, corkscrews and 90-degree turns, and later flew under contrails the chief pilot estimated at about 100,000 feet. The embassy adds that it has no opinion of its own. Cable 001 (8f354cf1d1f821f0), from Port Moresby in January 1985, passes on a request from Papua New Guinea's intelligence organization about high-altitude overflights after a pilot's radar contact. Cables 003 (ff30c985595153f3), 004 (5847028ebb855cf8) and 005 (c48c078b811c0fd7) mention UFOs or UAP in passing and are about a Russian foreign-ministry denial, a civil-society group and a congressional hearing. The entry names no pilot; everyone is described by role.
+
+## What these documents are
+
+Release 1 (May 8, 2026) includes five cables from the State Department, each titled as a State Department UAP cable with a number. They span almost forty years and were sent from five embassies. Only two are accounts of something seen in the sky. This entry reads those two first and then the other three.
+
+- `8f354cf1d1f821f0` (**Cable 001**): Port Moresby, Papua New Guinea, January 28, 1985.
+- `9877727cd0d1bbfe` (**Cable 002**): Dushanbe, Tajikistan, January 31, 1994.
+- `ff30c985595153f3` (**Cable 003**): Moscow, October 30, 2001.
+- `5847028ebb855cf8` (**Cable 004**): Ashgabat, Turkmenistan, November 12, 2004.
+- `c48c078b811c0fd7` (**Cable 005**): Mexico City, September 16, 2023.
+
+The cables name embassy staff, foreign officials and private people. This entry refers to all of them by role or institution. In particular, it does not name the airline pilots in Cable 002; the cable names its chief pilot, and we refer to him as the chief pilot.
+
+## Cable 002: a light over Kazakhstan, January 1994
+
+The subject line reads "TAJIK AIR PILOTS REPORT UNIDENTIFIED FLYING OBJECT" [cite: card 9877727cd0d1bbfe p.1 "TAJIK AIR PILOTS REPORT UNIDENTIFIED FLYING OBJECT"]. The embassy reports that the airline's chief pilot, a U.S. citizen, and his two American pilot colleagues told it on January 29 that on January 27 they "HAD ENCOUNTERED A UFO WHILE FLYING AT 41,000 FEET IN THEIR BOEING" [cite: card 9877727cd0d1bbfe p.1 "HAD ENCOUNTERED A UFO WHILE FLYING AT 41,000 FEET IN THEIR BOEING"] 747SP, over Kazakhstan [cite: card 9877727cd0d1bbfe p.2 "747SP AT LAT 45 NORTH AND LONG 55 EAST, OVER KAZAKHSTAN."].
+
+**What the crew reported.** They first saw a bright light of enormous intensity approaching from over the eastern horizon at great speed and at a much higher altitude than their own. They "WATCHED THE OBJECT FOR SOME FORTY MINUTES AS IT" [cite: card 9877727cd0d1bbfe p.2 "THEY WATCHED THE OBJECT FOR SOME FORTY MINUTES AS IT"] "MANEUVERED IN CIRCLES, CORKSCREWS AND MADE 90-DEGREE TURNS AT" [cite: card 9877727cd0d1bbfe p.2 "MANEUVERED IN CIRCLES, CORKSCREWS AND MADE 90-DEGREE TURNS AT"] rapid rates of speed. The chief pilot took several photographs with a pocket camera, and the cable says copies would be sent "IF THEY COME OUT." [cite: card 9877727cd0d1bbfe p.2 "IF THEY COME OUT."] The released card contains no photographs. The object then took a horizontal high-speed course and disappeared over the horizon.
+
+It was dark, and "UNABLE TO DISCERN ITS SHAPE." [cite: card 9877727cd0d1bbfe p.2 "UNABLE TO DISCERN ITS SHAPE."] About forty-five minutes after the first sighting, as the sun was rising, the aircraft "FLEW UNDER THE CONTRAILS WHICH THE OBJECT HAD LEFT BEHIND." [cite: card 9877727cd0d1bbfe p.2 "FLEW UNDER THE CONTRAILS WHICH THE OBJECT HAD LEFT BEHIND."] The chief pilot put the contrails at about 100,000 feet, "OF THE CONTRAILS AT APPROXIMATELY 100,000 FEET, NOTING THAT THERE" [cite: card 9877727cd0d1bbfe p.2 "OF THE CONTRAILS AT APPROXIMATELY 100,000 FEET, NOTING THAT THERE"] was too little moisture at that height for ordinary aircraft to make contrails. That altitude is an estimate by a pilot, relayed by an embassy. The cable does not say how it was made.
+
+**What the embassy said.** The embassy suggested the object might have been a meteor skipping off the atmosphere [cite: card 9877727cd0d1bbfe p.2 "3.  TO OUR SUGGESTION THAT THE OBJECT MIGHT HAVE BEEN A METEOR"]. The crew rejected it: they had seen thousands of "falling stars" and said this was "NOTHING LIKE A METEOR." [cite: card 9877727cd0d1bbfe p.2 "NOTHING LIKE A METEOR."] The chief pilot's own opinion, which the cable says his crew seemed to support, was "THAT THE OBJECT WAS EXTRATERRESTRIAL AND UNDER" [cite: card 9877727cd0d1bbfe p.2 "SEEMED TO SUPPORT, THAT THE OBJECT WAS EXTRATERRESTRIAL AND UNDER"] intelligent control. That opinion is the pilot's. The embassy adds none of its own: "WE HAVE NO OPINION AND REPORT THE ABOVE FOR WHAT IT" [cite: card 9877727cd0d1bbfe p.2 "4.  COMMENT: WE HAVE NO OPINION AND REPORT THE ABOVE FOR WHAT IT"] may be worth.
+
+The cable is addressed to the Secretary of State and copied to other embassies and to two intelligence agencies. The card's title says Kazakhstan, but the cable is from the embassy in Dushanbe; the incident was over Kazakhstan.
+
+## Cable 001: an inquiry about overflights, January 1985
+
+The Port Moresby cable is a different kind of document: an embassy relaying a host-country intelligence service's questions. The subject is "PAPUA NEW GUINEA INQUIRY RE OVERFLIGHTS". The embassy received an informal inquiry about "REPORTED SIGHTINGS OF HIGH-ALTITUDE, HIGH-SPEED AIRCRAFT" [cite: card 8f354cf1d1f821f0 p.1 "REPORTED SIGHTINGS OF HIGH-ALTITUDE, HIGH-SPEED AIRCRAFT"] on the evening of January 24, after residents had been frightened and the provincial premier called a public meeting.
+
+The report the intelligence organization put some credence in came from an airline pilot, who said his radar picked up aircraft flying at "HIGH ALTITUDE AND HIGH SPEED WHEN HE WAS OVER ANGORAM" [cite: card 8f354cf1d1f821f0 p.2 "ALTITUDE AND HIGH SPEED WHEN HE WAS OVER ANGORAM (VIC 4"] after take-off. Residents reported contrails from one aircraft moving north to south and from six to eight moving south to north. The embassy "TOLD NIO WE KNEW OF NO B-52 OVERFLIGHTS AND NO U.S." [cite: card 8f354cf1d1f821f0 p.2 "TOLD NIO WE KNEW OF NO B-52 OVERFLIGHTS AND NO U.S."] aircraft in the airspace that day, and said the information was "VERY SKETCHY" [cite: card 8f354cf1d1f821f0 p.2 "IS VERY SKETCHY AND SOURCES WERE UNSURE OF THE"]. It asked Washington to confirm. No reply is in the card.
+
+## Cables 003 to 005: filed with the set, not reports of objects
+
+The remaining three cables use the word UFO or UAP, but none reports an unidentified object.
+
+- **Cable 003** has the subject "UFOS OVER GEORGIA: STRANGE ENCOUNTERS OF AN MFA" [cite: card ff30c985595153f3 p.1 "UFOS OVER GEORGIA: STRANGE ENCOUNTERS OF AN MFA"]. It is a report of a meeting with Russian foreign-ministry officials who denied that Russian planes had flown over a Georgian valley. A desk chief said that reports of planes "MIGHT AS WELL HAVE BEEN ABOUT" [cite: card ff30c985595153f3 p.2 "REPORTS OF PLANES IN THE AREA MIGHT AS WELL HAVE BEEN ABOUT"] UFOs. The embassy's own comment was that to suggest they were UFOs "WOULD BE HUMOROUS IF IT WERE NOT" [cite: card ff30c985595153f3 p.4 "COULD BE UFOS WOULD BE HUMOROUS IF IT WERE NOT"] for the seriousness of the airspace violations. The card's title says Tbilisi; the cable is from Moscow.
+- **Cable 004** has the subject "TURKMENISTAN, CIVIL SOCIETY AND UFOS" [cite: card 5847028ebb855cf8 p.1 "TURKMENISTAN, CIVIL SOCIETY AND UFOS"]. It describes a civil-society group that studied the subject at first and became a reliable partner for registering other organizations. The group's members say that "everyone is interested in UFOs" [cite: card 5847028ebb855cf8 p.2 "everyone is interested in UFOs"] locally. The embassy's comment: "Crazy?  Like a fox; and worthy of USG" [cite: card 5847028ebb855cf8 p.4 "Crazy?  Like a fox; and worthy of USG"] attention and support.
+- **Cable 005** is a weekly political summary dated "Sep 16, 2023 / 160150Z SEP 23" [cite: card c48c078b811c0fd7 p.1 "Sep 16, 2023 / 160150Z SEP 23"], although the card's title says 2003. One item reports that "Congress heard testimony on unidentified aerial phenomenon (UAP)" [cite: card c48c078b811c0fd7 p.5 "Congress heard testimony on unidentified aerial phenomenon (UAP)"] in Mexico's legislature. The cable adds that scientists have discredited alleged alien corpses that one of the presenters had shown before [cite: card c48c078b811c0fd7 p.6 "Scientists have discredited previous alleged alien"].
+
+## What we're not claiming
+
+We are not claiming the crew saw an unknown craft, and we are not claiming they saw something ordinary. The cable is an embassy's relay of a verbal account. The 100,000-foot estimate, the forty minutes and the maneuvers are the crew's, and the embassy says it has no opinion. The photographs are not in the card. We do not name the pilots, and we do not say whether the extraterrestrial view in the cable was held by the whole crew; the cable says only that the crew "seemed to support" it. Cable 001 relays a foreign agency's inquiry; it does not say what the aircraft were. Cables 003 to 005 are included because the archive files them under the label, not because they report objects. The archive's titles disagree with the cables in three places, as noted above, and we keep the record as it stands. Every quotation above is verbatim from the released text, pinned to its card and page. The selection and framing are ours.
 
 ### aawsap-dird-shelf-2009-2010 — The AAWSAP Report Shelf: 37 Defense Intelligence Reference Documents, 2009–2011
 
