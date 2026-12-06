@@ -49,6 +49,16 @@ def test_a_matching_resave_disposition_does_not_fail(w):
     assert len(w.new_rows()) == 1
 
 
+def test_a_resave_row_with_ocr_from_new_covers_the_pair(w):
+    cid = _drifted(w)
+    w.dispositions.write_text(json.dumps({
+        "card_id": cid, "old_sha256": sha(OLD_BODY), "new_sha256": sha(NEW_BODY),
+        "disposition": "resave-content-verified", "reviewed_at": "2026-11-21",
+        "evidence": "re-save, same content", "evidence_ref": "3" * 64, "ocr_from": sha(NEW_BODY),
+    }) + "\n")
+    assert w.run(*_flags(w)) == 0
+
+
 def test_a_content_changed_disposition_does_not_cover(w):
     cid = _drifted(w)
     _disposition(w, cid, "content-changed")
