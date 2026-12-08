@@ -14,7 +14,7 @@
 - [Support](https://pursueindex.com/support): Operator contact + funding posture.
 - [API](https://pursueindex.com/api): Machine-readable endpoints (manifest, pages, embeddings).
 - [Removed](https://pursueindex.com/removed): Cards dropped entirely from the upstream manifest; bytes preserved here.
-- [Altered](https://pursueindex.com/altered): Cards where upstream re-published bytes under the same identifier. Review found 0 content edits among the 71 reviewed; 17 not yet reviewed. Bytes-changed receipts remain on each card page.
+- [Altered](https://pursueindex.com/altered): Cards where upstream re-published bytes under the same identifier. Review found 0 content edits among the 71 reviewed; 1 not yet reviewed. Bytes-changed receipts remain on each card page.
 
 ## Cards
 
