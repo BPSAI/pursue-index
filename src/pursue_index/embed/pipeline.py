@@ -9,22 +9,30 @@ Idempotent: a row keyed by ``(card_id, page, model_id, text_sha)`` is
 only embedded once across runs; an unchanged corpus is a no-op. When a
 page's text does change, the fresh row supersedes the prior row for that
 ``(card_id, page)`` — ``index.json`` holds one row per page.
+
+Each batch is saved before the next is bought, so an interrupted run keeps
+what it paid for. An index that cannot be read stops the run before any call.
 """
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Protocol
 
 from pursue_index import get_logger
 from pursue_index.embed.publish import dedupe_latest_wins
 from pursue_index.embed.store import (
+    FLOAT_BYTES,
+    VECTORS_NAME,
     EmbedSummary,
     IndexRow,
     PageRow,
     iter_card_pages,
     load_existing_index,
     load_prior_index_rows,
+    repair_store,
+    trim_to_whole_vectors,
     vectors_to_bytes,
     without_current_vector,
     write_index,
@@ -82,13 +90,13 @@ def _embed_new_rows(
     new_rows: list[PageRow],
     embedder: Embedder,
     batch_size: int,
-    starting_offset: int,
+    vectors_path: Path,
+    index_path: Path,
     starting_dim: int,
     summary: EmbedSummary,
-) -> tuple[bytes, list[IndexRow], int]:
-    """Run new_rows through the embedder; return (bytes, index_rows, dim)."""
-    new_index_rows: list[IndexRow] = []
-    accumulated = bytearray()
+    augmented_by: dict[str, str] | None,
+) -> None:
+    """Embed ``new_rows``, saving each batch before the next one is bought."""
     dim = starting_dim
     for batch in _batched(new_rows, batch_size):
         result = embedder.embed_texts([r.text for r in batch])
@@ -96,20 +104,22 @@ def _embed_new_rows(
             continue
         if dim == 0:
             dim = len(result.vectors[0])
-        chunk = vectors_to_bytes(result.vectors)
-        for i, page_row in enumerate(batch):
-            offset = starting_offset + len(accumulated) + i * dim * 4
-            new_index_rows.append(
-                IndexRow(
-                    card_id=page_row.card_id,
-                    page=page_row.page,
-                    text_sha=page_row.text_sha,
-                    offset=offset,
-                )
+        start = trim_to_whole_vectors(vectors_path, dim)
+        index_rows = [
+            IndexRow(
+                card_id=page_row.card_id,
+                page=page_row.page,
+                text_sha=page_row.text_sha,
+                offset=start + i * dim * FLOAT_BYTES,
             )
-        accumulated.extend(chunk)
+            for i, page_row in enumerate(batch)
+        ]
+        _persist(
+            vectors_path, index_path, embedder.model, dim,
+            vectors_to_bytes(result.vectors), index_rows, augmented_by=augmented_by,
+        )
+        summary.embedded += len(index_rows)
         summary.total_tokens += result.total_tokens
-    return bytes(accumulated), new_index_rows, dim
 
 
 def _select_new_rows(
@@ -158,9 +168,14 @@ def _persist(
     The vector bytes for superseded rows remain on disk (they're already
     appended at this point); only the index reference is removed.
     Compaction is a separate concern.
+
+    The vectors are synced before the index names them, so an interrupt at any
+    point leaves at worst unreferenced bytes.
     """
     with vectors_path.open("ab") as fh:
         fh.write(new_bytes)
+        fh.flush()
+        os.fsync(fh.fileno())
 
     prior_rows = load_prior_index_rows(index_path)
     all_index_rows = dedupe_latest_wins(
@@ -217,7 +232,7 @@ def _prepare_paths(out_root: Path, model_id: str) -> tuple[Path, Path]:
     """Ensure ``{out_root}/{model_id}/`` exists; return (vectors, index) paths."""
     out_dir = out_root / model_id
     out_dir.mkdir(parents=True, exist_ok=True)
-    return out_dir / "vectors.bin", out_dir / "index.json"
+    return out_dir / VECTORS_NAME, out_dir / "index.json"
 
 
 def embed_run(
@@ -252,20 +267,17 @@ def embed_run(
     summary = EmbedSummary(
         skipped=skipped, cards_seen=len({r.card_id for r in all_rows})
     )
+    if new_rows:
+        rate = _resolve_rate(embedder, usd_per_million_tokens)
+        _check_and_log_start(new_rows, skipped, cost_cap_usd, rate, model_id)
+    repair_store(index_path)
     if not new_rows:
         _handle_noop(index_path, model_id, prior_dim, skipped, augmented_by)
         return summary
 
-    rate = _resolve_rate(embedder, usd_per_million_tokens)
-    _check_and_log_start(new_rows, skipped, cost_cap_usd, rate, model_id)
-    next_offset = vectors_path.stat().st_size if vectors_path.exists() else 0
-    new_bytes, new_index_rows, dim = _embed_new_rows(
-        new_rows, embedder, batch_size, next_offset, prior_dim, summary,
+    _embed_new_rows(
+        new_rows, embedder, batch_size, vectors_path, index_path, prior_dim,
+        summary, augmented_by,
     )
-    _persist(
-        vectors_path, index_path, model_id, dim, new_bytes, new_index_rows,
-        augmented_by=augmented_by,
-    )
-    summary.embedded = len(new_index_rows)
     log.info("embed.run.done", embedded=summary.embedded, model=model_id)
     return summary

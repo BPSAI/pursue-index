@@ -32,6 +32,7 @@ def test_a_card_without_current_vectors_is_content_work(
         index = root / "embeddings" / "voyage-3" / "index.json"
         index.parent.mkdir(parents=True)
         write_index(index, "voyage-3", 2, [IndexRow(CARD, 1, text_sha(embedded), 0)])
+        (index.parent / "vectors.bin").write_bytes(b"\0" * 8)
 
     check = preview_scope(repo, receipt(), SHA, root)
 
