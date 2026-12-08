@@ -9,13 +9,15 @@ from __future__ import annotations
 
 import json
 import os
+import stat
 import struct
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
 
 from pursue_index.embed.pipeline import embed_run
-from pursue_index.embed.store import IndexRow, load_prior_index_rows, write_index
+from pursue_index.embed.store import IndexRow, load_prior_index_rows, repair_store, write_index
 from pursue_index.embed.voyage import EmbedResult
 
 DIM = 4
@@ -61,6 +63,12 @@ class Store:
         embedder = embedder or FakeEmbedder()
         embed_run(self.ocr, self.out, embedder, **kwargs)  # type: ignore[arg-type]
         return [t for call in embedder.calls for t in call]
+
+    def forget_vectors_record(self) -> None:
+        """Make the index one written before it recorded its vector file."""
+        payload = json.loads(self.index.read_text())
+        payload.pop("vectors", None)
+        self.index.write_text(json.dumps(payload))
 
     def stored(self) -> dict[int, list[float]]:
         """Each indexed page's vector, read back at its offset."""
@@ -116,6 +124,7 @@ ROW = {"card_id": "card", "page": 1, "text_sha": "s", "offset": 0}
         pytest.param(b'{"dim": 4, "pages": {}}', id="pages-not-a-list"),
         pytest.param(b'{"dim": 4, "pages": [{"card_id": "card"}]}', id="row-missing-fields"),
         pytest.param(json.dumps({"dim": 0, "pages": [ROW]}).encode(), id="rows-without-dim"),
+        pytest.param(b'{"dim": 4, "pages": [], "vectors": {}}', id="empty-vectors-record"),
     ],
 )
 def test_an_unreadable_index_stops_before_any_paid_call(store: Store, content: bytes) -> None:
@@ -129,7 +138,7 @@ def test_an_unreadable_index_stops_before_any_paid_call(store: Store, content: b
     with pytest.raises(RuntimeError) as stopped:
         store.embed(embedder)
 
-    assert str(store.index) in str(stopped.value)
+    _assert_names_both_files(store, str(stopped.value))
     assert embedder.calls == []
     assert store.index.read_bytes() == content
     assert store.vectors.read_bytes() == vectors
@@ -147,7 +156,7 @@ def test_a_missing_vector_file_stops_before_any_paid_call(store: Store) -> None:
     with pytest.raises(RuntimeError) as stopped:
         store.embed(embedder)
 
-    assert str(store.vectors) in str(stopped.value)
+    _assert_names_both_files(store, str(stopped.value))
     assert embedder.calls == []
     assert store.index.read_bytes() == index
 
@@ -182,6 +191,7 @@ def test_a_partial_first_vector_is_trimmed_when_there_is_no_index(store: Store) 
 def test_a_page_whose_vector_was_cut_is_embedded_again(store: Store) -> None:
     store.pages("alpha", "beta", "gamma")
     store.embed()
+    store.forget_vectors_record()
     os.truncate(store.vectors, 2 * STRIDE + 3)
 
     assert store.embed() == ["gamma"]
@@ -193,6 +203,7 @@ def test_a_cut_page_outside_the_run_never_takes_another_pages_vector(store: Stor
     """``limit`` leaves one cut page for later; its old offset is now reused."""
     store.pages("alpha", "beta", "gamma")
     store.embed()
+    store.forget_vectors_record()
     os.truncate(store.vectors, STRIDE + 3)
 
     assert store.embed(limit=1) == ["beta"]
@@ -241,3 +252,143 @@ def test_an_interrupt_keeps_the_batches_already_paid_for(store: Store) -> None:
     assert store.stored() == _expected("alpha", "beta")
     assert store.embed(batch_size=1) == ["gamma"]
     assert store.stored() == _expected("alpha", "beta", "gamma")
+
+
+class SpoiledBatch(FakeEmbedder):
+    """Returns ``spoil(vectors)`` for one call and correct vectors for the rest."""
+
+    def __init__(self, call: int, spoil: Callable[[list[list[float]]], list[list[float]]]) -> None:
+        super().__init__()
+        self.call, self.spoil = call, spoil
+
+    def embed_texts(self, texts: list[str], input_type: str = "document") -> EmbedResult:
+        result = super().embed_texts(texts, input_type)
+        if len(self.calls) == self.call:
+            result = EmbedResult(vectors=self.spoil(result.vectors), total_tokens=1)
+        return result
+
+
+SPOILED = [
+    pytest.param(lambda vs: vs[1:], id="one-vector-short"),
+    pytest.param(lambda vs: [], id="no-vectors"),
+    pytest.param(lambda vs: [*vs, vs[0]], id="one-vector-extra"),
+    pytest.param(lambda vs: [vs[0], vs[1][:-1]], id="short-vector"),
+    pytest.param(lambda vs: [vs[0] + [9.0], vs[1][:-1]], id="lengths-that-cancel-out"),
+    pytest.param(lambda vs: [[], []], id="empty-vectors"),
+]
+
+
+@pytest.mark.parametrize("spoil", SPOILED)
+def test_a_batch_without_one_whole_vector_per_page_stops_the_run(
+    store: Store, spoil: Callable[[list[list[float]]], list[list[float]]]
+) -> None:
+    texts = ("alpha", "beta", "gamma", "delta", "epsilon", "zeta")
+    store.pages(*texts)
+    embedder = SpoiledBatch(2, spoil)
+
+    with pytest.raises(RuntimeError, match="Nothing from this batch was saved"):
+        store.embed(embedder, batch_size=2)
+
+    assert len(embedder.calls) == 2
+    assert store.stored() == _expected("alpha", "beta")
+    assert store.vectors.stat().st_size == 2 * STRIDE
+    assert store.embed(batch_size=2) == ["gamma", "delta", "epsilon", "zeta"]
+    assert store.stored() == _expected(*texts)
+
+
+@pytest.mark.parametrize("spoil", SPOILED)
+def test_a_bad_first_batch_saves_nothing(
+    store: Store, spoil: Callable[[list[list[float]]], list[list[float]]]
+) -> None:
+    store.pages("alpha", "beta", "gamma")
+
+    with pytest.raises(RuntimeError, match="Nothing from this batch was saved"):
+        store.embed(SpoiledBatch(1, spoil), batch_size=2)
+
+    assert not store.vectors.exists()
+    assert not store.index.exists()
+
+
+# --- the pair --------------------------------------------------------------
+
+
+def _assert_refused(store: Store) -> None:
+    """The run stops before any paid call and leaves both files alone."""
+    before = store.index.read_bytes(), store.vectors.read_bytes()
+    embedder = FakeEmbedder()
+    with pytest.raises(RuntimeError) as stopped:
+        store.embed(embedder)
+    _assert_names_both_files(store, str(stopped.value))
+    assert embedder.calls == []
+    assert (store.index.read_bytes(), store.vectors.read_bytes()) == before
+
+
+def _assert_names_both_files(store: Store, message: str) -> None:
+    assert str(store.index) in message
+    assert str(store.vectors) in message
+    assert "together, from the same backup" in message
+
+
+def test_an_older_index_beside_a_rebuilt_vector_file_is_refused(store: Store) -> None:
+    """Same length, different pages: the old offsets name other pages' vectors."""
+    store.pages("alpha", "beta", "gamma")
+    store.embed()
+    older = store.index.read_bytes()
+    raw = store.vectors.read_bytes()
+    store.vectors.write_bytes(raw[:STRIDE] + raw[2 * STRIDE :] + raw[STRIDE : 2 * STRIDE])
+    store.index.write_bytes(older)
+
+    _assert_refused(store)
+
+
+def test_an_index_beside_a_shorter_vector_file_is_refused(store: Store) -> None:
+    store.pages("alpha", "beta")
+    store.embed()
+    os.truncate(store.vectors, STRIDE)
+
+    _assert_refused(store)
+
+
+def test_vectors_appended_after_the_index_was_written_are_not_a_mismatch(store: Store) -> None:
+    """An interrupt between the append and the index write leaves this pair."""
+    store.pages("alpha")
+    store.embed()
+    with store.vectors.open("ab") as fh:
+        fh.write(b"\x01" * STRIDE)
+    store.pages("alpha", "beta")
+
+    assert store.embed() == ["beta"]
+    assert store.embed() == []
+    assert store.stored() == _expected("alpha", "beta")
+
+
+# --- file modes ------------------------------------------------------------
+
+
+def _mode(path: Path) -> int:
+    return stat.S_IMODE(path.stat().st_mode)
+
+
+def test_write_index_keeps_the_mode_of_the_file_it_replaces(store: Store) -> None:
+    store.pages("alpha")
+    store.embed()
+    assert _mode(store.index) == 0o644
+    store.index.chmod(0o664)
+
+    write_index(store.index, "voyage-3", DIM, load_prior_index_rows(store.index))
+
+    assert _mode(store.index) == 0o664
+
+
+def test_repair_store_keeps_the_modes_of_both_files(store: Store) -> None:
+    store.pages("alpha", "beta")
+    store.embed()
+    store.forget_vectors_record()
+    os.truncate(store.vectors, STRIDE + 3)
+    store.index.chmod(0o664)
+    store.vectors.chmod(0o664)
+
+    repair_store(store.index)
+
+    assert store.stored() == _expected("alpha")
+    assert (_mode(store.index), _mode(store.vectors)) == (0o664, 0o664)

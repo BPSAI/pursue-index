@@ -23,8 +23,6 @@ from typing import Protocol
 from pursue_index import get_logger
 from pursue_index.embed.publish import dedupe_latest_wins
 from pursue_index.embed.store import (
-    FLOAT_BYTES,
-    VECTORS_NAME,
     EmbedSummary,
     IndexRow,
     PageRow,
@@ -32,10 +30,14 @@ from pursue_index.embed.store import (
     load_existing_index,
     load_prior_index_rows,
     repair_store,
-    trim_to_whole_vectors,
-    vectors_to_bytes,
     without_current_vector,
     write_index,
+)
+from pursue_index.embed.vectors_file import (
+    FLOAT_BYTES,
+    VECTORS_NAME,
+    trim_to_whole_vectors,
+    vectors_to_bytes,
 )
 from pursue_index.embed.voyage import EmbedResult
 
@@ -86,6 +88,22 @@ def _check_cost_cap(
     return est
 
 
+def _check_batch(vectors: list[list[float]], pages: int, dim: int) -> None:
+    """Raise unless there is one vector per page, each ``dim`` long.
+
+    Pages and vectors are matched by position, so one missing number would give
+    every page after it another page's vector, under a hash that says it is current.
+    """
+    lengths = sorted({len(v) for v in vectors})
+    if dim == 0 or len(vectors) != pages or lengths != [dim]:
+        raise RuntimeError(
+            f"Embed run stopped: the embedder returned {len(vectors)} vectors of length "
+            f"{lengths} for {pages} pages; expected one per page, each of length "
+            f"{dim or 'at least 1'}. Nothing from this batch was saved; earlier batches "
+            "were. Run again to continue."
+        )
+
+
 def _embed_new_rows(
     new_rows: list[PageRow],
     embedder: Embedder,
@@ -100,10 +118,9 @@ def _embed_new_rows(
     dim = starting_dim
     for batch in _batched(new_rows, batch_size):
         result = embedder.embed_texts([r.text for r in batch])
-        if not result.vectors:
-            continue
-        if dim == 0:
+        if dim == 0 and result.vectors:
             dim = len(result.vectors[0])
+        _check_batch(result.vectors, len(batch), dim)
         start = trim_to_whole_vectors(vectors_path, dim)
         index_rows = [
             IndexRow(
