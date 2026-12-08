@@ -18,7 +18,8 @@ examined is recorded as a failure and the run continues, leaving that item
 outstanding in the coverage report so the shortfall carries it. Each page is
 committed as soon as it is described (``vision.persist``), so an interrupted
 run keeps what it paid for and a resume buys only the rest. A sidecar or index
-that is on disk but unreadable stops the run before its first call.
+that is on disk but unreadable stops the run before its first call, and the
+first one that cannot be written stops it before the next.
 
 An examination that describes nothing is its own outcome: the call returned,
 but the page carries no text a reader could retrieve, so it is recorded as
@@ -28,9 +29,10 @@ empty and stays outstanding rather than counting toward coverage.
 ``--live`` path: spend is metered from each response's reported usage, and the
 run stops *before* any call whose worst case would not fit under the cap,
 rather than checking after the fact and tolerating overspend. A call that fails
-is charged its worst case, since it may still be billed. Items the budget cuts
-off are simply never examined, so they stay outstanding and the coverage report's shortfall names them —
-the same path a failure or an empty result takes.
+is charged its worst case, since it may still be billed, unless the API refused
+it as rate limited or overloaded. Items the budget cuts off are simply never
+examined, so they stay outstanding and the coverage report's shortfall names
+them — the same path a failure or an empty result takes.
 """
 
 from __future__ import annotations
@@ -43,12 +45,18 @@ from pathlib import Path
 from typing import Any
 
 from pursue_index import get_logger
-from pursue_index.vision.client import VISION_MODEL
+from pursue_index.vision.client import VISION_MODEL, refused_unbilled
 from pursue_index.vision.clips import keyframe_fields
 from pursue_index.vision.eligibility import CoverageKey, EligibleItem
 from pursue_index.vision.index import register_cards
 from pursue_index.vision.persist import PageWriter, require_readable
-from pursue_index.vision.sidecar import SidecarPage, normalize_observations, page_has_content
+from pursue_index.vision.sidecar import (
+    ObservationsWriteError,
+    SidecarPage,
+    UnreadableObservationsError,
+    normalize_observations,
+    page_has_content,
+)
 from pursue_index.vision.spend import SpendBudget
 
 log = get_logger(__name__)
@@ -64,6 +72,7 @@ class VisionRunReport:
     empty: list[CoverageKey] = field(default_factory=list)
     spent_usd: float = 0.0  # metered spend, set only for a budgeted run
     spent_list_usd: float | None = None  # the same at list rates, if the model has one
+    stopped: str | None = None  # the file trouble that ended the run early, if any
 
     @property
     def missing(self) -> list[CoverageKey]:
@@ -73,8 +82,8 @@ class VisionRunReport:
 
     @property
     def ok(self) -> bool:
-        """True iff ``produced ⊇ eligible`` — the coverage gate passes."""
-        return not self.missing
+        """True iff ``produced ⊇ eligible`` and every write landed."""
+        return not self.missing and self.stopped is None
 
 
 def produced_pages(out_dir: Path) -> set[CoverageKey]:
@@ -133,17 +142,17 @@ def _examine_one(
 
     The ``_usage`` and ``_stop_reason`` the client attaches are records, not
     page data: they are removed here so they can never reach a sidecar. A call
-    that raises is charged its worst case. An image that cannot be loaded sends
-    nothing and costs nothing.
+    that raises is charged its worst case, unless the API refused it unbilled.
+    An image that cannot be loaded sends nothing and costs nothing.
     """
     image = load_image_fn(item)
     if budget is not None:
         budget.reserve()
     try:
         result = dict(examine_fn(image))
-    except Exception:
+    except Exception as exc:
         if budget is not None:
-            budget.settle(None)
+            budget.settle(None, unbilled=refused_unbilled(exc))
         raise
     usage = result.pop("_usage", None)
     result.pop("_stop_reason", None)
@@ -166,10 +175,10 @@ def _examine_new_pages(
 
     Each item stands alone: one that cannot be loaded or examined, or whose
     reply the page schema refuses, is appended to the writer's ``failures`` and
-    the rest of the card still proceeds. A sidecar that cannot be written ends
-    the card, since its other pages could not be kept either. A result describing nothing is
-    appended to ``empty``. Neither a failed nor an empty item is marked
-    produced, so the coverage report carries it as outstanding.
+    the rest of the card still proceeds. A page that cannot be written raises
+    out of here and ends the run. A result describing nothing is appended to
+    ``empty``. Neither a failed nor an empty item is marked produced, so the
+    coverage report carries it as outstanding.
 
     When ``budget`` is given, an item is examined only if a worst-case call
     still fits under the cap; otherwise it is left unexamined (also
@@ -200,8 +209,7 @@ def _examine_new_pages(
                 row_key=item.row_key, page=item.page,
             )
             continue
-        if not writer.commit(item, result):
-            return False
+        writer.commit(item, result)
         produced.add(key)
     return False
 
@@ -225,8 +233,12 @@ def run_vision(
     enumerate — so a card this run covers is a card a reader can retrieve.
     Cards finished by an earlier run are listed first, in case it was cut off
     between the two. Raises ``UnreadableObservationsError`` before any call if
-    the index or one of these cards' sidecars is damaged. Returns the coverage report recomputed from disk, with any
-    per-item failures and empty results attached.
+    the index or one of these cards' sidecars is damaged, and
+    ``ObservationsWriteError`` if the index cannot list those cards. Once calls
+    have been made, the same trouble ends the run and is named in the report's
+    ``stopped``, so what was spent is still reported. Returns the coverage
+    report recomputed from disk, with any per-item failures and empty results
+    attached.
 
     ``budget_usd``, when given, bounds unattended spend as a hard cap on
     metered cost: each response's reported usage is priced at the model's
@@ -246,12 +258,18 @@ def run_vision(
         SpendBudget(budget_usd, model, worst_case_item_usd)
         if budget_usd is not None else None
     )
-    for card_items in cards.values():
-        if _examine_new_pages(
-            card_items, produced, examine_fn, load_image_fn, writer, empty, budget
-        ):
-            break
+    stopped: str | None = None
+    try:
+        for card_items in cards.values():
+            if _examine_new_pages(
+                card_items, produced, examine_fn, load_image_fn, writer, empty, budget
+            ):
+                break
+    except (ObservationsWriteError, UnreadableObservationsError) as exc:
+        stopped = str(exc)
+        log.error("vision.run.stopped", error=stopped)
     report = preflight_coverage(items, out_dir)
+    report.stopped = stopped
     report.failures = writer.failures
     report.empty = empty
     report.spent_usd = budget.spent_usd if budget is not None else 0.0

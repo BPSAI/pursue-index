@@ -11,6 +11,7 @@ import pytest
 from pursue_index.embed.image_observations import load_observation_text
 from pursue_index.vision.eligibility import VIDEO_KEYFRAME, EligibleItem
 from pursue_index.vision.run import run_vision
+from pursue_index.vision.sidecar import UnreadableObservationsError
 
 
 def _clip(card_id: str) -> list[EligibleItem]:
@@ -96,6 +97,29 @@ _DAMAGED = {
 }
 
 
+@pytest.mark.parametrize("body", [
+    {}, {"schema_version": 1}, {"card_ids": []}, {"schema_version": 1, "card_ids": None},
+    {"schema_version": 1, "card_ids": "v0"}, {"schema_version": 1, "card_ids": [7]},
+    {"schema_version": None, "card_ids": []},
+])
+def test_an_index_of_the_wrong_shape_stops_the_run_before_any_call(
+    tmp_path: Path, body: dict
+) -> None:
+    index = tmp_path / "index.json"
+    index.write_text(json.dumps(body))
+    examine = _Examiner()
+    with pytest.raises(UnreadableObservationsError, match=r"index\.json"):
+        _run(_clip("v1"), tmp_path, examine)
+    assert examine.calls == []
+    assert json.loads(index.read_text()) == body
+
+
+def test_an_empty_index_of_the_right_shape_is_added_to(tmp_path: Path) -> None:
+    (tmp_path / "index.json").write_text(json.dumps({"schema_version": 1, "card_ids": []}))
+    assert _run(_clip("v1"), tmp_path, _Examiner()).ok
+    assert "Scene v1-2." in _searchable(tmp_path)
+
+
 @pytest.mark.parametrize(("name", "damage"), [
     *(("v2.json", d) for d in _DAMAGED),
     *(("index.json", d) for d in _DAMAGED if d != "no pages"),  # an index has none
@@ -111,26 +135,6 @@ def test_an_unreadable_file_stops_the_run_before_any_call(
     assert examine.calls == []
     assert [p.name for p in tmp_path.iterdir()] == [name]
     assert (tmp_path / name).read_bytes() == damaged
-
-
-def test_a_card_that_cannot_be_written_stops_costing_after_one_call(
-    tmp_path: Path, monkeypatch
-) -> None:
-    """The other cards still land; the unwritable card's remaining frames are not bought."""
-    real = os.replace
-
-    def replace(src, dst) -> None:
-        if Path(dst).name == "v1.json":
-            raise OSError("no space left")
-        real(src, dst)
-
-    monkeypatch.setattr(os, "replace", replace)
-    examine = _Examiner()
-    report = _run(_clip("v1") + _clip("v2"), tmp_path, examine)
-    assert examine.calls == [("v1", 1), ("v2", 1), ("v2", 2)]
-    assert [key for key, _ in report.failures] == [("v1", "", 1)]
-    assert report.missing == [("v1", "", 1), ("v1", "", 2)]
-    assert json.loads((tmp_path / "index.json").read_text())["card_ids"] == ["v2"]
 
 
 def test_a_page_the_schema_refuses_costs_only_itself(tmp_path: Path) -> None:

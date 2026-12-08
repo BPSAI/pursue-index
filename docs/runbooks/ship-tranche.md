@@ -176,11 +176,14 @@ $ARGUMENTS
      either, and none of this is wired into `ship-tranche`'s automated path.
    - **Videos need the capped path:** `--live --budget-usd <usd> --confirm-live`,
      which is refused under CI. A failed call is charged against the cap at its
-     worst-case cost.
+     worst-case cost, except a rate-limit or overload refusal (429 or 529),
+     which is not billed and costs nothing.
    - **An interrupted run can simply be repeated.** Each description is saved
      and listed in `index.json` as it is made, so only the rest is paid for. A
      run refuses to start if the index or one of its cards' sidecars is
-     unreadable, and names the file; restore it from git.
+     unreadable, and names the file; restore it from git. If a file cannot be
+     written (a full disk, for example), the run stops before its next call and
+     names the file and the error; fix that, then repeat the run.
    - Re-run the preflight after backfilling; it must reach `produced ⊇ eligible`
      (exit 0) before embed, or those image-only pages embed with no text.
 9. **Clean, then QC — two stages, both required.**

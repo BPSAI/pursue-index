@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from rich.console import Console
+from rich.markup import escape
 
 from pursue_index.vision.run import VisionRunReport
 
@@ -10,6 +11,11 @@ console = Console()
 
 
 def print_report(report: VisionRunReport) -> None:
+    if report.stopped:
+        console.print(
+            f"[red]error:[/red] stopped: {escape(report.stopped)}. No further calls were made.",
+            soft_wrap=True,
+        )
     console.print(
         f"[cyan]vision coverage:[/cyan] {len(report.produced)} produced / "
         f"{len(report.eligible)} eligible"

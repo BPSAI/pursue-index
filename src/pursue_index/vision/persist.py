@@ -2,7 +2,9 @@
 
 A page is committed as soon as it is described: its sidecar is replaced
 atomically, then the card is listed in the index. An interrupt therefore costs
-at most the call in flight, and nothing already paid for is bought again.
+at most the call in flight, and nothing already paid for is bought again. A
+page that cannot be committed stops the run, since the next one it bought could
+not be kept either.
 """
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ from pursue_index.vision.clips import with_clips
 from pursue_index.vision.eligibility import CoverageKey, EligibleItem
 from pursue_index.vision.index import register_cards
 from pursue_index.vision.sidecar import (
+    ObservationsWriteError,
     UnreadableObservationsError,
     build_sidecar,
     validate_sidecar,
@@ -56,22 +59,20 @@ class PageWriter:
     session_id: str | None
     failures: list[tuple[CoverageKey, str]] = field(default_factory=list)
 
-    def commit(self, item: EligibleItem, page: dict[str, Any]) -> bool:
-        """Commit one page; False when its sidecar could not be written.
+    def commit(self, item: EligibleItem, page: dict[str, Any]) -> None:
+        """Commit one page, or raise ``ObservationsWriteError`` naming the file.
 
-        A card that cannot be written is recorded as a failure and costs only
-        itself. A failure to update the index is raised: describing more cards
-        would not make them searchable, and a later run lists what is on disk.
+        A page whose sidecar was not written is also recorded as a failure. One
+        that only the index is missing is on disk, and a later run lists it.
         """
         try:
             self._write(item, page)
-        except Exception as exc:  # one card's trouble is its own
+        except Exception as exc:
             self.failures.append((item.coverage_key, f"{type(exc).__name__}: {exc}"))
             log.warning("vision.card.not_written", card_id=item.card_id, error=str(exc))
-            return False
+            raise ObservationsWriteError(self.out_dir / f"{item.card_id}.json", exc) from exc
         register_cards(self.out_dir / "index.json", [item.card_id])
         log.info("vision.page.written", card_id=item.card_id, page=item.page)
-        return True
 
     def _write(self, item: EligibleItem, page: dict[str, Any]) -> None:
         """Start the card's sidecar, or append to it.

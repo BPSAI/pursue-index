@@ -14,7 +14,8 @@ every other key — the curated ones — is carried over untouched.
 A card is replaced only when *every* one of its pages was re-examined with
 content. A card the budget, a failure or an empty reply cut short is left
 byte-for-byte as it was, so a partial re-description can never displace a
-complete one.
+complete one. The first sidecar that cannot be written ends the run before
+another card is paid for.
 """
 
 from __future__ import annotations
@@ -35,7 +36,7 @@ from pursue_index.vision.eligibility import CoverageKey, EligibleItem, keyed_row
 from pursue_index.vision.img_source import expected_sha_for, load_registry, resolve_img_path
 from pursue_index.vision.redescribe_card import examine_card
 from pursue_index.vision.run import VisionRunReport
-from pursue_index.vision.sidecar import is_card_id
+from pursue_index.vision.sidecar import ObservationsWriteError, is_card_id
 from pursue_index.vision.spend import SpendBudget
 from pursue_index.vision.supersede import (
     dry_supersede,
@@ -193,7 +194,11 @@ def _write_card(
     current = _read_sidecar(path)
     if current != planned:
         raise RuntimeError(f"{card_id}: sidecar changed since it was planned; not written over")
-    write_atomic(path, supersede_sidecar(planned, pages, model=model, now=now))
+    superseded = supersede_sidecar(planned, pages, model=model, now=now)
+    try:
+        write_atomic(path, superseded)
+    except OSError as exc:
+        raise ObservationsWriteError(path, exc) from exc
 
 
 def redescribe_vision(
@@ -216,6 +221,7 @@ def redescribe_vision(
     failures: list[tuple[CoverageKey, str]] = []
     empty: list[CoverageKey] = []
     produced: list[CoverageKey] = []
+    stopped: str | None = None
     for card_id, card_items in plan.items_by_card.items():
         path = out_dir / f"{card_id}.json"
         refusal = _refusal_before_calls(plan, card_id, card_items, path, model)
@@ -233,17 +239,20 @@ def redescribe_vision(
             now = clock().isoformat()
             try:
                 _write_card(plan, card_id, path, pages, model, now)
-            except Exception as exc:  # one card's trouble is its own
+            except Exception as exc:  # a refused card is its own trouble; a failed write is not
+                if isinstance(exc, ObservationsWriteError):
+                    stopped = str(exc)
                 reason = f"{type(exc).__name__}: {exc}"
                 failures.extend((i.coverage_key, reason) for i in card_items)
                 log.warning("vision.redescribe.not_written", card_id=card_id, error=str(exc))
             else:
                 produced.extend(i.coverage_key for i in card_items)
                 log.info("vision.redescribe.written", card_id=card_id, pages=len(pages))
-        if exhausted:
+        if exhausted or stopped:
             break
     return VisionRunReport(
         eligible=plan.keys, produced=produced, failures=failures, empty=empty,
         spent_usd=budget.spent_usd,
         spent_list_usd=budget.spent_list_usd if budget.list_priced else None,
+        stopped=stopped,
     )

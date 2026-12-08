@@ -22,7 +22,7 @@ from pursue_index.vision.eligibility import VIDEO_KEYFRAME, EligibleItem
 from pursue_index.vision.estimate import estimate_cost_usd, worst_case_usd
 from pursue_index.vision.redescribe import plan_redescribe, redescribe_vision
 from pursue_index.vision.run import VisionRunReport, preflight_coverage, run_vision
-from pursue_index.vision.sidecar import UnreadableObservationsError
+from pursue_index.vision.sidecar import ObservationsWriteError, UnreadableObservationsError
 
 console = Console()
 
@@ -50,7 +50,7 @@ def _examine(
             load_image_fn=render.load_image_for,
             budget_usd=budget_usd,
         )
-    except UnreadableObservationsError as exc:
+    except (ObservationsWriteError, UnreadableObservationsError) as exc:
         console.print(f"[red]error:[/red] {escape(str(exc))}", soft_wrap=True)
         raise typer.Exit(code=1) from exc
 

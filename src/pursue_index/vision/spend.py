@@ -6,7 +6,9 @@ decides whether the next call may start: it may only when the *worst* a call
 can cost still fits in what is left. That worst case is reserved while the call
 is in flight, and the response's real cost replaces it. A call that fails, or a
 response that reports no usage, is charged its worst case, so a missing number
-can never make the run cheaper than it was.
+can never make the run cheaper than it was. The one exception is a rate-limit
+or overload refusal, which is sent before anything is generated and is not
+billed.
 
 The worst case is built the way ``release.rates`` builds its worst case: one
 image resized to a 1568px long edge (<= ~1,600 input tokens), a system prompt
@@ -166,11 +168,16 @@ class SpendBudget:
         self.reserved_usd = self._worst()
         self.spent_usd += self.reserved_usd
 
-    def settle(self, usage: Mapping[str, object] | None) -> None:
+    def settle(self, usage: Mapping[str, object] | None, *, unbilled: bool = False) -> None:
         """Replace the reservation with the response's real cost.
 
         ``None`` (a failed call, or no usage reported) keeps the worst case.
+        ``unbilled`` (the API refused the call) gives the reservation back.
         """
+        if unbilled:
+            self.spent_usd -= self.reserved_usd
+            self.reserved_usd = 0.0
+            return
         totals = _usage_tokens(usage)
         if totals is None:
             # No usable report: the cap charges the worst case, and so do the tokens.

@@ -101,6 +101,19 @@ def _get_anthropic_client() -> Any:
     return _client
 
 
+# Rate limited / overloaded: the API turned the request away before generating.
+_UNBILLED_STATUS = frozenset({429, 529})
+
+
+def refused_unbilled(exc: Exception) -> bool:
+    """True when ``exc`` is an API refusal that costs nothing.
+
+    Read from the ``status_code`` the SDK's status errors carry, since the SDK
+    is imported only on the live path. Timeouts and connection errors have none.
+    """
+    return getattr(exc, "status_code", None) in _UNBILLED_STATUS
+
+
 def require_client() -> None:
     """Build the client now, so a missing SDK or key fails before anything is reserved.
 
