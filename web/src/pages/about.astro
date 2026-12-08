@@ -1,9 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
 import { summary, manifest } from "../data/manifest-loader";
 import { articleJsonLd, speakableJsonLd, breadcrumbJsonLd } from "../lib/seo";
 
 const s = summary();
+// Same published-finds filter as the /finds index.
+const findsCount = (await getCollection("finds", ({ data }) => !data.draft)).length;
 
 const aboutJsonLd = [
   articleJsonLd({
@@ -183,7 +186,7 @@ const aboutJsonLd = [
       <ul class="text-sm leading-relaxed text-[color:var(--color-text)] space-y-1 pl-5 list-disc marker:text-[color:var(--color-text-faint)]">
         <li>
           <span class="text-[color:var(--color-text-bright)]">Curated finds expansion</span> —
-          a small set of entries is live; more reading guides being authored.
+          {findsCount} reading guides are published; more are added as they are written.
         </li>
       </ul>
       <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-text-faint)] pt-2">
