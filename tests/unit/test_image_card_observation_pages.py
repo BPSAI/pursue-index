@@ -147,3 +147,12 @@ def test_an_ocr_page_is_never_doubled_by_the_observation_path(tmp_path: Path) ->
     rows = iter_card_pages(ocr_dir, load_observation_text(index_path))
     assert [(r.card_id, r.page) for r in rows] == [("imgcard", 1)]
     assert rows[0].text == "Real OCR text for this card."
+
+
+def test_a_document_whose_ocr_failed_is_not_embedded_as_an_image_card(tmp_path: Path) -> None:
+    """Its observations would replace the vectors of pages that do have text."""
+    ocr_dir = tmp_path / "ocr"
+    _stage_ocr_card(ocr_dir, "pdfcard", "Ordinary OCR text.")
+    (ocr_dir / "pdfcard" / "meta.json").write_text(json.dumps({"status": "failed"}))
+    index_path = _stage_observations(tmp_path / "obs", "pdfcard", "A parked airframe")
+    assert iter_card_pages(ocr_dir, load_observation_text(index_path)) == []

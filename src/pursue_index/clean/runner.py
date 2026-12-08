@@ -2,7 +2,8 @@
 
 Reads ``pages.jsonl``, cleans each unseen page via the Anthropic client,
 writes per-row provenance to ``pages_cleaned.jsonl``, and respects a hard
-USD budget cap that aborts mid-card if exceeded.
+USD budget cap that aborts mid-card if exceeded. ``page_loop`` decides how many
+pages are in flight; this module decides what happens to each one.
 
 Idempotency contract: a sidecar row whose ``input_sha256`` matches the
 new input's hash is skipped. Switching model or prompt invalidates the
@@ -21,7 +22,9 @@ from pursue_index.clean.client import (
     Usage,
     clean_page,
     estimate_cost_usd,
+    max_page_cost_usd,
 )
+from pursue_index.clean.page_loop import PageInput, PageLoop, PageOutcome
 from pursue_index.clean.prompt import (
     input_sha256,
     prompt_sha256,
@@ -84,26 +87,8 @@ def _length_diverges(raw_text: str, cleaned_text: str) -> bool:
     return ratio < _LENGTH_RATIO_MIN or ratio > _LENGTH_RATIO_MAX
 
 
-def _accumulate_usage(totals: list[Usage], one: Usage) -> None:
-    """Add ``one`` into the rolling total at ``totals[0]`` (in-place).
-
-    Side-effect-only: callers read the running total via ``totals[0]``
-    after the call (the 1-elem list is just a closure trick to dodge
-    Python's name-binding rules). The prior signature returned the new
-    total, but the only caller discarded it; trimmed the return so the
-    contract reads honestly.
-    """
-    prev = totals[0]
-    totals[0] = Usage(
-        input_tokens=prev.input_tokens + one.input_tokens,
-        output_tokens=prev.output_tokens + one.output_tokens,
-        cache_read_tokens=prev.cache_read_tokens + one.cache_read_tokens,
-        cache_creation_tokens=prev.cache_creation_tokens + one.cache_creation_tokens,
-    )
-
-
 def _call_cost(usage: Usage) -> float:
-    """Wrapper so the per-page loop reads as a one-liner."""
+    """``estimate_cost_usd`` over a ``Usage``."""
     return estimate_cost_usd(
         input_tokens=usage.input_tokens, output_tokens=usage.output_tokens,
         cache_read_tokens=usage.cache_read_tokens,
@@ -111,158 +96,99 @@ def _call_cost(usage: Usage) -> float:
     )
 
 
-def _clean_one_page(
-    *,
-    card_id: str, page: int, raw_text: str,
-    model_id: str, prompt_sha: str,
-    sidecar_path: Path, totals: list[Usage],
-) -> float:
-    """Clean one page, write its sidecar row, return the call's USD cost."""
-    cleaned_text, usage = clean_page(raw_text=raw_text, model_id=model_id)
-    _accumulate_usage(totals, usage)
-    cleanup_skipped: str | None = None
-    if _length_diverges(raw_text, cleaned_text):
-        log.warning(
-            "clean.page.length_divergence",
-            card_id=card_id, page=page,
-            raw_len=len(raw_text), cleaned_len=len(cleaned_text),
-            ratio=round(len(cleaned_text) / max(len(raw_text), 1), 3),
+@dataclass(frozen=True)
+class _CardCleaner:
+    """Turns one page into its sidecar row. Runs on the page threads, so it
+    keeps no state between pages and writes nothing."""
+
+    card_id: str
+    model_id: str
+    prompt_sha: str
+
+    def needs_row(self, page: int, raw_text: str, existing: dict[int, dict]) -> bool:
+        """False when the sidecar already holds this input, model and prompt."""
+        prior = existing.get(page)
+        return prior is None or not clean_sidecar.should_skip(
+            prior, input_sha256(raw_text),
+            new_model_id=self.model_id, new_prompt_sha=self.prompt_sha,
         )
-        cleaned_text = raw_text
-        cleanup_skipped = "length_divergence"
-    sidecar_row = clean_sidecar.row_from_clean(
-        card_id=card_id,
-        page=page,
-        cleaned_text=cleaned_text,
-        raw_text=raw_text,
-        model_id=model_id,
-        prompt_sha=prompt_sha,
-        cleanup_skipped=cleanup_skipped,
-    )
-    clean_sidecar.write_row(sidecar_path, sidecar_row)
-    return _call_cost(usage)
 
-
-@dataclass
-class _CardLoopState:
-    """Mutable accumulator for the per-page loop. Internal only.
-
-    ``start_cost`` is the running total at card entry — used to compute
-    partial-card spend when the budget cap trips mid-card.
-    """
-
-    cost: float
-    start_cost: float
-    cleaned: int = 0
-    skipped: int = 0
-
-
-def _write_skip_row(
-    *,
-    sidecar_path: Path, card_id: str, page: int, raw_text: str,
-    model_id: str, prompt_sha: str, reason: str,
-) -> None:
-    """Append a ``cleanup_skipped`` sidecar row with empty cleaned text.
-
-    Shared helper for the three skip cases (``empty_input``,
-    ``content_filter``, and — historically — ``length_divergence``,
-    which still routes through ``_clean_one_page`` because it requires
-    inspecting the model's reply). Keeping the row shape identical
-    across skip reasons lets the build script's
-    ``_sanitize_row_for_mirror`` treat them uniformly.
-    """
-    row = clean_sidecar.row_from_clean(
-        card_id=card_id, page=page, cleaned_text="", raw_text=raw_text,
-        model_id=model_id, prompt_sha=prompt_sha,
-        cleanup_skipped=reason,
-    )
-    clean_sidecar.write_row(sidecar_path, row)
-
-
-def _try_clean_or_skip(
-    *,
-    card_id: str, page: int, raw_text: str, model_id: str, prompt_sha: str,
-    sidecar_path: Path, totals: list[Usage], state: _CardLoopState,
-) -> None:
-    """Run ``_clean_one_page`` with content-filter fallback.
-
-    Catches ``ContentFilteredError`` so a single rejected page does not
-    crash the whole pilot mid-card (the bug that took down card
-    ``7d58f0cac741650a`` page 88). Writes a ``content_filter`` skip row
-    and continues. No cost is added: filter rejections are not billed
-    by Anthropic (the API rejects before returning output).
-    """
-    try:
-        state.cost += _clean_one_page(
-            card_id=card_id, page=page, raw_text=raw_text,
-            model_id=model_id, prompt_sha=prompt_sha,
-            sidecar_path=sidecar_path, totals=totals,
+    def _row(self, item: PageInput, cleaned_text: str, skipped: str | None) -> dict:
+        return clean_sidecar.row_from_clean(
+            card_id=self.card_id, page=item.page, cleaned_text=cleaned_text,
+            raw_text=item.raw_text, model_id=self.model_id, prompt_sha=self.prompt_sha,
+            cleanup_skipped=skipped,
         )
-        state.cleaned += 1
-    except ContentFilteredError as exc:
-        # Bind request_id at the runner site so the per-card-page
-        # correlation (card_id, page) ↔ Anthropic request_id lives in a
-        # single log scope. The client already emits
-        # ``clean.llm.content_filtered`` at the SDK boundary; this
-        # runner-site warning gives operator post-mortems all the
-        # context they need without having to join across log streams.
-        log.warning(
-            "clean.page.content_filtered",
-            card_id=card_id, page=page,
-            request_id=exc.request_id,
+
+    def process(self, item: PageInput) -> PageOutcome:
+        """Clean one page, or record why it was skipped.
+
+        Catches ``ContentFilteredError`` so a single rejected page does not
+        crash the whole pilot mid-card (the bug that took down card
+        ``7d58f0cac741650a`` page 88). No cost is added: filter rejections are
+        not billed by Anthropic (the API rejects before returning output).
+        """
+        # Empty raw OCR is empty-in/empty-out — skip the model call
+        # and record a clean-flagged row for provenance. Calling the model on
+        # an empty payload would trip the length-divergence guard with
+        # misleading provenance ("length_divergence" reads like a refusal).
+        if not item.raw_text.strip():
+            return PageOutcome(self._row(item, "", "empty_input"), cleaned=False)
+        try:
+            return self._clean(item)
+        except ContentFilteredError as exc:
+            # Bind request_id at the runner site so the per-card-page
+            # correlation (card_id, page) ↔ Anthropic request_id lives in a
+            # single log scope. The client already emits
+            # ``clean.llm.content_filtered`` at the SDK boundary; this
+            # runner-site warning gives operator post-mortems all the
+            # context they need without having to join across log streams.
+            log.warning(
+                "clean.page.content_filtered",
+                card_id=self.card_id, page=item.page,
+                request_id=exc.request_id,
+            )
+            return PageOutcome(self._row(item, "", "content_filter"), cleaned=False)
+
+    def _clean(self, item: PageInput) -> PageOutcome:
+        cleaned_text, usage = clean_page(raw_text=item.raw_text, model_id=self.model_id)
+        skipped: str | None = None
+        if _length_diverges(item.raw_text, cleaned_text):
+            log.warning(
+                "clean.page.length_divergence",
+                card_id=self.card_id, page=item.page,
+                raw_len=len(item.raw_text), cleaned_len=len(cleaned_text),
+                ratio=round(len(cleaned_text) / max(len(item.raw_text), 1), 3),
+            )
+            cleaned_text = item.raw_text
+            skipped = "length_divergence"
+        return PageOutcome(
+            self._row(item, cleaned_text, skipped),
+            cleaned=True, usage=usage, cost_usd=_call_cost(usage),
         )
-        _write_skip_row(
-            sidecar_path=sidecar_path, card_id=card_id, page=page,
-            raw_text=raw_text, model_id=model_id, prompt_sha=prompt_sha,
-            reason="content_filter",
-        )
-        state.skipped += 1
 
 
-def _process_page(
-    *,
-    row: dict, existing: dict[int, dict], card_id: str,
-    model_id: str, prompt_sha: str, sidecar_path: Path,
-    totals: list[Usage], state: _CardLoopState, budget_usd: float,
-) -> None:
-    """Handle one input row: skip-or-clean, update state, enforce budget."""
-    page = int(row.get("page", 0))
+def _page_input(row: dict) -> PageInput:
     raw_text = str(row.get("text", ""))
-    prior = existing.get(page)
-    if prior is not None and clean_sidecar.should_skip(
-        prior, input_sha256(raw_text),
-        new_model_id=model_id, new_prompt_sha=prompt_sha,
-    ):
-        state.skipped += 1
-        return
-    # Empty raw OCR is empty-in/empty-out — skip the model call
-    # and record a clean-flagged row for provenance. Calling the model on
-    # an empty payload would trip the length-divergence guard with
-    # misleading provenance ("length_divergence" reads like a refusal).
-    if not raw_text.strip():
-        _write_skip_row(
-            sidecar_path=sidecar_path, card_id=card_id, page=page,
-            raw_text=raw_text, model_id=model_id, prompt_sha=prompt_sha,
-            reason="empty_input",
-        )
-        state.skipped += 1
-        return
-    _try_clean_or_skip(
-        card_id=card_id, page=page, raw_text=raw_text,
-        model_id=model_id, prompt_sha=prompt_sha,
-        sidecar_path=sidecar_path, totals=totals, state=state,
+    return PageInput(
+        page=int(row.get("page", 0)),
+        raw_text=raw_text,
+        max_cost_usd=max_page_cost_usd(raw_text) if raw_text.strip() else 0.0,
     )
-    log.info("clean.page.done", card_id=card_id, page=page,
-             running_cost_usd=round(state.cost, 4))
-    if state.cost > budget_usd:
-        raise BudgetExceededError(
-            f"Cost cap ${budget_usd:.2f} exceeded after page {page} "
-            f"of card {card_id} (running ${state.cost:.4f}). Sidecar "
-            f"preserved; re-run to resume.",
-            partial_cost_usd=state.cost - state.start_cost,
-            card_id=card_id,
-            pages_cleaned=state.cleaned,
-        )
+
+
+def _check_budget(loop: PageLoop, report: CardReport) -> None:
+    """Raise with the card's partial spend if the run passed the cap."""
+    if loop.over_budget_page is None:
+        return
+    raise BudgetExceededError(
+        f"Cost cap ${loop.budget_usd:.2f} exceeded after page {loop.over_budget_page} "
+        f"of card {report.card_id} (running ${loop.spent_usd:.4f}). Sidecar "
+        f"preserved; re-run to resume.",
+        partial_cost_usd=report.cost_usd,
+        card_id=report.card_id,
+        pages_cleaned=report.pages_cleaned,
+    )
 
 
 def run_card(
@@ -273,29 +199,36 @@ def run_card(
     model_id: str,
     budget_usd: float,
     running_cost_usd: float,
+    page_concurrency: int = 1,
 ) -> CardReport:
     """Clean every uncached page in ``pages_path`` to ``sidecar_path``.
 
-    Raises ``BudgetExceededError`` if the running total (passed in plus
-    this run's accumulated cost) crosses ``budget_usd``.
+    Up to ``page_concurrency`` pages are in flight at once, and each row is
+    written as soon as its page finishes, in that order. Raises ``BudgetExceededError`` if the running total
+    (passed in plus this run's accumulated cost) crosses ``budget_usd``.
     """
-    rows_in = clean_sidecar.read_pages(pages_path)
+    pages = [_page_input(row) for row in clean_sidecar.read_pages(pages_path)]
     existing = clean_sidecar.load_existing(sidecar_path)
-    prompt_sha = prompt_sha256()
-    totals: list[Usage] = [Usage(0, 0, 0, 0)]
-    state = _CardLoopState(cost=running_cost_usd, start_cost=running_cost_usd)
-    for row in rows_in:
-        _process_page(
-            row=row, existing=existing, card_id=card_id, model_id=model_id,
-            prompt_sha=prompt_sha, sidecar_path=sidecar_path, totals=totals,
-            state=state, budget_usd=budget_usd,
-        )
-    return CardReport(
-        card_id=card_id,
-        pages_cleaned=state.cleaned,
-        pages_skipped=state.skipped,
-        cost_usd=state.cost - running_cost_usd,
-        input_tokens=totals[0].input_tokens,
-        output_tokens=totals[0].output_tokens,
-        cache_read_tokens=totals[0].cache_read_tokens,
+    cleaner = _CardCleaner(card_id, model_id, prompt_sha256())
+    todo = [p for p in pages if cleaner.needs_row(p.page, p.raw_text, existing)]
+    report = CardReport(card_id, 0, len(pages) - len(todo), 0.0, 0, 0, 0)
+
+    def save(outcome: PageOutcome) -> None:
+        clean_sidecar.write_row(sidecar_path, outcome.row)
+        report.pages_cleaned += outcome.cleaned
+        report.pages_skipped += not outcome.cleaned
+        report.cost_usd += outcome.cost_usd
+        report.input_tokens += outcome.usage.input_tokens
+        report.output_tokens += outcome.usage.output_tokens
+        report.cache_read_tokens += outcome.usage.cache_read_tokens
+        if outcome.row.get("cleanup_skipped") != "empty_input":
+            log.info("clean.page.done", card_id=card_id, page=outcome.row["page"],
+                     running_cost_usd=round(running_cost_usd + report.cost_usd, 4))
+
+    loop = PageLoop(
+        work=cleaner.process, save=save, limit=page_concurrency,
+        budget_usd=budget_usd, spent_usd=running_cost_usd,
     )
+    loop.run(todo)
+    _check_budget(loop, report)
+    return report

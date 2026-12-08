@@ -93,6 +93,35 @@ Under `llm-dots`, Sonnet reads every page and dots.mocr backstops only the
 filter-blocked ones. Engine + confidence are recorded per page in
 `pages.jsonl`.
 
+Two limits apply to `llm` and `llm-dots`. `--concurrency` is how many cards
+are open; `--page-concurrency` (`PURSUE_PAGE_CONCURRENCY`, default 16) is how
+many pages are in flight across all of them, so one long document can use every
+slot. A page is rendered only once it holds a slot, so memory follows the page
+limit and not document length. Peak memory for 40 cards / 841 pages at 300 DPI,
+every page read from the result cache:
+
+| Page concurrency | Peak memory |
+|---|---|
+| 4 | 1.1 GB |
+| 8 | 1.7 GB |
+| 16 | 2.8 GB |
+
+The dots.mocr worker loads only when a page is filter-blocked and is not
+included. Blocked pages queue for it outside the page limit, one at a time, so
+the other pages keep going; a page it does not answer within 10 minutes (15 for
+the first, while the model loads) fails. `pursue clean run` uses the same page
+limit within each card and appends each page to `pages_cleaned.jsonl` as it
+finishes, so readers sort by page.
+
+Both stages need `ANTHROPIC_API_KEY`, in the environment or `.env`. They retry a
+throttled request (429, 529) 8 times, and a timeout, dropped connection or other
+server error twice, because that request may already have been billed. A page
+fails if the API asks for a single wait over 5 minutes or its waits add up to
+more than 15. Identical pages share one OCR request. Ctrl-C starts no more pages
+and lets the ones in flight finish. An interrupted OCR card's `pages.jsonl` is
+left untouched, with its previous rows; its finished page results are kept in the
+OCR cache, so a re-run does not pay for them again.
+
 ## Search
 
 Search is browser-side: MiniSearch (lexical) over the OCR text plus

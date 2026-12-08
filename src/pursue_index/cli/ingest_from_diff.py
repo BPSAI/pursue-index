@@ -75,6 +75,21 @@ def write_scoped_worklist(path: Path, scoped: list[ScopedCard], tranche_sha: str
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def _run_ocr_stage(**ocr_args: Any) -> list[str]:
+    """Run ``ocr_run``; return the card_ids that failed, which it has already
+    reported. Any other exit (no API key, stale work-list) propagates."""
+    from pursue_index.cli.download_ocr_cli import ocr_run
+    from pursue_index.ocr.batch import OcrBatchError
+
+    try:
+        ocr_run(**ocr_args)
+    except typer.Exit as exc:
+        if not isinstance(exc.__cause__, OcrBatchError):
+            raise
+        return sorted(exc.__cause__.failed)
+    return []
+
+
 def run_scoped_stages(
     manifest: Path,
     worklist: Path,
@@ -85,6 +100,9 @@ def run_scoped_stages(
     cost_cap_usd: float | None = None,
 ) -> None:
     """Drive download -> ocr -> embed scoped to ``worklist``.
+
+    If some cards fail OCR, the others are still embedded before this exits 1:
+    their OCR is current, so the next run would not scope them again.
 
     Calls the executor functions directly (rather than shelling out) so the
     real ``--worklist`` subsetting runs and the deep stage functions remain
@@ -98,15 +116,16 @@ def run_scoped_stages(
     contract.
     """
     from pursue_index.cli import embed_cli
-    from pursue_index.cli.download_ocr_cli import download_run, ocr_run
+    from pursue_index.cli.download_ocr_cli import download_run
 
     cap = cost_cap_usd if cost_cap_usd is not None else embed_cli._OPT_COST_CAP.default
     download_run(manifest=manifest, worklist=worklist)
-    ocr_run(
+    failed = _run_ocr_stage(
         manifest=manifest,
         engine=engine,
         force=force,
         concurrency=concurrency,
+        page_concurrency=None,  # PURSUE_PAGE_CONCURRENCY or the default
         worklist=worklist,
     )
     embed_cli.embed_run_cmd(
@@ -120,6 +139,10 @@ def run_scoped_stages(
         image_observations_index=embed_cli._OPT_IMAGE_OBS_INDEX.default,
         worklist=worklist,
     )
+    if failed:
+        names = ", ".join(failed)
+        typer.echo(f"not embedded, OCR failed; run again to retry: {names}", err=True)
+        raise typer.Exit(code=1)
 
 
 def _enforce_ocr_preflight(engine: str | None, concurrency: int | None) -> None:

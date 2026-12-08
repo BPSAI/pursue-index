@@ -88,9 +88,11 @@ def iter_card_pages(
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             continue
+        # A failed card is still a document, so it must not be emitted below
+        # from its observations alone: they would replace its pages' vectors.
+        ocr_card_ids.add(card_dir.name)
         if meta.get("status") != "ok":
             continue
-        ocr_card_ids.add(card_dir.name)
         rows.extend(
             _read_card_pages(
                 card_dir.name, pages_path, obs_lookup=obs_lookup

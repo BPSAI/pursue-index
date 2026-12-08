@@ -60,6 +60,11 @@ class Settings(BaseSettings):
     # Whether to fetch DVIDS-hosted videos. Defaults to PDFs and images only.
     download_videos: bool = False
 
+    # ---- Page concurrency (OCR and clean) ----
+    # How many pages may be in flight at once across all cards of a run. An
+    # 841-page OCR run peaked at 2.8 GB with 16 (docs/architecture.md).
+    page_concurrency: int = Field(default=16, ge=1)
+
     # ---- OCR ----
     # ``llm-dots`` is the OPERATED engine: Claude Sonnet 4.6 vision per page,
     # PLUS local dots.mocr (the ``dots`` engine) as the content-filter (HTTP
