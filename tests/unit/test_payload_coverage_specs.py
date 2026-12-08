@@ -19,6 +19,7 @@ from tests.support.payload_specs import (
     SPECS,
     spec_for,
 )
+from tests.support.payload_specs_provenance import CLAIM_ARTIFACTS, ERA_BUCKETS
 
 _MANIFEST = {
     "cards": [
@@ -55,11 +56,14 @@ def test_every_declared_spec_is_unique_and_sources_are_repo_committed() -> None:
     """The gate must run in credential-free CI: committed files only."""
     paths = [spec.payload for spec in SPECS]
     assert len(paths) == len(set(paths))
+    committed = {
+        MANIFEST, PAGES, CLEAN_QC_BUNDLE, IMAGE_OBSERVATIONS, *CLAIM_ARTIFACTS, ERA_BUCKETS,
+    }
     for spec in SPECS:
         assert spec.rationale
         for source in spec.sources:
             assert not source.startswith("/")
-            assert source in {MANIFEST, PAGES, CLEAN_QC_BUNDLE, IMAGE_OBSERVATIONS}
+            assert source in committed
 
 
 def test_embed_index_is_keyed_by_pages_with_non_empty_text() -> None:

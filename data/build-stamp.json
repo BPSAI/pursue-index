@@ -1,5 +1,5 @@
 {
- "builder_commit": "2288970530dbfac418ffb8503c2333e5a38acb85",
+ "builder_commit": "b63cc7e45bb910535ac9cfc6b365222250ad29aa",
  "files": {
   "data/card-aliases.json": "18153141ca83ef08080eef66acf46e6545694da74ec047d1059685ec318a54a8",
   "data/display_dates.json": "30371c73f8895e1e82df58bea6f4d3c8dc53d1b52d19be7e2682023b9abc1af1",
@@ -44,7 +44,8 @@
   "data/manifests/tranche-6be2c64e-odni-only.json": "24b8419dfa9ebbc2006ea49570ead1d954b75d66054a0648601c288078686620",
   "web/public/data/atlas-layout.json": "59d9a055add1c88a971d4f72480228ea86cc5fcc7c125db566b20d611cea2706",
   "web/public/data/card-aliases.json": "18153141ca83ef08080eef66acf46e6545694da74ec047d1059685ec318a54a8",
-  "web/public/data/cards-summary.json": "8c941f3007a70816953d410d81903f88a0d50ccaecbba23604b67f1e4e43e76c",
+  "web/public/data/card-provenance.json": "2cf991245d3d319ddc1d566880e3d29253e9af8418f27121d673aaa3d647952a",
+  "web/public/data/cards-summary.json": "e8839914a02cde17459a267199bd36aac3ed8ee7d2615fab2b3e058a8587f753",
   "web/public/data/clean-qc-bundle.json": "adcc5862f363567c585a78945e47dcb01b49bb0569d3cc5ed44c47df316674ce",
   "web/public/data/csv/096ef2c0058abd412a568d630df31cb836241c1c08c4f67bdc8cdb7e5c8418b9.csv": "096ef2c0058abd412a568d630df31cb836241c1c08c4f67bdc8cdb7e5c8418b9",
   "web/public/data/csv/0d7e9ba1d51cded2d4839aac3b65d9ff14f56861c8338a57bbef50c8071d6731.csv": "0d7e9ba1d51cded2d4839aac3b65d9ff14f56861c8338a57bbef50c8071d6731",

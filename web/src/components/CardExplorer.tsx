@@ -2,6 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { CardMetadata } from "../data/types";
 import { loadCardsSummary } from "./card-summary-loader";
 import { cardHasTag } from "../lib/pairing-display.ts";
+import {
+  CLAIM_FILTERS,
+  CLAIM_FILTER_LABELS,
+  isClaimFilter,
+  matchesClaimFilter,
+} from "../lib/card-provenance.ts";
 
 interface Props {
   /**
@@ -96,6 +102,7 @@ export default function CardExplorer({ cards: cardsProp, base }: Props) {
   const [query, setQuery] = useState("");
   const [agency, setAgency] = useState<string>("");
   const [type, setType] = useState<string>("");
+  const [claim, setClaim] = useState<string>("");
   const [redactedOnly, setRedactedOnly] = useState(false);
   const [sort, setSort] = useState<SortKey>("title");
   const [view, setView] = useState<ViewMode>("cards");
@@ -120,6 +127,8 @@ export default function CardExplorer({ cards: cardsProp, base }: Props) {
       if (params.get("q")) setQuery(params.get("q")!);
       if (params.get("agency")) setAgency(params.get("agency")!);
       if (params.get("type")) setType(params.get("type")!);
+      const c = params.get("claim");
+      if (isClaimFilter(c)) setClaim(c);
       if (params.get("redacted") === "1") setRedactedOnly(true);
       if (params.get("tag")) setTag(params.get("tag")!);
       const s = params.get("sort");
@@ -137,6 +146,7 @@ export default function CardExplorer({ cards: cardsProp, base }: Props) {
     if (query) params.set("q", query);
     if (agency) params.set("agency", agency);
     if (type) params.set("type", type);
+    if (claim) params.set("claim", claim);
     if (redactedOnly) params.set("redacted", "1");
     if (tag) params.set("tag", tag);
     if (sort !== "title") params.set("sort", sort);
@@ -144,13 +154,14 @@ export default function CardExplorer({ cards: cardsProp, base }: Props) {
     const next = params.toString();
     const url = next ? `#${next}` : window.location.pathname;
     history.replaceState(null, "", url);
-  }, [query, agency, type, redactedOnly, tag, sort, view]);
+  }, [query, agency, type, claim, redactedOnly, tag, sort, view]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = resolvedCards.filter((c) => {
       if (agency && c.agency !== agency) return false;
       if (type && c.asset_type !== type) return false;
+      if (!matchesClaimFilter(c, claim)) return false;
       if (redactedOnly && !c.redacted) return false;
       if (tag && !cardHasTag(c, tag)) return false;
       if (q) {
@@ -172,7 +183,7 @@ export default function CardExplorer({ cards: cardsProp, base }: Props) {
           return a.title.localeCompare(b.title);
       }
     });
-  }, [resolvedCards, query, agency, type, redactedOnly, tag, sort]);
+  }, [resolvedCards, query, agency, type, claim, redactedOnly, tag, sort]);
 
   return (
     <div class="space-y-6">
@@ -183,6 +194,8 @@ export default function CardExplorer({ cards: cardsProp, base }: Props) {
         setAgency={setAgency}
         type={type}
         setType={setType}
+        claim={claim}
+        setClaim={setClaim}
         redactedOnly={redactedOnly}
         setRedactedOnly={setRedactedOnly}
         sort={sort}
@@ -251,6 +264,8 @@ interface FiltersProps {
   setAgency: (v: string) => void;
   type: string;
   setType: (v: string) => void;
+  claim: string;
+  setClaim: (v: string) => void;
   redactedOnly: boolean;
   setRedactedOnly: (v: boolean) => void;
   sort: SortKey;
@@ -260,8 +275,8 @@ interface FiltersProps {
 
 function Filters(p: FiltersProps) {
   return (
-    <div class="grid grid-cols-1 gap-3 lg:grid-cols-[1fr_auto_auto_auto_auto] lg:items-end">
-      <div>
+    <div class="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_auto] lg:items-end">
+      <div class="lg:col-span-full">
         <label class="block text-[10px] font-mono uppercase tracking-[0.2em] text-[color:var(--color-text-faint)] mb-1.5">
           QUERY
         </label>
@@ -275,6 +290,13 @@ function Filters(p: FiltersProps) {
       </div>
       <Selector label="AGENCY" value={p.agency} onChange={p.setAgency} options={["", ...p.agencies]} />
       <Selector label="TYPE" value={p.type} onChange={p.setType} options={["", "PDF", "IMG", "VID", "AUD"]} />
+      <Selector
+        label="PRIOR RELEASE"
+        value={p.claim}
+        onChange={p.setClaim}
+        options={["", ...CLAIM_FILTERS]}
+        labels={CLAIM_FILTER_LABELS}
+      />
       <Selector
         label="SORT"
         value={p.sort}
@@ -412,6 +434,7 @@ function Selector({
   value,
   onChange,
   options,
+  labels,
   disabled,
   title,
 }: {
@@ -419,6 +442,7 @@ function Selector({
   value: string;
   onChange: (v: string) => void;
   options: string[];
+  labels?: Record<string, string>;
   disabled?: boolean;
   title?: string;
 }) {
@@ -427,7 +451,7 @@ function Selector({
   // element). Wrapping is preferred over for/id because it's robust to
   // the consumer rendering multiple Selectors without coordinating ids.
   return (
-    <div title={title}>
+    <div title={title} class="min-w-0">
       <label class="block">
         <span class="block text-[10px] font-mono uppercase tracking-[0.2em] text-[color:var(--color-text-faint)] mb-1.5">
           {label}
@@ -441,11 +465,11 @@ function Selector({
           value={value}
           disabled={disabled}
           onChange={(e) => onChange((e.target as HTMLSelectElement).value)}
-          class="w-full lg:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
+          class="w-full disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label={label}
         >
           {options.map((opt) => (
-            <option value={opt}>{opt || `any`}</option>
+            <option value={opt}>{labels?.[opt] ?? (opt || `any`)}</option>
           ))}
         </select>
       </label>

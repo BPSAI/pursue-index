@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import CardOcrIsland from "../../components/CardOcrIsland.tsx";
 import AgencyStamp from "../../components/AgencyStamp.astro";
 import CardRemovedPage from "../../components/CardRemovedPage.astro";
+import CardProvenancePanel from "../../components/CardProvenancePanel.astro";
 import { getCollection } from "astro:content";
 import { cards } from "../../data/manifest-loader";
 import removedCardsJson from "../../../public/data/removed-cards.json";
@@ -19,6 +20,7 @@ import {
 } from "../../lib/byte-display.ts";
 import { loadVerdictBundle } from "../../lib/verdict-bundle.ts";
 import { pairingDisplay } from "../../lib/pairing-display.ts";
+import { provenanceEntry } from "../../lib/card-provenance.ts";
 // Native ES imports for build-time data (matches diff.astro + the
 // timeline.astro fix on 2026-05-15; the readFileSync pattern was
 // unreliable on the Cloudflare Pages build context).
@@ -29,6 +31,8 @@ import displayDatesJson from "../../../../data/display_dates.json";
 // byte_sha256 in the asset-bytes-registry. Drives the "bytes changed
 // upstream" banner below.
 import byteHistoryJson from "../../data/byte-history.json";
+// One entry per manifest card (scripts/build_card_provenance.mjs).
+import cardProvenanceJson from "../../../public/data/card-provenance.json";
 // A/V playback: allow-list of card_ids whose media bytes live in our own
 // R2 bucket (pursue-pdfs) under the `<card_id>.mp4` current-pointer key,
 // served same-origin + Range-enabled at /video/<card_id>.mp4 (see
@@ -741,6 +745,12 @@ const cardJsonLd = [
             </dl>
           )}
         </section>
+
+        <CardProvenancePanel
+          cardId={card.card_id}
+          entry={provenanceEntry(cardProvenanceJson, card.card_id)}
+          base={base}
+        />
 
         {pairings.length > 0 && (
           <section class="border border-[color:var(--color-border)] bg-[color:var(--color-bg-elevated)] p-4">
