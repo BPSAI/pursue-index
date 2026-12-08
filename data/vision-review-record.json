@@ -5,7 +5,7 @@
     {
       "confirmed_on": "2026-12-08",
       "reviewer": "Operator",
-      "statement": "The Operator confirmed on 2026-12-08 that the descriptions are accurate, except reticle positions, which are the vision model's own readings. That is the date of the confirmation; the dates of the review itself are not recorded.",
+      "statement": "The Operator reviewed all the images and confirmed on 2026-12-08 that the descriptions are accurate, except that the reticle positions could not be confirmed and are the vision model's own readings. That is the date of the confirmation; the dates of the review itself are not recorded.",
       "card_ids": [
         "04b9179a7637d6ad",
         "0d7a23b29e6de1bf",
@@ -87,7 +87,7 @@
       "exceptions": [
         {
           "subject": "reticle positions",
-          "statement": "Any position_reticle_units value, and any wording that places something against the crosshair, reticle or tick marks, is the vision model's own reading and is not verified by the Operator.",
+          "statement": "The Operator reviewed these images but could not confirm the reticle positions. Any position_reticle_units value, and any wording that places something against the crosshair, reticle or tick marks, is the vision model's own reading.",
           "card_ids": [
             "04b9179a7637d6ad",
             "0d7a23b29e6de1bf",

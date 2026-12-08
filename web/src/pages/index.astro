@@ -143,8 +143,9 @@ const ocrPageCountLabel = formatPageCount(RELEASE.ocrPageCount);
         cover — with no machine-readable text. For those, our own
         vision pass (Claude Opus) supplies a faithful, literal description as
         the page's searchable text — provenance-labeled per chunk, and only
-        ever where base OCR is empty. Reviewed by the Operator, except reticle
-        positions, which are the vision model's own readings.
+        ever where base OCR is empty. Reviewed by the Operator, except that the
+        reticle positions could not be confirmed and are the vision model's own
+        readings.
         <a
           href={`${base}/methodology#image-observations`}
           class="ml-1 text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]"

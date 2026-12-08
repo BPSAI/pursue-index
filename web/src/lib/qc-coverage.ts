@@ -42,10 +42,13 @@ function count(n: number, singular: string, plural: string): string {
 
 const verb = (n: number, singular: string, plural: string) => (n === 1 ? singular : plural);
 
-function joinAnd(parts: string[]): string {
-  if (parts.length <= 1) return parts.join("");
-  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
-}
+/**
+ * True of every image description the payload counts: tests hold those cards to
+ * data/vision-review-record.json. The payload's `unverified_vision` status only
+ * says the page-level QC judge does not cover the card.
+ */
+const OPERATOR_REVIEW =
+  "reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings";
 
 export function describeQcCoverage(doc: QcCoverage): string[] {
   const n = (status: string) => doc.status_counts[status] ?? 0;
@@ -71,12 +74,16 @@ export function describeQcCoverage(doc: QcCoverage): string[] {
 
   const vision = n("unverified_vision");
   const transcripts = n("unverified_transcript");
-  const unverified: string[] = [];
-  if (vision > 0) unverified.push(count(vision, "image description", "image descriptions"));
-  if (transcripts > 0) unverified.push(count(transcripts, "audio transcript", "audio transcripts"));
-  if (unverified.length > 0) {
-    const plural = vision + transcripts > 1;
-    lines.push(`${joinAnd(unverified)} ${plural ? "are" : "is"} not yet independently verified.`);
+  if (vision > 0) {
+    lines.push(
+      `${count(vision, "image description", "image descriptions")} ${verb(vision, "was", "were")} ${OPERATOR_REVIEW}.`,
+    );
+  }
+  if (transcripts > 0) {
+    lines.push(
+      `${count(transcripts, "audio transcript", "audio transcripts")} ${verb(transcripts, "is", "are")} ` +
+        `not yet independently verified.`,
+    );
   }
 
   // A transcript whose second-engine cross-check landed below the agreement
@@ -130,8 +137,8 @@ export function describeQcCoverage(doc: QcCoverage): string[] {
     lines.push(
       `Within the judged documents, ${count(vp.pages, "image-only page", "image-only pages")} ` +
         `across ${count(vp.cards, "card", "cards")} ${verb(vp.pages, "carries", "carry")} our vision ` +
-        `description instead of OCR; ${vp.pages === 1 ? "that description is" : "those descriptions are"} ` +
-        `not yet independently verified.`,
+        `description instead of OCR; ${vp.pages === 1 ? "that description was" : "those descriptions were"} ` +
+        `${OPERATOR_REVIEW}.`,
     );
   }
 

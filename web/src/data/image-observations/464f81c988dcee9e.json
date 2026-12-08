@@ -12,7 +12,7 @@
   "context": "pre-existing-image-only-gap-outside-zhang-residual",
   "page_render": "source PDF on NAS via pdftoppm -r 150"
  },
- "provenance_note": "Genuinely image-only page: zero base OCR under the llm engine. This page was NEVER part of the alex-zhang42 augment corpus (a separate, pre-existing image-only gap surfaced during the Zhang retirement); this vision pass supplies the page's only searchable description. Reviewed by the Operator, except reticle positions, which are the vision model's own readings (this card gives none).",
+ "provenance_note": "Genuinely image-only page: zero base OCR under the llm engine. This page was NEVER part of the alex-zhang42 augment corpus (a separate, pre-existing image-only gap surfaced during the Zhang retirement); this vision pass supplies the page's only searchable description. Reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings (this card gives none).",
  "pages": [
   {
    "page": 1,

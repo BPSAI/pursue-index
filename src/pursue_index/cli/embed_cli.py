@@ -84,8 +84,9 @@ _OPT_IMAGE_OBS_INDEX = typer.Option(
     help="Path to image-observations index JSON. Genuinely image-only pages "
     "(zero base OCR) whose card_id is listed there receive our own "
     "vision-pass description as their embedded text, instead of being dropped. "
-    "The descriptions are reviewed by the Operator, except reticle positions, "
-    "which are the vision model's own readings. Pass a non-existent path to disable.",
+    "The descriptions are reviewed by the Operator, except that the reticle "
+    "positions could not be confirmed and are the vision model's own readings. "
+    "Pass a non-existent path to disable.",
 )
 
 

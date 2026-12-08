@@ -495,8 +495,8 @@ const methodologyJsonLd = [
         — and use that description as the page's searchable text. It is used
         only where base OCR is empty; a page that already has readable OCR
         keeps its OCR verbatim. We never blend the two. The descriptions are
-        reviewed by the Operator, except reticle positions, which are the
-        vision model's own readings
+        reviewed by the Operator, except that the reticle positions could
+        not be confirmed and are the vision model's own readings
         (<a href="#vision-review-record" class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">review record</a>).
       </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
@@ -519,8 +519,8 @@ const methodologyJsonLd = [
         position — where the visual detail is load-bearing for the analysis.
         Those observations are recorded as machine-readable sidecars for
         provenance and are surfaced in the relevant finds entry. They are
-        reviewed by the Operator, except reticle positions, which are the
-        vision model's own readings.
+        reviewed by the Operator, except that the reticle positions could
+        not be confirmed and are the vision model's own readings.
       </p>
       <div id="vision-review-record" class="text-sm leading-relaxed text-[color:var(--color-text)] space-y-2 scroll-mt-20">
         <p>
@@ -545,7 +545,7 @@ const methodologyJsonLd = [
                 <p>{exception.statement}</p>
                 <details>
                   <summary class="cursor-pointer">
-                    Not covered, {exception.subject}: {exception.card_ids.length} cards
+                    Could not be confirmed, {exception.subject}: {exception.card_ids.length} cards
                   </summary>
                   <ul class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-x-4 font-mono text-xs">
                     {exception.card_ids.map((id) => (

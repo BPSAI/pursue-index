@@ -1,11 +1,12 @@
 """The published review claim matches ``data/vision-review-record.json``.
 
 The record says which cards' image descriptions the Operator confirmed, when the
-confirmation was given, and what it leaves out: reticle positions (where an
-object sits against the crosshair or tick marks) are the vision model's own
-readings. Every place that makes the review claim must state that exception, and
-a card added to the observations index must be confirmed and recorded before
-this passes.
+confirmation was given, and its exception: the Operator reviewed all the images
+but could not confirm the reticle positions (where an object sits against the
+crosshair or tick marks), which are the vision model's own readings. Every place
+that makes the review claim must state that exception, no place may deny the
+review, and a card added to the observations index must be confirmed and
+recorded before this passes.
 """
 
 from __future__ import annotations
@@ -45,9 +46,30 @@ _CLAIM = re.compile(
     re.IGNORECASE,
 )
 _EXCEPTION = re.compile(
-    r"except (?:for )?reticle positions, which are the vision model's own readings",
+    r"except that the reticle positions could not be confirmed and are the vision model's own readings"
+    r"|could not confirm the reticle positions[.,].{0,180}?the vision model's own reading",
     re.IGNORECASE,
 )
+# Wording that reads as if the Operator never looked at the positions.
+_NOT_LOOKED_AT = re.compile(
+    r"except (?:for )?reticle positions|(?:not|un)[- ]?(?:verified|reviewed) by the operator"
+    r"|not covered, (?:reticle|\{exception)",
+    re.IGNORECASE,
+)
+_DENIAL = re.compile(
+    r"\b(?:not|never|n't)\b(?:\s+[\w-]+){0,4}?\s+(?:verified|reviewed)\b|\b(?:unverified|unreviewed)\b",
+    re.IGNORECASE,
+)
+# What a denial may not be about. "Those descriptions" points back at one.
+_IMAGE_TEXT = re.compile(
+    r"\b(?:image|vision|photo|picture)[- ](?:\w+ )?(?:description|observation)s?\b"
+    r"|\bimage-only (?:page|card)s?\b|\b(?:the|that|these|those) (?:image )?descriptions?\b",
+    re.IGNORECASE,
+)
+_RETICLE = re.compile(r"\breticle (?:position|reading)s?\b", re.IGNORECASE)
+_VIDEO = re.compile(r"\bvideos?\b", re.IGNORECASE)
+# Quotes, operators and template braces between the pieces of a built sentence.
+_CODE_JOINTS = re.compile(r"[`\"'+{}$]")
 # Prose that places something against the crosshair, reticle or tick marks.
 _POSITION = re.compile(
     r"reticle position|crosshair center|tick[- ]units?\b|approximately \([+-]", re.IGNORECASE
@@ -99,6 +121,28 @@ def _bare_claims(text: str) -> list[str]:
         for m in _CLAIM.finditer(flat)
         if not _EXCEPTION.search(flat[max(0, m.start() - _NEAR) : m.end() + _NEAR])
     ]
+
+
+def _denials(text: str) -> list[str]:
+    """Each clause that says image text was not reviewed or verified.
+
+    A clause ends at a full stop or semicolon. Naming a transcript in the same
+    clause does not excuse it: "image descriptions and audio transcripts are not
+    verified" still denies the first. A denial whose nearest subject is the
+    reticle positions is the exception itself.
+    """
+    flat = re.sub(r"\s+", " ", _CODE_JOINTS.sub(" ", _flat(text)))
+    out = []
+    for clause in re.split(r"[.;](?=\s|$)", flat):
+        for m in _DENIAL.finditer(clause):
+            subjects = list(_IMAGE_TEXT.finditer(clause))
+            if not subjects or (_VIDEO.search(clause) and not re.search(r"\bimage", clause, re.I)):
+                continue
+            reticle = [r.end() for r in _RETICLE.finditer(clause[: m.start()])]
+            if reticle and reticle[-1] > max((s.end() for s in subjects if s.end() <= m.start()), default=0):
+                continue
+            out.append(clause[max(0, m.start() - 120) : m.end() + 40].strip())
+    return out
 
 
 def _tracked_text() -> list[tuple[str, str]]:
@@ -161,8 +205,13 @@ def test_every_excepted_sidecar_states_the_exception() -> None:
     [
         ("our own operator-\n    reviewed text", 1),
         ('"reviewed by the "\n    "Operator"', 1),
-        ("reviewed by the Operator, except reticle\n positions, which are the vision model's own readings", 0),
-        ("the vision model's own reading, not\n verified by the Operator", 0),
+        (
+            "reviewed by the Operator, except that the reticle\n positions could not be "
+            "confirmed and are the vision model's own readings",
+            0,
+        ),
+        ("reviewed by the Operator, except reticle positions", 1),
+        ("the vision model's own reading, not\n confirmed by the Operator", 0),
     ],
 )
 def test_the_scan_finds_a_claim_without_the_exception(text: str, bare: int) -> None:
@@ -173,6 +222,74 @@ def test_no_tracked_file_makes_the_claim_without_the_exception() -> None:
     files = _tracked_text()
     assert {rel for rel, _ in files} >= set(CLAIM_SITES)
     assert [f"{rel}: {claim}" for rel, text in files for claim in _bare_claims(text)] == []
+
+
+@pytest.mark.parametrize(
+    ("text", "denied"),
+    [
+        ("30 image descriptions are not yet independently verified.", 1),
+        ("1 image description and 2 audio transcripts are not yet independently verified.", 1),
+        ("Image-only pages have not been reviewed.", 1),
+        ("The image observations are unverified", 1),
+        ("unreviewed vision\n    descriptions", 1),
+        ('OCR; ${n === 1 ? "that description is" : "those descriptions are"} ` +\n  `not yet verified.`', 1),
+        ("16 audio transcripts are not yet independently verified.", 0),
+        ("Image descriptions were reviewed by the Operator; the transcripts are not yet verified.", 0),
+        ("Image descriptions were reviewed, but reticle positions are not verified", 0),
+        ("The vision descriptions of videos are not yet reviewed.", 0),
+        ("1 not yet reviewed", 0),
+    ],
+)
+def test_the_scan_finds_a_denial_of_the_review(text: str, denied: int) -> None:
+    assert len(_denials(text)) == denied
+
+
+def test_no_tracked_file_denies_the_review() -> None:
+    assert [f"{rel}: {d}" for rel, text in _tracked_text() for d in _denials(text)] == []
+
+
+def test_no_wording_says_the_positions_were_left_out_of_the_review() -> None:
+    """The Operator looked at every image; the positions could not be confirmed."""
+    review = _review()
+    (exception,) = review["exceptions"]
+    assert "reviewed all the images" in review["statement"]
+    assert "reviewed these images but could not confirm the reticle positions" in exception["statement"]
+    found = [
+        f"{rel}: {flat[max(0, m.start() - 60) : m.end() + 60]}"
+        for rel, text in _tracked_text()
+        for flat in [_flat(text)]
+        for m in _NOT_LOOKED_AT.finditer(flat)
+    ]
+    assert found == []
+
+
+def test_every_vision_text_the_coverage_payload_counts_is_in_the_record() -> None:
+    """/methodology calls these reviewed, so each one has to be recorded."""
+    cards = _load(REPO / "web" / "public" / "data" / "qc-coverage.json")["cards"]
+    counted = {
+        c["card_id"] for c in cards if c["status"] == "unverified_vision" or c.get("vision_text_pages")
+    }
+    assert counted
+    assert counted <= set(_review()["card_ids"])
+
+
+def test_the_helicopter_entry_caveats_each_argument_from_positions() -> None:
+    text = (REPO / CASE_FINDS[0]).read_text(encoding="utf-8")
+    leaning = [
+        line
+        for line in text.splitlines()
+        if re.search(r"B006(?:/| at .* and | and )B007|B006/B007", line)
+        and re.search(r"strongest|stabilized|transit", line)
+    ]
+    assert len(leaning) >= 4
+    bare = [
+        line[:80]
+        for line in leaning
+        if not re.search(r"vision model's (?:own )?readings", line)
+        or not re.search(r"not confirmed by the Operator|Operator could not confirm", line)
+    ]
+    assert bare == []
+    assert not re.search(r"examination establishes|this entry establishes|That established", text)
 
 
 @pytest.mark.parametrize("rel", CLAIM_SITES)

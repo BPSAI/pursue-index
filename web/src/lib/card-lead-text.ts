@@ -11,6 +11,11 @@
 const VISION_MARKER = "[[IMAGE-OBSERVATIONS via pursue vision pass";
 const VISION_HEADER = /^\[\[IMAGE-OBSERVATIONS via pursue vision pass, ([^\]]+)\]\]\s*/;
 
+/** True when a page's published text is our vision pass's description, not OCR. */
+export function isVisionDescription(text: string): boolean {
+  return text.startsWith(VISION_MARKER);
+}
+
 export interface PageRow {
   card_id: string;
   page: number;
@@ -38,7 +43,7 @@ export function leadTextsByCard(rows: PageRow[]): Record<string, LeadTexts> {
     if (!row || typeof row.text !== "string" || !row.text.trim()) continue;
     const { card_id, page, text } = row;
     const lead = (byCard[card_id] ??= { sourceText: "" });
-    if (!text.startsWith(VISION_MARKER)) {
+    if (!isVisionDescription(text)) {
       if (page < (sourcePage[card_id] ?? Infinity)) {
         sourcePage[card_id] = page;
         lead.sourceText = text;

@@ -7,6 +7,7 @@ import {
 } from "./reader-format.ts";
 import { createDebouncedPdfIframeSync } from "./pdf-iframe-sync.ts";
 import { requiresUiNotice } from "./cleaned-pages.ts";
+import { isVisionDescription } from "../lib/card-lead-text.ts";
 
 export interface ReaderPage {
   page: number;
@@ -176,18 +177,22 @@ export default function CardReaderView({
     return null;
   }
 
+  const described = isVisionDescription(current.text);
+
   return (
     <div class="space-y-4">
       <div class="flex items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[color:var(--color-text-dim)]">
         <span>
           <span class="text-[color:var(--color-signal-green)]">▸</span>{" "}
-          Reader view — formatted from OCR.{" "}
+          {described
+            ? "Reader view — image observations by an AI vision model."
+            : "Reader view — formatted from OCR."}{" "}
           <button
             type="button"
             onClick={onSwitchToRaw}
             class="underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)] hover:text-[color:var(--color-signal-cyan)]"
           >
-            Raw transcript →
+            {described ? "Raw text →" : "Raw transcript →"}
           </button>
         </span>
       </div>
