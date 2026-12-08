@@ -1,0 +1,26 @@
+"""The check every dollar cap on a paid command goes through."""
+
+from __future__ import annotations
+
+import math
+
+import typer
+
+
+def is_usable_cap(value: float) -> bool:
+    """True for a finite amount above 0.
+
+    No spend ever compares as more than ``inf`` or ``nan``, so either would
+    switch the cap off.
+    """
+    return math.isfinite(value) and value > 0
+
+
+def require_usable_cap(value: float | None) -> float | None:
+    """Option callback: refuse an unusable cap (exit 2, naming the option).
+
+    ``None`` means the option was not given, which the command itself handles.
+    """
+    if value is not None and not is_usable_cap(value):
+        raise typer.BadParameter(f"{value} is not a finite amount greater than 0.")
+    return value

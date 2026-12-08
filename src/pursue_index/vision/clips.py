@@ -31,6 +31,23 @@ def keyframe_fields(item: EligibleItem) -> dict[str, Any]:
     }
 
 
+def describes_clip(page: dict[str, Any], sha256: str | None) -> bool:
+    """True when ``page`` records that its frame came from the clip ``sha256``.
+
+    A page with no recorded sha256 never does: nothing shows which clip it saw.
+    """
+    return bool(sha256) and page.get("source_sha256") == sha256
+
+
+def is_superseded_by(page: dict[str, Any], item: EligibleItem) -> bool:
+    """True when ``page`` describes an earlier version of keyframe ``item``'s clip."""
+    return (
+        item.kind == VIDEO_KEYFRAME
+        and str(page.get("row_key", "") or "") == item.row_key
+        and page.get("source_sha256") != item.expected_sha256
+    )
+
+
 def _frame_text(page: dict[str, Any]) -> str:
     """The frame's description, or its observation claims when it has none."""
     description = str(page.get("description", "") or "").strip()
@@ -67,9 +84,10 @@ def with_clips(sidecar: dict[str, Any]) -> dict[str, Any]:
     """``sidecar`` with ``clips`` rebuilt from its keyframe pages.
 
     Clips are numbered in the order their rows first appear in ``pages``.
-    Pages are only ever appended, so a clip keeps its number when a later run
-    completes it. The sidecar is marked as a video's and as unreviewed, since
-    its text has just changed. One without keyframe pages is returned unchanged.
+    Pages are appended, or take the place of the same row's older ones, so a
+    clip keeps its number when a later run completes or replaces it. The sidecar
+    is marked as a video's and as unreviewed, since its text has just changed.
+    One without keyframe pages is returned unchanged.
     """
     by_row: OrderedDict[str, list[dict[str, Any]]] = OrderedDict()
     for page in sidecar.get("pages", []):

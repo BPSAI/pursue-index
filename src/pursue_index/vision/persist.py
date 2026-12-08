@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from pursue_index import get_logger
-from pursue_index.vision.clips import VIDEO_SIDECAR, with_clips
+from pursue_index.vision.clips import VIDEO_SIDECAR, is_superseded_by, with_clips
 from pursue_index.vision.eligibility import VIDEO_KEYFRAME, CoverageKey, EligibleItem
 from pursue_index.vision.index import register_cards
 from pursue_index.vision.sidecar import (
@@ -71,6 +71,33 @@ def list_finished(
         register_cards(index_path, ids, video=video)
 
 
+def _added_to(
+    existing: dict[str, Any], item: EligibleItem, new: dict[str, Any]
+) -> dict[str, Any]:
+    """``existing`` with the one page of ``new``, the sidecar built for ``item``.
+
+    The first frame of a replaced clip takes the place of all the old clip's
+    pages, so one text never describes two clips. The old pages move to
+    ``superseded_passes``. If no other clip's pages are left, the sidecar's own
+    details, such as the model, come from ``new``.
+    """
+    pages = existing["pages"]
+    stale = [n for n, page in enumerate(pages) if is_superseded_by(page, item)]
+    if not stale:
+        return {**existing, "pages": [*pages, *new["pages"]]}
+    kept = [page for n, page in enumerate(pages) if n not in stale]
+    old = {
+        "our_pass": existing["our_pass"], "pages": [pages[n] for n in stale],
+        "superseded_at": new["decided_at"],
+    }
+    at = stale[0]  # everything before it is kept, so the clip keeps its number
+    return {
+        **existing, **({} if kept else new),
+        "pages": [*kept[:at], *new["pages"], *kept[at:]],
+        "superseded_passes": [*existing.get("superseded_passes", []), old],
+    }
+
+
 @dataclass
 class PageWriter:
     """Writes each described page into its card's sidecar and lists the card."""
@@ -98,19 +125,17 @@ class PageWriter:
         log.info("vision.page.written", card_id=item.card_id, page=item.page)
 
     def _write(self, item: EligibleItem, page: dict[str, Any]) -> None:
-        """Start the card's sidecar, or append to it.
+        """Start the card's sidecar, or add to it.
 
         A video sidecar's per-clip text is rebuilt from all its keyframe pages,
         so a clip completed by a later run reads the same as one done in one.
         """
         path = self.out_dir / f"{item.card_id}.json"
+        sidecar = build_sidecar(
+            card_id=item.card_id, title=item.title, model=self.model,
+            pages=[page], session_id=self.session_id,
+        )
         if path.exists():
-            sidecar = read_sidecar(path)
-            sidecar["pages"] = [*sidecar["pages"], page]
+            sidecar = _added_to(read_sidecar(path), item, sidecar)
             validate_sidecar(sidecar)
-        else:
-            sidecar = build_sidecar(
-                card_id=item.card_id, title=item.title, model=self.model,
-                pages=[page], session_id=self.session_id,
-            )
         write_atomic(path, with_clips(sidecar))

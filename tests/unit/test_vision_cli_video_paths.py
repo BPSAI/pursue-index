@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -18,8 +19,13 @@ from tests.unit.test_vision_cli import _examination, _img_card, _patch_seams, _w
 def invoke(tmp_path: Path, monkeypatch):
     """Run the CLI over one image card and one textless video; returns (result, calls)."""
     monkeypatch.setattr(settings, "data_root", tmp_path / "data")
-    monkeypatch.setattr(img_source, "default_registry_path", lambda: tmp_path / "none.jsonl")
+    registry = tmp_path / "registry.jsonl"
+    monkeypatch.setattr(img_source, "default_registry_path", lambda: registry)
     calls: list[tuple[str, int]] = []
+
+    def register_clip(sha: str) -> None:
+        row = {"card_id": "v1", "byte_sha256": sha, "current_key": "v1.mp4"}
+        registry.write_text(json.dumps(row) + "\n")
 
     def examine(item, **_kw) -> dict:
         calls.append((item.card_id, item.page))
@@ -37,7 +43,8 @@ def invoke(tmp_path: Path, monkeypatch):
         )
         return result, list(calls)
 
-    run.video = video
+    register_clip("a" * 64)
+    run.video, run.register_clip = video, register_clip
     return run
 
 
@@ -73,6 +80,16 @@ def test_the_capped_path_describes_videos_and_run_then_has_nothing_to_skip(invok
     result, calls = invoke("--run")
     assert (result.exit_code, calls) == (0, [])
     assert "skipped" not in result.output
+
+
+def test_a_replaced_clip_is_outstanding_until_the_capped_path_describes_it(invoke) -> None:
+    invoke(*_LIVE)
+    invoke.register_clip("b" * 64)
+    result, calls = invoke("--run")
+    assert (result.exit_code, calls) == (1, [])
+    assert "skipped 4 video keyframe item(s)" in result.output
+    result, calls = invoke(*_LIVE)
+    assert (result.exit_code, calls) == (0, [("v1", 1), ("v1", 2), ("v1", 3), ("v1", 4)])
 
 
 def test_an_unreadable_sidecar_is_named_and_nothing_is_examined(invoke, tmp_path: Path) -> None:

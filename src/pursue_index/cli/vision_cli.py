@@ -46,6 +46,7 @@ from pathlib import Path
 
 import typer
 
+from pursue_index.cli.cost_cap import require_usable_cap
 from pursue_index.cli.vision_estimate import print_estimate
 from pursue_index.cli.vision_live import (
     _check_live_preconditions,
@@ -145,7 +146,7 @@ _OPT_REASON = typer.Option(
     "--override-method-exception.",
 )
 _OPT_BUDGET = typer.Option(
-    None, "--budget-usd",
+    None, "--budget-usd", callback=require_usable_cap,
     help="Hard cost cap for --live. Required with --live. Spend is metered "
     "from each response's reported usage at the model's rates, and the run "
     "stops before any call whose worst case would not fit in what is left.",

@@ -21,6 +21,7 @@ from pursue_index.clean.runner import (
     run_card,
 )
 from pursue_index.cli.clean_qc_cli import clean_qc_app
+from pursue_index.cli.cost_cap import require_usable_cap
 from pursue_index.cli.worklist import (
     WorklistTrancheError,
     exit_on_tranche_error,
@@ -87,7 +88,7 @@ _OPT_MODEL = typer.Option(
     help="Anthropic model id. Default: claude-haiku-4-5.",
 )
 _OPT_BUDGET = typer.Option(
-    DEFAULT_BUDGET_USD, "--budget-usd",
+    DEFAULT_BUDGET_USD, "--budget-usd", callback=require_usable_cap,
     help=(
         "Hard cost cap. Run aborts when cumulative cost exceeds this. "
         "Cap is checked after each page and counts pages still in flight; "

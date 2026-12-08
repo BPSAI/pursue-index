@@ -142,12 +142,18 @@ def test_dry_run_is_the_default_and_calls_nothing(
     assert not (tmp_path / "out").exists()
 
 
-def test_live_with_a_non_positive_cap_refuses(tmp_path: Path) -> None:
+@pytest.mark.parametrize("cap", ["inf", "-inf", "nan", "0", "-1"])
+def test_live_with_an_unusable_cap_refuses(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], cap: str
+) -> None:
+    monkeypatch.delenv("CI", raising=False)
     calls: list[dict[str, Any]] = []
-    with pytest.raises(SystemExit):
-        bk.main([*_setup(tmp_path), "--live", "--hard-cap-usd", "0"], examine_fn=_stub(calls),
+    with pytest.raises(SystemExit) as stop:
+        bk.main([*_setup(tmp_path), "--live", f"--hard-cap-usd={cap}"], examine_fn=_stub(calls),
                 load_image_fn=lambda _i: object(), resolve_fn=_resolver(tmp_path))
     assert calls == []
+    assert stop.value.code == 2
+    assert "--hard-cap-usd must be" in capsys.readouterr().err
 
 
 def test_live_refuses_under_ci(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
