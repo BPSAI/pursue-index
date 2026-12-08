@@ -9,6 +9,7 @@
 //   files                 source URL, sha256 and size of the latest fetched
 //                         bytes, and the first and latest recorded fetch
 //   text_sources          what produced the searchable text: engine, model, pages
+//   cleaned_text          the model behind the "Cleaned" text, and its pages
 //   altered               whether the card is listed on /altered
 //
 // A card without a claim says so (`no_claim`, or `not_processed` when the claim
@@ -26,7 +27,7 @@ import { fileURLToPath } from "node:url";
 
 import { readAssetJsonSync } from "../src/lib/chunked-asset.js";
 import { indexClaims, rowKeys } from "./_card_provenance_claims.mjs";
-import { filesFor, textSourcesFor } from "./_card_provenance_sources.mjs";
+import { cleanedTextFor, filesFor, textSourcesFor } from "./_card_provenance_sources.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(here, "../..");
@@ -51,7 +52,7 @@ function groupByCard(rows) {
 }
 
 /** Pure transform from the parsed sources to the payload. */
-export function buildCardProvenance({ manifest, registryRows, byteHistory, pages, artifacts }) {
+export function buildCardProvenance({ manifest, registryRows, byteHistory, pages, cleanedPages, artifacts }) {
   const unnamed = manifest.cards.findIndex((c) => !c.card_id);
   if (unnamed !== -1) throw new Error(`[build_card_provenance] manifest row ${unnamed} has no card_id`);
   const claims = indexClaims(artifacts, manifest.csv_sha256);
@@ -59,6 +60,7 @@ export function buildCardProvenance({ manifest, registryRows, byteHistory, pages
   const rows = groupByCard(manifest.cards.map((card, i) => ({ card_id: card.card_id, card, key: keys[i] })));
   const fetches = groupByCard(registryRows);
   const text = groupByCard(pages);
+  const cleaned = groupByCard(cleanedPages);
   const cards = {};
   for (const id of [...rows.keys()].sort()) {
     const own = rows.get(id);
@@ -66,6 +68,7 @@ export function buildCardProvenance({ manifest, registryRows, byteHistory, pages
       ...claims.claimFor(own.map((r) => r.key)),
       files: filesFor(own.map((r) => r.card), fetches.get(id) ?? []),
       text_sources: textSourcesFor(text.get(id) ?? []),
+      cleaned_text: cleanedTextFor(cleaned.get(id) ?? []),
       altered: Object.hasOwn(byteHistory, id),
     };
   }
@@ -82,8 +85,11 @@ export const serialize = (doc) => `${JSON.stringify(doc, null, 2)}\n`;
 /** Read every input from the checkout. A missing one fails the build. */
 export function loadSources(root = ROOT) {
   const readJson = (rel) => JSON.parse(readFileSync(resolve(root, rel), "utf8"));
-  const pages = readAssetJsonSync(resolve(root, "web/public/data/pages.json"), { existsSync, readFileSync });
-  if (!Array.isArray(pages)) throw new Error("[build_card_provenance] pages.json is missing or not a list");
+  const readPages = (name, pick) => {
+    const pages = pick(readAssetJsonSync(resolve(root, "web/public/data", name), { existsSync, readFileSync }));
+    if (!Array.isArray(pages)) throw new Error(`[build_card_provenance] ${name} is missing or has no page list`);
+    return pages;
+  };
   return {
     manifest: readJson("web/src/data/manifest.json"),
     registryRows: readFileSync(resolve(root, "data/asset-bytes-registry.jsonl"), "utf8")
@@ -91,7 +97,8 @@ export function loadSources(root = ROOT) {
       .filter((line) => line.trim())
       .map((line) => JSON.parse(line)),
     byteHistory: readJson("web/src/data/byte-history.json"),
-    pages,
+    pages: readPages("pages.json", (doc) => doc),
+    cleanedPages: readPages("pages-cleaned.json", (doc) => doc?.pages),
     artifacts: Object.fromEntries(
       Object.entries(CLAIM_ARTIFACTS).map(([name, file]) => [name, readJson(`data/provenance/${file}`)]),
     ),

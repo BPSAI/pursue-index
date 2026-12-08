@@ -25,7 +25,6 @@ class Rule(NamedTuple):
     prior_source: str | None  # static label, or None to read a capture group
     prior_source_group: int | None
     date_group: int | None
-    own_subject_only: bool = False  # ignore a release of accompanying material
 
 
 def _c(pattern: str) -> re.Pattern[str]:
@@ -44,12 +43,11 @@ _RULES: tuple[Rule, ...] = (
          _c(r"originally\s+released\b[^.]*?more\s+redacted\s+form\s+on\s+"
             r"([A-Z][a-z]+\s+\d{1,2},\s+\d{4})"),
          ProvenanceTier.PREVIOUSLY_RELEASED_IN_PART, "prior PURSUE release", None, 1),
-    # "This document was originally released on <domain> on <date>". The ODNI
-    # narrative says this of its accompanying imagery, which is not a claim.
+    # "This document was originally released on <domain> on <date>".
     Rule("originally_released_dated",
          _c(r"originally\s+released\s+on\s+(\S+)\s+on\s+"
             r"([A-Z][a-z]+\s+\d{1,2},\s+\d{4})"),
-         ProvenanceTier.PREVIOUSLY_RELEASED, None, 1, 2, own_subject_only=True),
+         ProvenanceTier.PREVIOUSLY_RELEASED, None, 1, 2),
     # COMETA: "previously published in <outlet> in <year>" (year only, no date).
     Rule("previously_published",
          _c(r"previously\s+published\s+in\s+([^.)]+?)\s+in\s+\d{4}"),
@@ -74,16 +72,12 @@ def first_match(description: str) -> tuple[Rule, re.Match[str]] | None:
     pairing its tier with this card would state something the description does
     not.
 
-    An ``own_subject_only`` rule reads the first match that is about the card
-    itself. If it matches only accompanying material the card has no reading: a
-    weaker rule below could be describing that same material.
+    Under every rule, a match about accompanying material is not a hit: the ODNI
+    narrative says its accompanying imagery was originally released earlier,
+    which is not a claim about the narrative.
     """
     for rule in _RULES:
-        matches = list(rule.pattern.finditer(description))
-        if not matches:
-            continue
-        for match in matches:
-            if not (rule.own_subject_only and is_about_other_material(description, match.start())):
+        for match in rule.pattern.finditer(description):
+            if not is_about_other_material(description, match.start(), match.end()):
                 return rule, match
-        return None
     return None

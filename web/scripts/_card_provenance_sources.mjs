@@ -81,11 +81,10 @@ function sourceOf(page) {
   };
 }
 
-/** What produced a card's published text, with page counts, most pages first. */
-export function textSourcesFor(pages) {
+/** Distinct sources with page counts, most pages first. */
+function countPages(sources) {
   const groups = new Map();
-  for (const page of pages) {
-    const source = sourceOf(page);
+  for (const source of sources) {
     const key = JSON.stringify(source);
     const group = groups.get(key) ?? { ...source, pages: 0 };
     group.pages += 1;
@@ -95,3 +94,17 @@ export function textSourcesFor(pages) {
     .sort(([ka, a], [kb, b]) => b.pages - a.pages || (ka < kb ? -1 : 1))
     .map(([, group]) => group);
 }
+
+/** What produced a card's published text. */
+export const textSourcesFor = (pages) => countPages(pages.map(sourceOf));
+
+/**
+ * The model behind a card's "Cleaned" text, as each page of pages-cleaned.json
+ * records it. A page the cleanup left empty has no cleaned text.
+ */
+export const cleanedTextFor = (pages) =>
+  countPages(
+    pages
+      .filter((page) => page.text)
+      .map(({ model_id }) => ({ model: model_id || null, model_basis: model_id ? "recorded" : null })),
+  );

@@ -138,9 +138,9 @@ def test_rebuild_derivatives_builds_it_after_everything_it_reads() -> None:
         return found
 
     built = at("build_card_provenance.mjs")
-    claims = [at(f"pursue_index.{m}") for m in ("tier0_sweep", "identifier_resolver", "era_bucketing")]
+    claims = [at(f"pursue_index.{m}") for m in ("tier0_sweep", "identifier_resolver", "ntrs_carry", "era_bucketing")]
     assert claims == sorted(claims)
-    assert max(*claims, at("build_byte_history.mjs"), at("build_search_data.py")) < built
+    assert max(*claims, at("build_byte_history.mjs"), at("build_search_data.py"), at("build_pages_cleaned.py")) < built
     assert built < at("build_cards_summary.mjs")
 
 

@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { citationHref, describeTextSource } from "../src/lib/card-provenance.ts";
+import { citationHref, describeCleanedText, describeTextSource } from "../src/lib/card-provenance.ts";
 
 const web = join(dirname(fileURLToPath(import.meta.url)), "..");
 const built = existsSync(join(web, "dist", "card"));
@@ -35,6 +35,18 @@ describe("built card pages", { skip: !built && "dist/ not built" }, () => {
       assert.ok(html.includes(`data-claim="${entry.claim?.tier ?? entry.claim_status}"`)
         || html.includes(`data-claim=${entry.claim?.tier ?? entry.claim_status}`), `${id}: claim`);
       assert.equal(html.includes(`/altered/${id}`), entry.altered, `${id}: altered link`);
+    }
+  });
+
+  test("a card with cleaned text names the model that cleaned it", () => {
+    for (const [id, entry] of Object.entries(cards)) {
+      const block = panel(id).match(/<(\w+)[^>]*\bdata-cleaned-text\b[\s\S]*?<\/\1>/)?.[0];
+      assert.equal(Boolean(block), entry.cleaned_text.length > 0, `${id}: cleaned block`);
+      for (const c of entry.cleaned_text) {
+        const { model, pages } = describeCleanedText(c);
+        assert.ok(block.includes(model), `${id}: ${model}`);
+        assert.ok(block.includes(pages), `${id}: ${pages}`);
+      }
     }
   });
 

@@ -20,8 +20,9 @@ Three deliberate restraints, all flowing from that doctrine:
   "released" (in "never before released") or "previously" (in "previously
   observed") does not produce a claim. The detectors key on specific
   prior-release phrasings, not on lone keywords.
-* **The card, not its companions.** "Originally released on ..." said of
-  accompanying imagery, a video or an enclosure is not a claim about the card.
+* **The card, not its companions.** A prior release of accompanying imagery, a
+  video, an appendix or an enclosure is not a claim about the card, whichever
+  phrasing states it.
 * **No forged dates.** A full :class:`~pursue_index.provenance.ProvenanceClaim`
   needs an establishing date, an artifact URL and a ``date_basis``; a bare CSV
   description rarely supplies the prior copy's URL or capture date. Rather than

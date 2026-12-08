@@ -9,6 +9,7 @@ import {
   CLAIM_SOURCE_LABELS,
   citationHref,
   describeClaim,
+  describeCleanedText,
   describeTextSource,
   formatFetch,
   labelFor,
@@ -25,6 +26,7 @@ const { cardId, entry, base } = Astro.props;
 const { claim, files } = entry;
 const described = describeClaim(entry);
 const textSources = entry.text_sources.map(describeTextSource);
+const cleanedText = entry.cleaned_text.map(describeCleanedText);
 
 const label = "text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-faint)]";
 const block = "pt-3 border-t border-[color:var(--color-border)] space-y-2";
@@ -136,6 +138,19 @@ const faint = "text-[10px] text-[color:var(--color-text-faint)]";
             <span class="block">
               model <code>{s.model}</code>
               {s.modelNote && <span class={faint}> ({s.modelNote})</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )}
+    {cleanedText.length > 0 && (
+      <ul class="space-y-2" data-cleaned-text>
+        {cleanedText.map((c) => (
+          <li>
+            <span class="text-[color:var(--color-text-bright)]">Cleaned</span> · {c.pages}
+            <span class="block">
+              model <code>{c.model}</code>
+              {c.modelNote && <span class={faint}> ({c.modelNote})</span>}
             </span>
           </li>
         ))}

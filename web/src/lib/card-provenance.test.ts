@@ -6,6 +6,7 @@ import {
   CLAIM_FILTER_LABELS,
   citationHref,
   describeClaim,
+  describeCleanedText,
   describeTextSource,
   formatFetch,
   isClaimFilter,
@@ -27,7 +28,7 @@ const claim = (over: Partial<ProvenanceClaim> = {}): ProvenanceClaim => ({
   ...over,
 });
 const entry = (over: Partial<CardProvenanceEntry> = {}): CardProvenanceEntry => ({
-  claim_status: "no_claim", claim: null, files: [], text_sources: [], altered: false, ...over,
+  claim_status: "no_claim", claim: null, files: [], text_sources: [], cleaned_text: [], altered: false, ...over,
 });
 
 describe("citationHref", () => {
@@ -95,6 +96,19 @@ describe("describeTextSource", () => {
     assert.equal(d.method, "Transcript");
     assert.equal(d.model, "service default");
     assert.equal(d.modelNote, "the request names no model");
+  });
+});
+
+describe("describeCleanedText", () => {
+  test("names the model and page count", () => {
+    assert.deepEqual(describeCleanedText({ model: "model-a", model_basis: "recorded", pages: 2 }), {
+      model: "model-a", modelNote: "recorded with the text", pages: "2 pages",
+    });
+  });
+  test("a missing model is stated", () => {
+    assert.deepEqual(describeCleanedText({ model: null, model_basis: null, pages: 1 }), {
+      model: "not recorded", modelNote: null, pages: "1 page",
+    });
   });
 });
 
