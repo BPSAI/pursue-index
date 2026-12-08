@@ -303,7 +303,7 @@ export function formatOcrEngineLabel(counts: Record<string, number>): string {
 
 export const RELEASE: ReleaseConst = {
   // Bumped manually per release, to match the release tag.
-  version: "v1.8.1",
+  version: "v1.8.2",
   currentTrancheId,
   currentTrancheIdShort: currentTrancheId.slice(0, 12),
   cardCount: manifest.cards.length,

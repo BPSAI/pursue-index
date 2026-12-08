@@ -39,7 +39,7 @@ from a clean clone (see [Reproducibility](#reproducibility)).
   Workers + Static Assets.
 - **Full-text + semantic search** across **~16,500 pages** spanning
   **338 PDF cards** (521 cards in all, incl. video/audio/image) from PURSUE
-  Releases 01–08, as of v1.8.1. MiniSearch lexical index +
+  Releases 01–08, as of v1.8.2. MiniSearch lexical index +
   Voyage-3 embeddings, both browser-side; no server. The `/search` route
   adds a faceted filter rail (agency multi-select, incident-date range,
   redacted-only) over the lexical index; filter state round-trips through
@@ -280,7 +280,7 @@ cd web && npm install && npm run dev
 
 Public. Site is live at [pursueindex.com](https://pursueindex.com),
 the full pipeline (scrape → download → OCR → embed → serve) has run
-end-to-end against PURSUE Releases 01–08 (521 cards across 11 agencies as of v1.8.1),
+end-to-end against PURSUE Releases 01–08 (521 cards across 11 agencies as of v1.8.2),
 and the chat interface is open.
 
 ## License
