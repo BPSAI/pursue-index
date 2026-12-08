@@ -15,7 +15,7 @@ $ARGUMENTS
 
 ## Preconditions
 - Run from `pursue-index/` on a release branch. Do NOT load credentials yet:
-  the operator's credential file is sourced only after HUMAN GATE #1 (step 3).
+  the operator's credential file is sourced after the approval step (step 3).
   Details of that file live in the private ops runbook.
 - The operated config is non-negotiable: OCR `--engine llm-dots` (Sonnet 4.6, dots
   content-filter backstop) at `--concurrency 8`. tesseract/surya/auto are retired.
@@ -58,8 +58,7 @@ $ARGUMENTS
    alongside the machine-readable record `data/tranche-ready/"${SHA:0:12}".json`. Inspect the worklist header to confirm CSV SHA and source URL (byte-provenance).
    Summarize: verdict, added/removed/field-only/new-columns, the scoped
    work-list, and the `~$` estimate. Do NOT re-fetch bytes.
-3. **HUMAN GATE #1 — approval.** Present the summary. Get explicit "yes". Then:
-   `pursue ingest approve --tranche "$SHA" --note "<operator note>"` (runs the TOCTOU re-audit).
+3. **Approval (automated).** `pursue ingest approve --tranche "$SHA" --note "automated"` runs the TOCTOU re-audit. A tranche whose diff carries a rename or quarantine that needs a ruling stops here for the operator.
    Only now load the operator's credential file (the private operations checkout
    holds it; see the private ops runbook): `set -a; source "$OPERATOR_ENV_FILE"; set +a`.
 4. **VERIFY-BEFORE-SPEND (the guard).** Before any OCR, confirm the operated
@@ -335,9 +334,9 @@ unchanged and stays a human gate**: a person reviews the commit, pushes the
 branch, opens the PR and merges it. Steps 14-15 also stay attended.
 
 ## Gates (MANDATORY)
-- **Approval** (step 3) and **deploy** (step 13) require explicit human "yes" — these are the spend and the outward-facing, hard-to-reverse actions.
-  For a metadata-only tranche there is no spend, so the autopilot records the
-  approval itself; deploy still requires the human "yes".
+- **Deploy** (step 13) requires explicit human "yes" — it is the outward-facing, hard-to-reverse action.
+  **Approval** (step 3) is automated; it stops for the operator only when a
+  rename or quarantine needs a ruling. Spend is bounded by each stage's cap.
 - **Never** move the OCR/embed spend or CF deploy into CI — the poll workflow's credential isolation is load-bearing.
 - **Never** use `git push origin main` directly — create a PR and merge it (CF Workers Builds fire on merge).
 - If running headless with no human to approve, STOP after step 4 and report.
