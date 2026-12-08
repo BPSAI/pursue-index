@@ -14,12 +14,14 @@ emits a :class:`Tier0Claim`. The claim reuses the :class:`ProvenanceTier`
 taxonomy and preserves the government's wording *verbatim* as its
 evidence — never paraphrased.
 
-Two deliberate restraints, both flowing from that doctrine:
+Three deliberate restraints, all flowing from that doctrine:
 
 * **Precision over recall.** A description that merely contains a word like
   "released" (in "never before released") or "previously" (in "previously
   observed") does not produce a claim. The detectors key on specific
   prior-release phrasings, not on lone keywords.
+* **The card, not its companions.** "Originally released on ..." said of
+  accompanying imagery, a video or an enclosure is not a claim about the card.
 * **No forged dates.** A full :class:`~pursue_index.provenance.ProvenanceClaim`
   needs an establishing date, an artifact URL and a ``date_basis``; a bare CSV
   description rarely supplies the prior copy's URL or capture date. Rather than
@@ -51,6 +53,7 @@ from pursue_index.provenance import (
     is_citable_prior_source,
 )
 from pursue_index.row_key import row_keys
+from pursue_index.tier0_rules import Rule, first_match
 
 __all__ = [
     "OUTPUT_PATH",
@@ -142,53 +145,6 @@ class Tier0Claim:
         }
 
 
-class _Rule(NamedTuple):
-    """One prior-release phrasing and the claim it produces when matched."""
-
-    name: str
-    pattern: re.Pattern[str]
-    tier: ProvenanceTier
-    prior_source: str | None  # static label, or None to read a capture group
-    prior_source_group: int | None
-    date_group: int | None
-
-
-def _c(pattern: str) -> re.Pattern[str]:
-    return re.compile(pattern, re.IGNORECASE)
-
-
-# Ordered most-specific first; the first matching rule wins for a card. Each
-# regex targets a concrete prior-release assertion, never a lone keyword.
-_RULES: tuple[_Rule, ...] = (
-    # FBI 62-HQ-83894: "partially posted on FBI vault ... some pages missing".
-    _Rule("fbi_vault_partial",
-          _c(r"partially\s+posted\s+on[^.]*?\bvault\b"),
-          ProvenanceTier.PREVIOUSLY_RELEASED_IN_PART, "FBI Vault", None, None),
-    # Pantex: pages "originally released ... in a more redacted form on <date>".
-    _Rule("originally_released_redacted",
-          _c(r"originally\s+released\b[^.]*?more\s+redacted\s+form\s+on\s+"
-             r"([A-Z][a-z]+\s+\d{1,2},\s+\d{4})"),
-          ProvenanceTier.PREVIOUSLY_RELEASED_IN_PART, "prior PURSUE release", None, 1),
-    # ODNI imagery: "originally released on <domain> on <date>".
-    _Rule("originally_released_dated",
-          _c(r"originally\s+released\s+on\s+(\S+)\s+on\s+"
-             r"([A-Z][a-z]+\s+\d{1,2},\s+\d{4})"),
-          ProvenanceTier.PREVIOUSLY_RELEASED, None, 1, 2),
-    # COMETA: "previously published in <outlet> in <year>" (year only, no date).
-    _Rule("previously_published",
-          _c(r"previously\s+published\s+in\s+([^.)]+?)\s+in\s+\d{4}"),
-          ProvenanceTier.CONTENT_PREVIOUSLY_PUBLISHED, None, 1, None),
-    # Apollo photo: "previously released" (distinct from "never before released").
-    _Rule("previously_released",
-          _c(r"previously\s+released"),
-          ProvenanceTier.PREVIOUSLY_RELEASED, "prior public release", None, None),
-    # CIA-019: "released by the National Archives ...".
-    _Rule("released_by_archive",
-          _c(r"released\s+by\s+(the\s+National\s+Archives[^.]*)"),
-          ProvenanceTier.PREVIOUSLY_RELEASED, None, 1, None),
-)
-
-
 def _sentence_containing(text: str, start: int, end: int) -> str:
     """Return the verbatim sentence of ``text`` spanning ``[start, end)``."""
     terminators = ".!?\n"
@@ -216,7 +172,7 @@ def _parse_stated_date(text: str) -> date | None:
     return date(int(match.group(3)), month, int(match.group(2)))
 
 
-def _prior_source(rule: _Rule, match: re.Match[str]) -> str | None:
+def _prior_source(rule: Rule, match: re.Match[str]) -> str | None:
     """The prior source this match names, or ``None`` if it names no address.
 
     A rule either carries a static label or reads one out of the description. A
@@ -230,24 +186,8 @@ def _prior_source(rule: _Rule, match: re.Match[str]) -> str | None:
     return captured if is_citable_prior_source(captured) else None
 
 
-def _first_match(description: str) -> tuple[_Rule, re.Match[str]] | None:
-    """The most specific prior-release phrasing this description asserts.
-
-    ``_RULES`` runs most-specific first, so the first hit is the card's reading:
-    it fixes both the tier and the source the government pointed at. That makes
-    it the *only* reading — a later rule describes a different assertion, and
-    pairing its tier with this card would state something the description does
-    not.
-    """
-    for rule in _RULES:
-        match = rule.pattern.search(description)
-        if match is not None:
-            return rule, match
-    return None
-
-
 def _claim_from(
-    card: dict[str, Any], rule: _Rule, match: re.Match[str], prior_source: str
+    card: dict[str, Any], rule: Rule, match: re.Match[str], prior_source: str
 ) -> Tier0Claim:
     """Build the claim a matched rule establishes, evidence kept verbatim."""
     description = card.get("description") or ""
@@ -276,7 +216,7 @@ def _detect(card: dict[str, Any]) -> _Detection:
     description = card.get("description") or ""
     if not description.strip():
         return _Detection(None, False)
-    found = _first_match(description)
+    found = first_match(description)
     if found is None:
         return _Detection(None, False)
     rule, match = found

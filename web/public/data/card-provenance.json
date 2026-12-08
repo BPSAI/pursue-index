@@ -11953,17 +11953,8 @@
       "altered": false
     },
     "fd342b7508668b0e": {
-      "claim_status": "claim",
-      "claim": {
-        "tier": "previously_released",
-        "source": "war.gov CSV manifest description",
-        "prior_source": "war.gov/UFO",
-        "evidence": "This account is accompanied by infrared imagery taken during the same exercise by other federal officials from the ground, originally released on war.gov/UFO on May 8, 2026.",
-        "artifact_url": null,
-        "statement_url": "https://www.war.gov/Portals/1/Interactive/2026/UFO/uap-data.csv",
-        "established_date": "2026-05-08",
-        "date_basis": "publisher_date"
-      },
+      "claim_status": "no_claim",
+      "claim": null,
       "files": [
         {
           "asset_type": "PDF",
