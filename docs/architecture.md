@@ -122,6 +122,13 @@ and lets the ones in flight finish. An interrupted OCR card's `pages.jsonl` is
 left untouched, with its previous rows; its finished page results are kept in the
 OCR cache, so a re-run does not pay for them again.
 
+A card is done when every page's vector was built from the page's current text.
+The embed index keeps the hash of the text behind each vector, and
+`pursue ingest run --from-diff` and `pursue embed run --worklist` embed any
+manifest card whose hashes do not match, whether or not it is on the work-list.
+If a run stops between OCR and embed, the next one embeds those cards without
+reading their PDFs again.
+
 ## Search
 
 Search is browser-side: MiniSearch (lexical) over the OCR text plus
