@@ -1,5 +1,5 @@
 {
- "builder_commit": "7b10be37a468c5e87ba7419eed0032ad4fd85470",
+ "builder_commit": "2288970530dbfac418ffb8503c2333e5a38acb85",
  "files": {
   "data/card-aliases.json": "18153141ca83ef08080eef66acf46e6545694da74ec047d1059685ec318a54a8",
   "data/display_dates.json": "30371c73f8895e1e82df58bea6f4d3c8dc53d1b52d19be7e2682023b9abc1af1",
@@ -42,7 +42,7 @@
   "data/manifests/sprint4q-surya-recovery.json": "d8a69a2795a9c7137a3eaa7bf039427412e99907cc35053a080406b1a2b04124",
   "data/manifests/sprint4q-worst15.json": "ad3f901a4ac61b8116513311fb6930554b79fb8f7aa77f1abc5a9ae97a358970",
   "data/manifests/tranche-6be2c64e-odni-only.json": "24b8419dfa9ebbc2006ea49570ead1d954b75d66054a0648601c288078686620",
-  "web/public/data/atlas-layout.json": "d047ed663524253af21ac1108d1cbb86b54ffd0e124e3f1184c3485ecda0a88a",
+  "web/public/data/atlas-layout.json": "59d9a055add1c88a971d4f72480228ea86cc5fcc7c125db566b20d611cea2706",
   "web/public/data/card-aliases.json": "18153141ca83ef08080eef66acf46e6545694da74ec047d1059685ec318a54a8",
   "web/public/data/cards-summary.json": "8c941f3007a70816953d410d81903f88a0d50ccaecbba23604b67f1e4e43e76c",
   "web/public/data/clean-qc-bundle.json": "adcc5862f363567c585a78945e47dcb01b49bb0569d3cc5ed44c47df316674ce",
@@ -75,8 +75,8 @@
   "web/public/data/embeddings.bin.chunks.json": "0e5adb3e1a227206bdbb9746f4a65a9185a93b77d950a309ecab47298448d89e",
   "web/public/data/embeddings.bin.part-000-059489fb4616.bin": "059489fb4616ff38e492ded572a6b662362c43e7800a6fa1a63aa68637699417",
   "web/public/data/embeddings.bin.part-001-91834ddc60f3.bin": "91834ddc60f33acd4a0ebd0a05f759d3c1dca4191efb9545d1dcb5b9de181367",
-  "web/public/data/pages-cleaned.json.chunks.json": "1623bba7145c35c5691a4d390699c834aff2927870a4bcbe3b8c7cc0fd9be330",
-  "web/public/data/pages-cleaned.json.part-000-1c3b6a6a5ca8.json": "1c3b6a6a5ca852564975c8dfd7706118a1f5faa1a0d39bb8b7c69fd196ea1eb8",
+  "web/public/data/pages-cleaned.json.chunks.json": "c3a1bc21869de847f3ac1747b138b3df77dae20b65c3fc21bc65ba29bbeadb38",
+  "web/public/data/pages-cleaned.json.part-000-512f00dbec7d.json": "512f00dbec7d0d93161a8eb321a65d3c754d63dd1a330bf2736d6a92d3008bab",
   "web/public/data/pages-cleaned.json.part-001-0a5d4c1d48fa.json": "0a5d4c1d48fa55cc210389141b348996887bb5728d555aadaa585561cc7d507f",
   "web/public/data/pages.json.chunks.json": "756435290d3b878239c2e2e41d55a5325136a520e84ce5779f2e773f4f7c598a",
   "web/public/data/pages.json.part-000-cc351b68422a.json": "cc351b68422aa0a0e36d01ce80fd2844bf6929a0ed9a0ba5acf9395e237907df",
@@ -962,8 +962,8 @@
   "web/public/data/video-posters/ffd9dfd4bceb163f.jpg": "ef42689274dfc8eff4e2228c48d3437e74b1dc82dd84323bcc38ed30a7f37e17",
   "web/public/data/video-posters/index.json": "44a99f46aea77dba9ca80cace1a6ce8ef43e6e392ba446c7b5b1b5c9366a89a3",
   "web/public/llms-full.txt": "eeaf3aec75106861b3b7e7b123cd380c28687b61dd39d4163b58547d90200b76",
-  "web/public/llms.txt": "b2f1fc0adf82a048c78d04807dbf710bee5c19aca536535da248e6c84598f62f",
-  "web/src/data/byte-history.json": "fea1d96787761db1d8271fb2031985aebef7154672dbe0aa81a3d509ae3af537",
+  "web/public/llms.txt": "c153773a586758e9d579b2b76081dd44efbf541b25d0aa7063561ca5ae19ace6",
+  "web/src/data/byte-history.json": "318a494cdd2186c4247622532fcf0bd951fd51bceabdf3d6ef31549f0ce394b6",
   "web/src/data/image-observations/04b9179a7637d6ad.json": "d0623cc1d6885f74ad0a4305616dcff4e3885a78c01e06f4655da82c55fb7296",
   "web/src/data/image-observations/052b7e0358386432.json": "6c1087a8eaf32fbfc6523528005a7217795f3e574856afef2bb70b663f793723",
   "web/src/data/image-observations/06c5cecc4018786c.json": "b7f9e97f18b0ab4998e35de8c1a7f955892e19eab3495cbf747aee42578b081e",
@@ -1045,6 +1045,10 @@
   "web/src/data/photo-card-ids.json": "11f177883f320e27adbf497ed24ed2b77d5ebf6df1af7beeb86524c4f45e1a9b",
   "web/src/data/verdict-bundle.json": "2a8c3741aaed56ee4470db0cfc799070bf1d1c656e5b39921e16b4ed574931fb",
   "web/src/data/video-card-ids.json": "8da5725c38fa0a57fb7e9fc597a780e10590423c5a1bc7824955208a6fe0a530"
+ },
+ "intermediates": {
+  "name": "intermediates-v1.8.2.tar.gz",
+  "sha256": "d0046e981382baf59c7f3380bbd702bb0d55f942be4bc80b1f58973669514714"
  },
  "schema": "pursue-build-stamp/v1"
 }
