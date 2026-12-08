@@ -37,9 +37,9 @@ from a clean clone (see [Reproducibility](#reproducibility)).
 
 - **Custom domain.** [pursueindex.com](https://pursueindex.com) on Cloudflare
   Workers + Static Assets.
-- **Full-text + semantic search** across **~15,600 pages** spanning
-  **298 PDF cards** (478 cards in all, incl. video/audio/image) from PURSUE
-  Releases 01–07, as of v1.7.2. MiniSearch lexical index +
+- **Full-text + semantic search** across **~16,500 pages** spanning
+  **338 PDF cards** (521 cards in all, incl. video/audio/image) from PURSUE
+  Releases 01–08, as of v1.8.1. MiniSearch lexical index +
   Voyage-3 embeddings, both browser-side; no server. The `/search` route
   adds a faceted filter rail (agency multi-select, incident-date range,
   redacted-only) over the lexical index; filter state round-trips through
@@ -83,12 +83,12 @@ from a clean clone (see [Reproducibility](#reproducibility)).
 - **Pages.** [/about](https://pursueindex.com/about),
   [/methodology](https://pursueindex.com/methodology),
   [/cite](https://pursueindex.com/cite),
-  [/support](https://pursueindex.com/support), and a small set of
-  curated [/finds](https://pursueindex.com/finds) entries — primary-source
+  [/support](https://pursueindex.com/support), and curated
+  [/finds](https://pursueindex.com/finds) entries — primary-source
   reading guides written against specific pages of specific cards.
 - **2D semantic browser.** [/atlas](https://pursueindex.com/atlas) projects
   every OCR'd page from the 1024-dim Voyage-3 embedding space into 2D via
-  UMAP (`random_state=42`). 4,127 dots, color-coded by agency, pan / zoom
+  UMAP (`random_state=42`). one dot per OCR'd page (~16,500), color-coded by agency, pan / zoom
   / lasso via WebGL (`regl-scatterplot`); type to dim non-matches via the
   same MiniSearch index `/search` uses. Sub-400px viewports get a k-means
   cluster-list fallback. The layout is a low-dimensional approximation,
@@ -279,7 +279,7 @@ cd web && npm install && npm run dev
 
 Public. Site is live at [pursueindex.com](https://pursueindex.com),
 the full pipeline (scrape → download → OCR → embed → serve) has run
-end-to-end against PURSUE Releases 01–07 (478 cards across 11 agencies as of v1.7.2),
+end-to-end against PURSUE Releases 01–08 (521 cards across 11 agencies as of v1.8.1),
 and the chat interface is open.
 
 ## License
