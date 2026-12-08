@@ -351,7 +351,7 @@ const methodologyJsonLd = [
             <tr class="border-b border-[color:var(--color-border)]">
               <td class="py-2 pr-4 text-[color:var(--color-signal-cyan)]">llm-dots (operated)</td>
               <td class="py-2 pr-4">API + local</td>
-              <td class="py-2 pr-4">The operated engine: Claude Sonnet 4.6 vision reads every page, with local dots.mocr backstopping the rare page Sonnet's output filter blocks</td>
+              <td class="py-2 pr-4">The operated engine: Claude Sonnet 4.6 vision reads every page, with local dots.mocr backstopping the pages Sonnet's output filter blocks</td>
               <td class="py-2 text-[color:var(--color-text-dim)]">~$0.10 / 15pp at Sonnet rates; rate-limited; dots backstop needs an isolated venv</td>
             </tr>
             <tr class="border-b border-[color:var(--color-border)]">
@@ -379,8 +379,8 @@ const methodologyJsonLd = [
         The operated pipeline runs{" "}
         <code class="text-[color:var(--color-signal-cyan)]">engine="llm-dots"</code>:
         Claude Sonnet 4.6 vision reads every page, and local dots.mocr re-OCRs
-        the rare page Sonnet's output content filter blocks (an HTTP 400), so a
-        mixed document keeps Sonnet everywhere except the filter-blocked page.
+        any page Sonnet's output content filter blocks (an HTTP 400), so a
+        mixed document keeps Sonnet everywhere except the filter-blocked pages.
         The retired{" "}
         <code class="text-[color:var(--color-signal-cyan)]">engine="auto"</code>{" "}
         path (Surya-primary + LLM re-OCR of sub-confidence pages) is no longer
@@ -418,8 +418,9 @@ const methodologyJsonLd = [
         Sonnet-direct. The small{" "}
         <code class="text-[color:var(--color-signal-cyan)]">dots</code>{" "}
         count is the local dots.mocr content-filter backstop, used where
-        Sonnet's output filter blocked the page (a CIA overhead-reconnaissance
-        history). Engine and per-page confidence are recorded per page, so the
+        Sonnet's output filter blocked a page. Most of those pages belong to
+        one long CIA overhead-reconnaissance history; the rest are a handful
+        of pages spread across a few other cards. Engine and per-page confidence are recorded per page, so the
         credit follows the data rather than a hand-typed label.
       </p>
 
@@ -440,7 +441,8 @@ const methodologyJsonLd = [
         <strong class="text-[color:var(--color-text-bright)]">Outcome:
         Sonnet 4.6 is the operated answer.</strong>{" "}
         Capped-mean CER 20.1% on the golden set, median CER 1.6%; ~$53
-        to run the full corpus once. Why not the alternatives:
+        to run the full May 2026 corpus once (a historical figure, at that
+        corpus size). Why not the alternatives:
       </p>
       <ul class="text-sm leading-relaxed text-[color:var(--color-text)] space-y-1 pl-5 list-disc marker:text-[color:var(--color-text-faint)]">
         <li><strong class="text-[color:var(--color-text-bright)]">Opus 4.7</strong> — materially worse on the same pages (cm-CER 20.2% vs 16.3% on the head-to-head 20); 7.2× more expensive (~$383); 1/25 content-filter trips.</li>
@@ -889,7 +891,7 @@ const methodologyJsonLd = [
         <li>
           <span class="text-[color:var(--color-text-bright)]">No transcription guessing.</span>
           Under the operated <code class="text-[color:var(--color-signal-cyan)]">llm-dots</code>{" "}
-          engine, Sonnet 4.6 reads the page image directly; on the rare page
+          engine, Sonnet 4.6 reads the page image directly; on a page
           its output filter blocks, the local dots.mocr backstop re-OCRs from
           the same image — not a "rewrite" of broken text. Each engine sees the
           source pixels independently.
@@ -1185,7 +1187,12 @@ pursue embed run     # paid: writes the page embeddings`}</code></pre>
         excluded the cleanup pass at scale and the Sonnet OCR rates;
         current full-pipeline cost (llm-dots OCR — Sonnet 4.6 + dots.mocr
         content-filter backstop — plus Haiku text-clean + Voyage-3
-        embeddings) trends to ~$55 / full corpus pass.
+        embeddings) was ~$55 for a full pass over the May 2026 corpus (about
+        4–5k pages). That is a dated figure, not a recorded spend for today's
+        corpus: at the per-page Sonnet rate in the engine table above (~$0.10
+        per 15 pages), a pass over the roughly 13,000 pages now read by
+        Sonnet or the dots backstop would be on the order of $90 (an
+        estimate).
       </p>
       <p class="text-[11px] text-[color:var(--color-text-dim)]">
         Per-page detail and the snapshot timestamps are in
