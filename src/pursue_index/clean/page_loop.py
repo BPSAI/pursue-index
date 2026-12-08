@@ -1,4 +1,8 @@
-"""Run a card's pages several at a time under a cost cap, saving in page order.
+"""Run a card's pages several at a time under a cost cap, saving each as it ends.
+
+A page is paid for once its response arrives, so it is saved then and not held
+back for earlier pages. Rows are therefore in completion order, and readers sort
+by page (``pursue_index.page_rows``).
 
 The cap has to hold while requests are in flight, when their cost is not yet
 known. Each request therefore reserves the most it could cost until it returns,
@@ -15,10 +19,6 @@ from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 
 from pursue_index.clean.client import Usage
-
-# Finished pages wait in memory for earlier ones so the sidecar stays in page
-# order. This bounds how many paid pages a killed process can lose that way.
-_MAX_UNSAVED_PER_SLOT = 4
 
 _NO_USAGE = Usage(0, 0, 0, 0)
 
@@ -53,9 +53,7 @@ class PageLoop:
     spent_usd: float
     over_budget_page: int | None = None
     _in_flight: dict[Future[PageOutcome], PageInput] = field(default_factory=dict)
-    _unsaved: deque[Future[PageOutcome]] = field(default_factory=deque)
-    _failed: bool = False
-    _error: BaseException | None = None
+    _errors: dict[int, BaseException] = field(default_factory=dict)
 
     def run(self, pages: Iterable[PageInput]) -> None:
         """Process ``pages``, stopping early once the cap is passed or one fails.
@@ -69,44 +67,39 @@ class PageLoop:
                 while (queue and not self._stopped()) or self._in_flight:
                     while queue and not self._stopped() and self._has_room():
                         item = queue.popleft()
-                        future = executor.submit(self.work, item)
-                        self._in_flight[future] = item
-                        self._unsaved.append(future)
-                    self._settle(wait(self._in_flight, return_when=FIRST_COMPLETED).done)
-                    self._save_ready()
+                        self._in_flight[executor.submit(self.work, item)] = item
+                    self._settle_next()
             finally:
-                self._settle(wait(self._in_flight).done)
-                self._save_ready()
-        if self._error is not None:
-            raise self._error
+                while self._in_flight:
+                    self._settle_next()
+        if self._errors:
+            raise self._errors[min(self._errors)]
 
     def _stopped(self) -> bool:
-        return self._failed or self.over_budget_page is not None
+        return bool(self._errors) or self.over_budget_page is not None
 
     def _has_room(self) -> bool:
         reserved = sum(item.max_cost_usd for item in self._in_flight.values())
-        return (
-            len(self._in_flight) < self.limit
-            and len(self._unsaved) < self.limit * _MAX_UNSAVED_PER_SLOT
-            and (not self._in_flight or self.spent_usd + reserved <= self.budget_usd)
+        return len(self._in_flight) < self.limit and (
+            not self._in_flight or self.spent_usd + reserved <= self.budget_usd
         )
 
-    def _settle(self, done: Iterable[Future[PageOutcome]]) -> None:
-        """Replace each finished request's reservation with its real cost."""
-        for future in done:
-            item = self._in_flight.pop(future)
-            if future.exception() is not None:
-                self._failed = True
-                continue
-            self.spent_usd += future.result().cost_usd
-            if self.spent_usd > self.budget_usd and self.over_budget_page is None:
-                self.over_budget_page = item.page
+    def _settle_next(self) -> None:
+        """Wait until a request finishes, then settle every finished one."""
+        for future in wait(self._in_flight, return_when=FIRST_COMPLETED).done:
+            self._settle(self._in_flight.pop(future), future)
 
-    def _save_ready(self) -> None:
-        while self._unsaved and self._unsaved[0].done():
-            future = self._unsaved.popleft()
-            error = future.exception()
-            if error is None:
-                self.save(future.result())
-            elif self._error is None:
-                self._error = error
+    def _settle(self, item: PageInput, future: Future[PageOutcome]) -> None:
+        """Save the page and replace its reservation with its real cost."""
+        error = future.exception()
+        if error is not None:
+            self._errors[item.page] = error
+            return
+        outcome = future.result()
+        self.spent_usd += outcome.cost_usd
+        if self.spent_usd > self.budget_usd and self.over_budget_page is None:
+            self.over_budget_page = item.page
+        try:
+            self.save(outcome)
+        except Exception as exc:  # noqa: BLE001 - raised by run() once the others are saved
+            self._errors[item.page] = exc

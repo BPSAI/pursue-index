@@ -27,6 +27,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import queue
 import subprocess
 import tempfile
 import threading
@@ -49,6 +50,16 @@ _worker: _DotsWorker | None = None
 # so concurrent callers (e.g. several cards in the llm→dots fallback run hitting
 # a content-filter page at once) can't interleave and corrupt the line protocol.
 _lock = threading.Lock()
+
+# How long one page may take. The worker stops a page at 8,192 new tokens, so
+# this allows for about 14 tokens per second. The first answer also has to wait
+# for the model to load.
+PAGE_TIMEOUT_S = 600.0
+LOAD_TIMEOUT_S = 300.0
+
+
+class DotsTimeoutError(RuntimeError):
+    """The dots worker did not answer in time."""
 
 
 def _worker_script_default() -> str:
@@ -94,6 +105,40 @@ class _DotsWorker:
             text=True,
             bufsize=1,  # line-buffered
         )
+        self.abandoned = False
+        self._answered = False
+        # A pipe read has no timeout of its own, so a thread does the reading.
+        self._lines: queue.SimpleQueue[str] = queue.SimpleQueue()
+        threading.Thread(target=self._read_lines, name="dots-reader", daemon=True).start()
+
+    def _read_lines(self) -> None:
+        assert self.proc.stdout is not None
+        for line in self.proc.stdout:
+            self._lines.put(line)
+        self._lines.put("")  # end of output
+
+    def _next_line(self) -> str:
+        """The worker's answer, or ``DotsTimeoutError`` if it takes too long."""
+        timeout = PAGE_TIMEOUT_S + (0 if self._answered else LOAD_TIMEOUT_S)
+        try:
+            line = self._lines.get(timeout=timeout)
+        except queue.Empty:
+            self._abandon()
+            raise DotsTimeoutError(
+                f"dots worker gave no answer within {timeout:g} s; it was stopped, "
+                "and the next page starts a new one"
+            ) from None
+        self._answered = True
+        return line
+
+    def _abandon(self) -> None:
+        """Never use this worker again: a late answer would be taken for the
+        next page's."""
+        self.abandoned = True
+        log.error("ocr.dots.worker.timeout", pid=self.proc.pid)
+        self.proc.kill()
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            self.proc.wait(timeout=10)
 
     def ocr(self, img: Image.Image) -> tuple[str, float]:
         if self.proc.poll() is not None:
@@ -105,10 +150,10 @@ class _DotsWorker:
         try:
             rgb = img if img.mode == "RGB" else img.convert("RGB")
             rgb.save(tmp_path, format="PNG")
-            assert self.proc.stdin is not None and self.proc.stdout is not None
+            assert self.proc.stdin is not None
             self.proc.stdin.write(tmp_path + "\n")
             self.proc.stdin.flush()
-            line = self.proc.stdout.readline()
+            line = self._next_line()
             if not line:
                 raise RuntimeError("dots worker closed stdout without a response")
             payload: dict[str, Any] = json.loads(line)
@@ -133,7 +178,7 @@ class _DotsWorker:
 
 def _get_worker() -> _DotsWorker:
     global _worker
-    if _worker is None or _worker.proc.poll() is not None:
+    if _worker is None or _worker.abandoned or _worker.proc.poll() is not None:
         _worker = _DotsWorker()
     return _worker
 

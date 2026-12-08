@@ -203,8 +203,8 @@ def run_card(
 ) -> CardReport:
     """Clean every uncached page in ``pages_path`` to ``sidecar_path``.
 
-    Up to ``page_concurrency`` pages are in flight at once; rows are written in
-    page order either way. Raises ``BudgetExceededError`` if the running total
+    Up to ``page_concurrency`` pages are in flight at once, and each row is
+    written as soon as its page finishes, in that order. Raises ``BudgetExceededError`` if the running total
     (passed in plus this run's accumulated cost) crosses ``budget_usd``.
     """
     pages = [_page_input(row) for row in clean_sidecar.read_pages(pages_path)]

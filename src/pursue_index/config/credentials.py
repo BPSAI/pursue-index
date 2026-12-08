@@ -16,10 +16,26 @@ from pursue_index.config.settings import settings
 def anthropic_api_key() -> str | None:
     """The Anthropic key: process environment first, then settings/.env.
 
-    Returns ``None`` when neither has one, so the SDK raises its own error.
+    Returns ``None`` when neither has one. Do not hand that to the SDK, which
+    then looks for credentials itself; use ``require_anthropic_api_key``.
     """
     return (
         os.environ.get("ANTHROPIC_API_KEY")
         or settings.anthropic_api_key.get_secret_value()
         or None
     )
+
+
+class MissingAPIKeyError(RuntimeError):
+    """No Anthropic key is configured."""
+
+
+def require_anthropic_api_key() -> str:
+    """The configured Anthropic key, or ``MissingAPIKeyError``."""
+    key = anthropic_api_key()
+    if key is None or not key.strip():
+        raise MissingAPIKeyError(
+            "no Anthropic API key is configured: set ANTHROPIC_API_KEY in the "
+            "environment or in .env (settings.anthropic_api_key); no client was built"
+        )
+    return key

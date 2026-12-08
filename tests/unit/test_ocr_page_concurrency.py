@@ -35,6 +35,7 @@ class _Pages:
     def __init__(self, monkeypatch: pytest.MonkeyPatch, counts: dict[str, int]) -> None:
         self.counts = counts
         self.fail_at: int | None = None
+        self.blocked: int | None = BLOCKED_PAGE
         self.delay = 0.0
         self.lock = threading.Lock()
         self.live = 0
@@ -63,7 +64,7 @@ class _Pages:
             self.live -= 1
         if img.width == self.fail_at:
             raise RuntimeError(f"page {img.width} broke")
-        if img.width == BLOCKED_PAGE:
+        if img.width == self.blocked:
             raise ContentFilterError("blocked")
         return f"text {img.width}", 90.0
 
@@ -141,7 +142,8 @@ def test_rendered_pages_stay_within_the_limit_and_cards_interleave(
 ) -> None:
     pages = _Pages(monkeypatch, {"a": 40, "b": 6, "c": 6})
     pages.delay = 0.003
-    manifest = _manifest(tmp_path, monkeypatch, ["a", "b", "c"])
+    pages.blocked = None
+    manifest =_manifest(tmp_path, monkeypatch, ["a", "b", "c"])
     asyncio.run(
         ocr_pipeline.ocr_all(manifest, engine="llm-dots", concurrency=3, page_concurrency=4)
     )
@@ -155,6 +157,7 @@ def test_the_default_limit_comes_from_settings(
 ) -> None:
     pages = _Pages(monkeypatch, {"a": 20})
     pages.delay = 0.003
+    pages.blocked = None
     monkeypatch.setattr(settings, "page_concurrency", 3)
     asyncio.run(
         ocr_pipeline.ocr_all(_manifest(tmp_path, monkeypatch, ["a"]), engine="llm-dots")

@@ -7,15 +7,29 @@ bound by one GPU or the CPU, so running their pages side by side gains nothing.
 from __future__ import annotations
 
 from collections.abc import Iterator
+from concurrent.futures import Future
 from pathlib import Path
 
 from pdf2image import convert_from_path, pdfinfo_from_path
 from PIL import Image
 
+from pursue_index.config import settings
 from pursue_index.ocr import runners
+from pursue_index.ocr.llm import ContentFilterError
 from pursue_index.page_pool import PagePool
 
 POOLED_ENGINES = ("llm", "llm-dots")
+
+Row = dict[str, object]
+
+
+def pool_for(engine: str, page_concurrency: int | None) -> PagePool | None:
+    """A run's shared page pool; ``None`` for engines that do not use one."""
+    if engine not in POOLED_ENGINES:
+        return None
+    return PagePool(
+        page_concurrency if page_concurrency is not None else settings.page_concurrency
+    )
 
 
 def page_count(path: Path) -> int:
@@ -34,13 +48,24 @@ def run_pooled(
 
     A page is rendered inside its slot and released when its row is built, so
     the pool's limit also bounds how many rendered pages exist at once.
+
+    With ``llm-dots``, a page the filter blocks leaves its slot and queues for
+    the one local dots.mocr worker. It is rendered again when its turn comes,
+    so the queue holds no images; at most one page exists beyond the limit.
     """
-    build_row = runners.llm_dots_row if engine == "llm-dots" else runners.llm_row
 
-    def one_page(page: int) -> dict[str, object]:
-        return build_row(page, render_page(pdf_path, page, dpi))
+    def on_dots(page: int) -> Row:
+        return runners.dots_row(page, render_page(pdf_path, page, dpi))
 
-    def rows() -> Iterator[dict[str, object]]:
+    def one_page(page: int) -> Row | Future[Row]:
+        try:
+            return runners.llm_row(page, render_page(pdf_path, page, dpi))
+        except ContentFilterError:
+            if engine != "llm-dots":
+                raise
+            return pool.hand_off(lambda: on_dots(page))
+
+    def rows() -> Iterator[Row]:
         yield from pool.map_ordered(one_page, range(1, page_count(pdf_path) + 1))
 
     return runners.write_rows(pages_path, rows(), engine)

@@ -107,7 +107,18 @@ every page read from the result cache:
 | 16 | 2.8 GB |
 
 The dots.mocr worker loads only when a page is filter-blocked and is not
-included. `pursue clean run` uses the same page limit within each card.
+included. Blocked pages queue for it outside the page limit, one at a time, so
+the other pages keep going; a page it does not answer within 10 minutes (15 for
+the first, while the model loads) fails. `pursue clean run` uses the same page
+limit within each card and appends each page to `pages_cleaned.jsonl` as it
+finishes, so readers sort by page.
+
+Both stages need `ANTHROPIC_API_KEY`, in the environment or `.env`. They retry a
+throttled request (429, 529) 8 times, and a timeout, dropped connection or other
+server error twice, because that request may already have been billed. A page
+fails if the API asks for a single wait over 5 minutes or its waits add up to
+more than 15. Identical pages share one OCR request. Ctrl-C starts no more pages
+and writes the ones in flight; the next run picks up the rest.
 
 ## Search
 

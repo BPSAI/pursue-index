@@ -16,7 +16,7 @@ import threading
 from dataclasses import dataclass
 from typing import Any
 
-from pursue_index import anthropic_client, get_logger
+from pursue_index import anthropic_client, get_logger, model_rates
 from pursue_index.clean.prompt import system_prompt
 
 log = get_logger(__name__)
@@ -72,15 +72,6 @@ _CONTENT_FILTER_PUBLIC_MESSAGE = (
     "Anthropic content filter declined cleaned output; "
     "see request_id in structured logs"
 )
-
-# Haiku-4-5 pricing per the plan: $0.80/M in, $4/M out, $0.08/M cache-read
-# (cache-read is 1/10th input). Cache-creation (ephemeral) is billed at
-# 1.25x the input rate (was previously coded as 1.0x,
-# under-billing the first call in each cache window by ~25%).
-_RATE_INPUT_PER_M = 0.80
-_RATE_OUTPUT_PER_M = 4.00
-_RATE_CACHE_READ_PER_M = 0.08
-_RATE_CACHE_CREATION_PER_M = 1.25 * _RATE_INPUT_PER_M
 
 # Conservative output cap: typical OCR page is ~600 tokens; budget headroom
 # for the few long pages so we don't truncate mid-sentence.
@@ -288,14 +279,15 @@ def estimate_cost_usd(
 ) -> float:
     """Convert a per-call token-usage tally to a USD cost estimate.
 
-    Cache-read tokens are billed at the discounted rate; cache-creation
-    tokens at the regular input rate. Callers should sum the per-call
-    estimates and bail when the running total exceeds the budget cap.
+    Priced as Haiku 4.5. The requests use the default cache lifetime, so
+    cache-creation tokens are billed at the 5-minute write rate. Callers should
+    sum the per-call estimates and bail when the running total exceeds the
+    budget cap.
     """
-    in_cost = (input_tokens / 1_000_000) * _RATE_INPUT_PER_M
-    out_cost = (output_tokens / 1_000_000) * _RATE_OUTPUT_PER_M
-    cache_read_cost = (cache_read_tokens / 1_000_000) * _RATE_CACHE_READ_PER_M
-    cache_create_cost = (
-        cache_creation_tokens / 1_000_000
-    ) * _RATE_CACHE_CREATION_PER_M
-    return in_cost + out_cost + cache_read_cost + cache_create_cost
+    usd_per_m = model_rates.HAIKU_4_5
+    return (
+        input_tokens * usd_per_m.input
+        + output_tokens * usd_per_m.output
+        + cache_read_tokens * usd_per_m.cache_read
+        + cache_creation_tokens * usd_per_m.cache_write_5m
+    ) / 1_000_000

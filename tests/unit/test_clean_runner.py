@@ -229,7 +229,7 @@ def test_budget_exceeded_error_carries_partial_card_spend(
     # $0.40 per call: after the first call cost = $0.40, after second = $0.80
     # which trips the $0.50 cap. Partial-card spend should be ~$0.80.
     expensive = clean_client.Usage(
-        input_tokens=500_000, output_tokens=0, cache_read_tokens=0,
+        input_tokens=400_000, output_tokens=0, cache_read_tokens=0,
         cache_creation_tokens=0,
     )
     monkeypatch.setattr(runner, "clean_page", _fake_clean("out", expensive))

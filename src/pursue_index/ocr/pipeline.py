@@ -227,7 +227,7 @@ def _concurrency_for(engine: EngineName) -> int:
     (single GPU can't truly parallelize); tesseract caps at cpu_count."""
     if engine in ("llm", "auto", "llm-dots"):
         # llm-dots: llm calls parallelize like llm; the rare dots fallback
-        # serializes on the worker lock (ocr.dots._lock), so card-level
+        # runs one page at a time (``PagePool.hand_off``), so card-level
         # concurrency is safe. Default matches the operated `--concurrency 8`
         # config; PURSUE_OCR_LLM_CONCURRENCY env var still wins for testing.
         return int(os.getenv("PURSUE_OCR_LLM_CONCURRENCY", "8"))
@@ -259,11 +259,7 @@ async def ocr_all(
     chosen = engine or _resolve_default_engine()
     pdf_cards = [c for c in manifest.cards if c.asset_type == "PDF"]
     resolved_concurrency = concurrency if concurrency is not None else _concurrency_for(chosen)
-    pool = (
-        ocr_pooled.PagePool(page_concurrency if page_concurrency is not None else settings.page_concurrency)
-        if chosen in ocr_pooled.POOLED_ENGINES
-        else None
-    )
+    pool = ocr_pooled.pool_for(chosen, page_concurrency)
     log.info(
         "ocr.start_all",
         pdf_cards=len(pdf_cards),
@@ -294,7 +290,15 @@ async def ocr_all(
 
     # The pool is closed only once every card is done: if one card raises, the
     # others are still running in their threads and still need it.
-    await asyncio.gather(*(_bounded(c) for c in pdf_cards))
+    try:
+        await asyncio.gather(*(_bounded(c) for c in pdf_cards))
+    except (asyncio.CancelledError, KeyboardInterrupt):
+        # Cancelling a card does not end its thread, which would go on
+        # submitting pages. Pages in flight still finish and are written.
+        if pool is not None:
+            pool.stop()
+            log.warning("ocr.interrupted", engine=chosen)
+        raise
     if pool is not None:
         pool.close()
     log.info(

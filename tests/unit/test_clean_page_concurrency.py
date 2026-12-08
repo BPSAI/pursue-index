@@ -1,7 +1,8 @@
 """The clean pass with several pages in flight.
 
-The sidecar must read as if pages ran one at a time, and the cost cap must hold
-as tightly: at most one page's cost past the cap, with every paid page saved.
+The sidecar must hold the same rows as if pages ran one at a time, in whatever
+order they finished, and the cost cap must hold as tightly: at most one page's
+cost past the cap, with every paid page saved.
 """
 
 from __future__ import annotations
@@ -91,10 +92,11 @@ def test_output_matches_a_serial_run(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert model.peak == 4
 
     def stable(card_dir: Path) -> list[dict[str, Any]]:
-        return [{k: v for k, v in r.items() if k != "generated_at"} for r in _sidecar(card_dir)]
+        rows = sorted(_sidecar(card_dir), key=lambda r: r["page"])
+        return [{k: v for k, v in r.items() if k != "generated_at"} for r in rows]
 
     assert stable(tmp_path / "pooled") == stable(tmp_path / "serial")
-    assert [r["page"] for r in _sidecar(tmp_path / "pooled")] == list(range(1, 13))
+    assert [r["page"] for r in stable(tmp_path / "pooled")] == list(range(1, 13))
     assert pooled.cost_usd == pytest.approx(serial.cost_usd)
     assert (pooled.pages_cleaned, pooled.pages_skipped) == (10, 2)
     assert pooled.output_tokens == serial.output_tokens
@@ -116,7 +118,7 @@ def test_the_cap_is_passed_by_at_most_one_page(
     assert caught.value.partial_cost_usd == pytest.approx(paid)
     assert caught.value.card_id == "card"
     assert caught.value.pages_cleaned == len(model.calls)
-    assert [r["page"] for r in _sidecar(tmp_path)] == sorted(model.calls)
+    assert sorted(r["page"] for r in _sidecar(tmp_path)) == sorted(model.calls)
 
 
 def test_a_page_never_costs_more_than_its_reservation() -> None:
@@ -138,7 +140,7 @@ def test_a_failed_page_keeps_the_paid_pages_and_a_rerun_fills_the_gap(
         _run(tmp_path, pages=100, limit=4)
     assert len(model.calls) < 20, "no new pages start after the failure"
     saved = [r["page"] for r in _sidecar(tmp_path)]
-    assert saved == sorted(set(model.calls) - {5})
+    assert sorted(saved) == sorted(set(model.calls) - {5})
 
     model.errors.clear()
     model.calls.clear()

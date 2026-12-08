@@ -61,13 +61,18 @@ def llm_row(page_idx: int, img: Image.Image) -> dict[str, object]:
     return _row(page_idx, ocr_llm.ocr_image(img), "llm")
 
 
+def dots_row(page_idx: int, img: Image.Image) -> dict[str, object]:
+    """OCR one filter-blocked page with dots.mocr."""
+    log.warning("ocr.llm_dots.fallback", page=page_idx)
+    return _row(page_idx, ocr_dots.ocr_image(img), "dots")
+
+
 def llm_dots_row(page_idx: int, img: Image.Image) -> dict[str, object]:
     """OCR one page with the LLM, or with dots.mocr when the filter blocks it."""
     try:
         return llm_row(page_idx, img)
     except ContentFilterError:
-        log.warning("ocr.llm_dots.fallback", page=page_idx)
-        return _row(page_idx, ocr_dots.ocr_image(img), "dots")
+        return dots_row(page_idx, img)
 
 
 def _numbered(

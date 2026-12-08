@@ -144,10 +144,7 @@ def test_clean_page_wraps_user_content_in_ocr_document_tags(
     req = fake.messages.calls[0]
     user_msg = req["messages"][0]
     content = user_msg["content"]
-    if isinstance(content, str):
-        body = content
-    else:
-        body = " ".join(b.get("text", "") for b in content)
+    body = content if isinstance(content, str) else " ".join(b.get("text", "") for b in content)
     assert "<ocr_document>" in body
     assert "</ocr_document>" in body
     # The raw text is between the tags, not at the very start of the
@@ -173,7 +170,7 @@ def test_system_prompt_documents_ocr_document_delimiter() -> None:
 
 
 def test_estimate_cost_uses_haiku_4_5_rates() -> None:
-    """Haiku-4-5 pricing per the plan: $0.80/M in, $4/M out (post-cache).
+    """Haiku 4.5 pricing: $1/M in, $5/M out (post-cache).
 
     estimate_cost_usd is what the runner uses to gate the budget cap.
     Treat cache-read tokens as the cheap rate (1/10th input).
@@ -184,25 +181,25 @@ def test_estimate_cost_uses_haiku_4_5_rates() -> None:
         cache_read_tokens=0,
         cache_creation_tokens=0,
     )
-    assert cost == pytest.approx(0.80, rel=1e-3)
+    assert cost == pytest.approx(1.00, rel=1e-3)
     cost_out = clean_client.estimate_cost_usd(
         input_tokens=0,
         output_tokens=1_000_000,
         cache_read_tokens=0,
         cache_creation_tokens=0,
     )
-    assert cost_out == pytest.approx(4.00, rel=1e-3)
+    assert cost_out == pytest.approx(5.00, rel=1e-3)
 
 
 def test_estimate_cost_cache_read_is_cheaper_than_uncached_input() -> None:
-    """Cache-read tokens are 1/10th the regular input rate ($0.08/M)."""
+    """Cache-read tokens are 1/10th the regular input rate ($0.10/M)."""
     cached = clean_client.estimate_cost_usd(
         input_tokens=0,
         output_tokens=0,
         cache_read_tokens=1_000_000,
         cache_creation_tokens=0,
     )
-    assert cached == pytest.approx(0.08, rel=1e-3)
+    assert cached == pytest.approx(0.10, rel=1e-3)
 
 
 class _FakeNonTextBlock:
@@ -327,8 +324,8 @@ def test_estimate_cost_cache_creation_is_125_percent_input_rate() -> None:
         cache_read_tokens=0,
         cache_creation_tokens=1_000_000,
     )
-    # 1.25x of $0.80/M input rate = $1.00/M.
-    assert creation_only == pytest.approx(1.00, rel=1e-3)
+    # 1.25x of $1.00/M input rate = $1.25/M.
+    assert creation_only == pytest.approx(1.25, rel=1e-3)
 
 
 def _make_bad_request_error(message: str) -> Exception:
