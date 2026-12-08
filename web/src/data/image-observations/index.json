@@ -132,6 +132,6 @@
       "464f81c988dcee9e"
     ]
   },
-  "quarantine_policy": "Cards in this index have operator-verified image observations that supersede the retired alex-zhang42/ufo-pursue-open-atlas (Zhang) VLM pass. For cards that carry OCR text, the observations are provenance only. For the genuinely image-only pages added under the 'zhang-corpus-retirement-image-only-2026-07-11' cluster (zero base OCR), the observation description is rendered into the page's searchable text in both pages.json and the embed vectors.",
+  "quarantine_policy": "Cards in this index have image observations made by an AI vision model and reviewed by the Operator, except reticle positions, which are the vision model's own readings (see data/vision-review-record.json). They supersede the retired alex-zhang42/ufo-pursue-open-atlas (Zhang) VLM pass. For cards that carry OCR text, the observations are provenance only. For the genuinely image-only pages added under the 'zhang-corpus-retirement-image-only-2026-07-11' cluster (zero base OCR), the observation description is rendered into the page's searchable text in both pages.json and the embed vectors.",
   "source_plan": "operator plan 2026-05-25 (vision augmentation and image-observations architecture); residual set retired the Zhang corpus 2026-07-11"
 }

@@ -6,7 +6,7 @@ only load when the command actually runs.
 
 The external alex-zhang42 VLM augment corpus this command once consumed via
 ``--augment-from`` was retired 2026-07-11; image-only pages now draw our own
-operator-reviewed vision-pass text from the image-observations sidecars (see
+vision-pass text from the image-observations sidecars (see
 ``embed.image_observations``).
 """
 
@@ -83,8 +83,9 @@ _OPT_IMAGE_OBS_INDEX = typer.Option(
     exists=False, dir_okay=False,
     help="Path to image-observations index JSON. Genuinely image-only pages "
     "(zero base OCR) whose card_id is listed there receive our own "
-    "operator-reviewed vision-pass description as their embedded text, instead "
-    "of being dropped. Pass a non-existent path to disable.",
+    "vision-pass description as their embedded text, instead of being dropped. "
+    "The descriptions are reviewed by the Operator, except reticle positions, "
+    "which are the vision model's own readings. Pass a non-existent path to disable.",
 )
 
 

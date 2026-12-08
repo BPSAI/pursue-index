@@ -3,8 +3,9 @@
   "subject": "Image descriptions in web/src/data/image-observations/",
   "reviews": [
     {
-      "reviewed_on": "YYYY-MM-DD",
+      "confirmed_on": "2026-12-08",
       "reviewer": "Operator",
+      "statement": "The Operator confirmed on 2026-12-08 that the descriptions are accurate, except reticle positions, which are the vision model's own readings. That is the date of the confirmation; the dates of the review itself are not recorded.",
       "card_ids": [
         "04b9179a7637d6ad",
         "0d7a23b29e6de1bf",
@@ -82,6 +83,45 @@
         "aca09795e3f15ada",
         "ee657817d068d59b",
         "38c1c66ea5d971c9"
+      ],
+      "exceptions": [
+        {
+          "subject": "reticle positions",
+          "statement": "Any position_reticle_units value, and any wording that places something against the crosshair, reticle or tick marks, is the vision model's own reading and is not verified by the Operator.",
+          "card_ids": [
+            "04b9179a7637d6ad",
+            "0d7a23b29e6de1bf",
+            "0e3b3ec17a9ae021",
+            "16fcb501de623b9c",
+            "19d8e1d503211c84",
+            "1e63919cc6c3daf4",
+            "2b947223739f5bd4",
+            "3893e5d0279db3b1",
+            "3a5445e8aa7985d4",
+            "3b36f3dc3b51cf3b",
+            "5a487c793b488382",
+            "613dc8ef961f9399",
+            "672ae7eab15481ff",
+            "67ab3ffef2aecf70",
+            "6ded7ef20ded84c7",
+            "7d1b50162c29378a",
+            "819e725592d1ba79",
+            "93cbdaad1d4ac853",
+            "a417f61b2dbd671f",
+            "af047a976bac0c89",
+            "b279eac8e49cf4fe",
+            "ba30b5fdb4f6d153",
+            "bdf033d4a47eaad3",
+            "c142741e8cafc659",
+            "c304734c04357887",
+            "c568aea24f3aef31",
+            "ccd932b4f40e8de7",
+            "dc9f45a9ec6feb00",
+            "eda0a3d37c6dbbc3",
+            "f8bd1f11b7a2ae48",
+            "fd8286ffc6fbc1fb"
+          ]
+        }
       ]
     }
   ]

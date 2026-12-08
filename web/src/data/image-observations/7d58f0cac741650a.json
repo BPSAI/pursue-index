@@ -17,7 +17,7 @@
     "context": "residual-image-only-pages-on-zhang-corpus-retirement",
     "page_render": "source PDF on NAS via pdftoppm -r 150"
   },
-  "provenance_note": "Genuinely image-only page(s): zero base OCR under the llm-dots engine across pages.jsonl / pages_cleaned.jsonl. After retiring the Zhang augment corpus, this operator-reviewed vision pass supplies the page's only searchable description.",
+  "provenance_note": "Genuinely image-only page(s): zero base OCR under the llm-dots engine across pages.jsonl / pages_cleaned.jsonl. After retiring the Zhang augment corpus, this vision pass supplies the page's only searchable description. Reviewed by the Operator, except reticle positions, which are the vision model's own readings (this card gives none).",
   "pages": [
     {
       "page": 48,

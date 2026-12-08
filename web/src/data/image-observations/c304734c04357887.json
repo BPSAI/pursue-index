@@ -22,6 +22,7 @@
     "fd342b7508668b0e"
   ],
   "sensor_system_note": "B-series \u2014 large full-frame crosshair reticle, '12/31/99 HH:MM:SS' factory-reset sensor clock visible bottom-left, scale markings '15 10 5 | 5 10 15' in burst-1 / early burst-2 and '3' after the high-mag zoom at B022. Sky/atmosphere background throughout (no terrain in burst 2). Different sensor system from A-series.",
+  "provenance_note": "Examined by an AI vision model and reviewed by the Operator, except reticle positions, which are the vision model's own readings and are not verified by the Operator: position_reticle_units, and any wording that places something against the crosshair, reticle or tick marks. See data/vision-review-record.json.",
   "pages": [
     {
       "page": 1,
