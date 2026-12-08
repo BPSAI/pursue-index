@@ -7,16 +7,26 @@ import json
 from pathlib import Path
 
 
-def is_done(out_dir: Path) -> bool:
-    """True when ``out_dir`` holds a finished OCR run."""
+def _read_meta(out_dir: Path) -> dict[str, object]:
+    """The card's ``meta.json``; empty when it is missing or unreadable."""
     meta_path = out_dir / "meta.json"
     if not meta_path.exists():
-        return False
+        return {}
     try:
-        meta = json.loads(meta_path.read_text())
+        meta: dict[str, object] = json.loads(meta_path.read_text())
     except json.JSONDecodeError:
-        return False
-    return meta.get("status") == "ok"
+        return {}
+    return meta
+
+
+def is_done(out_dir: Path) -> bool:
+    """True when ``out_dir`` holds a finished OCR run."""
+    return _read_meta(out_dir).get("status") == "ok"
+
+
+def recorded_pdf_sha(out_dir: Path) -> object:
+    """The ``pdf_sha256`` an earlier run recorded, or ``None``."""
+    return _read_meta(out_dir).get("pdf_sha256")
 
 
 def failure_reason(out_dir: Path) -> str | None:

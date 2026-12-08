@@ -118,7 +118,9 @@ throttled request (429, 529) 8 times, and a timeout, dropped connection or other
 server error twice, because that request may already have been billed. A page
 fails if the API asks for a single wait over 5 minutes or its waits add up to
 more than 15. Identical pages share one OCR request. Ctrl-C starts no more pages
-and writes the ones in flight; the next run picks up the rest.
+and lets the ones in flight finish. An interrupted OCR card's `pages.jsonl` is
+left untouched, with its previous rows; its finished page results are kept in the
+OCR cache, so a re-run does not pay for them again.
 
 ## Search
 

@@ -5,7 +5,7 @@ Per PDF, ``settings.ocr_dir/{card_id}/`` contains ``pages.jsonl`` (one
 engine, pdf hash/size, timestamps). Idempotent: a card with
 ``meta.json["status"] == "ok"`` is skipped on re-runs (use ``force=True``
 to override). ``pages.jsonl`` is replaced only when every page succeeded; a
-failed card keeps the one it had.
+failed card keeps the one it had, and the ``pdf_sha256`` recorded with it.
 
 The ``ocr_image`` seam is engine-agnostic — the LLM adapter (``ocr/llm.py``,
 Sonnet 4.6 vision) and the dots.mocr backstop (``ocr/dots.py``) plug into the
@@ -35,7 +35,7 @@ from pursue_index.ocr import llm as ocr_llm
 from pursue_index.ocr import pooled as ocr_pooled
 from pursue_index.ocr import runners as ocr_runners
 from pursue_index.ocr import surya as ocr_surya
-from pursue_index.ocr.card_meta import digest_pdf, is_done, write_meta
+from pursue_index.ocr.card_meta import digest_pdf, is_done, recorded_pdf_sha, write_meta
 from pursue_index.scrape.types import CardMetadata, Manifest
 
 log = get_logger(__name__)
@@ -210,6 +210,9 @@ def ocr_card(
     )
     if error is not None:
         log.error("ocr.fail", card_id=card.card_id, error=error)
+        # The new bytes were not read in full. Keeping the earlier sha leaves
+        # the card in the bytes-changed scope (``ingest_scope``) until they are.
+        meta["pdf_sha256"] = recorded_pdf_sha(out_dir) or pdf_digest[0]
     write_meta(out_dir / "meta.json", meta)
 
     log.info("ocr.done", card_id=card.card_id, pages=page_count, status=meta["status"])

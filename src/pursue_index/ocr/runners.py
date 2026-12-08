@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import resource
+import shutil
 import uuid
 from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
@@ -85,24 +86,34 @@ def _numbered(
     yield from enumerate(rasterize(pdf_path, dpi), start=1)
 
 
+def _remove_stale_partials(pages_path: Path) -> None:
+    """Delete the temp files a killed run of this card left beside ``pages_path``."""
+    for stale in pages_path.parent.glob(f".{pages_path.name}.{'[0-9a-f]' * 32}.tmp"):
+        stale.unlink(missing_ok=True)
+
+
 def write_rows(
     pages_path: Path, rows: Iterable[dict[str, object]], engine: str
 ) -> tuple[int, str | None]:
     """Write ``rows`` to ``pages_path``; return ``(page_count, error_or_None)``.
 
-    Rows go to a temp file beside it, which is moved into place once every row
-    is written. An exception from ``rows`` leaves ``pages_path`` as it was;
-    ``page_count`` is then the number of pages done before it.
+    Rows go to a temp file beside it, which takes over the old file's mode and
+    is moved into place once every row is written. An exception from ``rows``
+    leaves ``pages_path`` as it was; ``page_count`` is then the number of pages
+    done before it.
     """
     partial = pages_path.with_name(f".{pages_path.name}.{uuid.uuid4().hex}.tmp")
     page_count = 0
     dots_pages = 0
     try:
+        _remove_stale_partials(pages_path)
         with partial.open("w") as fh:
             for row in rows:
                 fh.write(json.dumps(row) + "\n")
                 page_count += 1
                 dots_pages += row["engine"] == "dots"
+        if pages_path.exists():
+            shutil.copymode(pages_path, partial)
         os.replace(partial, pages_path)
     except Exception as exc:
         return page_count, f"{type(exc).__name__}: {exc}"
