@@ -20,7 +20,7 @@ def test_line_states_reviewed_scope_and_unreviewed_remainder():
     line = altered_index_line(_HISTORY, _VERDICTS)
     assert "0 content edits among the 3 reviewed" in line
     assert "2 not yet reviewed" in line
-    assert "Operator review confirmed 0 content edits;" not in line
+    assert "Operator review confirmed" not in line
     assert line.startswith("- [Altered](https://pursueindex.com/altered): ")
 
 

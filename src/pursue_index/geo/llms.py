@@ -256,7 +256,7 @@ def altered_index_line(
         scope += f"; {pending} not yet reviewed"
     return (
         f"- [Altered]({SITE_ORIGIN}/altered): {_ALTERED_LEAD} "
-        f"Operator review found {scope}. {_ALTERED_TAIL}"
+        f"Review found {scope}. {_ALTERED_TAIL}"
     )
 
 
