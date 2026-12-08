@@ -39,11 +39,12 @@ def _get_client() -> Any:
     global _client
     if _client is not None:
         return _client
+    from pursue_index.config.credentials import require_anthropic_api_key
+
+    key = require_anthropic_api_key()  # refuse before the SDK can look for credentials itself
     import anthropic  # type: ignore[import-not-found]
 
-    from pursue_index.config.credentials import anthropic_api_key
-
-    _client = anthropic.Anthropic(api_key=anthropic_api_key())
+    _client = anthropic.Anthropic(api_key=key)
     return _client
 
 

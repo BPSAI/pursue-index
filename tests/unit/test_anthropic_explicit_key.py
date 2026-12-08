@@ -16,6 +16,7 @@ from pydantic import SecretStr
 
 from pursue_index import anthropic_client
 from pursue_index.clean import client as clean_client
+from pursue_index.clean.qc import judge as qc_judge
 from pursue_index.config import settings
 from pursue_index.ocr import llm as ocr_llm
 
@@ -23,6 +24,7 @@ _BUILDERS = [
     pytest.param(lambda: anthropic_client.build_page_client(), id="shared"),
     pytest.param(lambda: ocr_llm._get_anthropic_client(), id="ocr"),
     pytest.param(lambda: clean_client._get_client(), id="clean"),
+    pytest.param(lambda: qc_judge._get_client(), id="judge"),
 ]
 
 
@@ -43,6 +45,7 @@ def built(monkeypatch: pytest.MonkeyPatch) -> list[dict[str, Any]]:
     monkeypatch.setitem(sys.modules, "anthropic", fake)  # type: ignore[arg-type]
     monkeypatch.setattr(ocr_llm, "_client", None)
     monkeypatch.setattr(clean_client, "_client", None)
+    monkeypatch.setattr(qc_judge, "_client", None)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     return seen
 
