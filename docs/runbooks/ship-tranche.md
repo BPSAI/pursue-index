@@ -215,6 +215,9 @@ $ARGUMENTS
       This stages the clean-QC bundle to `web/public/data/clean-qc-bundle.json`
       for the release build.
 10. **Embed:** `pursue embed run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt` (voyage-3, re-embeds changed pages).
+    It also embeds any manifest card whose vectors were not built from its current
+    text, such as one an interrupted run left behind. Step 4's dry run lists those
+    under `embed only`. Run this step even when the work-list is empty.
 11. **GEO discovery refresh (LS1.4):** `python scripts/build_llms_txt.py` — regenerates
     the `## Cards` sections + provenance line of `web/public/llms.txt` and
     `llms-full.txt` from the promoted manifest. Must run BEFORE `make ship-ready`:

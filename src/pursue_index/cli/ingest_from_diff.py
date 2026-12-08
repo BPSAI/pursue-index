@@ -13,6 +13,10 @@ See R7C.1 / #168 -- ``summarize_ingest_work`` alone only ever covered the
 first of those four. The work-list is ALWAYS (re)written, even when empty,
 so a prior tranche's scope can never survive into this one.
 
+The work-list decides download and OCR. Embed also takes up every manifest card
+whose vectors were not built from its current text (``embed.pending``), so a run
+that stopped between OCR and embed is finished by the next one.
+
 A/V work-list contents (unchanged): ``summarize_ingest_work``'s
 ``needs_av_fetch``, first-seen order kept.
 """
@@ -26,7 +30,9 @@ from typing import Any
 import typer
 
 from pursue_index.card_id import require_card_ids
+from pursue_index.cli.embed_cli import pending_cards
 from pursue_index.cli.ingest_estimate import ingest_estimate_text
+from pursue_index.cli.ingest_stages import run_embed_stage, run_scoped_stages
 from pursue_index.cli.worklist import WorklistTrancheError, exit_on_tranche_error
 from pursue_index.config.credentials import anthropic_api_key
 from pursue_index.ingest_run import render_av_next_steps
@@ -75,76 +81,6 @@ def write_scoped_worklist(path: Path, scoped: list[ScopedCard], tranche_sha: str
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def _run_ocr_stage(**ocr_args: Any) -> list[str]:
-    """Run ``ocr_run``; return the card_ids that failed, which it has already
-    reported. Any other exit (no API key, stale work-list) propagates."""
-    from pursue_index.cli.download_ocr_cli import ocr_run
-    from pursue_index.ocr.batch import OcrBatchError
-
-    try:
-        ocr_run(**ocr_args)
-    except typer.Exit as exc:
-        if not isinstance(exc.__cause__, OcrBatchError):
-            raise
-        return sorted(exc.__cause__.failed)
-    return []
-
-
-def run_scoped_stages(
-    manifest: Path,
-    worklist: Path,
-    *,
-    engine: str | None = None,
-    force: bool = False,
-    concurrency: int | None = None,
-    cost_cap_usd: float | None = None,
-) -> None:
-    """Drive download -> ocr -> embed scoped to ``worklist``.
-
-    If some cards fail OCR, the others are still embedded before this exits 1:
-    their OCR is current, so the next run would not scope them again.
-
-    Calls the executor functions directly (rather than shelling out) so the
-    real ``--worklist`` subsetting runs and the deep stage functions remain
-    monkeypatch-able in tests. The non-cost-cap embed defaults are sourced from
-    ``embed_cli``'s own ``typer.Option`` defaults (single source of truth — they
-    can't silently diverge from a manual ``pursue embed run``). ``cost_cap_usd``
-    is the operator escape hatch for a large tranche; ``None`` uses the embed
-    default. ``engine``/``force``/``concurrency`` pass through to the OCR stage so
-    the one-command path can run the operated forced all-Sonnet config
-    (``--engine llm-dots --force --concurrency 8``); defaults keep the prior
-    contract.
-    """
-    from pursue_index.cli import embed_cli
-    from pursue_index.cli.download_ocr_cli import download_run
-
-    cap = cost_cap_usd if cost_cap_usd is not None else embed_cli._OPT_COST_CAP.default
-    download_run(manifest=manifest, worklist=worklist)
-    failed = _run_ocr_stage(
-        manifest=manifest,
-        engine=engine,
-        force=force,
-        concurrency=concurrency,
-        page_concurrency=None,  # PURSUE_PAGE_CONCURRENCY or the default
-        worklist=worklist,
-    )
-    embed_cli.embed_run_cmd(
-        manifest=manifest,
-        provider=None,
-        model=None,
-        limit=None,
-        cost_cap_usd=cap,
-        usd_per_million_tokens=None,
-        batch_size=embed_cli._OPT_BATCH.default,
-        image_observations_index=embed_cli._OPT_IMAGE_OBS_INDEX.default,
-        worklist=worklist,
-    )
-    if failed:
-        names = ", ".join(failed)
-        typer.echo(f"not embedded, OCR failed; run again to retry: {names}", err=True)
-        raise typer.Exit(code=1)
-
-
 def _enforce_ocr_preflight(engine: str | None, concurrency: int | None) -> None:
     """Verify-before-spend gate for the ``--from-diff`` spend path.
 
@@ -179,9 +115,9 @@ def _enforce_ocr_preflight(engine: str | None, concurrency: int | None) -> None:
 
 
 def _print_worklists(
-    scoped: list[ScopedCard], av_card_ids: list[str]
-) -> bool:
-    """Print PDF and A/V worklists. Return False if metadata-only (no work)."""
+    scoped: list[ScopedCard], av_card_ids: list[str], embed_only: list[str]
+) -> None:
+    """Print the PDF and A/V worklists and the cards left to embed."""
     typer.echo("")
     typer.echo(f"work-list ({len(scoped)} card_id(s) to download/ocr/embed):")
     for c in scoped:
@@ -195,10 +131,14 @@ def _print_worklists(
         for cid in av_card_ids:
             typer.echo(f"  {cid}")
 
-    if not scoped and not av_card_ids:
+    if embed_only:
+        typer.echo("")
+        typer.echo(f"embed only ({len(embed_only)} card(s) without vectors for their current text):")
+        for cid in embed_only:
+            typer.echo(f"  {cid}")
+
+    if not (scoped or av_card_ids or embed_only):
         typer.echo("  (none -- metadata-only tranche; no scoped stages to run)")
-        return False
-    return True
 
 
 def _write_worklists(
@@ -217,6 +157,7 @@ def _write_worklists(
 def _write_and_run(
     scoped: list[ScopedCard],
     av_card_ids: list[str],
+    embed_only: list[str],
     *,
     manifest: Path,
     worklist: Path,
@@ -227,9 +168,9 @@ def _write_and_run(
     concurrency: int | None,
     cost_cap_usd: float | None,
 ) -> None:
-    """The three ways ``execute_from_diff`` can end: dry-run (write only),
-    metadata-only (write only, nothing to spend on), or a real spend (write,
-    preflight, then run the scoped stages)."""
+    """The ways ``execute_from_diff`` can end: dry-run (write only), no OCR work
+    (write, then embed any card an earlier run left without current vectors), or
+    a real spend (write, preflight, then run the scoped stages)."""
     if dry_run:
         _write_worklists(scoped, av_card_ids, worklist, tranche_sha)
         typer.echo("")
@@ -241,7 +182,11 @@ def _write_and_run(
     if not scoped:
         _write_worklists(scoped, av_card_ids, worklist, tranche_sha)
         typer.echo("")
-        typer.echo("0 PDF/IMG cards — PDF stages skipped")
+        if embed_only:
+            typer.echo("0 PDF/IMG cards to download or OCR; running embed only")
+            run_embed_stage(manifest, worklist, cost_cap_usd)
+        else:
+            typer.echo("0 PDF/IMG cards — PDF stages skipped")
         return
     _enforce_ocr_preflight(engine, concurrency)
     _write_worklists(scoped, av_card_ids, worklist, tranche_sha)
@@ -274,9 +219,9 @@ def execute_from_diff(
 ) -> None:
     """Print the work-list (always) and, unless ``dry_run``, run scoped stages.
 
-    A metadata-only tranche runs nothing, but still rewrites the PDF
-    work-list (empty) -- a stale list from a prior tranche must never
-    survive into this one. ``--dry-run`` still MATERIALIZES the work-list
+    A metadata-only tranche runs nothing, unless an earlier run left cards to
+    embed, but still rewrites the PDF work-list (empty) -- a stale list from a
+    prior tranche must never survive into this one. ``--dry-run`` still MATERIALIZES the work-list
     files (credential-free, no spend, no promotion) so a separately-invoked
     OCR step gets the right card set — the ``/ship-tranche`` flow relies on
     this. The non-dry spend path first enforces the ``preflight_ocr``
@@ -307,9 +252,11 @@ def execute_from_diff(
 
     if estimate := ingest_estimate_text(diff, summary, card_ids=[s.card_id for s in scoped]):
         typer.echo("\n" + estimate)
-    _print_worklists(scoped, av_card_ids)
+    scoped_ids = {s.card_id for s in scoped}
+    embed_only = [c for c in pending_cards(manifest) if c not in scoped_ids]
+    _print_worklists(scoped, av_card_ids, embed_only)
     _write_and_run(
-        scoped, av_card_ids,
+        scoped, av_card_ids, embed_only,
         manifest=manifest, worklist=worklist, tranche_sha=tranche_sha, dry_run=dry_run,
         engine=engine, force=force, concurrency=concurrency, cost_cap_usd=cost_cap_usd,
     )

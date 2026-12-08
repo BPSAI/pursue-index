@@ -83,7 +83,8 @@ def _walk_card_pages(
     A card with no OCR output at all — an image card, which has no document to
     read — is emitted afterwards from its observation sidecar alone, since this
     walk can never reach it and that text is the whole of its searchable
-    content.
+    content. A card with a ``meta.json`` is a document, whatever its OCR status,
+    and is never emitted that way.
     """
     docs: list[dict[str, object]] = []
     cards_seen = 0
@@ -93,12 +94,15 @@ def _walk_card_pages(
             continue
         meta_path = card_dir / "meta.json"
         pages_path = card_dir / "pages.jsonl"
-        if not (meta_path.exists() and pages_path.exists()):
+        if not meta_path.exists():
+            continue
+        card_id = card_dir.name
+        ocr_card_ids.add(card_id)
+        if not pages_path.exists():
             continue
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         if meta.get("status") != "ok":
             continue
-        card_id = card_dir.name
         title = titles_by_id.get(card_id)
         if title is None:
             # Card not in the current manifest (e.g. an upstream-removed
@@ -108,7 +112,6 @@ def _walk_card_pages(
             # an indexed-but-unlisted card is a search result with no page.
             print(f"  skip (not in manifest): {card_id}", file=sys.stderr)
             continue
-        ocr_card_ids.add(card_id)
         cards_seen += 1
         docs.extend(emit_card_pages(card_id, title, pages_path, obs_lookup))
 
