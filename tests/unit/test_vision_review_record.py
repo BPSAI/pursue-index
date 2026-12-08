@@ -173,8 +173,13 @@ def _counted_images(cards: list[dict]) -> set[str]:
         c["card_id"]
         for c in cards
         if c.get("vision_text_pages")
-        or (c["status"] == "unverified_vision" and c["asset_types"] != ["VID"])
+        or (c["status"] in _DESCRIBED and c["asset_types"] != ["VID"])
     }
+
+
+# Version 1 of the payload gave every described card ``unverified_vision``;
+# version 2 gives a recorded one ``operator_reviewed_vision``.
+_DESCRIBED = ("operator_reviewed_vision", "unverified_vision")
 
 
 def _gives_reticle_position(sidecar: dict) -> bool:

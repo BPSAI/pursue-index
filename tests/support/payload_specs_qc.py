@@ -18,6 +18,7 @@ from tests.support.payload_coverage import Key
 MANIFEST = "data/manifests/latest.json"
 PAGES = "web/public/data/pages.json"
 IMAGE_OBSERVATIONS = "web/src/data/image-observations/index.json"
+VISION_REVIEW_RECORD = "data/vision-review-record.json"
 CLEAN_QC_BUNDLE = "web/public/data/clean-qc-bundle.json"
 QC_COVERAGE = "web/public/data/qc-coverage.json"
 
@@ -33,10 +34,11 @@ def qc_keys(doc: Any) -> set[Key]:
     One ``(card_id, status, asset_types)`` per card, asset types sorted (a
     card listed twice yields ``(card_id, "DUPLICATE", ())`` instead, which no
     source makes eligible); a partially judged card's judged and current page
-    counts; each judged card's ``vision_text_pages``; every aggregate the page
-    renders; and the provenance it was built from.
+    counts; each judged card's ``vision_text_pages``; each ``review_exception``;
+    every aggregate the page renders; the schema version, which says what
+    ``unverified_vision`` means; and the provenance it was built from.
     """
-    keys: set[Key] = set()
+    keys: set[Key] = {("schema_version", doc["schema_version"])}
     seen: set[str] = set()
     for card in doc["cards"]:
         cid = card["card_id"]
@@ -49,6 +51,8 @@ def qc_keys(doc: Any) -> set[Key]:
             keys.add((cid, "page_counts", card.get("judged_pages"), card.get("current_pages")))
         if "vision_text_pages" in card:
             keys.add((cid, "vision_text_pages", tuple(card["vision_text_pages"])))
+        if "review_exception" in card:
+            keys.add((cid, "review_exception", card["review_exception"]))
     keys.add(("total_cards", doc["total_cards"]))
     keys.update(("status_counts", status, n) for status, n in doc["status_counts"].items())
     keys.add(("unverified_other", tuple(doc["unverified_other"])))
@@ -79,6 +83,7 @@ def eligible_qc_statuses(sources: Mapping[str, Any]) -> set[Key]:
             sources[PAGES],
             index,
             observation_text_for(observed_card_ids(index), OBSERVATIONS_DIR),
+            review_record=sources[VISION_REVIEW_RECORD],
         )
     )
 

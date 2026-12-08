@@ -13,6 +13,8 @@
 // the query, and a query whose hits all miss returns no passages rather
 // than blanks.
 
+import { keepReticleException } from "../web/src/lib/reticle-text-exception.js";
+
 /**
  * Build a citation from a retrieval hit, or return null if the hit can't
  * produce a usable one.
@@ -51,7 +53,7 @@ export function buildPassage({
     card_id,
     page,
     title: pageRec.title,
-    snippet,
+    snippet: keepReticleException(snippet, pageRec.text),
     score,
     page_text: pageRec.text,
   };

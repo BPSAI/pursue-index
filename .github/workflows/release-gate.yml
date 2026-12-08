@@ -100,6 +100,8 @@ on:
       - "scripts/build_pages_cleaned.py"
       - "src/pursue_index/embed/image_observations.py"
       - "src/pursue_index/page_text.py"
+      - "src/pursue_index/vision_review.py"
+      - "data/vision-review-record.json"
       - "src/pursue_index/transcribe/asr_diff.py"
       - "src/pursue_index/transcribe/asr_diff_sidecar.py"
       - "tests/support/payload_specs_qc.py"

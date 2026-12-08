@@ -14,7 +14,7 @@ from typing import Any
 
 import pytest
 
-from pursue_index import page_text
+from pursue_index import page_text, vision_review
 from pursue_index.clean.qc.coverage import build_coverage
 from pursue_index.embed import image_observations
 from pursue_index.embed.image_observations import OBSERVATIONS_HEADER, observation_text_for
@@ -28,7 +28,7 @@ from tests.support.payload_specs import (
     QC_COVERAGE,
     spec_for,
 )
-from tests.support.payload_specs_qc import shipped_qc_statuses
+from tests.support.payload_specs_qc import VISION_REVIEW_RECORD, shipped_qc_statuses
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 # The header is defined in the leaf; image_observations writes the vision text.
@@ -59,6 +59,7 @@ _SOURCES: dict[str, Any] = {
         {"card_id": "img1", "page": 1, "text": "description"},
     ],
     IMAGE_OBSERVATIONS: {"card_ids": ["img1"]},
+    VISION_REVIEW_RECORD: {"reviews": []},
 }
 
 
@@ -164,6 +165,7 @@ def test_release_gate_fires_on_every_file_the_qc_gate_depends_on() -> None:
         build_coverage.__module__,
         OBSERVATIONS_HEADER_MODULE,
         image_observations.__name__,
+        vision_review.__name__,
         "tests.support.payload_specs",
     }
     workflow = (REPO_ROOT / ".github/workflows/release-gate.yml").read_text()
@@ -172,6 +174,16 @@ def test_release_gate_fires_on_every_file_the_qc_gate_depends_on() -> None:
         path = root + mod.replace(".", "/") + ".py"
         assert f'- "{path}"' in workflow, f"{path} missing from release-gate paths"
     assert '- "scripts/build_qc_coverage.py"' in workflow
+    assert f'- "{VISION_REVIEW_RECORD}"' in workflow
+
+
+def test_a_review_recorded_after_the_build_fails_until_it_is_rebuilt() -> None:
+    doc = _fresh()
+    sources = copy.deepcopy(_SOURCES)
+    sources[VISION_REVIEW_RECORD]["reviews"].append({"card_ids": ["img1"], "exceptions": []})
+    result = _run(doc, sources)
+    assert ("img1", "unverified_vision", ("IMG",)) in result.extra
+    assert ("img1", "operator_reviewed_vision", ("IMG",)) in result.missing
 
 
 def test_a_vision_status_whose_sidecar_has_gone_fails(_sidecars: Path) -> None:
