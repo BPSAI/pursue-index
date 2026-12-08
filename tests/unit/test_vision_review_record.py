@@ -161,8 +161,20 @@ def _tracked_text() -> list[tuple[str, str]]:
     return out
 
 
-def _sidecars() -> dict[str, dict]:
-    return {p.stem: _load(p) for p in OBSERVATIONS.glob("*.json") if p.stem != "index"}
+def _image_sidecars(directory: Path = OBSERVATIONS) -> dict[str, dict]:
+    """Every sidecar the record has to cover. It covers no video."""
+    sidecars = {p.stem: _load(p) for p in directory.glob("*.json") if p.stem != "index"}
+    return {card_id: s for card_id, s in sidecars.items() if s.get("kind") != "video-keyframes"}
+
+
+def _counted_images(cards: list[dict]) -> set[str]:
+    """Cards whose description the coverage text calls reviewed: never a video's."""
+    return {
+        c["card_id"]
+        for c in cards
+        if c.get("vision_text_pages")
+        or (c["status"] == "unverified_vision" and c["asset_types"] != ["VID"])
+    }
 
 
 def _gives_reticle_position(sidecar: dict) -> bool:
@@ -177,7 +189,7 @@ def test_the_record_covers_every_indexed_card_once() -> None:
     indexed = _load(OBSERVATIONS / "index.json")["card_ids"]
     assert len(indexed) == 76
     assert sorted(_review()["card_ids"]) == sorted(indexed)
-    assert sorted(_sidecars()) == sorted(indexed)
+    assert sorted(_image_sidecars()) == sorted(indexed)
 
 
 def test_the_record_dates_the_confirmation_not_the_review() -> None:
@@ -189,13 +201,13 @@ def test_the_record_dates_the_confirmation_not_the_review() -> None:
 
 
 def test_every_card_with_a_reticle_position_is_in_the_exception() -> None:
-    affected = {card_id for card_id, sidecar in _sidecars().items() if _gives_reticle_position(sidecar)}
+    affected = {card_id for card_id, sidecar in _image_sidecars().items() if _gives_reticle_position(sidecar)}
     assert affected
     assert sorted(_excepted()) == sorted(affected)
 
 
 def test_every_excepted_sidecar_states_the_exception() -> None:
-    sidecars = _sidecars()
+    sidecars = _image_sidecars()
     silent = [c for c in _excepted() if not _EXCEPTION.search(sidecars[c].get("provenance_note", ""))]
     assert silent == []
 
@@ -237,6 +249,9 @@ def test_no_tracked_file_makes_the_claim_without_the_exception() -> None:
         ("Image descriptions were reviewed by the Operator; the transcripts are not yet verified.", 0),
         ("Image descriptions were reviewed, but reticle positions are not verified", 0),
         ("The vision descriptions of videos are not yet reviewed.", 0),
+        ("2 video descriptions are machine-written, not yet reviewed.", 0),
+        ("Video observations: machine-written, not yet reviewed", 0),
+        ("1 image description and 2 video descriptions are machine-written, not yet reviewed.", 1),
         ("1 not yet reviewed", 0),
     ],
 )
@@ -266,9 +281,7 @@ def test_no_wording_says_the_positions_were_left_out_of_the_review() -> None:
 def test_every_vision_text_the_coverage_payload_counts_is_in_the_record() -> None:
     """/methodology calls these reviewed, so each one has to be recorded."""
     cards = _load(REPO / "web" / "public" / "data" / "qc-coverage.json")["cards"]
-    counted = {
-        c["card_id"] for c in cards if c["status"] == "unverified_vision" or c.get("vision_text_pages")
-    }
+    counted = _counted_images(cards)
     assert counted
     assert counted <= set(_review()["card_ids"])
 

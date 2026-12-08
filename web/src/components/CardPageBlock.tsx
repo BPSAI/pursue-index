@@ -1,5 +1,5 @@
-import { isVisionDescription } from "../lib/card-lead-text.ts";
-import { visionUnit } from "../lib/vision-text.ts";
+import { isVideoDescription, isVisionDescription } from "../lib/card-lead-text.ts";
+import { VIDEO_STATUS, visionUnit } from "../lib/vision-text.ts";
 import { splitWithRegex } from "./highlight";
 
 export interface CardPage {
@@ -56,10 +56,15 @@ export default function CardPageBlock({
           {expanded ? "▾" : "▸"}
         </span>
         <span class="text-[color:var(--color-signal-cyan)]">
-          {described ? visionUnit(assetType) : "PAGE"} {pageData.page}
+          {described ? visionUnit(pageData.text, assetType) : "PAGE"} {pageData.page}
         </span>
         <span class="text-[color:var(--color-text-faint)]">·</span>
-        {described ? (
+        {isVideoDescription(pageData.text) ? (
+          <span>
+            Video observations:{" "}
+            <span class="text-[color:var(--color-signal-amber)]">{VIDEO_STATUS}</span>
+          </span>
+        ) : described ? (
           <span>Image observations</span>
         ) : (
           <>

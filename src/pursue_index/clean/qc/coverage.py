@@ -39,7 +39,11 @@ This module gives every distinct card_id in the manifest exactly one status:
                               description: its image-observations sidecar
                               renders text through the loader the site uses
                               (``observation_text_for``). Index membership
-                              alone is not enough.
+                              alone is not enough. The status only says the
+                              judge does not cover the card. ``asset_types``
+                              tells an image, which is in
+                              ``data/vision-review-record.json``, from a
+                              video, which never is.
 * ``no_text``               — no text of any kind in pages.json and no vision
                               description (a video not yet described).
 * ``unverified_other``      — anything else, e.g. a document with OCR text the
@@ -72,7 +76,7 @@ from collections.abc import Iterable, Mapping
 from typing import Any
 
 from pursue_index.clean.qc.staleness import is_stale
-from pursue_index.embed.image_observations import OBSERVATIONS_HEADER
+from pursue_index.embed.image_observations import OBSERVATIONS_HEADER, observed_card_ids
 
 SCHEMA_VERSION = 1
 
@@ -161,7 +165,7 @@ def _other_reasons(
     observations: Mapping[str, Any],
     observation_text: Mapping[tuple[str, int], str],
 ) -> dict[str, str]:
-    listed = set(observations.get("card_ids", []))
+    listed = set(observed_card_ids(observations))
     described = _described_cards(observation_text)
     return {
         cid: _REASON_NO_SIDECAR_TEXT if cid in listed - described else _REASON_UNCATEGORISED_TEXT
@@ -201,7 +205,7 @@ def classify_cards(
     asr_diff_status = asr_diff_status or {}
     current_pages = _current_page_counts(pages)
     with_text = _cards_with_text(pages)
-    listed = set(observations.get("card_ids", []))
+    listed = set(observed_card_ids(observations))
     described = _described_cards(observation_text)
     statuses: dict[str, str] = {}
     for card_id, kinds in types.items():

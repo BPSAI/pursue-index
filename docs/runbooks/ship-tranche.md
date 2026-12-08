@@ -188,6 +188,12 @@ $ARGUMENTS
      unreadable, and names the file; restore it from git. If a file cannot be
      written (a full disk, for example), the run stops before its next call and
      names the file and the error; fix that, then repeat the run.
+   - **Videos stay apart from the reviewed images.** A video's sidecar has
+     `kind: "video-keyframes"` and `reviewed: false`, and the card goes in the
+     index's `video_card_ids`, not `card_ids`. The site calls it
+     machine-written, not yet reviewed. Never add a video to
+     `data/vision-review-record.json`; it covers images only, and a test
+     refuses one. A run also refuses to put both kinds in one sidecar.
    - Re-run the preflight after backfilling; it must reach `produced ⊇ eligible`
      (exit 0) before embed, or those image-only pages embed with no text.
 9. **Clean, then QC — two stages, both required.**

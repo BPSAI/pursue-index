@@ -152,14 +152,15 @@ export interface CardLike {
 const MAX_TEXT_BYTES = 5000;
 
 /**
- * A page image with the description a model wrote of it. The description is
- * its own TextObject so that the credit and the source type apply to the
- * words: on the ImageObject they would say a model made the agency's image.
+ * A page image or video with the description a model wrote of it. The
+ * description is its own TextObject so that the credit and the source type
+ * apply to the words: on the ImageObject or VideoObject they would say a model
+ * made the agency's image or video.
  */
-function describedImage(cardUrl: string, description: MachineDescription, note?: string): JsonLdObject {
+function describedMedia(cardUrl: string, description: MachineDescription, note?: string): JsonLdObject {
   const text = description.text.slice(0, MAX_TEXT_BYTES);
   return {
-    "@type": "ImageObject",
+    "@type": description.kind === "video" ? "VideoObject" : "ImageObject",
     url: `${cardUrl}#page-${description.page}`,
     description: {
       "@type": "TextObject",
@@ -172,9 +173,10 @@ function describedImage(cardUrl: string, description: MachineDescription, note?:
 
 /**
  * `sourceText` is the document's own words (OCR or transcript) and the only
- * thing published as `text`; a model's description goes on the page image.
- * `note` limits what a description can be relied on for: it goes with the
- * description's words, or in a comment when the page has no description.
+ * thing published as `text`; a model's description goes on the page `image` or
+ * the `video`. `note` says who checked a description and what it can be relied
+ * on for: it goes with the description's words, or in a comment when the page
+ * has no description.
  */
 export function digitalDocumentJsonLd(
   card: CardLike,
@@ -201,7 +203,7 @@ export function digitalDocumentJsonLd(
     inLanguage: "en",
   };
   if (sourceText) out.text = sourceText.slice(0, MAX_TEXT_BYTES);
-  if (description) out.image = describedImage(url, description, note);
+  if (description) out[description.kind] = describedMedia(url, description, note);
   else if (note) out.comment = { "@type": "Comment", text: note };
   if (card.release_date) {
     // Best-effort date normalization: the manifest's release_date is in

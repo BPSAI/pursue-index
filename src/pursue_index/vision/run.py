@@ -48,8 +48,7 @@ from pursue_index import get_logger
 from pursue_index.vision.client import VISION_MODEL, refused_unbilled
 from pursue_index.vision.clips import keyframe_fields
 from pursue_index.vision.eligibility import CoverageKey, EligibleItem
-from pursue_index.vision.index import register_cards
-from pursue_index.vision.persist import PageWriter, require_readable
+from pursue_index.vision.persist import PageWriter, list_finished, require_usable
 from pursue_index.vision.sidecar import (
     ObservationsWriteError,
     SidecarPage,
@@ -233,7 +232,8 @@ def run_vision(
     enumerate — so a card this run covers is a card a reader can retrieve.
     Cards finished by an earlier run are listed first, in case it was cut off
     between the two. Raises ``UnreadableObservationsError`` before any call if
-    the index or one of these cards' sidecars is damaged, and
+    the index or one of these cards' sidecars is damaged, or if a sidecar would
+    end up holding both image and video descriptions, and
     ``ObservationsWriteError`` if the index cannot list those cards. Once calls
     have been made, the same trouble ends the run and is named in the report's
     ``stopped``, so what was spent is still reported. Returns the coverage
@@ -248,10 +248,9 @@ def run_vision(
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     cards = _group_by_card(items)
-    require_readable(out_dir, cards)
+    require_usable(out_dir, cards)
     produced = produced_pages(out_dir)
-    finished = dict.fromkeys(i.card_id for i in items if i.coverage_key in produced)
-    register_cards(out_dir / "index.json", finished)
+    list_finished(out_dir / "index.json", items, produced)
     writer = PageWriter(out_dir, model, session_id)
     empty: list[CoverageKey] = []
     budget = (

@@ -11,13 +11,18 @@ import { readAssetJsonSync } from "../src/lib/chunked-asset.js";
 
 const web = join(dirname(fileURLToPath(import.meta.url)), "..");
 const built = existsSync(join(web, "dist", "card"));
-const MARKER = "[[IMAGE-OBSERVATIONS via pursue vision pass";
 
-const textsByCard = new Map();
+function kindOf(text) {
+  const header = text.match(/^\[\[IMAGE-OBSERVATIONS via pursue vision pass([^\]]*)\]\]/);
+  if (!header) return "ocr";
+  return header[1].endsWith(", video keyframes") ? "video" : "image";
+}
+
+const kindsByCard = new Map();
 const pages = readAssetJsonSync(join(web, "public/data/pages.json"), { existsSync, readFileSync });
 for (const { card_id, text } of pages) {
   if (!text?.trim()) continue;
-  textsByCard.set(card_id, [...(textsByCard.get(card_id) ?? []), text.startsWith(MARKER)]);
+  kindsByCard.set(card_id, (kindsByCard.get(card_id) ?? new Set()).add(kindOf(text)));
 }
 
 function heading(cardId) {
@@ -28,16 +33,18 @@ function heading(cardId) {
 }
 
 const EXPECTED = {
-  image: ["IMAGE OBSERVATIONS", (v) => v.every(Boolean)],
-  mixed: ["OCR TRANSCRIPT AND IMAGE OBSERVATIONS",(v) => v.some(Boolean) && !v.every(Boolean)],
-  ocr: ["OCR TRANSCRIPT", (v) => !v.some(Boolean)],
+  image: "IMAGE OBSERVATIONS",
+  video: "VIDEO OBSERVATIONS",
+  "image+ocr": "OCR TRANSCRIPT AND IMAGE OBSERVATIONS",
+  ocr: "OCR TRANSCRIPT",
 };
 
-for (const [kind, [expected, matches]] of Object.entries(EXPECTED)) {
-  test(`built card pages: ${kind} cards are headed "${expected}"`, { skip: !built }, () => {
-    const ids = [...textsByCard].filter(([, v]) => matches(v)).map(([id]) => id)
+for (const [kinds, expected] of Object.entries(EXPECTED)) {
+  test(`built card pages: ${kinds} cards are headed "${expected}"`, { skip: !built }, () => {
+    const ids = [...kindsByCard].filter(([, k]) => [...k].sort().join("+") === kinds).map(([id]) => id)
       .filter((id) => existsSync(join(web, "dist/card", id, "index.html")));
-    assert.ok(ids.length > 0, `no ${kind} card to check`);
+    // No video has been described yet, so that set may be empty.
+    assert.ok(ids.length > 0 || kinds === "video", `no ${kinds} card to check`);
     const wrong = ids.filter((id) => heading(id) !== expected).map((id) => `${id}: ${heading(id)}`);
     assert.deepEqual(wrong, []);
   });

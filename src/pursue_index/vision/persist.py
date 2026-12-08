@@ -10,14 +10,14 @@ not be kept either.
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from pursue_index import get_logger
-from pursue_index.vision.clips import with_clips
-from pursue_index.vision.eligibility import CoverageKey, EligibleItem
+from pursue_index.vision.clips import VIDEO_SIDECAR, with_clips
+from pursue_index.vision.eligibility import VIDEO_KEYFRAME, CoverageKey, EligibleItem
 from pursue_index.vision.index import register_cards
 from pursue_index.vision.sidecar import (
     ObservationsWriteError,
@@ -42,12 +42,33 @@ def read_sidecar(path: Path) -> dict[str, Any]:
     return data
 
 
-def require_readable(out_dir: Path, card_ids: Iterable[str]) -> None:
-    """Refuse a run over a damaged sidecar: its pages may already be paid for."""
-    for card_id in card_ids:
+def require_usable(out_dir: Path, cards: Mapping[str, list[EligibleItem]]) -> None:
+    """Refuse a run over a sidecar it could not add to, before any call.
+
+    A damaged one may hold pages already paid for. One of the other kind would
+    end up with image and video descriptions in one file, where the review
+    record covers only the image ones.
+    """
+    for card_id, items in cards.items():
         path = out_dir / f"{card_id}.json"
-        if path.exists():
-            read_sidecar(path)
+        if not path.exists():
+            continue
+        holds_video = read_sidecar(path).get("kind") == VIDEO_SIDECAR
+        if any((i.kind == VIDEO_KEYFRAME) != holds_video for i in items):
+            raise UnreadableObservationsError(
+                f"{path} would hold both image and video descriptions. "
+                "Leave this card out of the run, or move the file away first."
+            )
+
+
+def list_finished(
+    index_path: Path, items: Iterable[EligibleItem], produced: set[CoverageKey]
+) -> None:
+    """List the cards an earlier run described, in case it was cut off before listing them."""
+    finished = [i for i in items if i.coverage_key in produced]
+    for video in (False, True):
+        ids = [i.card_id for i in finished if (i.kind == VIDEO_KEYFRAME) == video]
+        register_cards(index_path, ids, video=video)
 
 
 @dataclass
@@ -71,7 +92,9 @@ class PageWriter:
             self.failures.append((item.coverage_key, f"{type(exc).__name__}: {exc}"))
             log.warning("vision.card.not_written", card_id=item.card_id, error=str(exc))
             raise ObservationsWriteError(self.out_dir / f"{item.card_id}.json", exc) from exc
-        register_cards(self.out_dir / "index.json", [item.card_id])
+        register_cards(
+            self.out_dir / "index.json", [item.card_id], video=item.kind == VIDEO_KEYFRAME
+        )
         log.info("vision.page.written", card_id=item.card_id, page=item.page)
 
     def _write(self, item: EligibleItem, page: dict[str, Any]) -> None:

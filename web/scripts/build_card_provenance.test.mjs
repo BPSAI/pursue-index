@@ -212,6 +212,14 @@ describe("text sources", () => {
     ]);
   });
 
+  test("a video description names its model without the video marker", () => {
+    const video = "[[IMAGE-OBSERVATIONS via pursue vision pass, model-v, video keyframes]]\n\nA clip.";
+    const out = build([card("a", "VID")], { pages: [page("a", 1, "vision-observations", video)] }).a;
+    assert.deepEqual(out.text_sources, [
+      { method: "vision", engine: "vision-observations", model: "model-v", model_basis: "recorded", pages: 1 },
+    ]);
+  });
+
   test("a transcript names its engine, and says the request left the model to the service", () => {
     const out = build([card("a", "AUD")], { pages: [page("a", 1, "assemblyai")] }).a;
     assert.deepEqual(out.text_sources, [

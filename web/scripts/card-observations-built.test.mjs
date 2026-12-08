@@ -20,7 +20,10 @@ const [review] = readJson(join(web, "../data/vision-review-record.json")).review
 const excepted = review.exceptions.flatMap((e) => e.card_ids);
 const rows = readAssetJsonSync(join(web, "public/data/pages.json"), { existsSync, readFileSync });
 const exceptedRows = rows.filter((r) => excepted.includes(r.card_id));
-const positionRows = rows.filter((r) => RETICLE.test(r.text));
+// The review record and its exception cover images, never a video's description.
+const isVideo = (r) => /^\[\[IMAGE-OBSERVATIONS [^\]]*, video keyframes\]\]/.test(r.text);
+const isImageDescription = (r) => r.text.startsWith("[[IMAGE-OBSERVATIONS ") && !isVideo(r);
+const positionRows = rows.filter((r) => RETICLE.test(r.text) && !isVideo(r));
 
 const decode = (html) =>
   html.replaceAll("&#39;", "'").replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
@@ -86,6 +89,21 @@ describe("built card pages", { skip: !existsSync(dist) && "dist/ not built" }, (
       const start = html.search(/<section[^>]*\bid="?ocr"?[\s>]/);
       assert.notEqual(start, -1, id);
       return !visible(html.slice(start, html.indexOf("</section>", start))).includes(EXCEPTION);
+    });
+    assert.deepEqual(silent, []);
+  });
+
+  test("every card showing an image description states the review", () => {
+    const described = [...new Set(rows.filter(isImageDescription).map((r) => r.card_id))];
+    assert.ok(described.length > 0);
+    const silent = described.filter((id) => {
+      const html = readFileSync(join(dist, id, "index.html"), "utf8");
+      const start = html.search(/<section[^>]*\bid="?ocr"?[\s>]/);
+      const text = visible(html.slice(start, html.indexOf("</section>", start)));
+      const [ld] = html.match(/\{[^<]*"@type":"DigitalDocument"[^<]*/);
+      // The test above covers the rest of the claim: except that the reticle
+      // positions could not be confirmed and are the vision model's own readings.
+      return ![text, ld].every((s) => /reviewed by the Operator/.test(s) && !/not yet reviewed/i.test(s));
     });
     assert.deepEqual(silent, []);
   });

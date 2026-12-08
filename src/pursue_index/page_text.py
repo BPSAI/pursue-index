@@ -26,6 +26,10 @@ import re
 # naturally when a query matches inside the description.
 OBSERVATIONS_HEADER = "[[IMAGE-OBSERVATIONS via pursue vision pass"
 
+# Follows the model name in the header of a video's description. The review
+# record covers images only, so the published text has to say which it is.
+VIDEO_HEADER_SUFFIX = ", video keyframes"
+
 # Surya emits <b>/<u>/<i> markup even with math_mode=False; the corpus has no
 # markup semantics, so pages.json publishes the text between the tags.
 _OCR_MARKUP = re.compile(r"</?(?:b|u|i)>")

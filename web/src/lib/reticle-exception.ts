@@ -7,7 +7,7 @@ export const RETICLE_EXCEPTION =
   "Reticle positions are the vision model's own readings, not confirmed by the Operator.";
 
 export interface VisionReviewRecord {
-  reviews: { exceptions: { card_ids: string[] }[] }[];
+  reviews: { card_ids: string[]; exceptions: { card_ids: string[] }[] }[];
 }
 
 /**

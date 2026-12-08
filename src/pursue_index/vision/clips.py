@@ -16,6 +16,9 @@ from typing import Any
 from pursue_index.vision.eligibility import VIDEO_KEYFRAME, EligibleItem
 from pursue_index.vision.video_frames import KEYFRAME_FRACTIONS
 
+# The ``kind`` of a video's sidecar. An image or document sidecar has none.
+VIDEO_SIDECAR = "video-keyframes"
+
 
 def keyframe_fields(item: EligibleItem) -> dict[str, Any]:
     """What a keyframe page records about its frame; empty for any other item."""
@@ -65,7 +68,8 @@ def with_clips(sidecar: dict[str, Any]) -> dict[str, Any]:
 
     Clips are numbered in the order their rows first appear in ``pages``.
     Pages are only ever appended, so a clip keeps its number when a later run
-    completes it. A sidecar without keyframe pages is returned unchanged.
+    completes it. The sidecar is marked as a video's and as unreviewed, since
+    its text has just changed. One without keyframe pages is returned unchanged.
     """
     by_row: OrderedDict[str, list[dict[str, Any]]] = OrderedDict()
     for page in sidecar.get("pages", []):
@@ -77,4 +81,4 @@ def with_clips(sidecar: dict[str, Any]) -> dict[str, Any]:
         {"clip": number, "row_key": row_key, "text": clip_text(pages)}
         for number, (row_key, pages) in enumerate(by_row.items(), start=1)
     ]
-    return {**sidecar, "clips": clips}
+    return {**sidecar, "kind": VIDEO_SIDECAR, "reviewed": False, "clips": clips}

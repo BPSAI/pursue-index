@@ -272,7 +272,7 @@ test("published pages: the vision marker never reaches JSON-LD and no descriptio
   for (const [card_id, lead] of Object.entries(leadTextsByCard(rows))) {
     const ld = digitalDocumentJsonLd({ ...CARD_FIXTURE, card_id }, lead.sourceText, lead.description);
     assert.ok(!JSON.stringify(ld).includes(VISION_MARKER), card_id);
-    assert.equal("image" in ld, described.has(card_id), card_id);
+    assert.equal("image" in ld || "video" in ld, described.has(card_id), card_id);
     assert.equal("text" in ld, withSource.has(card_id), card_id);
   }
 });

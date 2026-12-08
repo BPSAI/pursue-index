@@ -69,7 +69,8 @@ export function filesFor(cards, registryRows) {
 
 function sourceOf(page) {
   if ((page.text ?? "").startsWith(OBSERVATIONS_HEADER)) {
-    const model = page.text.slice(OBSERVATIONS_HEADER.length).match(/^, ([^\]\n]+)\]\]/)?.[1] ?? null;
+    // A video's description has ", video keyframes" after the model name.
+    const model = page.text.slice(OBSERVATIONS_HEADER.length).match(/^, ([^\],\n]+)[^\]\n]*\]\]/)?.[1] ?? null;
     return { method: "vision", engine: "vision-observations", model, model_basis: model && "recorded" };
   }
   const known = Object.hasOwn(ENGINES, page.engine) ? ENGINES[page.engine] : { method: "other", model: null };
