@@ -40,6 +40,7 @@ from pursue_index.paths import repo_root
 _REPO_ROOT = repo_root()
 
 from pursue_index.config import settings
+from pursue_index.geo.altered import sync_altered_line
 from pursue_index.geo.finds import sync_finds_section
 from pursue_index.geo.llms import (
     EXCERPT_CHARS,
@@ -54,7 +55,6 @@ from pursue_index.geo.llms import (
     replace_section,
     resolve_excerpt,
     should_include_excerpt,
-    sync_altered_line,
 )
 from pursue_index.page_rows import read_latest_pages
 
