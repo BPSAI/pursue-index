@@ -90,9 +90,14 @@ _OPT_BUDGET = typer.Option(
     DEFAULT_BUDGET_USD, "--budget-usd",
     help=(
         "Hard cost cap. Run aborts when cumulative cost exceeds this. "
-        "Cap is checked after each page; up to one page's worth of "
-        "cost may be incurred past the cap at card boundaries."
+        "Cap is checked after each page and counts pages still in flight; "
+        "up to one page's worth of cost may be incurred past the cap."
     ),
+)
+_OPT_PAGE_CONCURRENCY = typer.Option(
+    None, "--page-concurrency", min=1,
+    help="How many pages are in flight at once. Defaults to "
+    "PURSUE_PAGE_CONCURRENCY. Set 1 to force serial.",
 )
 _OPT_DRY_RUN = typer.Option(
     False, "--dry-run",
@@ -158,6 +163,7 @@ def _run_one_card(
     model: str,
     budget_usd: float,
     running_cost: float,
+    page_concurrency: int,
 ) -> CardReport:
     """Resolve sidecar paths for ``card_id`` and dispatch to ``run_card``."""
     pages_path = settings.ocr_dir / card_id / "pages.jsonl"
@@ -172,6 +178,7 @@ def _run_one_card(
         model_id=model,
         budget_usd=budget_usd,
         running_cost_usd=running_cost,
+        page_concurrency=page_concurrency,
     )
 
 
@@ -201,22 +208,24 @@ def _fold_partial_spend(
     return running_cost + partial
 
 
-def _run_clean_pass(card_ids: list[str], model: str, budget_usd: float) -> None:
-    """Run every card in order, printing the summary table on success or
+def _run_clean_pass(
+    card_ids: list[str], model: str, budget_usd: float, page_concurrency: int
+) -> None:
+    """Run every card in order (pages within a card in parallel), printing the summary table on success or
     on a mid-run budget abort (exit 2, with the in-progress card's partial
     spend folded into the total)."""
     reports: list[CardReport] = []
     running_cost = 0.0
     try:
         for cid in card_ids:
-            report = _run_one_card(cid, model, budget_usd, running_cost)
+            report = _run_one_card(cid, model, budget_usd, running_cost, page_concurrency)
             reports.append(report)
             running_cost += report.cost_usd
     except BudgetExceededError as exc:
         running_cost = _fold_partial_spend(exc, reports, running_cost)
         console.print(f"[red]BUDGET EXCEEDED[/red]: {exc}")
         _print_summary(reports, running_cost)
-        raise typer.Exit(code=2)
+        raise typer.Exit(code=2) from exc
     _print_summary(reports, running_cost)
     console.print(
         f"[green]done[/green]: {len(reports)} cards, ${running_cost:.4f} spent."
@@ -231,6 +240,7 @@ def clean_run(
     limit: int | None = _OPT_LIMIT,
     model: str = _OPT_MODEL,
     budget_usd: float = _OPT_BUDGET,
+    page_concurrency: int | None = _OPT_PAGE_CONCURRENCY,
     dry_run: bool = _OPT_DRY_RUN,
 ) -> None:
     """Run the cleanup pass. Idempotent per (text, model, prompt)."""
@@ -239,4 +249,6 @@ def clean_run(
     if dry_run:
         _print_dry_run(card_ids, budget_usd, model)
         return
-    _run_clean_pass(card_ids, model, budget_usd)
+    _run_clean_pass(
+        card_ids, model, budget_usd, page_concurrency or settings.page_concurrency
+    )

@@ -77,7 +77,8 @@ def _tail(result: CommandResult) -> str:
 
 
 def _refuse_content_work(step: Step, lists: WorklistCheck, what: str) -> None:
-    step.detail = (f"{what}: {len(lists.pdf_ids)} PDF/IMG, {len(lists.av_ids)} A/V; "
+    step.detail = (f"{what}: {len(lists.pdf_ids)} PDF/IMG, {len(lists.av_ids)} A/V, "
+                   f"{len(lists.embed_ids)} embed-only; "
                    f"{lists.note}")
     if not lists.empty:
         # The step's command may have exited 0; the refusal is ours, so the

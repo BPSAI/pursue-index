@@ -15,6 +15,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from pursue_index.embed.image_observations import observation_only_pages
+from pursue_index.page_rows import latest_per_page
 
 
 @dataclass
@@ -82,15 +83,18 @@ def iter_card_pages(
             continue
         meta_path = card_dir / "meta.json"
         pages_path = card_dir / "pages.jsonl"
-        if not (meta_path.exists() and pages_path.exists()):
+        if not meta_path.exists():
             continue
+        # A card with a meta.json is a document, whatever its OCR status, so it
+        # must not be emitted below from its observations alone: they would
+        # replace its pages' vectors.
+        ocr_card_ids.add(card_dir.name)
         try:
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             continue
-        if meta.get("status") != "ok":
+        if meta.get("status") != "ok" or not pages_path.exists():
             continue
-        ocr_card_ids.add(card_dir.name)
         rows.extend(
             _read_card_pages(
                 card_dir.name, pages_path, obs_lookup=obs_lookup
@@ -126,43 +130,52 @@ def _read_card_pages(
     empty-OCR page (a genuinely image-only page — a photograph, illustration,
     or blank archival cover), that text becomes the page's content instead of
     the page being dropped. This is the only searchable text such pages have.
+
+    A page that has several rows yields one, chosen as the search payload
+    chooses it, so a page has one current text for its vector to match.
     """
     rows: list[PageRow] = []
     with pages_path.open(encoding="utf-8") as fh:
-        for line in fh:
-            row = json.loads(line)
-            text = row.get("text", "") or ""
-            page = int(row["page"])
-            if not text.strip():
-                obs = obs_lookup.get((card_id, page)) if obs_lookup else None
-                if not obs:
-                    continue
-                text = obs
-            rows.append(
-                PageRow(
-                    card_id=card_id,
-                    page=page,
-                    text=text,
-                    text_sha=text_sha(text),
-                )
-            )
+        page_rows = [json.loads(line) for line in fh if line.strip()]
+    for row in latest_per_page(page_rows, card_id):
+        text = row.get("text", "") or ""
+        page = int(row["page"])
+        if not text.strip():
+            obs = obs_lookup.get((card_id, page)) if obs_lookup else None
+            if not obs:
+                continue
+            text = obs
+        rows.append(
+            PageRow(card_id=card_id, page=page, text=text, text_sha=text_sha(text))
+        )
     return rows
 
 
 def load_existing_index(
     index_path: Path,
 ) -> tuple[dict[tuple[str, int, str], int], int]:
-    """Return ``(seen_keys -> offset, dim)`` from an existing index, or empty."""
+    """Return ``(seen_keys -> offset, dim)`` from an existing index, or empty.
+
+    ``text_sha`` is the hash of the text a row's vector was built from. Where an
+    older index holds several rows for a page, only the last one counts: it is
+    the one that gets published.
+    """
     if not index_path.exists():
         return {}, 0
     try:
         idx = json.loads(index_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         return {}, 0
-    seen: dict[tuple[str, int, str], int] = {}
-    for r in idx.get("pages", []):
-        seen[(r["card_id"], int(r["page"]), r["text_sha"])] = int(r["offset"])
+    latest = {(r["card_id"], int(r["page"])): r for r in idx.get("pages", [])}
+    seen = {(*page, r["text_sha"]): int(r["offset"]) for page, r in latest.items()}
     return seen, int(idx.get("dim", 0))
+
+
+def without_current_vector(
+    rows: list[PageRow], seen: dict[tuple[str, int, str], int]
+) -> list[PageRow]:
+    """The pages whose vector is missing or was built from other text."""
+    return [r for r in rows if (r.card_id, r.page, r.text_sha) not in seen]
 
 
 def load_prior_index_rows(index_path: Path) -> list[IndexRow]:

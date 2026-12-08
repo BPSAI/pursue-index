@@ -8,12 +8,15 @@ per page closes that gap.
 
 Two rates per stage:
 
-* ``low`` — observed per-page spend (Release 7).
+* ``low`` — observed per-page spend (Release 7), metered at the prices in force
+  when measured (clean: Haiku at $0.80 / $4 per MTok). It is a historical record
+  and is not restated when a price changes.
 * ``high`` — the stage's worst case: every request bills its full
   ``max_tokens`` of output and an input sized from the largest thing the stage
-  can be handed, with uncached input at the cache-write premium. The token and
-  price assumptions are written out below rather than imported, so this module
-  alone defines what a page costs.
+  can be handed, with uncached input at the cache-write premium. The
+  assumptions are written out below, except the Haiku prices: those are the
+  current published ones in ``pursue_index.model_rates``, which the clean
+  stage's cost cap also uses.
 
 The recommended cap is ``low`` plus ``CAP_MARGIN``, rounded up, and must sit
 below ``high``: a cap at or above the worst case could never bind.
@@ -26,6 +29,8 @@ import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+
+from pursue_index import model_rates
 
 
 @dataclass(frozen=True)
@@ -62,7 +67,7 @@ _SONNET_CACHE_WRITE, _SONNET_OUT = 1.25 * 3.00, 15.00
 # max_tokens=4096.
 _CLEAN_IN_TOKENS = 8_192 + 1_000 + 20
 _CLEAN_OUT_TOKENS = 4_096
-_HAIKU_CACHE_WRITE, _HAIKU_OUT = 1.25 * 0.80, 4.00
+_HAIKU = model_rates.HAIKU_4_5
 # judge: Sonnet grades the raw page (<= 8,192) against its cleaned text
 # (<= 4,096) under a system prompt under 2,500 (clean/qc/). Output at
 # max_tokens=2048.
@@ -78,6 +83,8 @@ def _usd(in_tokens: int, in_rate: float, out_tokens: int = 0, out_rate: float = 
     return in_tokens * in_rate / _M + out_tokens * out_rate / _M
 
 
+# The ``low`` rates were metered at the prices in force when measured (clean:
+# Haiku at $0.80 / $4 per MTok). ``high`` uses the current published constant.
 RATES_TABLE: dict[str, StageRate] = {
     "ocr": StageRate(
         low=0.0130,
@@ -85,7 +92,7 @@ RATES_TABLE: dict[str, StageRate] = {
     ),
     "clean": StageRate(
         low=0.0026,
-        high=_usd(_CLEAN_IN_TOKENS, _HAIKU_CACHE_WRITE, _CLEAN_OUT_TOKENS, _HAIKU_OUT),
+        high=_usd(_CLEAN_IN_TOKENS, _HAIKU.cache_write_5m,_CLEAN_OUT_TOKENS, _HAIKU.output),
     ),
     "judge": StageRate(
         low=0.0165,

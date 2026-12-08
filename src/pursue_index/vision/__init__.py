@@ -1,6 +1,6 @@
 """Vision observation stage (pipeline stage 6).
 
-Generates machine-written image-observation sidecars for the three kinds of
+Generates image-observation sidecars for the three kinds of
 content no OCR engine can turn into searchable text:
 
 * **IMG-card assets** — cards whose ``asset_type == "IMG"`` (a photograph or

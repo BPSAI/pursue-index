@@ -17,14 +17,15 @@ from __future__ import annotations
 import base64
 import hashlib
 import io
-import json
+import threading
 from pathlib import Path
 from typing import Any
 
 from PIL import Image
 
-from pursue_index import get_logger
+from pursue_index import anthropic_client, get_logger
 from pursue_index.config import settings
+from pursue_index.ocr import llm_cache
 from pursue_index.ocr._llm_parsing import (
     ZERO_USAGE,
     extract_usage,
@@ -34,6 +35,8 @@ from pursue_index.ocr._llm_parsing import (
 log = get_logger(__name__)
 
 _client: Any = None
+_client_lock = threading.Lock()
+_page_locks = llm_cache.KeyedLocks()
 
 
 class ContentFilterError(Exception):
@@ -96,16 +99,12 @@ A nearly-blank or noise-only page → 0-20."""
 
 
 def _get_anthropic_client() -> Any:
-    """Return a cached Anthropic client. Lazy-imports the SDK."""
+    """Return the cached Anthropic client, built once across page threads."""
     global _client
-    if _client is not None:
+    with _client_lock:
+        if _client is None:
+            _client = anthropic_client.build_page_client()
         return _client
-    import anthropic  # type: ignore[import-not-found]
-
-    from pursue_index.config.credentials import anthropic_api_key
-
-    _client = anthropic.Anthropic(api_key=anthropic_api_key())
-    return _client
 
 
 def _cache_dir() -> Path:
@@ -157,25 +156,6 @@ def _image_to_b64(img: Image.Image) -> str:
     resized = _resize_for_vision(rgb)
     resized.save(buf, format="PNG")
     return base64.standard_b64encode(buf.getvalue()).decode("ascii")
-
-
-def _load_cached(sha: str) -> tuple[str, float] | None:
-    cache_path = _cache_dir() / f"{sha}.json"
-    if not cache_path.exists():
-        return None
-    try:
-        payload = json.loads(cache_path.read_text())
-    except (OSError, json.JSONDecodeError):
-        return None
-    return payload["text"], float(payload["confidence"])
-
-
-def _store_cached(sha: str, text: str, confidence: float) -> None:
-    cdir = _cache_dir()
-    cdir.mkdir(parents=True, exist_ok=True)
-    (cdir / f"{sha}.json").write_text(
-        json.dumps({"text": text, "confidence": confidence})
-    )
 
 
 def _build_request(image_b64: str) -> dict[str, Any]:
@@ -255,6 +235,25 @@ def _ocr_image_anthropic(
     return text, confidence, extract_usage(response.usage)
 
 
+def _cache_hit(sha: str) -> tuple[str, float, dict[str, int]] | None:
+    cached = llm_cache.load(_cache_dir(), sha)
+    if cached is None:
+        return None
+    log.info("ocr.llm.cache_hit", sha=sha[:12])
+    return *cached, dict(ZERO_USAGE)
+
+
+def _call_provider(img: Image.Image, sha: str) -> tuple[str, float, dict[str, int]]:
+    provider = settings.ocr_llm_provider
+    if provider == "anthropic":
+        return _ocr_image_anthropic(img, sha)
+    if provider == "openai":
+        raise NotImplementedError(
+            "OpenAI provider is a v2 stub; set PURSUE_OCR_LLM_PROVIDER=anthropic for now."
+        )
+    raise ValueError(f"Unknown LLM provider: {provider!r}")
+
+
 def ocr_image_with_usage(
     img: Image.Image,
 ) -> tuple[str, float, dict[str, int]]:
@@ -265,27 +264,23 @@ def ocr_image_with_usage(
     an all-zeros usage dict (no tokens spent), so a downstream tracker
     can sum without double-counting.
 
+    An identical image already in flight is waited for and then read from the
+    cache, so it is paid for once.
+
     Use this variant from cost-capped runs (``scripts/reocr_altered.py``).
     Use ``ocr_image`` if you only need the text + confidence.
     """
     sha = _cache_key(img)
-    cached = _load_cached(sha)
-    if cached is not None:
-        log.info("ocr.llm.cache_hit", sha=sha[:12])
-        return cached[0], cached[1], dict(ZERO_USAGE)
-
-    provider = settings.ocr_llm_provider
-    if provider == "anthropic":
-        text, confidence, usage = _ocr_image_anthropic(img, sha)
-    elif provider == "openai":
-        raise NotImplementedError(
-            "OpenAI provider is a v2 stub; set PURSUE_OCR_LLM_PROVIDER=anthropic for now."
-        )
-    else:
-        raise ValueError(f"Unknown LLM provider: {provider!r}")
-
-    _store_cached(sha, text, confidence)
-    return text, confidence, usage
+    hit = _cache_hit(sha)
+    if hit is not None:
+        return hit
+    with _page_locks.hold(sha):
+        hit = _cache_hit(sha)
+        if hit is not None:
+            return hit
+        text, confidence, usage = _call_provider(img, sha)
+        llm_cache.store(_cache_dir(), sha, text, confidence)
+        return text, confidence, usage
 
 
 def ocr_image(img: Image.Image) -> tuple[str, float]:

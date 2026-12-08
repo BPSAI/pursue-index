@@ -26,6 +26,7 @@ from pursue_index.embed.store import (
     load_existing_index,
     load_prior_index_rows,
     vectors_to_bytes,
+    without_current_vector,
     write_index,
 )
 from pursue_index.embed.voyage import EmbedResult
@@ -129,7 +130,7 @@ def _select_new_rows(
     if only_cards is not None:
         all_rows = [r for r in all_rows if r.card_id in only_cards]
     seen, prior_dim = load_existing_index(index_path)
-    new_rows = [r for r in all_rows if (r.card_id, r.page, r.text_sha) not in seen]
+    new_rows = without_current_vector(all_rows, seen)
     if limit is not None:
         new_rows = new_rows[:limit]
     return new_rows, all_rows, prior_dim

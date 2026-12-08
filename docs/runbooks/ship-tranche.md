@@ -127,6 +127,10 @@ $ARGUMENTS
     under the OCR data root next to each card's other sidecars.
 6. **OCR (the spend):** `pursue ocr run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt --engine llm-dots --concurrency 8 --force`.
    **Read the first log lines and confirm `engine=llm-dots` / `model=claude-sonnet-4-6` — kill immediately on `auto`/`tesseract`.**
+   `--concurrency` is how many cards are open; `--page-concurrency` (default 16, or
+   `PURSUE_PAGE_CONCURRENCY`) is how many pages are in flight across them. The first
+   response logs `anthropic.rate_limits.first`; lower the page limit if the run is
+   throttled constantly. `pursue clean run` takes the same option.
    Note `ocr.start_all` reports `pdf_cards=N` — N counts **PDF cards only**.
    `IMG` cards are not OCR'd here; they are covered by the vision path at embed.
    Each spending stage runs in its own memory scope; do not reuse the same process.
@@ -224,6 +228,9 @@ $ARGUMENTS
       This stages the clean-QC bundle to `web/public/data/clean-qc-bundle.json`
       for the release build.
 10. **Embed:** `pursue embed run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt` (voyage-3, re-embeds changed pages).
+    It also embeds any manifest card whose vectors were not built from its current
+    text, such as one an interrupted run left behind. Step 4's dry run lists those
+    under `embed only`. Run this step even when the work-list is empty.
 11. **GEO discovery refresh (LS1.4):** `python scripts/build_llms_txt.py` — regenerates
     the `## Cards` sections + provenance line of `web/public/llms.txt` and
     `llms-full.txt` from the promoted manifest. Must run BEFORE `make ship-ready`:
@@ -255,6 +262,10 @@ $ARGUMENTS
     regenerates automatically when a card's registry byte sha changed. The
     coverage gate test enforces this in CI; a red there means a payload
     would ship stale — never bypass it.
+    It also re-derives the prior-release claims under `data/provenance/` for the
+    new manifest and builds `web/public/data/card-provenance.json`, the panel on
+    every card page. NASA NTRS results from an earlier manifest are left out with
+    a notice; run `pursue provenance ntrs` (network) first to refresh them.
 13. **HUMAN GATE #2 — deploy.** Show the diff + build/test results. On "yes":
     commit on the tranche branch, create a PR to `main`, then merge the PR to deploy.
     (Native CF Workers Builds fire on merge; do NOT use `git push origin main`.)

@@ -24,19 +24,21 @@
 //      once, edge-cached".
 //
 // Input: web/src/data/manifest.json (the build-time manifest snapshot
-// that lib/release.ts also reads).
+// that lib/release.ts also reads), and card-provenance.json for each card's
+// prior-release claim (build_card_provenance.mjs runs first).
 // Output: web/public/data/cards-summary.json (the runtime fetch).
 //
 // Idempotent. Re-running with the same manifest produces byte-stable
 // output (minified, no trailing newline) so the prebuild hook doesn't
 // produce spurious dirty diffs.
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const MANIFEST = resolve(here, "../src/data/manifest.json");
+const PROVENANCE = resolve(here, "../public/data/card-provenance.json");
 const OUT = resolve(here, "../public/data/cards-summary.json");
 
 // Explicit allowlist of fields CardExplorer uses.
@@ -67,6 +69,16 @@ const FIELDS = [
   "original_classification",
 ];
 
+const provenance = existsSync(PROVENANCE)
+  ? JSON.parse(readFileSync(PROVENANCE, "utf8")).cards
+  : {};
+
+/** The claim tier, else the claim state, else null when the card has no entry. */
+function priorReleaseClaim(cardId) {
+  const entry = provenance[cardId];
+  return entry?.claim?.tier ?? entry?.claim_status ?? null;
+}
+
 function slimCard(card) {
   const out = {};
   for (const k of FIELDS) {
@@ -78,6 +90,7 @@ function slimCard(card) {
     // and `false` round-trip unchanged.
     out[k] = card[k] ?? null;
   }
+  out.prior_release_claim = priorReleaseClaim(card.card_id);
   return out;
 }
 

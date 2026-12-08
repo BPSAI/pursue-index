@@ -1,7 +1,8 @@
-"""Tests for OCR pipeline concurrency selection.
+"""Tests for OCR pipeline card-concurrency selection.
 
-``_concurrency_for`` answers "how many pages may be in flight" per engine, and
-the answer differs by what the engine is bound on:
+``_concurrency_for`` answers "how many cards may be open" per engine (the page
+limit is covered by ``test_ocr_page_concurrency.py``), and the answer differs by
+what the engine is bound on:
 
 - LLM-backed engines (``llm``, ``llm-dots``, ``auto``) parallelize against the
   API and default to the operated value, with ``PURSUE_OCR_LLM_CONCURRENCY``
@@ -47,7 +48,7 @@ def _capture_semaphore_size(monkeypatch: pytest.MonkeyPatch) -> list[int]:
         captured.append(value)
         return real_semaphore(value)
 
-    monkeypatch.setattr(ocr_pipeline.asyncio, "Semaphore", _capture)
+    monkeypatch.setattr(asyncio, "Semaphore", _capture)
     return captured
 
 
@@ -135,7 +136,9 @@ def test_cli_passes_concurrency_through_to_the_pipeline(
 
     captured: dict[str, object] = {}
 
-    async def _fake_ocr_all(manifest, engine=None, force=False, concurrency=None):
+    async def _fake_ocr_all(
+        manifest, engine=None, force=False, concurrency=None, page_concurrency=None
+    ):
         captured["engine"] = engine
         captured["force"] = force
         captured["concurrency"] = concurrency

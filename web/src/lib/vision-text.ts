@@ -1,36 +1,22 @@
 /**
- * Telling our vision pass's descriptions apart from OCR text on the card page.
- *
- * pages.json carries both in the same `text` field. An image-only page inside a
- * document keeps its OCR row's `engine` and `confidence`, so the marker that
- * opens every description is the only reliable signal.
+ * What the card page calls its text: OCR, our vision pass's description, or
+ * both. `card-lead-text.ts` tells the two apart.
  */
 
-/** Mirrors `OBSERVATIONS_HEADER` in src/pursue_index/page_text.py. */
-export const VISION_TEXT_MARKER = "[[IMAGE-OBSERVATIONS via pursue vision pass";
+import type { LeadTexts } from "./card-lead-text.ts";
 
-export const VISION_LABEL = "Machine-written description";
+export type CardTextKind = "ocr" | "image" | "mixed";
 
-export const VISION_NOTE =
-  "Written by an AI model from the image or video frames. It is not OCR and has not yet been reviewed by a person.";
-
-export function isVisionText(text: string): boolean {
-  return text.startsWith(VISION_TEXT_MARKER);
-}
-
-export type CardTextKind = "ocr" | "vision" | "mixed";
-
-/** What a card's page texts are, ignoring blank pages; "ocr" when there are none. */
-export function cardTextKind(texts: string[]): CardTextKind {
-  const flags = texts.filter((t) => t.trim()).map(isVisionText);
-  if (!flags.includes(true)) return "ocr";
-  return flags.includes(false) ? "mixed" : "vision";
+/** What a card's texts are, ignoring blank pages; "ocr" when there are none. */
+export function cardTextKind(lead?: LeadTexts): CardTextKind {
+  if (!lead?.description) return "ocr";
+  return lead.sourceText ? "mixed" : "image";
 }
 
 export const CARD_TEXT_HEADING: Record<CardTextKind, string> = {
   ocr: "OCR TRANSCRIPT",
-  vision: "MACHINE-WRITTEN DESCRIPTION",
-  mixed: "OCR TRANSCRIPT AND MACHINE-WRITTEN DESCRIPTIONS",
+  image: "IMAGE OBSERVATIONS",
+  mixed: "OCR TRANSCRIPT AND IMAGE OBSERVATIONS",
 };
 
 /** What one description covers: a clip, an image, or a page of a document. */

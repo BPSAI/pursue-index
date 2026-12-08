@@ -7,6 +7,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describeQcCoverage, type QcCoverage, type QcCoverageCard } from "./qc-coverage.ts";
 
 function card(card_id: string, asset_types: string[], status: string, vision?: number[]): QcCoverageCard {
@@ -54,23 +55,24 @@ test("describeQcCoverage: states every denominator from the payload", () => {
   ]);
   assert.deepEqual(describeQcCoverage(doc), [
     "Of 8 cards, 3 (all PDF documents with OCR text) are QC-judged page by page.",
-    "1 image description and 2 audio transcripts are not yet independently verified.",
+    "1 image description was reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings.",
+    "2 audio transcripts are not yet independently verified.",
     "2 videos carry no text.",
-    "Within the judged documents, 3 image-only pages across 2 cards carry our vision description instead of OCR; those descriptions are not yet independently verified.",
+    "Within the judged documents, 3 image-only pages across 2 cards carry our vision description instead of OCR; those descriptions were reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings.",
   ]);
 });
 
-test("describeQcCoverage: a described video is not called an image description", () => {
-  const doc = payload([
-    card("i1", ["IMG"], "unverified_vision"),
-    card("v1", ["VID"], "unverified_vision"),
-    card("v2", ["VID"], "unverified_vision"),
-    card("a1", ["AUD"], "unverified_transcript"),
+test("describeQcCoverage: a described video is not counted with the reviewed images", () => {
+  const image = card("i1", ["IMG"], "unverified_vision");
+  const videos = [card("v1", ["VID"], "unverified_vision"), card("v2", ["VID"], "unverified_vision")];
+  assert.deepEqual(describeQcCoverage(payload([image, ...videos, card("a1", ["AUD"], "unverified_transcript")])).slice(1), [
+    "1 image description was reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings.",
+    "2 video descriptions are machine-written, not yet reviewed.",
+    "1 audio transcript is not yet independently verified.",
   ]);
-  assert.equal(
-    describeQcCoverage(doc)[1],
-    "1 image description, 2 video descriptions and 1 audio transcript are not yet independently verified.",
-  );
+  assert.deepEqual(describeQcCoverage(payload(videos.slice(1))).slice(1), [
+    "1 video description is machine-written, not yet reviewed.",
+  ]);
 });
 
 test("describeQcCoverage: does not call the judged set 'all PDF documents' when a PDF is unjudged", () => {
@@ -154,4 +156,18 @@ test("describeQcCoverage: stale cards are called out, not counted as judged", ()
   const lines = describeQcCoverage(doc);
   assert.match(lines[0], /^Of 3 cards, 1 is QC-judged/);
   assert.ok(lines.some((l) => /2 cards? .*(changed|stale)/i.test(l)), lines.join("\n"));
+});
+
+test("the published coverage text denies verification only for audio transcripts", () => {
+  const doc = JSON.parse(
+    readFileSync(new URL("../../public/data/qc-coverage.json", import.meta.url), "utf8"),
+  ) as QcCoverage;
+  const lines = describeQcCoverage(doc);
+  const about = lines.filter((l) => /image description|image-only page/.test(l));
+  assert.equal(about.length, 2, lines.join("\n"));
+  for (const line of about) {
+    assert.match(line, /reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings\.$/);
+    assert.doesNotMatch(line, /\bnot\b[^.;]*\b(verified|reviewed)\b|\bun(verified|reviewed)\b/i);
+  }
+  assert.ok(lines.some((l) => /^\d+ audio transcripts? (is|are) not yet independently verified\.$/.test(l)));
 });

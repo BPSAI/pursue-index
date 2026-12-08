@@ -141,13 +141,20 @@ const ocrPageCountLabel = formatPageCount(RELEASE.ocrPageCount);
         <span class="font-mono text-[color:var(--color-signal-green)]">For what OCR can't read.</span>
         Some pages are pure imagery — a photograph, a sketch, a blank folder
         cover — with no machine-readable text. For those, our own
-        vision pass (Claude Opus) supplies a literal description as the page's
-        searchable text: machine-written, not yet reviewed by a person,
-        provenance-labeled per chunk, and only ever where base OCR is empty.
+        vision pass (Claude Opus) supplies a faithful, literal description as
+        the page's searchable text — provenance-labeled per chunk, and only
+        ever where base OCR is empty. Reviewed by the Operator, except that the
+        reticle positions could not be confirmed and are the vision model's own
+        readings. A video that the same pass has described is labelled
+        machine-written, not yet reviewed.
         <a
           href={`${base}/methodology#image-observations`}
           class="ml-1 text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]"
         >How →</a>
+        <a
+          href={`${base}/methodology#vision-review-record`}
+          class="ml-1 text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]"
+        >Review record →</a>
       </p>
     </section>
 

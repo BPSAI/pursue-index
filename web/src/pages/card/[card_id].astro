@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import CardOcrIsland from "../../components/CardOcrIsland.tsx";
 import AgencyStamp from "../../components/AgencyStamp.astro";
 import CardRemovedPage from "../../components/CardRemovedPage.astro";
+import CardProvenancePanel from "../../components/CardProvenancePanel.astro";
 import { getCollection } from "astro:content";
 import { cards } from "../../data/manifest-loader";
 import removedCardsJson from "../../../public/data/removed-cards.json";
@@ -19,7 +20,8 @@ import {
 } from "../../lib/byte-display.ts";
 import { loadVerdictBundle } from "../../lib/verdict-bundle.ts";
 import { pairingDisplay } from "../../lib/pairing-display.ts";
-import { CARD_TEXT_HEADING, cardTextKind, VISION_NOTE } from "../../lib/vision-text.ts";
+import { CARD_TEXT_HEADING, cardTextKind } from "../../lib/vision-text.ts";
+import { provenanceEntry } from "../../lib/card-provenance.ts";
 // Native ES imports for build-time data (matches diff.astro + the
 // timeline.astro fix on 2026-05-15; the readFileSync pattern was
 // unreliable on the Cloudflare Pages build context).
@@ -30,6 +32,8 @@ import displayDatesJson from "../../../../data/display_dates.json";
 // byte_sha256 in the asset-bytes-registry. Drives the "bytes changed
 // upstream" banner below.
 import byteHistoryJson from "../../data/byte-history.json";
+// One entry per manifest card (scripts/build_card_provenance.mjs).
+import cardProvenanceJson from "../../../public/data/card-provenance.json";
 // A/V playback: allow-list of card_ids whose media bytes live in our own
 // R2 bucket (pursue-pdfs) under the `<card_id>.mp4` current-pointer key,
 // served same-origin + Range-enabled at /video/<card_id>.mp4 (see
@@ -50,51 +54,34 @@ import videoPostersJson from "../../../public/data/video-posters/index.json";
 // coordinated rewrite.
 const verdictBundleData = loadVerdictBundle();
 
-// Page-1 OCR text snippet for the DigitalDocument JSON-LD body. Read
+// Lead OCR text and image description for the DigitalDocument JSON-LD. Read
 // once at module-evaluation time from pages.json via fs (not ES
 // import — pages.json is ~7MB and would bloat every card page's
 // build artifact otherwise). The lookup is built once per build and
 // shared across all card pages emitted by getStaticPaths.
 import { existsSync, readFileSync } from "node:fs";
 import { readAssetJsonSync } from "../../lib/chunked-asset.js";
+import { leadTextsByCard, type LeadTexts, type PageRow } from "../../lib/card-lead-text.ts";
+import { reticleNote } from "../../lib/reticle-exception.ts";
+import visionReviewRecord from "../../../../data/vision-review-record.json";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-interface OcrPage {
-  card_id: string;
-  page: number;
-  text: string;
-}
-
-interface CardTexts {
-  /** The lowest page's text (page 1 if present). */
-  first: string;
-  all: string[];
-}
-
-function loadTextsByCard(): Record<string, CardTexts> {
+function loadLeadTexts(): Record<string, LeadTexts> {
   const here = dirname(fileURLToPath(import.meta.url));
   // web/src/pages/card/[card_id].astro → web/public/data/pages.json
   const path = resolve(here, "../../../public/data/pages.json");
   // Chunk-aware read: pages.json ships as parts + a manifest once it is
   // over the per-asset size limit.
-  let rows: OcrPage[] | null;
+  let rows: PageRow[] | null;
   try {
-    rows = readAssetJsonSync(path, { existsSync, readFileSync }) as OcrPage[] | null;
+    rows = readAssetJsonSync(path, { existsSync, readFileSync }) as PageRow[] | null;
   } catch {
     return {};
   }
-  if (!rows) return {};
-  const byCard: Record<string, CardTexts> = {};
-  for (const row of rows) {
-    if (!row || typeof row.text !== "string") continue;
-    const existing = (byCard[row.card_id] ??= { first: row.text, all: [] });
-    if (row.page === 1) existing.first = row.text;
-    existing.all.push(row.text);
-  }
-  return byCard;
+  return rows ? leadTextsByCard(rows) : {};
 }
-const textsByCard = loadTextsByCard();
+const leadTexts = loadLeadTexts();
 
 // Alt-titles for cards that share asset_url with other rows upstream
 // (the 9-card cohort from duplicate-card-ids-discovery). When
@@ -353,13 +340,15 @@ const banner = (() => {
 
 const pageTitle = `${card.title.slice(0, 60)}${card.title.length > 60 ? "…" : ""} — PURSUE://INDEX`;
 
-// Page-specific JSON-LD: DigitalDocument (with first-page OCR slice)
+// Page-specific JSON-LD: DigitalDocument (with lead OCR slice and, on the
+// page image, any machine-written description)
 // + BreadcrumbList. Site-wide Org / WebSite / Dataset come from Base.
-const firstPageText = textsByCard[card.card_id]?.first ?? "";
+const lead = leadTexts[card.card_id];
 // Whether the text below is OCR, our vision pass's description, or both.
-const textKind = cardTextKind(textsByCard[card.card_id]?.all ?? []);
+const textKind = cardTextKind(lead);
+const reticleExceptionNote = reticleNote(visionReviewRecord, card.card_id, !!lead?.description);
 const cardJsonLd = [
-  digitalDocumentJsonLd(card, firstPageText),
+  digitalDocumentJsonLd(card, lead?.sourceText ?? "", lead?.description, reticleExceptionNote),
   breadcrumbJsonLd([
     { name: "Index", url: "/" },
     { name: "Card", url: `/card/${card.card_id}` },
@@ -749,6 +738,12 @@ const cardJsonLd = [
           )}
         </section>
 
+        <CardProvenancePanel
+          cardId={card.card_id}
+          entry={provenanceEntry(cardProvenanceJson, card.card_id)}
+          base={base}
+        />
+
         {pairings.length > 0 && (
           <section class="border border-[color:var(--color-border)] bg-[color:var(--color-bg-elevated)] p-4">
             <h2 class="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-text-faint)] mb-3">
@@ -806,19 +801,15 @@ const cardJsonLd = [
 
         <section class="border border-[color:var(--color-border)] bg-[color:var(--color-bg-elevated)] p-4">
           <h2 class="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-text-faint)] mb-3">
-            {textKind === "vision" ? "DESCRIPTION" : "OCR TEXT"}
+            {textKind === "image" ? "IMAGE OBSERVATIONS" : "OCR TEXT"}
           </h2>
-          {textKind !== "ocr" && (
-            <p class="font-mono text-xs leading-relaxed text-[color:var(--color-text-dim)] mb-2">
-              {textKind === "vision"
-                ? "This card has no readable text of its own, so a machine-written description renders below."
-                : "Pages with no readable text carry a machine-written description, labelled as one."}{" "}
-              {VISION_NOTE}{" "}
-              <a href="/methodology#image-observations" class="text-[color:var(--color-signal-cyan)] hover:text-[color:var(--color-text-bright)]">Methodology →</a>
-            </p>
-          )}
           <p class="font-mono text-xs leading-relaxed text-[color:var(--color-text-dim)]">
-            {textKind !== "vision" && "Per-page OCR transcript renders below. "}Use
+            {textKind === "image"
+              ? "An AI vision model's description of the image renders below."
+              : "Per-page OCR transcript renders below."}{" "}
+            {textKind === "mixed" &&
+              "Pages with no readable text carry an AI vision model's description, labelled as image observations."}{" "}
+            Use
             <code class="text-[color:var(--color-signal-cyan)]">#page-N</code>
             anchors to deep-link into a specific page.
           </p>
@@ -826,11 +817,17 @@ const cardJsonLd = [
       </aside>
     </div>
 
-    {/* OCR transcript or vision description — full width, collapsible per page */}
+    {/* OCR transcript or a vision description — full width, collapsible per page */}
     <section class="space-y-3 pt-2" id="ocr">
       <h2 class="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-text-faint)] flex items-center gap-2">
         <span class="text-[color:var(--color-signal-green)]">▸</span> {CARD_TEXT_HEADING[textKind]}
       </h2>
+      {reticleExceptionNote && (
+        <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
+          {reticleExceptionNote}{" "}
+          <a href={`${base}/methodology#vision-review-record`} class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">Review record →</a>
+        </p>
+      )}
       <CardOcrIsland
         client:load
         cardId={card.card_id}

@@ -6,7 +6,7 @@ only load when the command actually runs.
 
 The external alex-zhang42 VLM augment corpus this command once consumed via
 ``--augment-from`` was retired 2026-07-11; image-only pages now draw our own
-operator-reviewed vision-pass text from the image-observations sidecars (see
+vision-pass text from the image-observations sidecars (see
 ``embed.image_observations``).
 """
 
@@ -71,7 +71,8 @@ _OPT_WORKLIST = typer.Option(
     "--worklist",
     exists=True,
     dir_okay=False,
-    help="Scope the run to the card_ids in this file (one per line). Omit to "
+    help="Scope the run to the card_ids in this file (one per line), plus any "
+    "manifest card whose vectors were not built from its current text. Omit to "
     "embed the whole OCR dir (the escape hatch). Written by `ingest run --from-diff`.",
 )
 _OPT_COST_CAP = typer.Option(1.0, "--cost-cap-usd", help="Abort if est cost > cap")
@@ -83,8 +84,10 @@ _OPT_IMAGE_OBS_INDEX = typer.Option(
     exists=False, dir_okay=False,
     help="Path to image-observations index JSON. Genuinely image-only pages "
     "(zero base OCR) whose card_id is listed there receive our own "
-    "operator-reviewed vision-pass description as their embedded text, instead "
-    "of being dropped. Pass a non-existent path to disable.",
+    "vision-pass description as their embedded text, instead of being dropped. "
+    "The descriptions are reviewed by the Operator, except that the reticle "
+    "positions could not be confirmed and are the vision model's own readings. "
+    "Pass a non-existent path to disable.",
 )
 
 
@@ -120,16 +123,37 @@ def _print_summary(summary: Any) -> None:
     )
 
 
-def _resolve_only_cards(manifest: Path, worklist: Path | None) -> set[str] | None:
-    """``worklist_card_ids``, validated against ``manifest``'s tranche when a
-    worklist is given; exits 1 (naming both shas) on a stale/unlabeled one."""
+def pending_cards(
+    manifest: Path,
+    model: str | None = None,
+    image_observations_index: Path = _OPT_IMAGE_OBS_INDEX.default,
+) -> list[str]:
+    """Manifest cards whose vectors were not built from their current text."""
+    from pursue_index.embed.pending import cards_to_embed
+
+    return cards_to_embed(
+        manifest, settings.data_root, model or settings.embed_model, image_observations_index
+    )
+
+
+def _resolve_only_cards(
+    manifest: Path, worklist: Path | None, model: str | None, image_observations_index: Path
+) -> set[str] | None:
+    """The worklist's cards plus ``pending_cards``; ``None`` without a worklist.
+
+    The worklist names OCR work. A card whose OCR finished but whose embed did
+    not is no longer on it, so embed adds those itself. The worklist is validated
+    against ``manifest``'s tranche; exits 1 (naming both shas) on a
+    stale/unlabeled one.
+    """
     if worklist is None:
         return None
     promoted_sha = load_manifest(manifest).csv_sha256
     try:
-        return worklist_card_ids(worklist, promoted_sha=promoted_sha)
+        listed = worklist_card_ids(worklist, promoted_sha=promoted_sha) or set()
     except WorklistTrancheError as exc:
         exit_on_tranche_error(exc)
+    return listed.union(pending_cards(manifest, model, image_observations_index))
 
 
 @embed_app.command("run")
@@ -148,13 +172,13 @@ def embed_run_cmd(
 
     ``--manifest`` is accepted for pipeline compatibility and, when
     ``--worklist`` is also given, read for its ``csv_sha256`` to validate the
-    worklist's tranche header — otherwise it is not read: the retired
-    alex-zhang42 augment join was the only other consumer of it.
+    worklist's tranche header and for the cards to check — otherwise it is not
+    read: the retired alex-zhang42 augment join was the only other consumer.
     """
     from pursue_index.embed import pipeline as embed_pipeline  # lazy
 
     settings.ensure_dirs()
-    only_cards = _resolve_only_cards(manifest, worklist)
+    only_cards = _resolve_only_cards(manifest, worklist, model, image_observations_index)
     embedder = _make_embedder(
         provider or settings.embed_provider, model or settings.embed_model
     )

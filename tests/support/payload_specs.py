@@ -29,6 +29,13 @@ from pursue_index.config import settings
 from pursue_index.scrape.types import Manifest
 from pursue_index.vision.eligibility import VIDEO_KEYFRAME, select_eligible
 from tests.support.payload_coverage import Key, PayloadSpec
+from tests.support.payload_specs_provenance import (
+    CARD_PROVENANCE,
+    CLAIM_ARTIFACTS,
+    ERA_BUCKETS,
+    eligible_card_claims,
+    shipped_card_claims,
+)
 from tests.support.payload_specs_qc import (
     CLEAN_QC_BUNDLE,
     IMAGE_OBSERVATIONS,
@@ -239,6 +246,21 @@ SPECS: tuple[PayloadSpec, ...] = (
             "status and vision_text_pages build_coverage derives from the "
             "clean-QC bundle, pages.json and the image-observations index; "
             "plus the counts and provenance a fresh build would state"
+        ),
+    ),
+    # Card provenance: key-set EQUALITY. A card left out fails the site build;
+    # a claim the artifacts no longer hold, or one dropped, misstates the record.
+    PayloadSpec(
+        payload=CARD_PROVENANCE,
+        sources=(MANIFEST, *CLAIM_ARTIFACTS, ERA_BUCKETS),
+        eligible=eligible_card_claims,
+        shipped=shipped_card_claims,
+        require_no_missing=True,
+        require_no_extra=True,
+        key_label="(card_id, claim tier or state)",
+        rationale=(
+            "every DISTINCT card_id in the manifest, with the strongest claim "
+            "tier data/provenance/ holds for it, or an explicit no-claim state"
         ),
     ),
 )

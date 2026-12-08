@@ -28,8 +28,8 @@ function heading(cardId) {
 }
 
 const EXPECTED = {
-  description: ["MACHINE-WRITTEN DESCRIPTION", (v) => v.every(Boolean)],
-  mixed: ["OCR TRANSCRIPT AND MACHINE-WRITTEN DESCRIPTIONS", (v) => v.some(Boolean) && !v.every(Boolean)],
+  image: ["IMAGE OBSERVATIONS", (v) => v.every(Boolean)],
+  mixed: ["OCR TRANSCRIPT AND IMAGE OBSERVATIONS",(v) => v.some(Boolean) && !v.every(Boolean)],
   ocr: ["OCR TRANSCRIPT", (v) => !v.some(Boolean)],
 };
 
