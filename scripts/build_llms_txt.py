@@ -54,6 +54,7 @@ from pursue_index.geo.llms import (
     replace_section,
     resolve_excerpt,
     should_include_excerpt,
+    sync_altered_line,
 )
 from pursue_index.page_rows import read_latest_pages
 
@@ -61,6 +62,8 @@ DEFAULT_MANIFEST = _REPO_ROOT / "data" / "manifests" / "latest.json"
 LLMS_TXT = _REPO_ROOT / "web" / "public" / "llms.txt"
 LLMS_FULL_TXT = _REPO_ROOT / "web" / "public" / "llms-full.txt"
 FINDS_DIR = _REPO_ROOT / "web" / "src" / "content" / "finds"
+BYTE_HISTORY = _REPO_ROOT / "web" / "src" / "data" / "byte-history.json"
+VERDICT_BUNDLE = _REPO_ROOT / "web" / "src" / "data" / "verdict-bundle.json"
 
 EXCERPT_PAGE = "1"
 
@@ -136,6 +139,12 @@ def render_documents(manifest: dict, *, ocr_dir: Path) -> dict[Path, str]:
     full_body = f"{build_cards_intro(card_count=len(cards))}\n\n{detail_body}"
 
     index_doc = sync_finds_section(index_doc, FINDS_DIR, index=True)
+    if BYTE_HISTORY.exists() and VERDICT_BUNDLE.exists():
+        index_doc = sync_altered_line(
+            index_doc,
+            json.loads(BYTE_HISTORY.read_text(encoding="utf-8")),
+            json.loads(VERDICT_BUNDLE.read_text(encoding="utf-8"))["verdicts"],
+        )
     full_doc = sync_finds_section(full_doc, FINDS_DIR)
 
     out: dict[Path, str] = {}
