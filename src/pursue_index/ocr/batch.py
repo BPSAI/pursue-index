@@ -8,14 +8,12 @@ from pathlib import Path
 
 from pursue_index import get_logger
 from pursue_index.config.credentials import require_anthropic_api_key
+from pursue_index.ocr.budget import PAID_ENGINES, OcrBudget
 from pursue_index.ocr.card_meta import failure_reason
 from pursue_index.page_pool import PagePool
 from pursue_index.scrape.types import CardMetadata
 
 log = get_logger(__name__)
-
-# ``auto`` calls the API for any page its primary engine is unsure of.
-_API_ENGINES = ("llm", "llm-dots", "auto")
 
 
 class OcrBatchError(RuntimeError):
@@ -33,7 +31,7 @@ class OcrBatchError(RuntimeError):
 
 def require_credentials(engine: str) -> None:
     """Raise ``MissingAPIKeyError`` if ``engine`` calls the API and no key is set."""
-    if engine in _API_ENGINES:
+    if engine in PAID_ENGINES:
         require_anthropic_api_key()
 
 
@@ -53,6 +51,7 @@ async def run_cards(
     out_dir_for: Callable[[CardMetadata], Path],
     concurrency: int,
     pool: PagePool | None,
+    budget: OcrBudget | None = None,
 ) -> dict[str, str]:
     """Run every card in a thread, ``concurrency`` at a time, then close ``pool``.
 
@@ -73,7 +72,10 @@ async def run_cards(
     except (asyncio.CancelledError, KeyboardInterrupt):
         # Cancelling a card does not end its thread, which would go on
         # submitting pages. Pages in flight still finish, and the API-backed
-        # ones are cached, so the next run does not pay for them again.
+        # ones are cached, so the next run does not pay for them again. A page
+        # still waiting for room under the cost cap is not sent.
+        if budget is not None:
+            budget.stop()
         if pool is not None:
             pool.stop()
             log.warning("ocr.interrupted")

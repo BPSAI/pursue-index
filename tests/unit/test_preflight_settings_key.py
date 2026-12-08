@@ -31,7 +31,7 @@ def test_from_diff_spend_accepts_settings_only_key(tmp_path, monkeypatch) -> Non
     res = base.runner.invoke(
         base.ingest_app,
         [*base._common_args(diff_dir, manifest, snapshot), "--from-diff",
-         "--engine", "llm-dots", "--concurrency", "8",
+         "--engine", "llm-dots", "--concurrency", "8", "--ocr-budget-usd", "5",
          "--worklist", str(tmp_path / "w.txt")],
     )
     assert res.exit_code == 0, res.output

@@ -7,12 +7,16 @@ rather than fail a page, and both should show how close a run is to its limits.
 from __future__ import annotations
 
 import threading
+from collections.abc import Callable
 from typing import Any
 
 from pursue_index import get_logger
 from pursue_index.anthropic_retry import call_with_retries
 
 log = get_logger(__name__)
+
+# Given a function that sends one request, sends it and returns the response.
+Attempt = Callable[[Callable[[], Any]], Any]
 
 # The response arrives only once the whole page is written, so this has to cover
 # the longest one. An OCR page takes about 14 s; one that fills its 8,192 output
@@ -55,14 +59,18 @@ class RateLimitLogger:
 class _Messages:
     """``messages`` of the page client: ``create`` under the page retry policy."""
 
-    def __init__(self, sdk_client: Any) -> None:
+    def __init__(self, sdk_client: Any, attempt: Attempt) -> None:
         self._sdk_client = sdk_client
+        self._attempt = attempt
 
     def create(self, **request: Any) -> Any:
         import anthropic
 
+        def send() -> Any:
+            return self._sdk_client.messages.create(**request)
+
         return call_with_retries(
-            lambda: self._sdk_client.messages.create(**request),
+            lambda: self._attempt(send),
             retryable=(anthropic.APIStatusError, anthropic.APIConnectionError),
         )
 
@@ -70,8 +78,14 @@ class _Messages:
 class PageClient:
     """The part of the SDK client the page stages use."""
 
-    def __init__(self, sdk_client: Any) -> None:
-        self.messages = _Messages(sdk_client)
+    def __init__(self, sdk_client: Any, attempt: Attempt = lambda send: send()) -> None:
+        self._sdk_client = sdk_client
+        self.messages = _Messages(sdk_client, attempt)
+
+    def through(self, attempt: Attempt) -> PageClient:
+        """The same client with every request, retries included, sent by
+        ``attempt``. An exception of its own is not retried."""
+        return PageClient(self._sdk_client, attempt)
 
 
 def build_page_client() -> PageClient:

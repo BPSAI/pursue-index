@@ -122,6 +122,16 @@ and lets the ones in flight finish. An interrupted OCR card's `pages.jsonl` is
 left untouched, with its previous rows; its finished page results are kept in the
 OCR cache, so a re-run does not pay for them again.
 
+Both stages stop at a hard cost cap, `--budget-usd`; `pursue ocr run` refuses a
+paid engine without one (`pursue ingest run --from-diff` takes it as
+`--ocr-budget-usd`). Each request in flight reserves the most it could cost, and
+another starts only while spend plus reservations is within the cap, so near the
+cap requests go one at a time and a run passes it by at most one. OCR counts a
+failed request, including one that is then retried, at that worst case; a
+throttled one costs nothing. At the cap the OCR requests in flight finish and are
+cached, cards that need more are marked failed and keep their previous rows, and
+the command exits 2.
+
 A card is done when every page's vector was built from the page's current text.
 The embed index keeps the hash of the text behind each vector, and
 `pursue ingest run --from-diff` and `pursue embed run --worklist` embed any
@@ -152,7 +162,7 @@ The CSV URL is stable; DOW updates the file in place when new tranches drop.
 ```bash
 pursue scrape run                          # writes data/manifests/latest.json + archives raw CSV
 pursue download run --manifest data/manifests/latest.json
-pursue ocr run --manifest data/manifests/latest.json --engine llm-dots
+pursue ocr run --manifest data/manifests/latest.json --engine llm-dots --budget-usd "$OCR_BUDGET_USD"
 pursue embed run --manifest data/manifests/latest.json
 ```
 

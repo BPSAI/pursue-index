@@ -221,13 +221,17 @@ def approve_cmd(
                            estimate.ingest_estimate_text(diff, work))
 
 
-def _report_or_drive(summary, diff_payload, from_diff: bool, **drive_kwargs) -> None:
+def _report_or_drive(tranche: str, diff_dir: Path, snapshots_dir: Path,
+                     date_resolutions: Path | None, from_diff: bool, **drive_kwargs) -> None:
     """Print the estimate and next steps, or (``--from-diff``) drive the scoped stages."""
+    diff_payload, summary = _load_diff_and_summarize(tranche, diff_dir, snapshots_dir,
+                                                     date_resolutions)
     if not from_diff:  # --from-diff prices the exact scoped list it is about to run
         _echo_estimate(diff_payload, summary)
         typer.echo("\n" + render_next_steps(summary))
         return
-    execute_from_diff(summary, diff=diff_payload, ocr_dir=settings.ocr_dir, **drive_kwargs)
+    execute_from_diff(summary, diff=diff_payload, tranche=tranche, ocr_dir=settings.ocr_dir,
+                      **drive_kwargs)
 
 
 @ingest_app.command("run")
@@ -244,6 +248,7 @@ def run_cmd(
     dry_run: bool = opt._OPT_DRY_RUN,
     worklist: Path = opt._OPT_WORKLIST_OUT,
     cost_cap_usd: float = opt._OPT_FROM_DIFF_COST_CAP,
+    ocr_budget_usd: float = opt._OPT_FROM_DIFF_OCR_BUDGET,
     engine: str = opt._OPT_RUN_ENGINE,
     force: bool = opt._OPT_RUN_FORCE,
     concurrency: int = opt._OPT_RUN_CONCURRENCY,
@@ -273,13 +278,11 @@ def run_cmd(
     gate_resolve_and_promote(tranche, log, snapshots_dir, diff_dir, manifest, dry_run,
                              allow_behind, behind_why, date_resolutions,
                              promote.behind_option(reason, behind_reason))
-    diff_payload, summary = _load_diff_and_summarize(tranche, diff_dir, snapshots_dir,
-                                                     date_resolutions)
-    _report_or_drive(
-        summary, diff_payload, from_diff, tranche=tranche, manifest=manifest, worklist=worklist,
-        dry_run=dry_run, aliases_path=aliases, registry_path=asset_registry, engine=engine,
-        force=force, concurrency=concurrency, cost_cap_usd=cost_cap_usd,
-    )
+    _report_or_drive(tranche, diff_dir, snapshots_dir, date_resolutions, from_diff,
+                     manifest=manifest, worklist=worklist, dry_run=dry_run,
+                     aliases_path=aliases, registry_path=asset_registry, engine=engine, force=force,
+                     concurrency=concurrency, cost_cap_usd=cost_cap_usd,
+                     ocr_budget_usd=ocr_budget_usd)
 
 
 def main() -> None:

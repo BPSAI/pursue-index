@@ -125,7 +125,11 @@ $ARGUMENTS
     transcription pass is operator-attended (see the private ops runbook); use
     `--live-smoke <card_id>` to smoke-test a single card. Transcript sidecars land
     under the OCR data root next to each card's other sidecars.
-6. **OCR (the spend):** `pursue ocr run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt --engine llm-dots --concurrency 8 --force`.
+6. **OCR (the spend):** `pursue ocr run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt --engine llm-dots --concurrency 8 --force --budget-usd "$OCR_BUDGET_USD"`.
+   `--budget-usd` is this stage's hard cost cap, and a paid engine is refused without
+   it. At the cap no more requests are sent, unfinished cards are marked failed and keep
+   their previous rows, and the command prints `BUDGET EXCEEDED` and exits 2. Re-run the
+   same command to resume: finished pages come from the cache and cost nothing.
    **Read the first log lines and confirm `engine=llm-dots` / `model=claude-sonnet-4-6` — kill immediately on `auto`/`tesseract`.**
    `--concurrency` is how many cards are open; `--page-concurrency` (default 16, or
    `PURSUE_PAGE_CONCURRENCY`) is how many pages are in flight across them. The first

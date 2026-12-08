@@ -31,6 +31,7 @@ from pursue_index.ocr._llm_parsing import (
     extract_usage,
     parse_response,
 )
+from pursue_index.ocr.budget import OcrBudget
 
 log = get_logger(__name__)
 
@@ -211,7 +212,7 @@ def _log_usage(usage: Any) -> None:
 
 
 def _ocr_image_anthropic(
-    img: Image.Image, sha: str
+    img: Image.Image, sha: str, budget: OcrBudget | None
 ) -> tuple[str, float, dict[str, int]]:
     """Call Anthropic vision for a single page image.
 
@@ -220,6 +221,8 @@ def _ocr_image_anthropic(
     a stable shape regardless of which SDK fields were populated.
     """
     client = _get_anthropic_client()
+    if budget is not None:
+        client = client.through(budget.charge)
     request = _build_request(_image_to_b64(img))
     log.info("ocr.llm.call", provider="anthropic", model=settings.ocr_llm_model, sha=sha[:12])
     try:
@@ -243,10 +246,12 @@ def _cache_hit(sha: str) -> tuple[str, float, dict[str, int]] | None:
     return *cached, dict(ZERO_USAGE)
 
 
-def _call_provider(img: Image.Image, sha: str) -> tuple[str, float, dict[str, int]]:
+def _call_provider(
+    img: Image.Image, sha: str, budget: OcrBudget | None
+) -> tuple[str, float, dict[str, int]]:
     provider = settings.ocr_llm_provider
     if provider == "anthropic":
-        return _ocr_image_anthropic(img, sha)
+        return _ocr_image_anthropic(img, sha, budget)
     if provider == "openai":
         raise NotImplementedError(
             "OpenAI provider is a v2 stub; set PURSUE_OCR_LLM_PROVIDER=anthropic for now."
@@ -255,7 +260,7 @@ def _call_provider(img: Image.Image, sha: str) -> tuple[str, float, dict[str, in
 
 
 def ocr_image_with_usage(
-    img: Image.Image,
+    img: Image.Image, budget: OcrBudget | None = None
 ) -> tuple[str, float, dict[str, int]]:
     """Return ``(text, confidence, usage)`` for a single page image.
 
@@ -267,7 +272,11 @@ def ocr_image_with_usage(
     An identical image already in flight is waited for and then read from the
     cache, so it is paid for once.
 
-    Use this variant from cost-capped runs (``scripts/reocr_altered.py``).
+    With a ``budget``, a page that is not cached waits until its request fits,
+    and raises ``BudgetReachedError`` once the cap is reached.
+
+    Use this variant from runs that keep their own tally
+    (``scripts/reocr_altered.py``).
     Use ``ocr_image`` if you only need the text + confidence.
     """
     sha = _cache_key(img)
@@ -278,12 +287,12 @@ def ocr_image_with_usage(
         hit = _cache_hit(sha)
         if hit is not None:
             return hit
-        text, confidence, usage = _call_provider(img, sha)
+        text, confidence, usage = _call_provider(img, sha, budget)
         llm_cache.store(_cache_dir(), sha, text, confidence)
         return text, confidence, usage
 
 
-def ocr_image(img: Image.Image) -> tuple[str, float]:
+def ocr_image(img: Image.Image, budget: OcrBudget | None = None) -> tuple[str, float]:
     """Return ``(text, confidence)`` for a single page image via the LLM.
 
     Looks up a content-hash cache first; falls back to the configured
@@ -291,5 +300,5 @@ def ocr_image(img: Image.Image) -> tuple[str, float]:
     and drops the usage dict — call that variant directly if you need
     token tracking.
     """
-    text, confidence, _ = ocr_image_with_usage(img)
+    text, confidence, _ = ocr_image_with_usage(img, budget)
     return text, confidence

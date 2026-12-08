@@ -33,6 +33,12 @@ _OPT_FROM_DIFF_COST_CAP = typer.Option(
     help="With --from-diff: override the embed stage cost cap (USD) so a large "
     "tranche isn't blocked at the default cap. Omit to use the embed default.",
 )
+_OPT_FROM_DIFF_OCR_BUDGET = typer.Option(
+    None,
+    "--ocr-budget-usd",
+    help="With --from-diff: hard cost cap (USD) for the OCR stage, as `pursue ocr run "
+    "--budget-usd`. Required when there are cards to OCR with a paid engine.",
+)
 _OPT_FROM_DIFF = typer.Option(
     False,
     "--from-diff",

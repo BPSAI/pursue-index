@@ -15,6 +15,7 @@ from PIL import Image
 
 from pursue_index.config import settings
 from pursue_index.ocr import runners
+from pursue_index.ocr.budget import OcrBudget
 from pursue_index.ocr.llm import ContentFilterError
 from pursue_index.page_pool import PagePool
 
@@ -42,7 +43,8 @@ def render_page(path: Path, page: int, dpi: int) -> Image.Image:
 
 
 def run_pooled(
-    pdf_path: Path, pages_path: Path, dpi: int, engine: str, pool: PagePool
+    pdf_path: Path, pages_path: Path, dpi: int, engine: str, pool: PagePool,
+    budget: OcrBudget | None = None,
 ) -> tuple[int, str | None]:
     """OCR every page through ``pool``; return ``(page_count, error_or_None)``.
 
@@ -59,7 +61,7 @@ def run_pooled(
 
     def one_page(page: int) -> Row | Future[Row]:
         try:
-            return runners.llm_row(page, render_page(pdf_path, page, dpi))
+            return runners.llm_row(page, render_page(pdf_path, page, dpi), budget)
         except ContentFilterError:
             if engine != "llm-dots":
                 raise

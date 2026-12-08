@@ -8,19 +8,23 @@ from typing import Any
 import typer
 
 
-def _run_ocr_stage(**ocr_args: Any) -> list[str]:
-    """Run ``ocr_run``; return the card_ids that failed, which it has already
-    reported. Any other exit (no API key, stale work-list) propagates."""
+def _run_ocr_stage(**ocr_args: Any) -> tuple[int, list[str]]:
+    """Run ``ocr_run``; return its exit code and the card_ids that failed, which
+    it has already reported. An exit before any card was opened (no API key, no
+    cost cap, stale work-list) propagates."""
     from pursue_index.cli.download_ocr_cli import ocr_run
     from pursue_index.ocr.batch import OcrBatchError
+    from pursue_index.ocr.budget import BudgetReachedError
 
     try:
         ocr_run(**ocr_args)
     except typer.Exit as exc:
-        if not isinstance(exc.__cause__, OcrBatchError):
-            raise
-        return sorted(exc.__cause__.failed)
-    return []
+        if isinstance(exc.__cause__, OcrBatchError):
+            return exc.exit_code, sorted(exc.__cause__.failed)
+        if isinstance(exc.__cause__, BudgetReachedError):
+            return exc.exit_code, []
+        raise
+    return 0, []
 
 
 def run_embed_stage(manifest: Path, worklist: Path, cost_cap_usd: float | None) -> None:
@@ -49,10 +53,12 @@ def run_scoped_stages(
     force: bool = False,
     concurrency: int | None = None,
     cost_cap_usd: float | None = None,
+    ocr_budget_usd: float | None = None,
 ) -> None:
     """Drive download -> ocr -> embed scoped to ``worklist``.
 
-    If some cards fail OCR, the others are still embedded before this exits 1.
+    If some cards fail OCR, the others are still embedded before this exits 1,
+    or 2 if OCR reached its own cost cap, ``ocr_budget_usd``.
 
     Calls the executor functions directly (rather than shelling out) so the
     real ``--worklist`` subsetting runs and the deep stage functions remain
@@ -68,16 +74,18 @@ def run_scoped_stages(
     from pursue_index.cli.download_ocr_cli import download_run
 
     download_run(manifest=manifest, worklist=worklist)
-    failed = _run_ocr_stage(
+    exit_code, failed = _run_ocr_stage(
         manifest=manifest,
         engine=engine,
         force=force,
         concurrency=concurrency,
         page_concurrency=None,  # PURSUE_PAGE_CONCURRENCY or the default
         worklist=worklist,
+        budget_usd=ocr_budget_usd,
     )
     run_embed_stage(manifest, worklist, cost_cap_usd)
     if failed:
         names = ", ".join(failed)
         typer.echo(f"not embedded, OCR failed; run again to retry: {names}", err=True)
-        raise typer.Exit(code=1)
+    if exit_code:
+        raise typer.Exit(code=exit_code)

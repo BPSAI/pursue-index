@@ -141,13 +141,13 @@ def _common_args(diff_dir: Path, manifest: Path, snapshot: Path) -> list[str]:
 
 
 def _operated(monkeypatch) -> list[str]:
-    """Set the operated OCR env key + return the operated engine/concurrency flags.
+    """Set the operated OCR env key + return the operated OCR flags.
 
-    The --from-diff spend path now enforces preflight_ocr, so a
-    spend test must present the operated config + an ANTHROPIC_API_KEY.
+    The --from-diff spend path now enforces preflight_ocr, so a spend test must
+    present the operated config, a cost cap and an ANTHROPIC_API_KEY.
     """
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
-    return ["--engine", "llm-dots", "--concurrency", "8"]
+    return ["--engine", "llm-dots", "--concurrency", "8", "--ocr-budget-usd", "5"]
 
 
 def test_dry_run_writes_worklist_and_runs_no_stage(tmp_path, monkeypatch) -> None:

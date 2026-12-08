@@ -91,16 +91,18 @@ class Corpus:
     def old_sha(card_id: str) -> str:
         return sha(f"old {card_id}".encode())
 
-    def ocr_image(self, img: Image.Image) -> tuple[str, float]:
+    def ocr_image(self, img: Image.Image, budget: object = None) -> tuple[str, float]:
         card_id = next(c for c, width in WIDTH.items() if width == img.width)
         self.ocr_calls.append(card_id)
         if card_id in self.broken:
             raise RuntimeError("page broke")
         return f"new {card_id}", 90.0
 
-    def run(self, *extra: str):  # type: ignore[no-untyped-def]
+    def run(self, *extra: str, ocr_budget_usd: float | None = 5.0):  # type: ignore[no-untyped-def]
         self.embedder.texts.clear()
         self.ocr_calls.clear()
+        if ocr_budget_usd is not None:
+            extra = (*extra, "--ocr-budget-usd", str(ocr_budget_usd))
         return CliRunner().invoke(ingest_app, [
             "run", "--tranche", TRANCHE, "--from-diff", "--force",
             "--engine", "llm-dots", "--concurrency", "8",
