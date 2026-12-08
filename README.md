@@ -46,7 +46,7 @@ from a clean clone (see [Reproducibility](#reproducibility)).
   the URL so links are shareable.
 - **OCR pipeline.** The operated engine is `llm-dots`: Claude Sonnet 4.6 vision
   as the per-page primary (chosen via a published bake-off), with local
-  dots.mocr as the content-filter (HTTP 400) backstop for the rare page
+  dots.mocr as the content-filter (HTTP 400) backstop for pages
   Sonnet's output filter blocks. Per-page engine + confidence are recorded in
   `pages.jsonl`. AUD (audio) cards are transcribed by AssemblyAI. (Surya and
   Tesseract are retired.)
@@ -194,9 +194,10 @@ changes are detectable in O(bytes-of-CSV).
 
 The operated corpus OCR pass — `llm-dots` (Claude Sonnet 4.6 vision per page,
 with local dots.mocr backstopping content-filter pages) + Voyage-3 embeddings —
-runs **~$53 for the full corpus** at current API rates (the retired
-Surya-primary + auto-mode-LLM-cleanup pass was cheaper but lower quality on
-degraded scans). See `docs/ocr-benchmark.md` for the breakdown.
+cost **~$53 for a full pass over the May 2026 corpus** at the API rates of
+the time. That is a dated figure, not a recorded spend for the current
+corpus. (The retired Surya-primary + auto-mode-LLM-cleanup pass was cheaper
+but lower quality on degraded scans.) See `docs/ocr-benchmark.md` for the breakdown.
 
 ## Storage split
 
