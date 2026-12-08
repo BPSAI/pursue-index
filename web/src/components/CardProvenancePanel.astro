@@ -1,0 +1,157 @@
+---
+/**
+ * Provenance panel on /card/<id>: prior-release claim, files and fetches, what
+ * read the text, and whether the bytes ever changed. Wording and link rules live
+ * in lib/card-provenance.ts.
+ */
+import { formatBytes } from "../lib/byte-display.ts";
+import {
+  CLAIM_SOURCE_LABELS,
+  citationHref,
+  describeClaim,
+  describeTextSource,
+  formatFetch,
+  labelFor,
+  type CardProvenanceEntry,
+} from "../lib/card-provenance.ts";
+
+interface Props {
+  cardId: string;
+  entry: CardProvenanceEntry;
+  base: string;
+}
+
+const { cardId, entry, base } = Astro.props;
+const { claim, files } = entry;
+const described = describeClaim(entry);
+const textSources = entry.text_sources.map(describeTextSource);
+
+const label = "text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-faint)]";
+const block = "pt-3 border-t border-[color:var(--color-border)] space-y-2";
+const link =
+  "text-[color:var(--color-signal-cyan)] hover:text-[color:var(--color-text-bright)] underline decoration-[color:var(--color-border-bright)] break-all";
+const faint = "text-[10px] text-[color:var(--color-text-faint)]";
+---
+
+<section
+  id="provenance"
+  class="border border-[color:var(--color-border)] bg-[color:var(--color-bg-elevated)] p-4 space-y-3 font-mono text-[11px] leading-relaxed text-[color:var(--color-text)] scroll-mt-20"
+>
+  <h2 class="text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-text-faint)]">PROVENANCE</h2>
+
+  <div class="space-y-2" data-claim={claim?.tier ?? entry.claim_status}>
+    <h3 class={label}>Prior release</h3>
+    <p class="text-[color:var(--color-text-bright)]">{described.heading}</p>
+    {described.note && <p class="text-[color:var(--color-text-dim)]">{described.note}</p>}
+    {claim && (
+      <>
+        {claim.evidence && (
+          <blockquote class="pl-3 border-l border-[color:var(--color-border-bright)] text-[color:var(--color-text-dim)]">
+            “{claim.evidence}”
+          </blockquote>
+        )}
+        <dl class="space-y-2">
+          <div>
+            <dt class={label}>According to</dt>
+            <dd>
+              {citationHref(claim.statement_url) ? (
+                <a href={citationHref(claim.statement_url)} target="_blank" rel="noreferrer" class={link}>
+                  {labelFor(CLAIM_SOURCE_LABELS, claim.source)} ↗
+                </a>
+              ) : (
+                labelFor(CLAIM_SOURCE_LABELS, claim.source)
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt class={label}>Earlier copy</dt>
+            <dd>
+              {claim.prior_source && claim.prior_source !== claim.artifact_url && <span class="block">{claim.prior_source}</span>}
+              {citationHref(claim.artifact_url) ? (
+                <a href={citationHref(claim.artifact_url)} target="_blank" rel="noreferrer" class={link}>
+                  {claim.artifact_url} ↗
+                </a>
+              ) : (
+                <span class={faint}>No address recorded.</span>
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt class={label}>Established date</dt>
+            <dd>
+              {described.date ?? "Not established"}
+              <span class={`block ${faint}`}>
+                {described.date ? `Basis: ${described.dateBasis}` : described.dateBasis}
+              </span>
+            </dd>
+          </div>
+        </dl>
+      </>
+    )}
+  </div>
+
+  {files.map((file, i) => (
+    <dl class={block}>
+      <div>
+        <dt class={label}>{files.length > 1 ? `Source ${i + 1} of ${files.length} · ${file.asset_type}` : "Source"}</dt>
+        <dd>
+          {citationHref(file.source_url) ? (
+            <a href={citationHref(file.source_url)} target="_blank" rel="noreferrer" class={link}>
+              {file.source_url} ↗
+            </a>
+          ) : (
+            file.source_url ?? "No address in the manifest"
+          )}
+        </dd>
+      </div>
+      <div>
+        <dt class={label}>SHA-256 of the latest fetched bytes</dt>
+        <dd class="break-all">
+          {file.byte_sha256 ?? "No fetch recorded"}
+          {file.byte_size !== null && <span class={`block ${faint}`}>{formatBytes(file.byte_size)}</span>}
+        </dd>
+      </div>
+      <div>
+        <dt class={label}>First fetch</dt>
+        <dd>{formatFetch(file.first_fetched_at) ?? "—"}</dd>
+      </div>
+      <div>
+        <dt class={label}>Latest recorded fetch</dt>
+        <dd>{formatFetch(file.latest_fetched_at) ?? "—"}</dd>
+      </div>
+    </dl>
+  ))}
+  <p class={faint}>A later check that finds the same bytes usually adds no fetch record.</p>
+
+  <div class={block}>
+    <h3 class={label}>Text read by</h3>
+    {textSources.length === 0 ? (
+      <p class="text-[color:var(--color-text-dim)]">No text has been produced for this card.</p>
+    ) : (
+      <ul class="space-y-2">
+        {textSources.map((s) => (
+          <li>
+            <span class="text-[color:var(--color-text-bright)]">{s.method}</span> · {s.pages}
+            <span class="block">engine <code>{s.engine}</code></span>
+            <span class="block">
+              model <code>{s.model}</code>
+              {s.modelNote && <span class={faint}> ({s.modelNote})</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+
+  <div class={block}>
+    <h3 class={label}>Altered</h3>
+    {entry.altered ? (
+      <p>
+        Yes. The bytes at the source changed after the first fetch:{" "}
+        <a href={`${base}/altered/${cardId}/`} class={link}>byte history</a>.
+      </p>
+    ) : (
+      <p>No change in the source bytes recorded.</p>
+    )}
+  </div>
+</section>

@@ -218,7 +218,7 @@ SHRINK_ARGS ?=
 
 .PHONY: rebuild-derivatives
 rebuild-derivatives:
-	@echo "==> Rebuild derivatives (mirrors, cards-summary, byte-history, csv-archive, pages.json, llms.txt, qc-coverage, OG images)"
+	@echo "==> Rebuild derivatives (mirrors, byte-history, prior-release claims, card-provenance, cards-summary, csv-archive, pages.json, llms.txt, qc-coverage, OG images)"
 	@cp data/manifests/latest.json web/src/data/manifest.json
 	@# The Worker resolves /card/<old_id> renames from the ASSETS copy, not
 	@# data/card-aliases.json (where the ingest gate appends them).
@@ -226,7 +226,6 @@ rebuild-derivatives:
 	@cd web && node scripts/build_byte_history.mjs > /dev/null
 # Notice only, never a gate: nothing it reports, and no error of its own, stops the rebuild.
 	@$(PYTHON) scripts/check_byte_history_verdicts.py || true
-	@cd web && node scripts/build_cards_summary.mjs > /dev/null
 	@cd web && node scripts/build_csv_archive.mjs > /dev/null
 	@# build_search_data refuses a shrinking corpus (exit 1, ids on stderr). A
 	@# bare `| tail -1` would report tail's status and hide the ids, so capture
@@ -250,6 +249,17 @@ rebuild-derivatives:
 	@# build_search_data so it reads the current pages.json. No `| tail`: a
 	@# failing builder must fail the target.
 	@$(PYTHON) scripts/build_qc_coverage.py
+	@# Prior-release claims for this manifest, then the per-card provenance
+	@# payload that joins them with the registry, byte history and pages.json.
+	@# The claim stages are offline and deterministic. The NTRS search is not
+	@# run here (it needs the network): its results from an earlier manifest are
+	@# left out, with a notice, until `pursue provenance ntrs` is run again.
+	@$(PYTHON) -m pursue_index.tier0_sweep
+	@$(PYTHON) -m pursue_index.identifier_resolver
+	@$(PYTHON) -m pursue_index.era_bucketing
+	@cd web && node scripts/build_card_provenance.mjs
+	@# Reads card-provenance.json for the homepage's prior-release filter.
+	@cd web && node scripts/build_cards_summary.mjs > /dev/null
 	@# Derived retrieval/browse payloads that feed /chat, /search, /atlas and
 	@# the gallery. These generators worked but nothing invoked them, so the
 	@# deployed embed_index.json / atlas-layout.json / video-posters tracked

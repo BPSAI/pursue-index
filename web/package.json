@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/build_byte_history.mjs && node scripts/build_cards_summary.mjs && node scripts/build_csv_archive.mjs && node scripts/write_deploy_stamp.mjs",
+    "prebuild": "node scripts/build_byte_history.mjs && node scripts/build_card_provenance.mjs && node scripts/build_cards_summary.mjs && node scripts/build_csv_archive.mjs && node scripts/write_deploy_stamp.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
@@ -17,10 +17,11 @@
     "test:lib": "node --test src/lib/chunked-asset.test.ts src/lib/release.test.ts src/lib/seo.test.ts src/lib/finds-facets.test.ts src/lib/finds-listing.test.ts src/lib/json-ld-safe.test.ts src/lib/robots.test.ts src/lib/byte-display.test.ts src/lib/verdict-bundle-schema.test.ts src/lib/llm-provider.test.ts src/lib/methodology-claims.test.ts src/lib/methodology-data.test.ts src/lib/clean-qc-coverage.test.ts src/lib/qc-coverage.test.ts src/lib/methodology-no-novelty.test.ts src/lib/methodology-asr-diff.test.ts src/lib/pairing-display.test.ts src/components/homepage-search.test.ts src/components/card-summary-loader.test.ts src/components/chat-scroll.test.ts src/components/diff-helpers-pairing.test.ts src/components/diff-helpers-field-changes.test.ts src/components/diff-helpers-report.test.ts src/components/diff-helpers-renamed.test.ts src/components/row-pairing.test.ts src/components/row-pairing-fixture.test.ts src/components/atlas-helpers.test.ts src/components/gallery-helpers.test.ts scripts/finds-listing-built.test.mjs scripts/budget-amount-pattern.test.mjs",
     "test:cards-summary": "node --test scripts/build_cards_summary.test.mjs",
     "test:byte-history": "node --test scripts/build_byte_history.test.mjs",
+    "test:card-provenance": "node --test scripts/build_card_provenance.test.mjs src/lib/card-provenance.test.ts scripts/card-provenance-built.test.mjs",
     "test:csv-archive": "node --test scripts/build_csv_archive.test.mjs",
     "test:deploy-stamp": "node --test scripts/write_deploy_stamp.test.mjs",
     "test:finds-built": "node --test scripts/finds-listing-built.test.mjs",
-    "test": "npm run test:api-page && npm run test:lib && npm run test:cards-summary && npm run test:byte-history && npm run test:csv-archive && npm run test:deploy-stamp"
+    "test": "npm run test:api-page && npm run test:lib && npm run test:cards-summary && npm run test:byte-history && npm run test:card-provenance && npm run test:csv-archive && npm run test:deploy-stamp"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
