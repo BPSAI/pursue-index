@@ -16,6 +16,7 @@ import { cleanQcCoverage, describeCleanQcAssessment } from "../lib/clean-qc-cove
 import cleanQcBundleJson from "../../public/data/clean-qc-bundle.json";
 import { describeQcCoverage, type QcCoverage } from "../lib/qc-coverage";
 import qcCoverageJson from "../../public/data/qc-coverage.json";
+import visionReviewRecord from "../../../data/vision-review-record.json";
 
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -489,7 +490,8 @@ const methodologyJsonLd = [
         hand-drawn or composite sketch, a diagram, or a blank archival folder
         cover. OCR returns nothing for them. For these genuinely image-only
         pages we run our own vision pass — a faithful, literal,
-        operator-reviewed description generated with
+        operator-reviewed (<a href="#vision-review-record" class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">review record</a>)
+        description generated with
         <strong class="text-[color:var(--color-text-bright)]">Claude Opus</strong>
         — and use that description as the page's searchable text. It is used
         only where base OCR is empty; a page that already has readable OCR
@@ -516,6 +518,25 @@ const methodologyJsonLd = [
         Those observations are recorded as machine-readable sidecars for
         provenance and are surfaced in the relevant finds entry.
       </p>
+      <div id="vision-review-record" class="text-sm leading-relaxed text-[color:var(--color-text)] space-y-2 scroll-mt-20">
+        <p>
+          <strong class="text-[color:var(--color-text-bright)]">Review record.</strong>
+          The descriptions are machine-written. The operator reviewed them
+          as follows.
+        </p>
+        {visionReviewRecord.reviews.map((review) => (
+          <details>
+            <summary class="cursor-pointer">
+              {review.reviewed_on}, {review.reviewer}: {review.card_ids.length} cards
+            </summary>
+            <ul class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-x-4 font-mono text-xs">
+              {review.card_ids.map((id) => (
+                <li><a href={`/card/${id}`} class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">{id}</a></li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         <strong class="text-[color:var(--color-text-bright)]">How provenance is labeled.</strong>
         Each image-observation sidecar records our pass explicitly — model,
