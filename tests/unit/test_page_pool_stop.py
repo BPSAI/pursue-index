@@ -1,4 +1,4 @@
-"""An interrupted OCR run starts no more pages, and keeps the ones in flight."""
+"""An interrupted OCR run starts no more pages, and finishes the ones in flight."""
 
 from __future__ import annotations
 
@@ -101,6 +101,7 @@ def test_cancelling_an_ocr_run_stops_submitting_pages(
     third is waiting its turn."""
     work = _Work(expected=4)
     monkeypatch.setattr(settings, "data_root", tmp_path)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
     monkeypatch.setattr(ocr_pipeline, "asset_path_for", lambda c: tmp_path / f"{c.card_id}.pdf")
     monkeypatch.setattr(ocr_pooled, "page_count", lambda _path: 30)
     monkeypatch.setattr(
@@ -135,12 +136,11 @@ def test_cancelling_an_ocr_run_stops_submitting_pages(
 
     assert len(work.started) == 4
     assert not (settings.ocr_dir / "c").exists()
-    written = 0
+    finished = 0
     for card_id in "ab":
         meta = json.loads((settings.ocr_dir / card_id / "meta.json").read_text())
         assert meta["status"] == "failed", "so the next run takes the card up again"
         assert "stopped" in meta["error"]
-        rows = (settings.ocr_dir / card_id / "pages.jsonl").read_text().splitlines()
-        assert [json.loads(r)["page"] for r in rows] == list(range(1, len(rows) + 1))
-        written += len(rows)
-    assert written == 4, "every page in flight is written"
+        assert not (settings.ocr_dir / card_id / "pages.jsonl").exists()
+        finished += meta["page_count"]
+    assert finished == 4, "every page in flight finishes"

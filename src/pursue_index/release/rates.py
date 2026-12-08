@@ -8,12 +8,15 @@ per page closes that gap.
 
 Two rates per stage:
 
-* ``low`` — observed per-page spend (Release 7).
+* ``low`` — observed per-page spend (Release 7), metered at the prices in force
+  when measured (clean: Haiku at $0.80 / $4 per MTok). It is a historical record
+  and is not restated when a price changes.
 * ``high`` — the stage's worst case: every request bills its full
   ``max_tokens`` of output and an input sized from the largest thing the stage
   can be handed, with uncached input at the cache-write premium. The
-  assumptions are written out below, except the Haiku prices: those come from
-  ``pursue_index.model_rates``, which the clean stage's cost cap also uses.
+  assumptions are written out below, except the Haiku prices: those are the
+  current published ones in ``pursue_index.model_rates``, which the clean
+  stage's cost cap also uses.
 
 The recommended cap is ``low`` plus ``CAP_MARGIN``, rounded up, and must sit
 below ``high``: a cap at or above the worst case could never bind.
@@ -80,6 +83,8 @@ def _usd(in_tokens: int, in_rate: float, out_tokens: int = 0, out_rate: float = 
     return in_tokens * in_rate / _M + out_tokens * out_rate / _M
 
 
+# The ``low`` rates were metered at the prices in force when measured (clean:
+# Haiku at $0.80 / $4 per MTok). ``high`` uses the current published constant.
 RATES_TABLE: dict[str, StageRate] = {
     "ocr": StageRate(
         low=0.0130,

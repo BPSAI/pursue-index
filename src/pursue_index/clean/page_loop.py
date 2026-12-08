@@ -8,7 +8,8 @@ The cap has to hold while requests are in flight, when their cost is not yet
 known. Each request therefore reserves the most it could cost until it returns,
 and a new one starts only while spend plus reservations is within the cap. Near
 the cap that narrows to one request at a time, so a run passes the cap by at
-most one page, the same as a serial loop that checks after each page.
+most one page, not counting requests that were billed but never answered, the
+same as a serial loop that checks after each page.
 """
 
 from __future__ import annotations

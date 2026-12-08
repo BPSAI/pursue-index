@@ -19,6 +19,12 @@ def is_done(out_dir: Path) -> bool:
     return meta.get("status") == "ok"
 
 
+def failure_reason(out_dir: Path) -> str | None:
+    """Why the OCR run that just wrote ``out_dir`` failed; ``None`` if it did not."""
+    meta = json.loads((out_dir / "meta.json").read_text())
+    return None if meta["status"] == "ok" else str(meta["error"])
+
+
 def write_meta(meta_path: Path, meta: dict[str, object]) -> None:
     meta_path.write_text(json.dumps(meta, indent=2, default=str))
 

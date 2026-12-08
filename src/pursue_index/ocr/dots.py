@@ -112,30 +112,41 @@ class _DotsWorker:
         threading.Thread(target=self._read_lines, name="dots-reader", daemon=True).start()
 
     def _read_lines(self) -> None:
+        """Queue the worker's lines, then ``""``. No page can be answered after
+        that, so the worker is marked abandoned even if it is still running."""
         assert self.proc.stdout is not None
-        for line in self.proc.stdout:
-            self._lines.put(line)
-        self._lines.put("")  # end of output
+        try:
+            for line in self.proc.stdout:
+                self._lines.put(line)
+        except (OSError, ValueError) as exc:  # ValueError: undecodable output
+            log.error("ocr.dots.worker.unreadable", pid=self.proc.pid, error=str(exc))
+        finally:
+            self.abandoned = True
+            self._lines.put("")
 
     def _next_line(self) -> str:
-        """The worker's answer, or ``DotsTimeoutError`` if it takes too long."""
+        """The worker's answer. ``DotsTimeoutError`` if it takes too long,
+        ``RuntimeError`` if its output has ended; either way it is stopped."""
         timeout = PAGE_TIMEOUT_S + (0 if self._answered else LOAD_TIMEOUT_S)
         try:
             line = self._lines.get(timeout=timeout)
         except queue.Empty:
-            self._abandon()
+            log.error("ocr.dots.worker.timeout", pid=self.proc.pid)
+            self.abandon()
             raise DotsTimeoutError(
                 f"dots worker gave no answer within {timeout:g} s; it was stopped, "
                 "and the next page starts a new one"
             ) from None
+        if not line:
+            self.abandon()
+            raise RuntimeError("dots worker closed stdout without a response")
         self._answered = True
         return line
 
-    def _abandon(self) -> None:
-        """Never use this worker again: a late answer would be taken for the
-        next page's."""
+    def abandon(self) -> None:
+        """Stop this worker and never use it again: a late answer would be
+        taken for the next page's."""
         self.abandoned = True
-        log.error("ocr.dots.worker.timeout", pid=self.proc.pid)
         self.proc.kill()
         with contextlib.suppress(subprocess.TimeoutExpired):
             self.proc.wait(timeout=10)
@@ -153,10 +164,7 @@ class _DotsWorker:
             assert self.proc.stdin is not None
             self.proc.stdin.write(tmp_path + "\n")
             self.proc.stdin.flush()
-            line = self._next_line()
-            if not line:
-                raise RuntimeError("dots worker closed stdout without a response")
-            payload: dict[str, Any] = json.loads(line)
+            payload: dict[str, Any] = json.loads(self._next_line())
             if "error" in payload:
                 raise RuntimeError(f"dots worker error: {payload['error']}")
             return str(payload.get("text", "")), float(
@@ -178,7 +186,10 @@ class _DotsWorker:
 
 def _get_worker() -> _DotsWorker:
     global _worker
-    if _worker is None or _worker.abandoned or _worker.proc.poll() is not None:
+    if _worker is not None and _worker.abandoned:
+        _worker.abandon()  # its output may have ended while it kept the GPU
+        _worker = None
+    if _worker is None or _worker.proc.poll() is not None:
         _worker = _DotsWorker()
     return _worker
 

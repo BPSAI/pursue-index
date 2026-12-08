@@ -48,7 +48,7 @@ def _capture_semaphore_size(monkeypatch: pytest.MonkeyPatch) -> list[int]:
         captured.append(value)
         return real_semaphore(value)
 
-    monkeypatch.setattr(ocr_pipeline.asyncio, "Semaphore", _capture)
+    monkeypatch.setattr(asyncio, "Semaphore", _capture)
     return captured
 
 

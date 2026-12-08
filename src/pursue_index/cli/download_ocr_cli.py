@@ -14,7 +14,7 @@ from pathlib import Path
 import typer
 
 from pursue_index.cli.worklist import WorklistTrancheError, apply_worklist, exit_on_tranche_error
-from pursue_index.config import settings
+from pursue_index.config import credentials, settings
 from pursue_index.scrape import load_manifest
 
 _OPT_MANIFEST = typer.Option(..., "--manifest", exists=True, dir_okay=False)
@@ -150,17 +150,27 @@ def ocr_run(
     page_concurrency: int = _OPT_PAGE_CONCURRENCY,
     worklist: Path = _OPT_WORKLIST,
 ) -> None:
-    """OCR every PDF that hasn't been processed yet."""
+    """OCR every PDF that hasn't been processed yet.
+
+    Exits 1, naming the cards, if any card failed; those keep their previous
+    pages. Also exits 1, before any card is opened, if the engine needs an API
+    key and none is configured.
+    """
+    from pursue_index.ocr.batch import OcrBatchError
     from pursue_index.ocr.pipeline import ocr_all  # lazy import
 
     settings.ensure_dirs()
     m = _scoped_manifest(manifest, worklist)
-    asyncio.run(
-        ocr_all(
-            m, engine=engine, force=force, concurrency=concurrency,
-            page_concurrency=page_concurrency,
+    try:
+        asyncio.run(
+            ocr_all(
+                m, engine=engine, force=force, concurrency=concurrency,
+                page_concurrency=page_concurrency,
+            )
         )
-    )
+    except (credentials.MissingAPIKeyError, OcrBatchError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
 
 
 @ocr_app.command("staleness")

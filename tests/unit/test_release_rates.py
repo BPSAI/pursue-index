@@ -37,6 +37,15 @@ def test_observed_low_rates_are_the_release_7_figures() -> None:
     assert RATES_TABLE["embed"].low == 0.00003
 
 
+def test_the_docstring_says_which_prices_each_rate_uses() -> None:
+    """``low`` is history and keeps its old prices; ``high`` follows the constant."""
+    low, high = " ".join((rates.__doc__ or "").split()).split("* ``low``")[1].split("* ``high``")
+    assert "metered at the prices in force when measured" in low
+    assert "clean: Haiku at $0.80 / $4 per MTok" in low
+    assert "current published" in high
+    assert "``pursue_index.model_rates``" in high
+
+
 def test_band_for_111_pages_matches_the_table_per_stage() -> None:
     band = cost_band(111)
     assert band.pages == 111

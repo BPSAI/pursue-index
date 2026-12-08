@@ -16,7 +16,7 @@ from typing import Any
 import pytest
 
 from pursue_index.clean import client as clean_client
-from pursue_index.clean import runner
+from pursue_index.clean import page_loop, runner
 from pursue_index.clean.client import ContentFilteredError, Usage
 
 _MODEL = "claude-haiku-4-5-20251001"
@@ -178,3 +178,9 @@ def test_the_command_line_passes_the_limit_through(
         clean_cli.clean_app, [*args, "--page-concurrency", "7"]
     ).exit_code == 0
     assert seen == [3, 7]
+
+
+def test_the_cap_wording_excludes_requests_that_were_never_answered() -> None:
+    doc = " ".join((page_loop.__doc__ or "").split())
+    cap = next(s for s in doc.split(". ") if "passes the cap by at most one page" in s)
+    assert "not counting requests that were billed but never answered" in cap

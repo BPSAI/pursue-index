@@ -1,4 +1,4 @@
-"""Per-page engine runners that stream rows into ``pages.jsonl``.
+"""Per-page engine runners that write a card's ``pages.jsonl``.
 
 Split out of ``pipeline.py`` to keep the orchestration module under the
 function-count limit. The runners take a callable resolved by
@@ -10,7 +10,9 @@ without touching this module.
 from __future__ import annotations
 
 import json
+import os
 import resource
+import uuid
 from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
 
@@ -86,20 +88,26 @@ def _numbered(
 def write_rows(
     pages_path: Path, rows: Iterable[dict[str, object]], engine: str
 ) -> tuple[int, str | None]:
-    """Stream ``rows`` into ``pages_path``; return ``(page_count, error_or_None)``.
+    """Write ``rows`` to ``pages_path``; return ``(page_count, error_or_None)``.
 
-    An exception from ``rows`` ends the file at the last good page.
+    Rows go to a temp file beside it, which is moved into place once every row
+    is written. An exception from ``rows`` leaves ``pages_path`` as it was;
+    ``page_count`` is then the number of pages done before it.
     """
+    partial = pages_path.with_name(f".{pages_path.name}.{uuid.uuid4().hex}.tmp")
     page_count = 0
     dots_pages = 0
     try:
-        with pages_path.open("w") as fh:
+        with partial.open("w") as fh:
             for row in rows:
                 fh.write(json.dumps(row) + "\n")
                 page_count += 1
                 dots_pages += row["engine"] == "dots"
+        os.replace(partial, pages_path)
     except Exception as exc:
         return page_count, f"{type(exc).__name__}: {exc}"
+    finally:
+        partial.unlink(missing_ok=True)
     if engine == "llm-dots" and dots_pages:
         log.info("ocr.llm_dots.done", pages=page_count, dots_fallback=dots_pages)
     return page_count, None
@@ -175,26 +183,23 @@ def run_auto_engine(
     rasterize: PageIter,
 ) -> tuple[int, str | None]:
     """Run primary engine; LLM fallback on pages with confidence < threshold."""
-    page_count = 0
-    try:
-        with pages_path.open("w") as fh:
-            for page_idx, img in enumerate(rasterize(pdf_path, dpi), start=1):
-                ptext, pconf = run_primary(img)
-                llm_run: tuple[str, float] | None = None
-                if ocr_auto.should_fallback(pconf):
-                    log.info(
-                        "ocr.auto.fallback",
-                        page=page_idx,
-                        primary_engine=primary_engine,
-                        primary_conf=pconf,
-                        threshold=settings.ocr_llm_threshold,
-                    )
-                    llm_run = ocr_llm.ocr_image(img)
-                row = ocr_auto.build_auto_row(
-                    page_idx, primary_engine, ptext, pconf, llm_run
-                )
-                fh.write(json.dumps(row) + "\n")
-                page_count += 1
-    except Exception as exc:
-        return page_count, f"{type(exc).__name__}: {exc}"
-    return page_count, None
+
+    def one_page(page_idx: int, img: Image.Image) -> dict[str, object]:
+        ptext, pconf = run_primary(img)
+        llm_run: tuple[str, float] | None = None
+        if ocr_auto.should_fallback(pconf):
+            log.info(
+                "ocr.auto.fallback",
+                page=page_idx,
+                primary_engine=primary_engine,
+                primary_conf=pconf,
+                threshold=settings.ocr_llm_threshold,
+            )
+            llm_run = ocr_llm.ocr_image(img)
+        return ocr_auto.build_auto_row(page_idx, primary_engine, ptext, pconf, llm_run)
+
+    return write_rows(
+        pages_path,
+        (one_page(page_idx, img) for page_idx, img in _numbered(rasterize, pdf_path, dpi)),
+        "auto",
+    )

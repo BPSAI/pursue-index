@@ -7,6 +7,7 @@ are compared with what the serial path writes for the same pages.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import threading
 import time
@@ -23,6 +24,7 @@ from pursue_index.ocr import dots as ocr_dots
 from pursue_index.ocr import llm as ocr_llm
 from pursue_index.ocr import pipeline as ocr_pipeline
 from pursue_index.ocr import pooled as ocr_pooled
+from pursue_index.ocr.batch import OcrBatchError
 from pursue_index.ocr.llm import ContentFilterError
 from pursue_index.scrape.types import CardMetadata, Manifest
 
@@ -71,6 +73,7 @@ class _Pages:
 
 def _manifest(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, ids: list[str]) -> Manifest:
     monkeypatch.setattr(settings, "data_root", tmp_path)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
     monkeypatch.setattr(
         ocr_pipeline, "asset_path_for", lambda card: tmp_path / f"{card.card_id}.pdf"
     )
@@ -92,18 +95,21 @@ def _manifest(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, ids: list[str]) -
 
 def _serial_and_pooled(
     manifest: Manifest, tmp_path: Path, engine: str
-) -> list[tuple[str, dict[str, object]]]:
-    """Run the one card both ways; return each run's pages text and stable meta."""
+) -> list[tuple[str | None, dict[str, object]]]:
+    """Run the one card both ways; return each run's pages text (``None`` if it
+    wrote no file) and stable meta."""
     card = manifest.cards[0]
     serial_dir = tmp_path / "serial"
     ocr_pipeline.ocr_card(card, tmp_path / f"{card.card_id}.pdf", serial_dir, engine=engine)
-    asyncio.run(ocr_pipeline.ocr_all(manifest, engine=engine, page_concurrency=4))
+    with contextlib.suppress(OcrBatchError):
+        asyncio.run(ocr_pipeline.ocr_all(manifest, engine=engine, page_concurrency=4))
     out = []
     for directory in (serial_dir, settings.ocr_dir / card.card_id):
         meta = json.loads((directory / "meta.json").read_text())
         assert meta.pop("started_at") <= meta.pop("finished_at")
         assert meta.pop("duration_s") >= 0
-        out.append(((directory / "pages.jsonl").read_text(), meta))
+        pages = directory / "pages.jsonl"
+        out.append((pages.read_text() if pages.exists() else None, meta))
     return out
 
 
@@ -116,6 +122,7 @@ def test_pooled_output_matches_the_serial_output(
         _manifest(tmp_path, monkeypatch, ["a"]), tmp_path, "llm-dots"
     )
     assert pooled == serial
+    assert pooled[0] is not None
     rows = [json.loads(line) for line in pooled[0].splitlines()]
     assert [r["page"] for r in rows] == list(range(1, 10))
     assert [r["page"] for r in rows if r["engine"] == "dots"] == [BLOCKED_PAGE]
@@ -133,6 +140,7 @@ def test_a_failed_page_leaves_the_same_files_as_a_serial_run(
         _manifest(tmp_path, monkeypatch, ["a"]), tmp_path, engine
     )
     assert pooled == serial
+    assert pooled[0] is None
     assert pooled[1]["status"] == "failed"
     assert pooled[1]["page_count"] == (4 if engine == "llm-dots" else 1)
 

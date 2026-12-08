@@ -4,7 +4,8 @@ Per PDF, ``settings.ocr_dir/{card_id}/`` contains ``pages.jsonl`` (one
 ``{page, text, confidence, engine}`` per page) and ``meta.json`` (status,
 engine, pdf hash/size, timestamps). Idempotent: a card with
 ``meta.json["status"] == "ok"`` is skipped on re-runs (use ``force=True``
-to override).
+to override). ``pages.jsonl`` is replaced only when every page succeeded; a
+failed card keeps the one it had.
 
 The ``ocr_image`` seam is engine-agnostic — the LLM adapter (``ocr/llm.py``,
 Sonnet 4.6 vision) and the dots.mocr backstop (``ocr/dots.py``) plug into the
@@ -15,7 +16,6 @@ when Anthropic's output filter 400s a page.
 
 from __future__ import annotations
 
-import asyncio
 import os
 from collections.abc import Iterator
 from datetime import UTC, datetime
@@ -29,6 +29,7 @@ from pursue_index import get_logger
 from pursue_index.config import settings
 from pursue_index.download.downloader import asset_path_for
 from pursue_index.ocr import auto as ocr_auto
+from pursue_index.ocr import batch as ocr_batch
 from pursue_index.ocr import dots as ocr_dots
 from pursue_index.ocr import llm as ocr_llm
 from pursue_index.ocr import pooled as ocr_pooled
@@ -110,7 +111,7 @@ def _run_engine(
     primary_engine: EngineName | None = None,
     pool: ocr_pooled.PagePool | None = None,
 ) -> tuple[int, str | None]:
-    """Stream pages.jsonl out of the engine. Returns (page_count, error_or_None)."""
+    """Write pages.jsonl from the engine. Returns (page_count, error_or_None)."""
     if engine is None:
         engine = _resolve_default_engine()
     if pool is not None and engine in ocr_pooled.POOLED_ENGINES:
@@ -255,9 +256,14 @@ async def ocr_all(
     across all open cards; unset, it is ``settings.page_concurrency``. The other
     engines run one page per open card.
     ``force=True`` re-OCRs cards even if their ``meta.json`` says ``status=ok``.
+
+    Raises ``MissingAPIKeyError`` before opening any card if the engine needs a
+    key and none is set, and ``OcrBatchError`` after the last card if any failed.
     """
     chosen = engine or _resolve_default_engine()
     pdf_cards = [c for c in manifest.cards if c.asset_type == "PDF"]
+    if pdf_cards:
+        ocr_batch.require_credentials(chosen)
     resolved_concurrency = concurrency if concurrency is not None else _concurrency_for(chosen)
     pool = ocr_pooled.pool_for(chosen, page_concurrency)
     log.info(
@@ -269,39 +275,21 @@ async def ocr_all(
         page_concurrency=pool.limit if pool else None,
     )
 
-    sem = asyncio.Semaphore(resolved_concurrency)
-
-    async def _bounded(card: CardMetadata) -> None:
+    def one_card(card: CardMetadata) -> bool:
         pdf_path = asset_path_for(card)
         if pdf_path is None:
             log.warning("ocr.skip.no_path", card_id=card.card_id)
-            return
-        async with sem:
-            await asyncio.to_thread(
-                ocr_card,
-                card,
-                pdf_path,
-                card_ocr_dir(card),
-                settings.ocr_dpi,
-                chosen,
-                force,
-                pool=pool,
-            )
+            return False
+        return ocr_card(
+            card, pdf_path, card_ocr_dir(card), settings.ocr_dpi, chosen, force, pool=pool
+        )
 
-    # The pool is closed only once every card is done: if one card raises, the
-    # others are still running in their threads and still need it.
-    try:
-        await asyncio.gather(*(_bounded(c) for c in pdf_cards))
-    except (asyncio.CancelledError, KeyboardInterrupt):
-        # Cancelling a card does not end its thread, which would go on
-        # submitting pages. Pages in flight still finish and are written.
-        if pool is not None:
-            pool.stop()
-            log.warning("ocr.interrupted", engine=chosen)
-        raise
-    if pool is not None:
-        pool.close()
+    failed = await ocr_batch.run_cards(
+        pdf_cards, one_card, card_ocr_dir, resolved_concurrency, pool
+    )
     log.info(
         "ocr.done_all",
         **ocr_runners.done_all_summary(len(pdf_cards), chosen, ocr_runners.peak_rss_mb()),
     )
+    if failed:
+        raise ocr_batch.OcrBatchError(failed)
