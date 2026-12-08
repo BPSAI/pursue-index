@@ -107,6 +107,7 @@ def run_scoped_stages(
         engine=engine,
         force=force,
         concurrency=concurrency,
+        page_concurrency=None,  # PURSUE_PAGE_CONCURRENCY or the default
         worklist=worklist,
     )
     embed_cli.embed_run_cmd(

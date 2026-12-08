@@ -18,12 +18,13 @@ import base64
 import hashlib
 import io
 import json
+import threading
 from pathlib import Path
 from typing import Any
 
 from PIL import Image
 
-from pursue_index import get_logger
+from pursue_index import anthropic_client, get_logger
 from pursue_index.config import settings
 from pursue_index.ocr._llm_parsing import (
     ZERO_USAGE,
@@ -34,6 +35,7 @@ from pursue_index.ocr._llm_parsing import (
 log = get_logger(__name__)
 
 _client: Any = None
+_client_lock = threading.Lock()
 
 
 class ContentFilterError(Exception):
@@ -96,16 +98,12 @@ A nearly-blank or noise-only page → 0-20."""
 
 
 def _get_anthropic_client() -> Any:
-    """Return a cached Anthropic client. Lazy-imports the SDK."""
+    """Return the cached Anthropic client, built once across page threads."""
     global _client
-    if _client is not None:
+    with _client_lock:
+        if _client is None:
+            _client = anthropic_client.build_page_client()
         return _client
-    import anthropic  # type: ignore[import-not-found]
-
-    from pursue_index.config.credentials import anthropic_api_key
-
-    _client = anthropic.Anthropic(api_key=anthropic_api_key())
-    return _client
 
 
 def _cache_dir() -> Path:

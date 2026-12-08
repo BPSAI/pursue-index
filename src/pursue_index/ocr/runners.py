@@ -11,9 +11,8 @@ from __future__ import annotations
 
 import json
 import resource
-from collections.abc import Callable
+from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from PIL import Image
 
@@ -24,13 +23,10 @@ from pursue_index.ocr import dots as ocr_dots
 from pursue_index.ocr import llm as ocr_llm
 from pursue_index.ocr.llm import ContentFilterError
 
-if TYPE_CHECKING:
-    pass
-
 log = get_logger(__name__)
 
 OCRFn = Callable[[Image.Image], tuple[str, float]]
-PageIter = Callable[[Path, int], "object"]  # returns Iterator[Image]
+PageIter = Callable[[Path, int], Iterable[Image.Image]]
 
 
 def _row_provenance(engine: str) -> dict[str, str]:
@@ -49,6 +45,61 @@ def _row_provenance(engine: str) -> dict[str, str]:
     return {}
 
 
+def _row(page_idx: int, result: tuple[str, float], engine: str) -> dict[str, object]:
+    text, conf = result
+    return {
+        "page": page_idx,
+        "text": text,
+        "confidence": conf,
+        "engine": engine,
+        **_row_provenance(engine),
+    }
+
+
+def llm_row(page_idx: int, img: Image.Image) -> dict[str, object]:
+    """OCR one page with the LLM alone."""
+    return _row(page_idx, ocr_llm.ocr_image(img), "llm")
+
+
+def llm_dots_row(page_idx: int, img: Image.Image) -> dict[str, object]:
+    """OCR one page with the LLM, or with dots.mocr when the filter blocks it."""
+    try:
+        return llm_row(page_idx, img)
+    except ContentFilterError:
+        log.warning("ocr.llm_dots.fallback", page=page_idx)
+        return _row(page_idx, ocr_dots.ocr_image(img), "dots")
+
+
+def _numbered(
+    rasterize: PageIter, pdf_path: Path, dpi: int
+) -> Iterator[tuple[int, Image.Image]]:
+    """Number the rendered pages from 1. Rendering starts on first use, so a
+    document that cannot be opened is reported by ``write_rows``."""
+    yield from enumerate(rasterize(pdf_path, dpi), start=1)
+
+
+def write_rows(
+    pages_path: Path, rows: Iterable[dict[str, object]], engine: str
+) -> tuple[int, str | None]:
+    """Stream ``rows`` into ``pages_path``; return ``(page_count, error_or_None)``.
+
+    An exception from ``rows`` ends the file at the last good page.
+    """
+    page_count = 0
+    dots_pages = 0
+    try:
+        with pages_path.open("w") as fh:
+            for row in rows:
+                fh.write(json.dumps(row) + "\n")
+                page_count += 1
+                dots_pages += row["engine"] == "dots"
+    except Exception as exc:
+        return page_count, f"{type(exc).__name__}: {exc}"
+    if engine == "llm-dots" and dots_pages:
+        log.info("ocr.llm_dots.done", pages=page_count, dots_fallback=dots_pages)
+    return page_count, None
+
+
 def run_single_engine(
     pdf_path: Path,
     pages_path: Path,
@@ -58,27 +109,14 @@ def run_single_engine(
     rasterize: PageIter,
 ) -> tuple[int, str | None]:
     """Run one engine across every page; return ``(page_count, error_or_None)``."""
-    page_count = 0
-    try:
-        with pages_path.open("w") as fh:
-            for page_idx, img in enumerate(rasterize(pdf_path, dpi), start=1):
-                text, conf = run_ocr(img)
-                fh.write(
-                    json.dumps(
-                        {
-                            "page": page_idx,
-                            "text": text,
-                            "confidence": conf,
-                            "engine": engine,
-                            **_row_provenance(engine),
-                        }
-                    )
-                    + "\n"
-                )
-                page_count += 1
-    except Exception as exc:
-        return page_count, f"{type(exc).__name__}: {exc}"
-    return page_count, None
+    return write_rows(
+        pages_path,
+        (
+            _row(page_idx, run_ocr(img), engine)
+            for page_idx, img in _numbered(rasterize, pdf_path, dpi)
+        ),
+        engine,
+    )
 
 
 def run_llm_dots_fallback(
@@ -95,37 +133,14 @@ def run_llm_dots_fallback(
     keeps Sonnet everywhere except the blocked page. Other (non-filter) errors
     still propagate and fail the card, as before.
     """
-    page_count = 0
-    fallback_pages = 0
-    try:
-        with pages_path.open("w") as fh:
-            for page_idx, img in enumerate(rasterize(pdf_path, dpi), start=1):
-                try:
-                    text, conf = ocr_llm.ocr_image(img)
-                    engine = "llm"
-                except ContentFilterError:
-                    log.warning("ocr.llm_dots.fallback", page=page_idx)
-                    text, conf = ocr_dots.ocr_image(img)
-                    engine = "dots"
-                    fallback_pages += 1
-                fh.write(
-                    json.dumps(
-                        {
-                            "page": page_idx,
-                            "text": text,
-                            "confidence": conf,
-                            "engine": engine,
-                            **_row_provenance(engine),
-                        }
-                    )
-                    + "\n"
-                )
-                page_count += 1
-    except Exception as exc:
-        return page_count, f"{type(exc).__name__}: {exc}"
-    if fallback_pages:
-        log.info("ocr.llm_dots.done", pages=page_count, dots_fallback=fallback_pages)
-    return page_count, None
+    return write_rows(
+        pages_path,
+        (
+            llm_dots_row(page_idx, img)
+            for page_idx, img in _numbered(rasterize, pdf_path, dpi)
+        ),
+        "llm-dots",
+    )
 
 
 def peak_rss_mb() -> float:

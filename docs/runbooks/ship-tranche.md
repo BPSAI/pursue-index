@@ -127,6 +127,10 @@ $ARGUMENTS
     under the OCR data root next to each card's other sidecars.
 6. **OCR (the spend):** `pursue ocr run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt --engine llm-dots --concurrency 8 --force`.
    **Read the first log lines and confirm `engine=llm-dots` / `model=claude-sonnet-4-6` — kill immediately on `auto`/`tesseract`.**
+   `--concurrency` is how many cards are open; `--page-concurrency` (default 16, or
+   `PURSUE_PAGE_CONCURRENCY`) is how many pages are in flight across them. The first
+   response logs `anthropic.rate_limits.first`; lower the page limit if the run is
+   throttled constantly. `pursue clean run` takes the same option.
    Note `ocr.start_all` reports `pdf_cards=N` — N counts **PDF cards only**.
    `IMG` cards are not OCR'd here; they are covered by the vision path at embed.
    Each spending stage runs in its own memory scope; do not reuse the same process.

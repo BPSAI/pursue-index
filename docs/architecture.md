@@ -93,6 +93,22 @@ Under `llm-dots`, Sonnet reads every page and dots.mocr backstops only the
 filter-blocked ones. Engine + confidence are recorded per page in
 `pages.jsonl`.
 
+Two limits apply to `llm` and `llm-dots`. `--concurrency` is how many cards
+are open; `--page-concurrency` (`PURSUE_PAGE_CONCURRENCY`, default 16) is how
+many pages are in flight across all of them, so one long document can use every
+slot. A page is rendered only once it holds a slot, so memory follows the page
+limit and not document length. Peak memory for 40 cards / 841 pages at 300 DPI,
+every page read from the result cache:
+
+| Page concurrency | Peak memory |
+|---|---|
+| 4 | 1.1 GB |
+| 8 | 1.7 GB |
+| 16 | 2.8 GB |
+
+The dots.mocr worker loads only when a page is filter-blocked and is not
+included. `pursue clean run` uses the same page limit within each card.
+
 ## Search
 
 Search is browser-side: MiniSearch (lexical) over the OCR text plus

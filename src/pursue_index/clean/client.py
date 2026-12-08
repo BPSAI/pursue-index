@@ -11,15 +11,18 @@ and a different cost ceiling (pilot-only until operator authorizes).
 
 from __future__ import annotations
 
+import json
+import threading
 from dataclasses import dataclass
 from typing import Any
 
-from pursue_index import get_logger
+from pursue_index import anthropic_client, get_logger
 from pursue_index.clean.prompt import system_prompt
 
 log = get_logger(__name__)
 
 _client: Any = None
+_client_lock = threading.Lock()
 
 
 class ContentFilteredError(Exception):
@@ -95,16 +98,12 @@ class Usage:
 
 
 def _get_client() -> Any:
-    """Lazy-import and cache the Anthropic SDK client."""
+    """Return the cached Anthropic client, built once across page threads."""
     global _client
-    if _client is not None:
+    with _client_lock:
+        if _client is None:
+            _client = anthropic_client.build_page_client()
         return _client
-    import anthropic  # type: ignore[import-not-found]
-
-    from pursue_index.config.credentials import anthropic_api_key
-
-    _client = anthropic.Anthropic(api_key=anthropic_api_key())
-    return _client
 
 
 def _build_request(raw_text: str, model_id: str) -> dict[str, Any]:
@@ -264,6 +263,20 @@ def clean_page(raw_text: str, model_id: str) -> tuple[str, Usage]:
         cache_creation=usage.cache_creation_tokens,
     )
     return cleaned.strip(), usage
+
+
+def max_page_cost_usd(raw_text: str) -> float:
+    """An upper bound on what ``clean_page(raw_text)`` can cost.
+
+    A token is at least one byte, so the request's serialized size bounds its
+    input tokens; they are priced at the highest input rate. ``max_tokens``
+    bounds the output.
+    """
+    request = json.dumps(_build_request(raw_text, ""), ensure_ascii=False)
+    return estimate_cost_usd(
+        input_tokens=0, output_tokens=_MAX_TOKENS, cache_read_tokens=0,
+        cache_creation_tokens=len(request.encode("utf-8", "surrogatepass")),
+    )
 
 
 def estimate_cost_usd(

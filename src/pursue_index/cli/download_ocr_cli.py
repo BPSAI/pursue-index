@@ -110,30 +110,44 @@ def download_run(
 ocr_app = typer.Typer(name="ocr", help="OCR downloaded PDFs.")
 
 
+_OPT_ENGINE = typer.Option(
+    None,
+    "--engine",
+    help="OCR engine. Operated: 'llm-dots' (Sonnet 4.6 vision primary + "
+    "per-page local dots.mocr fallback on a content-filter 400 — needs "
+    "PURSUE_DOTS_PYTHON). Also selectable: 'dots' (dots.mocr alone), 'llm' "
+    "(Anthropic vision alone). Retired (do not use): 'tesseract', 'surya', "
+    "'auto'. Defaults to PURSUE_OCR_ENGINE (llm-dots).",
+)
+_OPT_FORCE = typer.Option(
+    False,
+    "--force",
+    help="Re-OCR cards even if meta.json says status=ok. Required to "
+    "re-run a card with a different engine.",
+)
+_OPT_CONCURRENCY = typer.Option(
+    None,
+    "--concurrency",
+    help="How many cards are open at once. Operated: --engine llm-dots --concurrency 8 "
+    "(also PURSUE_OCR_LLM_CONCURRENCY env var); defaults to 8 if unset. Requests in "
+    "flight are bounded by --page-concurrency.",
+)
+_OPT_PAGE_CONCURRENCY = typer.Option(
+    None,
+    "--page-concurrency",
+    min=1,
+    help="How many pages are in flight at once across all open cards, for the 'llm' and "
+    "'llm-dots' engines. Defaults to PURSUE_PAGE_CONCURRENCY. Set 1 to force serial.",
+)
+
+
 @ocr_app.command("run")
 def ocr_run(
     manifest: Path = _OPT_MANIFEST,
-    engine: str = typer.Option(
-        None,
-        "--engine",
-        help="OCR engine. Operated: 'llm-dots' (Sonnet 4.6 vision primary + "
-        "per-page local dots.mocr fallback on a content-filter 400 — needs "
-        "PURSUE_DOTS_PYTHON). Also selectable: 'dots' (dots.mocr alone), 'llm' "
-        "(Anthropic vision alone). Retired (do not use): 'tesseract', 'surya', "
-        "'auto'. Defaults to PURSUE_OCR_ENGINE (llm-dots).",
-    ),
-    force: bool = typer.Option(
-        False,
-        "--force",
-        help="Re-OCR cards even if meta.json says status=ok. Required to "
-        "re-run a card with a different engine.",
-    ),
-    concurrency: int = typer.Option(
-        None,
-        "--concurrency",
-        help="Override card-level concurrency. Operated: --engine llm-dots --concurrency 8 "
-        "(also PURSUE_OCR_LLM_CONCURRENCY env var); defaults to 8 if unset. Set 1 to force serial.",
-    ),
+    engine: str = _OPT_ENGINE,
+    force: bool = _OPT_FORCE,
+    concurrency: int = _OPT_CONCURRENCY,
+    page_concurrency: int = _OPT_PAGE_CONCURRENCY,
     worklist: Path = _OPT_WORKLIST,
 ) -> None:
     """OCR every PDF that hasn't been processed yet."""
@@ -141,7 +155,12 @@ def ocr_run(
 
     settings.ensure_dirs()
     m = _scoped_manifest(manifest, worklist)
-    asyncio.run(ocr_all(m, engine=engine, force=force, concurrency=concurrency))
+    asyncio.run(
+        ocr_all(
+            m, engine=engine, force=force, concurrency=concurrency,
+            page_concurrency=page_concurrency,
+        )
+    )
 
 
 @ocr_app.command("staleness")

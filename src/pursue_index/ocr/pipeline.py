@@ -16,8 +16,6 @@ when Anthropic's output filter 400s a page.
 from __future__ import annotations
 
 import asyncio
-import hashlib
-import json
 import os
 from collections.abc import Iterator
 from datetime import UTC, datetime
@@ -33,8 +31,10 @@ from pursue_index.download.downloader import asset_path_for
 from pursue_index.ocr import auto as ocr_auto
 from pursue_index.ocr import dots as ocr_dots
 from pursue_index.ocr import llm as ocr_llm
+from pursue_index.ocr import pooled as ocr_pooled
 from pursue_index.ocr import runners as ocr_runners
 from pursue_index.ocr import surya as ocr_surya
+from pursue_index.ocr.card_meta import digest_pdf, is_done, write_meta
 from pursue_index.scrape.types import CardMetadata, Manifest
 
 log = get_logger(__name__)
@@ -79,21 +79,6 @@ def card_ocr_dir(card: CardMetadata) -> Path:
     return settings.ocr_dir / card.card_id
 
 
-def _is_done(out_dir: Path) -> bool:
-    meta_path = out_dir / "meta.json"
-    if not meta_path.exists():
-        return False
-    try:
-        meta = json.loads(meta_path.read_text())
-    except json.JSONDecodeError:
-        return False
-    return meta.get("status") == "ok"
-
-
-def _write_meta(meta_path: Path, meta: dict[str, object]) -> None:
-    meta_path.write_text(json.dumps(meta, indent=2, default=str))
-
-
 def _engine_ocr_image(engine: EngineName):  # type: ignore[no-untyped-def]
     """Look up the ``ocr_image(img) -> (text, conf)`` callable for ``engine``.
 
@@ -123,10 +108,13 @@ def _run_engine(
     dpi: int,
     engine: EngineName | None = None,
     primary_engine: EngineName | None = None,
+    pool: ocr_pooled.PagePool | None = None,
 ) -> tuple[int, str | None]:
     """Stream pages.jsonl out of the engine. Returns (page_count, error_or_None)."""
     if engine is None:
         engine = _resolve_default_engine()
+    if pool is not None and engine in ocr_pooled.POOLED_ENGINES:
+        return ocr_pooled.run_pooled(pdf_path, pages_path, dpi, engine, pool)
     if engine == "auto":
         chosen_primary = ocr_auto.resolve_primary_engine(primary_engine)
         run_primary = _engine_ocr_image(chosen_primary)
@@ -153,7 +141,7 @@ def _build_meta(
     card: CardMetadata,
     engine: EngineName,
     primary_engine: EngineName | None,
-    pdf_bytes: bytes,
+    pdf_digest: tuple[str, int],
     page_count: int,
     started_at: datetime,
     finished_at: datetime,
@@ -164,8 +152,8 @@ def _build_meta(
         "engine": _resolve_meta_engine(engine, primary_engine),
         "status": "ok" if error is None else "failed",
         "page_count": page_count,
-        "pdf_sha256": hashlib.sha256(pdf_bytes).hexdigest(),
-        "pdf_bytes": len(pdf_bytes),
+        "pdf_sha256": pdf_digest[0],
+        "pdf_bytes": pdf_digest[1],
         "started_at": started_at.isoformat(),
         "finished_at": finished_at.isoformat(),
         "duration_s": (finished_at - started_at).total_seconds(),
@@ -183,6 +171,7 @@ def ocr_card(
     engine: EngineName | None = None,
     force: bool = False,
     primary_engine: EngineName | None = None,
+    pool: ocr_pooled.PagePool | None = None,
 ) -> bool:
     """Run OCR over a PDF; write pages.jsonl + meta.json. Idempotent.
 
@@ -195,10 +184,11 @@ def ocr_card(
 
     ``force=True`` bypasses the ``meta.json`` idempotency check so a card
     with existing OCR output is re-processed. ``primary_engine`` only
-    applies when ``engine="auto"``.
+    applies when ``engine="auto"``. With a ``pool``, the API-backed engines
+    run this card's pages through it; without one, pages run one at a time.
     """
     engine = engine or _resolve_default_engine()
-    if not force and _is_done(out_dir):
+    if not force and is_done(out_dir):
         log.info("ocr.skip.done", card_id=card.card_id)
         return False
     if not pdf_path.exists():
@@ -209,17 +199,17 @@ def ocr_card(
     started_at = datetime.now(UTC)
     log.info("ocr.start", card_id=card.card_id, path=str(pdf_path), engine=engine)
 
-    pdf_bytes = pdf_path.read_bytes()
+    pdf_digest = digest_pdf(pdf_path)
     page_count, error = _run_engine(
-        pdf_path, out_dir / "pages.jsonl", dpi, engine, primary_engine
+        pdf_path, out_dir / "pages.jsonl", dpi, engine, primary_engine, pool
     )
     meta = _build_meta(
-        card, engine, primary_engine, pdf_bytes, page_count,
+        card, engine, primary_engine, pdf_digest, page_count,
         started_at, datetime.now(UTC), error,
     )
     if error is not None:
         log.error("ocr.fail", card_id=card.card_id, error=error)
-    _write_meta(out_dir / "meta.json", meta)
+    write_meta(out_dir / "meta.json", meta)
 
     log.info("ocr.done", card_id=card.card_id, pages=page_count, status=meta["status"])
     return True
@@ -254,23 +244,33 @@ async def ocr_all(
     engine: EngineName | None = None,
     force: bool = False,
     concurrency: int | None = None,
+    page_concurrency: int | None = None,
 ) -> None:
     """OCR every PDF card in the manifest with bounded concurrency.
 
-    Tesseract caps at ``min(4, cpu_count)``; surya stays at 1 (single GPU);
-    LLM/auto default to ``PURSUE_OCR_LLM_CONCURRENCY`` (=8, the operated value).
-    ``concurrency`` overrides everything when set — wired to ``pursue ocr run --concurrency``.
+    ``concurrency`` is how many cards are open at once. Unset, tesseract caps at
+    ``min(4, cpu_count)``; surya stays at 1 (single GPU); LLM/auto default to
+    ``PURSUE_OCR_LLM_CONCURRENCY`` (=8, the operated value).
+    ``page_concurrency`` is how many pages the API-backed engines have in flight
+    across all open cards; unset, it is ``settings.page_concurrency``. The other
+    engines run one page per open card.
     ``force=True`` re-OCRs cards even if their ``meta.json`` says ``status=ok``.
     """
     chosen = engine or _resolve_default_engine()
     pdf_cards = [c for c in manifest.cards if c.asset_type == "PDF"]
     resolved_concurrency = concurrency if concurrency is not None else _concurrency_for(chosen)
+    pool = (
+        ocr_pooled.PagePool(page_concurrency if page_concurrency is not None else settings.page_concurrency)
+        if chosen in ocr_pooled.POOLED_ENGINES
+        else None
+    )
     log.info(
         "ocr.start_all",
         pdf_cards=len(pdf_cards),
         engine=chosen,
         force=force,
         concurrency=resolved_concurrency,
+        page_concurrency=pool.limit if pool else None,
     )
 
     sem = asyncio.Semaphore(resolved_concurrency)
@@ -289,9 +289,14 @@ async def ocr_all(
                 settings.ocr_dpi,
                 chosen,
                 force,
+                pool=pool,
             )
 
+    # The pool is closed only once every card is done: if one card raises, the
+    # others are still running in their threads and still need it.
     await asyncio.gather(*(_bounded(c) for c in pdf_cards))
+    if pool is not None:
+        pool.close()
     log.info(
         "ocr.done_all",
         **ocr_runners.done_all_summary(len(pdf_cards), chosen, ocr_runners.peak_rss_mb()),
