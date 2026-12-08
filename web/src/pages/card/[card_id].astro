@@ -53,47 +53,34 @@ import videoPostersJson from "../../../public/data/video-posters/index.json";
 // coordinated rewrite.
 const verdictBundleData = loadVerdictBundle();
 
-// Page-1 OCR text snippet for the DigitalDocument JSON-LD body. Read
+// Lead OCR text and image description for the DigitalDocument JSON-LD. Read
 // once at module-evaluation time from pages.json via fs (not ES
 // import — pages.json is ~7MB and would bloat every card page's
 // build artifact otherwise). The lookup is built once per build and
 // shared across all card pages emitted by getStaticPaths.
 import { existsSync, readFileSync } from "node:fs";
 import { readAssetJsonSync } from "../../lib/chunked-asset.js";
+import { leadTextsByCard, type LeadTexts, type PageRow } from "../../lib/card-lead-text.ts";
+import { reticleNote } from "../../lib/reticle-exception.ts";
+import visionReviewRecord from "../../../../data/vision-review-record.json";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-interface OcrPage {
-  card_id: string;
-  page: number;
-  text: string;
-}
-
-function loadFirstPageByCard(): Record<string, string> {
+function loadLeadTexts(): Record<string, LeadTexts> {
   const here = dirname(fileURLToPath(import.meta.url));
   // web/src/pages/card/[card_id].astro → web/public/data/pages.json
   const path = resolve(here, "../../../public/data/pages.json");
   // Chunk-aware read: pages.json ships as parts + a manifest once it is
   // over the per-asset size limit.
-  let rows: OcrPage[] | null;
+  let rows: PageRow[] | null;
   try {
-    rows = readAssetJsonSync(path, { existsSync, readFileSync }) as OcrPage[] | null;
+    rows = readAssetJsonSync(path, { existsSync, readFileSync }) as PageRow[] | null;
   } catch {
     return {};
   }
-  if (!rows) return {};
-  const byCard: Record<string, string> = {};
-  for (const row of rows) {
-    if (!row || typeof row.text !== "string") continue;
-    const existing = byCard[row.card_id];
-    // Keep the lowest page number's text per card (page 1 if present).
-    if (existing === undefined || row.page === 1) {
-      byCard[row.card_id] = row.text;
-    }
-  }
-  return byCard;
+  return rows ? leadTextsByCard(rows) : {};
 }
-const firstPageTextByCard = loadFirstPageByCard();
+const leadTexts = loadLeadTexts();
 
 // Alt-titles for cards that share asset_url with other rows upstream
 // (the 9-card cohort from duplicate-card-ids-discovery). When
@@ -352,11 +339,15 @@ const banner = (() => {
 
 const pageTitle = `${card.title.slice(0, 60)}${card.title.length > 60 ? "…" : ""} — PURSUE://INDEX`;
 
-// Page-specific JSON-LD: DigitalDocument (with first-page OCR slice)
+// Page-specific JSON-LD: DigitalDocument (with lead OCR slice and, on the
+// page image, any machine-written description)
 // + BreadcrumbList. Site-wide Org / WebSite / Dataset come from Base.
-const firstPageText = firstPageTextByCard[card.card_id] ?? "";
+const lead = leadTexts[card.card_id];
+// Every page with text holds a description a model wrote: nothing here is OCR.
+const observationsOnly = !!lead?.description && !lead.sourceText;
+const reticleExceptionNote = reticleNote(visionReviewRecord, card.card_id, !!lead?.description);
 const cardJsonLd = [
-  digitalDocumentJsonLd(card, firstPageText),
+  digitalDocumentJsonLd(card, lead?.sourceText ?? "", lead?.description, reticleExceptionNote),
   breadcrumbJsonLd([
     { name: "Index", url: "/" },
     { name: "Card", url: `/card/${card.card_id}` },
@@ -809,10 +800,13 @@ const cardJsonLd = [
 
         <section class="border border-[color:var(--color-border)] bg-[color:var(--color-bg-elevated)] p-4">
           <h2 class="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-text-faint)] mb-3">
-            OCR TEXT
+            {observationsOnly ? "IMAGE OBSERVATIONS" : "OCR TEXT"}
           </h2>
           <p class="font-mono text-xs leading-relaxed text-[color:var(--color-text-dim)]">
-            Per-page OCR transcript renders below. Use
+            {observationsOnly
+              ? "An AI vision model's description of the image renders below."
+              : "Per-page OCR transcript renders below."}{" "}
+            Use
             <code class="text-[color:var(--color-signal-cyan)]">#page-N</code>
             anchors to deep-link into a specific page.
           </p>
@@ -820,11 +814,17 @@ const cardJsonLd = [
       </aside>
     </div>
 
-    {/* OCR transcript — full width, collapsible per page */}
+    {/* OCR transcript or image observations — full width, collapsible per page */}
     <section class="space-y-3 pt-2" id="ocr">
       <h2 class="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-text-faint)] flex items-center gap-2">
-        <span class="text-[color:var(--color-signal-green)]">▸</span> OCR TRANSCRIPT
+        <span class="text-[color:var(--color-signal-green)]">▸</span> {observationsOnly ? "IMAGE OBSERVATIONS" : "OCR TRANSCRIPT"}
       </h2>
+      {reticleExceptionNote && (
+        <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
+          {reticleExceptionNote}{" "}
+          <a href={`${base}/methodology#vision-review-record`} class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">Review record →</a>
+        </p>
+      )}
       <CardOcrIsland
         client:load
         cardId={card.card_id}

@@ -1,6 +1,6 @@
 """Tests for the image-observation text loader/renderer.
 
-The loader turns operator-verified image-observation sidecars into a searchable
+The loader turns image-observation sidecars into a searchable
 text blob keyed by ``(card_id, page)``. Callers inject that text for pages whose
 base OCR is empty (genuinely image-only pages) so those pages carry our own
 faithful description in both the search payload and the embed vectors, replacing

@@ -10,7 +10,7 @@ Run after ``pursue ocr run`` completes::
     python scripts/build_search_data.py
 
 Genuinely image-only pages (a photograph, illustration, or blank archival
-cover — zero base OCR) receive our own operator-reviewed vision-pass
+cover — zero base OCR) receive our own vision-pass
 description as their searchable ``text``, drawn from the image-observations
 sidecars (see ``pursue_index.embed.image_observations``). This keeps the
 static search payload in parity with the embed vectors, which draw the same

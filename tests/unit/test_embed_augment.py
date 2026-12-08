@@ -1,7 +1,7 @@
 """Tests for image-only page injection in the embed store + pipeline.
 
 The external alex-zhang42 augment corpus was retired 2026-07-11. Genuinely
-image-only pages (zero base OCR) now draw our own operator-reviewed vision-pass
+image-only pages (zero base OCR) now draw our own vision-pass
 text from the image-observations sidecars via ``obs_lookup``: an empty-OCR page
 whose ``(card_id, page)`` is in the lookup embeds that text instead of being
 dropped. Pages with real OCR are untouched.

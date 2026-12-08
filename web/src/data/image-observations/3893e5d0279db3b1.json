@@ -22,6 +22,7 @@
     "fd342b7508668b0e"
   ],
   "sensor_system_note": "A-series \u2014 different sensor system from B-series. Small '+' reticle with horizontal tick row, NO timestamp visible, '5' scale mark only. A001-A006 are aerial terrain views (sensor pointed down at ground). A007 is the polarity-anomaly frame (sky background, bright specular target). A008 is sky background with normal dark-on-light polarity. Treat as adjacent-not-paired with B-series.",
+  "provenance_note": "Examined by an AI vision model and reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings: position_reticle_units, and any wording that places something against the crosshair, reticle or tick marks. See data/vision-review-record.json.",
   "pages": [
     {
       "page": 1,

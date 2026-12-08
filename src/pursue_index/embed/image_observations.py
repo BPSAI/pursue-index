@@ -1,4 +1,4 @@
-"""Render operator-verified image-observation text for image-only pages.
+"""Render image-observation text for image-only pages.
 
 The image-observations index (``web/src/data/image-observations/index.json``)
 lists card_ids whose external Zhang VLM pass was quarantined and replaced by our

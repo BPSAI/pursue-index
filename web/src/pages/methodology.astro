@@ -16,6 +16,7 @@ import { cleanQcCoverage, describeCleanQcAssessment } from "../lib/clean-qc-cove
 import cleanQcBundleJson from "../../public/data/clean-qc-bundle.json";
 import { describeQcCoverage, type QcCoverage } from "../lib/qc-coverage";
 import qcCoverageJson from "../../public/data/qc-coverage.json";
+import visionReviewRecord from "../../../data/vision-review-record.json";
 
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -488,12 +489,15 @@ const methodologyJsonLd = [
         — some pages carry no machine-readable text at all: a photograph, a
         hand-drawn or composite sketch, a diagram, or a blank archival folder
         cover. OCR returns nothing for them. For these genuinely image-only
-        pages we run our own vision pass — a faithful, literal,
-        operator-reviewed description generated with
+        pages we run our own vision pass — a faithful, literal
+        description generated with
         <strong class="text-[color:var(--color-text-bright)]">Claude Opus</strong>
         — and use that description as the page's searchable text. It is used
         only where base OCR is empty; a page that already has readable OCR
-        keeps its OCR verbatim. We never blend the two.
+        keeps its OCR verbatim. We never blend the two. The descriptions are
+        reviewed by the Operator, except that the reticle positions could
+        not be confirmed and are the vision model's own readings
+        (<a href="#vision-review-record" class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">review record</a>).
       </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         <strong class="text-[color:var(--color-text-bright)]">What OCR can't read.</strong>
@@ -508,13 +512,64 @@ const methodologyJsonLd = [
         pass over the corpus.
       </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
-        <strong class="text-[color:var(--color-text-bright)]">Operator-reviewed observations.</strong>
+        <strong class="text-[color:var(--color-text-bright)]">Structured observations.</strong>
         A cluster of gun-camera and released-imagery cards (the late-2025
-        helicopter–orb case) additionally carries structured, operator-verified
+        helicopter–orb case) additionally carries structured
         image observations — reticle style, sensor-clock timestamps, tracked-object
         position — where the visual detail is load-bearing for the analysis.
         Those observations are recorded as machine-readable sidecars for
-        provenance and are surfaced in the relevant finds entry.
+        provenance and are surfaced in the relevant finds entry. They are
+        reviewed by the Operator, except that the reticle positions could
+        not be confirmed and are the vision model's own readings.
+      </p>
+      <div id="vision-review-record" class="text-sm leading-relaxed text-[color:var(--color-text)] space-y-2 scroll-mt-20">
+        <p>
+          <strong class="text-[color:var(--color-text-bright)]">Review record.</strong>
+          The descriptions are machine-written.
+        </p>
+        {visionReviewRecord.reviews.map((review) => (
+          <>
+            <p>{review.statement}</p>
+            <details>
+              <summary class="cursor-pointer">
+                {review.reviewer}, confirmed {review.confirmed_on}: {review.card_ids.length} cards
+              </summary>
+              <ul class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-x-4 font-mono text-xs">
+                {review.card_ids.map((id) => (
+                  <li><a href={`/card/${id}`} class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">{id}</a></li>
+                ))}
+              </ul>
+            </details>
+            {review.exceptions.map((exception) => (
+              <>
+                <p>{exception.statement}</p>
+                <details>
+                  <summary class="cursor-pointer">
+                    Could not be confirmed, {exception.subject}: {exception.card_ids.length} cards
+                  </summary>
+                  <ul class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-x-4 font-mono text-xs">
+                    {exception.card_ids.map((id) => (
+                      <li><a href={`/card/${id}`} class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">{id}</a></li>
+                    ))}
+                  </ul>
+                </details>
+              </>
+            ))}
+          </>
+        ))}
+      </div>
+      <p id="reticle-positions" class="text-sm leading-relaxed text-[color:var(--color-text)] scroll-mt-20">
+        <strong class="text-[color:var(--color-text-bright)]">How the reticle positions were produced.</strong>
+        They come from the helicopter-case sidecars, first published on
+        2026-05-26. Each sidecar names the model
+        (<code class="font-mono text-xs">claude-opus-4-7</code>) and the
+        method, an examination of the frames in a Claude Code session dated
+        2026-05-25. The tracked-object positions are given in whole or half
+        reticle units, and the two helicopter positions are marked
+        approximate. We found no measurement code, pixel coordinates, prompt
+        or working notes for them. Whether the model read them by eye from
+        the tick marks or calculated them cannot be determined from the
+        record.
       </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         <strong class="text-[color:var(--color-text-bright)]">How provenance is labeled.</strong>
@@ -1000,7 +1055,7 @@ const methodologyJsonLd = [
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         Early on we integrated Alex's vision-language descriptions directly
         into our retrieve index for image-heavy pages. We have since retired
-        that integration and built our own operator-reviewed vision pass in
+        that integration and built our own vision pass in
         its place — see
         <a href="#image-observations" class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">▸ Image observations</a>
         above. Alex's dataset remains an independent, citable open release;
