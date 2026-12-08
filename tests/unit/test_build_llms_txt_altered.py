@@ -6,7 +6,7 @@ import json
 
 from pursue_index.geo.llms import altered_index_line, sync_altered_line
 
-from test_build_llms_txt_finds import _root, _run, _index  # noqa: E402
+from tests.unit.test_build_llms_txt_finds import _index, _root, _run
 
 _HISTORY = {f"{i:016x}": [{"byte_sha256": "a"}, {"byte_sha256": "b"}] for i in range(5)}
 _VERDICTS = {
