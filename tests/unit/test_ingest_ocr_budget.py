@@ -21,7 +21,7 @@ def corpus(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Corpus:
 @pytest.fixture
 def sdk(corpus: Corpus, monkeypatch: pytest.MonkeyPatch) -> Sdk:
     monkeypatch.setattr(ocr_llm, "ocr_image", REAL_OCR_IMAGE)
-    return install_sdk(corpus.root, monkeypatch)
+    return install_sdk(monkeypatch)
 
 
 def test_a_paid_run_without_a_cap_is_refused_before_the_download(

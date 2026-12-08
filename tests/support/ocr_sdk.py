@@ -5,14 +5,12 @@ from __future__ import annotations
 import threading
 import time
 from collections.abc import Callable
-from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
 import pytest
 
 from pursue_index.anthropic_client import PageClient
-from pursue_index.config import settings
 from pursue_index.ocr import llm as ocr_llm
 
 PAGE_USD = 1_000 * 3.00 / 1e6 + 1_000 * 15.00 / 1e6  # what ``usage()`` costs
@@ -57,11 +55,14 @@ class Sdk:
         return step
 
 
-def install_sdk(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Sdk:
-    """OCR calls reach the returned fake; the data root is ``tmp_path``."""
+def install_sdk(monkeypatch: pytest.MonkeyPatch) -> Sdk:
+    """OCR calls reach the returned fake, for the default model.
+
+    The caller sets the data root. No setting is patched here: from pytest 9.2
+    ``monkeypatch`` cannot undo two patches of one attribute of the lazy
+    ``settings``, and the failed undo leaks every other patch of that test.
+    """
     fake = Sdk()
-    monkeypatch.setattr(settings, "data_root", tmp_path)
-    monkeypatch.setattr(settings, "ocr_llm_model", "claude-sonnet-4-6")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
     monkeypatch.setattr(ocr_llm, "_client", PageClient(fake))
     monkeypatch.setattr("pursue_index.anthropic_retry._FIRST_BACKOFF_S", 0.0)

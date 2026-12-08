@@ -40,7 +40,8 @@ def sdk(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Sdk:
     def rasterize(path: Path, dpi: int) -> Iterator[Image.Image]:
         return (render(path, page, dpi) for page in range(1, CARDS[path.stem] + 1))
 
-    fake = install_sdk(tmp_path, monkeypatch)
+    fake = install_sdk(monkeypatch)
+    monkeypatch.setattr(settings, "data_root", tmp_path)
     monkeypatch.setattr(ocr_pipeline, "asset_path_for", lambda c: tmp_path / f"{c.card_id}.pdf")
     monkeypatch.setattr(ocr_pooled, "page_count", lambda path: CARDS[path.stem])
     monkeypatch.setattr(ocr_pooled, "render_page", render)

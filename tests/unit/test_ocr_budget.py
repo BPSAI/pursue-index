@@ -39,7 +39,8 @@ def timeout() -> anthropic.APITimeoutError:
 
 @pytest.fixture
 def sdk(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Sdk:
-    return install_sdk(tmp_path, monkeypatch)
+    monkeypatch.setattr(settings, "data_root", tmp_path)
+    return install_sdk(monkeypatch)
 
 
 def _budget(cap: float) -> OcrBudget:
