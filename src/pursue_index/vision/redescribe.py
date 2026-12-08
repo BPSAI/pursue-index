@@ -34,7 +34,7 @@ from pursue_index.vision.client import VISION_MODEL
 from pursue_index.vision.eligibility import CoverageKey, EligibleItem, keyed_rows
 from pursue_index.vision.img_source import expected_sha_for, load_registry, resolve_img_path
 from pursue_index.vision.redescribe_card import examine_card
-from pursue_index.vision.run import ESTIMATED_COST_PER_CALL_USD, VisionRunReport
+from pursue_index.vision.run import VisionRunReport
 from pursue_index.vision.sidecar import is_card_id
 from pursue_index.vision.spend import SpendBudget
 from pursue_index.vision.supersede import (
@@ -204,7 +204,6 @@ def redescribe_vision(
     load_image_fn: Callable[[EligibleItem], Any],
     model: str = VISION_MODEL,
     budget_usd: float,
-    cost_per_item_usd: float = ESTIMATED_COST_PER_CALL_USD,
     worst_case_item_usd: float | None = None,
     clock: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> VisionRunReport:
@@ -213,7 +212,7 @@ def redescribe_vision(
     Each card is stamped with the time its own examination finished (``clock``),
     and is refused for free, by name, if its sidecar can no longer be superseded.
     """
-    budget = SpendBudget(budget_usd, model, cost_per_item_usd, worst_case_item_usd)
+    budget = SpendBudget(budget_usd, model, worst_case_item_usd)
     failures: list[tuple[CoverageKey, str]] = []
     empty: list[CoverageKey] = []
     produced: list[CoverageKey] = []

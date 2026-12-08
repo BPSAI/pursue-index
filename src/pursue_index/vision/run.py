@@ -15,9 +15,10 @@ are outstanding rows.
 
 Examination is per-item skip-and-count: an item that cannot be loaded or
 examined is recorded as a failure and the run continues, leaving that item
-outstanding in the coverage report so the shortfall carries it. Committing a
-card is bounded the same way, so one card that cannot be written costs only
-its own pages.
+outstanding in the coverage report so the shortfall carries it. Each page is
+committed as soon as it is described (``vision.persist``), so an interrupted
+run keeps what it paid for and a resume buys only the rest. A sidecar or index
+that is on disk but unreadable stops the run before its first call.
 
 An examination that describes nothing is its own outcome: the call returned,
 but the page carries no text a reader could retrieve, so it is recorded as
@@ -26,8 +27,9 @@ empty and stays outstanding rather than counting toward coverage.
 ``run_vision`` optionally takes ``budget_usd``, for the CLI's unattended
 ``--live`` path: spend is metered from each response's reported usage, and the
 run stops *before* any call whose worst case would not fit under the cap,
-rather than checking after the fact and tolerating overspend. Items the budget cuts off are simply never examined,
-so they stay outstanding and the coverage report's shortfall names them —
+rather than checking after the fact and tolerating overspend. A call that fails
+is charged its worst case, since it may still be billed. Items the budget cuts
+off are simply never examined, so they stay outstanding and the coverage report's shortfall names them —
 the same path a failure or an empty result takes.
 """
 
@@ -42,24 +44,14 @@ from typing import Any
 
 from pursue_index import get_logger
 from pursue_index.vision.client import VISION_MODEL
-from pursue_index.vision.clips import keyframe_fields, with_clips
+from pursue_index.vision.clips import keyframe_fields
 from pursue_index.vision.eligibility import CoverageKey, EligibleItem
 from pursue_index.vision.index import register_cards
-from pursue_index.vision.sidecar import (
-    build_sidecar,
-    normalize_observations,
-    page_has_content,
-    validate_sidecar,
-)
+from pursue_index.vision.persist import PageWriter, require_readable
+from pursue_index.vision.sidecar import SidecarPage, normalize_observations, page_has_content
 from pursue_index.vision.spend import SpendBudget
 
 log = get_logger(__name__)
-
-# Flat pre-call reservation for budget bookkeeping (order of magnitude, same
-# stance as ``release.ship.estimate_cost_usd``). It is only what is held while
-# a call is in flight: ``vision.spend`` replaces it with the response's metered
-# cost, and refuses to start a call whose worst case would pass the cap.
-ESTIMATED_COST_PER_CALL_USD = 0.02
 
 
 @dataclass
@@ -103,7 +95,9 @@ def produced_pages(out_dir: Path) -> set[CoverageKey]:
             continue
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
+        except ValueError:  # bad JSON or bad UTF-8
+            continue
+        if not isinstance(data, dict):
             continue
         card_id = str(data.get("card_id", path.stem))
         for page in data.get("pages", []):
@@ -138,10 +132,19 @@ def _examine_one(
     """Examine one item and settle its metered cost against ``budget``.
 
     The ``_usage`` and ``_stop_reason`` the client attaches are records, not
-    page data: they are removed here so they can never reach a sidecar. A call that raises
-    keeps the flat reservation charged.
+    page data: they are removed here so they can never reach a sidecar. A call
+    that raises is charged its worst case. An image that cannot be loaded sends
+    nothing and costs nothing.
     """
-    result = dict(examine_fn(load_image_fn(item)))
+    image = load_image_fn(item)
+    if budget is not None:
+        budget.reserve()
+    try:
+        result = dict(examine_fn(image))
+    except Exception:
+        if budget is not None:
+            budget.settle(None)
+        raise
     usage = result.pop("_usage", None)
     result.pop("_stop_reason", None)
     if budget is not None:
@@ -155,44 +158,41 @@ def _examine_new_pages(
     produced: set[CoverageKey],
     examine_fn: Callable[[Any], dict[str, Any]],
     load_image_fn: Callable[[EligibleItem], Any],
-    failures: list[tuple[CoverageKey, str]],
+    writer: PageWriter,
     empty: list[CoverageKey],
     budget: SpendBudget | None,
-) -> tuple[list[dict[str, Any]], bool]:
-    """Examine every not-yet-produced item, returning normalized page dicts.
+) -> bool:
+    """Examine and commit every not-yet-produced item of one card.
 
-    Each item stands alone: one that cannot be loaded or examined is appended
-    to ``failures`` and the rest of the card still proceeds. The result's
-    ``observations`` are normalized inside that same boundary, so a reply
-    whose shape differs from the requested one becomes a valid page rather
-    than reaching the schema unchecked. A result describing nothing is
+    Each item stands alone: one that cannot be loaded or examined, or whose
+    reply the page schema refuses, is appended to the writer's ``failures`` and
+    the rest of the card still proceeds. A sidecar that cannot be written ends
+    the card, since its other pages could not be kept either. A result describing nothing is
     appended to ``empty``. Neither a failed nor an empty item is marked
     produced, so the coverage report carries it as outstanding.
 
     When ``budget`` is given, an item is examined only if a worst-case call
     still fits under the cap; otherwise it is left unexamined (also
-    outstanding) and the second return value becomes True, telling the caller
-    to stop the run rather than start the next card.
+    outstanding) and the return value is True, telling the caller to stop the
+    run rather than start the next card.
     """
-    new_pages: list[dict[str, Any]] = []
     for item in card_items:
         key = item.coverage_key
         if key in produced:
             continue
-        if budget is not None:
-            if not budget.can_start():
-                return new_pages, True
-            budget.reserve()
+        if budget is not None and not budget.can_start():
+            return True
         try:
             result = _examine_one(item, examine_fn, load_image_fn, budget)
+            result.update(page=item.page, row_key=item.row_key, **keyframe_fields(item))
+            SidecarPage.model_validate(result)
         except Exception as exc:  # one item's trouble is its own
-            failures.append((key, f"{type(exc).__name__}: {exc}"))
+            writer.failures.append((key, f"{type(exc).__name__}: {exc}"))
             log.warning(
                 "vision.item.failed", card_id=item.card_id,
                 row_key=item.row_key, page=item.page, error=str(exc),
             )
             continue
-        result.update(page=item.page, row_key=item.row_key, **keyframe_fields(item))
         if not page_has_content(result):
             empty.append(key)
             log.warning(
@@ -200,70 +200,10 @@ def _examine_new_pages(
                 row_key=item.row_key, page=item.page,
             )
             continue
-        new_pages.append(result)
+        if not writer.commit(item, result):
+            return False
         produced.add(key)
-    return new_pages, False
-
-
-def _write_card_sidecar(
-    path: Path,
-    card_id: str,
-    title: str,
-    new_pages: list[dict[str, Any]],
-    model: str,
-    session_id: str | None,
-) -> None:
-    """Write a fresh sidecar or append new pages to an existing one.
-
-    A video sidecar's per-clip text is rebuilt from all its keyframe pages, so
-    a clip completed by a later run reads the same as one done in a single run.
-    """
-    if path.exists():
-        existing = json.loads(path.read_text(encoding="utf-8"))
-        existing["pages"] = list(existing.get("pages", [])) + new_pages
-        validate_sidecar(existing)
-        sidecar = existing
-    else:
-        sidecar = build_sidecar(
-            card_id=card_id, title=title, model=model,
-            pages=new_pages, session_id=session_id,
-        )
-    path.write_text(json.dumps(with_clips(sidecar), indent=2) + "\n", encoding="utf-8")
-
-
-def _persist_card(
-    out_dir: Path,
-    card_id: str,
-    card_items: list[EligibleItem],
-    new_pages: list[dict[str, Any]],
-    model: str,
-    session_id: str | None,
-    failures: list[tuple[CoverageKey, str]],
-) -> bool:
-    """Commit one card's new pages, bounding the write to that card.
-
-    Persistence is bounded the same way examination is: a card whose existing
-    sidecar cannot be read, or whose merged result does not satisfy the
-    schema, is recorded against the pages it would have carried and skipped,
-    so every other card of the run still lands and the shortfall names exactly
-    what remains outstanding. Returns whether the card was committed, which is
-    what makes it eligible to be listed in the index.
-    """
-    try:
-        _write_card_sidecar(
-            out_dir / f"{card_id}.json", card_id, card_items[0].title,
-            new_pages, model, session_id,
-        )
-    except Exception as exc:  # one card's trouble is its own
-        reason = f"{type(exc).__name__}: {exc}"
-        for page in new_pages:
-            failures.append(
-                ((card_id, str(page.get("row_key", "")), int(page["page"])), reason)
-            )
-        log.warning("vision.card.not_written", card_id=card_id, error=str(exc))
-        return False
-    log.info("vision.card.written", card_id=card_id, pages=len(new_pages))
-    return True
+    return False
 
 
 def run_vision(
@@ -275,16 +215,17 @@ def run_vision(
     model: str = VISION_MODEL,
     session_id: str | None = None,
     budget_usd: float | None = None,
-    cost_per_item_usd: float = ESTIMATED_COST_PER_CALL_USD,
     worst_case_item_usd: float | None = None,
 ) -> VisionRunReport:
     """Produce/extend sidecars for eligible ``items``, then report coverage.
 
     Idempotent: units already present in a sidecar are skipped (no examine
-    call). Sidecars are written to ``out_dir/<card_id>.json`` and every
-    committed card is listed in ``out_dir/index.json``, which is what
-    consumers enumerate — so a card this run covers is a card a reader can
-    retrieve. Returns the coverage report recomputed from disk, with any
+    call). Each page is written to ``out_dir/<card_id>.json`` as it is described
+    and its card listed in ``out_dir/index.json``, which is what consumers
+    enumerate — so a card this run covers is a card a reader can retrieve.
+    Cards finished by an earlier run are listed first, in case it was cut off
+    between the two. Raises ``UnreadableObservationsError`` before any call if
+    the index or one of these cards' sidecars is damaged. Returns the coverage report recomputed from disk, with any
     per-item failures and empty results attached.
 
     ``budget_usd``, when given, bounds unattended spend as a hard cap on
@@ -292,34 +233,26 @@ def run_vision(
     rates (``vision.spend``), and the run stops before any call whose worst
     case (``worst_case_item_usd``, default derived from the model) would not
     fit in what is left, leaving it (and everything after it) outstanding.
-    ``cost_per_item_usd`` is only the reservation held during a call.
-    A card already in progress when the cap is hit still has its completed
-    pages written — the cutoff lands between items, not mid-write.
     """
     out_dir.mkdir(parents=True, exist_ok=True)
+    cards = _group_by_card(items)
+    require_readable(out_dir, cards)
     produced = produced_pages(out_dir)
-    failures: list[tuple[CoverageKey, str]] = []
+    finished = dict.fromkeys(i.card_id for i in items if i.coverage_key in produced)
+    register_cards(out_dir / "index.json", finished)
+    writer = PageWriter(out_dir, model, session_id)
     empty: list[CoverageKey] = []
-    committed: list[str] = []
     budget = (
-        SpendBudget(budget_usd, model, cost_per_item_usd, worst_case_item_usd)
+        SpendBudget(budget_usd, model, worst_case_item_usd)
         if budget_usd is not None else None
     )
-    for card_id, card_items in _group_by_card(items).items():
-        new_pages, exhausted = _examine_new_pages(
-            card_items, produced, examine_fn, load_image_fn, failures, empty,
-            budget,
-        )
-        if new_pages and _persist_card(
-            out_dir, card_id, card_items, new_pages, model, session_id, failures
+    for card_items in cards.values():
+        if _examine_new_pages(
+            card_items, produced, examine_fn, load_image_fn, writer, empty, budget
         ):
-            committed.append(card_id)
-        if exhausted:
             break
-    if committed:
-        register_cards(out_dir / "index.json", committed)
     report = preflight_coverage(items, out_dir)
-    report.failures = failures
+    report.failures = writer.failures
     report.empty = empty
     report.spent_usd = budget.spent_usd if budget is not None else 0.0
     if budget is not None and budget.list_priced:

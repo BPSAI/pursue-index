@@ -166,13 +166,21 @@ $ARGUMENTS
      backfill worklist.
      A video with no text counts as four keyframe items. The preflight ends
      with an itemised cost estimate for whatever is outstanding.
-   - **The spend is operator-attended, single-card at a time.** `--live-smoke
-     <card_id>` is the ONLY live path: it examines one card via the pinned
-     vision model (`claude-opus-4-8`, a code constant) and writes its sidecar —
-     the single-image smoke that proves the generator before any bulk run. CI
-     **never** passes `--live-smoke`. The bulk backfill of the uncovered IMG
-     cards + image-only pages is a deliberate operator-attended run, not wired
-     into `ship-tranche`'s automated path.
+   - **The spend is operator-attended and never automatic.** `--live-smoke
+     <card_id>` examines one image or document card via the pinned vision model
+     (`claude-opus-4-8`, a code constant) and writes its sidecar: the smoke that
+     proves the generator before any bulk run. `--run` is the attended bulk
+     pass over images and image-only pages. Neither has a cap, so neither
+     describes a video: `--live-smoke` refuses one and `--run` skips them, says
+     so, and exits non-zero while any is undescribed. CI **never** passes
+     either, and none of this is wired into `ship-tranche`'s automated path.
+   - **Videos need the capped path:** `--live --budget-usd <usd> --confirm-live`,
+     which is refused under CI. A failed call is charged against the cap at its
+     worst-case cost.
+   - **An interrupted run can simply be repeated.** Each description is saved
+     and listed in `index.json` as it is made, so only the rest is paid for. A
+     run refuses to start if the index or one of its cards' sidecars is
+     unreadable, and names the file; restore it from git.
    - Re-run the preflight after backfilling; it must reach `produced ⊇ eligible`
      (exit 0) before embed, or those image-only pages embed with no text.
 9. **Clean, then QC — two stages, both required.**

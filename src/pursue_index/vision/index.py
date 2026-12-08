@@ -18,17 +18,28 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
+from pursue_index.vision.sidecar import UnreadableObservationsError
+from pursue_index.vision.supersede import write_atomic
+
 
 def _read_index(index_path: Path) -> dict[str, Any]:
-    """The existing index, or a fresh one when there is none to read."""
+    """The existing index, or a fresh one when there is none.
+
+    A damaged index is refused rather than started over: that would unlist
+    every card it named.
+    """
     if not index_path.exists():
         return {"schema_version": 1, "card_ids": []}
     try:
         data = json.loads(index_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return {"schema_version": 1, "card_ids": []}
+    except (OSError, ValueError) as exc:
+        raise UnreadableObservationsError(
+            f"unreadable index {index_path}: {exc}. Restore it, then run again."
+        ) from exc
     if not isinstance(data, dict):
-        return {"schema_version": 1, "card_ids": []}
+        raise UnreadableObservationsError(
+            f"unreadable index {index_path}: not a JSON object. Restore it, then run again."
+        )
     return data
 
 
@@ -36,18 +47,14 @@ def register_cards(index_path: Path, card_ids: Iterable[str]) -> list[str]:
     """List ``card_ids`` in the index at ``index_path``; return the full list.
 
     Ids already listed keep their position and are not repeated, so calling
-    this after every run converges rather than growing. ``card_count`` is
-    restated from the list so the two never disagree.
+    this after every page converges rather than growing. ``card_count`` is
+    restated from the list so the two never disagree. The file is replaced
+    atomically, and only when something in it changes.
     """
     index = _read_index(index_path)
-    listed: list[str] = [str(c) for c in index.get("card_ids", [])]
-    seen = set(listed)
-    for card_id in card_ids:
-        if card_id not in seen:
-            listed.append(card_id)
-            seen.add(card_id)
-    index["card_ids"] = listed
-    index["card_count"] = len(listed)
-    index_path.parent.mkdir(parents=True, exist_ok=True)
-    index_path.write_text(json.dumps(index, indent=2), encoding="utf-8")
+    listed = list(dict.fromkeys([*(str(c) for c in index.get("card_ids", [])), *card_ids]))
+    updated = {**index, "card_ids": listed, "card_count": len(listed)}
+    if listed and updated != index:
+        index_path.parent.mkdir(parents=True, exist_ok=True)
+        write_atomic(index_path, updated)
     return listed

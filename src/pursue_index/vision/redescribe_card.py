@@ -29,10 +29,8 @@ def examine_card(
     pages: list[dict[str, Any]] = []
     complete = True
     for item in card_items:
-        if budget is not None:
-            if not budget.can_start():
-                return None, True
-            budget.reserve()
+        if budget is not None and not budget.can_start():
+            return None, True
         try:
             result = _examine_one(item, examine_fn, load_image_fn, budget)
         except Exception as exc:  # one page's trouble is its own

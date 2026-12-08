@@ -95,7 +95,9 @@ def _get_anthropic_client() -> Any:
         key = None
     if not key:
         raise VisionClientError("ANTHROPIC_API_KEY is not set; no call was made")
-    _client = anthropic.Anthropic(api_key=key)
+    # No SDK retries: each resend can be billed, but the spend meter sees one
+    # call. A failed item stays outstanding and the next run picks it up.
+    _client = anthropic.Anthropic(api_key=key, max_retries=0)
     return _client
 
 

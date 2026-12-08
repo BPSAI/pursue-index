@@ -16,6 +16,13 @@ import {
 } from "./reader-format.ts";
 import { type CleanedPayload } from "./cleaned-pages.ts";
 import { loadAssetJson } from "../lib/chunked-asset.js";
+import {
+  cardTextKind,
+  isVisionText,
+  VISION_LABEL,
+  VISION_NOTE,
+  visionUnit,
+} from "../lib/vision-text.ts";
 
 interface PageDoc {
   id: string;
@@ -71,14 +78,17 @@ function formatConfidence(c: number): string {
   return `${Math.round(pct)}%`;
 }
 
-function PageBlock({
+/** One page's text. Exported for its test. */
+export function PageBlock({
   pageData,
+  assetType,
   expanded,
   onToggle,
   highlightRegex,
   isActiveHighlightPage,
 }: {
   pageData: CardPage;
+  assetType?: string;
   expanded: boolean;
   onToggle: () => void;
   highlightRegex: RegExp | null;
@@ -86,7 +96,7 @@ function PageBlock({
    *  its first <mark>. Only one page is "active" at a time. */
   isActiveHighlightPage: boolean;
 }) {
-  const conf = formatConfidence(pageData.confidence);
+  const vision = isVisionText(pageData.text);
   const segments = expanded
     ? splitWithRegex(pageData.text, highlightRegex)
     : [];
@@ -105,14 +115,26 @@ function PageBlock({
         <span class="text-[color:var(--color-signal-green)]">
           {expanded ? "▾" : "▸"}
         </span>
-        <span class="text-[color:var(--color-signal-cyan)]">PAGE {pageData.page}</span>
+        <span class="text-[color:var(--color-signal-cyan)]">
+          {vision ? visionUnit(assetType) : "PAGE"} {pageData.page}
+        </span>
         <span class="text-[color:var(--color-text-faint)]">·</span>
-        <span>{conf}</span>
-        <span class="text-[color:var(--color-text-faint)]">·</span>
-        <span>{pageData.engine}</span>
+        {/* The row's confidence and engine describe OCR, so a description shows neither. */}
+        {vision ? (
+          <span class="text-[color:var(--color-signal-amber)]">{VISION_LABEL} (not yet reviewed)</span>
+        ) : (
+          <>
+            <span>{formatConfidence(pageData.confidence)}</span>
+            <span class="text-[color:var(--color-text-faint)]">·</span>
+            <span>{pageData.engine}</span>
+          </>
+        )}
       </button>
       {expanded && (
         <div class="border-t border-[color:var(--color-border)] px-4 py-3">
+          {vision && (
+            <p class="mb-3 font-mono text-xs text-[color:var(--color-text-dim)]">{VISION_NOTE}</p>
+          )}
           {pageData.text.trim() ? (
             <pre
               data-pi-page={pageData.page}
@@ -308,6 +330,11 @@ export default function CardOcrIsland({ cardId, base, assetType, assetUrl }: Pro
     [pages],
   );
 
+  const descriptionsOnly = useMemo(
+    () => cardTextKind(pages.map((p) => p.text)) === "vision",
+    [pages],
+  );
+
   if (status === "loading") {
     return (
       <div class="space-y-3">
@@ -358,7 +385,8 @@ export default function CardOcrIsland({ cardId, base, assetType, assetUrl }: Pro
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono uppercase tracking-[0.15em] text-[color:var(--color-text-dim)]">
           <span>
             <span class="text-[color:var(--color-signal-green)]">{pages.length}</span>{" "}
-            PAGE{pages.length === 1 ? "" : "S"}
+            {descriptionsOnly && assetType !== "PDF" ? "DESCRIPTION" : "PAGE"}
+            {pages.length === 1 ? "" : "S"}
           </span>
           <span class="text-[color:var(--color-text-faint)]">·</span>
           <span>
@@ -379,7 +407,7 @@ export default function CardOcrIsland({ cardId, base, assetType, assetUrl }: Pro
         </div>
         <div
           role="group"
-          aria-label="OCR display mode"
+          aria-label="Text display mode"
           class="inline-flex font-mono text-[11px] uppercase tracking-[0.15em] border border-[color:var(--color-border)]"
         >
           <button
@@ -444,6 +472,7 @@ export default function CardOcrIsland({ cardId, base, assetType, assetUrl }: Pro
             <PageBlock
               key={p.page}
               pageData={p}
+              assetType={assetType}
               expanded={!!expanded[p.page]}
               onToggle={() => toggle(p.page)}
               highlightRegex={highlight.regex}

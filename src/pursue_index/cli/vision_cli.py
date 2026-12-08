@@ -15,15 +15,17 @@ distinct:
 
 * ``--live-smoke <card_id>`` examines exactly one card, so the generator can be
   smoke-tested end-to-end against a single image.
-* ``--run`` is the operator-attended bulk pass: it examines every eligible item
-  in the worklist, skips-and-counts an item it cannot examine, and reports
+* ``--run`` is the operator-attended bulk pass: it examines every eligible image
+  and page in the worklist, skips-and-counts an item it cannot examine, and reports
   produced-vs-eligible, exiting non-zero on a shortfall. This is how the
   uncovered image content gets its observations.
 * ``--live --budget-usd X`` is the unattended counterpart to ``--run``: the
   same bulk examination, but bounded by a dollar cap so it can run without an
   operator watching it spend. It refuses to start under CI (``CI`` set in the
   environment) — CI never passes it — and refuses unless ``--confirm-live``
-  is also given, so the spend is always named in the invocation itself.
+  is also given, so the spend is always named in the invocation itself. It is
+  the only path that describes videos: ``--run`` skips them and says so, and
+  ``--live-smoke`` refuses one.
 
 * ``--redescribe`` (with a required ``--worklist``) re-examines exactly the
   pages the listed cards' existing sidecars describe, with the pinned model,
@@ -47,12 +49,12 @@ import typer
 from pursue_index.cli.vision_estimate import print_estimate
 from pursue_index.cli.vision_live import (
     _check_live_preconditions,
-    _print_report,
     _run_bulk,
     _run_live,
     _run_live_smoke,
     _run_redescribe,
 )
+from pursue_index.cli.vision_report import print_report
 from pursue_index.cli.worklist import (
     WorklistTrancheError,
     exit_on_tranche_error,
@@ -103,17 +105,19 @@ _OPT_OUT = typer.Option(
 _OPT_LIVE_SMOKE = typer.Option(
     None, "--live-smoke",
     help="A LIVE PATH. Examine exactly one card_id via the vision model and "
-    "write its sidecar — a single-image smoke test. CI never passes this.",
+    "write its sidecar — a single-image smoke test. Refuses a video. CI never "
+    "passes this.",
 )
 _OPT_RUN = typer.Option(
     False, "--run",
-    help="A LIVE PATH. Operator-attended bulk pass: examine every eligible item "
-    "in the worklist and write its observations. Omit to preview coverage only.",
+    help="A LIVE PATH. Operator-attended bulk pass: examine every eligible image "
+    "and page in the worklist and write its observations. Skips videos, which "
+    "need --live. Omit to preview coverage only.",
 )
 _OPT_LIVE = typer.Option(
     False, "--live",
     help="A LIVE PATH. Unattended bulk pass under --budget-usd: examine "
-    "eligible items until the worklist is covered or the next call would "
+    "eligible items, videos included, until the worklist is covered or the next call would "
     "exceed the budget. Refused under CI, and refused unless --confirm-live "
     "is also given.",
 )
@@ -199,7 +203,7 @@ def _load_scope(manifest: Path, worklist: Path | None):
 def _preview(items: list[EligibleItem], out: Path) -> None:
     """The default no-spend coverage preview; non-zero exit on a shortfall."""
     report = preflight_coverage(items, out)
-    _print_report(report)
+    print_report(report)
     missing = set(report.missing)
     print_estimate([i for i in items if i.coverage_key in missing])
     if not report.ok:

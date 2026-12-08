@@ -3,10 +3,10 @@
 A cap is only a cap if it is checked against what calls really cost. This
 module prices a response from the usage it reports, at the model's rates, and
 decides whether the next call may start: it may only when the *worst* a call
-can cost still fits in what is left. The flat per-call estimate survives only
-as the pre-call reservation; once the response arrives, its real cost replaces
-the reservation. A response that reports no usage is charged its worst case,
-so a missing number can never make the run cheaper than it was.
+can cost still fits in what is left. That worst case is reserved while the call
+is in flight, and the response's real cost replaces it. A call that fails, or a
+response that reports no usage, is charged its worst case, so a missing number
+can never make the run cheaper than it was.
 
 The worst case is built the way ``release.rates`` builds its worst case: one
 image resized to a 1568px long edge (<= ~1,600 input tokens), a system prompt
@@ -139,9 +139,9 @@ class SpendBudget:
 
     cap_usd: float
     model: str
-    reservation_usd: float = 0.02
     worst_case_usd: float | None = None
     spent_usd: float = 0.0
+    reserved_usd: float = 0.0  # the part of spent_usd held for the call in flight
     tokens: _TokenTotals = field(default_factory=_TokenTotals)  # metered, for list pricing
     max_call_usd: float = 0.0
 
@@ -162,11 +162,15 @@ class SpendBudget:
         return self.spent_usd + self._worst() <= self.cap_usd
 
     def reserve(self) -> None:
-        """Charge the flat estimate before the call is made."""
-        self.spent_usd += self.reservation_usd
+        """Charge the worst case before the call is made."""
+        self.reserved_usd = self._worst()
+        self.spent_usd += self.reserved_usd
 
     def settle(self, usage: Mapping[str, object] | None) -> None:
-        """Replace the reservation with the response's real cost."""
+        """Replace the reservation with the response's real cost.
+
+        ``None`` (a failed call, or no usage reported) keeps the worst case.
+        """
         totals = _usage_tokens(usage)
         if totals is None:
             # No usable report: the cap charges the worst case, and so do the tokens.
@@ -178,7 +182,8 @@ class SpendBudget:
             cost = totals.cost_usd(rates_for(self.model))
         self.tokens.add(totals)
         self.max_call_usd = max(self.max_call_usd, cost)
-        self.spent_usd += cost - self.reservation_usd
+        self.spent_usd += cost - self.reserved_usd
+        self.reserved_usd = 0.0
 
     @property
     def spent_list_usd(self) -> float:

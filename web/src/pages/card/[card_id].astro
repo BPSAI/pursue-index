@@ -19,6 +19,7 @@ import {
 } from "../../lib/byte-display.ts";
 import { loadVerdictBundle } from "../../lib/verdict-bundle.ts";
 import { pairingDisplay } from "../../lib/pairing-display.ts";
+import { CARD_TEXT_HEADING, cardTextKind, VISION_NOTE } from "../../lib/vision-text.ts";
 // Native ES imports for build-time data (matches diff.astro + the
 // timeline.astro fix on 2026-05-15; the readFileSync pattern was
 // unreliable on the Cloudflare Pages build context).
@@ -65,7 +66,13 @@ interface OcrPage {
   text: string;
 }
 
-function loadFirstPageByCard(): Record<string, string> {
+interface CardTexts {
+  /** The lowest page's text (page 1 if present). */
+  first: string;
+  all: string[];
+}
+
+function loadTextsByCard(): Record<string, CardTexts> {
   const here = dirname(fileURLToPath(import.meta.url));
   // web/src/pages/card/[card_id].astro → web/public/data/pages.json
   const path = resolve(here, "../../../public/data/pages.json");
@@ -78,18 +85,16 @@ function loadFirstPageByCard(): Record<string, string> {
     return {};
   }
   if (!rows) return {};
-  const byCard: Record<string, string> = {};
+  const byCard: Record<string, CardTexts> = {};
   for (const row of rows) {
     if (!row || typeof row.text !== "string") continue;
-    const existing = byCard[row.card_id];
-    // Keep the lowest page number's text per card (page 1 if present).
-    if (existing === undefined || row.page === 1) {
-      byCard[row.card_id] = row.text;
-    }
+    const existing = (byCard[row.card_id] ??= { first: row.text, all: [] });
+    if (row.page === 1) existing.first = row.text;
+    existing.all.push(row.text);
   }
   return byCard;
 }
-const firstPageTextByCard = loadFirstPageByCard();
+const textsByCard = loadTextsByCard();
 
 // Alt-titles for cards that share asset_url with other rows upstream
 // (the 9-card cohort from duplicate-card-ids-discovery). When
@@ -350,7 +355,9 @@ const pageTitle = `${card.title.slice(0, 60)}${card.title.length > 60 ? "…" : 
 
 // Page-specific JSON-LD: DigitalDocument (with first-page OCR slice)
 // + BreadcrumbList. Site-wide Org / WebSite / Dataset come from Base.
-const firstPageText = firstPageTextByCard[card.card_id] ?? "";
+const firstPageText = textsByCard[card.card_id]?.first ?? "";
+// Whether the text below is OCR, our vision pass's description, or both.
+const textKind = cardTextKind(textsByCard[card.card_id]?.all ?? []);
 const cardJsonLd = [
   digitalDocumentJsonLd(card, firstPageText),
   breadcrumbJsonLd([
@@ -799,10 +806,19 @@ const cardJsonLd = [
 
         <section class="border border-[color:var(--color-border)] bg-[color:var(--color-bg-elevated)] p-4">
           <h2 class="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-text-faint)] mb-3">
-            OCR TEXT
+            {textKind === "vision" ? "DESCRIPTION" : "OCR TEXT"}
           </h2>
+          {textKind !== "ocr" && (
+            <p class="font-mono text-xs leading-relaxed text-[color:var(--color-text-dim)] mb-2">
+              {textKind === "vision"
+                ? "This card has no readable text of its own, so a machine-written description renders below."
+                : "Pages with no readable text carry a machine-written description, labelled as one."}{" "}
+              {VISION_NOTE}{" "}
+              <a href="/methodology#image-observations" class="text-[color:var(--color-signal-cyan)] hover:text-[color:var(--color-text-bright)]">Methodology →</a>
+            </p>
+          )}
           <p class="font-mono text-xs leading-relaxed text-[color:var(--color-text-dim)]">
-            Per-page OCR transcript renders below. Use
+            {textKind !== "vision" && "Per-page OCR transcript renders below. "}Use
             <code class="text-[color:var(--color-signal-cyan)]">#page-N</code>
             anchors to deep-link into a specific page.
           </p>
@@ -810,10 +826,10 @@ const cardJsonLd = [
       </aside>
     </div>
 
-    {/* OCR transcript — full width, collapsible per page */}
+    {/* OCR transcript or vision description — full width, collapsible per page */}
     <section class="space-y-3 pt-2" id="ocr">
       <h2 class="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-text-faint)] flex items-center gap-2">
-        <span class="text-[color:var(--color-signal-green)]">▸</span> OCR TRANSCRIPT
+        <span class="text-[color:var(--color-signal-green)]">▸</span> {CARD_TEXT_HEADING[textKind]}
       </h2>
       <CardOcrIsland
         client:load

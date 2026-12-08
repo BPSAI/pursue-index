@@ -35,6 +35,10 @@ def is_card_id(value: object) -> bool:
     return isinstance(value, str) and _CARD_ID.fullmatch(value) is not None
 
 
+class UnreadableObservationsError(RuntimeError):
+    """A sidecar, or the index of them, is on disk but cannot be read."""
+
+
 class Observation(BaseModel):
     """One structured claim about the image."""
 

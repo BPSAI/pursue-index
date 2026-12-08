@@ -389,7 +389,9 @@ const methodologyJsonLd = [
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         Engine and per-page confidence are recorded in{" "}
         <code class="text-[color:var(--color-signal-cyan)]">pages.jsonl</code>{" "}
-        and surfaced in the OCR transcript on each card page.
+        and surfaced in the OCR transcript on each card page. Text our vision
+        pass wrote is labelled as a machine-written description there instead,
+        with no confidence figure.
       </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         <strong class="text-[color:var(--color-text-bright)]">Current engine mix.</strong>{" "}
@@ -488,12 +490,19 @@ const methodologyJsonLd = [
         — some pages carry no machine-readable text at all: a photograph, a
         hand-drawn or composite sketch, a diagram, or a blank archival folder
         cover. OCR returns nothing for them. For these genuinely image-only
-        pages we run our own vision pass — a faithful, literal,
-        operator-reviewed description generated with
+        pages we run our own vision pass — a literal description generated with
         <strong class="text-[color:var(--color-text-bright)]">Claude Opus</strong>
         — and use that description as the page's searchable text. It is used
         only where base OCR is empty; a page that already has readable OCR
         keeps its OCR verbatim. We never blend the two.
+      </p>
+      <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
+        <strong class="text-[color:var(--color-text-bright)]">Machine-written, not yet reviewed.</strong>
+        These descriptions are machine-written and have not yet been reviewed by
+        a person. They can be wrong, so check the image before relying on one.
+        The same goes for image cards and for any video described from sampled
+        frames. Card pages label this text as a machine-written description and
+        show no confidence figure for it.
       </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         <strong class="text-[color:var(--color-text-bright)]">What OCR can't read.</strong>
@@ -508,10 +517,10 @@ const methodologyJsonLd = [
         pass over the corpus.
       </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
-        <strong class="text-[color:var(--color-text-bright)]">Operator-reviewed observations.</strong>
+        <strong class="text-[color:var(--color-text-bright)]">Structured observations.</strong>
         A cluster of gun-camera and released-imagery cards (the late-2025
-        helicopter–orb case) additionally carries structured, operator-verified
-        image observations — reticle style, sensor-clock timestamps, tracked-object
+        helicopter–orb case) additionally carries structured image observations,
+        also machine-written, from a multi-frame study — reticle style, sensor-clock timestamps, tracked-object
         position — where the visual detail is load-bearing for the analysis.
         Those observations are recorded as machine-readable sidecars for
         provenance and are surfaced in the relevant finds entry.
@@ -519,7 +528,7 @@ const methodologyJsonLd = [
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         <strong class="text-[color:var(--color-text-bright)]">How provenance is labeled.</strong>
         Each image-observation sidecar records our pass explicitly — model,
-        method, and the operator decision. Across {sidecarModelBreakdown.total} sidecars
+        method, and date. Across {sidecarModelBreakdown.total} sidecars
         in the current corpus, the model split is:{" "}
         {Object.entries(sidecarModelBreakdown.modelCounts)
           .sort((a, b) => b[1] - a[1])
@@ -1000,7 +1009,7 @@ const methodologyJsonLd = [
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         Early on we integrated Alex's vision-language descriptions directly
         into our retrieve index for image-heavy pages. We have since retired
-        that integration and built our own operator-reviewed vision pass in
+        that integration and built our own vision pass in
         its place — see
         <a href="#image-observations" class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">▸ Image observations</a>
         above. Alex's dataset remains an independent, citable open release;

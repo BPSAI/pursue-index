@@ -7,6 +7,7 @@ import {
 } from "./reader-format.ts";
 import { createDebouncedPdfIframeSync } from "./pdf-iframe-sync.ts";
 import { requiresUiNotice } from "./cleaned-pages.ts";
+import { isVisionText, VISION_LABEL } from "../lib/vision-text.ts";
 
 export interface ReaderPage {
   page: number;
@@ -169,6 +170,7 @@ export default function CardReaderView({
     () => (current ? reformatOcrText(current.text) : []),
     [current],
   );
+  const vision = !!current && isVisionText(current.text);
   const pdfHref = pdfPageHref(assetUrl, activePage);
   const showNav = total > 1;
 
@@ -181,13 +183,15 @@ export default function CardReaderView({
       <div class="flex items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[color:var(--color-text-dim)]">
         <span>
           <span class="text-[color:var(--color-signal-green)]">▸</span>{" "}
-          Reader view — formatted from OCR.{" "}
+          {vision
+            ? `Reader view — ${VISION_LABEL}, not OCR; not yet reviewed.`
+            : "Reader view — formatted from OCR."}{" "}
           <button
             type="button"
             onClick={onSwitchToRaw}
             class="underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)] hover:text-[color:var(--color-signal-cyan)]"
           >
-            Raw transcript →
+            {vision ? "Raw text →" : "Raw transcript →"}
           </button>
         </span>
       </div>
