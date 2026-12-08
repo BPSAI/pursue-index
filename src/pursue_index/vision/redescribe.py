@@ -36,7 +36,7 @@ from pursue_index.vision.img_source import expected_sha_for, load_registry, reso
 from pursue_index.vision.redescribe_card import examine_card
 from pursue_index.vision.run import ESTIMATED_COST_PER_CALL_USD, VisionRunReport
 from pursue_index.vision.sidecar import is_card_id
-from pursue_index.vision.spend import SpendBudget, rates_for, worst_case_call_usd
+from pursue_index.vision.spend import SpendBudget
 from pursue_index.vision.supersede import (
     dry_supersede,
     supersede_sidecar,
@@ -44,12 +44,6 @@ from pursue_index.vision.supersede import (
 )
 
 log = get_logger(__name__)
-
-# A typical call, for the no-spend preflight's estimate only: one image
-# (<= ~1,600 input tokens) and a ~800-token description. The spend gate never
-# uses this; it enforces the worst case (``vision.spend.worst_case_call_usd``).
-_TYPICAL_INPUT_TOKENS = 1_600
-_TYPICAL_OUTPUT_TOKENS = 800
 
 
 @dataclass
@@ -72,17 +66,6 @@ class RedescribePlan:
     @property
     def keys(self) -> list[CoverageKey]:
         return [i.coverage_key for v in self.items_by_card.values() for i in v]
-
-
-def estimate_cost_usd(page_count: int, model: str = VISION_MODEL) -> float:
-    """Typical-call cost of ``page_count`` pages (an estimate, not a cap)."""
-    r = rates_for(model)
-    per_call = (_TYPICAL_INPUT_TOKENS * r.input + _TYPICAL_OUTPUT_TOKENS * r.output) / 1_000_000
-    return page_count * per_call
-
-
-def worst_case_usd(page_count: int, model: str = VISION_MODEL) -> float:
-    return page_count * worst_case_call_usd(model)
 
 
 def _read_sidecar(path: Path) -> dict[str, Any] | str:

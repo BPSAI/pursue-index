@@ -17,12 +17,8 @@ from pursue_index.cli.vision_exceptions import check_method_exceptions
 from pursue_index.scrape.types import Manifest
 from pursue_index.vision import client, render
 from pursue_index.vision.eligibility import EligibleItem
-from pursue_index.vision.redescribe import (
-    estimate_cost_usd,
-    plan_redescribe,
-    redescribe_vision,
-    worst_case_usd,
-)
+from pursue_index.vision.estimate import estimate_cost_usd, worst_case_usd
+from pursue_index.vision.redescribe import plan_redescribe, redescribe_vision
 from pursue_index.vision.run import VisionRunReport, run_vision
 
 console = Console()

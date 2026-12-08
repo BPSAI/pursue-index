@@ -5,9 +5,10 @@ keep that module under its size budget. ``commands.py`` re-attaches
 ``vision_app``.
 
 Default run is the **verify-before-spend preflight**: select eligible items
-(IMG-card assets + image-only PDF pages), diff against produced sidecars, print
-the eligible-vs-produced report, and exit non-zero on a coverage shortfall — no
-API calls.
+(IMG-card assets, image-only PDF pages, and keyframes of videos with no text),
+diff against produced sidecars, print the eligible-vs-produced report and an
+itemised cost estimate for what is outstanding, and exit non-zero on a coverage
+shortfall — no API calls.
 
 Live work is reached only by asking for it, and the three ways of asking are
 distinct:
@@ -43,6 +44,7 @@ from pathlib import Path
 
 import typer
 
+from pursue_index.cli.vision_estimate import print_estimate
 from pursue_index.cli.vision_live import (
     _check_live_preconditions,
     _print_report,
@@ -198,5 +200,7 @@ def _preview(items: list[EligibleItem], out: Path) -> None:
     """The default no-spend coverage preview; non-zero exit on a shortfall."""
     report = preflight_coverage(items, out)
     _print_report(report)
+    missing = set(report.missing)
+    print_estimate([i for i in items if i.coverage_key in missing])
     if not report.ok:
         raise typer.Exit(code=1)

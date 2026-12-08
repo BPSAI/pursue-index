@@ -60,6 +60,19 @@ test("describeQcCoverage: states every denominator from the payload", () => {
   ]);
 });
 
+test("describeQcCoverage: a described video is not called an image description", () => {
+  const doc = payload([
+    card("i1", ["IMG"], "unverified_vision"),
+    card("v1", ["VID"], "unverified_vision"),
+    card("v2", ["VID"], "unverified_vision"),
+    card("a1", ["AUD"], "unverified_transcript"),
+  ]);
+  assert.equal(
+    describeQcCoverage(doc)[1],
+    "1 image description, 2 video descriptions and 1 audio transcript are not yet independently verified.",
+  );
+});
+
 test("describeQcCoverage: does not call the judged set 'all PDF documents' when a PDF is unjudged", () => {
   const doc = payload([
     card("p1", ["PDF"], "judged"),

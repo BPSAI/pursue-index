@@ -153,8 +153,8 @@ $ARGUMENTS
    cards (`IMG`/`VID`/`AUD` have no PDF and are excluded by design). Scoping
    fails closed — an unknown card or one with no `asset_type` stays gated. If
    the skipped count is anything other than the tranche's non-PDF cards, STOP.
-8. **Vision preflight (after OCR):** IMG-card assets and genuinely image-only PDF pages (zero base OCR)
-   carry no searchable text until our own vision pass describes them; embed
+8. **Vision preflight (after OCR):** IMG-card assets, genuinely image-only PDF pages (zero base OCR)
+   and videos with no text carry no searchable text until our own vision pass describes them; embed
    reads those descriptions from `web/src/data/image-observations/<card_id>.json`.
    - **Verify-before-spend preflight (no API calls):**
      ```
@@ -164,6 +164,8 @@ $ARGUMENTS
      any shortfall** (eligible items with no sidecar). This is safe in CI and
      for anyone — it never spends. Run it first; the missing list is the exact
      backfill worklist.
+     A video with no text counts as four keyframe items. The preflight ends
+     with an itemised cost estimate for whatever is outstanding.
    - **The spend is operator-attended, single-card at a time.** `--live-smoke
      <card_id>` is the ONLY live path: it examines one card via the pinned
      vision model (`claude-opus-4-8`, a code constant) and writes its sidecar —

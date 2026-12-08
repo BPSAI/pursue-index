@@ -35,13 +35,13 @@ This module gives every distinct card_id in the manifest exactly one status:
 * ``review``                — the same comparison completed below the
                               threshold: the disagreeing spans need a human
                               pass.
-* ``unverified_vision``     — an IMG card with a vision description: its
-                              image-observations sidecar renders text through
-                              the loader the site uses
+* ``unverified_vision``     — an IMG card, or a video-only card, with a vision
+                              description: its image-observations sidecar
+                              renders text through the loader the site uses
                               (``observation_text_for``). Index membership
                               alone is not enough.
 * ``no_text``               — no text of any kind in pages.json and no vision
-                              description (most VID cards).
+                              description (a video not yet described).
 * ``unverified_other``      — anything else, e.g. a document with OCR text the
                               judge has not covered, or a card listed in the
                               image-observations index whose sidecar is
@@ -219,7 +219,7 @@ def classify_cards(
             status = "asr_verified" if asr_diff_status[card_id] == "judged" else "review"
         elif "AUD" in kinds and card_id in with_text:
             status = "unverified_transcript"
-        elif "IMG" in kinds and card_id in described:
+        elif ("IMG" in kinds or kinds == {"VID"}) and card_id in described:
             status = "unverified_vision"
         elif card_id not in with_text and card_id not in listed:
             status = "no_text"

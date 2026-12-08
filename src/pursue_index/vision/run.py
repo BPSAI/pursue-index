@@ -42,6 +42,7 @@ from typing import Any
 
 from pursue_index import get_logger
 from pursue_index.vision.client import VISION_MODEL
+from pursue_index.vision.clips import keyframe_fields, with_clips
 from pursue_index.vision.eligibility import CoverageKey, EligibleItem
 from pursue_index.vision.index import register_cards
 from pursue_index.vision.sidecar import (
@@ -191,8 +192,7 @@ def _examine_new_pages(
                 row_key=item.row_key, page=item.page, error=str(exc),
             )
             continue
-        result["page"] = item.page
-        result["row_key"] = item.row_key
+        result.update(page=item.page, row_key=item.row_key, **keyframe_fields(item))
         if not page_has_content(result):
             empty.append(key)
             log.warning(
@@ -213,7 +213,11 @@ def _write_card_sidecar(
     model: str,
     session_id: str | None,
 ) -> None:
-    """Write a fresh sidecar or append new pages to an existing one."""
+    """Write a fresh sidecar or append new pages to an existing one.
+
+    A video sidecar's per-clip text is rebuilt from all its keyframe pages, so
+    a clip completed by a later run reads the same as one done in a single run.
+    """
     if path.exists():
         existing = json.loads(path.read_text(encoding="utf-8"))
         existing["pages"] = list(existing.get("pages", [])) + new_pages
@@ -224,7 +228,7 @@ def _write_card_sidecar(
             card_id=card_id, title=title, model=model,
             pages=new_pages, session_id=session_id,
         )
-    path.write_text(json.dumps(sidecar, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(with_clips(sidecar), indent=2) + "\n", encoding="utf-8")
 
 
 def _persist_card(

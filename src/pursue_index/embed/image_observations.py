@@ -126,7 +126,9 @@ def observation_text_for(
     """``{(card_id, page): rendered_text}`` for the listed cards' sidecars.
 
     The body of :func:`load_observation_text` once the index is parsed; a card
-    whose sidecar is missing or malformed contributes nothing.
+    whose sidecar is missing or malformed contributes nothing. A video sidecar
+    contributes one text per clip, keyed by clip number, in place of its
+    keyframe pages (see ``vision.clips``).
     """
     out: dict[tuple[str, int], str] = {}
     for card_id in card_ids:
@@ -136,6 +138,11 @@ def observation_text_for(
         model = str(
             (sidecar.get("our_pass") or {}).get("model", DEFAULT_MODEL)
         )
+        clips = sidecar.get("clips")
+        if clips:
+            for clip in clips:
+                out[(str(card_id), int(clip["clip"]))] = f"{_header(model)}\n\n{clip['text']}"
+            continue
         for page in sidecar.get("pages", []):
             if "page" not in page:
                 continue

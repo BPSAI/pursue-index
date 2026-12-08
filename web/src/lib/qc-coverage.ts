@@ -72,7 +72,12 @@ export function describeQcCoverage(doc: QcCoverage): string[] {
   const vision = n("unverified_vision");
   const transcripts = n("unverified_transcript");
   const unverified: string[] = [];
-  if (vision > 0) unverified.push(count(vision, "image description", "image descriptions"));
+  const videos = doc.cards.filter(
+    (c) => c.status === "unverified_vision" && !c.asset_types.includes("IMG"),
+  ).length;
+  const images = vision - videos;
+  if (images > 0) unverified.push(count(images, "image description", "image descriptions"));
+  if (videos > 0) unverified.push(count(videos, "video description", "video descriptions"));
   if (transcripts > 0) unverified.push(count(transcripts, "audio transcript", "audio transcripts"));
   if (unverified.length > 0) {
     const plural = vision + transcripts > 1;
