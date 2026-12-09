@@ -250,6 +250,9 @@ $ARGUMENTS
     It also embeds any manifest card whose vectors were not built from its current
     text, such as one an interrupted run left behind. Step 4's dry run lists those
     under `embed only`. Run this step even when the work-list is empty.
+    If the embed store has to be restored, restore its `index.json` and `vectors.bin`
+    only together, from the same backup: the embed run and the publish builds refuse a
+    pair whose vectors do not match the index's record.
 11. **GEO discovery refresh (LS1.4):** `python scripts/build_llms_txt.py` — regenerates
     the `## Cards` sections + provenance line of `web/public/llms.txt` and
     `llms-full.txt` from the promoted manifest. Must run BEFORE `make ship-ready`:
