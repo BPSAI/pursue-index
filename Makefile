@@ -252,10 +252,11 @@ rebuild-derivatives:
 	@# Prior-release claims for this manifest, then the per-card provenance
 	@# payload that joins them with the registry, byte history and pages.json.
 	@# The claim stages are offline and deterministic. The NTRS search is not
-	@# run here (it needs the network): its results from an earlier manifest are
-	@# left out, with a notice, until `pursue provenance ntrs` is run again.
+	@# run here (it needs the network): ntrs_carry keeps the earlier results of
+	@# unchanged cards, and says how many cards `pursue provenance ntrs` must search.
 	@$(PYTHON) -m pursue_index.tier0_sweep
 	@$(PYTHON) -m pursue_index.identifier_resolver
+	@$(PYTHON) -m pursue_index.ntrs_carry
 	@$(PYTHON) -m pursue_index.era_bucketing
 	@cd web && node scripts/build_card_provenance.mjs
 	@# Reads card-provenance.json for the homepage's prior-release filter.

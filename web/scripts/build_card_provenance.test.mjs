@@ -43,6 +43,7 @@ function sources(cards, over = {}) {
     registryRows: over.registryRows ?? [],
     byteHistory: over.byteHistory ?? {},
     pages: over.pages ?? [],
+    cleanedPages: over.cleanedPages ?? [],
     artifacts: {
       tier0: artifact({ claims: over.tier0 ?? [] }),
       identifier: artifact({ claims: over.identifier ?? [] }),
@@ -231,6 +232,30 @@ describe("text sources", () => {
   });
 });
 
+describe("cleaned text", () => {
+  const cleaned = (model_id, text = "words") => ({ card_id: "a", text, model_id });
+  const of = (cleanedPages) => build([card("a", "PDF"), card("b", "PDF")], { cleanedPages });
+
+  test("names the model each cleaned page records, with page counts", () => {
+    const out = of([cleaned("model-b"), cleaned("model-a"), cleaned("model-a")]);
+    assert.deepEqual(out.a.cleaned_text, [
+      { model: "model-a", model_basis: "recorded", pages: 2 },
+      { model: "model-b", model_basis: "recorded", pages: 1 },
+    ]);
+    assert.deepEqual(out.b.cleaned_text, []);
+  });
+
+  test("a cleaned page that records no model has none", () => {
+    for (const missing of ["", undefined]) {
+      assert.deepEqual(of([cleaned(missing)]).a.cleaned_text, [{ model: null, model_basis: null, pages: 1 }]);
+    }
+  });
+
+  test("a page the cleanup left empty is not cleaned text", () => {
+    assert.deepEqual(of([cleaned("model-a", "")]).a.cleaned_text, []);
+  });
+});
+
 describe("output", () => {
   test("input order does not change the bytes", () => {
     const cards = [card("b", "PDF"), card("a", "PDF")];
@@ -254,6 +279,15 @@ describe("committed corpus", () => {
     const ids = [...new Set(src.manifest.cards.map((c) => c.card_id))].sort();
     assert.deepEqual(Object.keys(doc.cards), ids);
     assert.equal(doc.total_cards, ids.length);
+  });
+
+  test("every card with cleaned text names its model", () => {
+    const withText = new Set(src.cleanedPages.filter((p) => p.text).map((p) => p.card_id));
+    assert.ok(withText.size > 0);
+    for (const [id, entry] of Object.entries(doc.cards)) {
+      assert.equal(entry.cleaned_text.length > 0, withText.has(id), id);
+      for (const c of entry.cleaned_text) assert.match(c.model, /^claude-haiku-4-5/, id);
+    }
   });
 
   test("two builds over the same inputs are byte-identical", () => {

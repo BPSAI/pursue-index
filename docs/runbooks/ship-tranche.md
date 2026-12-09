@@ -251,8 +251,10 @@ $ARGUMENTS
     would ship stale — never bypass it.
     It also re-derives the prior-release claims under `data/provenance/` for the
     new manifest and builds `web/public/data/card-provenance.json`, the panel on
-    every card page. NASA NTRS results from an earlier manifest are left out with
-    a notice; run `pursue provenance ntrs` (network) first to refresh them.
+    every card page. NASA NTRS results are kept for cards that did not change. If
+    the `ntrs-carry` line reports NASA rows not searched yet, run
+    `pursue provenance ntrs` (network; it searches only new or changed cards,
+    `--refresh` searches all) and rebuild.
 13. **HUMAN GATE #2 — deploy.** Show the diff + build/test results. On "yes":
     commit on the tranche branch, create a PR to `main`, then merge the PR to deploy.
     (Native CF Workers Builds fire on merge; do NOT use `git push origin main`.)

@@ -37,11 +37,19 @@ export interface TextSource {
   pages: number;
 }
 
+/** The model that cleaned the OCR text shown as "Cleaned". */
+export interface CleanedText {
+  model: string | null;
+  model_basis: string | null;
+  pages: number;
+}
+
 export interface CardProvenanceEntry {
   claim_status: string;
   claim: ProvenanceClaim | null;
   files: ProvenanceFile[];
   text_sources: TextSource[];
+  cleaned_text: CleanedText[];
   altered: boolean;
 }
 
@@ -134,13 +142,20 @@ export function describeClaim(entry: CardProvenanceEntry): ClaimDescription {
   };
 }
 
+/** The model and page count of any text source; a missing model is stated. */
+export function describeCleanedText(source: CleanedText) {
+  return {
+    model: source.model ?? (source.model_basis === "service_default" ? "service default" : "not recorded"),
+    modelNote: source.model_basis ? labelFor(MODEL_BASIS_LABELS, source.model_basis) : null,
+    pages: `${source.pages.toLocaleString("en-US")} ${source.pages === 1 ? "page" : "pages"}`,
+  };
+}
+
 export function describeTextSource(source: TextSource) {
   return {
     method: labelFor(METHOD_LABELS, source.method),
     engine: source.engine,
-    model: source.model ?? (source.model_basis === "service_default" ? "service default" : "not recorded"),
-    modelNote: source.model_basis ? labelFor(MODEL_BASIS_LABELS, source.model_basis) : null,
-    pages: `${source.pages.toLocaleString("en-US")} ${source.pages === 1 ? "page" : "pages"}`,
+    ...describeCleanedText(source),
   };
 }
 

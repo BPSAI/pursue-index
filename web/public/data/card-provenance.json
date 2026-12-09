@@ -46,6 +46,7 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "01765a63bbd3f02f": {
@@ -71,6 +72,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "022308e774bc2f25": {
@@ -93,6 +95,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 6
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 6
         }
       ],
@@ -121,6 +130,13 @@
           "pages": 16
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 16
+        }
+      ],
       "altered": false
     },
     "02fa613f21662149": {
@@ -146,6 +162,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "034173b3a4641614": {
@@ -163,6 +186,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "036bef3a429ef20f": {
@@ -188,6 +212,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "03b017d5b76f3a7e": {
@@ -205,6 +236,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "042b3e178a68a19c": {
@@ -230,6 +262,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "0499d6dc86c848d6": {
@@ -247,6 +286,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "04a82a0332cfe988": {
@@ -264,6 +304,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "04b9179a7637d6ad": {
@@ -289,6 +330,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "051a07582a23df10": {
@@ -311,6 +353,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 45
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 45
         }
       ],
@@ -346,6 +395,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 30
+        }
+      ],
       "altered": false
     },
     "0699b4948ba6fb90": {
@@ -363,6 +419,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "06c5cecc4018786c": {
@@ -388,6 +445,7 @@
           "pages": 6
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "07214d7d1343a4b4": {
@@ -413,6 +471,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "076e3a3c73273efe": {
@@ -438,6 +497,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "07ba861acb370d16": {
@@ -455,6 +521,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "0824ea3832738511": {
@@ -477,6 +544,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 46
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 46
         }
       ],
@@ -505,6 +579,13 @@
           "pages": 6
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 6
+        }
+      ],
       "altered": true
     },
     "08b858a6b7a581fd": {
@@ -522,6 +603,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "09001c140b97a5db": {
@@ -544,6 +626,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 116
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 116
         }
       ],
@@ -572,6 +661,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "09aba3bd555a2a03": {
@@ -589,6 +685,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "09fb644cefa66f93": {
@@ -606,6 +703,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "09fef4b135f48798": {
@@ -623,6 +721,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "0aa52db3ec97c002": {
@@ -645,6 +744,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -673,6 +779,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "0b298cfc9c65a4d6": {
@@ -698,6 +805,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "0cb19530b1379e8c": {
@@ -715,6 +829,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "0cccf7db865c827c": {
@@ -732,6 +847,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "0d7a23b29e6de1bf": {
@@ -754,6 +870,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -782,6 +905,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "0e3b3ec17a9ae021": {
@@ -804,6 +934,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -832,6 +969,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "0f025bcbd048e738": {
@@ -854,6 +998,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -882,6 +1033,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "0fc485e6efefdd92": {
@@ -904,6 +1062,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -941,6 +1106,13 @@
           "pages": 126
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 126
+        }
+      ],
       "altered": true
     },
     "10d757c7b1bf6aa1": {
@@ -958,6 +1130,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "1112b7dd6ccb2120": {
@@ -983,6 +1156,13 @@
           "pages": 6
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 6
+        }
+      ],
       "altered": false
     },
     "11913b109df5d044": {
@@ -1000,6 +1180,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "12a7f37083cf2b87": {
@@ -1025,6 +1206,13 @@
           "pages": 50
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 50
+        }
+      ],
       "altered": false
     },
     "12ae49ccbb59bb04": {
@@ -1042,6 +1230,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "12fdfdceb484077d": {
@@ -1065,6 +1254,13 @@
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
           "pages": 8
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 7
         }
       ],
       "altered": false
@@ -1101,6 +1297,13 @@
           "pages": 271
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 271
+        }
+      ],
       "altered": true
     },
     "149f0e075ae4517d": {
@@ -1123,6 +1326,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 42
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 42
         }
       ],
@@ -1151,6 +1361,13 @@
           "pages": 7
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 7
+        }
+      ],
       "altered": false
     },
     "167f6a21c7238d0c": {
@@ -1176,6 +1393,7 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "1692a5ac126b1882": {
@@ -1198,6 +1416,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 7
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 7
         }
       ],
@@ -1226,6 +1451,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": true
     },
     "1701a0f307714921": {
@@ -1251,6 +1483,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": true
     },
     "171b0f8c71e0ae7d": {
@@ -1276,6 +1509,13 @@
           "pages": 38
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 38
+        }
+      ],
       "altered": false
     },
     "1770d8bd71372ef6": {
@@ -1293,6 +1533,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "17a8cc07fd8c694f": {
@@ -1315,6 +1556,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 181
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 181
         }
       ],
@@ -1343,6 +1591,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "19d8e1d503211c84": {
@@ -1365,6 +1614,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -1393,6 +1649,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "1b33dafd36c74c06": {
@@ -1410,6 +1673,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "1b4f11abb8ce89e0": {
@@ -1432,6 +1696,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 45
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 45
         }
       ],
@@ -1460,6 +1731,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": true
     },
     "1bc28d0e03b79e35": {
@@ -1485,6 +1763,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "1c2287cdf770e344": {
@@ -1507,6 +1786,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 220
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 220
         }
       ],
@@ -1535,6 +1821,13 @@
           "pages": 17
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 17
+        }
+      ],
       "altered": false
     },
     "1cc0bf60aba6d0eb": {
@@ -1560,6 +1853,13 @@
           "pages": 35
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 35
+        }
+      ],
       "altered": false
     },
     "1e5e506cfdc6e993": {
@@ -1577,6 +1877,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "1e63919cc6c3daf4": {
@@ -1599,6 +1900,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -1627,6 +1935,13 @@
           "pages": 8
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 8
+        }
+      ],
       "altered": false
     },
     "205f9d0f627074c3": {
@@ -1649,6 +1964,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -1677,6 +1999,7 @@
           "pages": 5
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "213ab63a7aefa8fd": {
@@ -1709,6 +2032,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 66
+        }
+      ],
       "altered": false
     },
     "2163031bf38f0a63": {
@@ -1726,6 +2056,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "218e167fbd265d91": {
@@ -1748,6 +2079,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 143
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 143
         }
       ],
@@ -1776,6 +2114,13 @@
           "pages": 72
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 72
+        }
+      ],
       "altered": false
     },
     "2201422e542ed597": {
@@ -1798,6 +2143,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 7
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 7
         }
       ],
@@ -1833,6 +2185,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 42
+        }
+      ],
       "altered": false
     },
     "22f4d050e1dad88c": {
@@ -1850,6 +2209,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "239d049dab8c81d5": {
@@ -1875,6 +2235,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": true
     },
     "23e7db6d552332e5": {
@@ -1892,6 +2259,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "247e6e1bd6da7377": {
@@ -1914,6 +2282,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -1942,6 +2317,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "2570557981d64cc7": {
@@ -1964,6 +2346,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -1992,6 +2381,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "2681dbf5da52e042": {
@@ -2017,6 +2407,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "26b02d358ec20061": {
@@ -2039,6 +2430,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 15
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 15
         }
       ],
@@ -2067,6 +2465,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "28f551c3ef1a3d55": {
@@ -2089,6 +2494,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 16
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 16
         }
       ],
@@ -2117,6 +2529,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "2a9f746d66a05666": {
@@ -2134,6 +2553,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "2b6de60628336eb8": {
@@ -2151,6 +2571,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "2b80b41d1b25a46f": {
@@ -2168,6 +2589,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "2b947223739f5bd4": {
@@ -2190,6 +2612,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -2218,6 +2647,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "2c859e85c982478e": {
@@ -2240,6 +2676,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 8
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 8
         }
       ],
@@ -2268,6 +2711,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "2d5ef2241949cd51": {
@@ -2293,6 +2743,13 @@
           "pages": 4
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": false
     },
     "2d67ff61a60197c1": {
@@ -2310,6 +2767,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "2fde9a0c4dee513c": {
@@ -2327,6 +2785,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "2fecc4f3b434e64d": {
@@ -2349,6 +2808,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 7
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 7
         }
       ],
@@ -2377,6 +2843,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "31064dd56886eae1": {
@@ -2399,6 +2866,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -2427,6 +2901,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "323b9443e6f5ea56": {
@@ -2449,6 +2930,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -2477,6 +2965,13 @@
           "pages": 5
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": false
     },
     "33cca99659328520": {
@@ -2499,6 +2994,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 7
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 7
         }
       ],
@@ -2527,6 +3029,13 @@
           "pages": 4
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": false
     },
     "347808dc9e66aa78": {
@@ -2549,6 +3058,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 77
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 77
         }
       ],
@@ -2577,6 +3093,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "35e0a7cff95a3e93": {
@@ -2602,6 +3119,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "36bcfe2cfb5f3f54": {
@@ -2627,6 +3145,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": true
     },
     "3733c21347b9cf9c": {
@@ -2649,6 +3174,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 6
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 6
         }
       ],
@@ -2686,6 +3218,13 @@
           "pages": 7
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 7
+        }
+      ],
       "altered": false
     },
     "3893e5d0279db3b1": {
@@ -2711,6 +3250,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "38c1c66ea5d971c9": {
@@ -2743,6 +3283,13 @@
           "pages": 7
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 531
+        }
+      ],
       "altered": false
     },
     "38e700c6f51082f0": {
@@ -2765,6 +3312,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -2793,6 +3347,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "39c999bd61b2e20f": {
@@ -2815,6 +3376,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 6
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 6
         }
       ],
@@ -2843,6 +3411,13 @@
           "pages": 8
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 8
+        }
+      ],
       "altered": false
     },
     "3a5445e8aa7985d4": {
@@ -2865,6 +3440,13 @@
           "engine": "llm-anthropic",
           "model": null,
           "model_basis": null,
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -2893,6 +3475,13 @@
           "pages": 298
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 298
+        }
+      ],
       "altered": false
     },
     "3b36f3dc3b51cf3b": {
@@ -2915,6 +3504,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -2943,6 +3539,13 @@
           "pages": 5
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": false
     },
     "3d74932e77e7868e": {
@@ -2965,6 +3568,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 5
         }
       ],
@@ -3002,6 +3612,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "40a4c3e0843b0de7": {
@@ -3019,6 +3630,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "40fedc1b5ac50804": {
@@ -3041,6 +3653,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 10
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 10
         }
       ],
@@ -3069,6 +3688,13 @@
           "pages": 10
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 10
+        }
+      ],
       "altered": false
     },
     "414f485a5a580d74": {
@@ -3086,6 +3712,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "419ad0ffefd1343c": {
@@ -3118,6 +3745,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 59
+        }
+      ],
       "altered": false
     },
     "41b2beb95f631614": {
@@ -3143,6 +3777,13 @@
           "pages": 17
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 17
+        }
+      ],
       "altered": false
     },
     "41ba3dea9b211d5c": {
@@ -3160,6 +3801,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "42158cfc89c7ab84": {
@@ -3177,6 +3819,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "4382ccbf2a39513d": {
@@ -3202,6 +3845,13 @@
           "pages": 5
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": false
     },
     "43981ff03d1a20cd": {
@@ -3224,6 +3874,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 5
         }
       ],
@@ -3261,6 +3918,13 @@
           "pages": 9
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 9
+        }
+      ],
       "altered": false
     },
     "44209964c97d2c53": {
@@ -3278,6 +3942,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "4555d94dd6067f57": {
@@ -3312,6 +3977,13 @@
           "pages": 7
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 7
+        }
+      ],
       "altered": false
     },
     "45588f73ddfaad6d": {
@@ -3337,6 +4009,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "45f736169651df3b": {
@@ -3354,6 +4027,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "4649af95e88b6643": {
@@ -3371,6 +4045,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "464f81c988dcee9e": {
@@ -3396,6 +4071,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "468222f8338376d2": {
@@ -3418,6 +4094,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 56
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 56
         }
       ],
@@ -3446,6 +4129,13 @@
           "pages": 4
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": false
     },
     "46d871c93e4585fd": {
@@ -3463,6 +4153,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "47785325ca6c118d": {
@@ -3488,6 +4179,13 @@
           "pages": 36
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 36
+        }
+      ],
       "altered": false
     },
     "47cb76adb62d7e44": {
@@ -3505,6 +4203,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "4825c416e6afe557": {
@@ -3527,6 +4226,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -3571,6 +4277,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 192
+        }
+      ],
       "altered": true
     },
     "48502ae871d53621": {
@@ -3593,6 +4306,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -3621,6 +4341,13 @@
           "pages": 4
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": true
     },
     "49e0690a6f5bb74f": {
@@ -3646,6 +4373,13 @@
           "pages": 5
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": false
     },
     "4af74afe8dc054bc": {
@@ -3663,6 +4397,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "4afde1c0cbccf94e": {
@@ -3688,6 +4423,13 @@
           "pages": 20
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 20
+        }
+      ],
       "altered": false
     },
     "4b0bd5b1c75a0c6f": {
@@ -3705,6 +4447,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "4b68726be4af8ff9": {
@@ -3739,6 +4482,13 @@
           "pages": 15
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 15
+        }
+      ],
       "altered": true
     },
     "4cf7750d0dd1edd3": {
@@ -3764,6 +4514,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "4ea340f612c3f8c2": {
@@ -3789,6 +4540,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "5193addba248e2e6": {
@@ -3806,6 +4564,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "519c181f4a5aede0": {
@@ -3828,6 +4587,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 57
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 57
         }
       ],
@@ -3856,6 +4622,13 @@
           "pages": 27
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 27
+        }
+      ],
       "altered": false
     },
     "55f5f0db04de21f2": {
@@ -3881,6 +4654,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "568e636bceebb3e7": {
@@ -3903,6 +4683,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 4
         }
       ],
@@ -3938,6 +4725,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 339
+        }
+      ],
       "altered": false
     },
     "56c379b8fb673028": {
@@ -3955,6 +4749,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "57b9d4711a5ad034": {
@@ -3977,6 +4772,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 54
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 54
         }
       ],
@@ -4005,6 +4807,13 @@
           "pages": 10
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 10
+        }
+      ],
       "altered": false
     },
     "58402012053be609": {
@@ -4022,6 +4831,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "5847028ebb855cf8": {
@@ -4047,6 +4857,13 @@
           "pages": 5
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": true
     },
     "59bb7a090a1c8af6": {
@@ -4064,6 +4881,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "5a1026673150b72f": {
@@ -4086,6 +4904,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 4
         }
       ],
@@ -4114,6 +4939,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "5d9d3147f0b62d0c": {
@@ -4139,6 +4965,13 @@
           "pages": 4
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": true
     },
     "5e7c32c5682fc491": {
@@ -4156,6 +4989,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "5ecebc7c28a8d8c7": {
@@ -4197,6 +5031,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 213
+        }
+      ],
       "altered": true
     },
     "5ef405481cb69a03": {
@@ -4222,6 +5063,7 @@
           "pages": 2049
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "5f526642200e3985": {
@@ -4239,6 +5081,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "5f5553c56c931b34": {
@@ -4256,6 +5099,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "5f5e3ee158c91a63": {
@@ -4273,6 +5117,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "5ffbe11403179567": {
@@ -4290,6 +5135,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "6058b5fa79221835": {
@@ -4315,6 +5161,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "613dc8ef961f9399": {
@@ -4340,6 +5187,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "619c9d455bbb6bb5": {
@@ -4362,6 +5210,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 57
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 57
         }
       ],
@@ -4390,6 +5245,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "628ebe1fba435604": {
@@ -4415,6 +5277,13 @@
           "pages": 33
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 33
+        }
+      ],
       "altered": false
     },
     "62abad9fdfc1652e": {
@@ -4432,6 +5301,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "63c47bad93af4c92": {
@@ -4457,6 +5327,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": true
     },
     "645f4e5fb99f3a03": {
@@ -4474,6 +5351,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "64b4b5770a796616": {
@@ -4499,6 +5377,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "65bf775b2dfd9f61": {
@@ -4521,6 +5406,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 30
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 30
         }
       ],
@@ -4556,6 +5448,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 221
+        }
+      ],
       "altered": false
     },
     "669dd29723dd423f": {
@@ -4581,6 +5480,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "66aa3ed8dece9d00": {
@@ -4598,6 +5504,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "672ae7eab15481ff": {
@@ -4623,6 +5530,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": true
     },
     "67ab3ffef2aecf70": {
@@ -4645,6 +5559,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -4689,6 +5610,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 8
+        }
+      ],
       "altered": true
     },
     "69f1874d972fb44c": {
@@ -4714,6 +5642,7 @@
           "pages": 15
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "6a7a525ada83a4d6": {
@@ -4736,6 +5665,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 134
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 134
         }
       ],
@@ -4764,6 +5700,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "6bda02c546051f43": {
@@ -4786,6 +5723,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 7
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 7
         }
       ],
@@ -4814,6 +5758,13 @@
           "pages": 156
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 156
+        }
+      ],
       "altered": false
     },
     "6c65ac68d3cf00f3": {
@@ -4831,6 +5782,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "6d7faf71150107e9": {
@@ -4853,6 +5805,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -4881,6 +5840,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": true
     },
     "6e05a612ac25118f": {
@@ -4898,6 +5864,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "6f5beb626837fa74": {
@@ -4920,6 +5887,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 6
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 6
         }
       ],
@@ -4948,6 +5922,13 @@
           "pages": 6
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 6
+        }
+      ],
       "altered": false
     },
     "71634d539b50cb08": {
@@ -4970,6 +5951,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 8
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 8
         }
       ],
@@ -4998,6 +5986,13 @@
           "pages": 6
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 6
+        }
+      ],
       "altered": false
     },
     "765a28effad5ab93": {
@@ -5023,6 +6018,13 @@
           "pages": 216
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 216
+        }
+      ],
       "altered": false
     },
     "76780f0336af79e1": {
@@ -5040,6 +6042,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "774ebdca92c34892": {
@@ -5062,6 +6065,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 6
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 6
         }
       ],
@@ -5090,6 +6100,13 @@
           "pages": 113
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 113
+        }
+      ],
       "altered": false
     },
     "78236aa834b34246": {
@@ -5107,6 +6124,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "78312c1c607632c6": {
@@ -5129,6 +6147,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -5157,6 +6182,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "784dc42f885dc12e": {
@@ -5182,6 +6214,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "78cc379f877a9b6f": {
@@ -5204,6 +6237,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -5232,6 +6272,13 @@
           "pages": 16
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 16
+        }
+      ],
       "altered": true
     },
     "79507cf7383f8c6b": {
@@ -5254,6 +6301,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 38
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 38
         }
       ],
@@ -5282,6 +6336,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "79fc255ea64dc7be": {
@@ -5304,6 +6359,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 57
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 57
         }
       ],
@@ -5332,6 +6394,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "7acc575e603e3e42": {
@@ -5349,6 +6418,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "7ae45b701d61a023": {
@@ -5374,6 +6444,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "7aede23a09ee4c6b": {
@@ -5391,6 +6468,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "7b0ca66a91c704d1": {
@@ -5413,6 +6491,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -5441,6 +6526,13 @@
           "pages": 6
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 6
+        }
+      ],
       "altered": false
     },
     "7bd99ac64660258e": {
@@ -5463,6 +6555,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 17
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 17
         }
       ],
@@ -5491,6 +6590,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "7c0e38a8a433ebaa": {
@@ -5516,6 +6616,13 @@
           "pages": 86
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 86
+        }
+      ],
       "altered": false
     },
     "7c49f1a10e1d45ec": {
@@ -5533,6 +6640,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "7c5da8ac3a325589": {
@@ -5550,6 +6658,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "7d1b50162c29378a": {
@@ -5572,6 +6681,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -5616,6 +6732,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 181
+        }
+      ],
       "altered": true
     },
     "7d5b9bff15c9a44d": {
@@ -5633,6 +6756,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "7e0b4624ee81788e": {
@@ -5667,6 +6791,13 @@
           "pages": 7
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 7
+        }
+      ],
       "altered": false
     },
     "7f9ed9588e40c25f": {
@@ -5689,6 +6820,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -5717,6 +6855,13 @@
           "pages": 178
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 177
+        }
+      ],
       "altered": true
     },
     "804d5367a7e29ee0": {
@@ -5734,6 +6879,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "811e54fbf8cff4cc": {
@@ -5759,6 +6905,13 @@
           "pages": 42
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 42
+        }
+      ],
       "altered": false
     },
     "814d0aa44e632c73": {
@@ -5776,6 +6929,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "8156067f7ff4b983": {
@@ -5798,6 +6952,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 4
         }
       ],
@@ -5826,6 +6987,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "81a3947abfb387af": {
@@ -5848,6 +7010,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 25
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 25
         }
       ],
@@ -5876,6 +7045,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "82159bfd9c8a37a2": {
@@ -5898,6 +7074,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 11
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 11
         }
       ],
@@ -5926,6 +7109,13 @@
           "pages": 141
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 141
+        }
+      ],
       "altered": false
     },
     "83710a4764f1d256": {
@@ -5943,6 +7133,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "83aa439781e60e7b": {
@@ -5968,6 +7159,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "83de7afa55d15b09": {
@@ -5985,6 +7183,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "852224ee097b52cf": {
@@ -6007,6 +7206,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 8
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 8
         }
       ],
@@ -6035,6 +7241,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "85845b4df2788776": {
@@ -6057,6 +7270,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -6085,6 +7305,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "85fd315af4b25993": {
@@ -6110,6 +7337,13 @@
           "pages": 42
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 42
+        }
+      ],
       "altered": false
     },
     "86c966cdd1f9f31a": {
@@ -6127,6 +7361,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "878ff82834953ea7": {
@@ -6149,6 +7384,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -6177,6 +7419,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "87e825d57fc835d5": {
@@ -6199,6 +7448,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 7
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 7
         }
       ],
@@ -6227,6 +7483,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": true
     },
     "88479e3245f9bf15": {
@@ -6249,6 +7512,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 4
         }
       ],
@@ -6286,6 +7556,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "8a91112c87333afb": {
@@ -6308,6 +7585,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 17
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 17
         }
       ],
@@ -6336,6 +7620,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "8bb54e0aec5e91ad": {
@@ -6358,6 +7649,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 11
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 11
         }
       ],
@@ -6402,6 +7700,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 289
+        }
+      ],
       "altered": true
     },
     "8c22358135a85824": {
@@ -6427,6 +7732,13 @@
           "pages": 85
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 85
+        }
+      ],
       "altered": false
     },
     "8c4dcc4cb8f0126f": {
@@ -6444,6 +7756,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "8d0b85ce46109d06": {
@@ -6469,6 +7782,13 @@
           "pages": 4
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": true
     },
     "8d3833f36d05ec03": {
@@ -6486,6 +7806,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "8dfcf1050947c6d3": {
@@ -6511,6 +7832,13 @@
           "pages": 406
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 401
+        }
+      ],
       "altered": false
     },
     "8e4cbdbd3583feba": {
@@ -6533,6 +7861,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -6561,6 +7896,13 @@
           "pages": 8
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 8
+        }
+      ],
       "altered": false
     },
     "8f354cf1d1f821f0": {
@@ -6586,6 +7928,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": true
     },
     "8f68a0b98c4647ab": {
@@ -6603,6 +7952,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "907982561e907539": {
@@ -6625,6 +7975,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 5
         }
       ],
@@ -6653,6 +8010,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "90fb386c2e32f003": {
@@ -6675,6 +8033,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 31
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 31
         }
       ],
@@ -6703,6 +8068,13 @@
           "pages": 6
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 6
+        }
+      ],
       "altered": false
     },
     "91887620fa8361e5": {
@@ -6725,6 +8097,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -6753,6 +8132,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "92ae35347234224a": {
@@ -6775,6 +8161,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -6803,6 +8196,13 @@
           "pages": 57
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 57
+        }
+      ],
       "altered": false
     },
     "9317a6ea91f7425c": {
@@ -6825,6 +8225,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 28
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 28
         }
       ],
@@ -6853,6 +8260,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "942f77cebc0a64c6": {
@@ -6878,6 +8286,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "9532749afe2d4273": {
@@ -6895,6 +8310,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "954d1e1944bc6d17": {
@@ -6929,6 +8345,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": true
     },
     "96f4d5e8c8f90ee5": {
@@ -6954,6 +8377,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "972621a74b470223": {
@@ -6976,6 +8406,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 29
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 29
         }
       ],
@@ -7013,6 +8450,13 @@
           "pages": 94
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 94
+        }
+      ],
       "altered": true
     },
     "979639dbe9247069": {
@@ -7038,6 +8482,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "9877727cd0d1bbfe": {
@@ -7060,6 +8505,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -7088,6 +8540,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "98c1575170956515": {
@@ -7110,6 +8569,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 253
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 253
         }
       ],
@@ -7147,6 +8613,13 @@
           "pages": 6
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 6
+        }
+      ],
       "altered": false
     },
     "9967c1c0868ab289": {
@@ -7177,6 +8650,13 @@
           "model": "dots.mocr",
           "model_basis": "pipeline_setting",
           "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 44
         }
       ],
       "altered": false
@@ -7220,6 +8700,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 189
+        }
+      ],
       "altered": true
     },
     "99c19cd85911e400": {
@@ -7237,6 +8724,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "9a0a2d62e9f47eb8": {
@@ -7259,6 +8747,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 6
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 6
         }
       ],
@@ -7287,6 +8782,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "9bd42e0157fe4697": {
@@ -7309,6 +8811,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 26
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 26
         }
       ],
@@ -7337,6 +8846,13 @@
           "pages": 5
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": false
     },
     "9dfbbb6de5c73272": {
@@ -7354,6 +8870,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "9e2c2621d67dde12": {
@@ -7376,6 +8893,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 6
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 6
         }
       ],
@@ -7404,6 +8928,13 @@
           "pages": 28
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 28
+        }
+      ],
       "altered": true
     },
     "9ed140b9186c20c5": {
@@ -7429,6 +8960,7 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "9fdc75d250206f65": {
@@ -7446,6 +8978,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "9fedb1373b50d856": {
@@ -7463,6 +8996,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "a021a640e3108c35": {
@@ -7480,6 +9014,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "a0af4c515f2652c5": {
@@ -7505,6 +9040,13 @@
           "pages": 10
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 10
+        }
+      ],
       "altered": false
     },
     "a0c6bbafa1b45010": {
@@ -7522,6 +9064,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "a0ec63eff6d4d643": {
@@ -7547,6 +9090,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "a14bb8678727f0c0": {
@@ -7569,6 +9113,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -7597,6 +9148,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "a33faf4c40674462": {
@@ -7619,6 +9177,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 7
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 7
         }
       ],
@@ -7647,6 +9212,13 @@
           "pages": 78
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 78
+        }
+      ],
       "altered": false
     },
     "a3a9754af3184c3b": {
@@ -7669,6 +9241,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 5
         }
       ],
@@ -7697,6 +9276,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "a417f61b2dbd671f": {
@@ -7719,6 +9305,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -7747,6 +9340,13 @@
           "pages": 210
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 210
+        }
+      ],
       "altered": false
     },
     "a7455a1d0c406174": {
@@ -7772,6 +9372,7 @@
           "pages": 1047
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "a7ec8e0ae80d9061": {
@@ -7789,6 +9390,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "a814dead4ae07667": {
@@ -7811,6 +9413,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 55
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 55
         }
       ],
@@ -7839,6 +9448,13 @@
           "pages": 7
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 7
+        }
+      ],
       "altered": false
     },
     "a86dbdfe36cc97a3": {
@@ -7856,6 +9472,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "a86f79c3de423c13": {
@@ -7881,6 +9498,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "a878d3e7a9cae5be": {
@@ -7898,6 +9516,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "a8ec637d35fd011e": {
@@ -7920,6 +9539,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 312
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 312
         }
       ],
@@ -7948,6 +9574,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "aa5c76b65d29b476": {
@@ -7973,6 +9600,13 @@
           "pages": 51
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 51
+        }
+      ],
       "altered": false
     },
     "aa638778a043c89c": {
@@ -7990,6 +9624,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "aaafecbc47103f4b": {
@@ -8015,6 +9650,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "aabeb328d198e646": {
@@ -8037,6 +9679,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 21
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 21
         }
       ],
@@ -8072,6 +9721,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 55
+        }
+      ],
       "altered": false
     },
     "ac9f24575bf2c5de": {
@@ -8094,6 +9750,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 32
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 32
         }
       ],
@@ -8129,6 +9792,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 42
+        }
+      ],
       "altered": false
     },
     "ad63a61ed36f167c": {
@@ -8151,6 +9821,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -8188,6 +9865,13 @@
           "pages": 217
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 217
+        }
+      ],
       "altered": true
     },
     "adf867b347d0d376": {
@@ -8213,6 +9897,7 @@
           "pages": 5
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "ae5a00986bae42be": {
@@ -8230,6 +9915,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "ae790d0f8fc88afb": {
@@ -8255,6 +9941,13 @@
           "pages": 32
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 32
+        }
+      ],
       "altered": false
     },
     "aec4d4da8ac17636": {
@@ -8272,6 +9965,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "aef933642db8134a": {
@@ -8297,6 +9991,13 @@
           "pages": 8
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 8
+        }
+      ],
       "altered": false
     },
     "af047a976bac0c89": {
@@ -8319,6 +10020,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -8356,6 +10064,13 @@
           "pages": 40
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 40
+        }
+      ],
       "altered": true
     },
     "b02c9d82381561f8": {
@@ -8378,6 +10093,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 8
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 8
         }
       ],
@@ -8406,6 +10128,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "b0fa7140b0776b42": {
@@ -8428,6 +10157,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 34
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 34
         }
       ],
@@ -8456,6 +10192,13 @@
           "pages": 37
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 37
+        }
+      ],
       "altered": false
     },
     "b1c6f5c4a7fbeee1": {
@@ -8478,6 +10221,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -8506,6 +10256,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "b21122b1b7b2d953": {
@@ -8531,6 +10288,13 @@
           "pages": 6
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 6
+        }
+      ],
       "altered": false
     },
     "b242f32347c819a5": {
@@ -8548,6 +10312,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "b246c782b16be168": {
@@ -8582,6 +10347,13 @@
           "pages": 209
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 209
+        }
+      ],
       "altered": true
     },
     "b279eac8e49cf4fe": {
@@ -8607,6 +10379,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": true
     },
     "b27e6c5aaf095d57": {
@@ -8624,6 +10403,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "b2a7526ec9774d17": {
@@ -8641,6 +10421,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "b3cb1b38bffcb4eb": {
@@ -8663,6 +10444,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -8691,6 +10479,13 @@
           "pages": 34
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 34
+        }
+      ],
       "altered": false
     },
     "b4916a5d2b6d8f0f": {
@@ -8716,6 +10511,13 @@
           "pages": 34
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 34
+        }
+      ],
       "altered": false
     },
     "b496575fcd6e393d": {
@@ -8733,6 +10535,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "b4dc3f79f7616313": {
@@ -8750,6 +10553,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "b60b84a66715204a": {
@@ -8772,6 +10576,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 209
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 209
         }
       ],
@@ -8800,6 +10611,13 @@
           "pages": 4
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": false
     },
     "b6549669cd12c33f": {
@@ -8817,6 +10635,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "b73a7101dc25e2ad": {
@@ -8842,6 +10661,13 @@
           "pages": 27
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 27
+        }
+      ],
       "altered": false
     },
     "b771e5a588793b5d": {
@@ -8859,6 +10685,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "b77560f5f255a661": {
@@ -8881,6 +10708,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 23
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 23
         }
       ],
@@ -8909,6 +10743,13 @@
           "pages": 25
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 25
+        }
+      ],
       "altered": false
     },
     "b87355e7ab051114": {
@@ -8931,6 +10772,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 49
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 49
         }
       ],
@@ -8959,6 +10807,13 @@
           "pages": 9
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 9
+        }
+      ],
       "altered": false
     },
     "ba30b5fdb4f6d153": {
@@ -8984,6 +10839,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "ba7b99c93f272808": {
@@ -9009,6 +10865,13 @@
           "pages": 15
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 15
+        }
+      ],
       "altered": false
     },
     "bb61c203319b4b25": {
@@ -9026,6 +10889,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "bbc494426d526bdc": {
@@ -9051,6 +10915,13 @@
           "pages": 10
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 10
+        }
+      ],
       "altered": false
     },
     "bbd205a2256b39c9": {
@@ -9068,6 +10939,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "bbed279533fca922": {
@@ -9085,6 +10957,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "bcb9232007cbebf4": {
@@ -9107,6 +10980,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -9151,6 +11031,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 183
+        }
+      ],
       "altered": true
     },
     "bd0ac2e91db204dd": {
@@ -9168,6 +11055,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "bd9411951868bc3e": {
@@ -9193,6 +11081,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "bdf033d4a47eaad3": {
@@ -9215,6 +11104,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -9243,6 +11139,13 @@
           "pages": 5
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": false
     },
     "be226374e719c729": {
@@ -9265,6 +11168,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 144
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 144
         }
       ],
@@ -9293,6 +11203,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": true
     },
     "bec4cc1e81a258eb": {
@@ -9310,6 +11227,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "bf08008b8a1aa79e": {
@@ -9335,6 +11253,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "bff6df8420d4cbdc": {
@@ -9352,6 +11277,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "c094d943b5fcf8a2": {
@@ -9374,6 +11300,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 19
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 19
         }
       ],
@@ -9402,6 +11335,13 @@
           "pages": 10
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 10
+        }
+      ],
       "altered": false
     },
     "c0bf728e03f3f8c2": {
@@ -9424,6 +11364,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 6
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 6
         }
       ],
@@ -9452,6 +11399,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "c178dd1cd7415f1c": {
@@ -9469,6 +11417,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "c1c59236394f7b14": {
@@ -9503,6 +11452,13 @@
           "pages": 6
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 6
+        }
+      ],
       "altered": false
     },
     "c2961d7ccb95ae45": {
@@ -9525,6 +11481,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -9553,6 +11516,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "c304734c04357887": {
@@ -9575,6 +11545,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -9603,6 +11580,13 @@
           "pages": 7
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 7
+        }
+      ],
       "altered": true
     },
     "c4da38582fc64334": {
@@ -9620,6 +11604,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "c50be3b65e2340d6": {
@@ -9637,6 +11622,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "c529da40cb35cf7f": {
@@ -9659,6 +11645,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -9687,6 +11680,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": true
     },
     "c5850afb384c768b": {
@@ -9704,6 +11704,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "c788c17e8cc32230": {
@@ -9738,6 +11739,13 @@
           "pages": 7
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 7
+        }
+      ],
       "altered": false
     },
     "c86ed74d472f44e2": {
@@ -9755,6 +11763,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "c8d89f235e487961": {
@@ -9777,6 +11786,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 224
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 224
         }
       ],
@@ -9805,6 +11821,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "c9a17def8cbea854": {
@@ -9830,6 +11853,13 @@
           "pages": 36
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 36
+        }
+      ],
       "altered": false
     },
     "c9ce3532ab1da4db": {
@@ -9847,6 +11877,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "ca4a3d21010eda4b": {
@@ -9872,6 +11903,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "ca537f49a429b502": {
@@ -9889,6 +11927,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "ca69163315f5ff40": {
@@ -9912,6 +11951,13 @@
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
           "pages": 585
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 584
         }
       ],
       "altered": false
@@ -9939,6 +11985,13 @@
           "pages": 5
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": false
     },
     "cb8be77a22e07f9b": {
@@ -9956,6 +12009,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "cc33e8c352fc80ce": {
@@ -9981,6 +12035,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "cc72a9adcc562f7a": {
@@ -9998,6 +12059,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "ccb9a10f4d8b2c3d": {
@@ -10020,6 +12082,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -10048,6 +12117,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": true
     },
     "cd8858cf829e6ef7": {
@@ -10065,6 +12141,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "ce9a5971eec321e8": {
@@ -10087,6 +12164,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 4
         }
       ],
@@ -10115,6 +12199,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "cf4f6f5ebf7dfd51": {
@@ -10132,6 +12217,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "cf5c53c84485c70d": {
@@ -10149,6 +12235,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "d02f9eac223b1525": {
@@ -10166,6 +12253,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "d14e0371a5bf0f5e": {
@@ -10188,6 +12276,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 11
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 11
         }
       ],
@@ -10216,6 +12311,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "d3cb04b8e4d55dc1": {
@@ -10241,6 +12337,13 @@
           "pages": 4
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": false
     },
     "d42052963cb29aaa": {
@@ -10258,6 +12361,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "d6016299267e9604": {
@@ -10280,6 +12384,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 60
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 60
         }
       ],
@@ -10308,6 +12419,13 @@
           "pages": 32
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 32
+        }
+      ],
       "altered": false
     },
     "d6efb186cd925560": {
@@ -10325,6 +12443,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "d7538e35ff11c7d3": {
@@ -10350,6 +12469,13 @@
           "pages": 4
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": false
     },
     "d7c07f24a96f8bac": {
@@ -10367,6 +12493,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "d7db401d52ec0bfc": {
@@ -10389,6 +12516,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 72
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 72
         }
       ],
@@ -10417,6 +12551,13 @@
           "pages": 8
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 8
+        }
+      ],
       "altered": false
     },
     "d7fb87e7264437e1": {
@@ -10442,6 +12583,13 @@
           "pages": 5
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": false
     },
     "d8944e2bc6627e5d": {
@@ -10459,6 +12607,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "d8e5687dc870892d": {
@@ -10502,6 +12651,13 @@
           "pages": 9
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 9
+        }
+      ],
       "altered": false
     },
     "d973d98ce1f1f852": {
@@ -10524,6 +12680,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 7
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 7
         }
       ],
@@ -10552,6 +12715,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "da533c72f476d84f": {
@@ -10577,6 +12747,13 @@
           "pages": 245
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 245
+        }
+      ],
       "altered": false
     },
     "da746aeac188479d": {
@@ -10594,6 +12771,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "db390eba790bd5cd": {
@@ -10619,6 +12797,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "dc9f45a9ec6feb00": {
@@ -10641,6 +12820,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -10669,6 +12855,13 @@
           "pages": 66
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 66
+        }
+      ],
       "altered": false
     },
     "df43a479bc891969": {
@@ -10691,6 +12884,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -10719,6 +12919,13 @@
           "pages": 37
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 37
+        }
+      ],
       "altered": false
     },
     "e04b05b132f03e28": {
@@ -10736,6 +12943,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "e07aead6d20b2925": {
@@ -10753,6 +12961,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "e07c4debd3995e21": {
@@ -10770,6 +12979,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "e17f6bbdcf28f734": {
@@ -10792,6 +13002,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 14
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 14
         }
       ],
@@ -10827,6 +13044,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 221
+        }
+      ],
       "altered": false
     },
     "e19fbb338efc608c": {
@@ -10849,6 +13073,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -10886,6 +13117,13 @@
           "pages": 19
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 19
+        }
+      ],
       "altered": false
     },
     "e277f0b4d0fa62b9": {
@@ -10908,6 +13146,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 4
         }
       ],
@@ -10936,6 +13181,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "e5c4575f838f0175": {
@@ -10958,6 +13204,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 4
         }
       ],
@@ -10993,6 +13246,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 288
+        }
+      ],
       "altered": false
     },
     "e7f5382c5349c6e8": {
@@ -11018,6 +13278,13 @@
           "pages": 19
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 19
+        }
+      ],
       "altered": false
     },
     "e7fe45b51f32ed87": {
@@ -11040,6 +13307,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 4
         }
       ],
@@ -11077,6 +13351,13 @@
           "pages": 124
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 124
+        }
+      ],
       "altered": true
     },
     "e924a48f55719a0d": {
@@ -11094,6 +13375,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "e93f6997811954dc": {
@@ -11116,6 +13398,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -11171,6 +13460,13 @@
           "pages": 10
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 10
+        }
+      ],
       "altered": false
     },
     "ea18e274b06b352e": {
@@ -11193,6 +13489,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 4
         }
       ],
@@ -11221,6 +13524,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "ea2e2a6496bbdbb1": {
@@ -11238,6 +13548,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "eb84be089be1d2ad": {
@@ -11260,6 +13571,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -11288,6 +13606,7 @@
           "pages": 18
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "ed585fe68e3c4e7e": {
@@ -11313,6 +13632,13 @@
           "pages": 10
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 10
+        }
+      ],
       "altered": true
     },
     "eda0a3d37c6dbbc3": {
@@ -11335,6 +13661,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -11370,6 +13703,13 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "ef779c3f0f7ba4d3": {
@@ -11395,6 +13735,7 @@
           "pages": 2
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "f101096677191bf4": {
@@ -11412,6 +13753,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "f2a08ed7a261c1a2": {
@@ -11429,6 +13771,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "f2ddd70dd412e9a6": {
@@ -11454,6 +13797,13 @@
           "pages": 4
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": false
     },
     "f3ef3a248b605aa0": {
@@ -11471,6 +13821,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "f42c11ca158aeffc": {
@@ -11505,6 +13856,13 @@
           "pages": 18
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 18
+        }
+      ],
       "altered": true
     },
     "f4ab0c81beca7768": {
@@ -11527,6 +13885,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 7
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 7
         }
       ],
@@ -11555,6 +13920,13 @@
           "pages": 4
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": false
     },
     "f55d5c010b11b301": {
@@ -11572,6 +13944,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "f634a8f291eb0280": {
@@ -11589,6 +13962,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "f6935b10dea56aa5": {
@@ -11611,6 +13985,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 325
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 325
         }
       ],
@@ -11639,6 +14020,13 @@
           "pages": 7
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 7
+        }
+      ],
       "altered": false
     },
     "f70c87daafb7daa0": {
@@ -11656,6 +14044,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "f85532f0514320be": {
@@ -11690,6 +14079,13 @@
           "pages": 205
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 205
+        }
+      ],
       "altered": true
     },
     "f8810c11687af675": {
@@ -11707,6 +14103,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "f8bd1f11b7a2ae48": {
@@ -11732,6 +14129,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": true
     },
     "fa01f053b19d1511": {
@@ -11749,6 +14153,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "fa24eb58219a8dff": {
@@ -11783,6 +14188,13 @@
           "pages": 137
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 137
+        }
+      ],
       "altered": true
     },
     "fa93265239231a44": {
@@ -11805,6 +14217,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 4
         }
       ],
@@ -11833,6 +14252,13 @@
           "pages": 5
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": false
     },
     "fad6007114b5eb63": {
@@ -11855,6 +14281,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 8
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 8
         }
       ],
@@ -11883,6 +14316,13 @@
           "pages": 3
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "fc95f65e81965edf": {
@@ -11905,6 +14345,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 3
         }
       ],
@@ -11933,6 +14380,7 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "fcbd7e953ec292de": {
@@ -11950,6 +14398,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "fd342b7508668b0e": {
@@ -11972,6 +14421,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 2
         }
       ],
@@ -12007,6 +14463,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 49
+        }
+      ],
       "altered": false
     },
     "fd8286ffc6fbc1fb": {
@@ -12029,6 +14492,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 1
         }
       ],
@@ -12057,6 +14527,13 @@
           "pages": 7
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 7
+        }
+      ],
       "altered": false
     },
     "fec5b139eb7b0a4f": {
@@ -12082,6 +14559,13 @@
           "pages": 253
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 253
+        }
+      ],
       "altered": false
     },
     "ff28c2957fe10ad3": {
@@ -12099,6 +14583,7 @@
         }
       ],
       "text_sources": [],
+      "cleaned_text": [],
       "altered": false
     },
     "ff30c985595153f3": {
@@ -12121,6 +14606,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 5
         }
       ],
@@ -12149,6 +14641,13 @@
           "pages": 1
         }
       ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "ffd9dfd4bceb163f": {
@@ -12174,6 +14673,7 @@
           "pages": 36
         }
       ],
+      "cleaned_text": [],
       "altered": false
     },
     "ffea128d68063d60": {
@@ -12196,6 +14696,13 @@
           "engine": "llm",
           "model": "claude-sonnet-4-6",
           "model_basis": "pipeline_setting",
+          "pages": 155
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
           "pages": 155
         }
       ],
