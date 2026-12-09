@@ -13,6 +13,7 @@ import {
 } from "./reader-format.ts";
 import { type CleanedPayload } from "./cleaned-pages.ts";
 import { loadAssetJson } from "../lib/chunked-asset.js";
+import { isVisionDescription } from "../lib/card-lead-text.ts";
 
 interface PageDoc {
   id: string;
@@ -213,6 +214,11 @@ export default function CardOcrIsland({ cardId, base, assetType, assetUrl }: Pro
     [pages],
   );
 
+  const descriptionsOnly = useMemo(() => {
+    const withText = pages.filter((p) => p.text.trim());
+    return withText.length > 0 && withText.every((p) => isVisionDescription(p.text));
+  }, [pages]);
+
   if (status === "loading") {
     return (
       <div class="space-y-3">
@@ -263,7 +269,8 @@ export default function CardOcrIsland({ cardId, base, assetType, assetUrl }: Pro
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono uppercase tracking-[0.15em] text-[color:var(--color-text-dim)]">
           <span>
             <span class="text-[color:var(--color-signal-green)]">{pages.length}</span>{" "}
-            PAGE{pages.length === 1 ? "" : "S"}
+            {descriptionsOnly && assetType !== "PDF" ? "DESCRIPTION" : "PAGE"}
+            {pages.length === 1 ? "" : "S"}
           </span>
           <span class="text-[color:var(--color-text-faint)]">·</span>
           <span>
@@ -349,6 +356,7 @@ export default function CardOcrIsland({ cardId, base, assetType, assetUrl }: Pro
             <CardPageBlock
               key={p.page}
               pageData={p}
+              assetType={assetType}
               expanded={!!expanded[p.page]}
               onToggle={() => toggle(p.page)}
               highlightRegex={highlight.regex}

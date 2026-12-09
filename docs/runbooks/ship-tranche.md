@@ -157,8 +157,8 @@ $ARGUMENTS
    cards (`IMG`/`VID`/`AUD` have no PDF and are excluded by design). Scoping
    fails closed — an unknown card or one with no `asset_type` stays gated. If
    the skipped count is anything other than the tranche's non-PDF cards, STOP.
-8. **Vision preflight (after OCR):** IMG-card assets and genuinely image-only PDF pages (zero base OCR)
-   carry no searchable text until our own vision pass describes them; embed
+8. **Vision preflight (after OCR):** IMG-card assets, genuinely image-only PDF pages (zero base OCR)
+   and videos with no text carry no searchable text until our own vision pass describes them; embed
    reads those descriptions from `web/src/data/image-observations/<card_id>.json`.
    - **Verify-before-spend preflight (no API calls):**
      ```
@@ -168,13 +168,32 @@ $ARGUMENTS
      any shortfall** (eligible items with no sidecar). This is safe in CI and
      for anyone — it never spends. Run it first; the missing list is the exact
      backfill worklist.
-   - **The spend is operator-attended, single-card at a time.** `--live-smoke
-     <card_id>` is the ONLY live path: it examines one card via the pinned
-     vision model (`claude-opus-4-8`, a code constant) and writes its sidecar —
-     the single-image smoke that proves the generator before any bulk run. CI
-     **never** passes `--live-smoke`. The bulk backfill of the uncovered IMG
-     cards + image-only pages is a deliberate operator-attended run, not wired
-     into `ship-tranche`'s automated path.
+     A video with no text counts as four keyframe items. The preflight ends
+     with an itemised cost estimate for whatever is outstanding.
+   - **The spend is operator-attended and never automatic.** `--live-smoke
+     <card_id>` examines one image or document card via the pinned vision model
+     (`claude-opus-4-8`, a code constant) and writes its sidecar: the smoke that
+     proves the generator before any bulk run. `--run` is the attended bulk
+     pass over images and image-only pages. Neither has a cap, so neither
+     describes a video: `--live-smoke` refuses one and `--run` skips them, says
+     so, and exits non-zero while any is undescribed. CI **never** passes
+     either, and none of this is wired into `ship-tranche`'s automated path.
+   - **Videos need the capped path:** `--live --budget-usd <usd> --confirm-live`,
+     which is refused under CI. A failed call is charged against the cap at its
+     worst-case cost, except a rate-limit or overload refusal (429 or 529),
+     which is not billed and costs nothing.
+   - **An interrupted run can simply be repeated.** Each description is saved
+     and listed in `index.json` as it is made, so only the rest is paid for. A
+     run refuses to start if the index or one of its cards' sidecars is
+     unreadable, and names the file; restore it from git. If a file cannot be
+     written (a full disk, for example), the run stops before its next call and
+     names the file and the error; fix that, then repeat the run.
+   - **Videos stay apart from the reviewed images.** A video's sidecar has
+     `kind: "video-keyframes"` and `reviewed: false`, and the card goes in the
+     index's `video_card_ids`, not `card_ids`. The site calls it
+     machine-written, not yet reviewed. Never add a video to
+     `data/vision-review-record.json`; it covers images only, and a test
+     refuses one. A run also refuses to put both kinds in one sidecar.
    - Re-run the preflight after backfilling; it must reach `produced ⊇ eligible`
      (exit 0) before embed, or those image-only pages embed with no text.
 9. **Clean, then QC — two stages, both required.**

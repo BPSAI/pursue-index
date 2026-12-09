@@ -117,19 +117,20 @@ export interface SidecarModelBreakdown {
  *
  * A file is a sidecar only if it records the model that produced the pass;
  * the directory's `index.json` does not, and counting it made the stated
- * total disagree with the split printed beside it.
+ * total disagree with the split printed beside it. Video sidecars share the
+ * directory and are left out.
  */
 export function readSidecarModelBreakdown(candidates: string[]): SidecarModelBreakdown {
   const dir = firstExisting(candidates, "image-observation sidecar directory");
   const modelCounts: Record<string, number> = {};
   let total = 0;
   for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
-    const data = readJson<{ our_pass?: { model?: string } }>(
+    const data = readJson<{ kind?: string; our_pass?: { model?: string } }>(
       resolve(dir, file),
       `image-observation sidecar ${file}`,
     );
     const model = data.our_pass?.model;
-    if (!model) continue;
+    if (!model || data.kind === "video-keyframes") continue;
     modelCounts[model] = (modelCounts[model] ?? 0) + 1;
     total += 1;
   }

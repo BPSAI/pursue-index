@@ -119,7 +119,7 @@ def _file_sha256(path: Path) -> str:
 _SHA_CACHE: dict[tuple[str, int, int], str] = {}
 
 
-def _cached_file_sha256(path: Path) -> str:
+def cached_file_sha256(path: Path) -> str:
     """``_file_sha256`` memoized per ``(path, size, mtime_ns)`` for this process.
 
     Planning and the no-spend preview call this for every mirror card; a file
@@ -163,7 +163,7 @@ def _mirror_path(card: CardMetadata, registry: dict[str, dict]) -> tuple[Path | 
         return None, str(exc)
     if not mirror.is_file():
         return None, f"no file at the mirror path {mirror}"
-    actual = _cached_file_sha256(mirror)
+    actual = cached_file_sha256(mirror)
     if actual != sha:
         return None, f"mirror file sha256 {actual} != registry byte_sha256 {sha}"
     return mirror, None

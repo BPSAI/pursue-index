@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from pursue_index.clean.qc.coverage import build_coverage
-from pursue_index.embed.image_observations import observation_text_for
+from pursue_index.embed.image_observations import observation_text_for, observed_card_ids
 from tests.support.payload_coverage import Key
 
 MANIFEST = "data/manifests/latest.json"
@@ -78,7 +78,7 @@ def eligible_qc_statuses(sources: Mapping[str, Any]) -> set[Key]:
             sources[CLEAN_QC_BUNDLE],
             sources[PAGES],
             index,
-            observation_text_for(index.get("card_ids", []), OBSERVATIONS_DIR),
+            observation_text_for(observed_card_ids(index), OBSERVATIONS_DIR),
         )
     )
 

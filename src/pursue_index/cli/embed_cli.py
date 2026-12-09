@@ -87,6 +87,8 @@ _OPT_IMAGE_OBS_INDEX = typer.Option(
     "vision-pass description as their embedded text, instead of being dropped. "
     "The descriptions are reviewed by the Operator, except that the reticle "
     "positions could not be confirmed and are the vision model's own readings. "
+    "Described videos, in the index's own video list, are embedded too: those "
+    "are machine-written, not yet reviewed. "
     "Pass a non-existent path to disable.",
 )
 

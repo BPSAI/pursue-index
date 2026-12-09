@@ -1,4 +1,5 @@
-import { isVisionDescription } from "../lib/card-lead-text.ts";
+import { isVideoDescription, isVisionDescription } from "../lib/card-lead-text.ts";
+import { VIDEO_STATUS, visionUnit } from "../lib/vision-text.ts";
 import { splitWithRegex } from "./highlight";
 
 export interface CardPage {
@@ -18,12 +19,14 @@ function formatConfidence(c: number): string {
 
 export default function CardPageBlock({
   pageData,
+  assetType,
   expanded,
   onToggle,
   highlightRegex,
   isActiveHighlightPage,
 }: {
   pageData: CardPage;
+  assetType?: string;
   expanded: boolean;
   onToggle: () => void;
   highlightRegex: RegExp | null;
@@ -52,9 +55,16 @@ export default function CardPageBlock({
         <span class="text-[color:var(--color-signal-green)]">
           {expanded ? "▾" : "▸"}
         </span>
-        <span class="text-[color:var(--color-signal-cyan)]">PAGE {pageData.page}</span>
+        <span class="text-[color:var(--color-signal-cyan)]">
+          {described ? visionUnit(pageData.text, assetType) : "PAGE"} {pageData.page}
+        </span>
         <span class="text-[color:var(--color-text-faint)]">·</span>
-        {described ? (
+        {isVideoDescription(pageData.text) ? (
+          <span>
+            Video observations:{" "}
+            <span class="text-[color:var(--color-signal-amber)]">{VIDEO_STATUS}</span>
+          </span>
+        ) : described ? (
           <span>Image observations</span>
         ) : (
           <>

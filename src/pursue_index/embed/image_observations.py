@@ -21,12 +21,13 @@ for those, matching the quarantine policy.
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from pathlib import Path
+from typing import Any
 
 # Defined once in the stdlib-only leaf ``pursue_index.page_text`` (the search
 # payload loads it without the package); re-exported here for existing callers.
-from pursue_index.page_text import OBSERVATIONS_HEADER
+from pursue_index.page_text import OBSERVATIONS_HEADER, VIDEO_HEADER_SUFFIX
 
 DEFAULT_MODEL = "claude-opus-4-8"
 
@@ -101,6 +102,14 @@ def _load_sidecar(obs_dir: Path, card_id: str) -> dict | None:
         return None
 
 
+def observed_card_ids(index: Mapping[str, Any]) -> list[str]:
+    """Every card a parsed observations index lists: images, then videos.
+
+    The index keeps the two apart because the review record covers images only.
+    """
+    return [*index.get("card_ids", []), *index.get("video_card_ids", [])]
+
+
 def load_observation_text(
     index_path: Path, obs_dir: Path | None = None
 ) -> dict[tuple[str, int], str]:
@@ -117,7 +126,7 @@ def load_observation_text(
         index = json.loads(index_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         return {}
-    return observation_text_for(index.get("card_ids", []), obs_dir or index_path.parent)
+    return observation_text_for(observed_card_ids(index), obs_dir or index_path.parent)
 
 
 def observation_text_for(
@@ -126,7 +135,9 @@ def observation_text_for(
     """``{(card_id, page): rendered_text}`` for the listed cards' sidecars.
 
     The body of :func:`load_observation_text` once the index is parsed; a card
-    whose sidecar is missing or malformed contributes nothing.
+    whose sidecar is missing or malformed contributes nothing. A video sidecar
+    contributes one text per clip, keyed by clip number, in place of its
+    keyframe pages (see ``vision.clips``), under a header that says so.
     """
     out: dict[tuple[str, int], str] = {}
     for card_id in card_ids:
@@ -136,6 +147,12 @@ def observation_text_for(
         model = str(
             (sidecar.get("our_pass") or {}).get("model", DEFAULT_MODEL)
         )
+        clips = sidecar.get("clips")
+        if clips:
+            header = _header(f"{model}{VIDEO_HEADER_SUFFIX}")
+            for clip in clips:
+                out[(str(card_id), int(clip["clip"]))] = f"{header}\n\n{clip['text']}"
+            continue
         for page in sidecar.get("pages", []):
             if "page" not in page:
                 continue

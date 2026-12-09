@@ -72,11 +72,22 @@ export function describeQcCoverage(doc: QcCoverage): string[] {
       (partial > 0 ? `, ${fmt(partial)} of them only partially since a later re-OCR.` : "."),
   );
 
-  const vision = n("unverified_vision");
+  // The payload gives a described video the same status as a described image;
+  // only the images are in the review record.
+  const videos = doc.cards.filter(
+    (c) => c.status === "unverified_vision" && !c.asset_types.includes("IMG"),
+  ).length;
+  const images = n("unverified_vision") - videos;
   const transcripts = n("unverified_transcript");
-  if (vision > 0) {
+  if (images > 0) {
     lines.push(
-      `${count(vision, "image description", "image descriptions")} ${verb(vision, "was", "were")} ${OPERATOR_REVIEW}.`,
+      `${count(images, "image description", "image descriptions")} ${verb(images, "was", "were")} ${OPERATOR_REVIEW}.`,
+    );
+  }
+  if (videos > 0) {
+    lines.push(
+      `${count(videos, "video description", "video descriptions")} ${verb(videos, "is", "are")} ` +
+        `machine-written, not yet reviewed.`,
     );
   }
   if (transcripts > 0) {

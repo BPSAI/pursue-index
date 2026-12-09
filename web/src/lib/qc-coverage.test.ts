@@ -62,6 +62,19 @@ test("describeQcCoverage: states every denominator from the payload", () => {
   ]);
 });
 
+test("describeQcCoverage: a described video is not counted with the reviewed images", () => {
+  const image = card("i1", ["IMG"], "unverified_vision");
+  const videos = [card("v1", ["VID"], "unverified_vision"), card("v2", ["VID"], "unverified_vision")];
+  assert.deepEqual(describeQcCoverage(payload([image, ...videos, card("a1", ["AUD"], "unverified_transcript")])).slice(1), [
+    "1 image description was reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings.",
+    "2 video descriptions are machine-written, not yet reviewed.",
+    "1 audio transcript is not yet independently verified.",
+  ]);
+  assert.deepEqual(describeQcCoverage(payload(videos.slice(1))).slice(1), [
+    "1 video description is machine-written, not yet reviewed.",
+  ]);
+});
+
 test("describeQcCoverage: does not call the judged set 'all PDF documents' when a PDF is unjudged", () => {
   const doc = payload([
     card("p1", ["PDF"], "judged"),

@@ -27,7 +27,7 @@ from typing import Any
 
 from pursue_index.config import settings
 from pursue_index.scrape.types import Manifest
-from pursue_index.vision.eligibility import select_eligible
+from pursue_index.vision.eligibility import VIDEO_KEYFRAME, select_eligible
 from tests.support.payload_coverage import Key, PayloadSpec
 from tests.support.payload_specs_provenance import (
     CARD_PROVENANCE,
@@ -118,9 +118,16 @@ def _eligible_image_observation_cards(sources: Mapping[str, Any]) -> set[Key]:
     output shows it has an image-only page, so where that output is absent
     only the IMG cards are known — which is why the spec below checks
     coverage and not extras.
+
+    Video keyframes are left out: a video awaiting its descriptions is a
+    backlog the QC coverage payload already reports as ``no_text``, not a
+    defect in the shipped index.
     """
     manifest = Manifest.model_validate(sources[MANIFEST])
-    return {i.card_id for i in select_eligible(manifest, None, _vision_ocr_dir())}
+    return {
+        i.card_id for i in select_eligible(manifest, None, _vision_ocr_dir())
+        if i.kind != VIDEO_KEYFRAME
+    }
 
 
 def _shipped_image_observation_cards(doc: Any) -> set[Key]:
@@ -217,7 +224,8 @@ SPECS: tuple[PayloadSpec, ...] = (
         key_label="card_id",
         rationale=(
             "every IMG card, and every PDF card with an image-only OCR page, "
-            "as selected by the vision stage (select_eligible)"
+            "as selected by the vision stage (select_eligible); video "
+            "keyframes are reported by the QC coverage payload instead"
         ),
     ),
     # QC coverage: one status per distinct manifest card. Key-set EQUALITY

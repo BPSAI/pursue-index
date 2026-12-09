@@ -390,7 +390,9 @@ const methodologyJsonLd = [
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         Engine and per-page confidence are recorded in{" "}
         <code class="text-[color:var(--color-signal-cyan)]">pages.jsonl</code>{" "}
-        and surfaced in the OCR transcript on each card page.
+        and surfaced in the OCR transcript on each card page. Text our vision
+        pass wrote is labelled as a machine-written description there instead,
+        with no confidence figure.
       </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         <strong class="text-[color:var(--color-text-bright)]">Current engine mix.</strong>{" "}
@@ -499,6 +501,15 @@ const methodologyJsonLd = [
         not be confirmed and are the vision model's own readings
         (<a href="#vision-review-record" class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">review record</a>).
       </p>
+      <p id="video-descriptions" class="text-sm leading-relaxed text-[color:var(--color-text)] scroll-mt-20">
+        <strong class="text-[color:var(--color-text-bright)]">Videos: machine-written, not yet reviewed.</strong>
+        A video with no text of its own can be described by the same model from
+        four sampled frames. No person has checked a video description against
+        its clip, and the review record below covers no videos. One can be
+        wrong, or miss what happens between the frames, so watch the clip before
+        relying on it. Card pages label it as a video description and show no
+        confidence figure for it.
+      </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         <strong class="text-[color:var(--color-text-bright)]">What OCR can't read.</strong>
         Photographs of physical models and artifacts inside FBI case files.
@@ -574,7 +585,7 @@ const methodologyJsonLd = [
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         <strong class="text-[color:var(--color-text-bright)]">How provenance is labeled.</strong>
         Each image-observation sidecar records our pass explicitly — model,
-        method, and the operator decision. Across {sidecarModelBreakdown.total} sidecars
+        method, and date. Across {sidecarModelBreakdown.total} sidecars
         in the current corpus, the model split is:{" "}
         {Object.entries(sidecarModelBreakdown.modelCounts)
           .sort((a, b) => b[1] - a[1])
@@ -588,7 +599,9 @@ const methodologyJsonLd = [
         <code class="font-mono text-xs">/api/retrieve</code>, so a reader can
         always tell a passage came from our vision pass rather than from the
         document's own text. Because the marker lives in the searchable text
-        itself, the disambiguation is visible in raw transcripts too. See
+        itself, the disambiguation is visible in raw transcripts too. On a
+        video's description the marker ends in
+        <code class="font-mono text-xs">, video keyframes]]</code>. See
         <a href="/cite" class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">citation guidance</a>
         for how to credit an image-observation passage.
       </p>

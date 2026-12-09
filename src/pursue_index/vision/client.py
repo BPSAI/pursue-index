@@ -95,8 +95,23 @@ def _get_anthropic_client() -> Any:
         key = None
     if not key:
         raise VisionClientError("ANTHROPIC_API_KEY is not set; no call was made")
-    _client = anthropic.Anthropic(api_key=key)
+    # No SDK retries: each resend can be billed, but the spend meter sees one
+    # call. A failed item stays outstanding and the next run picks it up.
+    _client = anthropic.Anthropic(api_key=key, max_retries=0)
     return _client
+
+
+# Rate limited / overloaded: the API turned the request away before generating.
+_UNBILLED_STATUS = frozenset({429, 529})
+
+
+def refused_unbilled(exc: Exception) -> bool:
+    """True when ``exc`` is an API refusal that costs nothing.
+
+    Read from the ``status_code`` the SDK's status errors carry, since the SDK
+    is imported only on the live path. Timeouts and connection errors have none.
+    """
+    return getattr(exc, "status_code", None) in _UNBILLED_STATUS
 
 
 def require_client() -> None:

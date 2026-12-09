@@ -7,7 +7,8 @@ import {
 } from "./reader-format.ts";
 import { createDebouncedPdfIframeSync } from "./pdf-iframe-sync.ts";
 import { requiresUiNotice } from "./cleaned-pages.ts";
-import { isVisionDescription } from "../lib/card-lead-text.ts";
+import { isVideoDescription, isVisionDescription } from "../lib/card-lead-text.ts";
+import { VIDEO_STATUS } from "../lib/vision-text.ts";
 
 export interface ReaderPage {
   page: number;
@@ -184,9 +185,11 @@ export default function CardReaderView({
       <div class="flex items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[color:var(--color-text-dim)]">
         <span>
           <span class="text-[color:var(--color-signal-green)]">▸</span>{" "}
-          {described
-            ? "Reader view — image observations by an AI vision model."
-            : "Reader view — formatted from OCR."}{" "}
+          {isVideoDescription(current.text)
+            ? `Reader view — video observations by an AI vision model. ${VIDEO_STATUS}.`
+            : described
+              ? "Reader view — image observations by an AI vision model."
+              : "Reader view — formatted from OCR."}{" "}
           <button
             type="button"
             onClick={onSwitchToRaw}

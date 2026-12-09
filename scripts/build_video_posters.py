@@ -59,7 +59,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import argparse
 import json
 import re
-import subprocess
 import urllib.request
 
 from pursue_index.paths import repo_root
@@ -67,6 +66,8 @@ from pursue_index.paths import repo_root
 _REPO_ROOT = repo_root()
 
 from pursue_index.scrape.manifest import load_manifest
+from pursue_index.vision.video_frames import POSTER_FRACTION, extract_frame
+from pursue_index.vision.video_source import load_clip_rows
 
 DEFAULT_MANIFEST = _REPO_ROOT / "data" / "manifests" / "latest.json"
 DEFAULT_REGISTRY = _REPO_ROOT / "data" / "asset-bytes-registry.jsonl"
@@ -113,64 +114,18 @@ def scrape_dod_filename(dvids_video_id: str, timeout: float = 20.0) -> str | Non
     return extract_dod_filename(body)
 
 
-def video_duration_seconds(path: Path) -> float | None:
-    """Best-effort ffprobe duration. Returns None on failure."""
-    try:
-        out = subprocess.check_output(
-            [
-                "ffprobe",
-                "-v",
-                "error",
-                "-show_entries",
-                "format=duration",
-                "-of",
-                "default=noprint_wrappers=1:nokey=1",
-                str(path),
-            ],
-            text=True,
-            timeout=30,
-        )
-        return float(out.strip())
-    except Exception:
-        return None
-
-
-def extract_poster(video: Path, out_jpg: Path, at_fraction: float = 0.1) -> bool:
+def extract_poster(video: Path, out_jpg: Path, at_fraction: float = POSTER_FRACTION) -> bool:
     """Extract a single JPG poster at ``at_fraction * duration``.
 
     Returns True on success. The fraction skips the very first frame
     (often a fade-in or color bar) without committing to a fixed
     timestamp that would land outside short clips.
     """
-    duration = video_duration_seconds(video)
-    if duration is None or duration <= 0:
-        return False
-    seek = max(0.5, duration * at_fraction)
     out_jpg.parent.mkdir(parents=True, exist_ok=True)
     try:
-        # -ss before -i = fast seek (keyframe). -vframes 1 captures
-        # one frame. -q:v 4 = decent quality JPG (~50-150 KB at 1080p).
-        subprocess.check_call(
-            [
-                "ffmpeg",
-                "-y",
-                "-loglevel",
-                "error",
-                "-ss",
-                f"{seek:.3f}",
-                "-i",
-                str(video),
-                "-vframes",
-                "1",
-                "-q:v",
-                "4",
-                "-vf",
-                "scale=640:-1",
-                str(out_jpg),
-            ],
-            timeout=60,
-        )
-        return out_jpg.exists() and out_jpg.stat().st_size > 0
+        # -q:v 4 = decent quality JPG (~50-150 KB at 1080p).
+        extract_frame(video, out_jpg, at_fraction, ("-q:v", "4", "-vf", "scale=640:-1"))
+        return True
     except Exception as exc:
         print(f"[posters] ffmpeg fail {video.name}: {exc}")
         return False
@@ -219,23 +174,9 @@ def load_registry_sha_map(registry_path: Path) -> dict[str, str]:
     site currently serves — which is what makes the poster on disk
     checkable against them.
     """
-    out: dict[str, str] = {}
-    if not registry_path.exists():
-        return out
-    for raw in registry_path.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line:
-            continue
-        try:
-            row = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-        if not (row.get("current_key") or "").endswith(".mp4"):
-            continue
-        cid, sha = row.get("card_id"), row.get("byte_sha256")
-        if cid and sha:
-            out[cid] = sha
-    return out
+    return {
+        cid: str(rows[-1]["byte_sha256"]) for cid, rows in load_clip_rows(registry_path).items()
+    }
 
 
 def _resolve_mirror_mp4(mirror_root: Path, sha: str) -> Path | None:

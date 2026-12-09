@@ -48,7 +48,7 @@ REPO_ROOT = repo_root()
 from pursue_index.clean.qc.coverage import build_coverage
 from pursue_index.clean.qc.page_provenance import provenance_gaps, published_pages
 from pursue_index.clean.qc.staleness import card_page_shas
-from pursue_index.embed.image_observations import observation_text_for
+from pursue_index.embed.image_observations import observation_text_for, observed_card_ids
 from pursue_index.release.chunked_asset import asset_exists, read_asset_json
 from pursue_index.transcribe import asr_diff_sidecar as sidecar
 
@@ -184,7 +184,7 @@ def _observation_lookup(index_path: Path) -> dict[tuple[str, int], str]:
         index = json.loads(index_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
-    return observation_text_for(index.get("card_ids", []), index_path.parent)
+    return observation_text_for(observed_card_ids(index), index_path.parent)
 
 
 def _verification_gaps(
@@ -248,7 +248,7 @@ def build(
         observations,
         # The same rendering the search payload uses; a missing or malformed
         # sidecar yields no text, so its card is not counted as described.
-        observation_text_for(observations.get("card_ids", []), observations_path.parent),
+        observation_text_for(observed_card_ids(observations), observations_path.parent),
         _page_shas(pages_cleaned_path, reader)[0] if pages_cleaned_path else {},
         _asr_diff_status(asr_diff_bundle_path, pages) if asr_diff_bundle_path else {},
     )
