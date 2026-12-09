@@ -17,7 +17,7 @@ import threading
 from collections.abc import Callable
 from typing import Any
 
-from pursue_index.api_billing import was_unread
+from pursue_index.api_billing import require_cap, was_unread
 from pursue_index.config import settings
 from pursue_index.model_rates import HAIKU_4_5, SONNET_4_6, ModelRates
 from pursue_index.release.rates import RATES_TABLE
@@ -67,7 +67,7 @@ class OcrBudget:
     """
 
     def __init__(self, cap_usd: float, rates: ModelRates, retry_refused: bool = False) -> None:
-        self.cap_usd = cap_usd
+        self.cap_usd = require_cap(cap_usd, "the OCR cap")
         self.spent_usd = 0.0
         self.retry_refused = retry_refused
         self._retried: set[str] = set()

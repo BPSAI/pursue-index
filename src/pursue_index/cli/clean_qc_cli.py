@@ -14,6 +14,7 @@ from rich.console import Console
 from rich.table import Table
 
 from pursue_index import get_logger
+from pursue_index.api_billing import require_cap
 from pursue_index.clean import TRANCHE_SPEND_CEILING_USD
 from pursue_index.clean.qc import runner as qc_runner
 from pursue_index.config import settings
@@ -44,6 +45,14 @@ DEFAULT_JUDGE_MODEL = "claude-sonnet-4-6"
 # clean pass covers, so it runs under the same tranche ceiling and fails closed
 # at it. See ``pursue_index.clean`` for why the value is shared.
 DEFAULT_BUDGET_USD = TRANCHE_SPEND_CEILING_USD
+
+
+def usable_cap(value: float) -> float:
+    """``--budget-usd`` callback: refuse a cap no run could be held to."""
+    try:
+        return require_cap(value, "the cost cap")
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
 
 
 def _resolve_cards(
@@ -144,7 +153,7 @@ def qc_run(
         help="Judge model id. Default: claude-sonnet-4-6.",
     ),
     budget_usd: float = typer.Option(
-        DEFAULT_BUDGET_USD, "--budget-usd",
+        DEFAULT_BUDGET_USD, "--budget-usd", callback=usable_cap,
         help="Hard cost cap. Run aborts when cumulative cost exceeds this.",
     ),
     dry_run: bool = typer.Option(

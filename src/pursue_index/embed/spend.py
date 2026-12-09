@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from pursue_index.api_billing import require_cap
 from pursue_index.embed.store import EmbedSummary, PageRow
 
 
@@ -35,6 +36,9 @@ class EmbedCap:
 
     usd: float
     usd_per_million_tokens: float
+
+    def __post_init__(self) -> None:
+        require_cap(self.usd, "the embed cap")
 
     def cost_usd(self, tokens: int) -> float:
         return tokens / 1_000_000.0 * self.usd_per_million_tokens

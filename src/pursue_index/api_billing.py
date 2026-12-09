@@ -19,6 +19,7 @@ bill shows it is free.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Callable
 from typing import Any
 
@@ -75,6 +76,17 @@ def was_unread(exc: Any) -> bool:
     return status in _THROTTLE_STATUSES or status in _UNREAD_STATUSES
 
 
+def require_cap(usd: float, what: str) -> float:
+    """``usd`` if it is a finite amount above zero; else ``ValueError``.
+
+    A NaN cap never compares as reached and nothing passes an infinite one, so
+    a spend limit built on either would never stop a run.
+    """
+    if not isinstance(usd, int | float) or not math.isfinite(usd) or usd <= 0:
+        raise ValueError(f"{what} must be a finite amount in USD above zero; got {usd!r}")
+    return float(usd)
+
+
 class AttemptMeter:
     """What one item's failed requests cost: each counts at ``worst_usd``,
     unless it was turned away unread.
@@ -86,7 +98,7 @@ class AttemptMeter:
     """
 
     def __init__(self, worst_usd: float) -> None:
-        self.worst_usd = worst_usd
+        self.worst_usd = require_cap(worst_usd, "an attempt's worst case")
         self.failed_usd = 0.0
         self.sent = 0
 

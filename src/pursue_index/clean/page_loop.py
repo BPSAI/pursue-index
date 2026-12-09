@@ -23,6 +23,7 @@ from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 
 from pursue_index.anthropic_retry import UNCERTAIN_RETRIES
+from pursue_index.api_billing import require_cap
 from pursue_index.clean.client import Usage
 
 _NO_USAGE = Usage(0, 0, 0, 0)
@@ -71,6 +72,9 @@ class PageLoop:
     over_budget_page: int | None = None
     _in_flight: dict[Future[PageOutcome], PageInput] = field(default_factory=dict)
     _errors: dict[int, BaseException] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        require_cap(self.budget_usd, "the clean cap")
 
     def run(self, pages: Iterable[PageInput]) -> None:
         """Process ``pages``, stopping early once the cap is passed or one fails.
