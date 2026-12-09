@@ -201,6 +201,14 @@ $ARGUMENTS
      unreadable, and names the file; restore it from git. If a file cannot be
      written (a full disk, for example), the run stops before its next call and
      names the file and the error; fix that, then repeat the run.
+   - **One live run at a time per output folder.** A second one stops before any
+     call and names the lock file (`.vision-run.lock`) and the pid holding it.
+     The lock ends with the process, so a leftover file never needs deleting.
+   - **A replaced clip is described again.** Each keyframe records the sha256 of
+     its clip. If the registry now names another clip, or no sha256 was
+     recorded, the preflight counts the video as undescribed and the capped path
+     pays for its frames again. The old text stays until the first new frame is
+     saved, then moves to the sidecar's `superseded_passes`.
    - **Videos stay apart from the reviewed images.** A video's sidecar has
      `kind: "video-keyframes"` and `reviewed: false`, and the card goes in the
      index's `video_card_ids`, not `card_ids`. The site calls it

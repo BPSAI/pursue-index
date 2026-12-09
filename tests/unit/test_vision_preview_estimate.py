@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -10,16 +11,19 @@ from typer.testing import CliRunner
 
 from pursue_index.cli.commands import app
 from pursue_index.scrape.types import CardMetadata, Manifest
-from pursue_index.vision import client, estimate
+from pursue_index.vision import client, estimate, img_source
 from pursue_index.vision.client import VISION_MODEL
 from pursue_index.vision.eligibility import VIDEO_KEYFRAME, EligibleItem
 from pursue_index.vision.run import run_vision
 from pursue_index.vision.spend import worst_case_call_usd
 
+CLIP_SHA = "a" * 64
+
 
 def _items() -> list[EligibleItem]:
     frames = [
-        EligibleItem("v1", n, VIDEO_KEYFRAME, Path("c.mp4"), "Clip", frame_fraction=0.1)
+        EligibleItem("v1", n, VIDEO_KEYFRAME, Path("c.mp4"), "Clip",
+                     expected_sha256=CLIP_SHA, frame_fraction=0.1)
         for n in (1, 2, 3, 4)
     ]
     return [EligibleItem("i1", 1, "img_card", Path("a.jpg"), "Photo"), *frames]
@@ -47,6 +51,11 @@ def _preview(tmp_path: Path, monkeypatch) -> str:
 
     monkeypatch.setattr(client, "examine_image", refuse)
     monkeypatch.setattr(client, "require_client", refuse)
+    registry = tmp_path / "registry.jsonl"
+    registry.write_text(json.dumps(
+        {"card_id": "v1", "byte_sha256": CLIP_SHA, "current_key": "v1.mp4"}
+    ) + "\n")
+    monkeypatch.setattr(img_source, "default_registry_path", lambda: registry)
     manifest = tmp_path / "m.json"
     manifest.write_text(Manifest(
         source_url="https://www.war.gov/uap-csv.csv",

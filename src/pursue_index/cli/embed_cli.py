@@ -18,6 +18,7 @@ from typing import Any
 import typer
 from rich.console import Console
 
+from pursue_index.cli.cost_cap import require_usable_cap
 from pursue_index.cli.worklist import (
     WorklistTrancheError,
     exit_on_tranche_error,
@@ -75,8 +76,13 @@ _OPT_WORKLIST = typer.Option(
     "manifest card whose vectors were not built from its current text. Omit to "
     "embed the whole OCR dir (the escape hatch). Written by `ingest run --from-diff`.",
 )
-_OPT_COST_CAP = typer.Option(1.0, "--cost-cap-usd", help="Abort if est cost > cap")
-_OPT_RATE = typer.Option(None, "--usd-per-million-tokens", help="Override $/Mtok")
+_OPT_COST_CAP = typer.Option(
+    1.0, "--cost-cap-usd", callback=require_usable_cap, help="Abort if est cost > cap"
+)
+# The estimate held against the cap is made with this rate, so it is checked too.
+_OPT_RATE = typer.Option(
+    None, "--usd-per-million-tokens", callback=require_usable_cap, help="Override $/Mtok"
+)
 _OPT_BATCH = typer.Option(64, "--batch-size", help="Texts per provider call")
 _OPT_IMAGE_OBS_INDEX = typer.Option(
     Path("web/src/data/image-observations/index.json"),

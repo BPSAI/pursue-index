@@ -16,6 +16,7 @@ from rich.table import Table
 from pursue_index import get_logger
 from pursue_index.clean import TRANCHE_SPEND_CEILING_USD
 from pursue_index.clean.qc import runner as qc_runner
+from pursue_index.cli.cost_cap import require_usable_cap
 from pursue_index.config import settings
 from pursue_index.scrape import load_manifest
 from pursue_index.text_control import console_text
@@ -140,7 +141,7 @@ def qc_run(
         help="Judge model id. Default: claude-sonnet-4-6.",
     ),
     budget_usd: float = typer.Option(
-        DEFAULT_BUDGET_USD, "--budget-usd",
+        DEFAULT_BUDGET_USD, "--budget-usd", callback=require_usable_cap,
         help="Hard cost cap. Run aborts when cumulative cost exceeds this.",
     ),
     dry_run: bool = typer.Option(

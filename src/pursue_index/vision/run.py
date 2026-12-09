@@ -39,15 +39,15 @@ from __future__ import annotations
 
 import json
 from collections import OrderedDict
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from pursue_index import get_logger
 from pursue_index.vision.client import VISION_MODEL, refused_unbilled
-from pursue_index.vision.clips import keyframe_fields
-from pursue_index.vision.eligibility import CoverageKey, EligibleItem
+from pursue_index.vision.clips import describes_clip, keyframe_fields
+from pursue_index.vision.eligibility import VIDEO_KEYFRAME, CoverageKey, EligibleItem
 from pursue_index.vision.persist import PageWriter, list_finished, require_usable
 from pursue_index.vision.sidecar import (
     ObservationsWriteError,
@@ -85,7 +85,9 @@ class VisionRunReport:
         return not self.missing and self.stopped is None
 
 
-def produced_pages(out_dir: Path) -> set[CoverageKey]:
+def produced_pages(
+    out_dir: Path, items: Iterable[EligibleItem] = ()
+) -> set[CoverageKey]:
     """Every ``(card_id, row_key, page)`` a sidecar under ``out_dir`` describes.
 
     Scans ``<card_id>.json`` files (ignoring ``index.json`` and anything
@@ -94,7 +96,11 @@ def produced_pages(out_dir: Path) -> set[CoverageKey]:
     nothing is not something coverage can be counted from. A page entry
     without a ``row_key`` covers the single-row form of its card, which is the
     shape every card written before rows needed distinguishing already has.
+
+    A keyframe in ``items`` counts only when its page was described from the
+    clip the item names now, so a replaced clip is described again.
     """
+    clips = {i.coverage_key: i.expected_sha256 for i in items if i.kind == VIDEO_KEYFRAME}
     produced: set[CoverageKey] = set()
     if not out_dir.exists():
         return produced
@@ -110,14 +116,15 @@ def produced_pages(out_dir: Path) -> set[CoverageKey]:
         card_id = str(data.get("card_id", path.stem))
         for page in data.get("pages", []):
             if isinstance(page, dict) and "page" in page and page_has_content(page):
-                row_key = str(page.get("row_key", "") or "")
-                produced.add((card_id, row_key, int(page["page"])))
+                key = (card_id, str(page.get("row_key", "") or ""), int(page["page"]))
+                if key not in clips or describes_clip(page, clips[key]):
+                    produced.add(key)
     return produced
 
 
 def preflight_coverage(items: list[EligibleItem], out_dir: Path) -> VisionRunReport:
     """Report eligible-vs-produced without spending anything."""
-    produced = produced_pages(out_dir)
+    produced = produced_pages(out_dir, items)
     eligible = [i.coverage_key for i in items]
     return VisionRunReport(
         eligible=eligible, produced=[k for k in eligible if k in produced]
@@ -227,7 +234,7 @@ def run_vision(
     """Produce/extend sidecars for eligible ``items``, then report coverage.
 
     Idempotent: units already present in a sidecar are skipped (no examine
-    call). Each page is written to ``out_dir/<card_id>.json`` as it is described
+    call), except keyframes described from another version of their clip. Each page is written to ``out_dir/<card_id>.json`` as it is described
     and its card listed in ``out_dir/index.json``, which is what consumers
     enumerate — so a card this run covers is a card a reader can retrieve.
     Cards finished by an earlier run are listed first, in case it was cut off
@@ -249,7 +256,7 @@ def run_vision(
     out_dir.mkdir(parents=True, exist_ok=True)
     cards = _group_by_card(items)
     require_usable(out_dir, cards)
-    produced = produced_pages(out_dir)
+    produced = produced_pages(out_dir, items)
     list_finished(out_dir / "index.json", items, produced)
     writer = PageWriter(out_dir, model, session_id)
     empty: list[CoverageKey] = []
