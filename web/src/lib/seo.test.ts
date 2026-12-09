@@ -258,6 +258,14 @@ test("a card with only OCR has no image description, and one with no text has ne
   assert.ok(!("text" in bare) && !("image" in bare));
 });
 
+test("the reticle exception in a page's text is not credited to the model", () => {
+  // The card page states it as a note, so the model's words stay the model's.
+  const exception =
+    "The Operator reviewed this image but could not confirm the reticle positions, which are the vision model's own readings.";
+  const ld = cardLd([{ page: 1, text: visionText("m", `${exception}\n\nA dark blob at reticle position [1, 0].`) }]);
+  assert.equal(ld.image.description.text, "A dark blob at reticle position [1, 0].");
+});
+
 test("a long description is cut to the same limit as text", () => {
   const ld = cardLd([{ page: 1, text: visionText("m", "x".repeat(10000)) }]);
   assert.equal(ld.image.description.text.length, 5000);

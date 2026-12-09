@@ -24,6 +24,7 @@ function payload(cards: QcCoverageCard[]): QcCoverage {
     unverified_transcript: 0,
     asr_verified: 0,
     review: 0,
+    operator_reviewed_vision: 0,
     unverified_vision: 0,
     no_text: 0,
     unverified_other: 0,
@@ -31,6 +32,7 @@ function payload(cards: QcCoverageCard[]): QcCoverage {
   for (const c of cards) status_counts[c.status] += 1;
   const withVision = cards.filter((c) => c.vision_text_pages);
   return {
+    schema_version: 2,
     total_cards: cards.length,
     status_counts,
     unverified_other: cards.filter((c) => c.status === "unverified_other").map((c) => c.card_id),
@@ -47,7 +49,7 @@ test("describeQcCoverage: states every denominator from the payload", () => {
     card("p1", ["PDF"], "judged"),
     card("p2", ["PDF", "VID"], "judged", [3, 4]),
     card("p3", ["PDF"], "judged", [1]),
-    card("i1", ["IMG"], "unverified_vision"),
+    card("i1", ["IMG"], "operator_reviewed_vision"),
     card("a1", ["AUD"], "unverified_transcript"),
     card("a2", ["AUD"], "unverified_transcript"),
     card("v1", ["VID"], "no_text"),
@@ -62,17 +64,50 @@ test("describeQcCoverage: states every denominator from the payload", () => {
   ]);
 });
 
+const ONE_REVIEWED =
+  "1 image description was reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings.";
+
 test("describeQcCoverage: a described video is not counted with the reviewed images", () => {
-  const image = card("i1", ["IMG"], "unverified_vision");
+  const image = card("i1", ["IMG"], "operator_reviewed_vision");
   const videos = [card("v1", ["VID"], "unverified_vision"), card("v2", ["VID"], "unverified_vision")];
   assert.deepEqual(describeQcCoverage(payload([image, ...videos, card("a1", ["AUD"], "unverified_transcript")])).slice(1), [
-    "1 image description was reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings.",
+    ONE_REVIEWED,
     "2 video descriptions are machine-written, not yet reviewed.",
     "1 audio transcript is not yet independently verified.",
   ]);
   assert.deepEqual(describeQcCoverage(payload(videos.slice(1))).slice(1), [
     "1 video description is machine-written, not yet reviewed.",
   ]);
+});
+
+test("describeQcCoverage: a version 1 payload keeps its videos apart from the reviewed images", () => {
+  const image = card("i1", ["IMG"], "unverified_vision");
+  const videos = [card("v1", ["VID"], "unverified_vision"), card("v2", ["VID"], "unverified_vision")];
+  const doc = { ...payload([image, ...videos]), schema_version: 1 };
+  assert.deepEqual(describeQcCoverage(doc).slice(1), [
+    ONE_REVIEWED,
+    "2 video descriptions are machine-written, not yet reviewed.",
+  ]);
+});
+
+test("describeQcCoverage: a description outside the review record is not called reviewed", () => {
+  const doc = payload([
+    card("i1", ["IMG"], "operator_reviewed_vision"),
+    card("i2", ["IMG"], "unverified_vision"),
+    card("i3", ["IMG"], "unverified_vision"),
+    card("v1", ["VID"], "unverified_vision"),
+  ]);
+  const lines = describeQcCoverage(doc);
+  assert.ok(lines.includes(ONE_REVIEWED), lines.join("\n"));
+  assert.ok(lines.includes("2 vision-model descriptions have no Operator review on record."), lines.join("\n"));
+  assert.ok(lines.includes("1 video description is machine-written, not yet reviewed."), lines.join("\n"));
+});
+
+test("describeQcCoverage: a version 1 payload used unverified_vision for the reviewed images", () => {
+  const doc = { ...payload([card("i1", ["IMG"], "unverified_vision")]), schema_version: 1 };
+  const lines = describeQcCoverage(doc);
+  assert.ok(lines.includes(ONE_REVIEWED), lines.join("\n"));
+  assert.ok(!lines.some((l) => /no Operator review/.test(l)), lines.join("\n"));
 });
 
 test("describeQcCoverage: does not call the judged set 'all PDF documents' when a PDF is unjudged", () => {

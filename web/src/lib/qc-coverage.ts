@@ -24,9 +24,12 @@ export interface QcCoverageCard {
   /** Set on partially_judged cards: pages judged at the sweep, pages now. */
   judged_pages?: number;
   current_pages?: number;
+  /** What the Operator could not confirm in the description this card publishes. */
+  review_exception?: string;
 }
 
 export interface QcCoverage {
+  schema_version: number;
   total_cards: number;
   status_counts: Record<string, number>;
   unverified_other: string[];
@@ -43,9 +46,8 @@ function count(n: number, singular: string, plural: string): string {
 const verb = (n: number, singular: string, plural: string) => (n === 1 ? singular : plural);
 
 /**
- * True of every image description the payload counts: tests hold those cards to
- * data/vision-review-record.json. The payload's `unverified_vision` status only
- * says the page-level QC judge does not cover the card.
+ * Said of `operator_reviewed_vision` cards and of the image-only pages in judged
+ * documents: tests hold both to data/vision-review-record.json.
  */
 const OPERATOR_REVIEW =
   "reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings";
@@ -72,12 +74,16 @@ export function describeQcCoverage(doc: QcCoverage): string[] {
       (partial > 0 ? `, ${fmt(partial)} of them only partially since a later re-OCR.` : "."),
   );
 
-  // The payload gives a described video the same status as a described image;
-  // only the images are in the review record.
+  // A described video is unverified_vision in either version; only images are
+  // in the review record. Version 1 gave every described image that status
+  // too, and all of them were reviewed. Version 2 gives a reviewed image
+  // operator_reviewed_vision and keeps unverified_vision for the unrecorded.
   const videos = doc.cards.filter(
     (c) => c.status === "unverified_vision" && !c.asset_types.includes("IMG"),
   ).length;
-  const images = n("unverified_vision") - videos;
+  const splitsReviewed = doc.schema_version >= 2;
+  const images = splitsReviewed ? n("operator_reviewed_vision") : n("unverified_vision") - videos;
+  const unrecorded = splitsReviewed ? n("unverified_vision") - videos : 0;
   const transcripts = n("unverified_transcript");
   if (images > 0) {
     lines.push(
@@ -88,6 +94,12 @@ export function describeQcCoverage(doc: QcCoverage): string[] {
     lines.push(
       `${count(videos, "video description", "video descriptions")} ${verb(videos, "is", "are")} ` +
         `machine-written, not yet reviewed.`,
+    );
+  }
+  if (unrecorded > 0) {
+    lines.push(
+      `${count(unrecorded, "vision-model description", "vision-model descriptions")} ` +
+        `${verb(unrecorded, "has", "have")} no Operator review on record.`,
     );
   }
   if (transcripts > 0) {

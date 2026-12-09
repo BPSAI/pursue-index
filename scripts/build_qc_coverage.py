@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build ``web/public/data/qc-coverage.json``: a QC status for every card.
 
-Reads the promoted manifest, the clean-QC bundle, pages.json (chunk-aware)
-and the image-observations index, and writes one entry per distinct
+Reads the promoted manifest, the clean-QC bundle, pages.json (chunk-aware),
+the image-observations index and the Operator's review record
+(``data/vision-review-record.json``), and writes one entry per distinct
 card_id with its status (see ``pursue_index.clean.qc.coverage``). Committed
 inputs only, so it runs anywhere the repo is checked out. Deterministic: a
 rebuild over unchanged inputs is byte-identical.
@@ -51,6 +52,7 @@ from pursue_index.clean.qc.staleness import card_page_shas
 from pursue_index.embed.image_observations import observation_text_for, observed_card_ids
 from pursue_index.release.chunked_asset import asset_exists, read_asset_json
 from pursue_index.transcribe import asr_diff_sidecar as sidecar
+from pursue_index.vision_review import load_review_record
 
 log = get_logger(__name__)
 
@@ -251,6 +253,7 @@ def build(
         observation_text_for(observed_card_ids(observations), observations_path.parent),
         _page_shas(pages_cleaned_path, reader)[0] if pages_cleaned_path else {},
         _asr_diff_status(asr_diff_bundle_path, pages) if asr_diff_bundle_path else {},
+        load_review_record(),
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
@@ -270,12 +273,10 @@ def main() -> int:
     reader = _AssetReader()
     doc = build(
         reader=reader,
-        manifest_path=args.manifest,
-        bundle_path=args.bundle,
-        pages_path=args.pages,
+        manifest_path=args.manifest, bundle_path=args.bundle,
+        pages_path=args.pages, pages_cleaned_path=args.pages_cleaned,
         observations_path=args.observations,
         out_path=args.out,
-        pages_cleaned_path=args.pages_cleaned,
         asr_diff_bundle_path=args.asr_diff_bundle,
     )
     gaps = _verification_gaps(

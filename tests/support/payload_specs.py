@@ -42,6 +42,7 @@ from tests.support.payload_specs_qc import (
     MANIFEST,
     PAGES,
     QC_COVERAGE,
+    VISION_REVIEW_RECORD,
     eligible_qc_statuses,
     shipped_qc_statuses,
 )
@@ -235,7 +236,7 @@ SPECS: tuple[PayloadSpec, ...] = (
     # payload to the manifest and bundle it read.
     PayloadSpec(
         payload=QC_COVERAGE,
-        sources=(MANIFEST, CLEAN_QC_BUNDLE, PAGES, IMAGE_OBSERVATIONS),
+        sources=(MANIFEST, CLEAN_QC_BUNDLE, PAGES, IMAGE_OBSERVATIONS, VISION_REVIEW_RECORD),
         eligible=eligible_qc_statuses,
         shipped=shipped_qc_statuses,
         require_no_missing=True,
@@ -243,8 +244,9 @@ SPECS: tuple[PayloadSpec, ...] = (
         key_label="(card_id, status) and aggregate facts",
         rationale=(
             "every DISTINCT card_id in the manifest exactly once, with the "
-            "status and vision_text_pages build_coverage derives from the "
-            "clean-QC bundle, pages.json and the image-observations index; "
+            "status, vision_text_pages and review_exception build_coverage "
+            "derives from the clean-QC bundle, pages.json, the "
+            "image-observations index and the vision review record; "
             "plus the counts and provenance a fresh build would state"
         ),
     ),

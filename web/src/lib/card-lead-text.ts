@@ -7,6 +7,8 @@
  * what tells them apart.
  */
 
+import { RETICLE_TEXT_EXCEPTION } from "./reticle-text-exception.js";
+
 /** Mirrors `OBSERVATIONS_HEADER` in src/pursue_index/page_text.py. */
 export const VISION_MARKER = "[[IMAGE-OBSERVATIONS via pursue vision pass";
 /** Mirrors `VIDEO_HEADER_SUFFIX` there: follows the model name on a video's description. */
@@ -30,7 +32,11 @@ export interface PageRow {
   text: string;
 }
 
-/** A description a model wrote of one page image or video clip, without its marker. */
+/**
+ * A description a model wrote of one page image or video clip, without its
+ * marker or the reticle exception, which are our words. The card page states
+ * the exception.
+ */
 export interface MachineDescription {
   kind: "image" | "video";
   page: number;
@@ -61,11 +67,15 @@ export function leadTextsByCard(rows: PageRow[]): Record<string, LeadTexts> {
     }
     const header = text.match(VISION_HEADER);
     if (header && page < (lead.description?.page ?? Infinity)) {
+      const body = text.slice(header[0].length);
+      const words = body.startsWith(RETICLE_TEXT_EXCEPTION)
+        ? body.slice(RETICLE_TEXT_EXCEPTION.length).trimStart()
+        : body;
       lead.description = {
         kind: isVideoDescription(text) ? "video" : "image",
         page,
         model: header[1],
-        text: text.slice(header[0].length),
+        text: words,
       };
     }
   }

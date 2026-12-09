@@ -46,14 +46,11 @@ REPO_ROOT = repo_root()
 from pursue_index.config import settings
 from pursue_index.embed.publish import (
     load_embed_eligible_keys,
+    read_store_index,
     select_publish_rows,
 )
 from pursue_index.release.alias_exemption import add_exemption_args, exemption_paths
-from pursue_index.release.chunked_asset import (
-    BUDGET_BYTES,
-    asset_exists,
-    write_asset,
-)
+from pursue_index.release.chunked_asset import BUDGET_BYTES, asset_exists, write_asset
 from pursue_index.release.shrink_guard import (
     add_shrink_args,
     committed_embed_card_ids,
@@ -80,9 +77,10 @@ def _read_vectors(in_dir: Path) -> tuple[np.ndarray, dict]:
     superseded vector bytes on disk even after ``pipeline._persist`` drops
     the index reference. The kept rows index into this larger array via
     their original ``offset``; ``_filter_vectors`` slices to only the kept
-    rows downstream.
+    rows downstream. ``read_store_index`` raises ``EmbedStoreError`` first
+    when ``vectors.bin`` is not the file the index recorded.
     """
-    index = json.loads((in_dir / "index.json").read_text())
+    index = read_store_index(in_dir)
     dim = int(index["dim"])
     raw = (in_dir / "vectors.bin").read_bytes()
     if len(raw) % (dim * 4) != 0:

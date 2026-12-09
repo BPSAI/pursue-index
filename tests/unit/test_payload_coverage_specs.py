@@ -20,6 +20,7 @@ from tests.support.payload_specs import (
     spec_for,
 )
 from tests.support.payload_specs_provenance import CLAIM_ARTIFACTS, ERA_BUCKETS
+from tests.support.payload_specs_qc import VISION_REVIEW_RECORD
 
 _MANIFEST = {
     "cards": [
@@ -57,7 +58,8 @@ def test_every_declared_spec_is_unique_and_sources_are_repo_committed() -> None:
     paths = [spec.payload for spec in SPECS]
     assert len(paths) == len(set(paths))
     committed = {
-        MANIFEST, PAGES, CLEAN_QC_BUNDLE, IMAGE_OBSERVATIONS, *CLAIM_ARTIFACTS, ERA_BUCKETS,
+        MANIFEST, PAGES, CLEAN_QC_BUNDLE, IMAGE_OBSERVATIONS, VISION_REVIEW_RECORD,
+        *CLAIM_ARTIFACTS, ERA_BUCKETS,
     }
     for spec in SPECS:
         assert spec.rationale
