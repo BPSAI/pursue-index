@@ -12,6 +12,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import click
 import pytest
 from typer.testing import CliRunner
 
@@ -81,7 +82,9 @@ def test_the_clean_commands_refuse_such_a_cap_before_any_card(
         clean_cli.clean_app, [*stage, "--manifest", str(manifest), "--budget-usd", cap]
     )
     assert result.exit_code == 2, result.output
-    assert "greater than 0" in result.output
+    # The error box wraps at the runner's width, so join its lines first.
+    text = " ".join(click.unstyle(result.output).replace("│", " ").split())
+    assert "greater than 0" in text, result.output
     assert calls == []
 
 
