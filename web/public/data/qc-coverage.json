@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "generated_from": {
     "manifest_csv_sha256": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
     "manifest_fetched_at": "2026-11-21T00:48:48.520889Z",
@@ -18,7 +18,8 @@
     "unverified_transcript": 16,
     "asr_verified": 0,
     "review": 0,
-    "unverified_vision": 30,
+    "operator_reviewed_vision": 30,
+    "unverified_vision": 0,
     "no_text": 125,
     "unverified_other": 0
   },
@@ -113,7 +114,8 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision",
+      "review_exception": "The Operator reviewed this image but could not confirm the reticle positions, which are the vision model's own readings."
     },
     {
       "card_id": "051a07582a23df10",
@@ -159,7 +161,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "076e3a3c73273efe",
@@ -243,7 +245,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "0b298cfc9c65a4d6",
@@ -442,7 +444,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "19d8e1d503211c84",
@@ -634,14 +636,14 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "2681dbf5da52e042",
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "26b02d358ec20061",
@@ -753,7 +755,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "31064dd56886eae1",
@@ -809,7 +811,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "35e0a7cff95a3e93",
@@ -845,7 +847,8 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision",
+      "review_exception": "The Operator reviewed this image but could not confirm the reticle positions, which are the vision model's own readings."
     },
     {
       "card_id": "38c1c66ea5d971c9",
@@ -931,7 +934,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "40a4c3e0843b0de7",
@@ -1031,7 +1034,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "45f736169651df3b",
@@ -1275,7 +1278,8 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision",
+      "review_exception": "The Operator reviewed this image but could not confirm the reticle positions, which are the vision model's own readings."
     },
     {
       "card_id": "5d9d3147f0b62d0c",
@@ -1341,14 +1345,15 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "613dc8ef961f9399",
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision",
+      "review_exception": "The Operator reviewed this image but could not confirm the reticle positions, which are the vision model's own readings."
     },
     {
       "card_id": "619c9d455bbb6bb5",
@@ -1600,7 +1605,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "78cc379f877a9b6f",
@@ -1691,7 +1696,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "7c0e38a8a433ebaa",
@@ -1792,7 +1797,8 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision",
+      "review_exception": "The Operator reviewed this image but could not confirm the reticle positions, which are the vision model's own readings."
     },
     {
       "card_id": "81a3947abfb387af",
@@ -2034,7 +2040,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "90fb386c2e32f003",
@@ -2090,7 +2096,8 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision",
+      "review_exception": "The Operator reviewed this image but could not confirm the reticle positions, which are the vision model's own readings."
     },
     {
       "card_id": "942f77cebc0a64c6",
@@ -2139,7 +2146,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "9877727cd0d1bbfe",
@@ -2290,7 +2297,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "a14bb8678727f0c0",
@@ -2388,7 +2395,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "a878d3e7a9cae5be",
@@ -2720,7 +2727,8 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision",
+      "review_exception": "The Operator reviewed this image but could not confirm the reticle positions, which are the vision model's own readings."
     },
     {
       "card_id": "ba7b99c93f272808",
@@ -2787,7 +2795,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "bdf033d4a47eaad3",
@@ -2864,7 +2872,8 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision",
+      "review_exception": "The Operator reviewed this image but could not confirm the reticle positions, which are the vision model's own readings."
     },
     {
       "card_id": "c178dd1cd7415f1c",
@@ -3069,7 +3078,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "cf4f6f5ebf7dfd51",
@@ -3104,7 +3113,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "d3cb04b8e4d55dc1",
@@ -3224,7 +3233,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "dc9f45a9ec6feb00",
@@ -3318,7 +3327,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "e5c4575f838f0175",
@@ -3614,7 +3623,7 @@
       "asset_types": [
         "IMG"
       ],
-      "status": "unverified_vision"
+      "status": "operator_reviewed_vision"
     },
     {
       "card_id": "fcbd7e953ec292de",
