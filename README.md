@@ -165,7 +165,7 @@ What a reader can repeat comes in three tiers:
 ```bash
 pursue scrape run                                        # writes manifests/latest.json + archives raw CSV
 pursue download run --manifest data/manifests/latest.json
-pursue ocr run --manifest data/manifests/latest.json --engine llm-dots   # operated engine: Sonnet 4.6 primary + dots.mocr content-filter backstop
+pursue ocr run --manifest data/manifests/latest.json --engine llm-dots --budget-usd "$OCR_BUDGET_USD"   # operated engine: Sonnet 4.6 primary + dots.mocr content-filter backstop; the cost cap is required
 pursue vision run --manifest data/manifests/latest.json                  # verify-before-spend preflight: image-observation coverage (no spend); exits non-zero on shortfall
 pursue transcribe run --manifest data/manifests/latest.json                    # verify-before-spend preflight: AUD transcript coverage (no spend); exits non-zero on shortfall
 pursue embed run --manifest data/manifests/latest.json
@@ -267,7 +267,7 @@ $EDITOR .env   # at minimum: PURSUE_DATA_ROOT, ANTHROPIC_API_KEY, VOYAGE_API_KEY
 # Run the pipeline
 pursue scrape run
 pursue download run --manifest data/manifests/latest.json
-pursue ocr run --manifest data/manifests/latest.json --engine llm-dots   # operated engine: Sonnet 4.6 primary + dots.mocr content-filter backstop
+pursue ocr run --manifest data/manifests/latest.json --engine llm-dots --budget-usd "$OCR_BUDGET_USD"   # operated engine: Sonnet 4.6 primary + dots.mocr content-filter backstop; the cost cap is required
 pursue vision run --manifest data/manifests/latest.json                  # verify-before-spend preflight: image-observation coverage (no spend); exits non-zero on shortfall
 pursue transcribe run --manifest data/manifests/latest.json                    # verify-before-spend preflight: AUD transcript coverage (no spend); exits non-zero on shortfall
 pursue embed run --manifest data/manifests/latest.json

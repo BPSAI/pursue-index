@@ -3,10 +3,14 @@
 One JSON file per key (image content plus prompt version). ``KeyedLocks`` lets
 a caller hold one key across check, call and store, so identical pages in
 flight make one API call.
+
+A page the content filter blocked has a ``.refused`` file instead, for that key
+and model: another model may well read it.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import threading
@@ -64,3 +68,20 @@ def store(cache_dir: Path, key: str, text: str, confidence: float) -> None:
         os.replace(partial, cache_dir / f"{key}.json")
     finally:
         partial.unlink(missing_ok=True)
+
+
+def _refusal_path(cache_dir: Path, key: str, model: str) -> Path:
+    model_id = hashlib.sha256(model.encode("utf-8")).hexdigest()[:8]
+    return cache_dir / f"{key}-m{model_id}.refused"
+
+
+def is_refused(cache_dir: Path, key: str, model: str) -> bool:
+    """Whether the content filter blocked this page when ``model`` read it."""
+    return _refusal_path(cache_dir, key, model).exists()
+
+
+def store_refusal(cache_dir: Path, key: str, model: str) -> None:
+    """Record that the content filter blocked this page. The file's existence is
+    the record; the model name in it is for people."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    _refusal_path(cache_dir, key, model).write_text(model + "\n")

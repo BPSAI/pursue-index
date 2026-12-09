@@ -20,6 +20,7 @@ from pursue_index import get_logger
 log = get_logger(__name__)
 
 _THROTTLE_STATUSES = frozenset({429, 529})
+_REJECTED_STATUSES = frozenset({401, 403, 404})
 THROTTLE_RETRIES = 8
 UNCERTAIN_RETRIES = 2
 
@@ -34,8 +35,15 @@ class RetryWaitError(RuntimeError):
     """The API asked for a longer wait than a page is allowed."""
 
 
-def _is_throttle(exc: Any) -> bool:
+def is_throttle(exc: Any) -> bool:
+    """True if the API turned the request away without doing any work."""
     return getattr(exc, "status_code", None) in _THROTTLE_STATUSES
+
+
+def was_unread(exc: Any) -> bool:
+    """True if the request was turned away before any work, so was not billed:
+    throttled, or sent with a key or model the API does not accept."""
+    return is_throttle(exc) or getattr(exc, "status_code", None) in _REJECTED_STATUSES
 
 
 def _retries_for(exc: Any) -> int:
@@ -46,7 +54,7 @@ def _retries_for(exc: Any) -> int:
         return UNCERTAIN_RETRIES
     if exc.response.headers.get("x-should-retry") == "false":
         return 0
-    if _is_throttle(exc):
+    if is_throttle(exc):
         return THROTTLE_RETRIES
     return UNCERTAIN_RETRIES if status >= 500 or status in (408, 409) else 0
 
@@ -102,7 +110,7 @@ def call_with_retries[Result](
         try:
             return call()
         except retryable as exc:
-            throttled = _is_throttle(exc)
+            throttled = is_throttle(exc)
             if taken[throttled] >= _retries_for(exc):
                 raise
             wait_s = _wait_before_retry(exc, taken[throttled])

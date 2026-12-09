@@ -31,7 +31,7 @@ from pursue_index.cli.ingest_audit import _run_pre_approval_audit, check_tranche
 
 # Re-exports the DEFAULT_* data paths (resolved on access) for importers.
 from pursue_index.cli.ingest_defaults import __getattr__  # noqa: F401
-from pursue_index.cli.ingest_from_diff import execute_from_diff
+from pursue_index.cli.ingest_from_diff import execute_from_diff, require_ocr_ready
 
 # Named here, and called by these names, so callers can replace them on this module.
 from pursue_index.cli.ingest_promote import enforce_poll_freshness, gate_resolve_and_promote
@@ -126,13 +126,6 @@ def _load_diff_or_exit(tranche: str, diff_dir: Path, snapshots_dir: Path | None 
     return json.loads(diff_path.read_text())
 
 
-def _load_diff_and_summarize(tranche: str, diff_dir: Path, snapshots_dir: Path | None = None,
-                             date_resolutions: Path | None = None) -> tuple[dict, dict]:
-    """Shared prefix of every ``run`` path: load the diff, summarize the work."""
-    diff_payload = _load_diff_or_exit(tranche, diff_dir, snapshots_dir, date_resolutions)
-    return diff_payload, summarize_ingest_work(diff_payload)
-
-
 def _echo_estimate(diff_payload: dict, summary: dict) -> None:
     """Print the per-page cost estimate when the tranche has OCR work."""
     if text := estimate.ingest_estimate_text(diff_payload, summary):
@@ -221,13 +214,25 @@ def approve_cmd(
                            estimate.ingest_estimate_text(diff, work))
 
 
-def _report_or_drive(summary, diff_payload, from_diff: bool, **drive_kwargs) -> None:
+def _check_ocr(tranche: str, diff_dir: Path, snapshots_dir: Path,
+               date_resolutions: Path | None, from_diff: bool, **ocr_kwargs) -> None:
+    """With ``--from-diff``, exit if the tranche's OCR could not run."""
+    if from_diff:
+        diff = _load_diff_or_exit(tranche, diff_dir, snapshots_dir, date_resolutions)
+        require_ocr_ready(diff, tranche, ocr_dir=settings.ocr_dir, **ocr_kwargs)
+
+
+def _report_or_drive(tranche: str, diff_dir: Path, snapshots_dir: Path,
+                     date_resolutions: Path | None, from_diff: bool, **drive_kwargs) -> None:
     """Print the estimate and next steps, or (``--from-diff``) drive the scoped stages."""
+    diff_payload = _load_diff_or_exit(tranche, diff_dir, snapshots_dir, date_resolutions)
+    summary = summarize_ingest_work(diff_payload)
     if not from_diff:  # --from-diff prices the exact scoped list it is about to run
         _echo_estimate(diff_payload, summary)
         typer.echo("\n" + render_next_steps(summary))
         return
-    execute_from_diff(summary, diff=diff_payload, ocr_dir=settings.ocr_dir, **drive_kwargs)
+    execute_from_diff(summary, diff=diff_payload, tranche=tranche, ocr_dir=settings.ocr_dir,
+                      **drive_kwargs)
 
 
 @ingest_app.command("run")
@@ -244,6 +249,7 @@ def run_cmd(
     dry_run: bool = opt._OPT_DRY_RUN,
     worklist: Path = opt._OPT_WORKLIST_OUT,
     cost_cap_usd: float = opt._OPT_FROM_DIFF_COST_CAP,
+    ocr_budget_usd: float = opt._OPT_FROM_DIFF_OCR_BUDGET,
     engine: str = opt._OPT_RUN_ENGINE,
     force: bool = opt._OPT_RUN_FORCE,
     concurrency: int = opt._OPT_RUN_CONCURRENCY,
@@ -265,21 +271,18 @@ def run_cmd(
     any new content in the tranche.
 
     By default it prints copy-paste-ready next-step commands. With
-    ``--from-diff`` it instead exports the scoped work-list and drives the
-    scoped stages itself; ``--dry-run`` shows the work-list without spending
-    or promoting.
+    ``--from-diff`` it exports the scoped work-list and drives the scoped
+    stages itself, promoting only if any OCR has its engine, key and cost cap.
     """
     behind_why, _ = promote.split_override_reasons(allow_behind, False, reason, behind_reason, None)
-    gate_resolve_and_promote(tranche, log, snapshots_dir, diff_dir, manifest, dry_run,
-                             allow_behind, behind_why, date_resolutions,
-                             promote.behind_option(reason, behind_reason))
-    diff_payload, summary = _load_diff_and_summarize(tranche, diff_dir, snapshots_dir,
-                                                     date_resolutions)
-    _report_or_drive(
-        summary, diff_payload, from_diff, tranche=tranche, manifest=manifest, worklist=worklist,
-        dry_run=dry_run, aliases_path=aliases, registry_path=asset_registry, engine=engine,
-        force=force, concurrency=concurrency, cost_cap_usd=cost_cap_usd,
-    )
+    ocr: dict = {"aliases_path": aliases, "registry_path": asset_registry, "engine": engine,
+                 "concurrency": concurrency, "ocr_budget_usd": ocr_budget_usd}
+    source = (tranche, diff_dir, snapshots_dir, date_resolutions, from_diff)
+    gate_resolve_and_promote(tranche, log, snapshots_dir, diff_dir, manifest, dry_run, allow_behind,
+                             behind_why, date_resolutions, promote.behind_option(reason, behind_reason),
+                             before_promote=lambda: _check_ocr(*source, **ocr))
+    _report_or_drive(*source, manifest=manifest, worklist=worklist, dry_run=dry_run, force=force,
+                     cost_cap_usd=cost_cap_usd, **ocr)
 
 
 def main() -> None:

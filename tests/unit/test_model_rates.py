@@ -83,8 +83,8 @@ def test_the_clean_cost_and_the_clean_band_follow_the_constant(
 
 # --- no second copy of a price --------------------------------------------
 _PRICES = {1.00, 5.00, 1.25, 2.00, 0.10, 0.80, 4.00, 0.08}
-# Sonnet's cache-write premium has the same value as a Haiku price.
-_NOT_HAIKU = {"CACHE_WRITE_MULTIPLE", "_SONNET_CACHE_WRITE _SONNET_OUT"}
+# The cache-write premium has the same value as a Haiku price.
+_NOT_HAIKU = {"CACHE_WRITE_MULTIPLE"}
 
 
 def _literals(node: ast.AST) -> list[float]:

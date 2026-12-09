@@ -137,7 +137,7 @@ def test_cli_passes_concurrency_through_to_the_pipeline(
     captured: dict[str, object] = {}
 
     async def _fake_ocr_all(
-        manifest, engine=None, force=False, concurrency=None, page_concurrency=None
+        manifest, engine=None, force=False, concurrency=None, page_concurrency=None, budget=None
     ):
         captured["engine"] = engine
         captured["force"] = force
@@ -150,7 +150,7 @@ def test_cli_passes_concurrency_through_to_the_pipeline(
     result = CliRunner().invoke(
         app,
         ["ocr", "run", "--manifest", str(manifest_path),
-         "--engine", "llm", "--concurrency", "6"],
+         "--engine", "llm", "--concurrency", "6", "--budget-usd", "5"],
     )
     assert result.exit_code == 0, result.output
     assert captured["concurrency"] == 6

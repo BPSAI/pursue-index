@@ -9,6 +9,7 @@ poster/thumb builders. ``run_cmd`` only calls `promote_and_report` when
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 
 import typer
@@ -126,13 +127,16 @@ def gate_resolve_and_promote(
     tranche: str, log: Path, snapshots_dir: Path, diff_dir: Path, manifest: Path,
     dry_run: bool, allow_behind: bool, reason: str | None,
     date_resolutions: Path | None = None, option: str = "--behind-reason",
+    before_promote: Callable[[], None] = lambda: None,
 ) -> Path:
     """Poll-freshness + approval gate, snapshot resolution, and -- for a
-    real (non-dry) run -- promotion. Returns the resolved snapshot."""
+    real (non-dry) run -- promotion, unless ``before_promote`` exits first.
+    Returns the resolved snapshot."""
     check_tranche(tranche)
     enforce_poll_freshness(allow_behind, reason, tranche, option)
     snapshot = resolve_approved_snapshot(tranche, log, snapshots_dir, diff_dir, date_resolutions)
     if not dry_run:
+        before_promote()
         promote_and_report(snapshot, manifest)
     return snapshot
 

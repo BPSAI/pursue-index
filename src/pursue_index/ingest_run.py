@@ -327,6 +327,7 @@ def render_next_steps(summary: dict[str, Any]) -> str:
         lines.append("  pursue download run --manifest data/manifests/latest.json")
         lines.append(
             "  pursue ocr run --manifest data/manifests/latest.json --engine llm-dots"
+            ' --budget-usd "$OCR_BUDGET_USD"  # your cost cap; refused if unset'
         )
         lines.append("  pursue embed run --manifest data/manifests/latest.json")
         lines.append(f"  # Affected card_ids: {ids}")

@@ -125,7 +125,20 @@ $ARGUMENTS
     transcription pass is operator-attended (see the private ops runbook); use
     `--live-smoke <card_id>` to smoke-test a single card. Transcript sidecars land
     under the OCR data root next to each card's other sidecars.
-6. **OCR (the spend):** `pursue ocr run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt --engine llm-dots --concurrency 8 --force`.
+6. **OCR (the spend):** `pursue ocr run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt --engine llm-dots --concurrency 8 --force --budget-usd "$OCR_BUDGET_USD"`.
+   `--budget-usd` is this stage's hard cost cap, and a paid engine is refused without
+   it. At the cap no more requests are sent, unfinished cards are marked failed and keep
+   their previous rows, and the command prints `BUDGET EXCEEDED` and exits 2. Re-run to
+   resume: finished pages come from the cache and cost nothing.
+   **On a re-run, pass what is left of the allowance, not the same figure again.** The cap
+   covers one run and knows nothing of earlier ones. Every run ends by printing
+   `OCR pass summary — $X`, also when it fails or is interrupted. What is left is the
+   allowance minus the `$X` of every run so far: with $20 allowed and runs of $12.3456 and
+   $3.1000, pass `--budget-usd 4.55`. Count a run that died without printing the line at its
+   full cap. If nothing is left, stop and get a new allowance first.
+   Pages the content filter blocks are charged once; later runs read them with dots.mocr
+   without sending them. `--retry-refused` sends them again, under the cap; leave it off when
+   resuming, or the same pages are paid for again. A new model or prompt also sends them.
    **Read the first log lines and confirm `engine=llm-dots` / `model=claude-sonnet-4-6` — kill immediately on `auto`/`tesseract`.**
    `--concurrency` is how many cards are open; `--page-concurrency` (default 16, or
    `PURSUE_PAGE_CONCURRENCY`) is how many pages are in flight across them. The first

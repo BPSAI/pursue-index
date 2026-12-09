@@ -9,6 +9,7 @@ without touching this module.
 
 from __future__ import annotations
 
+import functools
 import json
 import os
 import resource
@@ -24,6 +25,7 @@ from pursue_index.config import settings
 from pursue_index.ocr import auto as ocr_auto
 from pursue_index.ocr import dots as ocr_dots
 from pursue_index.ocr import llm as ocr_llm
+from pursue_index.ocr.budget import OcrBudget
 from pursue_index.ocr.llm import ContentFilterError
 
 log = get_logger(__name__)
@@ -59,9 +61,18 @@ def _row(page_idx: int, result: tuple[str, float], engine: str) -> dict[str, obj
     }
 
 
-def llm_row(page_idx: int, img: Image.Image) -> dict[str, object]:
+def llm_reader(budget: OcrBudget | None) -> OCRFn:
+    """The LLM engine, with its requests charged to ``budget`` if there is one."""
+    if budget is None:
+        return ocr_llm.ocr_image
+    return functools.partial(ocr_llm.ocr_image, budget=budget)
+
+
+def llm_row(
+    page_idx: int, img: Image.Image, budget: OcrBudget | None = None
+) -> dict[str, object]:
     """OCR one page with the LLM alone."""
-    return _row(page_idx, ocr_llm.ocr_image(img), "llm")
+    return _row(page_idx, llm_reader(budget)(img), "llm")
 
 
 def dots_row(page_idx: int, img: Image.Image) -> dict[str, object]:
@@ -70,10 +81,12 @@ def dots_row(page_idx: int, img: Image.Image) -> dict[str, object]:
     return _row(page_idx, ocr_dots.ocr_image(img), "dots")
 
 
-def llm_dots_row(page_idx: int, img: Image.Image) -> dict[str, object]:
+def llm_dots_row(
+    page_idx: int, img: Image.Image, budget: OcrBudget | None = None
+) -> dict[str, object]:
     """OCR one page with the LLM, or with dots.mocr when the filter blocks it."""
     try:
-        return llm_row(page_idx, img)
+        return llm_row(page_idx, img, budget)
     except ContentFilterError:
         return dots_row(page_idx, img)
 
@@ -148,6 +161,7 @@ def run_llm_dots_fallback(
     pages_path: Path,
     dpi: int,
     rasterize: PageIter,
+    budget: OcrBudget | None = None,
 ) -> tuple[int, str | None]:
     """LLM (Sonnet) per page; on Anthropic's content-filter 400, fall back to
     the local dots.mocr backstop for THAT page — no card abort.
@@ -160,7 +174,7 @@ def run_llm_dots_fallback(
     return write_rows(
         pages_path,
         (
-            llm_dots_row(page_idx, img)
+            llm_dots_row(page_idx, img, budget)
             for page_idx, img in _numbered(rasterize, pdf_path, dpi)
         ),
         "llm-dots",
@@ -192,6 +206,7 @@ def run_auto_engine(
     primary_engine: str,
     run_primary: OCRFn,
     rasterize: PageIter,
+    budget: OcrBudget | None = None,
 ) -> tuple[int, str | None]:
     """Run primary engine; LLM fallback on pages with confidence < threshold."""
 
@@ -206,7 +221,7 @@ def run_auto_engine(
                 primary_conf=pconf,
                 threshold=settings.ocr_llm_threshold,
             )
-            llm_run = ocr_llm.ocr_image(img)
+            llm_run = llm_reader(budget)(img)
         return ocr_auto.build_auto_row(page_idx, primary_engine, ptext, pconf, llm_run)
 
     return write_rows(

@@ -14,9 +14,9 @@ Two rates per stage:
 * ``high`` — the stage's worst case: every request bills its full
   ``max_tokens`` of output and an input sized from the largest thing the stage
   can be handed, with uncached input at the cache-write premium. The
-  assumptions are written out below, except the Haiku prices: those are the
-  current published ones in ``pursue_index.model_rates``, which the clean
-  stage's cost cap also uses.
+  assumptions are written out below, except the Claude prices: those are the
+  current published ones in ``pursue_index.model_rates``, which the clean and
+  OCR cost caps also use. ``ocr``'s is also what that cap reserves per request.
 
 The recommended cap is ``low`` plus ``CAP_MARGIN``, rounded up, and must sit
 below ``high``: a cap at or above the worst case could never bind.
@@ -61,7 +61,8 @@ WORST_CASE_IMAGE_INPUT_TOKENS = 1_600 + 1_000 + 20  # image + system prompt + sl
 CACHE_WRITE_MULTIPLE = 1.25  # Anthropic cache-write premium over the input rate
 _OCR_IN_TOKENS = WORST_CASE_IMAGE_INPUT_TOKENS
 _OCR_OUT_TOKENS = 8_192
-_SONNET_CACHE_WRITE, _SONNET_OUT = 1.25 * 3.00, 15.00
+_SONNET_CACHE_WRITE = model_rates.SONNET_4_6.cache_write_5m
+_SONNET_OUT = model_rates.SONNET_4_6.output
 # clean: Haiku over one OCR page (clean/client.py). The page is at most OCR's
 # 8,192-token output; the system prompt is under 1,000. Output at
 # max_tokens=4096.

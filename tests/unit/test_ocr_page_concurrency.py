@@ -194,7 +194,7 @@ def test_the_command_line_passes_the_limit_through(
         seen.update(kwargs)
 
     monkeypatch.setattr(ocr_pipeline, "ocr_all", fake_ocr_all)
-    args = ["ocr", "run", "--manifest", str(path), "--page-concurrency"]
+    args = ["ocr", "run", "--manifest", str(path), "--budget-usd", "5", "--page-concurrency"]
     assert CliRunner().invoke(app, [*args, "6"]).exit_code == 0
     assert seen["page_concurrency"] == 6
     assert CliRunner().invoke(app, [*args, "0"]).exit_code == 2

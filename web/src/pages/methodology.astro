@@ -1164,7 +1164,7 @@ const methodologyJsonLd = [
       </ol>
       <pre class="bg-[color:var(--color-bg-elevated)] border border-[color:var(--color-border)] p-3 font-mono text-[11px] text-[color:var(--color-text-bright)] overflow-x-auto whitespace-pre"><code>{`pursue scrape run    # writes manifests/latest.json + archives raw CSV
 pursue download run  # fetches PDFs/IMGs idempotently
-pursue ocr run       # paid: writes pages.jsonl per card
+pursue ocr run --budget-usd "$OCR_BUDGET_USD"  # paid, up to your cost cap: writes pages.jsonl per card
 pursue embed run     # paid: writes the page embeddings`}</code></pre>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         Every stage is rerunnable on the same manifest as a no-op. Every

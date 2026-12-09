@@ -31,10 +31,10 @@ from pursue_index.download.downloader import asset_path_for
 from pursue_index.ocr import auto as ocr_auto
 from pursue_index.ocr import batch as ocr_batch
 from pursue_index.ocr import dots as ocr_dots
-from pursue_index.ocr import llm as ocr_llm
 from pursue_index.ocr import pooled as ocr_pooled
 from pursue_index.ocr import runners as ocr_runners
 from pursue_index.ocr import surya as ocr_surya
+from pursue_index.ocr.budget import OcrBudget
 from pursue_index.ocr.card_meta import digest_pdf, is_done, recorded_pdf_sha, write_meta
 from pursue_index.scrape.types import CardMetadata, Manifest
 
@@ -80,7 +80,7 @@ def card_ocr_dir(card: CardMetadata) -> Path:
     return settings.ocr_dir / card.card_id
 
 
-def _engine_ocr_image(engine: EngineName):  # type: ignore[no-untyped-def]
+def _engine_ocr_image(engine: EngineName, budget: OcrBudget | None = None):  # type: ignore[no-untyped-def]
     """Look up the ``ocr_image(img) -> (text, conf)`` callable for ``engine``.
 
     Indirected via module attribute reads so tests can monkeypatch the
@@ -92,7 +92,7 @@ def _engine_ocr_image(engine: EngineName):  # type: ignore[no-untyped-def]
     if engine == "tesseract":
         return lambda img: ocr_image(img)
     if engine == "llm":
-        return lambda img: ocr_llm.ocr_image(img)
+        return ocr_runners.llm_reader(budget)
     if engine == "dots":
         return lambda img: ocr_dots.ocr_image(img)
     raise ValueError(f"Unknown OCR engine: {engine!r}")
@@ -110,21 +110,23 @@ def _run_engine(
     engine: EngineName | None = None,
     primary_engine: EngineName | None = None,
     pool: ocr_pooled.PagePool | None = None,
+    budget: OcrBudget | None = None,
 ) -> tuple[int, str | None]:
     """Write pages.jsonl from the engine. Returns (page_count, error_or_None)."""
-    if engine is None:
-        engine = _resolve_default_engine()
+    engine = resolve_engine(engine)
     if pool is not None and engine in ocr_pooled.POOLED_ENGINES:
-        return ocr_pooled.run_pooled(pdf_path, pages_path, dpi, engine, pool)
+        return ocr_pooled.run_pooled(pdf_path, pages_path, dpi, engine, pool, budget)
     if engine == "auto":
         chosen_primary = ocr_auto.resolve_primary_engine(primary_engine)
-        run_primary = _engine_ocr_image(chosen_primary)
+        run_primary = _engine_ocr_image(chosen_primary, budget)
         return ocr_runners.run_auto_engine(
-            pdf_path, pages_path, dpi, chosen_primary, run_primary, _rasterize
+            pdf_path, pages_path, dpi, chosen_primary, run_primary, _rasterize, budget
         )
     if engine == "llm-dots":
-        return ocr_runners.run_llm_dots_fallback(pdf_path, pages_path, dpi, _rasterize)
-    run_ocr = _engine_ocr_image(engine)
+        return ocr_runners.run_llm_dots_fallback(
+            pdf_path, pages_path, dpi, _rasterize, budget
+        )
+    run_ocr = _engine_ocr_image(engine, budget)
     return ocr_runners.run_single_engine(
         pdf_path, pages_path, dpi, engine, run_ocr, _rasterize
     )
@@ -173,6 +175,7 @@ def ocr_card(
     force: bool = False,
     primary_engine: EngineName | None = None,
     pool: ocr_pooled.PagePool | None = None,
+    budget: OcrBudget | None = None,
 ) -> bool:
     """Run OCR over a PDF; write pages.jsonl + meta.json. Idempotent.
 
@@ -187,8 +190,9 @@ def ocr_card(
     with existing OCR output is re-processed. ``primary_engine`` only
     applies when ``engine="auto"``. With a ``pool``, the API-backed engines
     run this card's pages through it; without one, pages run one at a time.
+    A card that needs a request once ``budget`` is used up fails.
     """
-    engine = engine or _resolve_default_engine()
+    engine = resolve_engine(engine)
     if not force and is_done(out_dir):
         log.info("ocr.skip.done", card_id=card.card_id)
         return False
@@ -202,7 +206,7 @@ def ocr_card(
 
     pdf_digest = digest_pdf(pdf_path)
     page_count, error = _run_engine(
-        pdf_path, out_dir / "pages.jsonl", dpi, engine, primary_engine, pool
+        pdf_path, out_dir / "pages.jsonl", dpi, engine, primary_engine, pool, budget
     )
     meta = _build_meta(
         card, engine, primary_engine, pdf_digest, page_count,
@@ -223,6 +227,11 @@ def _resolve_default_engine() -> EngineName:
     """``PURSUE_OCR_ENGINE`` → engine name."""
     cfg = settings.ocr_engine
     return cfg if cfg in ("surya", "tesseract", "llm", "dots", "llm-dots", "auto") else DEFAULT_ENGINE
+
+
+def resolve_engine(engine: EngineName | None) -> EngineName:
+    """The engine a run uses: the one asked for, or the configured default."""
+    return engine or _resolve_default_engine()
 
 
 def _concurrency_for(engine: EngineName) -> int:
@@ -249,6 +258,7 @@ async def ocr_all(
     force: bool = False,
     concurrency: int | None = None,
     page_concurrency: int | None = None,
+    budget: OcrBudget | None = None,
 ) -> None:
     """OCR every PDF card in the manifest with bounded concurrency.
 
@@ -259,11 +269,14 @@ async def ocr_all(
     across all open cards; unset, it is ``settings.page_concurrency``. The other
     engines run one page per open card.
     ``force=True`` re-OCRs cards even if their ``meta.json`` says ``status=ok``.
+    ``budget`` (``budget.budget_for``) caps what the whole run may spend. Once it
+    is used up no request is sent: cards whose pages are all cached still finish,
+    and the rest fail. Without one, spend is not limited.
 
     Raises ``MissingAPIKeyError`` before opening any card if the engine needs a
     key and none is set, and ``OcrBatchError`` after the last card if any failed.
     """
-    chosen = engine or _resolve_default_engine()
+    chosen = resolve_engine(engine)
     pdf_cards = [c for c in manifest.cards if c.asset_type == "PDF"]
     if pdf_cards:
         ocr_batch.require_credentials(chosen)
@@ -284,11 +297,12 @@ async def ocr_all(
             log.warning("ocr.skip.no_path", card_id=card.card_id)
             return False
         return ocr_card(
-            card, pdf_path, card_ocr_dir(card), settings.ocr_dpi, chosen, force, pool=pool
+            card, pdf_path, card_ocr_dir(card), settings.ocr_dpi, chosen, force,
+            pool=pool, budget=budget,
         )
 
     failed = await ocr_batch.run_cards(
-        pdf_cards, one_card, card_ocr_dir, resolved_concurrency, pool
+        pdf_cards, one_card, card_ocr_dir, resolved_concurrency, pool, budget
     )
     log.info(
         "ocr.done_all",

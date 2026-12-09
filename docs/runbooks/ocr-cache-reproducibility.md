@@ -22,6 +22,10 @@ The OCR cache is at `<PURSUE_DATA_ROOT>/ocr/.llm-cache/` — one JSON
 file per image-content hash. With the default `PURSUE_DATA_ROOT=./data`
 this is `data/ocr/.llm-cache/` (relative to the repo root).
 
+A page the content filter blocked has a `.refused` file there instead, and
+is not sent again. `pursue ocr run --retry-refused` retries it; for the
+`reocr_*` scripts, delete the file.
+
 The current operator's setup pins `PURSUE_DATA_ROOT` at the mirror, so
 the cache lives on the NAS rather than inside the repo checkout. Both
 arrangements are valid; the cache's location is purely a function of

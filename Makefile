@@ -35,8 +35,9 @@ scrape:
 download:
 	pursue download run --manifest data/manifests/release_01.json
 
+# Paid: make ocr OCR_BUDGET_USD=<cost cap>
 ocr:
-	pursue ocr run --manifest data/manifests/release_01.json
+	pursue ocr run --manifest data/manifests/release_01.json --budget-usd "$(OCR_BUDGET_USD)"
 
 ingest:
 	pursue index ingest --manifest data/manifests/release_01.json

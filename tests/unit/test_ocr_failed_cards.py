@@ -54,7 +54,7 @@ def manifest(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Manifest:
     def rasterize(path: Path, dpi: int) -> Iterator[Image.Image]:
         return (render(path, page, dpi) for page in range(1, PAGES + 1))
 
-    def engine(img: Image.Image) -> tuple[str, float]:
+    def engine(img: Image.Image, budget: object = None) -> tuple[str, float]:
         if img.size == (2, 2):
             raise RuntimeError("page 2 broke")
         return f"new {img.width}", 90.0
@@ -80,9 +80,10 @@ def manifest(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Manifest:
 def _invoke(manifest: Manifest, tmp_path: Path, engine: str = "llm"):  # type: ignore[no-untyped-def]
     path = tmp_path / "manifest.json"
     path.write_text(manifest.model_dump_json(by_alias=True))
-    return CliRunner().invoke(
-        app, ["ocr", "run", "--manifest", str(path), "--engine", engine, "--force"]
-    )
+    return CliRunner().invoke(app, [
+        "ocr", "run", "--manifest", str(path), "--engine", engine, "--force",
+        "--budget-usd", "5",
+    ])
 
 
 @pytest.fixture
@@ -98,7 +99,8 @@ def clients_built(monkeypatch: pytest.MonkeyPatch) -> list[object]:
     monkeypatch.setattr(anthropic, "Anthropic", client)
     monkeypatch.setattr(ocr_llm, "_client", None)
     monkeypatch.setattr(
-        ocr_llm, "ocr_image", lambda img: ocr_llm.ocr_image_with_usage(img)[:2]
+        ocr_llm, "ocr_image",
+        lambda img, budget=None: ocr_llm.ocr_image_with_usage(img, budget)[:2],
     )
     return built
 
