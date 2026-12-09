@@ -38,6 +38,8 @@ def _page_loop(cap: float) -> PageLoop:
 
 BUILDERS: dict[str, Callable[[float], Any]] = {
     "embed": lambda cap: EmbedCap(cap, 0.12),
+    # A NaN rate prices every batch at NaN and a zero one at 0: neither stops.
+    "embed-rate": lambda rate: EmbedCap(5.0, rate),
     "transcribe": TranscribeBudget,
     "clean": _page_loop,
     "ocr": lambda cap: OcrBudget(cap, SONNET_4_6),

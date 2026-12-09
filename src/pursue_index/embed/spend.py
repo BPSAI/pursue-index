@@ -39,6 +39,9 @@ class EmbedCap:
 
     def __post_init__(self) -> None:
         require_cap(self.usd, "the embed cap")
+        # A NaN rate prices every batch at NaN and a zero one at 0, so the cap
+        # would never stop the run.
+        require_cap(self.usd_per_million_tokens, "the embed rate per million tokens")
 
     def cost_usd(self, tokens: int) -> float:
         return tokens / 1_000_000.0 * self.usd_per_million_tokens

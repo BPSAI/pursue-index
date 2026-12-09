@@ -59,11 +59,11 @@ def test_the_next_run_embeds_cards_whose_embed_raised(corpus: Corpus) -> None:
 def test_the_next_run_embeds_cards_after_a_cost_cap_abort(
     corpus: Corpus, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(corpus.embedder, "usd_per_million_tokens", 1e9)
-    first = corpus.run("--cost-cap-usd", "0.01")
+    with monkeypatch.context() as patch:
+        patch.setattr(corpus.embedder, "usd_per_million_tokens", 1e9)
+        first = corpus.run("--cost-cap-usd", "0.01")
     assert isinstance(first.exception, RuntimeError), first.output
 
-    monkeypatch.setattr(corpus.embedder, "usd_per_million_tokens", 0.0)
     _assert_recovered(corpus)
 
 

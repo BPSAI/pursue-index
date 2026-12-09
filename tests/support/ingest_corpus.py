@@ -34,7 +34,7 @@ def sha(data: bytes) -> str:
 
 class FakeEmbedder:
     model = "voyage-3"  # settings.embed_model, the index the scope reads
-    usd_per_million_tokens = 0.0
+    usd_per_million_tokens = 0.06  # a rate of 0 is refused: no cap could stop it
 
     def __init__(self) -> None:
         self.texts: list[str] = []
