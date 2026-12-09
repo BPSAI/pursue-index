@@ -15,7 +15,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from pursue_index.api_billing import require_cap
+from pursue_index.api_billing import CheckedCap
 from pursue_index.model_rates import ASSEMBLYAI_RATE_SOURCE, ASSEMBLYAI_USD_PER_AUDIO_HOUR
 from pursue_index.transcribe.eligibility import EligibleItem
 from pursue_index.transcribe.errors import ApiKeyMissingError
@@ -33,14 +33,11 @@ class BudgetOptionError(ValueError):
 
 
 @dataclass
-class TranscribeBudget:
+class TranscribeBudget(CheckedCap):
     """Spend against a cap, one file at a time."""
 
     cap_usd: float
     spent_usd: float = 0.0
-
-    def __post_init__(self) -> None:
-        require_cap(self.cap_usd, "the transcription cap")
 
     @staticmethod
     def cost_usd(duration_s: float, multichannel: bool) -> float:

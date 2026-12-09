@@ -22,7 +22,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
-from pursue_index.api_billing import require_cap
+from pursue_index.api_billing import CheckedCap
 from pursue_index.release.rates import CACHE_WRITE_MULTIPLE, WORST_CASE_IMAGE_INPUT_TOKENS
 
 _M = 1_000_000
@@ -138,7 +138,7 @@ def list_usage_cost_usd(model: str, usage: Mapping[str, object] | None) -> float
 
 
 @dataclass
-class SpendBudget:
+class SpendBudget(CheckedCap):
     """Spend against a hard cap: reserve before a call, settle after it."""
 
     cap_usd: float
@@ -148,9 +148,6 @@ class SpendBudget:
     reserved_usd: float = 0.0  # the part of spent_usd held for the call in flight
     tokens: _TokenTotals = field(default_factory=_TokenTotals)  # metered, for list pricing
     max_call_usd: float = 0.0
-
-    def __post_init__(self) -> None:
-        require_cap(self.cap_usd, "the vision cap")
 
     def _worst(self) -> float:
         """The modeled worst case, or the dearest call seen if that was higher.

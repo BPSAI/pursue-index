@@ -87,6 +87,16 @@ def require_cap(usd: float, what: str) -> float:
     return float(usd)
 
 
+class CheckedCap:
+    """Base for a dataclass whose ``cap_usd`` field is its spend cap: the cap
+    is refused at construction unless it is finite and above zero."""
+
+    cap_usd: float
+
+    def __post_init__(self) -> None:
+        require_cap(self.cap_usd, f"the {type(self).__name__} cap")
+
+
 class AttemptMeter:
     """What one item's failed requests cost: each counts at ``worst_usd``,
     unless it was turned away unread.

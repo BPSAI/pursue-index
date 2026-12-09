@@ -55,6 +55,14 @@ def usable_cap(value: float) -> float:
         raise typer.BadParameter(str(exc)) from exc
 
 
+_OPT_BUDGET = typer.Option(
+    DEFAULT_BUDGET_USD, "--budget-usd", callback=usable_cap,
+    help=(
+        "Hard cost cap. A page is graded only if its worst case, every "
+        "retry included, still fits under it, so the run stays within it."
+    ),
+)
+
 def _resolve_cards(
     manifest_path: Path, cards_filter: str | None, limit: int | None,
 ) -> list[str]:
@@ -152,13 +160,7 @@ def qc_run(
         DEFAULT_JUDGE_MODEL, "--judge-model",
         help="Judge model id. Default: claude-sonnet-4-6.",
     ),
-    budget_usd: float = typer.Option(
-        DEFAULT_BUDGET_USD, "--budget-usd", callback=usable_cap,
-        help=(
-            "Hard cost cap. A page is graded only if its worst case, every "
-            "retry included, still fits under it, so the run stays within it."
-        ),
-    ),
+    budget_usd: float = _OPT_BUDGET,
     dry_run: bool = typer.Option(
         False, "--dry-run",
         help="Print the planned card list and exit without spending tokens.",

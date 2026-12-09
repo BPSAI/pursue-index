@@ -120,6 +120,29 @@ def _page_cost(
     return meter.failed_usd + answer_cost_usd(priced, meter.worst_usd)
 
 
+def _require_room(
+    state: _LoopState, worst_usd: float, budget_usd: float, card_id: str, page: int
+) -> None:
+    """Raise unless the page's every billed attempt still fits under the cap."""
+    reserve_usd = worst_usd * MAX_BILLED_ATTEMPTS
+    if state.cost_usd + reserve_usd > budget_usd:
+        raise QcBudgetExceededError(
+            f"${state.cost_usd:.4f} spent, and {card_id} page {page} could cost "
+            f"${reserve_usd:.4f} more, past the ${budget_usd:.2f} cap; not sent",
+            partial_cost_usd=state.cost_usd, card_id=card_id,
+            pages_graded=state.pages_graded,
+        )
+
+
+def _page_error(
+    exc: Exception, state: _LoopState, card_id: str, page: int, spent_usd: float
+) -> QcPageError:
+    return QcPageError(
+        f"{card_id} page {page}: {exc}", partial_cost_usd=spent_usd,
+        card_id=card_id, pages_graded=state.pages_graded,
+    )
+
+
 def _step_one_row(
     *, cleaned_row: dict[str, Any], state: _LoopState, totals: dict[str, int],
     existing_qc: dict[int, dict[str, Any]], raw_by_page: dict[int, str],
@@ -143,25 +166,14 @@ def _step_one_row(
     meter = AttemptMeter(judge_mod.max_call_cost_usd(
         raw_text, cleaned_row.get("text_cleaned", ""), judge_model_id
     ))
-    reserve_usd = meter.worst_usd * MAX_BILLED_ATTEMPTS
-    if state.cost_usd + reserve_usd > budget_usd:
-        raise QcBudgetExceededError(
-            f"${state.cost_usd:.4f} spent, and {card_id} page {page} could cost "
-            f"${reserve_usd:.4f} more, past the ${budget_usd:.2f} cap; not sent",
-            partial_cost_usd=state.cost_usd, card_id=card_id,
-            pages_graded=state.pages_graded,
-        )
+    _require_room(state, meter.worst_usd, budget_usd, card_id, page)
     try:
         result = grade_fn(
             raw_text=raw_text, cleaned_text=cleaned_row.get("text_cleaned", ""),
             model_id=judge_model_id, meter=meter,
         )
     except Exception as exc:
-        raise QcPageError(
-            f"{card_id} page {page}: {exc}",
-            partial_cost_usd=state.cost_usd + meter.failed_usd, card_id=card_id,
-            pages_graded=state.pages_graded,
-        ) from exc
+        raise _page_error(exc, state, card_id, page, state.cost_usd + meter.failed_usd) from exc
     # The answer is paid for from here on, whatever fails next.
     state.cost_usd += _page_cost(result, meter, judge_model_id)
     try:
@@ -171,11 +183,7 @@ def _step_one_row(
             qc_path=qc_path,
         )
     except Exception as exc:
-        raise QcPageError(
-            f"{card_id} page {page}: {exc}",
-            partial_cost_usd=state.cost_usd, card_id=card_id,
-            pages_graded=state.pages_graded,
-        ) from exc
+        raise _page_error(exc, state, card_id, page, state.cost_usd) from exc
     state.pages_graded += graded_delta
     state.pages_skipped_judge += skipped_judge_delta
     for k, v in result.usage.items():
