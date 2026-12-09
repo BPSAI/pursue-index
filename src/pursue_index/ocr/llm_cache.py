@@ -21,6 +21,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 
+class CacheMissError(LookupError):
+    """A cache-only read asked for a page that is not cached."""
+
+
 @dataclass
 class _Entry:
     lock: threading.Lock = field(default_factory=threading.Lock)

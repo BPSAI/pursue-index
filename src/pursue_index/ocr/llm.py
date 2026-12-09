@@ -261,7 +261,7 @@ def _call_provider(
 
 
 def ocr_image_with_usage(
-    img: Image.Image, budget: OcrBudget | None = None
+    img: Image.Image, budget: OcrBudget | None = None, *, cache_only: bool = False
 ) -> tuple[str, float, dict[str, int]]:
     """Return ``(text, confidence, usage)`` for a single page image.
 
@@ -271,7 +271,8 @@ def ocr_image_with_usage(
     can sum without double-counting.
 
     An identical image already in flight is waited for and then read from the
-    cache, so it is paid for once.
+    cache, so it is paid for once. With ``cache_only`` nothing is ever sent: a
+    page that is not cached raises ``llm_cache.CacheMissError``.
 
     With a ``budget``, a page that is not cached waits until its request fits,
     and raises ``BudgetReachedError`` once the cap is reached.
@@ -288,6 +289,8 @@ def ocr_image_with_usage(
     hit = _cache_hit(sha)
     if hit is not None:
         return hit
+    if cache_only:
+        raise llm_cache.CacheMissError(sha)
     with _page_locks.hold(sha):
         hit = _cache_hit(sha)
         if hit is not None:

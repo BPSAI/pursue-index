@@ -15,12 +15,15 @@ inputs for it.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+from pursue_index.cli.cost_cap import is_usable_cap
 
 # archive_key shape: ``archive/<lowercase-64-hex-sha>.pdf``. Mirrors the
 # worker's ``BYTE_SHA_RE`` (``worker/pdf.js::BYTE_SHA_RE``). Anchored so
@@ -43,6 +46,30 @@ class CostCapExceededError(RuntimeError):
     persist — re-running the script picks up from there. Per-page
     granularity ensures no completed-page-cost is lost.
     """
+
+
+def max_spend_usd(text: str) -> float:
+    """argparse type for ``--max-spend-usd``: finite, and 0 (send nothing) or more."""
+    value = float(text)
+    if not is_usable_cap(value, allow_zero=True):
+        raise argparse.ArgumentTypeError(f"{text} is not a finite amount of 0 or more")
+    return value
+
+
+def ocr_page(img: Any, cost_cap_usd: float) -> tuple[str, float, dict[str, int]]:
+    """OCR one page through the shared cache; with a cap of 0, from the cache only.
+
+    The running total is 0 until the first paid call returns, so comparing it
+    with a cap of 0 would let that call through. A miss is refused here instead.
+    """
+    from pursue_index.ocr import llm, llm_cache
+
+    try:
+        return llm.ocr_image_with_usage(img, cache_only=cost_cap_usd <= 0)
+    except llm_cache.CacheMissError as exc:
+        raise CostCapExceededError(
+            f"page is not in the OCR cache ({exc}), and cap $0.00 sends nothing"
+        ) from exc
 
 
 @dataclass

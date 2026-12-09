@@ -79,7 +79,10 @@ _OPT_WORKLIST = typer.Option(
 _OPT_COST_CAP = typer.Option(
     1.0, "--cost-cap-usd", callback=require_usable_cap, help="Abort if est cost > cap"
 )
-_OPT_RATE = typer.Option(None, "--usd-per-million-tokens", help="Override $/Mtok")
+# The estimate held against the cap is made with this rate, so it is checked too.
+_OPT_RATE = typer.Option(
+    None, "--usd-per-million-tokens", callback=require_usable_cap, help="Override $/Mtok"
+)
 _OPT_BATCH = typer.Option(64, "--batch-size", help="Texts per provider call")
 _OPT_IMAGE_OBS_INDEX = typer.Option(
     Path("web/src/data/image-observations/index.json"),

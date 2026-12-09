@@ -1,4 +1,4 @@
-"""The check every dollar cap on a paid command goes through."""
+"""The check that dollar caps, and the rates held against them, go through."""
 
 from __future__ import annotations
 
@@ -7,13 +7,13 @@ import math
 import typer
 
 
-def is_usable_cap(value: float) -> bool:
+def is_usable_cap(value: float, *, allow_zero: bool = False) -> bool:
     """True for a finite amount above 0.
 
     No spend ever compares as more than ``inf`` or ``nan``, so either would
-    switch the cap off.
+    switch the cap off. ``allow_zero`` is for a command that sends nothing at 0.
     """
-    return math.isfinite(value) and value > 0
+    return math.isfinite(value) and (value > 0 or (allow_zero and value == 0))
 
 
 def require_usable_cap(value: float | None) -> float | None:

@@ -6,6 +6,8 @@ A cap of 0 or less allows no spend. All are refused before any work starts.
 
 from __future__ import annotations
 
+import ast
+import re
 from collections.abc import Callable
 from pathlib import Path
 
@@ -21,7 +23,12 @@ from pursue_index.cli import clean_cli
 from pursue_index.cli.commands import app
 from pursue_index.config import settings
 from tests.support.ingest_corpus import staged_corpus
-from tests.unit import test_clean_qc_cli, test_embed_cli, test_vision_cli
+from tests.unit import (
+    test_clean_qc_cli,
+    test_embed_cli,
+    test_reocr_spend_cap,
+    test_vision_cli,
+)
 
 Paid = Callable[[str], tuple[Result, list]]
 
@@ -79,12 +86,21 @@ def _clean_qc(tmp_path: Path, monkeypatch) -> Paid:
     return lambda cap: (CliRunner().invoke(app, [*args, cap]), calls)
 
 
-def _embed(tmp_path: Path, monkeypatch) -> Paid:
+def _embed_args(tmp_path: Path) -> list[str]:
+    return ["embed", "run", "--manifest", str(test_embed_cli._stub_manifest(tmp_path)),
+            "--image-observations-index", str(tmp_path / "none.json")]
+
+
+def _embed(tmp_path: Path, monkeypatch, option: str = "--cost-cap-usd") -> Paid:
     captured: dict = {}
     test_embed_cli._patch_pipeline_and_adapter(monkeypatch, captured)
-    args = ["embed", "run", "--manifest", str(test_embed_cli._stub_manifest(tmp_path)),
-            "--image-observations-index", str(tmp_path / "none.json"), "--cost-cap-usd"]
+    args = [*_embed_args(tmp_path), option]
     return lambda cap: (CliRunner().invoke(app, [*args, cap]), list(captured))
+
+
+def _embed_rate(tmp_path: Path, monkeypatch) -> Paid:
+    """Not a cap, but the cost estimate held against the cap is made with it."""
+    return _embed(tmp_path, monkeypatch, "--usd-per-million-tokens")
 
 
 def _ingest(tmp_path: Path, monkeypatch) -> Paid:
@@ -103,6 +119,7 @@ PAID = {
     "clean run --budget-usd": _clean,
     "clean qc run --budget-usd": _clean_qc,
     "embed run --cost-cap-usd": _embed,
+    "embed run --usd-per-million-tokens": _embed_rate,
     "ingest run --cost-cap-usd": _ingest,
 }
 
@@ -130,20 +147,58 @@ def test_a_usable_cap_is_accepted(paid) -> None:
     assert calls
 
 
-def _cap_options(command: click.Command, path: str = "") -> set[str]:
-    """``"<command path> <option>"`` for every dollar cap under ``command``."""
+def test_embed_without_a_rate_keeps_the_adapters(tmp_path: Path, monkeypatch) -> None:
+    captured: dict = {}
+    test_embed_cli._patch_pipeline_and_adapter(monkeypatch, captured)
+    monkeypatch.setattr(settings, "data_root", tmp_path)
+    result = CliRunner().invoke(app, _embed_args(tmp_path))
+    assert result.exit_code == 0, result.output
+    assert captured["usd_per_million_tokens"] is None
+
+
+# A dollar option: ``usd`` as a word anywhere in the name, so rates count too.
+_DOLLAR_OPTION = re.compile(r"--(?:[a-z0-9]+-)*usd(?:-[a-z0-9]+)*")
+
+# Only previews a cost and never spends; the preview itself refuses a bad rate.
+_NEVER_SPENDS = {"transcribe asr-diff run --rate-usd-per-minute"}
+
+_SCRIPT_OPTIONS = {
+    *(f"{name} --max-spend-usd" for name in test_reocr_spend_cap.SCRIPTS),
+    "run_ocr_benchmark.py --hard-cap-usd",  # test_run_ocr_benchmark.py
+    "vision_model_bakeoff.py --hard-cap-usd",  # test_vision_model_bakeoff.py
+}
+
+
+def _dollar_options(command: click.Command, path: str = "") -> set[str]:
+    """``"<command path> <option>"`` for every dollar option under ``command``."""
     if (subcommands := getattr(command, "commands", None)) is not None:
         return {
             found for name, sub in subcommands.items()
-            for found in _cap_options(sub, f"{path} {name}".strip())
+            for found in _dollar_options(sub, f"{path} {name}".strip())
         }
     return {
         f"{path} {opt}" for param in command.params for opt in param.opts
-        if opt.startswith("--") and opt.endswith("-usd")
+        if _DOLLAR_OPTION.fullmatch(opt)
     }
 
 
-def test_every_dollar_cap_in_the_cli_is_covered_here() -> None:
-    """A new paid command has to be added above. OCR's cap has its own tests."""
-    found = _cap_options(get_command(app))
-    assert {f for f in found if not f.startswith("ocr ")} == set(PAID)
+def _script_dollar_options() -> set[str]:
+    """``"<file> <option>"`` for every dollar option a script declares."""
+    scripts = Path(__file__).resolve().parents[2] / "scripts"
+    return {
+        f"{path.relative_to(scripts)} {node.value}"
+        for path in scripts.rglob("*.py")
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8")))
+        if isinstance(node, ast.Constant) and isinstance(node.value, str)
+        and _DOLLAR_OPTION.fullmatch(node.value)
+    }
+
+
+def test_every_dollar_option_in_the_cli_is_covered_here() -> None:
+    """A new paid command has to be added to ``PAID``."""
+    assert _dollar_options(get_command(app)) == set(PAID) | _NEVER_SPENDS
+
+
+def test_every_dollar_option_in_the_scripts_is_covered() -> None:
+    """A new paid script needs its own refusal tests, then a line above."""
+    assert _script_dollar_options() == _SCRIPT_OPTIONS
