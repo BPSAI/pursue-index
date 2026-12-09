@@ -15,6 +15,7 @@ from typing import Any
 
 from pursue_index import get_logger
 from pursue_index.api_billing import AttemptMeter, answer_cost_usd
+from pursue_index.clean.page_loop import MAX_BILLED_ATTEMPTS
 from pursue_index.clean.qc import judge as judge_mod
 from pursue_index.clean.qc import sidecar as qc_sidecar
 from pursue_index.clean.qc.prompt import judge_prompt_sha256
@@ -36,7 +37,7 @@ class QcPageError(RuntimeError):
 
 
 class QcBudgetExceededError(RuntimeError):
-    """Raised when the cumulative QC cost crosses the configured cap."""
+    """Raised before a page whose worst case would carry the spend past the cap."""
 
     def __init__(
         self, message: str, *, partial_cost_usd: float = 0.0,
@@ -138,17 +139,18 @@ def _step_one_row(
     ):
         state.pages_skipped += 1
         return
-    if state.cost_usd > budget_usd:
-        raise QcBudgetExceededError(
-            f"estimated ${state.cost_usd:.2f} exceeds cap ${budget_usd:.2f}"
-            f" before grading {card_id} page {page}",
-            partial_cost_usd=state.cost_usd, card_id=card_id,
-            pages_graded=state.pages_graded,
-        )
     raw_text = raw_by_page.get(page, "")
     meter = AttemptMeter(judge_mod.max_call_cost_usd(
         raw_text, cleaned_row.get("text_cleaned", ""), judge_model_id
     ))
+    reserve_usd = meter.worst_usd * MAX_BILLED_ATTEMPTS
+    if state.cost_usd + reserve_usd > budget_usd:
+        raise QcBudgetExceededError(
+            f"${state.cost_usd:.4f} spent, and {card_id} page {page} could cost "
+            f"${reserve_usd:.4f} more, past the ${budget_usd:.2f} cap; not sent",
+            partial_cost_usd=state.cost_usd, card_id=card_id,
+            pages_graded=state.pages_graded,
+        )
     try:
         result = grade_fn(
             raw_text=raw_text, cleaned_text=cleaned_row.get("text_cleaned", ""),
@@ -194,8 +196,9 @@ def run_card(
     """Grade every cleaned page not yet in the QC sidecar.
 
     ``grade_fn`` defaults to ``judge.grade_page``; tests inject a fake.
-    Budget cap is checked BEFORE each call (post-call cost crosses cap
-    → next page raises rather than spending again).
+    A page is sent only if the spend so far plus its worst case, every
+    attempt the retry policy may send included, fits under ``budget_usd``;
+    otherwise ``QcBudgetExceededError`` is raised and nothing more is spent.
     """
     if grade_fn is None:
         grade_fn = judge_mod.grade_page

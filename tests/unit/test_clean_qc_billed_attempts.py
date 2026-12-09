@@ -137,6 +137,57 @@ def test_a_throttled_request_is_free(sdk: err.ScriptedSdk, tmp_path: Path) -> No
     assert _run(tmp_path).cost_usd == pytest.approx(USED_USD)
 
 
+def _run_two_pages(tmp_path: Path, budget: float) -> runner.CardQcReport:
+    raw = tmp_path / "pages.jsonl"
+    cleaned = tmp_path / "pages_cleaned.jsonl"
+    raw.write_text("".join(json.dumps({"page": p, "text": _RAW}) + "\n" for p in (1, 2)))
+    cleaned.write_text("".join(json.dumps({
+        "page": p, "text_cleaned": _CLEANED,
+        "input_sha256": f"raw_{p}", "output_sha256": f"cleaned_{p}",
+    }) + "\n" for p in (1, 2)))
+    return runner.run_card(
+        card_id="abcd", raw_path=raw, cleaned_path=cleaned,
+        qc_path=tmp_path / "qc.jsonl", judge_model_id=_MODEL, budget_usd=budget,
+    )
+
+
+def test_a_page_whose_every_attempt_would_not_fit_is_not_sent(
+    sdk: err.ScriptedSdk, tmp_path: Path
+) -> None:
+    with pytest.raises(runner.QcBudgetExceededError) as caught:
+        _run(tmp_path, budget=ATTEMPTS * WORST * 0.99)
+    assert sdk.sent == 0
+    assert caught.value.partial_cost_usd == 0.0
+
+
+def test_the_cap_holds_when_every_attempt_of_the_last_page_is_billed(
+    sdk: err.ScriptedSdk, tmp_path: Path
+) -> None:
+    """After page 1 there is room for some of page 2's billed attempts, not all
+    of them: page 2 is not started, so lost attempts cannot pass the cap."""
+    budget = ATTEMPTS * WORST + USED_USD / 2
+    sdk.script = [err.text_reply(_REPLY, err.usage())] + [err.timeout() for _ in range(ATTEMPTS)]
+    with pytest.raises(runner.QcBudgetExceededError) as caught:
+        _run_two_pages(tmp_path, budget)
+    assert sdk.sent == 1
+    assert caught.value.partial_cost_usd == pytest.approx(USED_USD)
+    assert caught.value.partial_cost_usd <= budget
+
+
+def test_a_page_that_fits_with_every_attempt_is_sent(
+    sdk: err.ScriptedSdk, tmp_path: Path
+) -> None:
+    sdk.script = [err.timeout() for _ in range(ATTEMPTS)]
+    caught = _failed_under(tmp_path, ATTEMPTS * WORST)
+    assert caught.partial_cost_usd == pytest.approx(ATTEMPTS * WORST)
+
+
+def _failed_under(tmp_path: Path, budget: float) -> Any:
+    with pytest.raises(runner.QcPageError) as caught:
+        _run(tmp_path, budget=budget)
+    return caught.value
+
+
 def test_a_billed_answer_counts_when_its_row_cannot_be_written(
     sdk: err.ScriptedSdk, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -133,7 +133,9 @@ A request the API turned away unread costs nothing: throttled, its key or model
 rejected (401, 403, 404), too large (413), invalid (any other 400, such as an
 empty credit balance), or never connected; the run then exits with the API's
 own error. `pursue clean qc run` and `pursue vision run --live` count requests
-the same way, `pursue embed run` stops once the tokens it was billed for reach
+the same way; `pursue clean qc run` grades one page at a time and starts a page
+only if its worst case, every attempt it may send included, still fits, so it
+stays within its cap. `pursue embed run` stops once the tokens it was billed for reach
 its cap, and `pursue transcribe run --live-smoke` needs `--budget-usd` and
 prices each file by its audio duration before sending it. At the cap the OCR requests in flight finish and are cached, cards that need more
 are marked failed and keep their previous rows, and the command exits 2.

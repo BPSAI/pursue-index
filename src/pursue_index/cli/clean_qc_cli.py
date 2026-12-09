@@ -154,7 +154,10 @@ def qc_run(
     ),
     budget_usd: float = typer.Option(
         DEFAULT_BUDGET_USD, "--budget-usd", callback=usable_cap,
-        help="Hard cost cap. Run aborts when cumulative cost exceeds this.",
+        help=(
+            "Hard cost cap. A page is graded only if its worst case, every "
+            "retry included, still fits under it, so the run stays within it."
+        ),
     ),
     dry_run: bool = typer.Option(
         False, "--dry-run",
