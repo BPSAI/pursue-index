@@ -137,6 +137,18 @@ def test_a_throttled_request_is_free(sdk: err.ScriptedSdk, tmp_path: Path) -> No
     assert _run(tmp_path).cost_usd == pytest.approx(USED_USD)
 
 
+def test_a_billed_answer_counts_when_its_row_cannot_be_written(
+    sdk: err.ScriptedSdk, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def disk_full(*args: Any, **kwargs: Any) -> None:
+        raise OSError(28, "No space left on device")
+
+    monkeypatch.setattr(runner.qc_sidecar, "write_row", disk_full)
+    failed = _failed(tmp_path)
+    assert isinstance(failed.__cause__, OSError)
+    assert failed.partial_cost_usd == pytest.approx(USED_USD)
+
+
 def test_the_judge_client_has_no_hidden_retries(monkeypatch: pytest.MonkeyPatch) -> None:
     built: list[dict[str, Any]] = []
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")

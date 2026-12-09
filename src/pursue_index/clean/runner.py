@@ -154,7 +154,9 @@ class _CardCleaner:
             return PageOutcome(self._row(item, "", "empty_input"), cleaned=False)
         meter = AttemptMeter(item.max_cost_usd)
         try:
-            return self._clean(item, meter)
+            cleaned_text, usage = clean_page(
+                raw_text=item.raw_text, model_id=self.model_id, meter=meter
+            )
         except ContentFilteredError as exc:
             # Bind request_id at the runner site so the per-card-page
             # correlation (card_id, page) ↔ Anthropic request_id lives in a
@@ -172,12 +174,16 @@ class _CardCleaner:
             )
         except Exception as exc:  # noqa: BLE001 - counted here, raised by run_card
             return PageOutcome({}, cleaned=False, cost_usd=meter.failed_usd, error=exc)
-
-    def _clean(self, item: PageInput, meter: AttemptMeter) -> PageOutcome:
-        cleaned_text, usage = clean_page(
-            raw_text=item.raw_text, model_id=self.model_id, meter=meter
-        )
+        # The answer is paid for from here on, whatever fails next.
         cost_usd = meter.failed_usd + answer_cost_usd(_call_cost(usage), item.max_cost_usd)
+        try:
+            return self._finish(item, cleaned_text, usage, cost_usd)
+        except Exception as exc:  # noqa: BLE001 - counted here, raised by run_card
+            return PageOutcome({}, cleaned=False, cost_usd=cost_usd, error=exc)
+
+    def _finish(
+        self, item: PageInput, cleaned_text: str, usage: Usage, cost_usd: float
+    ) -> PageOutcome:
         skipped: str | None = None
         if _length_diverges(item.raw_text, cleaned_text):
             log.warning(

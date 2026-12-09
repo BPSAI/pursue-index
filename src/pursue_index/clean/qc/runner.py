@@ -80,18 +80,11 @@ def _build_raw_by_page(rows: list[dict[str, Any]]) -> dict[int, str]:
     return {int(r["page"]): r.get("text", "") for r in rows if "page" in r}
 
 
-def _process_page(
-    *, card_id: str, page: int, raw_text: str, cleaned_row: dict[str, Any],
+def _write_verdict(
+    *, card_id: str, page: int, cleaned_row: dict[str, Any], result: judge_mod.GradeResult,
     judge_model_id: str, judge_prompt_sha: str, qc_path: Path,
-    grade_fn: Callable[..., judge_mod.GradeResult], meter: AttemptMeter,
-) -> tuple[int, int, judge_mod.GradeResult]:
-    """Grade one page; write the QC row; return (graded_delta,
-    skipped_judge_delta, result)."""
-    cleaned_text = cleaned_row.get("text_cleaned", "")
-    result = grade_fn(
-        raw_text=raw_text, cleaned_text=cleaned_text,
-        model_id=judge_model_id, meter=meter,
-    )
+) -> tuple[int, int]:
+    """Write one page's QC row; return (graded_delta, skipped_judge_delta)."""
     row = judge_mod.build_row(
         card_id=card_id, page=page,
         raw_sha256=cleaned_row.get("input_sha256", ""),
@@ -104,7 +97,7 @@ def _process_page(
     qc_sidecar.write_row(qc_path, row)
     skipped_judge = 1 if result.judge_skipped is not None else 0
     graded = 0 if skipped_judge else 1
-    return graded, skipped_judge, result
+    return graded, skipped_judge
 
 
 @dataclass
@@ -157,11 +150,9 @@ def _step_one_row(
         raw_text, cleaned_row.get("text_cleaned", ""), judge_model_id
     ))
     try:
-        graded_delta, skipped_judge_delta, result = _process_page(
-            card_id=card_id, page=page, raw_text=raw_text,
-            cleaned_row=cleaned_row, judge_model_id=judge_model_id,
-            judge_prompt_sha=judge_prompt_sha, qc_path=qc_path, grade_fn=grade_fn,
-            meter=meter,
+        result = grade_fn(
+            raw_text=raw_text, cleaned_text=cleaned_row.get("text_cleaned", ""),
+            model_id=judge_model_id, meter=meter,
         )
     except Exception as exc:
         raise QcPageError(
@@ -169,7 +160,20 @@ def _step_one_row(
             partial_cost_usd=state.cost_usd + meter.failed_usd, card_id=card_id,
             pages_graded=state.pages_graded,
         ) from exc
+    # The answer is paid for from here on, whatever fails next.
     state.cost_usd += _page_cost(result, meter, judge_model_id)
+    try:
+        graded_delta, skipped_judge_delta = _write_verdict(
+            card_id=card_id, page=page, cleaned_row=cleaned_row, result=result,
+            judge_model_id=judge_model_id, judge_prompt_sha=judge_prompt_sha,
+            qc_path=qc_path,
+        )
+    except Exception as exc:
+        raise QcPageError(
+            f"{card_id} page {page}: {exc}",
+            partial_cost_usd=state.cost_usd, card_id=card_id,
+            pages_graded=state.pages_graded,
+        ) from exc
     state.pages_graded += graded_delta
     state.pages_skipped_judge += skipped_judge_delta
     for k, v in result.usage.items():

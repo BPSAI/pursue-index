@@ -119,6 +119,19 @@ def test_throttles_and_unmade_connections_are_free(
     assert caught.partial_cost_usd == 0.0
 
 
+@pytest.mark.parametrize("step", ["row_from_clean", "write_row"])
+def test_a_billed_answer_counts_when_the_page_fails_after_it(
+    sdk: err.ScriptedSdk, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, step: str
+) -> None:
+    def disk_full(*args: Any, **kwargs: Any) -> Any:
+        raise OSError(28, "No space left on device")
+
+    monkeypatch.setattr(runner.clean_sidecar, step, disk_full)
+    failed = _failed_spend(tmp_path)
+    assert isinstance(failed.__cause__, OSError)
+    assert failed.partial_cost_usd == pytest.approx(USED_USD)
+
+
 def test_a_page_reserves_every_attempt_it_may_send() -> None:
     item = page_loop.PageInput(page=1, raw_text=_PAGE, max_cost_usd=WORST)
     assert item.reserve_usd == pytest.approx(ATTEMPTS * WORST)
