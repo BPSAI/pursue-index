@@ -20,7 +20,7 @@ Prereqs:
 - R2 credentials (same env vars as ``scripts/reocr_altered.py``).
 
 Idempotent + cost-capped: skips pages already present in ``pages.jsonl``;
-raises ``CostCapExceededError`` if estimated spend exceeds
+raises ``CostCapExceededError`` once estimated spend reaches
 ``--max-spend-usd`` (default $10, well above the ~$2-5 expected).
 
 Output: appends to the existing ``data/altered-ocr/<card_id>/pages.jsonl``.
@@ -60,6 +60,7 @@ from _reocr_helpers import (
     UsageTracker,
     append_jsonl,
     fetch_r2_pdf,
+    max_spend_usd,
 )
 
 from pursue_index.ocr._llm_parsing import parse_response
@@ -223,9 +224,10 @@ def _ocr_pages_via_o4mini(
     total_pages = len(images)
     for page_no in range(start_page, total_pages + 1):
         cost_now = _estimate_cost(tracker)
-        if cost_now > cost_cap_usd:
+        # Every page here is a paid call (no cache), so a cap of 0 stops the first.
+        if cost_now >= cost_cap_usd:
             raise CostCapExceededError(
-                f"estimated ${cost_now:.2f} exceeds cap ${cost_cap_usd:.2f}"
+                f"estimated ${cost_now:.2f} has reached cap ${cost_cap_usd:.2f}"
                 f" mid-run on {card_id} page {page_no}"
             )
         img = images[page_no - 1]
@@ -296,7 +298,10 @@ def retry_card(
 def _build_args_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=None)
-    parser.add_argument("--max-spend-usd", type=float, default=10.0)
+    parser.add_argument(
+        "--max-spend-usd", type=max_spend_usd, default=10.0,
+        help="Cost cap. 0 sends nothing; this script has no cache to read from.",
+    )
     parser.add_argument(
         "--model",
         default="o4-mini",

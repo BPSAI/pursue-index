@@ -78,8 +78,8 @@ def test_the_clean_commands_refuse_such_a_cap_before_any_card(
     result = CliRunner().invoke(
         clean_cli.clean_app, [*stage, "--manifest", str(manifest), "--budget-usd", cap]
     )
-    assert result.exit_code != 0
-    assert "above zero" in result.output
+    assert result.exit_code == 2, result.output
+    assert "greater than 0" in result.output
     assert calls == []
 
 

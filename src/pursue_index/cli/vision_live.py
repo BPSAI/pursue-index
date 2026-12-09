@@ -20,8 +20,9 @@ from pursue_index.scrape.types import Manifest
 from pursue_index.vision import client, render
 from pursue_index.vision.eligibility import VIDEO_KEYFRAME, EligibleItem
 from pursue_index.vision.estimate import estimate_cost_usd, worst_case_usd
-from pursue_index.vision.redescribe import plan_redescribe, redescribe_vision
+from pursue_index.vision.redescribe import RedescribePlan, plan_redescribe, redescribe_vision
 from pursue_index.vision.run import VisionRunReport, preflight_coverage, run_vision
+from pursue_index.vision.run_lock import RunLockError, run_lock
 from pursue_index.vision.sidecar import ObservationsWriteError, UnreadableObservationsError
 
 console = Console()
@@ -44,13 +45,14 @@ def _examine(
     """Drive the live vision client over ``items``, writing their sidecars."""
     _require_client()
     try:
-        return run_vision(
-            items, out,
-            examine_fn=client.examine_image,
-            load_image_fn=render.load_image_for,
-            budget_usd=budget_usd,
-        )
-    except (ObservationsWriteError, UnreadableObservationsError) as exc:
+        with run_lock(out):
+            return run_vision(
+                items, out,
+                examine_fn=client.examine_image,
+                load_image_fn=render.load_image_for,
+                budget_usd=budget_usd,
+            )
+    except (RunLockError, ObservationsWriteError, UnreadableObservationsError) as exc:
         console.print(f"[red]error:[/red] {escape(str(exc))}", soft_wrap=True)
         raise typer.Exit(code=1) from exc
 
@@ -178,6 +180,22 @@ def _check_live_preconditions(
         raise typer.Exit(code=2)
 
 
+def _redescribe(plan: RedescribePlan, out: Path, budget_usd: float) -> VisionRunReport:
+    """Spend on ``plan``. It was made before the lock was taken, so a card another
+    run has changed since is refused before its first call."""
+    _require_client()
+    try:
+        with run_lock(out):
+            return redescribe_vision(
+                plan, out,
+                examine_fn=client.examine_image, load_image_fn=render.load_image_for,
+                budget_usd=budget_usd,
+            )
+    except RunLockError as exc:
+        console.print(f"[red]error:[/red] {escape(str(exc))}", soft_wrap=True)
+        raise typer.Exit(code=1) from exc
+
+
 def _run_redescribe(
     manifest: Manifest, ids: set[str], out: Path, budget_usd: float,
     confirm_live: bool, exception_override: tuple[bool, str | None] = (False, None),
@@ -209,12 +227,7 @@ def _run_redescribe(
     if not confirm_live:
         console.print("[yellow]preflight only:[/yellow] no calls made; add --confirm-live to spend.")
         return
-    _require_client()
-    report = redescribe_vision(
-        plan, out,
-        examine_fn=client.examine_image, load_image_fn=render.load_image_for,
-        budget_usd=budget_usd,
-    )
+    report = _redescribe(plan, out, budget_usd)
     console.print(spend_line(report, budget_usd))
     console.print(
         f"[cyan]redescribed:[/cyan] {len(report.produced)} / {len(report.eligible)} page(s)"

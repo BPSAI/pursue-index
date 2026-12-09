@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import typer
 
+from pursue_index.cli.cost_cap import require_usable_cap
 from pursue_index.cli.ingest_defaults import _default
 
 _OPT_APPROVE_RENAME = typer.Option(
@@ -30,6 +31,7 @@ _OPT_SKIP_AUDIT_REASON = typer.Option(
 _OPT_FROM_DIFF_COST_CAP = typer.Option(
     None,
     "--cost-cap-usd",
+    callback=require_usable_cap,
     help="With --from-diff: override the embed stage cost cap (USD) so a large "
     "tranche isn't blocked at the default cap. Omit to use the embed default.",
 )

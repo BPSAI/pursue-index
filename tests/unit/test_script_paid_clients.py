@@ -73,7 +73,8 @@ def _worst(mod: Any) -> float:
 
 
 @pytest.mark.parametrize("cap", [[], ["--budget-usd", "0"], ["--budget-usd", "-1"],
-                                 ["--budget-usd", "nan"], ["--budget-usd", "inf"]])
+                                 ["--budget-usd", "nan"], ["--budget-usd", "inf"],
+                                 ["--budget-usd", "-inf"]])
 def test_drafting_needs_a_cap(cap: list[str], drafter: Any, tmp_path: Path) -> None:
     with pytest.raises(SystemExit) as caught:
         _draft(drafter, tmp_path, *cap)
