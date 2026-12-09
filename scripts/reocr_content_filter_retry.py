@@ -368,7 +368,9 @@ def main(argv: list[str] | None = None) -> int:
         args.out_dir = _REPO_ROOT / targets[0]["target_dir"]
 
     from openai import OpenAI  # type: ignore[import-not-found]
-    client = OpenAI()
+    # No SDK retries: a resent request may be billed, and the tracker would
+    # count it once.
+    client = OpenAI(max_retries=0)
 
     r2_client = None
     if not args.nas_archive.exists():

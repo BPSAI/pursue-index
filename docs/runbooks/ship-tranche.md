@@ -123,7 +123,8 @@ $ARGUMENTS
     This is a preflight only: it lists eligible AUD rows against produced transcripts,
     makes no AssemblyAI call, and exits non-zero on a coverage shortfall. The bulk
     transcription pass is operator-attended (see the private ops runbook); use
-    `--live-smoke <card_id>` to smoke-test a single card. Transcript sidecars land
+    `--live-smoke <card_id> --budget-usd <usd>` to smoke-test a single card; the cap
+    is required, and a file whose duration would pass it is not sent. Transcript sidecars land
     under the OCR data root next to each card's other sidecars.
 6. **OCR (the spend):** `pursue ocr run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt --engine llm-dots --concurrency 8 --force --budget-usd "$OCR_BUDGET_USD"`.
    `--budget-usd` is this stage's hard cost cap, and a paid engine is refused without
@@ -193,8 +194,9 @@ $ARGUMENTS
      either, and none of this is wired into `ship-tranche`'s automated path.
    - **Videos need the capped path:** `--live --budget-usd <usd> --confirm-live`,
      which is refused under CI. A failed call is charged against the cap at its
-     worst-case cost, except a rate-limit or overload refusal (429 or 529),
-     which is not billed and costs nothing.
+     worst-case cost, a content-filter block included, except a call the API
+     turned away unread (429, 529, 401, 403, 404, 413, or a 400 that is not a
+     filter block), which is not billed and costs nothing.
    - **An interrupted run can simply be repeated.** Each description is saved
      and listed in `index.json` as it is made, so only the rest is paid for. A
      run refuses to start if the index or one of its cards' sidecars is

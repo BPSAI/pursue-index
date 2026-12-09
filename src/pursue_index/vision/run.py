@@ -29,8 +29,8 @@ empty and stays outstanding rather than counting toward coverage.
 ``--live`` path: spend is metered from each response's reported usage, and the
 run stops *before* any call whose worst case would not fit under the cap,
 rather than checking after the fact and tolerating overspend. A call that fails
-is charged its worst case, since it may still be billed, unless the API refused
-it as rate limited or overloaded. Items the budget cuts off are simply never
+is charged its worst case, since it may still be billed, unless the API turned
+it away unread (``api_billing.was_unread``). Items the budget cuts off are simply never
 examined, so they stay outstanding and the coverage report's shortfall names
 them — the same path a failure or an empty result takes.
 """

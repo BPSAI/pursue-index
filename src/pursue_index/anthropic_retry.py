@@ -16,11 +16,10 @@ from email.utils import mktime_tz, parsedate_tz
 from typing import Any
 
 from pursue_index import get_logger
+from pursue_index.api_billing import is_throttle
 
 log = get_logger(__name__)
 
-_THROTTLE_STATUSES = frozenset({429, 529})
-_REJECTED_STATUSES = frozenset({401, 403, 404})
 THROTTLE_RETRIES = 8
 UNCERTAIN_RETRIES = 2
 
@@ -33,17 +32,6 @@ _MAX_BACKOFF_S = 8.0
 
 class RetryWaitError(RuntimeError):
     """The API asked for a longer wait than a page is allowed."""
-
-
-def is_throttle(exc: Any) -> bool:
-    """True if the API turned the request away without doing any work."""
-    return getattr(exc, "status_code", None) in _THROTTLE_STATUSES
-
-
-def was_unread(exc: Any) -> bool:
-    """True if the request was turned away before any work, so was not billed:
-    throttled, or sent with a key or model the API does not accept."""
-    return is_throttle(exc) or getattr(exc, "status_code", None) in _REJECTED_STATUSES
 
 
 def _retries_for(exc: Any) -> int:

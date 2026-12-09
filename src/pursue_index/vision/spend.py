@@ -6,9 +6,10 @@ decides whether the next call may start: it may only when the *worst* a call
 can cost still fits in what is left. That worst case is reserved while the call
 is in flight, and the response's real cost replaces it. A call that fails, or a
 response that reports no usage, is charged its worst case, so a missing number
-can never make the run cheaper than it was. The one exception is a rate-limit
-or overload refusal, which is sent before anything is generated and is not
-billed.
+can never make the run cheaper than it was. A content-filter block is one of
+those. The one exception is a call the API turned away before reading it
+(``api_billing.was_unread``: throttled, key or model refused, too large,
+invalid, or never connected), which is not billed.
 
 The worst case is built the way ``release.rates`` builds its worst case: one
 image resized to a 1568px long edge (<= ~1,600 input tokens), a system prompt
@@ -21,6 +22,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+from pursue_index.api_billing import CheckedCap
 from pursue_index.release.rates import CACHE_WRITE_MULTIPLE, WORST_CASE_IMAGE_INPUT_TOKENS
 
 _M = 1_000_000
@@ -136,7 +138,7 @@ def list_usage_cost_usd(model: str, usage: Mapping[str, object] | None) -> float
 
 
 @dataclass
-class SpendBudget:
+class SpendBudget(CheckedCap):
     """Spend against a hard cap: reserve before a call, settle after it."""
 
     cap_usd: float

@@ -53,7 +53,7 @@ class _Model:
         self._lock = threading.Lock()
         monkeypatch.setattr(runner, "clean_page", self)
 
-    def __call__(self, raw_text: str, model_id: str) -> tuple[str, Usage]:
+    def __call__(self, raw_text: str, model_id: str, meter: object = None) -> tuple[str, Usage]:
         page = _page_of(raw_text)
         with self._lock:
             self.calls.append(page)
@@ -180,7 +180,8 @@ def test_the_command_line_passes_the_limit_through(
     assert seen == [3, 7]
 
 
-def test_the_cap_wording_excludes_requests_that_were_never_answered() -> None:
+def test_the_cap_wording_counts_requests_that_were_never_answered() -> None:
     doc = " ".join((page_loop.__doc__ or "").split())
-    cap = next(s for s in doc.split(". ") if "passes the cap by at most one page" in s)
-    assert "not counting requests that were billed but never answered" in cap
+    assert "every attempt the retry policy may send included" in doc
+    assert "a request that was sent and then lost still counts" in doc
+    assert "not counting requests that were billed but never answered" not in doc

@@ -98,6 +98,7 @@ def test_live_smoke_produces_single_sidecar(tmp_path: Path, monkeypatch) -> None
 
     monkeypatch.setattr(client_mod, "transcribe_file", fake_transcribe_file)
     monkeypatch.setattr(probe_mod, "is_stereo", lambda path, **kw: False)
+    monkeypatch.setattr(probe_mod, "audio_duration_s", lambda path, **kw: 60.0)
 
     audio_dir = tmp_path / "audio"
     audio_dir.mkdir()
@@ -115,9 +116,10 @@ def test_live_smoke_produces_single_sidecar(tmp_path: Path, monkeypatch) -> None
             "--audio-dir", str(audio_dir),
             "--out", str(out),
             "--live-smoke", "aud1",
+            "--budget-usd", "1",
         ],
     )
-    assert result.exit_code == 0
+    assert result.exit_code == 0, result.stdout
     # Exactly one card transcribed (the smoke target), not the whole worklist.
     assert calls == ["aud1.mp4"]
     assert (out / "aud1" / "meta.json").exists()
@@ -135,9 +137,11 @@ def test_live_smoke_unknown_card_errors(tmp_path: Path) -> None:
             "--audio-dir", str(tmp_path / "audio"),
             "--out", str(tmp_path / "ocr"),
             "--live-smoke", "ghost",
+            "--budget-usd", "1",
         ],
     )
     assert result.exit_code != 0
+    assert "not an eligible AUD row" in result.stdout
 
 
 def test_live_smoke_vid_card_is_not_eligible(tmp_path: Path) -> None:
@@ -152,9 +156,11 @@ def test_live_smoke_vid_card_is_not_eligible(tmp_path: Path) -> None:
             "--audio-dir", str(tmp_path / "audio"),
             "--out", str(tmp_path / "ocr"),
             "--live-smoke", "vid1",
+            "--budget-usd", "1",
         ],
     )
     assert result.exit_code != 0
+    assert "not an eligible AUD row" in result.stdout
 
 
 def test_live_smoke_resume_job_id_skips_upload_and_submit_and_writes_sidecars(
@@ -206,6 +212,39 @@ def test_live_smoke_resume_job_id_skips_upload_and_submit_and_writes_sidecars(
     assert meta["status"] == "ok"
     assert (out / "aud1" / "pages.jsonl").exists()
     assert "recovered" in (out / "aud1" / "pages.jsonl").read_text()
+
+
+def test_resume_job_id_sends_no_audio(tmp_path: Path, monkeypatch) -> None:
+    """Every request the resume path makes reaches a recording transport: only
+    status reads of the named job, no upload, no submit, no audio bytes."""
+    import httpx
+
+    audio = b"\x00\x01fake mp4 audio bytes"
+    sent: list[httpx.Request] = []
+
+    def record(self, request: httpx.Request) -> httpx.Response:
+        sent.append(request)
+        return httpx.Response(200, json={
+            "id": "job-12345678", "status": "completed", "audio_duration": 2.0,
+            "utterances": [{"speaker": "A", "text": "recovered", "start": 0, "end": 100}],
+        }, request=request)
+
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", record)
+    monkeypatch.setenv("ASSEMBLYAI_API_KEY", "test-key")
+    audio_dir = tmp_path / "audio"
+    audio_dir.mkdir()
+    (audio_dir / "aud1.mp4").write_bytes(audio)
+    manifest = tmp_path / "m.json"
+    _write_manifest(manifest, [_aud_card("aud1")])
+    result = runner.invoke(app, [
+        "transcribe", "run", "--manifest", str(manifest),
+        "--audio-dir", str(audio_dir), "--out", str(tmp_path / "ocr"),
+        "--live-smoke", "aud1", "--resume-job-id", "job-12345678",
+    ])
+    assert result.exit_code == 0, result.stdout
+    assert sent, "the resume path read the job's status"
+    assert {(r.method, r.url.path) for r in sent} == {("GET", "/v2/transcript/job-12345678")}
+    assert all(audio not in r.content for r in sent)
 
 
 def test_resume_job_id_without_live_smoke_is_a_usage_error(tmp_path: Path) -> None:

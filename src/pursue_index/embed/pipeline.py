@@ -12,6 +12,11 @@ page's text does change, the fresh row supersedes the prior row for that
 
 Each batch is saved before the next is bought, so an interrupted run keeps
 what it paid for. An index that cannot be read stops the run before any call.
+
+The cost cap is checked twice: against a chars/4 estimate before the run
+starts, and against the tokens each batch was billed for as it goes. The run
+stops once the billed spend reaches the cap, or before a batch whose worst case
+(one token per byte) would pass it.
 """
 
 from __future__ import annotations
@@ -22,6 +27,7 @@ from typing import Protocol
 
 from pursue_index import get_logger
 from pursue_index.embed.publish import dedupe_latest_wins
+from pursue_index.embed.spend import EmbedCap
 from pursue_index.embed.store import (
     EmbedSummary,
     IndexRow,
@@ -113,11 +119,19 @@ def _embed_new_rows(
     starting_dim: int,
     summary: EmbedSummary,
     augmented_by: dict[str, str] | None,
+    cap: EmbedCap,
 ) -> None:
-    """Embed ``new_rows``, saving each batch before the next one is bought."""
+    """Embed ``new_rows``, saving each batch before the next one is bought.
+
+    Each batch adds the tokens it was billed for (its worst case, one token per
+    byte, if the embedder reports none), and the run stops once that reaches
+    ``cap`` or the next batch could pass it.
+    """
     dim = starting_dim
     for batch in _batched(new_rows, batch_size):
+        cap.check(summary, batch)
         result = embedder.embed_texts([r.text for r in batch])
+        cap.charge(summary, batch, result.total_tokens)
         if dim == 0 and result.vectors:
             dim = len(result.vectors[0])
         _check_batch(result.vectors, len(batch), dim)
@@ -284,8 +298,8 @@ def embed_run(
     summary = EmbedSummary(
         skipped=skipped, cards_seen=len({r.card_id for r in all_rows})
     )
+    rate = _resolve_rate(embedder, usd_per_million_tokens)
     if new_rows:
-        rate = _resolve_rate(embedder, usd_per_million_tokens)
         _check_and_log_start(new_rows, skipped, cost_cap_usd, rate, model_id)
     repair_store(index_path)
     if not new_rows:
@@ -294,7 +308,7 @@ def embed_run(
 
     _embed_new_rows(
         new_rows, embedder, batch_size, vectors_path, index_path, prior_dim,
-        summary, augmented_by,
+        summary, augmented_by, EmbedCap(cost_cap_usd, rate),
     )
     log.info("embed.run.done", embedded=summary.embedded, model=model_id)
     return summary

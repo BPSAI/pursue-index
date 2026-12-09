@@ -47,6 +47,14 @@ DEFAULT_JUDGE_MODEL = "claude-sonnet-4-6"
 DEFAULT_BUDGET_USD = TRANCHE_SPEND_CEILING_USD
 
 
+_OPT_BUDGET = typer.Option(
+    DEFAULT_BUDGET_USD, "--budget-usd", callback=require_usable_cap,
+    help=(
+        "Hard cost cap. A page is graded only if its worst case, every "
+        "retry included, still fits under it, so the run stays within it."
+    ),
+)
+
 def _resolve_cards(
     manifest_path: Path, cards_filter: str | None, limit: int | None,
 ) -> list[str]:
@@ -118,6 +126,10 @@ def _grade_cards(card_ids: list[str], model: str, budget_usd: float) -> None:
         console.print(f"[red]BUDGET EXCEEDED[/red]: {exc}")
         _print_summary(reports, total_cost + exc.partial_cost_usd)
         raise typer.Exit(code=2) from exc
+    except qc_runner.QcPageError as exc:  # its failed requests are in the spend too
+        console.print(f"[red]FAILED[/red]: {console_text(str(exc))}")
+        _print_summary(reports, total_cost + exc.partial_cost_usd)
+        raise typer.Exit(code=1) from exc
     _print_summary(reports, total_cost)
     console.print(
         f"[green]done.[/green] graded "
@@ -140,10 +152,7 @@ def qc_run(
         DEFAULT_JUDGE_MODEL, "--judge-model",
         help="Judge model id. Default: claude-sonnet-4-6.",
     ),
-    budget_usd: float = typer.Option(
-        DEFAULT_BUDGET_USD, "--budget-usd", callback=require_usable_cap,
-        help="Hard cost cap. Run aborts when cumulative cost exceeds this.",
-    ),
+    budget_usd: float = _OPT_BUDGET,
     dry_run: bool = typer.Option(
         False, "--dry-run",
         help="Print the planned card list and exit without spending tokens.",

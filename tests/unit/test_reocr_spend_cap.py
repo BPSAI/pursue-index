@@ -68,7 +68,7 @@ def provider(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> _Provider:
     monkeypatch.setattr(ocr_llm.settings, "ocr_llm_provider", "anthropic")
     monkeypatch.setenv("OPENAI_API_KEY", "test")
     for name, stub in {
-        "openai": SimpleNamespace(OpenAI=lambda: fake),
+        "openai": SimpleNamespace(OpenAI=lambda **_kw: fake),
         "pdf2image": SimpleNamespace(convert_from_bytes=lambda _pdf, dpi: PAGES),
         "r2_archive_assets": SimpleNamespace(make_r2_client=lambda: r2),
     }.items():

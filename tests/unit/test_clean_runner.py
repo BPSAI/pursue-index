@@ -26,7 +26,7 @@ def _write_pages(path: Path, rows: list[dict]) -> None:
 
 def _fake_clean(text: str, usage: clean_client.Usage):
     """Build a stub clean_page callable that returns fixed text + usage."""
-    def _fn(raw_text: str, model_id: str) -> tuple[str, clean_client.Usage]:
+    def _fn(raw_text: str, model_id: str, meter: object = None) -> tuple[str, clean_client.Usage]:
         return text, usage
     return _fn
 
@@ -98,7 +98,7 @@ def test_run_card_skips_pages_already_in_sidecar(
 
     calls: list[str] = []
 
-    def _trip(_: str, __: str) -> tuple[str, clean_client.Usage]:
+    def _trip(_: str, __: str, meter: object = None) -> tuple[str, clean_client.Usage]:
         calls.append("should not run")
         raise AssertionError("clean_page must not be invoked on a skip")
 
@@ -185,7 +185,7 @@ def test_run_card_aborts_when_running_cost_exceeds_budget(
 
     call_count = {"n": 0}
 
-    def _fn(raw_text: str, model_id: str) -> tuple[str, clean_client.Usage]:
+    def _fn(raw_text: str, model_id: str, meter: object = None) -> tuple[str, clean_client.Usage]:
         call_count["n"] += 1
         return "out", expensive
 
@@ -437,7 +437,7 @@ def test_run_card_writes_content_filter_skip_row_and_continues(
     )
     call_log: list[int] = []
 
-    def _fn(raw_text: str, model_id: str) -> tuple[str, clean_client.Usage]:
+    def _fn(raw_text: str, model_id: str, meter: object = None) -> tuple[str, clean_client.Usage]:
         call_log.append(len(raw_text))
         if "trips the filter" in raw_text:
             raise clean_client_mod.ContentFilteredError(
@@ -508,7 +508,7 @@ def test_run_card_logs_request_id_at_runner_site_on_content_filter(
     _write_pages(pages_path, [{"page": 1, "text": "filtered page"}])
     sidecar_path = tmp_path / "cardCF" / "pages_cleaned.jsonl"
 
-    def _fn(raw_text: str, model_id: str) -> tuple[str, clean_client.Usage]:
+    def _fn(raw_text: str, model_id: str, meter: object = None) -> tuple[str, clean_client.Usage]:
         raise clean_client_mod.ContentFilteredError(
             "Anthropic content filter declined cleaned output",
             request_id="req_test_logger_bound",

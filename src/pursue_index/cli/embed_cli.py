@@ -12,6 +12,7 @@ vision-pass text from the image-observations sidecars (see
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -191,7 +192,7 @@ def embed_run_cmd(
         provider or settings.embed_provider, model or settings.embed_model
     )
     obs_lookup = _load_observation_lookup(image_observations_index)
-    summary = embed_pipeline.embed_run(
+    _run_and_report(lambda: embed_pipeline.embed_run(
         ocr_dir=settings.ocr_dir,
         out_root=settings.embeddings_dir,
         embedder=embedder,
@@ -201,5 +202,18 @@ def embed_run_cmd(
         usd_per_million_tokens=usd_per_million_tokens,
         only_cards=only_cards,
         obs_lookup=obs_lookup,
-    )
+    ))
+
+
+def _run_and_report(run: Callable[[], Any]) -> None:
+    """Run the pipeline and print its summary. Exits 2 if the billed tokens
+    reached the cap; the batches paid for are saved either way."""
+    from pursue_index.embed.spend import EmbedCapReachedError  # lazy
+
+    try:
+        summary = run()
+    except EmbedCapReachedError as exc:
+        _print_summary(exc.summary)
+        console.print(f"[red]BUDGET EXCEEDED[/red]: {exc}")
+        raise typer.Exit(code=2) from exc
     _print_summary(summary)

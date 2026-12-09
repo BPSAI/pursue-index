@@ -17,7 +17,7 @@ import threading
 from collections.abc import Callable
 from typing import Any
 
-from pursue_index.anthropic_retry import was_unread
+from pursue_index.api_billing import require_cap, was_unread
 from pursue_index.config import settings
 from pursue_index.model_rates import HAIKU_4_5, SONNET_4_6, ModelRates
 from pursue_index.release.rates import RATES_TABLE
@@ -67,7 +67,7 @@ class OcrBudget:
     """
 
     def __init__(self, cap_usd: float, rates: ModelRates, retry_refused: bool = False) -> None:
-        self.cap_usd = cap_usd
+        self.cap_usd = require_cap(cap_usd, "the OCR cap")
         self.spent_usd = 0.0
         self.retry_refused = retry_refused
         self._retried: set[str] = set()
@@ -102,8 +102,9 @@ class OcrBudget:
         """Return ``send()``, one API request, once there is room for it.
 
         A request that fails is counted at its worst case, because it may have
-        been billed. One that was turned away unread (throttled, or its key or
-        model rejected) costs nothing.
+        been billed; a content-filter block is one of those. One that was turned
+        away unread (``api_billing.was_unread``: throttled, its key or model
+        rejected, too large, or invalid) costs nothing.
         """
         self._reserve()
         cost = MAX_CALL_USD

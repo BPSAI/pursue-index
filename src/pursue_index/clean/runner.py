@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pursue_index import get_logger
+from pursue_index.api_billing import AttemptMeter, answer_cost_usd
 from pursue_index.clean import sidecar as clean_sidecar
 from pursue_index.clean.client import (
     ContentFilteredError,
@@ -61,6 +62,19 @@ class BudgetExceededError(RuntimeError):
         partial_cost_usd: float = 0.0,
         card_id: str = "",
         pages_cleaned: int = 0,
+    ) -> None:
+        super().__init__(message)
+        self.partial_cost_usd = partial_cost_usd
+        self.card_id = card_id
+        self.pages_cleaned = pages_cleaned
+
+
+class CleanPageError(RuntimeError):
+    """A page failed, so the card stopped. Carries what the card spent, the
+    failed requests included, as ``BudgetExceededError`` does."""
+
+    def __init__(
+        self, message: str, *, partial_cost_usd: float, card_id: str, pages_cleaned: int
     ) -> None:
         super().__init__(message)
         self.partial_cost_usd = partial_cost_usd
@@ -125,8 +139,12 @@ class _CardCleaner:
 
         Catches ``ContentFilteredError`` so a single rejected page does not
         crash the whole pilot mid-card (the bug that took down card
-        ``7d58f0cac741650a`` page 88). No cost is added: filter rejections are
-        not billed by Anthropic (the API rejects before returning output).
+        ``7d58f0cac741650a`` page 88). The block counts at the page's worst
+        case: the model ran before the filter stopped its output, and the
+        block is treated as billed until a real bill shows it is free.
+
+        Any other failure is returned in the outcome with what the page's
+        requests cost, for ``PageLoop`` to count before it stops the run.
         """
         # Empty raw OCR is empty-in/empty-out — skip the model call
         # and record a clean-flagged row for provenance. Calling the model on
@@ -134,8 +152,11 @@ class _CardCleaner:
         # misleading provenance ("length_divergence" reads like a refusal).
         if not item.raw_text.strip():
             return PageOutcome(self._row(item, "", "empty_input"), cleaned=False)
+        meter = AttemptMeter(item.max_cost_usd)
         try:
-            return self._clean(item)
+            cleaned_text, usage = clean_page(
+                raw_text=item.raw_text, model_id=self.model_id, meter=meter
+            )
         except ContentFilteredError as exc:
             # Bind request_id at the runner site so the per-card-page
             # correlation (card_id, page) ↔ Anthropic request_id lives in a
@@ -148,10 +169,21 @@ class _CardCleaner:
                 card_id=self.card_id, page=item.page,
                 request_id=exc.request_id,
             )
-            return PageOutcome(self._row(item, "", "content_filter"), cleaned=False)
+            return PageOutcome(
+                self._row(item, "", "content_filter"), cleaned=False, cost_usd=meter.failed_usd
+            )
+        except Exception as exc:  # noqa: BLE001 - counted here, raised by run_card
+            return PageOutcome({}, cleaned=False, cost_usd=meter.failed_usd, error=exc)
+        # The answer is paid for from here on, whatever fails next.
+        cost_usd = meter.failed_usd + answer_cost_usd(_call_cost(usage), item.max_cost_usd)
+        try:
+            return self._finish(item, cleaned_text, usage, cost_usd)
+        except Exception as exc:  # noqa: BLE001 - counted here, raised by run_card
+            return PageOutcome({}, cleaned=False, cost_usd=cost_usd, error=exc)
 
-    def _clean(self, item: PageInput) -> PageOutcome:
-        cleaned_text, usage = clean_page(raw_text=item.raw_text, model_id=self.model_id)
+    def _finish(
+        self, item: PageInput, cleaned_text: str, usage: Usage, cost_usd: float
+    ) -> PageOutcome:
         skipped: str | None = None
         if _length_diverges(item.raw_text, cleaned_text):
             log.warning(
@@ -164,7 +196,7 @@ class _CardCleaner:
             skipped = "length_divergence"
         return PageOutcome(
             self._row(item, cleaned_text, skipped),
-            cleaned=True, usage=usage, cost_usd=_call_cost(usage),
+            cleaned=True, usage=usage, cost_usd=cost_usd,
         )
 
 
@@ -229,6 +261,16 @@ def run_card(
         work=cleaner.process, save=save, limit=page_concurrency,
         budget_usd=budget_usd, spent_usd=running_cost_usd,
     )
-    loop.run(todo)
+    try:
+        loop.run(todo)
+    except Exception as exc:
+        raise CleanPageError(
+            f"card {card_id} stopped: {exc}",
+            partial_cost_usd=loop.spent_usd - running_cost_usd,
+            card_id=card_id, pages_cleaned=report.pages_cleaned,
+        ) from exc
+    finally:
+        # The loop's total also holds the pages that failed, which save() never sees.
+        report.cost_usd = loop.spent_usd - running_cost_usd
     _check_budget(loop, report)
     return report

@@ -8,26 +8,36 @@ tests; production wires ``judge.grade_page``.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from pursue_index import get_logger
+from pursue_index.api_billing import AttemptMeter, answer_cost_usd
+from pursue_index.clean.page_loop import MAX_BILLED_ATTEMPTS
 from pursue_index.clean.qc import judge as judge_mod
 from pursue_index.clean.qc import sidecar as qc_sidecar
 from pursue_index.clean.qc.prompt import judge_prompt_sha256
 
 log = get_logger(__name__)
 
-# Sonnet 4.6 pricing per Anthropic (2026-05-21): $3 / MTok input,
-# $15 / MTok output. Cache-read at 1/10th input.
-_RATE_INPUT_PER_M = 3.0
-_RATE_OUTPUT_PER_M = 15.0
-_RATE_CACHE_READ_PER_M = 0.30
+
+class QcPageError(RuntimeError):
+    """A page's judge request failed, so the run stopped. Carries what the card
+    spent, the failed requests included."""
+
+    def __init__(
+        self, message: str, *, partial_cost_usd: float, card_id: str, pages_graded: int
+    ) -> None:
+        super().__init__(message)
+        self.partial_cost_usd = partial_cost_usd
+        self.card_id = card_id
+        self.pages_graded = pages_graded
 
 
 class QcBudgetExceededError(RuntimeError):
-    """Raised when the cumulative QC cost crosses the configured cap."""
+    """Raised before a page whose worst case would carry the spend past the cap."""
 
     def __init__(
         self, message: str, *, partial_cost_usd: float = 0.0,
@@ -51,14 +61,6 @@ class CardQcReport:
     output_tokens: int
 
 
-def _estimate_cost(usage: dict[str, int]) -> float:
-    return (
-        usage["input_tokens"] / 1_000_000 * _RATE_INPUT_PER_M
-        + usage["output_tokens"] / 1_000_000 * _RATE_OUTPUT_PER_M
-        + usage["cache_read_tokens"] / 1_000_000 * _RATE_CACHE_READ_PER_M
-    )
-
-
 def _load_jsonl(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
@@ -79,18 +81,11 @@ def _build_raw_by_page(rows: list[dict[str, Any]]) -> dict[int, str]:
     return {int(r["page"]): r.get("text", "") for r in rows if "page" in r}
 
 
-def _process_page(
-    *, card_id: str, page: int, raw_text: str, cleaned_row: dict[str, Any],
+def _write_verdict(
+    *, card_id: str, page: int, cleaned_row: dict[str, Any], result: judge_mod.GradeResult,
     judge_model_id: str, judge_prompt_sha: str, qc_path: Path,
-    grade_fn: Callable[..., judge_mod.GradeResult],
-) -> tuple[int, int, dict[str, int]]:
-    """Grade one page; write the QC row; return (graded_delta,
-    skipped_judge_delta, usage_dict)."""
-    cleaned_text = cleaned_row.get("text_cleaned", "")
-    result = grade_fn(
-        raw_text=raw_text, cleaned_text=cleaned_text,
-        model_id=judge_model_id,
-    )
+) -> tuple[int, int]:
+    """Write one page's QC row; return (graded_delta, skipped_judge_delta)."""
     row = judge_mod.build_row(
         card_id=card_id, page=page,
         raw_sha256=cleaned_row.get("input_sha256", ""),
@@ -103,7 +98,7 @@ def _process_page(
     qc_sidecar.write_row(qc_path, row)
     skipped_judge = 1 if result.judge_skipped is not None else 0
     graded = 0 if skipped_judge else 1
-    return graded, skipped_judge, result.usage
+    return graded, skipped_judge
 
 
 @dataclass
@@ -111,6 +106,41 @@ class _LoopState:
     pages_graded: int = 0
     pages_skipped: int = 0
     pages_skipped_judge: int = 0
+    cost_usd: float = 0.0
+
+
+def _page_cost(
+    result: judge_mod.GradeResult, meter: AttemptMeter, model_id: str
+) -> float:
+    """The failed requests, and the answer at its usage or, with none, its worst
+    case. A content-filter block has no answer: the meter counted it."""
+    if result.judge_skipped == "content_filter":
+        return meter.failed_usd
+    priced = judge_mod.cost_usd(result.usage, model_id)
+    return meter.failed_usd + answer_cost_usd(priced, meter.worst_usd)
+
+
+def _require_room(
+    state: _LoopState, worst_usd: float, budget_usd: float, card_id: str, page: int
+) -> None:
+    """Raise unless the page's every billed attempt still fits under the cap."""
+    reserve_usd = worst_usd * MAX_BILLED_ATTEMPTS
+    if state.cost_usd + reserve_usd > budget_usd:
+        raise QcBudgetExceededError(
+            f"${state.cost_usd:.4f} spent, and {card_id} page {page} could cost "
+            f"${reserve_usd:.4f} more, past the ${budget_usd:.2f} cap; not sent",
+            partial_cost_usd=state.cost_usd, card_id=card_id,
+            pages_graded=state.pages_graded,
+        )
+
+
+def _page_error(
+    exc: Exception, state: _LoopState, card_id: str, page: int, spent_usd: float
+) -> QcPageError:
+    return QcPageError(
+        f"{card_id} page {page}: {exc}", partial_cost_usd=spent_usd,
+        card_id=card_id, pages_graded=state.pages_graded,
+    )
 
 
 def _step_one_row(
@@ -132,22 +162,31 @@ def _step_one_row(
     ):
         state.pages_skipped += 1
         return
-    current_cost = _estimate_cost(totals)
-    if current_cost > budget_usd:
-        raise QcBudgetExceededError(
-            f"estimated ${current_cost:.2f} exceeds cap ${budget_usd:.2f}"
-            f" before grading {card_id} page {page}",
-            partial_cost_usd=current_cost, card_id=card_id,
-            pages_graded=state.pages_graded,
+    raw_text = raw_by_page.get(page, "")
+    meter = AttemptMeter(judge_mod.max_call_cost_usd(
+        raw_text, cleaned_row.get("text_cleaned", ""), judge_model_id
+    ))
+    _require_room(state, meter.worst_usd, budget_usd, card_id, page)
+    try:
+        result = grade_fn(
+            raw_text=raw_text, cleaned_text=cleaned_row.get("text_cleaned", ""),
+            model_id=judge_model_id, meter=meter,
         )
-    graded_delta, skipped_judge_delta, usage = _process_page(
-        card_id=card_id, page=page, raw_text=raw_by_page.get(page, ""),
-        cleaned_row=cleaned_row, judge_model_id=judge_model_id,
-        judge_prompt_sha=judge_prompt_sha, qc_path=qc_path, grade_fn=grade_fn,
-    )
+    except Exception as exc:
+        raise _page_error(exc, state, card_id, page, state.cost_usd + meter.failed_usd) from exc
+    # The answer is paid for from here on, whatever fails next.
+    state.cost_usd += _page_cost(result, meter, judge_model_id)
+    try:
+        graded_delta, skipped_judge_delta = _write_verdict(
+            card_id=card_id, page=page, cleaned_row=cleaned_row, result=result,
+            judge_model_id=judge_model_id, judge_prompt_sha=judge_prompt_sha,
+            qc_path=qc_path,
+        )
+    except Exception as exc:
+        raise _page_error(exc, state, card_id, page, state.cost_usd) from exc
     state.pages_graded += graded_delta
     state.pages_skipped_judge += skipped_judge_delta
-    for k, v in usage.items():
+    for k, v in result.usage.items():
         totals[k] = totals.get(k, 0) + v
 
 
@@ -165,8 +204,9 @@ def run_card(
     """Grade every cleaned page not yet in the QC sidecar.
 
     ``grade_fn`` defaults to ``judge.grade_page``; tests inject a fake.
-    Budget cap is checked BEFORE each call (post-call cost crosses cap
-    → next page raises rather than spending again).
+    A page is sent only if the spend so far plus its worst case, every
+    attempt the retry policy may send included, fits under ``budget_usd``;
+    otherwise ``QcBudgetExceededError`` is raised and nothing more is spent.
     """
     if grade_fn is None:
         grade_fn = judge_mod.grade_page
@@ -193,7 +233,7 @@ def run_card(
         pages_graded=state.pages_graded,
         pages_skipped=state.pages_skipped,
         pages_skipped_judge=state.pages_skipped_judge,
-        cost_usd=_estimate_cost(totals),
+        cost_usd=state.cost_usd,
         input_tokens=totals["input_tokens"],
         output_tokens=totals["output_tokens"],
     )

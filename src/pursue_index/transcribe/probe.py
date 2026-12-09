@@ -71,6 +71,25 @@ def probe_channel_count(path: Path, *, run: RunFn = _default_run) -> int | None:
         return None
 
 
+def audio_duration_s(path: Path, *, run: RunFn = _default_run) -> float | None:
+    """The file's duration in seconds, or ``None`` if ffprobe cannot say. The
+    transcribe cost cap prices a file by it before the file is sent."""
+    cmd = [
+        FFPROBE_BIN, "-v", "error", "-show_entries", "format=duration",
+        "-of", "json", str(path),
+    ]
+    result = run(cmd)
+    if result.returncode != 0:
+        log.warning("transcribe.probe.duration_failed", path=str(path), stderr=result.stderr)
+        return None
+    try:
+        duration = float(json.loads(result.stdout)["format"]["duration"])
+    except (json.JSONDecodeError, KeyError, ValueError, TypeError):
+        log.warning("transcribe.probe.duration_unparseable", path=str(path))
+        return None
+    return duration if duration > 0 and duration != float("inf") else None
+
+
 def difference_rms_db(path: Path, *, run: RunFn = _default_run) -> float | None:
     """RMS level (dB) of the first two channels' difference, or ``None`` if
     ffmpeg fails or its ``astats`` summary can't be read.

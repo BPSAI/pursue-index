@@ -69,6 +69,7 @@ class EmbedSummary:
     embedded: int = 0
     skipped: int = 0
     total_tokens: int = 0
+    spent_usd: float = 0.0  # billed tokens at the run's rate; the cap reads it
     cards_seen: int = 0
 
 

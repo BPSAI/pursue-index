@@ -65,8 +65,9 @@ class _StatusError(Exception):
 def test_non_400_echoing_filter_text_is_not_misclassified(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """A non-400 error whose body merely echoes 'output blocked' must NOT be
-    routed to dots — it propagates as itself (the 400-status gate)."""
+    """A server error whose body merely echoes 'output blocked' must NOT be
+    routed to dots — it propagates as itself. Only a block's own error type
+    counts at a 5xx."""
     monkeypatch.setattr(ocr_llm, "_cache_dir", lambda: tmp_path / "c")
     exc = _StatusError("500 server error: output blocked (echoed input)", 500)
     monkeypatch.setattr(ocr_llm, "_get_anthropic_client", lambda: _RaisingClient(exc))

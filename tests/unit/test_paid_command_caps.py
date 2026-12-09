@@ -26,12 +26,15 @@ from pursue_index.config import settings
 from pursue_index.ocr import pipeline as ocr_pipeline
 from pursue_index.ocr import pooled as ocr_pooled
 from pursue_index.scrape.types import CardMetadata, Manifest
+from pursue_index.transcribe import client as transcribe_client
+from pursue_index.transcribe import probe as transcribe_probe
 from tests.support.ingest_corpus import staged_corpus
 from tests.support.ocr_sdk import install_sdk
 from tests.unit import (
     test_clean_qc_cli,
     test_embed_cli,
     test_reocr_spend_cap,
+    test_transcribe_budget,
     test_vision_cli,
 )
 
@@ -147,6 +150,21 @@ def _ocr(tmp_path: Path, monkeypatch) -> Paid:
     return lambda cap: (CliRunner().invoke(app, [*args, cap]), sdk.pages)
 
 
+def _transcribe(tmp_path: Path, monkeypatch) -> Paid:
+    aai = test_transcribe_budget._Aai()
+    monkeypatch.setattr(transcribe_client, "transcribe_file", aai)
+    monkeypatch.setattr(transcribe_probe, "is_stereo", lambda _path, **_kw: False)
+    monkeypatch.setattr(transcribe_probe, "audio_duration_s",
+                        lambda _path, **_kw: test_transcribe_budget.HALF_HOUR_S)
+    audio = tmp_path / "audio"
+    audio.mkdir()
+    (audio / "aud0.mp4").write_bytes(b"audio")
+    args = ["transcribe", "run", "--manifest", str(test_transcribe_budget._manifest(tmp_path)),
+            "--audio-dir", str(audio), "--out", str(tmp_path / "out"),
+            "--live-smoke", "aud0", "--budget-usd"]
+    return lambda cap: (CliRunner().invoke(app, [*args, cap]), aai.sent)
+
+
 PAID = {
     "vision run --budget-usd": _vision,
     "clean run --budget-usd": _clean,
@@ -156,6 +174,7 @@ PAID = {
     "ingest run --cost-cap-usd": _ingest,
     "ingest run --ocr-budget-usd": _ingest_ocr,
     "ocr run --budget-usd": _ocr,
+    "transcribe run --budget-usd": _transcribe,
 }
 
 # Set the data root themselves: a second patch of one ``settings`` attribute
@@ -207,6 +226,7 @@ _SCRIPT_OPTIONS = {
     *(f"{name} --max-spend-usd" for name in test_reocr_spend_cap.SCRIPTS),
     "run_ocr_benchmark.py --hard-cap-usd",  # test_run_ocr_benchmark.py
     "vision_model_bakeoff.py --hard-cap-usd",  # test_vision_model_bakeoff.py
+    "draft_display_dates.py --budget-usd",  # test_script_paid_clients.py
 }
 
 

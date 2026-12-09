@@ -145,6 +145,23 @@ def test_a_rejected_key_is_free_and_reported_as_itself(
     assert "BUDGET EXCEEDED" not in result.output
 
 
+@pytest.mark.parametrize(("status", "message"), [
+    (400, "Your credit balance is too low to access the Anthropic API."),
+    (413, "Request exceeds the maximum allowed number of bytes."),
+])
+def test_a_request_refused_before_processing_is_free_and_shows_the_api_error(
+    status: int, message: str, sdk: Sdk, tmp_path: Path
+) -> None:
+    """Refused before any work, so it is free, and the cap is not what stopped the run."""
+    sdk.script = [status_error(status, message)] * 9
+    result = _run(tmp_path, "llm-dots", "--budget-usd", "0.05")
+    assert result.exit_code == 1, result.output
+    assert message in result.output
+    assert "$0.0000 spent" in result.output
+    assert "BUDGET EXCEEDED" not in result.output
+    assert "Cost cap" not in result.output
+
+
 def test_spend_is_printed_the_way_clean_prints_it(
     sdk: Sdk, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
