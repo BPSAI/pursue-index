@@ -7,6 +7,7 @@ are faked. One card of 20 pages, where page ``n`` is ``n`` pixels wide.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -17,11 +18,12 @@ from typer.testing import CliRunner
 from pursue_index.cli.commands import app
 from pursue_index.config import settings
 from pursue_index.ocr import dots as ocr_dots
+from pursue_index.ocr import llm as ocr_llm
 from pursue_index.ocr import pipeline as ocr_pipeline
 from pursue_index.ocr import pooled as ocr_pooled
 from pursue_index.ocr.budget import MAX_CALL_USD
 from pursue_index.scrape.types import CardMetadata, Manifest
-from tests.support.ocr_sdk import PAGE_USD, Sdk, install_sdk
+from tests.support.ocr_sdk import PAGE_USD, Sdk, install_sdk, status_error
 
 PAGES = 20
 CAP = 0.8618  # room for 7 blocked pages
@@ -135,6 +137,50 @@ def test_another_prompt_is_sent_the_page(sdk: Sdk, monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr("pursue_index.ocr.llm._SYSTEM_PROMPT", "a new prompt")
     assert _run().exit_code == 0
     assert 3 in sdk.pages
+
+
+def test_a_filter_block_is_known_by_its_body_not_its_status(sdk: Sdk) -> None:
+    """The refusal check reads the error's type, as the filter detection does."""
+    blocked = status_error(422, "request refused")
+    blocked.body = {"type": "error", "error": {"type": "content_filter", "message": "refused"}}
+    sdk.script = [blocked]
+    first = _run("--page-concurrency", "1")
+    assert first.exit_code == 0, first.output
+    assert _engines()[0] == "dots"
+    assert f"${MAX_CALL_USD + 19 * PAGE_USD:.4f} spent" in first.output
+
+    again = _run()
+    assert again.exit_code == 0, again.output
+    assert sdk.sent == PAGES, "the refusal was remembered, so the page was not sent again"
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="root can write to a read-only directory")
+def test_a_refusal_that_cannot_be_saved_still_sends_the_page_to_dots(
+    sdk: Sdk, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    warnings: list[str] = []
+
+    class _Log:
+        def warning(self, event: str, **_kw: object) -> None:
+            warnings.append(event)
+
+        def info(self, *_a: object, **_kw: object) -> None:
+            pass
+
+        debug = info
+
+    monkeypatch.setattr(ocr_llm, "log", _Log())
+    sdk.blocked = set(range(1, PAGES + 1))
+    cache = settings.ocr_dir / ".llm-cache"
+    cache.mkdir(parents=True)
+    cache.chmod(0o500)
+    try:
+        result = _run()
+    finally:
+        cache.chmod(0o700)
+    assert result.exit_code == 0, result.output
+    assert _engines() == ["dots"] * PAGES
+    assert warnings.count("ocr.llm.refusal_not_saved") == PAGES
 
 
 def test_without_a_fallback_the_card_fails_and_names_the_option(sdk: Sdk) -> None:

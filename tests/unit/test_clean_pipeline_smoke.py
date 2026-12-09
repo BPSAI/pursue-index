@@ -38,7 +38,7 @@ def test_runner_then_build_emits_web_payload(
     )
     sidecar_path = card_dir / "pages_cleaned.jsonl"
 
-    def _fake(raw_text: str, model_id: str):
+    def _fake(raw_text: str, model_id: str, meter: object = None):
         return (
             raw_text.replace("dehy-\nphenated", "dehyphenated"),
             clean_client.Usage(
@@ -104,7 +104,7 @@ def test_runner_resumes_from_partial_sidecar(
     pages_path.write_text(json.dumps({"page": 1, "text": "stable"}) + "\n")
     sidecar_path = ocr_dir / "pages_cleaned.jsonl"
 
-    def _fake(raw_text: str, model_id: str):
+    def _fake(raw_text: str, model_id: str, meter: object = None):
         return "cleaned", clean_client.Usage(50, 40, 0, 0)
 
     monkeypatch.setattr(clean_runner, "clean_page", _fake)

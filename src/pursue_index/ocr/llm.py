@@ -24,6 +24,7 @@ from typing import Any
 from PIL import Image
 
 from pursue_index import anthropic_client, get_logger
+from pursue_index.api_billing import is_content_filter
 from pursue_index.config import settings
 from pursue_index.ocr import llm_cache
 from pursue_index.ocr._llm_parsing import (
@@ -50,20 +51,13 @@ class ContentFilterError(Exception):
 
 
 def _is_content_filter_error(exc: Exception) -> bool:
-    """True if ``exc`` is Anthropic's output-content-filter 400.
+    """True if ``exc`` is Anthropic's output content filter blocking the page.
 
-    The SDK has no distinct content-filter error type — it raises
-    ``BadRequestError`` (``status_code == 400``) with the message
-    ``'Output blocked by content filtering policy'``. So we require BOTH the
-    400 status (when the SDK exposes it) AND the filter phrasing, to avoid
-    routing some other 400 whose body merely echoes these words to the dots
-    fallback. No anthropic import needed (duck-typed on ``status_code``).
+    Known by the error's body (its ``type``, or the filter's wording), not by
+    an exact status, the same way the clean and judge stages and the spend
+    meter recognise it (``api_billing.is_content_filter``).
     """
-    status = getattr(exc, "status_code", None)
-    if status not in (None, 400):
-        return False
-    msg = str(exc).lower()
-    return "content filtering" in msg or "output blocked" in msg
+    return is_content_filter(exc)
 
 # Anthropic vision API rejects images > 5 MB base64-encoded. Cap the longest
 # edge so high-DPI rasters get downscaled before the encode step.
@@ -302,7 +296,11 @@ def ocr_image_with_usage(
         try:
             text, confidence, usage = _call_provider(img, sha, budget)
         except ContentFilterError:
-            llm_cache.store_refusal(_cache_dir(), sha, model)
+            # A refusal that cannot be saved still sends the page to dots.mocr in
+            # this run; a later run will send it once more.
+            unsaved = llm_cache.try_store_refusal(_cache_dir(), sha, model)
+            if unsaved is not None:
+                log.warning("ocr.llm.refusal_not_saved", model=model, sha=sha[:12], error=unsaved)
             raise
         llm_cache.store(_cache_dir(), sha, text, confidence)
         return text, confidence, usage

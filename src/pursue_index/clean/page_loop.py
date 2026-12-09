@@ -5,11 +5,14 @@ back for earlier pages. Rows are therefore in completion order, and readers sort
 by page (``pursue_index.page_rows``).
 
 The cap has to hold while requests are in flight, when their cost is not yet
-known. Each request therefore reserves the most it could cost until it returns,
-and a new one starts only while spend plus reservations is within the cap. Near
-the cap that narrows to one request at a time, so a run passes the cap by at
-most one page, not counting requests that were billed but never answered, the
-same as a serial loop that checks after each page.
+known. Each page therefore reserves the most it could cost until it returns,
+every attempt the retry policy may send included, and a new one starts only
+while spend plus reservations is within the cap. Near the cap that narrows to
+one page at a time, so a run passes the cap by at most one page, the same as a
+serial loop that checks after each page.
+
+A page that fails is settled at what its requests cost (``api_billing``), so a
+request that was sent and then lost still counts.
 """
 
 from __future__ import annotations
@@ -19,28 +22,41 @@ from collections.abc import Callable, Iterable
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 
+from pursue_index.anthropic_retry import UNCERTAIN_RETRIES
 from pursue_index.clean.client import Usage
 
 _NO_USAGE = Usage(0, 0, 0, 0)
+# Throttled attempts are free, so only these can each be billed.
+MAX_BILLED_ATTEMPTS = 1 + UNCERTAIN_RETRIES
 
 
 @dataclass(frozen=True)
 class PageInput:
-    """One page to process, and the most its request can cost."""
+    """One page to process, and the most one request for it can cost."""
 
     page: int
     raw_text: str
     max_cost_usd: float
 
+    @property
+    def reserve_usd(self) -> float:
+        """The most the page can cost: every attempt that may be billed."""
+        return self.max_cost_usd * MAX_BILLED_ATTEMPTS
+
 
 @dataclass(frozen=True)
 class PageOutcome:
-    """The sidecar row for one page and what producing it cost."""
+    """The sidecar row for one page and what producing it cost.
+
+    A page whose request failed has an ``error`` and no row to save, and still
+    the cost of the requests it sent.
+    """
 
     row: dict
     cleaned: bool
     usage: Usage = _NO_USAGE
     cost_usd: float = 0.0
+    error: BaseException | None = None
 
 
 @dataclass
@@ -80,7 +96,7 @@ class PageLoop:
         return bool(self._errors) or self.over_budget_page is not None
 
     def _has_room(self) -> bool:
-        reserved = sum(item.max_cost_usd for item in self._in_flight.values())
+        reserved = sum(item.reserve_usd for item in self._in_flight.values())
         return len(self._in_flight) < self.limit and (
             not self._in_flight or self.spent_usd + reserved <= self.budget_usd
         )
@@ -91,15 +107,23 @@ class PageLoop:
             self._settle(self._in_flight.pop(future), future)
 
     def _settle(self, item: PageInput, future: Future[PageOutcome]) -> None:
-        """Save the page and replace its reservation with its real cost."""
+        """Save the page and replace its reservation with its real cost.
+
+        ``work`` reports a failed request in its outcome, with what it cost. An
+        exception it raised itself says nothing of what was sent, so it keeps
+        the whole reservation.
+        """
         error = future.exception()
         if error is not None:
-            self._errors[item.page] = error
-            return
-        outcome = future.result()
+            outcome = PageOutcome({}, cleaned=False, cost_usd=item.reserve_usd, error=error)
+        else:
+            outcome = future.result()
         self.spent_usd += outcome.cost_usd
         if self.spent_usd > self.budget_usd and self.over_budget_page is None:
             self.over_budget_page = item.page
+        if outcome.error is not None:
+            self._errors[item.page] = outcome.error
+            return
         try:
             self.save(outcome)
         except Exception as exc:  # noqa: BLE001 - raised by run() once the others are saved

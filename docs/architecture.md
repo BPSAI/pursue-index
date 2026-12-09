@@ -126,10 +126,16 @@ Both stages stop at a hard cost cap, `--budget-usd`; `pursue ocr run` refuses a
 paid engine without one (`pursue ingest run --from-diff` takes it as
 `--ocr-budget-usd`). Each request in flight reserves the most it could cost, and
 another starts only while spend plus reservations is within the cap, so near the
-cap requests go one at a time and a run passes it by at most one. OCR counts a
-failed request, including one that is then retried, at that worst case; one that
-was throttled, or whose key or model was rejected (401, 403, 404), costs nothing.
-At the cap the OCR requests in flight finish and are cached, cards that need more
+cap requests go one at a time and a run passes it by at most one. Both count a
+failed request, including one that is then retried, at that worst case, and so
+a content-filter block, which is treated as billed until a bill shows otherwise.
+A request the API turned away unread costs nothing: throttled, its key or model
+rejected (401, 403, 404), too large (413), invalid (any other 400, such as an
+empty credit balance), or never connected; the run then exits with the API's
+own error. `pursue clean qc run` and `pursue vision run --live` count requests
+the same way, `pursue embed run` stops once the tokens it was billed for reach
+its cap, and `pursue transcribe run --live-smoke` needs `--budget-usd` and
+prices each file by its audio duration before sending it. At the cap the OCR requests in flight finish and are cached, cards that need more
 are marked failed and keep their previous rows, and the command exits 2.
 
 A page the content filter blocks is cached as refused, for that image, prompt and

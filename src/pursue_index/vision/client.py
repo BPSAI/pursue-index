@@ -20,6 +20,7 @@ from typing import Any
 from PIL import Image
 
 from pursue_index import get_logger
+from pursue_index.api_billing import was_unread
 from pursue_index.vision.sidecar import normalize_observations
 
 log = get_logger(__name__)
@@ -101,17 +102,16 @@ def _get_anthropic_client() -> Any:
     return _client
 
 
-# Rate limited / overloaded: the API turned the request away before generating.
-_UNBILLED_STATUS = frozenset({429, 529})
-
-
 def refused_unbilled(exc: Exception) -> bool:
     """True when ``exc`` is an API refusal that costs nothing.
 
-    Read from the ``status_code`` the SDK's status errors carry, since the SDK
-    is imported only on the live path. Timeouts and connection errors have none.
+    The rule every paid stage uses (``api_billing.was_unread``): throttled, key
+    or model refused, too large, invalid, or never connected. A content-filter
+    block and a call lost after it was sent are not, so they count at the worst
+    case. Read from the error duck-typed, since the SDK is imported only on the
+    live path.
     """
-    return getattr(exc, "status_code", None) in _UNBILLED_STATUS
+    return was_unread(exc)
 
 
 def require_client() -> None:

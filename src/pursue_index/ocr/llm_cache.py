@@ -85,3 +85,12 @@ def store_refusal(cache_dir: Path, key: str, model: str) -> None:
     the record; the model name in it is for people."""
     cache_dir.mkdir(parents=True, exist_ok=True)
     _refusal_path(cache_dir, key, model).write_text(model + "\n")
+
+
+def try_store_refusal(cache_dir: Path, key: str, model: str) -> str | None:
+    """``store_refusal``, returning why it could not be written instead of raising."""
+    try:
+        store_refusal(cache_dir, key, model)
+    except OSError as exc:
+        return str(exc)
+    return None

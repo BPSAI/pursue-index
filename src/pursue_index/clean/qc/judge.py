@@ -15,12 +15,16 @@ from datetime import UTC, datetime
 from typing import Any
 
 from pursue_index import get_logger
+from pursue_index.anthropic_client import CONNECT_TIMEOUT_S, READ_TIMEOUT_S, PageClient
+from pursue_index.api_billing import AttemptMeter, is_content_filter
 from pursue_index.clean.qc import schema
 from pursue_index.clean.qc.prompt import build_user_message, judge_system_prompt
+from pursue_index.model_rates import HAIKU_4_5, SONNET_4_6, ModelRates
 
 log = get_logger(__name__)
 
 _client: Any = None
+_MAX_TOKENS = 2048
 
 
 @dataclass
@@ -44,8 +48,56 @@ def _get_client() -> Any:
     key = require_anthropic_api_key()  # refuse before the SDK can look for credentials itself
     import anthropic  # type: ignore[import-not-found]
 
-    _client = anthropic.Anthropic(api_key=key)
+    # No SDK retries: ``anthropic_retry`` retries, and the meter sees each attempt.
+    _client = anthropic.Anthropic(
+        api_key=key, max_retries=0,
+        timeout=anthropic.Timeout(READ_TIMEOUT_S, connect=CONNECT_TIMEOUT_S),
+    )
     return _client
+
+
+def _rates(model_id: str) -> ModelRates:
+    """The judge's prices. A model without its own is priced as Sonnet, the default."""
+    return HAIKU_4_5 if "haiku" in model_id else SONNET_4_6
+
+
+def _build_request(raw_text: str, cleaned_text: str, model_id: str) -> dict[str, Any]:
+    return {
+        "model": model_id,
+        "max_tokens": _MAX_TOKENS,
+        "system": [{
+            "type": "text",
+            "text": judge_system_prompt(),
+            "cache_control": {"type": "ephemeral"},
+        }],
+        "messages": [{
+            "role": "user",
+            "content": build_user_message(raw_text, cleaned_text),
+        }],
+    }
+
+
+def cost_usd(usage: dict[str, int], model_id: str) -> float:
+    """What a reply's usage cost. The system prompt is cached, so cache writes
+    are priced at the 5-minute write rate and cache reads at the read rate."""
+    rates = _rates(model_id)
+    return (
+        usage.get("input_tokens", 0) * rates.input
+        + usage.get("output_tokens", 0) * rates.output
+        + usage.get("cache_read_tokens", 0) * rates.cache_read
+        + usage.get("cache_creation_tokens", 0) * rates.cache_write_5m
+    ) / 1_000_000
+
+
+def max_call_cost_usd(raw_text: str, cleaned_text: str, model_id: str) -> float:
+    """The most one judge request can cost: a token is at least one byte, so the
+    request's size bounds its input, all priced as a cache write, and
+    ``max_tokens`` bounds the output."""
+    request = json.dumps(_build_request(raw_text, cleaned_text, ""), ensure_ascii=False)
+    sent = len(request.encode("utf-8", "surrogatepass"))
+    return cost_usd(
+        {"cache_creation_tokens": sent, "output_tokens": _MAX_TOKENS}, model_id
+    )
 
 
 _CODE_FENCE_RE = re.compile(r"^\s*```(?:json)?\s*(.*?)\s*```\s*$", re.DOTALL)
@@ -118,53 +170,49 @@ def build_row(
 def _classify_bad_request(exc: Exception) -> str | None:
     """Return ``content_filter`` if exc looks like Anthropic's content
     filter declining the response; None otherwise."""
-    msg = str(exc).lower()
-    if "content filtering" in msg or "content_filter" in msg:
-        return "content_filter"
-    body = getattr(exc, "body", None)
-    if isinstance(body, dict):
-        err = body.get("error", {})
-        if isinstance(err, dict):
-            t = err.get("type", "")
-            if t in ("content_filter", "content_filtered"):
-                return "content_filter"
-    return None
+    return "content_filter" if is_content_filter(exc) else None
 
 
 def _extract_usage(usage: Any) -> dict[str, int]:
+    """The reply's token counts; all zero when it reported none."""
     return {
-        "input_tokens": getattr(usage, "input_tokens", 0),
-        "output_tokens": getattr(usage, "output_tokens", 0),
-        "cache_read_tokens": getattr(usage, "cache_read_input_tokens", 0),
-        "cache_creation_tokens": getattr(usage, "cache_creation_input_tokens", 0),
+        "input_tokens": int(getattr(usage, "input_tokens", 0) or 0),
+        "output_tokens": int(getattr(usage, "output_tokens", 0) or 0),
+        "cache_read_tokens": int(getattr(usage, "cache_read_input_tokens", 0) or 0),
+        "cache_creation_tokens": int(getattr(usage, "cache_creation_input_tokens", 0) or 0),
     }
+
+
+def _reply_text(content: Any) -> str:
+    """The reply's text blocks joined, skipping any block that is not text."""
+    return "".join(
+        getattr(block, "text", "") or ""
+        for block in content or ()
+        if getattr(block, "type", "text") == "text"
+    )
 
 
 _ZERO_USAGE = {"input_tokens": 0, "output_tokens": 0,
                "cache_read_tokens": 0, "cache_creation_tokens": 0}
 
 
-def grade_page(*, raw_text: str, cleaned_text: str, model_id: str) -> GradeResult:
+def grade_page(
+    *, raw_text: str, cleaned_text: str, model_id: str, meter: AttemptMeter | None = None
+) -> GradeResult:
     """Call the judge for one page; return parsed checks + usage.
 
+    Requests go through the shared retry policy: throttles are waited out, and
+    a request lost after it was sent is retried a bounded number of times.
+    ``meter`` counts every request that failed; ``usage`` is the answer's.
+
     Content-filter rejections come back as ``judge_skipped='content_filter'``
-    with all-not_applicable verdicts. Parse failures land as
-    ``judge_skipped='parse_failure'``.
+    with all-not_applicable verdicts. A reply that does not parse, or carries
+    no text, lands as ``judge_skipped='parse_failure'`` with its usage.
     """
-    client = _get_client()
-    request = {
-        "model": model_id,
-        "max_tokens": 2048,
-        "system": [{
-            "type": "text",
-            "text": judge_system_prompt(),
-            "cache_control": {"type": "ephemeral"},
-        }],
-        "messages": [{
-            "role": "user",
-            "content": build_user_message(raw_text, cleaned_text),
-        }],
-    }
+    client = PageClient(_get_client())
+    if meter is not None:
+        client = client.through(meter)
+    request = _build_request(raw_text, cleaned_text, model_id)
     try:
         response = client.messages.create(**request)
     except Exception as exc:
@@ -176,9 +224,8 @@ def grade_page(*, raw_text: str, cleaned_text: str, model_id: str) -> GradeResul
                 judge_skipped=reason, request_id=request_id,
             )
         raise
-    raw = response.content[0].text if response.content else ""
-    usage = _extract_usage(response.usage)
-    parsed = parse_judge_response(raw)
+    usage = _extract_usage(getattr(response, "usage", None))
+    parsed = parse_judge_response(_reply_text(response.content))
     if parsed is None or not isinstance(parsed.get("checks"), dict):
         return GradeResult(checks=None, usage=usage, judge_skipped="parse_failure")
     return GradeResult(checks=parsed["checks"], usage=usage, judge_skipped=None)

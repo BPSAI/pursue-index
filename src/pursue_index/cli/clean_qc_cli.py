@@ -117,6 +117,10 @@ def _grade_cards(card_ids: list[str], model: str, budget_usd: float) -> None:
         console.print(f"[red]BUDGET EXCEEDED[/red]: {exc}")
         _print_summary(reports, total_cost + exc.partial_cost_usd)
         raise typer.Exit(code=2) from exc
+    except qc_runner.QcPageError as exc:  # its failed requests are in the spend too
+        console.print(f"[red]FAILED[/red]: {console_text(str(exc))}")
+        _print_summary(reports, total_cost + exc.partial_cost_usd)
+        raise typer.Exit(code=1) from exc
     _print_summary(reports, total_cost)
     console.print(
         f"[green]done.[/green] graded "

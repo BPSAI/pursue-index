@@ -30,6 +30,11 @@ file (so partial runs can resume after a failure / rate limit).
 
 Cost target: ~$0.01/card on Sonnet 4.6 with cache_control on the
 system prompt; ~$1.58 for the full corpus (158 cards).
+
+``--budget-usd`` is required: every request sent counts against it, at its
+usage or, when it failed after it was sent, at its worst case. A card is not
+started unless its worst case, every retry included, still fits, and the run
+then exits 2.
 """
 
 from __future__ import annotations
@@ -44,12 +49,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import argparse
 import json
-import time
+import math
 from collections import defaultdict
 from datetime import UTC, datetime
 from typing import Any
 
+from pursue_index.anthropic_client import PageClient
+from pursue_index.anthropic_retry import UNCERTAIN_RETRIES
+from pursue_index.api_billing import AttemptMeter, answer_cost_usd
 from pursue_index.config.credentials import anthropic_api_key
+from pursue_index.model_rates import HAIKU_4_5, SONNET_4_6, ModelRates
 from pursue_index.paths import repo_root
 
 _REPO_ROOT = repo_root()
@@ -65,6 +74,7 @@ DEFAULT_MODEL = "claude-sonnet-4-6"
 # evidence shows up on the first 1-3 pages (cover sheet, body header).
 _MAX_OCR_PAGES_SENT = 3
 _MAX_OCR_CHARS = 6000
+_MAX_TOKENS = 1024
 
 
 SYSTEM_PROMPT = """You are a careful editorial researcher curating dates for a public UAP-document archive.
@@ -168,21 +178,80 @@ _TOOL = {
 }
 
 
-def _call_model(client: Any, model_id: str, user_msg: str) -> dict[str, Any]:
-    """Single message round-trip. Returns the parsed tool_use input."""
-    response = client.messages.create(
-        model=model_id,
-        max_tokens=1024,
-        system=[
+def _request(model_id: str, user_msg: str) -> dict[str, Any]:
+    return {
+        "model": model_id,
+        "max_tokens": _MAX_TOKENS,
+        "system": [
             {
                 "type": "text",
                 "text": SYSTEM_PROMPT,
                 "cache_control": {"type": "ephemeral"},
             }
         ],
-        tools=[_TOOL],
-        tool_choice={"type": "tool", "name": "submit_proposal"},
-        messages=[{"role": "user", "content": [{"type": "text", "text": user_msg}]}],
+        "tools": [_TOOL],
+        "tool_choice": {"type": "tool", "name": "submit_proposal"},
+        "messages": [{"role": "user", "content": [{"type": "text", "text": user_msg}]}],
+    }
+
+
+def _rates(model_id: str) -> ModelRates:
+    """The model's prices; one without its own is priced as Sonnet, the default."""
+    return HAIKU_4_5 if "haiku" in model_id else SONNET_4_6
+
+
+def _usage_usd(usage: Any, model_id: str) -> float:
+    rates = _rates(model_id)
+
+    def tokens(name: str) -> int:
+        return int(getattr(usage, name, 0) or 0)
+
+    return (
+        tokens("input_tokens") * rates.input
+        + tokens("output_tokens") * rates.output
+        + tokens("cache_read_input_tokens") * rates.cache_read
+        + tokens("cache_creation_input_tokens") * rates.cache_write_5m
+    ) / 1_000_000
+
+
+def max_call_usd(user_msg: str, model_id: str = DEFAULT_MODEL) -> float:
+    """The most one request can cost: a token is at least one byte, so the
+    request's size bounds its input, all priced as a cache write, and
+    ``max_tokens`` bounds the output."""
+    sent = len(json.dumps(_request(model_id, user_msg), ensure_ascii=False).encode("utf-8"))
+    rates = _rates(model_id)
+    return (sent * rates.cache_write_5m + _MAX_TOKENS * rates.output) / 1_000_000
+
+
+class _Spend:
+    """The run's spend against its cap. A card reserves every attempt the retry
+    policy may send; each request that failed after it was sent counts at the
+    worst case, and an answer at its usage (the worst case if it has none)."""
+
+    def __init__(self, cap_usd: float) -> None:
+        self.cap_usd = cap_usd
+        self.spent_usd = 0.0
+
+    def fits(self, worst_usd: float) -> bool:
+        return self.spent_usd + worst_usd * (1 + UNCERTAIN_RETRIES) <= self.cap_usd
+
+    def describe(self) -> str:
+        return f"${self.spent_usd:.4f} spent of the ${self.cap_usd:.2f} cap"
+
+
+def _call_model(
+    client: Any, model_id: str, user_msg: str, meter: AttemptMeter, spend: _Spend
+) -> dict[str, Any]:
+    """Single message round-trip under the shared retry policy. Returns the
+    parsed tool_use input; adds what the requests cost to ``spend``."""
+    try:
+        response = PageClient(client).through(meter).messages.create(
+            **_request(model_id, user_msg)
+        )
+    finally:
+        spend.spent_usd += meter.failed_usd
+    spend.spent_usd += answer_cost_usd(
+        _usage_usd(getattr(response, "usage", None), model_id), meter.worst_usd
     )
 
     tool_use = None
@@ -196,8 +265,8 @@ def _call_model(client: Any, model_id: str, user_msg: str) -> dict[str, Any]:
     return {
         "input": tool_use.input,
         "usage": {
-            "input_tokens": response.usage.input_tokens,
-            "output_tokens": response.usage.output_tokens,
+            "input_tokens": getattr(response.usage, "input_tokens", 0),
+            "output_tokens": getattr(response.usage, "output_tokens", 0),
             "cache_creation_input_tokens": getattr(response.usage, "cache_creation_input_tokens", 0),
             "cache_read_input_tokens": getattr(response.usage, "cache_read_input_tokens", 0),
         },
@@ -230,7 +299,15 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--limit", type=int, default=None, help="Cap on cards processed this run (for testing).")
     parser.add_argument("--card-id", default=None, help="Only process a single card_id (for testing).")
     parser.add_argument("--force", action="store_true", help="Re-process cards even if already in output.")
-    return parser.parse_args(argv)
+    parser.add_argument(
+        "--budget-usd", type=float, required=True,
+        help="The most this run may spend, in USD, above zero. Every request sent counts; "
+        "a card is not started unless its worst case fits.",
+    )
+    args = parser.parse_args(argv)
+    if not math.isfinite(args.budget_usd) or args.budget_usd <= 0:
+        parser.error(f"--budget-usd needs a cost cap in USD above zero; got {args.budget_usd}")
+    return args
 
 
 def _load_pages_by_card(pages_path: Path) -> dict[str, list[dict[str, Any]]]:
@@ -266,9 +343,15 @@ def _draft_cards(
     cards: list[dict[str, Any]],
     pages_by_card: dict[str, list[dict[str, Any]]],
     done: set[str],
+    spend: _Spend,
 ) -> dict[str, int]:
-    """Draft every not-yet-done card, appending proposals to ``args.output``."""
-    stats = dict(processed=0, skipped=0, failed=0, tokens_in=0, tokens_cached=0, tokens_out=0)
+    """Draft every not-yet-done card, appending proposals to ``args.output``.
+
+    Stops before a card whose worst case no longer fits under the cap, and
+    counts that in ``stats["stopped"]``.
+    """
+    stats = dict(processed=0, skipped=0, failed=0, stopped=0,
+                 tokens_in=0, tokens_cached=0, tokens_out=0)
     for i, card in enumerate(cards, 1):
         if args.limit and stats["processed"] >= args.limit:
             break
@@ -278,12 +361,17 @@ def _draft_cards(
             continue
 
         user_msg = _build_user_message(card, _ocr_for_card(pages_by_card, cid))
+        worst = max_call_usd(user_msg, args.model)
+        if not spend.fits(worst):
+            print(f"BUDGET EXCEEDED: {spend.describe()}; {cid} and the cards after it "
+                  "were not sent. Re-run with what is left of the allowance to resume.")
+            stats["stopped"] = 1
+            break
         try:
-            result = _call_model(client, args.model, user_msg)
+            result = _call_model(client, args.model, user_msg, AttemptMeter(worst), spend)
         except Exception as exc:
             print(f"[{i}/{len(cards)}] {cid}: FAIL {exc!r}")
             stats["failed"] += 1
-            time.sleep(2)
             continue
 
         proposal = _proposal_record(cid, result, args.model)
@@ -311,7 +399,8 @@ def main(argv: list[str] | None = None) -> int:
         print("anthropic package not installed; refusing to run", file=sys.stderr)
         return 2
 
-    client = anthropic.Anthropic(api_key=anthropic_api_key())
+    # No SDK retries: ``anthropic_retry`` retries, and each attempt is counted.
+    client = anthropic.Anthropic(api_key=anthropic_api_key(), max_retries=0)
 
     manifest = json.loads(args.manifest.read_text())
     cards = manifest["cards"]
@@ -328,13 +417,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"resuming: {len(done)} cards already processed in {args.output}")
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    st = _draft_cards(client, args, cards, pages_by_card, done)
+    spend = _Spend(args.budget_usd)
+    st = _draft_cards(client, args, cards, pages_by_card, done, spend)
 
     print()
     print(f"processed={st['processed']} skipped={st['skipped']} failed={st['failed']}")
     print(
         f"tokens: in={st['tokens_in']:,} cache_read={st['tokens_cached']:,} out={st['tokens_out']:,}"
     )
+    print(spend.describe())
+    if st["stopped"]:
+        return 2
     return 0 if st["failed"] == 0 else 1
 
 

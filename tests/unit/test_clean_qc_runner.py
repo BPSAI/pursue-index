@@ -47,7 +47,7 @@ def _write_jsonl(path: Path, rows: list[dict]) -> None:
 def _make_fake_judge(verdict_seq: list[str], *, model_id: str = "claude-sonnet-4-6"):
     """Build a fake grade_page returning all-pass or all-soft-fail results."""
     calls = []
-    def fake_grade_page(*, raw_text: str, cleaned_text: str, model_id: str):
+    def fake_grade_page(*, raw_text: str, cleaned_text: str, model_id: str, meter: object = None):
         verdict = verdict_seq[len(calls) % len(verdict_seq)]
         calls.append({"raw": raw_text[:30], "cleaned": cleaned_text[:30]})
         check_body = (
@@ -84,8 +84,8 @@ def test_run_card_grades_each_cleaned_page(tmp_path: Path) -> None:
         _make_raw_row(2, "second page raw"),
     ])
     _write_jsonl(cleaned_path, [
-        _make_cleaned_row(1, "first page cleaned", raw_sha=f"raw_1"),
-        _make_cleaned_row(2, "second page cleaned", raw_sha=f"raw_2"),
+        _make_cleaned_row(1, "first page cleaned", raw_sha="raw_1"),
+        _make_cleaned_row(2, "second page cleaned", raw_sha="raw_2"),
     ])
     fake_grade, calls = _make_fake_judge(["pass"])
 
@@ -154,7 +154,7 @@ def test_run_card_respects_budget_cap(tmp_path: Path) -> None:
     crows = [_make_cleaned_row(i, f"cleaned page {i}", raw_sha=f"raw_{i}") for i in range(1, 11)]
     _write_jsonl(cleaned_path, crows)
     # Inflate the fake usage so 1 call ≈ $5
-    def expensive_grade(*, raw_text: str, cleaned_text: str, model_id: str):
+    def expensive_grade(*, raw_text: str, cleaned_text: str, model_id: str, meter: object = None):
         return judge.GradeResult(
             checks={
                 "hallucinated_facts":     {"verdict": "pass", "evidence": "", "severity": "none"},
@@ -189,7 +189,7 @@ def test_run_card_handles_judge_skip(tmp_path: Path) -> None:
     qc_path = tmp_path / "abcd" / "pages_cleaned_qc.jsonl"
     _write_jsonl(raw_path, [_make_raw_row(1, "first page raw")])
     _write_jsonl(cleaned_path, [_make_cleaned_row(1, "cleaned", raw_sha="raw_1")])
-    def fake_skip(*, raw_text: str, cleaned_text: str, model_id: str):
+    def fake_skip(*, raw_text: str, cleaned_text: str, model_id: str, meter: object = None):
         return judge.GradeResult(
             checks=None,
             usage={"input_tokens": 0, "output_tokens": 0,

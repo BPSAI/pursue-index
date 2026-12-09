@@ -66,7 +66,7 @@ def test_later_pages_are_on_disk_before_the_first_one_is_killed(
     at_the_kill: list[int] = []
     killed = threading.Event()
 
-    def clean(raw_text: str, model_id: str) -> tuple[str, Usage]:
+    def clean(raw_text: str, model_id: str, meter: object = None) -> tuple[str, Usage]:
         page = int(raw_text.split()[1])
         calls.append(page)
         if page == 1 and not killed.is_set():
@@ -95,7 +95,7 @@ def test_an_interrupt_still_saves_each_page_in_flight_as_it_finishes(
     calls: list[int] = []
     seen_by_page_1: list[int] = []
 
-    def clean(raw_text: str, model_id: str) -> tuple[str, Usage]:
+    def clean(raw_text: str, model_id: str, meter: object = None) -> tuple[str, Usage]:
         page = int(raw_text.split()[1])
         calls.append(page)
         if page < 3:
@@ -127,7 +127,7 @@ def test_one_row_that_cannot_be_written_does_not_lose_the_others(
     together = threading.Barrier(4)
     real_write = runner.clean_sidecar.write_row
 
-    def clean(raw_text: str, model_id: str) -> tuple[str, Usage]:
+    def clean(raw_text: str, model_id: str, meter: object = None) -> tuple[str, Usage]:
         together.wait(5)
         return raw_text.upper(), _USAGE
 
@@ -138,8 +138,9 @@ def test_one_row_that_cannot_be_written_does_not_lose_the_others(
 
     monkeypatch.setattr(runner, "clean_page", clean)
     monkeypatch.setattr(runner.clean_sidecar, "write_row", write)
-    with pytest.raises(OSError, match="page 2 not written"):
+    with pytest.raises(runner.CleanPageError, match="page 2 not written") as caught:
         _run(card, pages=4, limit=4)
+    assert isinstance(caught.value.__cause__, OSError)
     assert sorted(_pages_on_disk(card)) == [1, 4]
 
 

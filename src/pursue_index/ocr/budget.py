@@ -17,7 +17,7 @@ import threading
 from collections.abc import Callable
 from typing import Any
 
-from pursue_index.anthropic_retry import was_unread
+from pursue_index.api_billing import was_unread
 from pursue_index.config import settings
 from pursue_index.model_rates import HAIKU_4_5, SONNET_4_6, ModelRates
 from pursue_index.release.rates import RATES_TABLE
@@ -102,8 +102,9 @@ class OcrBudget:
         """Return ``send()``, one API request, once there is room for it.
 
         A request that fails is counted at its worst case, because it may have
-        been billed. One that was turned away unread (throttled, or its key or
-        model rejected) costs nothing.
+        been billed; a content-filter block is one of those. One that was turned
+        away unread (``api_billing.was_unread``: throttled, its key or model
+        rejected, too large, or invalid) costs nothing.
         """
         self._reserve()
         cost = MAX_CALL_USD

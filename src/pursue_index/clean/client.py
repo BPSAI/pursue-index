@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from pursue_index import anthropic_client, get_logger, model_rates
+from pursue_index.api_billing import AttemptMeter, is_content_filter
 from pursue_index.clean.prompt import system_prompt
 
 log = get_logger(__name__)
@@ -48,20 +49,6 @@ class ContentFilteredError(Exception):
         super().__init__(message)
         self.request_id = request_id
 
-
-# Substring fingerprints we use to recognise a content-filter 400 from
-# Anthropic. The API surfaces both the human-readable "content filtering"
-# phrase and (occasionally) the snake_case "content_filter" token in the
-# error body — match either, lowercased, so a wording tweak on Anthropic's
-# side doesn't reopen the pilot-crashing edge case.
-_CONTENT_FILTER_MARKERS = ("content filtering", "content_filter")
-
-# Structured-field fingerprints: also match against the
-# ``body.error.type`` field as a belt-and-suspenders signal in case a
-# future SDK release moves the human-readable phrase out of the rendered
-# exception message while keeping the structured type stable. Both
-# spellings have appeared in different Anthropic-side SDK versions.
-_CONTENT_FILTER_TYPES = frozenset({"content_filter", "content_filtered"})
 
 # Public-facing message used on the ContentFilteredError chain. The
 # raw ``str(exc)`` of the SDK's BadRequestError embeds request_id, the
@@ -168,44 +155,22 @@ def _extract_usage(usage: Any) -> Usage:
 
 
 def _is_content_filter_error(exc: Exception) -> bool:
-    """True when a BadRequestError body matches the content-filter signature.
-
-    Detection runs on three signals (belt-and-suspenders):
-      1. ``str(exc)`` — covers the SDK's default repr.
-      2. ``body.error.message`` — the structured human-readable phrase.
-      3. ``body.error.type`` — the structured type field.
-
-    Anthropic could move the phrase out of the rendered exception
-    message (localisation, wording tweak) while keeping the structured
-    ``error.type`` stable. Matching on all three signals keeps the
-    pilot crash-fix robust against that failure mode.
-    """
-    haystack = str(exc).lower()
-    body = getattr(exc, "body", None)
-    if isinstance(body, dict):
-        err = body.get("error")
-        if isinstance(err, dict):
-            msg = err.get("message")
-            if isinstance(msg, str):
-                haystack = haystack + " " + msg.lower()
-            err_type = err.get("type")
-            if isinstance(err_type, str) and err_type.lower() in _CONTENT_FILTER_TYPES:
-                return True
-    return any(marker in haystack for marker in _CONTENT_FILTER_MARKERS)
+    """True when the error is a content-filter block (``api_billing.is_content_filter``:
+    the body's ``error.type``, its message, or ``str(exc)``)."""
+    return is_content_filter(exc)
 
 
 def _invoke_messages_create(client: Any, request: dict[str, Any], model_id: str, input_chars: int) -> Any:
-    """Call ``messages.create`` and convert content-filter 400s to a typed error.
+    """Call ``messages.create`` and convert content-filter blocks to a typed error.
 
-    Other ``BadRequestError`` instances (invalid model id, malformed
-    request, etc.) propagate unchanged — those are operator bugs, not a
-    skip-and-continue case.
+    Other API errors (invalid model id, malformed request, etc.) propagate
+    unchanged — those are operator bugs, not a skip-and-continue case.
     """
     import anthropic  # type: ignore[import-not-found]
 
     try:
         return client.messages.create(**request)
-    except anthropic.BadRequestError as exc:
+    except anthropic.APIStatusError as exc:
         if _is_content_filter_error(exc):
             request_id = getattr(exc, "request_id", None)
             log.warning(
@@ -227,12 +192,15 @@ def _invoke_messages_create(client: Any, request: dict[str, Any], model_id: str,
         raise
 
 
-def clean_page(raw_text: str, model_id: str) -> tuple[str, Usage]:
+def clean_page(
+    raw_text: str, model_id: str, meter: AttemptMeter | None = None
+) -> tuple[str, Usage]:
     """Send one page through the cleanup prompt; return (cleaned_text, usage).
 
     The raw text is sent verbatim — the system prompt tells the model what
     to fix. Output is the model's reply text, stripped of leading/trailing
-    whitespace.
+    whitespace. ``usage`` is the answer's; every request that failed before
+    it, the retries included, is counted by ``meter``.
 
     Raises ``ContentFilteredError`` when Anthropic's content-moderation
     declines to return output for the page (400 BadRequestError with the
@@ -240,6 +208,8 @@ def clean_page(raw_text: str, model_id: str) -> tuple[str, Usage]:
     ``cleanup_skipped`` reason and continues to the next page.
     """
     client = _get_client()
+    if meter is not None:
+        client = client.through(meter)
     request = _build_request(raw_text, model_id)
     log.info("clean.llm.call", model=model_id, input_chars=len(raw_text))
     response = _invoke_messages_create(client, request, model_id, len(raw_text))

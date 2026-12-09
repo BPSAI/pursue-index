@@ -98,6 +98,7 @@ def test_live_smoke_produces_single_sidecar(tmp_path: Path, monkeypatch) -> None
 
     monkeypatch.setattr(client_mod, "transcribe_file", fake_transcribe_file)
     monkeypatch.setattr(probe_mod, "is_stereo", lambda path, **kw: False)
+    monkeypatch.setattr(probe_mod, "audio_duration_s", lambda path, **kw: 60.0)
 
     audio_dir = tmp_path / "audio"
     audio_dir.mkdir()
@@ -115,9 +116,10 @@ def test_live_smoke_produces_single_sidecar(tmp_path: Path, monkeypatch) -> None
             "--audio-dir", str(audio_dir),
             "--out", str(out),
             "--live-smoke", "aud1",
+            "--budget-usd", "1",
         ],
     )
-    assert result.exit_code == 0
+    assert result.exit_code == 0, result.stdout
     # Exactly one card transcribed (the smoke target), not the whole worklist.
     assert calls == ["aud1.mp4"]
     assert (out / "aud1" / "meta.json").exists()
@@ -135,9 +137,11 @@ def test_live_smoke_unknown_card_errors(tmp_path: Path) -> None:
             "--audio-dir", str(tmp_path / "audio"),
             "--out", str(tmp_path / "ocr"),
             "--live-smoke", "ghost",
+            "--budget-usd", "1",
         ],
     )
     assert result.exit_code != 0
+    assert "not an eligible AUD row" in result.stdout
 
 
 def test_live_smoke_vid_card_is_not_eligible(tmp_path: Path) -> None:
@@ -152,9 +156,11 @@ def test_live_smoke_vid_card_is_not_eligible(tmp_path: Path) -> None:
             "--audio-dir", str(tmp_path / "audio"),
             "--out", str(tmp_path / "ocr"),
             "--live-smoke", "vid1",
+            "--budget-usd", "1",
         ],
     )
     assert result.exit_code != 0
+    assert "not an eligible AUD row" in result.stdout
 
 
 def test_live_smoke_resume_job_id_skips_upload_and_submit_and_writes_sidecars(

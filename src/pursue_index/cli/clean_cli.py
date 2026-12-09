@@ -18,6 +18,7 @@ from pursue_index.clean import TRANCHE_SPEND_CEILING_USD
 from pursue_index.clean.runner import (
     BudgetExceededError,
     CardReport,
+    CleanPageError,
     run_card,
 )
 from pursue_index.cli.clean_qc_cli import clean_qc_app
@@ -183,7 +184,7 @@ def _run_one_card(
 
 
 def _fold_partial_spend(
-    exc: BudgetExceededError,
+    exc: BudgetExceededError | CleanPageError,
     reports: list[CardReport],
     running_cost: float,
 ) -> float:
@@ -226,6 +227,11 @@ def _run_clean_pass(
         console.print(f"[red]BUDGET EXCEEDED[/red]: {exc}")
         _print_summary(reports, running_cost)
         raise typer.Exit(code=2) from exc
+    except CleanPageError as exc:  # its failed requests are in the spend too
+        running_cost = _fold_partial_spend(exc, reports, running_cost)
+        console.print(f"[red]FAILED[/red]: {console_text(str(exc))}")
+        _print_summary(reports, running_cost)
+        raise typer.Exit(code=1) from exc
     _print_summary(reports, running_cost)
     console.print(
         f"[green]done[/green]: {len(reports)} cards, ${running_cost:.4f} spent."
