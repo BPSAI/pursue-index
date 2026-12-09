@@ -14,6 +14,7 @@ from pathlib import Path
 import click
 import pytest
 from click.testing import Result
+from PIL import Image
 from typer.main import get_command
 from typer.testing import CliRunner
 
@@ -22,7 +23,11 @@ from pursue_index.clean.runner import CardReport
 from pursue_index.cli import clean_cli
 from pursue_index.cli.commands import app
 from pursue_index.config import settings
+from pursue_index.ocr import pipeline as ocr_pipeline
+from pursue_index.ocr import pooled as ocr_pooled
+from pursue_index.scrape.types import CardMetadata, Manifest
 from tests.support.ingest_corpus import staged_corpus
+from tests.support.ocr_sdk import install_sdk
 from tests.unit import (
     test_clean_qc_cli,
     test_embed_cli,
@@ -103,15 +108,43 @@ def _embed_rate(tmp_path: Path, monkeypatch) -> Paid:
     return _embed(tmp_path, monkeypatch, "--usd-per-million-tokens")
 
 
-def _ingest(tmp_path: Path, monkeypatch) -> Paid:
+def _ingest_run(tmp_path: Path, monkeypatch, option: str, ocr_budget_usd: float | None) -> Paid:
+    """``staged_corpus`` sets the data root itself."""
     corpus = staged_corpus(tmp_path, monkeypatch)
     corpus.broken.clear()
 
     def run(cap: str) -> tuple[Result, list]:
-        result = corpus.run("--cost-cap-usd", cap)
+        result = corpus.run(option, cap, ocr_budget_usd=ocr_budget_usd)
         return result, [*corpus.ocr_calls, *corpus.embedder.texts]
 
     return run
+
+
+def _ingest(tmp_path: Path, monkeypatch) -> Paid:
+    return _ingest_run(tmp_path, monkeypatch, "--cost-cap-usd", 5.0)
+
+
+def _ingest_ocr(tmp_path: Path, monkeypatch) -> Paid:
+    return _ingest_run(tmp_path, monkeypatch, "--ocr-budget-usd", None)
+
+
+def _ocr(tmp_path: Path, monkeypatch) -> Paid:
+    """One card, OCR'd by the paid ``llm`` engine down to a fake SDK client."""
+    monkeypatch.setattr(settings, "data_root", tmp_path)
+    sdk = install_sdk(monkeypatch)
+    monkeypatch.setattr(ocr_pipeline, "asset_path_for", lambda c: tmp_path / f"{c.card_id}.pdf")
+    monkeypatch.setattr(ocr_pooled, "page_count", lambda _path: 1)
+    monkeypatch.setattr(ocr_pooled, "render_page", lambda *_a: Image.new("RGB", (1, 1)))
+    (tmp_path / "a.pdf").write_bytes(b"%PDF")
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(Manifest(
+        source_url="https://example.com/x.csv", fetched_at="2026-05-22T00:00:00Z",
+        csv_sha256="0" * 64,
+        cards=[CardMetadata(card_id="a", title="t", asset_type="PDF", agency="FBI",
+                            asset_url="https://www.war.gov/medialink/ufo/a.pdf")],
+    ).model_dump_json(by_alias=True))
+    args = ["ocr", "run", "--manifest", str(manifest), "--engine", "llm", "--budget-usd"]
+    return lambda cap: (CliRunner().invoke(app, [*args, cap]), sdk.pages)
 
 
 PAID = {
@@ -121,14 +154,22 @@ PAID = {
     "embed run --cost-cap-usd": _embed,
     "embed run --usd-per-million-tokens": _embed_rate,
     "ingest run --cost-cap-usd": _ingest,
+    "ingest run --ocr-budget-usd": _ingest_ocr,
+    "ocr run --budget-usd": _ocr,
 }
+
+# Set the data root themselves: a second patch of one ``settings`` attribute
+# cannot be undone from pytest 9.2 (``tests/support/ocr_sdk.py``).
+_SETS_DATA_ROOT = {_ingest, _ingest_ocr, _ocr}
 
 
 @pytest.fixture(params=PAID)
 def paid(request, tmp_path: Path, monkeypatch) -> tuple[str, Paid]:
     """One paid command's option name, and how to run it with a given cap."""
-    monkeypatch.setattr(settings, "data_root", tmp_path)
-    return request.param.split()[-1], PAID[request.param](tmp_path, monkeypatch)
+    build = PAID[request.param]
+    if build not in _SETS_DATA_ROOT:
+        monkeypatch.setattr(settings, "data_root", tmp_path)
+    return request.param.split()[-1], build(tmp_path, monkeypatch)
 
 
 @pytest.mark.parametrize("cap", ["inf", "-inf", "nan", "0", "-1"])
