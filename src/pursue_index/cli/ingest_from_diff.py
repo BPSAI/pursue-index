@@ -115,6 +115,28 @@ def _enforce_ocr_preflight(engine: str | None, concurrency: int | None) -> None:
         raise typer.Exit(1)
 
 
+def require_ocr_ready(
+    diff: dict[str, Any],
+    tranche: str,
+    *,
+    aliases_path: Path,
+    registry_path: Path,
+    ocr_dir: Path,
+    engine: str | None,
+    concurrency: int | None,
+    ocr_budget_usd: float | None,
+) -> None:
+    """If ``diff`` has cards to OCR, exit unless they can be: 1 if the operated
+    methodology is not satisfied, 2 without a usable cost cap. Runs before the
+    manifest is promoted, so a refused command changes nothing."""
+    if scope_worklist(
+        diff, diff.get("tranche_sha256") or tranche,
+        aliases_path=aliases_path, registry_path=registry_path, ocr_dir=ocr_dir,
+    ):
+        _enforce_ocr_preflight(engine, concurrency)
+        ocr_budget_or_exit(engine, ocr_budget_usd, "--ocr-budget-usd")
+
+
 def _print_worklists(
     scoped: list[ScopedCard], av_card_ids: list[str], embed_only: list[str]
 ) -> None:
@@ -172,7 +194,7 @@ def _write_and_run(
 ) -> None:
     """The ways ``execute_from_diff`` can end: dry-run (write only), no OCR work
     (write, then embed any card an earlier run left without current vectors), or
-    a real spend (write, preflight, then run the scoped stages)."""
+    a real spend (write, then run the scoped stages)."""
     if dry_run:
         _write_worklists(scoped, av_card_ids, worklist, tranche_sha)
         typer.echo("")
@@ -190,8 +212,6 @@ def _write_and_run(
         else:
             typer.echo("0 PDF/IMG cards — PDF stages skipped")
         return
-    _enforce_ocr_preflight(engine, concurrency)
-    ocr_budget_or_exit(engine, ocr_budget_usd, "--ocr-budget-usd")
     _write_worklists(scoped, av_card_ids, worklist, tranche_sha)
     typer.echo("")
     typer.echo("wrote work-list(s); running scoped download -> ocr -> embed")
@@ -229,9 +249,9 @@ def execute_from_diff(
     prior tranche must never survive into this one. ``--dry-run`` still MATERIALIZES the work-list
     files (credential-free, no spend, no promotion) so a separately-invoked
     OCR step gets the right card set — the ``/ship-tranche`` flow relies on
-    this. The non-dry spend path first enforces the ``preflight_ocr``
-    verify-before-spend gate. ``cost_cap_usd`` overrides the embed cost cap;
-    ``ocr_budget_usd`` is the OCR cost cap, required to run a paid engine.
+    this. The caller runs ``require_ocr_ready`` before a run that is not dry.
+    ``cost_cap_usd`` overrides the embed cost cap; ``ocr_budget_usd`` is the OCR
+    cost cap, required to run a paid engine.
 
     The PDF/IMG work-list is computed by
     ``pursue_index.ingest_scope.scope_worklist`` -- Class B, approved and

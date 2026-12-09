@@ -19,7 +19,8 @@ if TYPE_CHECKING:
 
 
 def ocr_budget_or_exit(
-    engine: str | None, budget_usd: float | None, option: str = "--budget-usd"
+    engine: str | None, budget_usd: float | None, option: str = "--budget-usd",
+    retry_refused: bool = False,
 ) -> OcrBudget | None:
     """The budget for an OCR run, or ``None`` if its engine is free. Exits 2,
     naming ``option``, if a paid engine has no cap that can be enforced."""
@@ -27,7 +28,7 @@ def ocr_budget_or_exit(
     from pursue_index.ocr.pipeline import resolve_engine
 
     try:
-        return budget_for(resolve_engine(engine), budget_usd)
+        return budget_for(resolve_engine(engine), budget_usd, retry_refused)
     except BudgetOptionError as exc:
         typer.echo(f"{option}: {exc}", err=True)
         raise typer.Exit(code=2) from exc
@@ -60,7 +61,9 @@ def _report_spend(budget: OcrBudget, finished: int, failure: OcrBatchError | Non
     outcome = "stopped" if budget.reached else "done"
     typer.echo(f"{outcome}: {finished} cards, ${budget.spent_usd:.4f} spent.")
     if budget.reached:
-        message = f"{budget.describe_stop()}. Finished pages are cached; re-run to resume."
+        # With the option, a re-run would pay for the same refused pages again.
+        how = "re-run without --retry-refused" if budget.retry_refused else "re-run"
+        message = f"{budget.describe_stop()}. Finished pages are cached; {how} to resume."
         typer.echo(f"BUDGET EXCEEDED: {message}", err=True)
         raise typer.Exit(code=2) from (failure or BudgetReachedError(message))
 

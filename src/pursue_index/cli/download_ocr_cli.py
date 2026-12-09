@@ -148,6 +148,13 @@ _OPT_BUDGET = typer.Option(
     "up to one request's cost may be incurred past the cap. Once it is reached nothing more "
     "is sent, unfinished cards keep their previous pages, and the command exits 2.",
 )
+_OPT_RETRY_REFUSED = typer.Option(
+    False,
+    "--retry-refused",
+    help="Send pages again that the content filter blocked in an earlier run, under the cap. "
+    "Without it they are not sent: 'llm-dots' reads them with dots.mocr, and the other paid "
+    "engines fail the card. Cards already done also need --force.",
+)
 
 
 @ocr_app.command("run")
@@ -159,6 +166,7 @@ def ocr_run(
     page_concurrency: int = _OPT_PAGE_CONCURRENCY,
     worklist: Path = _OPT_WORKLIST,
     budget_usd: float = _OPT_BUDGET,
+    retry_refused: bool = _OPT_RETRY_REFUSED,
 ) -> None:
     """OCR every PDF that hasn't been processed yet.
 
@@ -169,7 +177,7 @@ def ocr_run(
     """
     settings.ensure_dirs()
     m = _scoped_manifest(manifest, worklist)
-    budget = ocr_budget_or_exit(engine, budget_usd)
+    budget = ocr_budget_or_exit(engine, budget_usd, retry_refused=retry_refused)
     run_ocr(
         m, budget, engine=engine, force=force, concurrency=concurrency,
         page_concurrency=page_concurrency,

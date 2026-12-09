@@ -9,7 +9,6 @@ from __future__ import annotations
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Any
 
 import anthropic
@@ -25,12 +24,7 @@ from pursue_index.ocr.budget import (
     OcrBudget,
     budget_for,
 )
-from tests.support.ocr_sdk import PAGE_USD, Sdk, answer, install_sdk, usage
-
-
-def status_error(status: int, message: str = "scripted") -> anthropic.APIStatusError:
-    response = SimpleNamespace(status_code=status, headers={}, request=None)
-    return anthropic.APIStatusError(message, response=response, body=None)  # type: ignore[arg-type]
+from tests.support.ocr_sdk import PAGE_USD, Sdk, answer, install_sdk, status_error, usage
 
 
 def timeout() -> anthropic.APITimeoutError:

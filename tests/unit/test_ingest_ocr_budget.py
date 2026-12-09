@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import typer
 
 from pursue_index.ocr import llm as ocr_llm
 from tests.support.ingest_corpus import A, B, Corpus, staged_corpus
@@ -34,6 +35,38 @@ def test_a_paid_run_without_a_cap_is_refused_before_the_download(
     assert result.exit_code == 2, result.output
     assert "--ocr-budget-usd" in result.output
     assert (downloads, sdk.sent, corpus.embedder.texts) == ([], 0, [])
+
+
+@pytest.mark.parametrize("cap", [None, 0, -1, float("nan"), float("inf")])
+def test_nothing_is_promoted_without_a_usable_cap(
+    cap: float | None, corpus: Corpus, sdk: Sdk, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    promoted: list[object] = []
+    monkeypatch.setattr("pursue_index.cli.ingest_promote.promote_and_report",
+                        lambda *paths: promoted.append(paths))
+    result = corpus.run(ocr_budget_usd=cap)
+    assert result.exit_code == 2, result.output
+    assert "--ocr-budget-usd" in result.output
+    assert promoted == []
+    assert not (corpus.root / "worklist.txt").exists()
+
+    assert corpus.run(ocr_budget_usd=5.0).exit_code == 0
+    assert len(promoted) == 1
+
+
+def test_the_approval_gate_still_comes_before_the_cap(
+    corpus: Corpus, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        "pursue_index.cli.ingest_promote.resolve_approved_snapshot", _not_approved
+    )
+    result = corpus.run(ocr_budget_usd=None)
+    assert result.exit_code == 1
+    assert "--ocr-budget-usd" not in result.output
+
+
+def _not_approved(*_args: object) -> Path:
+    raise typer.Exit(1)
 
 
 def test_the_card_finished_before_the_cap_is_embedded(corpus: Corpus, sdk: Sdk) -> None:

@@ -82,6 +82,7 @@ def run_scoped_stages(
         page_concurrency=None,  # PURSUE_PAGE_CONCURRENCY or the default
         worklist=worklist,
         budget_usd=ocr_budget_usd,
+        retry_refused=False,
     )
     run_embed_stage(manifest, worklist, cost_cap_usd)
     if failed:

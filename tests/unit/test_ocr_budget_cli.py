@@ -23,7 +23,7 @@ from pursue_index.ocr import pipeline as ocr_pipeline
 from pursue_index.ocr import pooled as ocr_pooled
 from pursue_index.ocr.budget import budget_for
 from pursue_index.scrape.types import CardMetadata, Manifest
-from tests.support.ocr_sdk import PAGE_USD, Sdk, install_sdk
+from tests.support.ocr_sdk import PAGE_USD, Sdk, install_sdk, status_error
 
 OLD_ROWS = '{"page": 1, "text": "old", "confidence": 91.0, "engine": "llm"}\n'
 CARDS = {"a": 3, "b": 4, "c": 2}  # pages per card
@@ -130,6 +130,19 @@ def test_a_cap_passed_by_the_last_page_is_still_reported(sdk: Sdk, tmp_path: Pat
     assert all(_meta(card_id)["status"] == "ok" for card_id in CARDS)
     assert result.exit_code == 2
     assert "BUDGET EXCEEDED" in result.output
+
+
+@pytest.mark.parametrize("status", [401, 403, 404])
+def test_a_rejected_key_is_free_and_reported_as_itself(
+    status: int, sdk: Sdk, tmp_path: Path
+) -> None:
+    """The cap is below one worst-case request, so counting any would reach it."""
+    sdk.script = [status_error(status, f"rejected with {status}")] * 9
+    result = _run(tmp_path, "llm-dots", "--budget-usd", "0.05")
+    assert result.exit_code == 1, result.output
+    assert f"rejected with {status}" in result.output
+    assert "$0.0000 spent" in result.output
+    assert "BUDGET EXCEEDED" not in result.output
 
 
 def test_spend_is_printed_the_way_clean_prints_it(

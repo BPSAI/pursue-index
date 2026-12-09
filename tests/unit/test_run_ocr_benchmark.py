@@ -215,7 +215,7 @@ def test_live_run_accepts_key_from_settings_not_environ(
     monkeypatch.setattr(rb.settings, "ocr_llm_model", "claude-haiku-4-5")
     monkeypatch.setattr(rb, "load_manifest", lambda p: (_ for _ in ()).throw(RuntimeError("past-gate")))
     with pytest.raises(RuntimeError, match="past-gate"):
-        rb.main([])
+        rb.main(["--hard-cap-usd", "1"])
 
 
 # ---------------------------------------------------------------------------
@@ -247,7 +247,7 @@ def test_main_refuses_an_unpriced_resolved_model(monkeypatch: pytest.MonkeyPatch
     monkeypatch.setattr(rb, "parse_golden", lambda: [])
     monkeypatch.setattr(rb.settings, "ocr_llm_model", "claude-unknown")
     with pytest.raises(SystemExit, match="no price"):
-        rb.main([])
+        rb.main(["--hard-cap-usd", "1"])
 
 
 def test_the_budget_refuses_a_call_that_could_pass_the_cap() -> None:
@@ -284,6 +284,17 @@ def test_a_hard_cap_must_be_finite_and_positive(monkeypatch: pytest.MonkeyPatch)
         with pytest.raises(SystemExit) as exc:
             rb.main(["--hard-cap-usd", bad])
         assert exc.value.code == 2, bad
+
+
+def test_a_live_run_without_a_hard_cap_is_refused(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(rb, "parse_golden", lambda: [])
+    monkeypatch.setattr(rb, "missing_engines", lambda: pytest.fail("ran past the cap check"))
+    with pytest.raises(SystemExit) as exc:
+        rb.main([])
+    assert exc.value.code == 2
+    assert "--hard-cap-usd" in capsys.readouterr().err
 
 
 def test_a_run_stopped_on_the_cap_says_so_and_keeps_finished_cards(
@@ -327,7 +338,7 @@ def test_main_refuses_at_startup_when_an_engine_is_missing(monkeypatch: pytest.M
     monkeypatch.setattr(rb, "missing_engines", lambda: ["surya: not installed"])
     monkeypatch.setattr(rb, "load_manifest", lambda p: pytest.fail("ran past the engine check"))
     with pytest.raises(SystemExit, match="surya: not installed"):
-        rb.main([])
+        rb.main(["--hard-cap-usd", "1"])
 
 
 def test_the_engine_listing_names_each_model_and_its_per_page_cost() -> None:

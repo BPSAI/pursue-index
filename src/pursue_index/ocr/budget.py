@@ -17,7 +17,7 @@ import threading
 from collections.abc import Callable
 from typing import Any
 
-from pursue_index.anthropic_retry import is_throttle
+from pursue_index.anthropic_retry import was_unread
 from pursue_index.config import settings
 from pursue_index.model_rates import HAIKU_4_5, SONNET_4_6, ModelRates
 from pursue_index.release.rates import RATES_TABLE
@@ -60,11 +60,17 @@ def _cost_usd(usage: Any, rates: ModelRates) -> float:
 
 
 class OcrBudget:
-    """Spend against a cap. Safe to share between page threads."""
+    """Spend against a cap. Safe to share between page threads.
 
-    def __init__(self, cap_usd: float, rates: ModelRates) -> None:
+    ``retry_refused`` lets the run pay again for pages the content filter blocked
+    in an earlier one.
+    """
+
+    def __init__(self, cap_usd: float, rates: ModelRates, retry_refused: bool = False) -> None:
         self.cap_usd = cap_usd
         self.spent_usd = 0.0
+        self.retry_refused = retry_refused
+        self._retried: set[str] = set()
         self._rates = rates
         self._in_flight = 0
         self._stopped = False
@@ -83,11 +89,21 @@ class OcrBudget:
             self._stopped = True
             self._changed.notify_all()
 
+    def may_retry(self, page_key: str) -> bool:
+        """Whether to send a page that was refused before: once per run, so
+        identical pages are not each paid for."""
+        with self._changed:
+            if not self.retry_refused or page_key in self._retried:
+                return False
+            self._retried.add(page_key)
+            return True
+
     def charge(self, send: Callable[[], Any]) -> Any:
         """Return ``send()``, one API request, once there is room for it.
 
         A request that fails is counted at its worst case, because it may have
-        been billed. A throttled one was turned away unread and costs nothing.
+        been billed. One that was turned away unread (throttled, or its key or
+        model rejected) costs nothing.
         """
         self._reserve()
         cost = MAX_CALL_USD
@@ -96,7 +112,7 @@ class OcrBudget:
             cost = _cost_usd(response.usage, self._rates)
             return response
         except Exception as exc:
-            if is_throttle(exc):
+            if was_unread(exc):
                 cost = 0.0
             raise
         finally:
@@ -122,7 +138,9 @@ class OcrBudget:
             self._changed.notify_all()
 
 
-def budget_for(engine: str, cap_usd: float | None) -> OcrBudget | None:
+def budget_for(
+    engine: str, cap_usd: float | None, retry_refused: bool = False
+) -> OcrBudget | None:
     """The budget ``engine`` runs under; ``None`` for an engine that is free.
 
     Raises ``BudgetOptionError`` if a paid engine has no usable cap, or its
@@ -141,4 +159,4 @@ def budget_for(engine: str, cap_usd: float | None) -> OcrBudget | None:
             f"no pinned price for OCR model {settings.ocr_llm_model!r}, "
             "so its spend cannot be capped"
         )
-    return OcrBudget(cap_usd, rates)
+    return OcrBudget(cap_usd, rates, retry_refused)

@@ -41,7 +41,8 @@ _page_locks = llm_cache.KeyedLocks()
 
 
 class ContentFilterError(Exception):
-    """Anthropic's output content filter blocked the page (HTTP 400).
+    """Anthropic's output content filter blocked the page (HTTP 400), now or in
+    an earlier run.
 
     Distinct from other API errors so callers (the llm→dots fallback runner)
     can route just this case to the local backstop instead of failing the card.
@@ -275,6 +276,10 @@ def ocr_image_with_usage(
     With a ``budget``, a page that is not cached waits until its request fits,
     and raises ``BudgetReachedError`` once the cap is reached.
 
+    Raises ``ContentFilterError`` if the content filter blocks the page. That is
+    cached for the page, prompt and model, and raised again without a request
+    unless ``budget`` allows a retry.
+
     Use this variant from runs that keep their own tally
     (``scripts/reocr_altered.py``).
     Use ``ocr_image`` if you only need the text + confidence.
@@ -287,7 +292,18 @@ def ocr_image_with_usage(
         hit = _cache_hit(sha)
         if hit is not None:
             return hit
-        text, confidence, usage = _call_provider(img, sha, budget)
+        model = settings.ocr_llm_model
+        if llm_cache.is_refused(_cache_dir(), sha, model) and not (budget and budget.may_retry(sha)):
+            log.info("ocr.llm.refused_before", model=model, sha=sha[:12])
+            raise ContentFilterError(
+                "the content filter blocked this page in an earlier request, so it was not "
+                "sent again (`pursue ocr run --retry-refused` sends it)"
+            )
+        try:
+            text, confidence, usage = _call_provider(img, sha, budget)
+        except ContentFilterError:
+            llm_cache.store_refusal(_cache_dir(), sha, model)
+            raise
         llm_cache.store(_cache_dir(), sha, text, confidence)
         return text, confidence, usage
 

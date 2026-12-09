@@ -10,7 +10,7 @@ regression check is reproducible.
 
 Run from project root::
 
-    .venv/bin/python scripts/run_ocr_benchmark.py
+    .venv/bin/python scripts/run_ocr_benchmark.py --hard-cap-usd <USD>
 """
 
 from __future__ import annotations
@@ -218,13 +218,15 @@ def main(argv: list[str] | None = None):
     )
     parser.add_argument(
         "--hard-cap-usd", type=float, default=None,
-        help="Stop before the next paid call once it could take total spend past this. "
+        help="Required unless --dry-run. Stop before the next paid call once it could take total spend past this. "
              "Each call is checked against the larger of its estimate and the costliest "
              "call so far, so spend can pass the cap by at most one call's overrun.",
     )
     args = parser.parse_args(argv)
-    if args.hard_cap_usd is not None and not (math.isfinite(args.hard_cap_usd)
-                                              and args.hard_cap_usd > 0):
+    if args.hard_cap_usd is None:
+        if not args.dry_run:
+            parser.error("--hard-cap-usd is required: the benchmark makes paid calls")
+    elif not (math.isfinite(args.hard_cap_usd) and args.hard_cap_usd > 0):
         parser.error("--hard-cap-usd must be a finite amount greater than 0")
     golden = parse_golden()
 

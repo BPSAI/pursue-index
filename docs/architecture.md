@@ -127,10 +127,14 @@ paid engine without one (`pursue ingest run --from-diff` takes it as
 `--ocr-budget-usd`). Each request in flight reserves the most it could cost, and
 another starts only while spend plus reservations is within the cap, so near the
 cap requests go one at a time and a run passes it by at most one. OCR counts a
-failed request, including one that is then retried, at that worst case; a
-throttled one costs nothing. At the cap the OCR requests in flight finish and are
-cached, cards that need more are marked failed and keep their previous rows, and
-the command exits 2.
+failed request, including one that is then retried, at that worst case; one that
+was throttled, or whose key or model was rejected (401, 403, 404), costs nothing.
+At the cap the OCR requests in flight finish and are cached, cards that need more
+are marked failed and keep their previous rows, and the command exits 2.
+
+A page the content filter blocks is cached as refused, for that image, prompt and
+model. Later runs do not send it: `llm-dots` goes straight to dots.mocr.
+`pursue ocr run --retry-refused` sends such pages again, under the cap.
 
 A card is done when every page's vector was built from the page's current text.
 The embed index keeps the hash of the text behind each vector, and
