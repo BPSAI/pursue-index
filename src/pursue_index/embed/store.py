@@ -1,21 +1,35 @@
 """On-disk format for the embedding stage.
 
-Splits the I/O details out of ``pipeline.py``: the JSON index, the binary
-vector file, and the OCR-output walker. The pipeline orchestrates; this
-module owns the byte-level shape.
+Splits the I/O details out of ``pipeline.py``: the JSON index and the
+OCR-output walker. The pipeline orchestrates; this module owns the index, and
+``vectors_file.py`` the binary vector file beside it.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-import struct
+import stat
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
+from pursue_index import get_logger
+from pursue_index.atomic_text import write_text_atomic
 from pursue_index.embed.image_observations import observation_only_pages
+from pursue_index.embed.vectors_file import (
+    FLOAT_BYTES,
+    VECTORS_NAME,
+    EmbedStoreError,
+    check_vectors,
+    record_vectors,
+    restore_advice,
+    trim_to_whole_vectors,
+)
 from pursue_index.page_rows import latest_per_page
+
+log = get_logger(__name__)
 
 
 @dataclass
@@ -151,6 +165,65 @@ def _read_card_pages(
     return rows
 
 
+def _read_index(index_path: Path) -> tuple[dict[str, Any], int, list[IndexRow]]:
+    """``(payload, dim, rows)`` from the index, or empties if there is none.
+
+    An index that exists but cannot be read is an error, never an empty one:
+    treating it as empty would buy every vector in the corpus again.
+    """
+    if not index_path.exists():
+        return {}, 0, []
+    try:
+        payload = json.loads(index_path.read_text(encoding="utf-8"))
+        dim = int(payload["dim"])
+        if not isinstance(payload["pages"], list):
+            raise TypeError("pages is not a list")
+        rows = [
+            IndexRow(
+                card_id=r["card_id"],
+                page=int(r["page"]),
+                text_sha=r["text_sha"],
+                offset=int(r["offset"]),
+                augmented=bool(r.get("augmented", False)),
+            )
+            for r in payload["pages"]
+        ]
+        if dim < 0 or (rows and dim == 0):
+            raise ValueError(f"dim is {dim}")
+        if "vectors" in payload:
+            recorded = payload["vectors"]
+            payload["vectors"] = {
+                "bytes": int(recorded["bytes"]), "sha256": recorded["sha256"]
+            }
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        raise EmbedStoreError(
+            f"embed index {index_path} exists but cannot be read "
+            f"({type(exc).__name__}: {exc}). {restore_advice(index_path)}"
+        ) from exc
+    return payload, dim, rows
+
+
+def _rows_with_vectors(
+    index_path: Path, payload: dict[str, Any], dim: int, rows: list[IndexRow]
+) -> list[IndexRow]:
+    """The rows whose offset names a whole vector in ``vectors.bin``.
+
+    A row past the last whole vector lost its bytes. A row off a vector boundary
+    was appended after a partial vector, and readers, which address the file as
+    an ``[N, dim]`` array, would give it another page's numbers. Both are dropped,
+    so their pages count as not embedded.
+
+    Raises ``EmbedStoreError`` if the file is missing or is not the one the index
+    recorded. So rows past the end are only dropped from an index written before
+    it recorded its vector file.
+    """
+    if not rows:
+        return []
+    stride = dim * FLOAT_BYTES
+    size = check_vectors(index_path, payload.get("vectors"))
+    return [r for r in rows if r.offset % stride == 0 and 0 <= r.offset <= size - stride]
+
+
 def load_existing_index(
     index_path: Path,
 ) -> tuple[dict[tuple[str, int, str], int], int]:
@@ -158,17 +231,37 @@ def load_existing_index(
 
     ``text_sha`` is the hash of the text a row's vector was built from. Where an
     older index holds several rows for a page, only the last one counts: it is
-    the one that gets published.
+    the one that gets published. Rows without a whole vector do not count.
+    Raises ``EmbedStoreError`` if the index exists but cannot be read, or does not
+    belong to the ``vectors.bin`` beside it.
     """
-    if not index_path.exists():
-        return {}, 0
-    try:
-        idx = json.loads(index_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return {}, 0
-    latest = {(r["card_id"], int(r["page"])): r for r in idx.get("pages", [])}
-    seen = {(*page, r["text_sha"]): int(r["offset"]) for page, r in latest.items()}
-    return seen, int(idx.get("dim", 0))
+    payload, dim, rows = _read_index(index_path)
+    kept = _rows_with_vectors(index_path, payload, dim, rows)
+    latest = {(r.card_id, r.page): r for r in kept}
+    return {(*page, r.text_sha): r.offset for page, r in latest.items()}, dim
+
+
+def repair_store(index_path: Path) -> None:
+    """Make the index and ``vectors.bin`` agree before anything is appended.
+
+    The rows ``load_existing_index`` ignored are removed from the index on disk.
+    That must happen before the first append: new vectors land where the missing
+    ones were, and a row left behind would then point at another page's vector.
+    Every removed page is embedded again, by this run or, if it is outside this
+    run's scope, by a later one. Before a first index there is no ``dim`` to
+    measure by, so the pipeline trims again once a batch has told it.
+    """
+    payload, dim, rows = _read_index(index_path)
+    if dim == 0:
+        return
+    kept = _rows_with_vectors(index_path, payload, dim, rows)
+    if len(kept) != len(rows):
+        log.warning(
+            "embed.store.rows_dropped", path=str(index_path), dropped=len(rows) - len(kept)
+        )
+        payload.update(n=len(kept), pages=[_index_row_to_dict(r) for r in kept])
+        _replace_index(index_path, payload, dim)
+    trim_to_whole_vectors(index_path.with_name(VECTORS_NAME), dim)
 
 
 def without_current_vector(
@@ -179,27 +272,7 @@ def without_current_vector(
 
 
 def load_prior_index_rows(index_path: Path) -> list[IndexRow]:
-    if not index_path.exists():
-        return []
-    prior = json.loads(index_path.read_text(encoding="utf-8"))
-    return [
-        IndexRow(
-            card_id=r["card_id"],
-            page=int(r["page"]),
-            text_sha=r["text_sha"],
-            offset=int(r["offset"]),
-            augmented=bool(r.get("augmented", False)),
-        )
-        for r in prior.get("pages", [])
-    ]
-
-
-def vectors_to_bytes(vectors: list[list[float]]) -> bytes:
-    """Serialize [N, D] float32 little-endian, contiguous."""
-    flat: list[float] = []
-    for v in vectors:
-        flat.extend(v)
-    return struct.pack(f"<{len(flat)}f", *flat)
+    return _read_index(index_path)[2]
 
 
 def write_index(
@@ -210,12 +283,12 @@ def write_index(
     *,
     augmented_by: dict[str, str] | None = None,
 ) -> None:
-    """Write the index.json sidecar. ``augmented_by`` is included only when a
+    """Replace the index.json sidecar atomically. ``augmented_by`` is included only when a
     run explicitly passes it (external-context provenance). The alex-zhang42
     image-tag augmentation that once set it was retired 2026-07-12; runs no
     longer resurrect a prior index's block, so a plain run writes none.
     """
-    payload: dict[str, object] = {
+    payload: dict[str, Any] = {
         "model_id": model_id,
         "dim": dim,
         "n": len(rows),
@@ -224,7 +297,20 @@ def write_index(
     }
     if augmented_by is not None:
         payload["augmented_by"] = augmented_by
-    index_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    _replace_index(index_path, payload, dim)
+
+
+def _replace_index(index_path: Path, payload: dict[str, Any], dim: int) -> None:
+    """Write the index atomically, recording the vector file it now belongs to.
+
+    An existing index keeps its file mode; a new one gets the default.
+    """
+    payload.pop("vectors", None)
+    recorded = record_vectors(index_path.with_name(VECTORS_NAME), dim)
+    if recorded is not None:
+        payload["vectors"] = recorded
+    mode = stat.S_IMODE(index_path.stat().st_mode) if index_path.exists() else 0o644
+    write_text_atomic(index_path, json.dumps(payload, indent=2), mode=mode)
 
 
 def _index_row_to_dict(r: IndexRow) -> dict[str, object]:
