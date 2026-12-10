@@ -327,6 +327,20 @@ $ARGUMENTS
       report with the failure.
     - **14e. Draft PR and review packet (automated).** Open one draft PR per tranche, labelled
       `editorial-review-required`. The review packet goes in the private report, not in the PR.
+      Before committing the finds PR (and after any edit to it), run `make finds-ready`, not
+      `make ship-ready`: the finds PR sits on an already stamped build, and `ship-ready` refuses
+      it (finds are under a stamp code path, and `build-commit` needs `HEAD` on `origin/main`).
+      `finds-ready` first checks the branch's own changes against `origin/main` (everything
+      since `git merge-base HEAD origin/main`, plus uncommitted and untracked files): every
+      such path must be a finds entry, a finds OG image, `web/public/llms.txt`,
+      `web/public/llms-full.txt` or the stamp. Code merged to `main` since the last full release
+      does not count against the branch, but the stamp's builder commit must be an ancestor of
+      `origin/main`. It then regenerates `llms*.txt` and the finds OG images, runs the Astro build,
+      runs the finds gates `ship-ready` runs (`gate-mirror`: finds citations, finds validator, card
+      page coverage, alias destinations, derived payload coverage, qc-coverage; and `staleness`),
+      so a failing gate stops it before the stamp is rewritten, runs the asset budget, re-stamps keeping the builder commit and intermediates pin, re-checks the
+      allowlist and verifies the stamp. If the allowlist fails, the change is not finds-only:
+      ship it through the full release instead.
     - **14f. Publish (human).** Publishing is a human step: a reviewer reads the packet and merges
       the finds PR, or declines entries with a reason. Merging is never automated. Only quote-verified,
       cross-linked `/finds` are published (astro build re-validates every `<Cite>`).

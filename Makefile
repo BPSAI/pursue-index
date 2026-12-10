@@ -147,6 +147,47 @@ stamp:
 		|| { echo "stamp: gitignored files appeared under the code paths" >&2; exit 1; }
 	@$(PYTHON) scripts/build_stamp.py write --root . --builder-commit "$$(cat "$(BUILT_WITH)")"$(INTERMEDIATES_STAMP_ARG)
 
+# ---- finds-only change ----
+# A finds pull request changes only finds entries, their OG images, the llms*.txt
+# built from them and the stamp, on top of an already stamped build. ship-ready
+# cannot run there: the finds live under web/src (a stamp code path), and
+# build-commit needs HEAD on $(PUBLIC_REF). So:
+#   1. check_finds_only_change.py: every path this branch changed since its
+#      merge-base with $(PUBLIC_REF) is on the finds allowlist, and the stamp's
+#      builder commit is an ancestor of $(PUBLIC_REF), so it is published code.
+#   2. the finds builders (llms*.txt, finds OG images), astro-build (its prebuild
+#      reruns the site generators) and asset-budget, the same steps ship-ready runs.
+#   3. the finds gates ship-ready runs: gate-mirror (finds citations, finds
+#      validator, card page coverage, alias destinations, derived payload
+#      coverage, qc-coverage) and staleness (it greps the finds entries). A
+#      failing gate stops the run before the stamp is rewritten.
+#   4. build_stamp.py restamp in place of `stamp`: re-hash the bundle, keeping the
+#      stamp's builder commit and intermediates pin (`stamp` needs build-commit).
+#   5. the allowlist again, so a builder that wrote outside it fails here, then
+#      the stamp is verified against $(PUBLIC_REF) as ship-ready does.
+# Left out of ship-ready's prerequisites, none of which reads the finds:
+# release-completeness, ocr-input-freshness, registry-root and snapshot-rotate
+# check or rewrite the data root, OCR records and manifests, which a finds change
+# cannot touch (the allowlist refuses it; the last two would also write outside
+# it); build-commit and stamp need HEAD on $(PUBLIC_REF); arch-check is advisory
+# and only reads .py files, which a finds change has none of; the full `test`
+# suite runs in CI on the pull request, and its finds gates are in gate-mirror.
+# Sub-makes keep the steps in this order under `make -j`.
+.PHONY: finds-ready
+finds-ready:
+	@$(PYTHON) scripts/check_finds_only_change.py --root . --public-ref '$(PUBLIC_REF)'
+	@$(BUILD_LLMS_TXT)
+	@$(BUILD_FINDS_OG_IMAGES)
+	@$(MAKE) --no-print-directory astro-build
+	@$(MAKE) --no-print-directory gate-mirror
+	@$(MAKE) --no-print-directory staleness
+	@$(PYTHON) scripts/build_stamp.py restamp --root .
+	@$(MAKE) --no-print-directory asset-budget
+	@$(PYTHON) scripts/check_finds_only_change.py --root . --public-ref '$(PUBLIC_REF)'
+	@$(PYTHON) scripts/build_stamp.py verify --root . --require --public-ref '$(PUBLIC_REF)'
+	@echo ""
+	@echo "finds-ready: ALL CHECKS PASSED. Safe to commit the finds change."
+
 # Refuse a release before spending build time
 # on it when an AUD card has no transcript, a VID/AUD card has no registered
 # bytes, or a transcript is channel-duplicated. Repo + data root only.
@@ -176,11 +217,17 @@ OCR_MAX_UNVERIFIABLE ?= 5
 # Same shape for a published PDF card still without a registry row more than 3 days after
 # its release date (unregistered-stale). Measured 2026-11-21: 0 such cards; default 2.
 OCR_MAX_UNREGISTERED_STALE ?= 2
+# Optional: a file listing this tranche's own new PDF card ids, one per line, when its
+# card pages publish before their OCR has run (visual first). Those cards are listed and
+# recorded separately and kept out of OCR_MAX_UNVERIFIABLE; every other card counts as
+# always, and a sha mismatch on a listed card still fails. Unset, the command is unchanged.
+#   make ship-ready OCR_EXEMPT_UNVERIFIABLE_FILE=<file of card ids>
+OCR_EXEMPT_UNVERIFIABLE_FILE ?=
 .PHONY: ocr-input-freshness
 # Under `make -j` it must still wait for the ship-env guard.
 ocr-input-freshness: ship-env
 ocr-input-freshness:
-	@$(PYTHON) scripts/check_ocr_input_freshness.py --record data/ocr-input-freshness.json --max-unverifiable $(OCR_MAX_UNVERIFIABLE) --max-unregistered-stale $(OCR_MAX_UNREGISTERED_STALE)
+	@$(PYTHON) scripts/check_ocr_input_freshness.py --record data/ocr-input-freshness.json --max-unverifiable $(OCR_MAX_UNVERIFIABLE) --max-unregistered-stale $(OCR_MAX_UNREGISTERED_STALE)$(if $(OCR_EXEMPT_UNVERIFIABLE_FILE), --exempt-unverifiable-cards $(call shq,$(OCR_EXEMPT_UNVERIFIABLE_FILE)))
 
 .PHONY: asset-budget
 # Fail-closed static-asset size gate (mirrors release-gate steps 4d + 6c).
@@ -217,6 +264,10 @@ verify-deploy:
 #   make rebuild-derivatives SHRINK_ARGS='--allow-shrink --reason "why"'
 SHRINK_ARGS ?=
 
+# The two builders that read the finds; shared by rebuild-derivatives and finds-ready.
+BUILD_LLMS_TXT = $(PYTHON) scripts/build_llms_txt.py 2>&1 | tail -1
+BUILD_FINDS_OG_IMAGES = $(PYTHON) scripts/build_finds_og_images.py 2>&1 | tail -1
+
 .PHONY: rebuild-derivatives
 rebuild-derivatives:
 	@echo "==> Rebuild derivatives (mirrors, byte-history, prior-release claims, card-provenance, cards-summary, csv-archive, pages.json, llms.txt, qc-coverage, OG images)"
@@ -240,11 +291,11 @@ rebuild-derivatives:
 	@# generator before `make ship-ready`, exactly as the runbook said to.
 	@# The `| tail -1` lines below fail the target when the builder fails
 	@# (pipefail, see SHELL/.SHELLFLAGS at the top).
-	@$(PYTHON) scripts/build_llms_txt.py 2>&1 | tail -1
+	@$(BUILD_LLMS_TXT)
 	@$(PYTHON) scripts/build_pages_cleaned.py 2>&1 | tail -1
 	@$(PYTHON) scripts/build_photo_card_index.py 2>&1 | tail -1
 	@$(PYTHON) scripts/build_video_card_index.py 2>&1 | tail -1
-	@$(PYTHON) scripts/build_finds_og_images.py 2>&1 | tail -1
+	@$(BUILD_FINDS_OG_IMAGES)
 	@# QC status for every distinct card, from the manifest, the clean-QC
 	@# bundle, pages.json and the image-observations index. Runs after
 	@# build_search_data so it reads the current pages.json. No `| tail`: a

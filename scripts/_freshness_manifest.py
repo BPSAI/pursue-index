@@ -21,6 +21,22 @@ def _release_date(raw: object) -> date | None:
         return None
 
 
+def load_exempt_cards(path: Path) -> frozenset[str]:
+    """The card ids in ``path``, one per line (empty lines skipped), each validated.
+
+    An unreadable file or any invalid id raises :class:`FreshnessError`: an exemption
+    list the gate cannot read exactly must never widen what passes.
+    """
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError) as exc:
+        raise FreshnessError(f"cannot read exempt card list {path}: {exc}") from exc
+    try:
+        return frozenset(require_card_id(line) for line in lines if line)
+    except InvalidCardIdError as exc:
+        raise FreshnessError(f"exempt card list {path}: {exc}") from exc
+
+
 def _manifest_cards(manifest: Path) -> list[tuple[str, bool, date | None]]:
     """``(card_id, is_pdf_card, earliest PDF release_date)`` per manifest card, ids validated."""
     try:
