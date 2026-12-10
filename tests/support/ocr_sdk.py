@@ -53,6 +53,7 @@ class Sdk:
         self.messages = self
         self.script: list[Any] = []
         self.pages: list[int] = []
+        self.requests: list[dict[str, Any]] = []
         self.blocked: set[int] = set()
         self.delay = 0.0
         self.sent = self.live = self.peak = 0
@@ -63,6 +64,7 @@ class Sdk:
         page = _page_width(request)
         with self._lock:
             self.pages.append(page)
+            self.requests.append(request)
             self.sent += 1
             self.live += 1
             self.peak = max(self.peak, self.live)

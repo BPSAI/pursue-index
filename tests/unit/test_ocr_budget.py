@@ -89,7 +89,8 @@ def test_a_call_never_costs_more_than_its_reservation() -> None:
     assert worst / 1e6 <= MAX_CALL_USD
 
 
-@pytest.mark.parametrize("output_tokens", [200, 8_192])
+# 4,096 is the most output a first request can bill (its ``max_tokens``).
+@pytest.mark.parametrize("output_tokens", [200, 4_096])
 def test_the_cap_is_passed_by_at_most_one_page(output_tokens: int, sdk: Sdk) -> None:
     sdk.delay = 0.001
     page_usd = (1_000 * 3.00 + output_tokens * 15.00) / 1e6

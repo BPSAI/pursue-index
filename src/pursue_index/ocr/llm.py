@@ -14,9 +14,7 @@ content-hash, so re-runs of the same PDF spend zero tokens.
 
 from __future__ import annotations
 
-import base64
 import hashlib
-import io
 import threading
 from pathlib import Path
 from typing import Any
@@ -27,12 +25,15 @@ from pursue_index import anthropic_client, get_logger
 from pursue_index.api_billing import is_content_filter
 from pursue_index.config import settings
 from pursue_index.ocr import llm_cache
+from pursue_index.ocr._llm_image import image_hash, image_to_b64
 from pursue_index.ocr._llm_parsing import (
     ZERO_USAGE,
+    add_usage,
     extract_usage,
     parse_response,
 )
-from pursue_index.ocr.budget import OcrBudget
+from pursue_index.ocr.budget import RETRY_CALL_USD, OcrBudget
+from pursue_index.release.rates import OCR_FIRST_MAX_TOKENS, OCR_RETRY_MAX_TOKENS
 
 log = get_logger(__name__)
 
@@ -58,10 +59,6 @@ def _is_content_filter_error(exc: Exception) -> bool:
     meter recognise it (``api_billing.is_content_filter``).
     """
     return is_content_filter(exc)
-
-# Anthropic vision API rejects images > 5 MB base64-encoded. Cap the longest
-# edge so high-DPI rasters get downscaled before the encode step.
-_MAX_IMAGE_EDGE_PX = 1568
 
 _SYSTEM_PROMPT = """You are an expert OCR engine for declassified U.S. government documents \
 (typewriter scans, faded carbon copies, multi-column FBI forms, hand-stamped redactions, \
@@ -108,14 +105,6 @@ def _cache_dir() -> Path:
     return settings.ocr_dir / ".llm-cache"
 
 
-def _image_hash(img: Image.Image) -> str:
-    """Stable content hash for an image (RGB pixel bytes + size)."""
-    buf = io.BytesIO()
-    rgb = img if img.mode == "RGB" else img.convert("RGB")
-    rgb.save(buf, format="PNG", optimize=False, compress_level=0)
-    return hashlib.sha256(buf.getvalue()).hexdigest()
-
-
 def _prompt_version() -> str:
     """Short hash of the active system prompt.
 
@@ -128,33 +117,10 @@ def _prompt_version() -> str:
 
 def _cache_key(img: Image.Image) -> str:
     """Cache key = image content hash + prompt version (prompt-aware)."""
-    return f"{_image_hash(img)}-p{_prompt_version()}"
+    return f"{image_hash(img)}-p{_prompt_version()}"
 
 
-def _resize_for_vision(img: Image.Image) -> Image.Image:
-    """Cap the longest edge at ``_MAX_IMAGE_EDGE_PX`` for the Anthropic API.
-
-    300 DPI rasters of letter-sized pages routinely exceed the 5 MB base64
-    limit; Anthropic's docs recommend ~1568px on the longest edge anyway.
-    """
-    longest = max(img.width, img.height)
-    if longest <= _MAX_IMAGE_EDGE_PX:
-        return img
-    scale = _MAX_IMAGE_EDGE_PX / longest
-    new_size = (int(img.width * scale), int(img.height * scale))
-    return img.resize(new_size, Image.Resampling.LANCZOS)
-
-
-def _image_to_b64(img: Image.Image) -> str:
-    """Encode an image as base64 PNG for the Anthropic vision API."""
-    buf = io.BytesIO()
-    rgb = img if img.mode == "RGB" else img.convert("RGB")
-    resized = _resize_for_vision(rgb)
-    resized.save(buf, format="PNG")
-    return base64.standard_b64encode(buf.getvalue()).decode("ascii")
-
-
-def _build_request(image_b64: str) -> dict[str, Any]:
+def _build_request(image_b64: str, max_tokens: int = OCR_FIRST_MAX_TOKENS) -> dict[str, Any]:
     """Anthropic ``messages.create`` kwargs for a single-page transcription.
 
     The system block is split out and marked ``cache_control=ephemeral`` so the
@@ -163,7 +129,7 @@ def _build_request(image_b64: str) -> dict[str, Any]:
     """
     return {
         "model": settings.ocr_llm_model,
-        "max_tokens": 8192,
+        "max_tokens": max_tokens,
         "system": [
             {
                 "type": "text",
@@ -211,14 +177,32 @@ def _ocr_image_anthropic(
 ) -> tuple[str, float, dict[str, int]]:
     """Call Anthropic vision for a single page image.
 
-    Returns ``(text, confidence, usage_dict)``. The usage dict has the
-    same keys as ``ZERO_USAGE`` so the caller (tracker, cost cap) sees
-    a stable shape regardless of which SDK fields were populated.
+    Asked for at ``OCR_FIRST_MAX_TOKENS``; a reply cut off there is asked for
+    once more at ``OCR_RETRY_MAX_TOKENS``, reserved at its own worst case, and
+    that reply is used. ``BudgetReachedError`` if the cap cannot cover it.
+
+    Returns ``(text, confidence, usage_dict)``: ``ZERO_USAGE``'s keys, summed
+    over the requests sent, whichever SDK fields were populated.
     """
     client = _get_anthropic_client()
-    if budget is not None:
-        client = client.through(budget.charge)
-    request = _build_request(_image_to_b64(img))
+    image_b64 = image_to_b64(img)
+    first = client if budget is None else client.through(budget.charge)
+    response = _send(first, _build_request(image_b64), sha)
+    used = extract_usage(response.usage)
+    if getattr(response, "stop_reason", None) == "max_tokens":
+        log.info("ocr.llm.truncated_retry", max_tokens=OCR_RETRY_MAX_TOKENS, sha=sha[:12])
+        retry = client if budget is None else client.through(
+            lambda send: budget.charge(send, worst_usd=RETRY_CALL_USD)
+        )
+        response = _send(retry, _build_request(image_b64, OCR_RETRY_MAX_TOKENS), sha)
+        used = add_usage(used, extract_usage(response.usage))
+    raw = response.content[0].text if response.content else ""
+    text, confidence = parse_response(raw)
+    return text, confidence, used
+
+
+def _send(client: Any, request: dict[str, Any], sha: str) -> Any:
+    """One ``messages.create``; a content-filter block raises ``ContentFilterError``."""
     log.info("ocr.llm.call", provider="anthropic", model=settings.ocr_llm_model, sha=sha[:12])
     try:
         response = client.messages.create(**request)
@@ -228,9 +212,7 @@ def _ocr_image_anthropic(
             raise ContentFilterError(str(exc)) from exc
         raise
     _log_usage(response.usage)
-    raw = response.content[0].text if response.content else ""
-    text, confidence = parse_response(raw)
-    return text, confidence, extract_usage(response.usage)
+    return response
 
 
 def _cache_hit(sha: str) -> tuple[str, float, dict[str, int]] | None:

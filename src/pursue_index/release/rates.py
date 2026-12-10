@@ -16,7 +16,8 @@ Two rates per stage:
   can be handed, with uncached input at the cache-write premium. The
   assumptions are written out below, except the Claude prices: those are the
   current published ones in ``pursue_index.model_rates``, which the clean and
-  OCR cost caps also use. ``ocr``'s is also what that cap reserves per request.
+  OCR cost caps also use. ``ocr``'s is also what that cap reserves for a page's
+  first request; a retry of a truncated reply reserves its own, larger worst case.
 
 The recommended cap is ``low`` plus ``CAP_MARGIN``, rounded up, and must sit
 below ``high``: a cap at or above the worst case could never bind.
@@ -56,16 +57,20 @@ _M = 1_000_000
 # OCR: Sonnet vision, one page image per call (ocr/llm.py). The image is
 # downscaled to a 1568px long edge, which Anthropic bills at <= ~1,600 tokens;
 # the system prompt is under 1,000. All input at the cache-write rate
-# (1.25 x $3), output at its max_tokens=8192 ceiling.
+# (1.25 x $3). A page is first asked for at OCR_FIRST_MAX_TOKENS of output, and
+# only a reply cut off there is asked for once more at OCR_RETRY_MAX_TOKENS.
+# ``high`` is the first request's worst case, output at its 4,096 ceiling; the
+# retry is reserved at its own worst case, OCR_RETRY_WORST_USD, when it is sent.
+OCR_FIRST_MAX_TOKENS = 4_096
+OCR_RETRY_MAX_TOKENS = 8_192
 WORST_CASE_IMAGE_INPUT_TOKENS = 1_600 + 1_000 + 20  # image + system prompt + slack
 CACHE_WRITE_MULTIPLE = 1.25  # Anthropic cache-write premium over the input rate
 _OCR_IN_TOKENS = WORST_CASE_IMAGE_INPUT_TOKENS
-_OCR_OUT_TOKENS = 8_192
 _SONNET_CACHE_WRITE = model_rates.SONNET_4_6.cache_write_5m
 _SONNET_OUT = model_rates.SONNET_4_6.output
 # clean: Haiku over one OCR page (clean/client.py). The page is at most OCR's
-# 8,192-token output; the system prompt is under 1,000. Output at
-# max_tokens=4096.
+# 8,192-token output, which a retried page can still reach; the system prompt
+# is under 1,000. Output at max_tokens=4096.
 _CLEAN_IN_TOKENS = 8_192 + 1_000 + 20
 _CLEAN_OUT_TOKENS = 4_096
 _HAIKU = model_rates.HAIKU_4_5
@@ -89,7 +94,7 @@ def _usd(in_tokens: int, in_rate: float, out_tokens: int = 0, out_rate: float = 
 RATES_TABLE: dict[str, StageRate] = {
     "ocr": StageRate(
         low=0.0130,
-        high=_usd(_OCR_IN_TOKENS, _SONNET_CACHE_WRITE, _OCR_OUT_TOKENS, _SONNET_OUT),
+        high=_usd(_OCR_IN_TOKENS, _SONNET_CACHE_WRITE, OCR_FIRST_MAX_TOKENS, _SONNET_OUT),
     ),
     "clean": StageRate(
         low=0.0026,
@@ -101,6 +106,8 @@ RATES_TABLE: dict[str, StageRate] = {
     ),
     "embed": StageRate(low=0.00003, high=_usd(_EMBED_TOKENS, _VOYAGE)),
 }
+# The OCR retry's worst case: the same input, output at its 8,192 ceiling.
+OCR_RETRY_WORST_USD = _usd(_OCR_IN_TOKENS, _SONNET_CACHE_WRITE, OCR_RETRY_MAX_TOKENS, _SONNET_OUT)
 
 
 JUDGE_METERED = "metered"

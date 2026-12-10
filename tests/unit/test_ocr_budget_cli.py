@@ -217,11 +217,12 @@ def test_a_free_engine_needs_no_cap(extra: list[str], sdk: Sdk, tmp_path: Path) 
 
 
 def test_an_interrupted_run_sends_no_page_that_was_waiting_for_room(sdk: Sdk) -> None:
-    """The cap has room for one request at a time, so other pages are waiting."""
+    """The cap is below one request's reservation (MAX_CALL_USD), so it has room
+    for one request at a time and other pages are waiting."""
     sdk.delay = 0.3
     sent = threading.Event()
     sdk.on_send = lambda _live: sent.set()
-    budget = budget_for("llm", 0.1)
+    budget = budget_for("llm", 0.05)
 
     async def interrupted_run() -> None:
         run = asyncio.create_task(ocr_pipeline.ocr_all(

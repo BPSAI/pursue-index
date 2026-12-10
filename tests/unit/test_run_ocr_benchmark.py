@@ -417,6 +417,29 @@ def test_a_billed_response_that_fails_to_parse_carries_its_cost(
     assert exc.value.benchmark_cost_usd == pytest.approx(1200 / 1e6 * 3.0 + 400 / 1e6 * 15.0)
 
 
+class _TruncatedOnceMessages(_FakeMessages):
+    """The first reply is cut off at its limit, so the page is asked for again."""
+
+    def create(self, **kwargs: Any) -> _FakeMessage:
+        reply = super().create(**kwargs)
+        reply.stop_reason = "max_tokens" if len(self.calls) == 1 else "end_turn"  # type: ignore[attr-defined]
+        return reply
+
+
+def test_a_page_asked_for_twice_is_charged_for_both_requests(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    client = _FakeAnthropic()
+    client.messages = _TruncatedOnceMessages('{"text": "page text", "confidence": 90}')
+    monkeypatch.setattr(ocr_llm, "_get_anthropic_client", lambda: client)
+    monkeypatch.setattr(ocr_llm, "_cache_dir", lambda: tmp_path)
+    truth = rb.candidate_for_model("claude-sonnet-4-6")
+    *_, usage, cost = obl._llm_one(_images(1)[0], truth)
+    assert len(client.messages.calls) == 2
+    assert usage["output_tokens"] == 800
+    assert cost == pytest.approx(2 * (1200 / 1e6 * 3.0 + 400 / 1e6 * 15.0))
+
+
 def test_the_truth_pass_reads_its_own_models_cache(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     pdf = tmp_path / "x.pdf"
     pdf.write_bytes(b"%PDF")

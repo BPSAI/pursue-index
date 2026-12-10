@@ -84,7 +84,7 @@ def test_table_whose_low_exceeds_high_reports_an_error() -> None:
 
 def test_small_tranche_cap_stays_below_the_worst_case() -> None:
     """Whole-dollar rounding would put a 1-page cap ($1) above the page's
-    worst case (~$0.25); the cap falls back to cents rather than not binding."""
+    worst case (~$0.19); the cap falls back to cents rather than not binding."""
     band = cost_band(1)
     assert band.low * (1 + CAP_MARGIN) <= band.cap < band.high
 

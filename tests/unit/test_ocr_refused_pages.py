@@ -94,7 +94,8 @@ def test_retry_refused_sends_the_page_again_under_the_cap(sdk: Sdk) -> None:
     sdk.blocked = {3, 4}
     _run()
     sdk.pages.clear()
-    capped = _run("--retry-refused", "--page-concurrency", "1", cap=0.1)
+    # Below one blocked request's charge (MAX_CALL_USD), so the first reaches it.
+    capped = _run("--retry-refused", "--page-concurrency", "1", cap=0.05)
     assert capped.exit_code == 2, capped.output
     assert sdk.pages == [3], "the retry is charged, and the cap stops the next one"
     assert "re-run without --retry-refused" in capped.output

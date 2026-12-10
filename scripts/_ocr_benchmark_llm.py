@@ -38,15 +38,17 @@ def _llm_cost(captured: dict, candidate: Candidate = DEFAULT_CANDIDATE) -> float
 
 
 def _llm_one(img, candidate: Candidate = DEFAULT_CANDIDATE) -> tuple[str, float, float, dict, float]:
-    """Wrap ``ocr_llm.ocr_image`` so we capture per-call token usage."""
+    """Wrap ``ocr_llm.ocr_image`` so we capture the page's token usage, summed
+    over its requests (a reply cut off at its limit is asked for once more)."""
     captured: dict = {}
     original_log = ocr_llm._log_usage
+    fields = {"input_tokens": "input_tokens", "output_tokens": "output_tokens",
+              "cache_read": "cache_read_input_tokens",
+              "cache_creation": "cache_creation_input_tokens"}
 
     def capture(usage, _captured=captured):
-        _captured["input_tokens"] = getattr(usage, "input_tokens", 0)
-        _captured["output_tokens"] = getattr(usage, "output_tokens", 0)
-        _captured["cache_read"] = getattr(usage, "cache_read_input_tokens", 0)
-        _captured["cache_creation"] = getattr(usage, "cache_creation_input_tokens", 0)
+        for key, attr in fields.items():
+            _captured[key] = _captured.get(key, 0) + (getattr(usage, attr, 0) or 0)
         return original_log(usage)
 
     ocr_llm._log_usage = capture

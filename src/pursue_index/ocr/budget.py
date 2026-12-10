@@ -8,6 +8,10 @@ request at a time, so a run passes the cap by at most one request.
 The unit is a request, not a page: a page whose first attempt timed out may be
 billed for it, so the attempt is counted and the retry has to find room again.
 Pages read from the cache send nothing and are never held back.
+
+A page's first request is reserved at ``MAX_CALL_USD``. A reply cut off at its
+output limit is asked for once more with a larger one; that request is reserved
+at ``RETRY_CALL_USD`` and is sent only if the cap still covers it whole.
 """
 
 from __future__ import annotations
@@ -20,7 +24,7 @@ from typing import Any
 from pursue_index.api_billing import require_cap, was_unread
 from pursue_index.config import settings
 from pursue_index.model_rates import HAIKU_4_5, SONNET_4_6, ModelRates
-from pursue_index.release.rates import RATES_TABLE
+from pursue_index.release.rates import OCR_RETRY_WORST_USD, RATES_TABLE
 
 # ``auto`` calls the API for any page its primary engine is unsure of.
 PAID_ENGINES = ("llm", "llm-dots", "auto")
@@ -28,8 +32,10 @@ PAID_ENGINES = ("llm", "llm-dots", "auto")
 _RATES = {"claude-sonnet-4-6": SONNET_4_6, "claude-haiku-4-5": HAIKU_4_5}
 
 # Largest image, full prompt at the cache-write price, full ``max_tokens``, all
-# at Sonnet's prices, the highest in ``_RATES``.
+# at Sonnet's prices, the highest in ``_RATES``: for a first request, and for
+# the retry of a truncated reply.
 MAX_CALL_USD = RATES_TABLE["ocr"].high
+RETRY_CALL_USD = OCR_RETRY_WORST_USD
 
 
 class BudgetOptionError(ValueError):
@@ -44,8 +50,9 @@ class BudgetStoppedError(RuntimeError):
     """The run was interrupted, so this request was not sent."""
 
 
-def _cost_usd(usage: Any, rates: ModelRates) -> float:
-    """What a response cost; the worst case if it does not say."""
+def _cost_usd(usage: Any, rates: ModelRates, worst_usd: float) -> float:
+    """What a response cost; ``worst_usd``, its request's worst case, if it does
+    not say."""
 
     def tokens(name: str) -> int:
         return getattr(usage, name, 0) or 0
@@ -56,7 +63,7 @@ def _cost_usd(usage: Any, rates: ModelRates) -> float:
         + tokens("cache_read_input_tokens") * rates.cache_read
         + tokens("cache_creation_input_tokens") * rates.cache_write_5m
     ) / 1_000_000
-    return cost or MAX_CALL_USD
+    return cost or worst_usd
 
 
 class OcrBudget:
@@ -73,6 +80,7 @@ class OcrBudget:
         self._retried: set[str] = set()
         self._rates = rates
         self._in_flight = 0
+        self._reserved_usd = 0.0
         self._stopped = False
         self._changed = threading.Condition()
 
@@ -98,43 +106,67 @@ class OcrBudget:
             self._retried.add(page_key)
             return True
 
-    def charge(self, send: Callable[[], Any]) -> Any:
+    def charge(self, send: Callable[[], Any], worst_usd: float | None = None) -> Any:
         """Return ``send()``, one API request, once there is room for it.
+
+        A first request is reserved at ``MAX_CALL_USD``. Given ``worst_usd``
+        (the retry of a truncated reply), the request is reserved at that, and
+        sent only once the cap covers it whole on top of what is spent and held
+        by requests in flight; if it cannot, it raises ``BudgetReachedError``.
 
         A request that fails is counted at its worst case, because it may have
         been billed; a content-filter block is one of those. One that was turned
         away unread (``api_billing.was_unread``: throttled, its key or model
         rejected, too large, or invalid) costs nothing.
         """
-        self._reserve()
-        cost = MAX_CALL_USD
+        must_fit = worst_usd is not None
+        worst = MAX_CALL_USD if worst_usd is None else worst_usd
+        self._reserve(worst, must_fit)
+        cost = worst
         try:
             response = send()
-            cost = _cost_usd(response.usage, self._rates)
+            cost = _cost_usd(response.usage, self._rates, worst)
             return response
         except Exception as exc:
             if was_unread(exc):
                 cost = 0.0
             raise
         finally:
-            self._settle(cost)
+            self._settle(worst, cost)
 
-    def _has_room(self) -> bool:
-        reserved = self._in_flight * MAX_CALL_USD
-        return not self._in_flight or self.spent_usd + reserved <= self.cap_usd
+    def _has_room(self, worst_usd: float, must_fit: bool) -> bool:
+        committed = self.spent_usd + self._reserved_usd
+        if must_fit:
+            return committed + worst_usd <= self.cap_usd
+        return not self._in_flight or committed <= self.cap_usd
 
-    def _reserve(self) -> None:
+    def _reserve(self, worst_usd: float, must_fit: bool) -> None:
+        def ready() -> bool:
+            return (
+                self._stopped
+                or self.reached
+                or self._has_room(worst_usd, must_fit)
+                or (must_fit and not self._in_flight)
+            )
+
         with self._changed:
-            self._changed.wait_for(lambda: self._stopped or self.reached or self._has_room())
+            self._changed.wait_for(ready)
             if self._stopped:
                 raise BudgetStoppedError("the run was stopped before this page was sent")
             if self.reached:
                 raise BudgetReachedError(self.describe_stop())
+            if not self._has_room(worst_usd, must_fit):
+                raise BudgetReachedError(
+                    f"Cost cap ${self.cap_usd:.4f} cannot cover a ${worst_usd:.4f} retry "
+                    f"(running ${self.spent_usd:.4f})"
+                )
             self._in_flight += 1
+            self._reserved_usd += worst_usd
 
-    def _settle(self, cost_usd: float) -> None:
+    def _settle(self, worst_usd: float, cost_usd: float) -> None:
         with self._changed:
             self._in_flight -= 1
+            self._reserved_usd = self._reserved_usd - worst_usd if self._in_flight else 0.0
             self.spent_usd += cost_usd
             self._changed.notify_all()
 
