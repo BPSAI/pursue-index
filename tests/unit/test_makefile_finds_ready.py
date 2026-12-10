@@ -34,13 +34,13 @@ def _index(lines: list[str], needle: str, start: int = 0) -> int:
 def test_finds_ready_runs_its_steps_in_order():
     lines = _make_n("finds-ready")
     steps = [
-        "scripts/check_finds_only_change.py --root .",
+        "scripts/check_finds_only_change.py --root . --public-ref 'origin/main'",
         "scripts/build_llms_txt.py",
         "scripts/build_finds_og_images.py",
         "npm run build",
         "scripts/build_stamp.py restamp --root .",
         "scripts/check_asset_budget.py",
-        "scripts/check_finds_only_change.py --root .",
+        "scripts/check_finds_only_change.py --root . --public-ref 'origin/main'",
         "scripts/build_stamp.py verify --root . --require --public-ref 'origin/main'",
     ]
     at = -1

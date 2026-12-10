@@ -152,9 +152,9 @@ stamp:
 # built from them and the stamp, on top of an already stamped build. ship-ready
 # cannot run there: the finds live under web/src (a stamp code path), and
 # build-commit needs HEAD on $(PUBLIC_REF). So:
-#   1. check_finds_only_change.py: every path changed since the stamp's builder
-#      commit is on the finds allowlist. No code changed, so that commit's code is
-#      still the code that builds the bundle.
+#   1. check_finds_only_change.py: every path this branch changed since its
+#      merge-base with $(PUBLIC_REF) is on the finds allowlist, and the stamp's
+#      builder commit is an ancestor of $(PUBLIC_REF), so it is published code.
 #   2. the finds builders (llms*.txt, finds OG images), astro-build (its prebuild
 #      reruns the site generators) and asset-budget, the same steps ship-ready runs.
 #   3. build_stamp.py restamp in place of `stamp`: re-hash the bundle, keeping the
@@ -164,13 +164,13 @@ stamp:
 # Sub-makes keep the steps in this order under `make -j`.
 .PHONY: finds-ready
 finds-ready:
-	@$(PYTHON) scripts/check_finds_only_change.py --root .
+	@$(PYTHON) scripts/check_finds_only_change.py --root . --public-ref '$(PUBLIC_REF)'
 	@$(BUILD_LLMS_TXT)
 	@$(BUILD_FINDS_OG_IMAGES)
 	@$(MAKE) --no-print-directory astro-build
 	@$(PYTHON) scripts/build_stamp.py restamp --root .
 	@$(MAKE) --no-print-directory asset-budget
-	@$(PYTHON) scripts/check_finds_only_change.py --root .
+	@$(PYTHON) scripts/check_finds_only_change.py --root . --public-ref '$(PUBLIC_REF)'
 	@$(PYTHON) scripts/build_stamp.py verify --root . --require --public-ref '$(PUBLIC_REF)'
 	@echo ""
 	@echo "finds-ready: ALL CHECKS PASSED. Safe to commit the finds change."

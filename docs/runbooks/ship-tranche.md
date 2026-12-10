@@ -330,9 +330,12 @@ $ARGUMENTS
       Before committing the finds PR (and after any edit to it), run `make finds-ready`, not
       `make ship-ready`: the finds PR sits on an already stamped build, and `ship-ready` refuses
       it (finds are under a stamp code path, and `build-commit` needs `HEAD` on `origin/main`).
-      `finds-ready` first checks that every path changed since the stamp's builder commit is a
-      finds entry, a finds OG image, `web/public/llms.txt`, `web/public/llms-full.txt` or the
-      stamp, then regenerates `llms*.txt` and the finds OG images, runs the Astro build and the
+      `finds-ready` first checks the branch's own changes against `origin/main` (everything
+      since `git merge-base HEAD origin/main`, plus uncommitted and untracked files): every
+      such path must be a finds entry, a finds OG image, `web/public/llms.txt`,
+      `web/public/llms-full.txt` or the stamp. Code merged to `main` since the last full release
+      does not count against the branch, but the stamp's builder commit must be an ancestor of
+      `origin/main`. It then regenerates `llms*.txt` and the finds OG images, runs the Astro build and the
       asset budget, re-stamps keeping the builder commit and intermediates pin, re-checks the
       allowlist and verifies the stamp. If the allowlist fails, the change is not finds-only:
       ship it through the full release instead.

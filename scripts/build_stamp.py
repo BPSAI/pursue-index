@@ -14,8 +14,8 @@ to be published is exactly what that code wrote, and can check out that commit:
 ``restamp`` re-hashes the bundle and keeps the existing stamp's builder commit and
 intermediates pin, refusing a missing or malformed stamp. It is for a finds-only
 change on top of a stamped build (``make finds-ready``), run only after
-``scripts/check_finds_only_change.py`` has shown that no code changed since that
-builder commit, so its code is still what built the bundle.
+``scripts/check_finds_only_change.py`` has shown that the branch changes only finds
+paths against the public ref and that the builder commit is an ancestor of it.
 
 The bundle is every file under ``BUNDLE_ROOTS`` that git tracks or would add
 (untracked, not ignored) except code
