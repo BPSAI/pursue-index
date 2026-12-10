@@ -53,7 +53,10 @@ def _strip(record: dict) -> dict:
     for cand in out["candidates"]:
         for key in _CANDIDATE_BYTES:
             cand.pop(key, None)
-    out["estimate"].pop("high_usd")
+    # The high side is priced from the current rates table, and the vendored
+    # example predates the optional retry-ceiling fields, which derive from it.
+    for key in ("high_usd", "retry_ceiling_usd", "max_billable_usd"):
+        out["estimate"].pop(key, None)
     for stage in out["estimate"]["per_stage"]:
         stage.pop("high_rate_per_page")
         stage.pop("high_usd")
@@ -100,7 +103,8 @@ def test_replay_prices_the_worst_case_from_the_rates_table(replay: Path) -> None
     band = rates.cost_band(1140, judge=rates.JudgeRate(0.0165, rates.JUDGE_METERED))
     assert [s["high_usd"] for s in est["per_stage"]] == [
         round(s.high, 2) for s in band.stages.values()]
-    assert est["recommended_cap_usd"] == 55.0 < est["high_usd"]
+    assert est["recommended_cap_usd"] == 55.0 < est["high_usd"] < est["max_billable_usd"]
+    assert est["retry_ceiling_usd"] == round(band.ocr_retry_ceiling, 2)
 
 
 def test_replay_with_old_bytes_unreachable_has_no_verdict_and_stops(
