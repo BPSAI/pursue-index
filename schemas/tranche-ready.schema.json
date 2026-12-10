@@ -349,7 +349,7 @@
         "recommended_cap_usd",
         "per_stage"
       ],
-      "description": "The page-counted, every-stage estimate (R7C.5). low from observed per-page costs, high from each stage's gate ceiling, recommended_cap_usd = ceil(low_usd * (1 + cap_margin)) and strictly below high_usd. All figures USD.",
+      "description": "The page-counted, every-stage estimate (R7C.5). low from observed per-page costs, high from each stage's gate ceiling, recommended_cap_usd = ceil(low_usd * (1 + cap_margin)) and strictly below high_usd, unless the record carries max_billable_usd (see recommended_cap_usd). All figures USD.",
       "properties": {
         "basis": { "enum": ["page-counted", "per-card-fallback"] },
         "partial": { "type": "boolean", "description": "true when one or more fetches fell back to the per-card heuristic." },
@@ -359,8 +359,14 @@
         },
         "cap_margin": { "type": "number", "minimum": 0, "description": "rates.py CAP_MARGIN; 0.5 at design time." },
         "low_usd": { "type": "number", "minimum": 0 },
-        "high_usd": { "type": "number", "minimum": 0 },
-        "recommended_cap_usd": { "type": "number", "minimum": 0 },
+        "high_usd": { "type": "number", "minimum": 0, "description": "Expected high on the first attempt of every request." },
+        "recommended_cap_usd": {
+          "type": "number",
+          "minimum": 0,
+          "description": "When max_billable_usd is present: the larger of the margin cap (low_usd * (1 + cap_margin), rounded up) and the one-OCR-page-plus-retry floor (0.21, release/rates.py OCR_PAGE_WITH_RETRY_USD rounded up to the cent), never below low_usd * (1 + cap_margin), and strictly below max_billable_usd; it may exceed high_usd. Without max_billable_usd: ceil(low_usd * (1 + cap_margin)), strictly below high_usd."
+        },
+        "retry_ceiling_usd": { "type": "number", "minimum": 0, "description": "Optional. The most the retries of every priced page can add (priced pages * 0.132705)." },
+        "max_billable_usd": { "type": "number", "minimum": 0, "description": "Optional; present with retry_ceiling_usd. high_usd + retry_ceiling_usd: the most this tranche can bill." },
         "fallback_cards": {
           "type": "array",
           "maxItems": 200,
@@ -446,6 +452,8 @@
             "low_usd": { "type": "number", "minimum": 0 },
             "high_usd": { "type": "number", "minimum": 0 },
             "recommended_cap_usd": { "type": "number", "minimum": 0 },
+            "retry_ceiling_usd": { "type": "number", "minimum": 0 },
+            "max_billable_usd": { "type": "number", "minimum": 0 },
             "judge_figure_label": { "enum": ["metered", "table-estimate"] },
             "partial": { "type": "boolean" }
           }
