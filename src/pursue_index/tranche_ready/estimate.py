@@ -2,11 +2,17 @@
 
 A projection of ``release.rates.cost_band`` -- the same pricing the poll
 issue and ``ingest approve`` quote -- into the schema's shape: per-stage
-per-page rates and totals, the low and expected-high totals, and the
-recommended cap (``rates.recommended_cap``: ``ceil(low * (1 + CAP_MARGIN))``
-while that stays below the expected high). Nothing is priced here. ``high_usd``
-prices each OCR page at its first request; the schema has no field for the OCR
-retry ceiling, so this record does not carry it.
+per-page rates and totals, the low and expected-high totals, the OCR retry
+ceiling and the most the tranche can bill, and the recommended cap. Nothing is
+priced here.
+
+``high_usd`` prices each OCR page at its first request; ``retry_ceiling_usd``
+is the band's ``ocr_retry_ceiling`` (every priced page retried once) and
+``max_billable_usd`` is ``high_usd`` plus it. The cap is ``cost_band``'s:
+``ceil(low * (1 + CAP_MARGIN))``, never below one OCR page plus its retry
+(``rates.OCR_PAGE_WITH_RETRY_USD`` in whole cents), and strictly below
+``max_billable_usd`` -- so a 1-page record quotes the $0.21 the approval
+prompt quotes, which sits above ``high_usd``.
 """
 
 from __future__ import annotations
@@ -47,9 +53,13 @@ def estimate_block(
     ]
     # Totals are the sums of the per-stage figures the record shows, so the
     # record adds up (the consumer's check holds the stage sum to low_usd
-    # within a cent), and the cap is the rates formula over that low.
+    # within a cent). The cap is cost_band's formula, with its OCR floor, over
+    # that low: the consumer holds the cap to the low it reads, and the summed
+    # low can sit a cent off band.low (36.62 vs 36.63 on 1,140 pages).
     low = round(sum(s["low_usd"] for s in stages), 2)
     high = round(sum(s["high_usd"] for s in stages), 2)
+    retry = round(band.ocr_retry_ceiling, 2)
+    floor = rates.OCR_PAGE_WITH_RETRY_USD if band.ocr_retry_ceiling > 0 else 0.0
     return {
         "basis": "per-card-fallback" if counted_pages == 0 and band.partial else "page-counted",
         "partial": band.partial,
@@ -57,7 +67,9 @@ def estimate_block(
         "cap_margin": rates.CAP_MARGIN,
         "low_usd": low,
         "high_usd": high,
-        "recommended_cap_usd": float(rates.recommended_cap(low, high)),
+        "recommended_cap_usd": float(rates.recommended_cap(low, high, floor=floor)),
+        "retry_ceiling_usd": retry,
+        "max_billable_usd": round(high + retry, 2),
         "fallback_cards": list(fallback_card_ids),
         "per_stage": stages,
     }
