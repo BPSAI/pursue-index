@@ -2,9 +2,11 @@
 
 A projection of ``release.rates.cost_band`` -- the same pricing the poll
 issue and ``ingest approve`` quote -- into the schema's shape: per-stage
-per-page rates and totals, the low and worst-case totals, and the
+per-page rates and totals, the low and expected-high totals, and the
 recommended cap (``rates.recommended_cap``: ``ceil(low * (1 + CAP_MARGIN))``
-while that stays below the worst case). Nothing is priced here.
+while that stays below the expected high). Nothing is priced here. ``high_usd``
+prices each OCR page at its first request; the schema has no field for the OCR
+retry ceiling, so this record does not carry it.
 """
 
 from __future__ import annotations

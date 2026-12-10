@@ -11,16 +11,19 @@ Two rates per stage:
 * ``low`` — observed per-page spend (Release 7), metered at the prices in force
   when measured (clean: Haiku at $0.80 / $4 per MTok). It is a historical record
   and is not restated when a price changes.
-* ``high`` — the stage's worst case: every request bills its full
+* ``high`` — the stage's expected high: each request bills its full
   ``max_tokens`` of output and an input sized from the largest thing the stage
   can be handed, with uncached input at the cache-write premium. The
   assumptions are written out below, except the Claude prices: those are the
   current published ones in ``pursue_index.model_rates``, which the clean and
-  OCR cost caps also use. ``ocr``'s is also what that cap reserves for a page's
-  first request; a retry of a truncated reply reserves its own, larger worst case.
+  OCR cost caps also use. For ``ocr`` it is the worst case of a page's first
+  request, which is also what that cap reserves for it. A page whose reply is
+  cut off is asked once more, and that retry can add up to
+  ``OCR_RETRY_WORST_USD`` per page; a band carries that as
+  ``ocr_retry_ceiling``, so the most a tranche can bill is ``high`` plus it.
 
 The recommended cap is ``low`` plus ``CAP_MARGIN``, rounded up, and must sit
-below ``high``: a cap at or above the worst case could never bind.
+below ``high``: a cap at or above the expected high could never bind.
 """
 
 from __future__ import annotations
@@ -36,7 +39,7 @@ from pursue_index import model_rates
 
 @dataclass(frozen=True)
 class StageRate:
-    """Low (observed) and high (worst-case) USD per page for one stage."""
+    """Low (observed) and high (expected-high) USD per page for one stage."""
 
     low: float
     high: float
@@ -108,6 +111,8 @@ RATES_TABLE: dict[str, StageRate] = {
 }
 # The OCR retry's worst case: the same input, output at its 8,192 ceiling.
 OCR_RETRY_WORST_USD = _usd(_OCR_IN_TOKENS, _SONNET_CACHE_WRITE, OCR_RETRY_MAX_TOKENS, _SONNET_OUT)
+# The most one OCR page can bill: its first request and its retry, both at worst.
+OCR_PAGE_WITH_RETRY_USD = RATES_TABLE["ocr"].high + OCR_RETRY_WORST_USD
 
 
 JUDGE_METERED = "metered"
@@ -172,6 +177,10 @@ class CostBand:
     ``pages`` is what was priced: the ``counted_pages`` plus
     ``AVG_PAGES_PER_CARD`` for each card in ``fallback_card_ids`` (cards whose
     page count could not be obtained). Any fallback makes the band ``partial``.
+
+    ``high`` is the expected high, each OCR page priced at its first request.
+    ``ocr_retry_ceiling`` is the most OCR retries can add on top: every priced
+    page retried once at ``OCR_RETRY_WORST_USD``.
     """
 
     pages: int
@@ -182,6 +191,7 @@ class CostBand:
     judge_label: str = JUDGE_TABLE_ESTIMATE
     counted_pages: int = 0
     fallback_card_ids: tuple[str, ...] = ()
+    ocr_retry_ceiling: float = 0.0
 
     @property
     def partial(self) -> bool:
@@ -198,14 +208,14 @@ def check_cap_room(table: Mapping[str, StageRate]) -> None:
     if low * (1 + CAP_MARGIN) >= high:
         raise RatesTableError(
             f"no room for a cap: low ${low:.5f}/page x {1 + CAP_MARGIN:g} reaches "
-            f"the worst case ${high:.5f}/page; fix the rates table"
+            f"the expected high ${high:.5f}/page; fix the rates table"
         )
 
 
 def recommended_cap(low: float, high: float) -> float:
     """``low * (1 + CAP_MARGIN)`` rounded up to a whole dollar, below ``high``.
 
-    A tranche small enough that the whole dollar would reach the worst case
+    A tranche small enough that the whole dollar would reach the expected high
     gets the next cent instead, so the cap still binds.
     """
     margin = low * (1 + CAP_MARGIN)
@@ -242,7 +252,9 @@ def cost_band(
     }
     low = sum(s.low for s in stages.values())
     high = sum(s.high for s in stages.values())
+    retry_ceiling = priced * OCR_RETRY_WORST_USD if "ocr" in table else 0.0
     return CostBand(
         pages=priced, stages=stages, low=low, high=high, cap=recommended_cap(low, high),
         judge_label=judge_label, counted_pages=pages, fallback_card_ids=fallback,
+        ocr_retry_ceiling=retry_ceiling,
     )
