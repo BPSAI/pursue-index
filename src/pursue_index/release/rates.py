@@ -23,7 +23,10 @@ Two rates per stage:
   ``ocr_retry_ceiling``, so the most a tranche can bill is ``high`` plus it.
 
 The recommended cap is ``low`` plus ``CAP_MARGIN``, rounded up, and must sit
-below ``high``: a cap at or above the expected high could never bind.
+below ``high``: a cap at or above the expected high could never bind. A tranche
+with pages never gets a cap below ``OCR_PAGE_WITH_RETRY_USD``, so a single page
+can still send its retry; for a 1-page tranche that floor is above ``high`` and
+the cap binds against ``high`` plus ``ocr_retry_ceiling`` instead.
 """
 
 from __future__ import annotations
@@ -212,12 +215,25 @@ def check_cap_room(table: Mapping[str, StageRate]) -> None:
         )
 
 
-def recommended_cap(low: float, high: float) -> float:
-    """``low * (1 + CAP_MARGIN)`` rounded up to a whole dollar, below ``high``.
+def recommended_cap(low: float, high: float, *, floor: float = 0.0) -> float:
+    """``low * (1 + CAP_MARGIN)`` rounded up to a whole dollar, below ``high``,
+    and never below ``floor`` (rounded up to the cent).
 
     A tranche small enough that the whole dollar would reach the expected high
-    gets the next cent instead, so the cap still binds.
+    gets the next cent instead, so the cap still binds. ``cost_band`` passes
+    ``OCR_PAGE_WITH_RETRY_USD`` as the floor for a tranche with pages, so one
+    OCR page can always send its retry; on a 1-page tranche that floor sits
+    above ``high``, and the cap then binds against ``high`` plus the band's
+    ``ocr_retry_ceiling`` instead.
     """
+    return max(_margin_cap(low, high), _cents_up(floor))
+
+
+def _cents_up(usd: float) -> float:
+    return round(math.ceil(round(usd * 100, 9)) / 100, 2)
+
+
+def _margin_cap(low: float, high: float) -> float:
     margin = low * (1 + CAP_MARGIN)
     for step in (1.0, 0.01):
         cap = round(math.ceil(round(margin / step, 9)) * step, 2)
@@ -252,9 +268,12 @@ def cost_band(
     }
     low = sum(s.low for s in stages.values())
     high = sum(s.high for s in stages.values())
-    retry_ceiling = priced * OCR_RETRY_WORST_USD if "ocr" in table else 0.0
+    has_ocr = "ocr" in table and priced > 0
+    retry_ceiling = priced * OCR_RETRY_WORST_USD if has_ocr else 0.0
+    floor = OCR_PAGE_WITH_RETRY_USD if has_ocr else 0.0
     return CostBand(
-        pages=priced, stages=stages, low=low, high=high, cap=recommended_cap(low, high),
+        pages=priced, stages=stages, low=low, high=high,
+        cap=recommended_cap(low, high, floor=floor),
         judge_label=judge_label, counted_pages=pages, fallback_card_ids=fallback,
         ocr_retry_ceiling=retry_ceiling,
     )

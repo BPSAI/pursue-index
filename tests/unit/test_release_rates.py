@@ -12,6 +12,7 @@ import math
 
 import pytest
 
+from pursue_index.ocr.budget import MAX_CALL_USD, RETRY_CALL_USD
 from pursue_index.release import rates
 from pursue_index.release.rates import (
     CAP_MARGIN,
@@ -82,11 +83,27 @@ def test_table_whose_low_exceeds_high_reports_an_error() -> None:
         cost_band(100, table=inverted)
 
 
-def test_small_tranche_cap_stays_below_the_worst_case() -> None:
-    """Whole-dollar rounding would put a 1-page cap ($1) above the page's
-    worst case (~$0.19); the cap falls back to cents rather than not binding."""
+def test_small_tranche_cap_fits_one_ocr_retry_and_binds_below_the_most_billable() -> None:
+    """A 1-page cap must leave room for the OCR page's first request and its
+    retry (~$0.204), or a page cut off at 4,096 output tokens fails its card.
+    That floor sits above the 1-page expected high (~$0.19), so the cap is held
+    below the real maximum instead: expected high plus the OCR retry ceiling.
+    Whole-dollar rounding ($1) would still not bind, so the cap stays in cents."""
     band = cost_band(1)
-    assert band.low * (1 + CAP_MARGIN) <= band.cap < band.high
+    assert band.cap >= MAX_CALL_USD + RETRY_CALL_USD
+    assert band.low * (1 + CAP_MARGIN) <= band.cap < band.high + band.ocr_retry_ceiling
+    assert band.cap < 1.0
+
+
+def test_large_tranche_cap_is_unchanged_by_the_retry_floor() -> None:
+    """1,000 pages: low $32.13 x 1.5 = $48.20, rounded up to $49 (as before)."""
+    assert cost_band(1_000).cap == 49.0
+
+
+def test_empty_tranche_cap_is_zero() -> None:
+    """No pages, no OCR: the floor does not apply and the cap stays $0."""
+    band = cost_band(0)
+    assert (band.low, band.high, band.cap) == (0.0, 0.0, 0.0)
 
 
 class _StubHardCapLedger:
