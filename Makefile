@@ -176,11 +176,17 @@ OCR_MAX_UNVERIFIABLE ?= 5
 # Same shape for a published PDF card still without a registry row more than 3 days after
 # its release date (unregistered-stale). Measured 2026-11-21: 0 such cards; default 2.
 OCR_MAX_UNREGISTERED_STALE ?= 2
+# Optional: a file listing this tranche's own new PDF card ids, one per line, when its
+# card pages publish before their OCR has run (visual first). Those cards are listed and
+# recorded separately and kept out of OCR_MAX_UNVERIFIABLE; every other card counts as
+# always, and a sha mismatch on a listed card still fails. Unset, the command is unchanged.
+#   make ship-ready OCR_EXEMPT_UNVERIFIABLE_FILE=<file of card ids>
+OCR_EXEMPT_UNVERIFIABLE_FILE ?=
 .PHONY: ocr-input-freshness
 # Under `make -j` it must still wait for the ship-env guard.
 ocr-input-freshness: ship-env
 ocr-input-freshness:
-	@$(PYTHON) scripts/check_ocr_input_freshness.py --record data/ocr-input-freshness.json --max-unverifiable $(OCR_MAX_UNVERIFIABLE) --max-unregistered-stale $(OCR_MAX_UNREGISTERED_STALE)
+	@$(PYTHON) scripts/check_ocr_input_freshness.py --record data/ocr-input-freshness.json --max-unverifiable $(OCR_MAX_UNVERIFIABLE) --max-unregistered-stale $(OCR_MAX_UNREGISTERED_STALE)$(if $(OCR_EXEMPT_UNVERIFIABLE_FILE), --exempt-unverifiable-cards $(call shq,$(OCR_EXEMPT_UNVERIFIABLE_FILE)))
 
 .PHONY: asset-budget
 # Fail-closed static-asset size gate (mirrors release-gate steps 4d + 6c).
