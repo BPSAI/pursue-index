@@ -6,6 +6,7 @@ is each request sent, retries included.
 
 from __future__ import annotations
 
+import math
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -24,6 +25,7 @@ from pursue_index.ocr.budget import (
     OcrBudget,
     budget_for,
 )
+from pursue_index.release.rates import OCR_MIN_CAP_USD
 from tests.support.ocr_sdk import PAGE_USD, Sdk, answer, install_sdk, status_error, usage
 
 
@@ -89,7 +91,8 @@ def test_a_call_never_costs_more_than_its_reservation() -> None:
     assert worst / 1e6 <= MAX_CALL_USD
 
 
-@pytest.mark.parametrize("output_tokens", [200, 8_192])
+# 4,096 is the most output a first request can bill (its ``max_tokens``).
+@pytest.mark.parametrize("output_tokens", [200, 4_096])
 def test_the_cap_is_passed_by_at_most_one_page(output_tokens: int, sdk: Sdk) -> None:
     sdk.delay = 0.001
     page_usd = (1_000 * 3.00 + output_tokens * 15.00) / 1e6
@@ -128,9 +131,13 @@ def test_a_retried_page_pays_for_the_attempt_that_failed(sdk: Sdk) -> None:
 
 
 def test_no_retry_is_sent_once_the_cap_is_reached(sdk: Sdk) -> None:
+    """Earlier pages left less than one worst-case request under the cap, so the
+    timed-out attempt, counted at its worst case, reaches it."""
+    budget = _budget(OCR_MIN_CAP_USD)
+    budget.charge(lambda: answer(None), worst_usd=OCR_MIN_CAP_USD - MAX_CALL_USD / 2)
     sdk.script = [timeout()]
     with pytest.raises(BudgetReachedError):
-        ocr_llm.ocr_image(_page(), _budget(0.05))
+        ocr_llm.ocr_image(_page(), budget)
     assert sdk.sent == 1
 
 
@@ -153,18 +160,23 @@ def test_an_answer_without_usage_is_counted_at_worst_case(used: object) -> None:
 
 
 def test_a_stopped_budget_releases_the_pages_waiting_for_room(sdk: Sdk) -> None:
-    """Ctrl-C: a page that was still waiting must not be sent afterwards."""
-    budget = _budget(0.05)
-    started, release = threading.Event(), threading.Event()
+    """Ctrl-C: a page that was still waiting must not be sent afterwards. At the
+    minimum cap, three requests' reservations pass it, so a fourth waits."""
+    budget = _budget(OCR_MIN_CAP_USD)
+    in_room = math.floor(OCR_MIN_CAP_USD / MAX_CALL_USD) + 1
+    started = [threading.Event() for _ in range(in_room)]
+    release = threading.Event()
 
-    def slow() -> Any:
-        started.set()
+    def slow(started_now: threading.Event) -> Any:
+        started_now.set()
         assert release.wait(5)
         return answer(usage())
 
-    with ThreadPoolExecutor(2) as pool:
-        in_flight = pool.submit(budget.charge, slow)
-        assert started.wait(5)
+    with ThreadPoolExecutor(in_room + 1) as pool:
+        in_flight = [
+            pool.submit(budget.charge, lambda event=event: slow(event)) for event in started
+        ]
+        assert all(event.wait(5) for event in started)
         waiting = pool.submit(ocr_llm.ocr_image, _page(), budget)
         budget.stop()
         try:
@@ -172,6 +184,9 @@ def test_a_stopped_budget_releases_the_pages_waiting_for_room(sdk: Sdk) -> None:
                 waiting.result(5)
         finally:
             release.set()
-        in_flight.result(5)
+        for request in in_flight:
+            request.result(5)
     assert sdk.sent == 0
-    assert budget.spent_usd == pytest.approx(PAGE_USD), "the page in flight is still counted"
+    assert budget.spent_usd == pytest.approx(in_room * PAGE_USD), (
+        "the pages in flight are still counted"
+    )

@@ -11,15 +11,22 @@ Two rates per stage:
 * ``low`` — observed per-page spend (Release 7), metered at the prices in force
   when measured (clean: Haiku at $0.80 / $4 per MTok). It is a historical record
   and is not restated when a price changes.
-* ``high`` — the stage's worst case: every request bills its full
+* ``high`` — the stage's expected high: each request bills its full
   ``max_tokens`` of output and an input sized from the largest thing the stage
   can be handed, with uncached input at the cache-write premium. The
   assumptions are written out below, except the Claude prices: those are the
   current published ones in ``pursue_index.model_rates``, which the clean and
-  OCR cost caps also use. ``ocr``'s is also what that cap reserves per request.
+  OCR cost caps also use. For ``ocr`` it is the worst case of a page's first
+  request, which is also what that cap reserves for it. A page whose reply is
+  cut off is asked once more, and that retry can add up to
+  ``OCR_RETRY_WORST_USD`` per page; a band carries that as
+  ``ocr_retry_ceiling``, so the most a tranche can bill is ``high`` plus it.
 
 The recommended cap is ``low`` plus ``CAP_MARGIN``, rounded up, and must sit
-below ``high``: a cap at or above the worst case could never bind.
+below ``high``: a cap at or above the expected high could never bind. A tranche
+with pages never gets a cap below ``OCR_PAGE_WITH_RETRY_USD``, so a single page
+can still send its retry; for a 1-page tranche that floor is above ``high`` and
+the cap binds against ``high`` plus ``ocr_retry_ceiling`` instead.
 """
 
 from __future__ import annotations
@@ -35,7 +42,7 @@ from pursue_index import model_rates
 
 @dataclass(frozen=True)
 class StageRate:
-    """Low (observed) and high (worst-case) USD per page for one stage."""
+    """Low (observed) and high (expected-high) USD per page for one stage."""
 
     low: float
     high: float
@@ -56,16 +63,20 @@ _M = 1_000_000
 # OCR: Sonnet vision, one page image per call (ocr/llm.py). The image is
 # downscaled to a 1568px long edge, which Anthropic bills at <= ~1,600 tokens;
 # the system prompt is under 1,000. All input at the cache-write rate
-# (1.25 x $3), output at its max_tokens=8192 ceiling.
+# (1.25 x $3). A page is first asked for at OCR_FIRST_MAX_TOKENS of output, and
+# only a reply cut off there is asked for once more at OCR_RETRY_MAX_TOKENS.
+# ``high`` is the first request's worst case, output at its 4,096 ceiling; the
+# retry is reserved at its own worst case, OCR_RETRY_WORST_USD, when it is sent.
+OCR_FIRST_MAX_TOKENS = 4_096
+OCR_RETRY_MAX_TOKENS = 8_192
 WORST_CASE_IMAGE_INPUT_TOKENS = 1_600 + 1_000 + 20  # image + system prompt + slack
 CACHE_WRITE_MULTIPLE = 1.25  # Anthropic cache-write premium over the input rate
 _OCR_IN_TOKENS = WORST_CASE_IMAGE_INPUT_TOKENS
-_OCR_OUT_TOKENS = 8_192
 _SONNET_CACHE_WRITE = model_rates.SONNET_4_6.cache_write_5m
 _SONNET_OUT = model_rates.SONNET_4_6.output
 # clean: Haiku over one OCR page (clean/client.py). The page is at most OCR's
-# 8,192-token output; the system prompt is under 1,000. Output at
-# max_tokens=4096.
+# 8,192-token output, which a retried page can still reach; the system prompt
+# is under 1,000. Output at max_tokens=4096.
 _CLEAN_IN_TOKENS = 8_192 + 1_000 + 20
 _CLEAN_OUT_TOKENS = 4_096
 _HAIKU = model_rates.HAIKU_4_5
@@ -89,7 +100,7 @@ def _usd(in_tokens: int, in_rate: float, out_tokens: int = 0, out_rate: float = 
 RATES_TABLE: dict[str, StageRate] = {
     "ocr": StageRate(
         low=0.0130,
-        high=_usd(_OCR_IN_TOKENS, _SONNET_CACHE_WRITE, _OCR_OUT_TOKENS, _SONNET_OUT),
+        high=_usd(_OCR_IN_TOKENS, _SONNET_CACHE_WRITE, OCR_FIRST_MAX_TOKENS, _SONNET_OUT),
     ),
     "clean": StageRate(
         low=0.0026,
@@ -101,6 +112,10 @@ RATES_TABLE: dict[str, StageRate] = {
     ),
     "embed": StageRate(low=0.00003, high=_usd(_EMBED_TOKENS, _VOYAGE)),
 }
+# The OCR retry's worst case: the same input, output at its 8,192 ceiling.
+OCR_RETRY_WORST_USD = _usd(_OCR_IN_TOKENS, _SONNET_CACHE_WRITE, OCR_RETRY_MAX_TOKENS, _SONNET_OUT)
+# The most one OCR page can bill: its first request and its retry, both at worst.
+OCR_PAGE_WITH_RETRY_USD = RATES_TABLE["ocr"].high + OCR_RETRY_WORST_USD
 
 
 JUDGE_METERED = "metered"
@@ -165,6 +180,10 @@ class CostBand:
     ``pages`` is what was priced: the ``counted_pages`` plus
     ``AVG_PAGES_PER_CARD`` for each card in ``fallback_card_ids`` (cards whose
     page count could not be obtained). Any fallback makes the band ``partial``.
+
+    ``high`` is the expected high, each OCR page priced at its first request.
+    ``ocr_retry_ceiling`` is the most OCR retries can add on top: every priced
+    page retried once at ``OCR_RETRY_WORST_USD``.
     """
 
     pages: int
@@ -175,6 +194,7 @@ class CostBand:
     judge_label: str = JUDGE_TABLE_ESTIMATE
     counted_pages: int = 0
     fallback_card_ids: tuple[str, ...] = ()
+    ocr_retry_ceiling: float = 0.0
 
     @property
     def partial(self) -> bool:
@@ -191,16 +211,34 @@ def check_cap_room(table: Mapping[str, StageRate]) -> None:
     if low * (1 + CAP_MARGIN) >= high:
         raise RatesTableError(
             f"no room for a cap: low ${low:.5f}/page x {1 + CAP_MARGIN:g} reaches "
-            f"the worst case ${high:.5f}/page; fix the rates table"
+            f"the expected high ${high:.5f}/page; fix the rates table"
         )
 
 
-def recommended_cap(low: float, high: float) -> float:
-    """``low * (1 + CAP_MARGIN)`` rounded up to a whole dollar, below ``high``.
+def recommended_cap(low: float, high: float, *, floor: float = 0.0) -> float:
+    """``low * (1 + CAP_MARGIN)`` rounded up to a whole dollar, below ``high``,
+    and never below ``floor`` (rounded up to the cent).
 
-    A tranche small enough that the whole dollar would reach the worst case
-    gets the next cent instead, so the cap still binds.
+    A tranche small enough that the whole dollar would reach the expected high
+    gets the next cent instead, so the cap still binds. ``cost_band`` passes
+    ``OCR_PAGE_WITH_RETRY_USD`` as the floor for a tranche with pages, so one
+    OCR page can always send its retry; on a 1-page tranche that floor sits
+    above ``high``, and the cap then binds against ``high`` plus the band's
+    ``ocr_retry_ceiling`` instead.
     """
+    return max(_margin_cap(low, high), _cents_up(floor))
+
+
+def _cents_up(usd: float) -> float:
+    return round(math.ceil(round(usd * 100, 9)) / 100, 2)
+
+
+# The smallest paid OCR cap ``ocr.budget.budget_for`` accepts: one page's first
+# request plus its retry, in whole cents, so a page alone can always send its retry.
+OCR_MIN_CAP_USD = _cents_up(OCR_PAGE_WITH_RETRY_USD)
+
+
+def _margin_cap(low: float, high: float) -> float:
     margin = low * (1 + CAP_MARGIN)
     for step in (1.0, 0.01):
         cap = round(math.ceil(round(margin / step, 9)) * step, 2)
@@ -235,7 +273,12 @@ def cost_band(
     }
     low = sum(s.low for s in stages.values())
     high = sum(s.high for s in stages.values())
+    has_ocr = "ocr" in table and priced > 0
+    retry_ceiling = priced * OCR_RETRY_WORST_USD if has_ocr else 0.0
+    floor = OCR_PAGE_WITH_RETRY_USD if has_ocr else 0.0
     return CostBand(
-        pages=priced, stages=stages, low=low, high=high, cap=recommended_cap(low, high),
+        pages=priced, stages=stages, low=low, high=high,
+        cap=recommended_cap(low, high, floor=floor),
         judge_label=judge_label, counted_pages=pages, fallback_card_ids=fallback,
+        ocr_retry_ceiling=retry_ceiling,
     )

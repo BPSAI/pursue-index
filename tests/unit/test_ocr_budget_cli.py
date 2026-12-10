@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import math
 import threading
 from collections.abc import Iterator
 from pathlib import Path
@@ -21,9 +22,16 @@ from pursue_index.cli.commands import app
 from pursue_index.config import settings
 from pursue_index.ocr import pipeline as ocr_pipeline
 from pursue_index.ocr import pooled as ocr_pooled
-from pursue_index.ocr.budget import budget_for
+from pursue_index.ocr.budget import MAX_CALL_USD, budget_for
+from pursue_index.release.rates import OCR_MIN_CAP_USD
 from pursue_index.scrape.types import CardMetadata, Manifest
-from tests.support.ocr_sdk import PAGE_USD, Sdk, install_sdk, status_error
+from tests.support.ocr_sdk import (
+    WORST_TOKENS,
+    WORST_USD,
+    Sdk,
+    install_sdk,
+    status_error,
+)
 
 OLD_ROWS = '{"page": 1, "text": "old", "confidence": 91.0, "engine": "llm"}\n'
 CARDS = {"a": 3, "b": 4, "c": 2}  # pages per card
@@ -98,12 +106,26 @@ def _assert_unfinished(card_id: str) -> None:
     assert _rows(card_id) == OLD_ROWS
 
 
+@pytest.fixture
+def worst(sdk: Sdk) -> Sdk:
+    """Every page costs what its first request could at most, so a cap no lower
+    than ``OCR_MIN_CAP_USD`` is reached within a few pages."""
+    sdk.tokens = WORST_TOKENS
+    return sdk
+
+
+def test_a_worst_page_costs_what_its_request_reserves() -> None:
+    assert pytest.approx(MAX_CALL_USD) == WORST_USD
+
+
 @pytest.mark.parametrize("engine", PAID)
-def test_the_cap_reached_mid_card(engine: str, sdk: Sdk, tmp_path: Path) -> None:
-    result = _run(tmp_path, engine, "--budget-usd", str(4.5 * PAGE_USD))
+def test_the_cap_reached_mid_card(engine: str, worst: Sdk, tmp_path: Path) -> None:
+    cap = 4.5 * WORST_USD
+    result = _run(tmp_path, engine, "--budget-usd", str(cap))
     assert result.exit_code == 2, result.output
-    assert sdk.sent == 5, "three pages of a, two of b, and nothing after the cap"
-    assert "BUDGET EXCEEDED: Cost cap $0.0810 reached (running $0.0900)" in result.output
+    assert worst.sent == 5, "three pages of a, two of b, and nothing after the cap"
+    stop = f"BUDGET EXCEEDED: Cost cap ${cap:.4f} reached (running ${5 * WORST_USD:.4f})"
+    assert stop in result.output
     assert len(_rows("a").splitlines()) == 3
     _assert_unfinished("b")
     assert _meta("b")["page_count"] == 2
@@ -111,22 +133,24 @@ def test_the_cap_reached_mid_card(engine: str, sdk: Sdk, tmp_path: Path) -> None
 
     again = _run(tmp_path, engine, "--budget-usd", "1")
     assert again.exit_code == 0, again.output
-    assert sdk.sent == sum(CARDS.values()), "pages already paid for come from the cache"
+    assert worst.sent == sum(CARDS.values()), "pages already paid for come from the cache"
 
 
-def test_the_cap_reached_between_cards(sdk: Sdk, tmp_path: Path) -> None:
-    result = _run(tmp_path, "llm-dots", "--budget-usd", str(2.5 * PAGE_USD))
+def test_the_cap_reached_between_cards(worst: Sdk, tmp_path: Path) -> None:
+    """The minimum cap is passed by a's third and last page."""
+    assert 2 * WORST_USD < OCR_MIN_CAP_USD <= 3 * WORST_USD
+    result = _run(tmp_path, "llm-dots", "--budget-usd", str(OCR_MIN_CAP_USD))
     assert result.exit_code == 2, result.output
-    assert sdk.sent == 3
+    assert worst.sent == 3
     assert _meta("a")["status"] == "ok"
     for card_id in "bc":
         _assert_unfinished(card_id)
         assert _meta(card_id)["page_count"] == 0
 
 
-def test_a_cap_passed_by_the_last_page_is_still_reported(sdk: Sdk, tmp_path: Path) -> None:
-    result = _run(tmp_path, "llm", "--budget-usd", str(8.5 * PAGE_USD))
-    assert sdk.sent == 9
+def test_a_cap_passed_by_the_last_page_is_still_reported(worst: Sdk, tmp_path: Path) -> None:
+    result = _run(tmp_path, "llm", "--budget-usd", str(8.5 * WORST_USD))
+    assert worst.sent == 9
     assert all(_meta(card_id)["status"] == "ok" for card_id in CARDS)
     assert result.exit_code == 2
     assert "BUDGET EXCEEDED" in result.output
@@ -136,9 +160,10 @@ def test_a_cap_passed_by_the_last_page_is_still_reported(sdk: Sdk, tmp_path: Pat
 def test_a_rejected_key_is_free_and_reported_as_itself(
     status: int, sdk: Sdk, tmp_path: Path
 ) -> None:
-    """The cap is below one worst-case request, so counting any would reach it."""
+    """Counted at its worst case, every request after the first two would reach
+    the cap."""
     sdk.script = [status_error(status, f"rejected with {status}")] * 9
-    result = _run(tmp_path, "llm-dots", "--budget-usd", "0.05")
+    result = _run(tmp_path, "llm-dots", "--budget-usd", str(OCR_MIN_CAP_USD))
     assert result.exit_code == 1, result.output
     assert f"rejected with {status}" in result.output
     assert "$0.0000 spent" in result.output
@@ -154,7 +179,7 @@ def test_a_request_refused_before_processing_is_free_and_shows_the_api_error(
 ) -> None:
     """Refused before any work, so it is free, and the cap is not what stopped the run."""
     sdk.script = [status_error(status, message)] * 9
-    result = _run(tmp_path, "llm-dots", "--budget-usd", "0.05")
+    result = _run(tmp_path, "llm-dots", "--budget-usd", str(OCR_MIN_CAP_USD))
     assert result.exit_code == 1, result.output
     assert message in result.output
     assert "$0.0000 spent" in result.output
@@ -171,9 +196,10 @@ def test_spend_is_printed_the_way_clean_prints_it(
     assert "done: 3 cards, $0.1620 spent.\n" in done.stdout
 
     monkeypatch.setattr("pursue_index.ocr.llm._prompt_version", lambda: "new")
-    stopped = _run(tmp_path, "llm", "--budget-usd", "0.08")
-    assert "OCR pass summary — $0.0900\n" in stopped.stdout
-    assert "stopped: 1 cards, $0.0900 spent.\n" in stopped.stdout
+    sdk.tokens = WORST_TOKENS
+    stopped = _run(tmp_path, "llm", "--budget-usd", str(OCR_MIN_CAP_USD))
+    assert f"OCR pass summary — ${3 * WORST_USD:.4f}\n" in stopped.stdout
+    assert f"stopped: 1 cards, ${3 * WORST_USD:.4f} spent.\n" in stopped.stdout
 
 
 @pytest.mark.parametrize("engine", PAID)
@@ -184,6 +210,21 @@ def test_a_paid_engine_is_refused_without_a_usable_cap(
     result = _run(tmp_path, engine, *(["--budget-usd", value] if value else []))
     assert result.exit_code == 2
     assert f"--budget-usd: OCR engine '{engine}' is paid" in result.output
+    assert sdk.sent == 0
+    assert all(_meta(c)["status"] == "ok" and _rows(c) == OLD_ROWS for c in CARDS)
+
+
+@pytest.mark.parametrize("engine", PAID)
+def test_a_cap_below_one_page_and_its_retry_is_refused(
+    engine: str, sdk: Sdk, tmp_path: Path
+) -> None:
+    result = _run(tmp_path, engine, "--budget-usd", "0.2")
+    assert result.exit_code == 2
+    assert result.exception is None or isinstance(result.exception, SystemExit)
+    assert (
+        "--budget-usd: a paid OCR cap must be at least $0.21, one page's first request "
+        "plus its retry; got $0.20"
+    ) in result.output
     assert sdk.sent == 0
     assert all(_meta(c)["status"] == "ok" and _rows(c) == OLD_ROWS for c in CARDS)
 
@@ -217,20 +258,24 @@ def test_a_free_engine_needs_no_cap(extra: list[str], sdk: Sdk, tmp_path: Path) 
 
 
 def test_an_interrupted_run_sends_no_page_that_was_waiting_for_room(sdk: Sdk) -> None:
-    """The cap has room for one request at a time, so other pages are waiting."""
-    sdk.delay = 0.3
-    sent = threading.Event()
-    sdk.on_send = lambda _live: sent.set()
-    budget = budget_for("llm", 0.1)
+    """At the minimum cap, three requests' reservations (MAX_CALL_USD each) pass
+    it, so three are in flight and the other six pages are waiting for room."""
+    in_room = math.floor(OCR_MIN_CAP_USD / MAX_CALL_USD) + 1
+    assert in_room == 3
+    sdk.delay = 1.0
+    full = threading.Event()
+    sdk.on_send = lambda live: full.set() if live == in_room else None
+    budget = budget_for("llm", OCR_MIN_CAP_USD)
 
     async def interrupted_run() -> None:
         run = asyncio.create_task(ocr_pipeline.ocr_all(
-            _manifest(), engine="llm", force=True, page_concurrency=4, budget=budget
+            _manifest(), engine="llm", force=True, concurrency=len(CARDS),
+            page_concurrency=sum(CARDS.values()), budget=budget,
         ))
-        assert await asyncio.to_thread(sent.wait, 5)
+        assert await asyncio.to_thread(full.wait, 5)
         run.cancel()
         with pytest.raises(asyncio.CancelledError):
             await run
 
     asyncio.run(interrupted_run())  # returns once the card threads have ended
-    assert sdk.sent == 1
+    assert sdk.sent == in_room

@@ -19,6 +19,13 @@ from pursue_index.ocr import llm as ocr_llm
 
 PAGE_USD = 1_000 * 3.00 / 1e6 + 1_000 * 15.00 / 1e6  # what ``usage()`` costs
 
+# A first request at its worst: the whole prompt at the cache-write price and all
+# 4,096 output tokens. It costs ``ocr.budget.MAX_CALL_USD``.
+WORST_TOKENS: dict[str, int | None] = {
+    "input_tokens": 0, "output_tokens": 4_096, "cache_creation_input_tokens": 1_600 + 1_000 + 20,
+}
+WORST_USD = (2_620 * 3.75 + 4_096 * 15.00) / 1e6
+
 
 def usage(**tokens: int | None) -> SimpleNamespace:
     counts = {"input_tokens": 1_000, "output_tokens": 1_000,
@@ -44,7 +51,7 @@ def _page_width(request: dict[str, Any]) -> int:
 
 class Sdk:
     """``script`` is used up one entry per request; after it, every request is
-    answered with ``usage()``. An exception in the script is raised.
+    answered with ``usage(**tokens)``. An exception in the script is raised.
 
     A page is known by its width: ``pages`` lists the ones sent, and the content
     filter blocks those in ``blocked``."""
@@ -53,7 +60,9 @@ class Sdk:
         self.messages = self
         self.script: list[Any] = []
         self.pages: list[int] = []
+        self.requests: list[dict[str, Any]] = []
         self.blocked: set[int] = set()
+        self.tokens: dict[str, int | None] = {}
         self.delay = 0.0
         self.sent = self.live = self.peak = 0
         self.on_send: Callable[[int], None] = lambda _live: None
@@ -63,10 +72,11 @@ class Sdk:
         page = _page_width(request)
         with self._lock:
             self.pages.append(page)
+            self.requests.append(request)
             self.sent += 1
             self.live += 1
             self.peak = max(self.peak, self.live)
-            step = self.script.pop(0) if self.script else answer(usage())
+            step = self.script.pop(0) if self.script else answer(usage(**self.tokens))
             self.on_send(self.live)
         time.sleep(self.delay)
         with self._lock:

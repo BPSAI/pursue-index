@@ -16,6 +16,7 @@ import typer
 from pursue_index.cli.ocr_spend import ocr_budget_or_exit, run_ocr
 from pursue_index.cli.worklist import WorklistTrancheError, apply_worklist, exit_on_tranche_error
 from pursue_index.config import settings
+from pursue_index.release.rates import OCR_MIN_CAP_USD
 from pursue_index.scrape import load_manifest
 
 _OPT_MANIFEST = typer.Option(..., "--manifest", exists=True, dir_okay=False)
@@ -144,7 +145,8 @@ _OPT_BUDGET = typer.Option(
     None,
     "--budget-usd",
     help="Hard cost cap for the run. Required for the paid engines ('llm', 'llm-dots', "
-    "'auto'); ignored by the local ones. Requests in flight count at their worst case, so "
+    f"'auto'), and at least ${OCR_MIN_CAP_USD:.2f}, one page's first request plus its "
+    "retry; ignored by the local ones. Requests in flight count at their worst case, so "
     "up to one request's cost may be incurred past the cap. Once it is reached nothing more "
     "is sent, unfinished cards keep their previous pages, and the command exits 2.",
 )
