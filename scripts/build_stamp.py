@@ -9,6 +9,13 @@ to be published is exactly what that code wrote, and can check out that commit:
     python scripts/build_stamp.py write  --root . --builder-commit <sha> [--intermediates <tarball>]
     python scripts/build_stamp.py verify --root . [--require] [--public-ref origin/main]
                                          [--intermediates <tarball>]
+    python scripts/build_stamp.py restamp --root .
+
+``restamp`` re-hashes the bundle and keeps the existing stamp's builder commit and
+intermediates pin, refusing a missing or malformed stamp. It is for a finds-only
+change on top of a stamped build (``make finds-ready``), run only after
+``scripts/check_finds_only_change.py`` has shown that no code changed since that
+builder commit, so its code is still what built the bundle.
 
 The bundle is every file under ``BUNDLE_ROOTS`` that git tracks or would add
 (untracked, not ignored) except code
@@ -160,6 +167,19 @@ def build(root: Path, builder_commit: str, intermediates: Path | None = None) ->
     return stamp
 
 
+def restamp(root: Path, old: object) -> dict:
+    """``old`` re-hashed over ``root``'s bundle, keeping its builder commit and pin."""
+    if not isinstance(old, dict) or old.get("schema") != SCHEMA:
+        raise ValueError(f"existing stamp is not a {SCHEMA} stamp")
+    found = intermediates_problems(old)
+    if found:
+        raise ValueError("; ".join(found))
+    stamp = build(root, str(old.get("builder_commit")))  # build() refuses a non-sha
+    if "intermediates" in old:
+        stamp["intermediates"] = dict(old["intermediates"])
+    return stamp
+
+
 def problems(root: Path, stamp: dict) -> list[str]:
     """Why ``stamp`` does not describe ``root``'s bundle; ``[]`` when it does."""
     if stamp.get("schema") != SCHEMA:
@@ -209,6 +229,24 @@ def commit_problems(root: Path, commit: str, public_ref: str) -> list[str]:
     return []
 
 
+def _write_stamp(stamp_file: Path, stamp: dict) -> int:
+    stamp_file.write_text(json.dumps(stamp, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"build-stamp: {len(stamp['files'])} bundle files stamped -> {STAMP_PATH}")
+    return 0
+
+
+def _restamp_cmd(root: Path, stamp_file: Path) -> int:
+    if not stamp_file.is_file():
+        print(f"build-stamp: restamp refused, no {STAMP_PATH}", file=sys.stderr)
+        return 1
+    try:
+        stamp = restamp(root, json.loads(stamp_file.read_text(encoding="utf-8")))
+    except (ValueError, OSError) as exc:  # JSONDecodeError is a ValueError
+        print(f"build-stamp: restamp refused: {exc}", file=sys.stderr)
+        return 1
+    return _write_stamp(stamp_file, stamp)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -224,14 +262,16 @@ def main(argv: list[str] | None = None) -> int:
                    help="fail unless the builder commit is an ancestor of this ref")
     v.add_argument("--intermediates", type=Path, default=None,
                    help="fail unless this tarball's sha256 is the stamped one")
+    r = sub.add_parser("restamp", help="re-hash the bundle, keeping builder commit and pin")
+    r.add_argument("--root", type=Path, required=True)
     args = parser.parse_args(argv)
 
     stamp_file = args.root / STAMP_PATH
+    if args.cmd == "restamp":
+        return _restamp_cmd(args.root, stamp_file)
     if args.cmd == "write":
         stamp = build(args.root, args.builder_commit, args.intermediates)
-        stamp_file.write_text(json.dumps(stamp, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-        print(f"build-stamp: {len(stamp['files'])} bundle files stamped -> {STAMP_PATH}")
-        return 0
+        return _write_stamp(stamp_file, stamp)
 
     if not stamp_file.is_file():
         if args.require or args.intermediates is not None:

@@ -327,6 +327,15 @@ $ARGUMENTS
       report with the failure.
     - **14e. Draft PR and review packet (automated).** Open one draft PR per tranche, labelled
       `editorial-review-required`. The review packet goes in the private report, not in the PR.
+      Before committing the finds PR (and after any edit to it), run `make finds-ready`, not
+      `make ship-ready`: the finds PR sits on an already stamped build, and `ship-ready` refuses
+      it (finds are under a stamp code path, and `build-commit` needs `HEAD` on `origin/main`).
+      `finds-ready` first checks that every path changed since the stamp's builder commit is a
+      finds entry, a finds OG image, `web/public/llms.txt`, `web/public/llms-full.txt` or the
+      stamp, then regenerates `llms*.txt` and the finds OG images, runs the Astro build and the
+      asset budget, re-stamps keeping the builder commit and intermediates pin, re-checks the
+      allowlist and verifies the stamp. If the allowlist fails, the change is not finds-only:
+      ship it through the full release instead.
     - **14f. Publish (human).** Publishing is a human step: a reviewer reads the packet and merges
       the finds PR, or declines entries with a reason. Merging is never automated. Only quote-verified,
       cross-linked `/finds` are published (astro build re-validates every `<Cite>`).

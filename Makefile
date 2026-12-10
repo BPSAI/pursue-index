@@ -147,6 +147,34 @@ stamp:
 		|| { echo "stamp: gitignored files appeared under the code paths" >&2; exit 1; }
 	@$(PYTHON) scripts/build_stamp.py write --root . --builder-commit "$$(cat "$(BUILT_WITH)")"$(INTERMEDIATES_STAMP_ARG)
 
+# ---- finds-only change ----
+# A finds pull request changes only finds entries, their OG images, the llms*.txt
+# built from them and the stamp, on top of an already stamped build. ship-ready
+# cannot run there: the finds live under web/src (a stamp code path), and
+# build-commit needs HEAD on $(PUBLIC_REF). So:
+#   1. check_finds_only_change.py: every path changed since the stamp's builder
+#      commit is on the finds allowlist. No code changed, so that commit's code is
+#      still the code that builds the bundle.
+#   2. the finds builders (llms*.txt, finds OG images), astro-build (its prebuild
+#      reruns the site generators) and asset-budget, the same steps ship-ready runs.
+#   3. build_stamp.py restamp in place of `stamp`: re-hash the bundle, keeping the
+#      stamp's builder commit and intermediates pin (`stamp` needs build-commit).
+#   4. the allowlist again, so a builder that wrote outside it fails here, then
+#      the stamp is verified against $(PUBLIC_REF) as ship-ready does.
+# Sub-makes keep the steps in this order under `make -j`.
+.PHONY: finds-ready
+finds-ready:
+	@$(PYTHON) scripts/check_finds_only_change.py --root .
+	@$(BUILD_LLMS_TXT)
+	@$(BUILD_FINDS_OG_IMAGES)
+	@$(MAKE) --no-print-directory astro-build
+	@$(PYTHON) scripts/build_stamp.py restamp --root .
+	@$(MAKE) --no-print-directory asset-budget
+	@$(PYTHON) scripts/check_finds_only_change.py --root .
+	@$(PYTHON) scripts/build_stamp.py verify --root . --require --public-ref '$(PUBLIC_REF)'
+	@echo ""
+	@echo "finds-ready: ALL CHECKS PASSED. Safe to commit the finds change."
+
 # Refuse a release before spending build time
 # on it when an AUD card has no transcript, a VID/AUD card has no registered
 # bytes, or a transcript is channel-duplicated. Repo + data root only.
@@ -223,6 +251,10 @@ verify-deploy:
 #   make rebuild-derivatives SHRINK_ARGS='--allow-shrink --reason "why"'
 SHRINK_ARGS ?=
 
+# The two builders that read the finds; shared by rebuild-derivatives and finds-ready.
+BUILD_LLMS_TXT = $(PYTHON) scripts/build_llms_txt.py 2>&1 | tail -1
+BUILD_FINDS_OG_IMAGES = $(PYTHON) scripts/build_finds_og_images.py 2>&1 | tail -1
+
 .PHONY: rebuild-derivatives
 rebuild-derivatives:
 	@echo "==> Rebuild derivatives (mirrors, byte-history, prior-release claims, card-provenance, cards-summary, csv-archive, pages.json, llms.txt, qc-coverage, OG images)"
@@ -246,11 +278,11 @@ rebuild-derivatives:
 	@# generator before `make ship-ready`, exactly as the runbook said to.
 	@# The `| tail -1` lines below fail the target when the builder fails
 	@# (pipefail, see SHELL/.SHELLFLAGS at the top).
-	@$(PYTHON) scripts/build_llms_txt.py 2>&1 | tail -1
+	@$(BUILD_LLMS_TXT)
 	@$(PYTHON) scripts/build_pages_cleaned.py 2>&1 | tail -1
 	@$(PYTHON) scripts/build_photo_card_index.py 2>&1 | tail -1
 	@$(PYTHON) scripts/build_video_card_index.py 2>&1 | tail -1
-	@$(PYTHON) scripts/build_finds_og_images.py 2>&1 | tail -1
+	@$(BUILD_FINDS_OG_IMAGES)
 	@# QC status for every distinct card, from the manifest, the clean-QC
 	@# bundle, pages.json and the image-observations index. Runs after
 	@# build_search_data so it reads the current pages.json. No `| tail`: a
