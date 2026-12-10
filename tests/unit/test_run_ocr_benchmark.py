@@ -23,7 +23,6 @@ _SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
-import _ocr_benchmark_candidates as obcands  # noqa: E402
 import _ocr_benchmark_llm as obl  # noqa: E402
 import _ocr_metrics as om  # noqa: E402
 import build_ocr_report as br  # noqa: E402
@@ -267,11 +266,12 @@ def test_run_llm_stops_before_the_call_that_would_pass_the_cap(
     monkeypatch.setattr(ocr_llm, "_cache_dir", lambda: tmp_path)
     monkeypatch.setattr(obl, "LLM_CALL_DELAY_S", 0)
     truth = rb.candidate_for_model("claude-haiku-4-5")
-    per_page = obcands.estimate_candidate_cost(truth, 1)
+    per_page = obl.page_reserve_usd(truth)
     with pytest.raises(rb.CapReachedError):
         obl.run_llm(_images(3), truth, rb.Budget(cap_usd=per_page * 0.5))
     assert fake.messages.calls == []  # refused before any paid call
-    budget = rb.Budget(cap_usd=per_page * 1.5)
+    # Room for one page's reserve, not for a second's on top of the first's real cost.
+    budget = rb.Budget(cap_usd=per_page * 1.01)
     with pytest.raises(rb.CapReachedError):
         obl.run_llm(_images(3), truth, budget)
     assert len(fake.messages.calls) == 1
@@ -365,7 +365,7 @@ def test_a_call_that_raises_is_charged_its_estimate(
     budget = rb.Budget(cap_usd=1.0)
     with pytest.raises(RuntimeError, match="billed"):
         obl.run_llm(_images(1), truth, budget)
-    assert budget.spent_usd == pytest.approx(obcands.estimate_candidate_cost(truth, 1))
+    assert budget.spent_usd == pytest.approx(obl.page_reserve_usd(truth))
 
 
 def test_cache_writes_are_priced() -> None:
