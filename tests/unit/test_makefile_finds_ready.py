@@ -38,6 +38,12 @@ def test_finds_ready_runs_its_steps_in_order():
         "scripts/build_llms_txt.py",
         "scripts/build_finds_og_images.py",
         "npm run build",
+        # gate-mirror, the finds gates ship-ready runs: a failing one stops the run
+        # before the stamp is rewritten.
+        "tests/unit/test_finds_citations.py",
+        "tests/unit/test_finds_validator.py",
+        "scripts/build_qc_coverage.py",
+        "scripts/runbook_staleness_check.py",
         "scripts/build_stamp.py restamp --root .",
         "scripts/check_asset_budget.py",
         "scripts/check_finds_only_change.py --root . --public-ref 'origin/main'",

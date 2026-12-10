@@ -157,10 +157,21 @@ stamp:
 #      builder commit is an ancestor of $(PUBLIC_REF), so it is published code.
 #   2. the finds builders (llms*.txt, finds OG images), astro-build (its prebuild
 #      reruns the site generators) and asset-budget, the same steps ship-ready runs.
-#   3. build_stamp.py restamp in place of `stamp`: re-hash the bundle, keeping the
+#   3. the finds gates ship-ready runs: gate-mirror (finds citations, finds
+#      validator, card page coverage, alias destinations, derived payload
+#      coverage, qc-coverage) and staleness (it greps the finds entries). A
+#      failing gate stops the run before the stamp is rewritten.
+#   4. build_stamp.py restamp in place of `stamp`: re-hash the bundle, keeping the
 #      stamp's builder commit and intermediates pin (`stamp` needs build-commit).
-#   4. the allowlist again, so a builder that wrote outside it fails here, then
+#   5. the allowlist again, so a builder that wrote outside it fails here, then
 #      the stamp is verified against $(PUBLIC_REF) as ship-ready does.
+# Left out of ship-ready's prerequisites, none of which reads the finds:
+# release-completeness, ocr-input-freshness, registry-root and snapshot-rotate
+# check or rewrite the data root, OCR records and manifests, which a finds change
+# cannot touch (the allowlist refuses it; the last two would also write outside
+# it); build-commit and stamp need HEAD on $(PUBLIC_REF); arch-check is advisory
+# and only reads .py files, which a finds change has none of; the full `test`
+# suite runs in CI on the pull request, and its finds gates are in gate-mirror.
 # Sub-makes keep the steps in this order under `make -j`.
 .PHONY: finds-ready
 finds-ready:
@@ -168,6 +179,8 @@ finds-ready:
 	@$(BUILD_LLMS_TXT)
 	@$(BUILD_FINDS_OG_IMAGES)
 	@$(MAKE) --no-print-directory astro-build
+	@$(MAKE) --no-print-directory gate-mirror
+	@$(MAKE) --no-print-directory staleness
 	@$(PYTHON) scripts/build_stamp.py restamp --root .
 	@$(MAKE) --no-print-directory asset-budget
 	@$(PYTHON) scripts/check_finds_only_change.py --root . --public-ref '$(PUBLIC_REF)'

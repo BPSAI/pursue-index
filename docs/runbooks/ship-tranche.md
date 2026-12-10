@@ -335,8 +335,10 @@ $ARGUMENTS
       such path must be a finds entry, a finds OG image, `web/public/llms.txt`,
       `web/public/llms-full.txt` or the stamp. Code merged to `main` since the last full release
       does not count against the branch, but the stamp's builder commit must be an ancestor of
-      `origin/main`. It then regenerates `llms*.txt` and the finds OG images, runs the Astro build and the
-      asset budget, re-stamps keeping the builder commit and intermediates pin, re-checks the
+      `origin/main`. It then regenerates `llms*.txt` and the finds OG images, runs the Astro build,
+      runs the finds gates `ship-ready` runs (`gate-mirror`: finds citations, finds validator, card
+      page coverage, alias destinations, derived payload coverage, qc-coverage; and `staleness`),
+      so a failing gate stops it before the stamp is rewritten, runs the asset budget, re-stamps keeping the builder commit and intermediates pin, re-checks the
       allowlist and verifies the stamp. If the allowlist fails, the change is not finds-only:
       ship it through the full release instead.
     - **14f. Publish (human).** Publishing is a human step: a reviewer reads the packet and merges
