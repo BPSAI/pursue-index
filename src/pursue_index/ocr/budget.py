@@ -24,7 +24,7 @@ from typing import Any
 from pursue_index.api_billing import require_cap, was_unread
 from pursue_index.config import settings
 from pursue_index.model_rates import HAIKU_4_5, SONNET_4_6, ModelRates
-from pursue_index.release.rates import OCR_RETRY_WORST_USD, RATES_TABLE
+from pursue_index.release.rates import OCR_MIN_CAP_USD, OCR_RETRY_WORST_USD, RATES_TABLE
 
 # ``auto`` calls the API for any page its primary engine is unsure of.
 PAID_ENGINES = ("llm", "llm-dots", "auto")
@@ -176,8 +176,10 @@ def budget_for(
 ) -> OcrBudget | None:
     """The budget ``engine`` runs under; ``None`` for an engine that is free.
 
-    Raises ``BudgetOptionError`` if a paid engine has no usable cap, or its
-    model has no pinned price to meter it with.
+    Raises ``BudgetOptionError`` if a paid engine has no usable cap, a cap below
+    ``OCR_MIN_CAP_USD`` (one page's first request plus its retry, so a page is
+    never failed by the cap alone), or a model with no pinned price to meter it
+    with. There is no override.
     """
     if engine not in PAID_ENGINES:
         return None
@@ -186,6 +188,11 @@ def budget_for(
         raise BudgetOptionError(
             f"OCR engine {engine!r} is paid and needs a cost cap in USD above zero; {given}"
         )
+    if cap_usd < OCR_MIN_CAP_USD:
+        raise BudgetOptionError(
+            f"a paid OCR cap must be at least ${OCR_MIN_CAP_USD:.2f}, one page's first "
+            f"request plus its retry; got ${_dollars(cap_usd)}"
+        )
     rates = _RATES.get(settings.ocr_llm_model)
     if rates is None:
         raise BudgetOptionError(
@@ -193,3 +200,10 @@ def budget_for(
             "so its spend cannot be capped"
         )
     return OcrBudget(cap_usd, rates, retry_refused)
+
+
+def _dollars(usd: float) -> str:
+    """``usd`` with at least the cents and as many places as it has, up to six,
+    so a cap just under the minimum is not shown as the minimum."""
+    whole, _, places = f"{usd:.6f}".rstrip("0").partition(".")
+    return f"{whole}.{places.ljust(2, '0')}"

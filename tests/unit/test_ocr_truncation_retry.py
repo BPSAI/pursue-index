@@ -23,7 +23,7 @@ from pursue_index.ocr import llm as ocr_llm
 from pursue_index.ocr import llm_cache
 from pursue_index.ocr.budget import MAX_CALL_USD, BudgetReachedError, OcrBudget, budget_for
 from pursue_index.release import rates
-from pursue_index.release.rates import RATES_TABLE
+from pursue_index.release.rates import OCR_MIN_CAP_USD, RATES_TABLE
 from tests.support.ocr_sdk import Sdk, install_sdk, usage
 
 _IN_WORST = 1_600 + 1_000 + 20  # image + system prompt + slack, as in rates.py
@@ -116,13 +116,18 @@ def test_the_retry_never_costs_more_than_its_reservation() -> None:
 
 
 def test_a_retry_the_cap_cannot_cover_is_not_sent(sdk: Sdk) -> None:
+    """At the minimum cap a page alone always has room for its retry; here an
+    earlier page has spent part of it."""
     first = usage(input_tokens=1_000, output_tokens=4_096)
+    first_usd = (1_000 * 3.00 + 4_096 * 15.00) / 1e6
+    budget = _budget(OCR_MIN_CAP_USD)
+    budget.charge(lambda: SimpleNamespace(usage=first))
+    assert 2 * first_usd + ocr_budget.RETRY_CALL_USD > OCR_MIN_CAP_USD
     sdk.script = [_reply("cut off", "max_tokens", first), _reply("whole page", "end_turn")]
-    budget = _budget(0.1)
     with pytest.raises(BudgetReachedError):
         ocr_llm.ocr_image(_page(), budget)
     assert sdk.sent == 1
-    assert budget.spent_usd == pytest.approx((1_000 * 3.00 + 4_096 * 15.00) / 1e6)
+    assert budget.spent_usd == pytest.approx(2 * first_usd)
     with pytest.raises(llm_cache.CacheMissError):
         ocr_llm.ocr_image_with_usage(_page(), cache_only=True)
 
@@ -142,33 +147,37 @@ def test_a_retry_without_usage_is_counted_at_its_own_worst_case() -> None:
 
 
 def test_a_request_in_flight_holds_the_amount_it_reserved() -> None:
-    """A retry and a first attempt in flight hold 0.1327 + 0.0713 of a 0.20 cap,
-    so a third request waits; counted at one fixed 0.0713 each it would go."""
-    assert 2 * MAX_CALL_USD < 0.20 < ocr_budget.RETRY_CALL_USD + MAX_CALL_USD
-    budget = _budget(0.20)
+    """A retry and two first attempts in flight hold 0.1327 + 2 x 0.0713 of a
+    0.25 cap, so a fourth request waits; counted at one fixed 0.0713 each it
+    would go."""
+    cap = 0.25
+    assert OCR_MIN_CAP_USD <= 3 * MAX_CALL_USD <= cap < ocr_budget.RETRY_CALL_USD + 2 * MAX_CALL_USD
+    budget = _budget(cap)
     release = threading.Event()
-    started = [threading.Event(), threading.Event()]
-    third_sent = threading.Event()
+    started = [threading.Event(), threading.Event(), threading.Event()]
+    fourth_sent = threading.Event()
 
     def held(started_now: threading.Event) -> Any:
         started_now.set()
         assert release.wait(5)
         return SimpleNamespace(usage=usage(input_tokens=1, output_tokens=0))
 
-    def third() -> Any:
-        third_sent.set()
+    def fourth() -> Any:
+        fourth_sent.set()
         return SimpleNamespace(usage=usage(input_tokens=1, output_tokens=0))
 
-    with ThreadPoolExecutor(3) as pool:
+    with ThreadPoolExecutor(4) as pool:
         retry = pool.submit(budget.charge, lambda: held(started[0]), worst_usd=ocr_budget.RETRY_CALL_USD)
         assert started[0].wait(5)
-        first = pool.submit(budget.charge, lambda: held(started[1]))
-        assert started[1].wait(5)
-        waiting = pool.submit(budget.charge, third)
+        firsts = [
+            pool.submit(budget.charge, lambda event=event: held(event)) for event in started[1:]
+        ]
+        assert all(event.wait(5) for event in started[1:])
+        waiting = pool.submit(budget.charge, fourth)
         try:
-            assert not third_sent.wait(0.3)
+            assert not fourth_sent.wait(0.3)
         finally:
             release.set()
-        for done in (retry, first, waiting):
+        for done in (retry, *firsts, waiting):
             done.result(5)
-    assert third_sent.is_set()
+    assert fourth_sent.is_set()

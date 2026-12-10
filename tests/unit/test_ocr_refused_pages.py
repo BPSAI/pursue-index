@@ -7,6 +7,7 @@ are faked. One card of 20 pages, where page ``n`` is ``n`` pixels wide.
 from __future__ import annotations
 
 import json
+import math
 import os
 from pathlib import Path
 
@@ -22,6 +23,7 @@ from pursue_index.ocr import llm as ocr_llm
 from pursue_index.ocr import pipeline as ocr_pipeline
 from pursue_index.ocr import pooled as ocr_pooled
 from pursue_index.ocr.budget import MAX_CALL_USD
+from pursue_index.release.rates import OCR_MIN_CAP_USD
 from pursue_index.scrape.types import CardMetadata, Manifest
 from tests.support.ocr_sdk import PAGE_USD, Sdk, install_sdk, status_error
 
@@ -91,22 +93,26 @@ def test_a_refused_page_is_not_sent_or_charged_again(sdk: Sdk) -> None:
 
 
 def test_retry_refused_sends_the_page_again_under_the_cap(sdk: Sdk) -> None:
-    sdk.blocked = {3, 4}
+    # Each blocked request is charged MAX_CALL_USD; the minimum cap is reached by
+    # the third, so one more blocked page is left unsent.
+    in_cap = math.ceil(OCR_MIN_CAP_USD / MAX_CALL_USD)
+    assert in_cap == 3
+    refused = list(range(3, 3 + in_cap + 1))
+    sdk.blocked = set(refused)
     _run()
     sdk.pages.clear()
-    # Below one blocked request's charge (MAX_CALL_USD), so the first reaches it.
-    capped = _run("--retry-refused", "--page-concurrency", "1", cap=0.05)
+    capped = _run("--retry-refused", "--page-concurrency", "1", cap=OCR_MIN_CAP_USD)
     assert capped.exit_code == 2, capped.output
-    assert sdk.pages == [3], "the retry is charged, and the cap stops the next one"
+    assert sdk.pages == refused[:in_cap], "the retries are charged, and the cap stops the next"
     assert "re-run without --retry-refused" in capped.output
 
     sdk.blocked = set()
     sdk.pages.clear()
     assert _run("--retry-refused").exit_code == 0
-    assert sorted(sdk.pages) == [3, 4], "pages already read still come from the cache"
+    assert sorted(sdk.pages) == refused, "pages already read still come from the cache"
     assert _engines() == ["llm"] * PAGES
     assert _run().exit_code == 0
-    assert len(sdk.pages) == 2, "the answer replaces the refusal"
+    assert len(sdk.pages) == len(refused), "the answer replaces the refusal"
 
 
 def test_retry_refused_sends_identical_pages_once(

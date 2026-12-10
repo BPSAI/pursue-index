@@ -23,7 +23,8 @@ def ocr_budget_or_exit(
     retry_refused: bool = False,
 ) -> OcrBudget | None:
     """The budget for an OCR run, or ``None`` if its engine is free. Exits 2,
-    naming ``option``, if a paid engine has no cap that can be enforced."""
+    naming ``option``, if a paid engine has no cap that can be enforced or one
+    below ``OCR_MIN_CAP_USD``."""
     from pursue_index.ocr.budget import BudgetOptionError, budget_for
     from pursue_index.ocr.pipeline import resolve_engine
 

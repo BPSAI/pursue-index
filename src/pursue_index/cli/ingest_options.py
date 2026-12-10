@@ -10,6 +10,7 @@ import typer
 
 from pursue_index.cli.cost_cap import require_usable_cap
 from pursue_index.cli.ingest_defaults import _default
+from pursue_index.release.rates import OCR_MIN_CAP_USD
 
 _OPT_APPROVE_RENAME = typer.Option(
     None,
@@ -39,7 +40,8 @@ _OPT_FROM_DIFF_OCR_BUDGET = typer.Option(
     None,
     "--ocr-budget-usd",
     help="With --from-diff: hard cost cap (USD) for the OCR stage, as `pursue ocr run "
-    "--budget-usd`. Required when there are cards to OCR with a paid engine.",
+    "--budget-usd`. Required when there are cards to OCR with a paid engine, and at "
+    f"least ${OCR_MIN_CAP_USD:.2f}, one page's first request plus its retry.",
 )
 _OPT_FROM_DIFF = typer.Option(
     False,

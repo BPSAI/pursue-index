@@ -233,6 +233,11 @@ def _cents_up(usd: float) -> float:
     return round(math.ceil(round(usd * 100, 9)) / 100, 2)
 
 
+# The smallest paid OCR cap ``ocr.budget.budget_for`` accepts: one page's first
+# request plus its retry, in whole cents, so a page alone can always send its retry.
+OCR_MIN_CAP_USD = _cents_up(OCR_PAGE_WITH_RETRY_USD)
+
+
 def _margin_cap(low: float, high: float) -> float:
     margin = low * (1 + CAP_MARGIN)
     for step in (1.0, 0.01):
