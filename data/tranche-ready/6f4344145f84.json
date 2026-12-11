@@ -1,0 +1,962 @@
+{
+  "schema_version": "1.1.0",
+  "tranche_sha256": "6f4344145f8438cbd155526bc13b99ce6f4ae1daf56751324704555eb3615ef6",
+  "tranche_sha12": "6f4344145f84",
+  "detected_at": "2026-12-11T14:08:28+00:00",
+  "generated_at": "2026-12-11T14:08:28+00:00",
+  "status": "stop-and-ask",
+  "stop_reasons": [
+    "estimate partial: 78 scoped card(s) priced per card (page count unavailable)",
+    "f1dbd4b57a662790 (DOW-UAP-D276, Smoke Object AARO Memorandum for Record, 2026): date_unresolved incident_date '7/18/05' (no_century_evidence)",
+    "ca4a3d21010eda4b (DOW-UAP-D165, Unresolved Radar Detection, North America, 2023): date_unresolved still open since bae7455d6b5d incident_date '7/15/05' (no_century_evidence)",
+    "e19fbb338efc608c (DOW-UAP-D186, DIA Information Memorandum on AATIP (AAWSAP), December 2010): date_unresolved still open since bae7455d6b5d incident_date '12/10/26' (no_century_evidence)",
+    "277c4861b2c8f432 (DOW-UAP-D201, Air Intelligence Information Report, Iran, 1957): date_unresolved still open since bae7455d6b5d incident_date '5/10/05' (no_century_evidence)",
+    "04a82a0332cfe988 (DOW-UAP-PR166, Unresolved UAP Report, Middle East, 2020): date_unresolved still open since bae7455d6b5d incident_date '7/12/05' (no_century_evidence)",
+    "6c65ac68d3cf00f3 (DOW-UAP-PR168, Unresolved UAP Report, Middle East, 2026): date_unresolved still open since bae7455d6b5d incident_date '7/18/05' (no_century_evidence)",
+    "c178dd1cd7415f1c (DOW-UAP-PR169, Unresolved UAP Report, Middle East, 2023): date_unresolved still open since bae7455d6b5d incident_date '7/15/05' (no_century_evidence)"
+  ],
+  "tranche_issue": 401,
+  "supersedes": [],
+  "manifest": {
+    "old_row_count": 521,
+    "new_row_count": 602,
+    "prior_manifest_sha256": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+    "new_snapshot_sha256": "6f4344145f8438cbd155526bc13b99ce6f4ae1daf56751324704555eb3615ef6"
+  },
+  "diff": {
+    "renames_confirmed": 0,
+    "new_content": 81,
+    "quarantined": 0,
+    "removed": 0,
+    "field_only_changes": 6,
+    "row_changes": 0,
+    "restored_unchanged": 0,
+    "restored_modified": 0,
+    "restored_unknown": 0
+  },
+  "candidates": [],
+  "scope": {
+    "card_count": 78,
+    "cards": [
+      {
+        "card_id": "01462c0ae7ae11fa",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D231"
+      },
+      {
+        "card_id": "055ff525cef32663",
+        "reason": "new",
+        "doc_id": "NARA-UAP-D001"
+      },
+      {
+        "card_id": "09794af6a3bc6a5e",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D260"
+      },
+      {
+        "card_id": "0a239f61280c04b7",
+        "reason": "new"
+      },
+      {
+        "card_id": "118cdf31795e8688",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D227"
+      },
+      {
+        "card_id": "19f8d58d2610e47d",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D236"
+      },
+      {
+        "card_id": "1ab1fbad13704efe",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D003"
+      },
+      {
+        "card_id": "1b12388706b102b2",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D225"
+      },
+      {
+        "card_id": "1cbb3faf45fde18c",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D251"
+      },
+      {
+        "card_id": "218d3c1b9029790f",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D217"
+      },
+      {
+        "card_id": "22e637784f0c387b",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D010"
+      },
+      {
+        "card_id": "25edd8c1a04e5089",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D274"
+      },
+      {
+        "card_id": "261728141373c200",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D263"
+      },
+      {
+        "card_id": "32d89510251cd07b",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D270"
+      },
+      {
+        "card_id": "35dd9f7cf7d7cb3f",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D262"
+      },
+      {
+        "card_id": "3744fffef738d748",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D221"
+      },
+      {
+        "card_id": "3beb47c1e8fe2766",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D218"
+      },
+      {
+        "card_id": "3c1bea102bcf6d3d",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D230"
+      },
+      {
+        "card_id": "3ce8be2bc5df32c5",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D239"
+      },
+      {
+        "card_id": "433ebf23b076025b",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D275"
+      },
+      {
+        "card_id": "46980e5cb2dd5ca8",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D228"
+      },
+      {
+        "card_id": "4b96a47c24018e42",
+        "reason": "new",
+        "doc_id": "NARA-UAP-D002"
+      },
+      {
+        "card_id": "4d1e6bb9817933e2",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D256"
+      },
+      {
+        "card_id": "4fad3f3e2c1c02b1",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D259"
+      },
+      {
+        "card_id": "5fbd5b0ec3a9e370",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D006"
+      },
+      {
+        "card_id": "5fd95e8be1a4dc9e",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D238"
+      },
+      {
+        "card_id": "663b1884e0978845",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D215"
+      },
+      {
+        "card_id": "6725cb67436e0bcc",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D223"
+      },
+      {
+        "card_id": "67f4064924d9b2ea",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D261"
+      },
+      {
+        "card_id": "6801203404932d10",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D241"
+      },
+      {
+        "card_id": "6a56d9ca33e0d86e",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D250"
+      },
+      {
+        "card_id": "6b849de67514db5c",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D235"
+      },
+      {
+        "card_id": "6cc5027c781c0bd3",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D249"
+      },
+      {
+        "card_id": "709cb75831b06b8d",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D234"
+      },
+      {
+        "card_id": "70c54568cad01ff1",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D001"
+      },
+      {
+        "card_id": "7346d5c7d994da94",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D253"
+      },
+      {
+        "card_id": "77b85bb717991d6c",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D264"
+      },
+      {
+        "card_id": "800aa1cdec1b6baf",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D004"
+      },
+      {
+        "card_id": "80a9cebcdb90ed02",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D248"
+      },
+      {
+        "card_id": "8292e7eef49ec47c",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D219"
+      },
+      {
+        "card_id": "83c3cc1c467859ce",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D265"
+      },
+      {
+        "card_id": "8771b0cad094e949",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D273"
+      },
+      {
+        "card_id": "87f431e0523c87cc",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D012"
+      },
+      {
+        "card_id": "89e06625882a2038",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D272"
+      },
+      {
+        "card_id": "8dea6e96b1264f65",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D216"
+      },
+      {
+        "card_id": "9058a0beb511042d",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D247"
+      },
+      {
+        "card_id": "956c075b40eba1d2",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D252"
+      },
+      {
+        "card_id": "a08f8ff7dabf1c94",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D243"
+      },
+      {
+        "card_id": "a63d1432f3acfa26",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D232"
+      },
+      {
+        "card_id": "a9c334944a446503",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D258"
+      },
+      {
+        "card_id": "aa13bb669fd4f409",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D269"
+      },
+      {
+        "card_id": "ab63d4985044151b",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D257"
+      },
+      {
+        "card_id": "b8349ba44ef30aff",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D240"
+      },
+      {
+        "card_id": "b8368ff5e55cdaf0",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D226"
+      },
+      {
+        "card_id": "bb81ab5c42366f38",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D242"
+      },
+      {
+        "card_id": "bd97e5a0db2a2060",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D267"
+      },
+      {
+        "card_id": "c74e8c14ce4b579a",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D005"
+      },
+      {
+        "card_id": "ca4f8944ee3d4d22",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D214"
+      },
+      {
+        "card_id": "ccaf880f1cf8f2ac",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D268"
+      },
+      {
+        "card_id": "cdf2768e98015cd8",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D266"
+      },
+      {
+        "card_id": "d1bb6ae2504a2106",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D244"
+      },
+      {
+        "card_id": "d475abc8d21599f4",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D222"
+      },
+      {
+        "card_id": "d673fa444f67c79f",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D254"
+      },
+      {
+        "card_id": "da64aec515cd1af5",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D245"
+      },
+      {
+        "card_id": "dbe93a98aef60683",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D255"
+      },
+      {
+        "card_id": "dc6bd4b397d980c6",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D011"
+      },
+      {
+        "card_id": "dd23eb9e136ea38a",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D229"
+      },
+      {
+        "card_id": "ddbbdc2e3f5a747b",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D233"
+      },
+      {
+        "card_id": "e36a626cd85aa959",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D246"
+      },
+      {
+        "card_id": "e4f74ac3578601e5",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D007"
+      },
+      {
+        "card_id": "e556be5d75f48750",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D237"
+      },
+      {
+        "card_id": "ea111919dd4d5158",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D008"
+      },
+      {
+        "card_id": "eb1994590aeb9b89",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D002"
+      },
+      {
+        "card_id": "efe4ded91d76c0a4",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D009"
+      },
+      {
+        "card_id": "f10bcb3062d81418",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D220"
+      },
+      {
+        "card_id": "f1dbd4b57a662790",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D276"
+      },
+      {
+        "card_id": "f4ad2f4ce18e781e",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D224"
+      },
+      {
+        "card_id": "ff27abe1f6b61ccd",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D271"
+      }
+    ]
+  },
+  "pages": {
+    "total": 0,
+    "source": "unavailable",
+    "largest": []
+  },
+  "estimate": {
+    "basis": "per-card-fallback",
+    "partial": true,
+    "judge_figure_label": "metered",
+    "cap_margin": 0.5,
+    "low_usd": 51.52,
+    "high_usd": 296.87,
+    "recommended_cap_usd": 78.0,
+    "retry_ceiling_usd": 207.02,
+    "max_billable_usd": 503.89,
+    "fallback_cards": [
+      "01462c0ae7ae11fa",
+      "055ff525cef32663",
+      "09794af6a3bc6a5e",
+      "0a239f61280c04b7",
+      "118cdf31795e8688",
+      "19f8d58d2610e47d",
+      "1ab1fbad13704efe",
+      "1b12388706b102b2",
+      "1cbb3faf45fde18c",
+      "218d3c1b9029790f",
+      "22e637784f0c387b",
+      "25edd8c1a04e5089",
+      "261728141373c200",
+      "32d89510251cd07b",
+      "35dd9f7cf7d7cb3f",
+      "3744fffef738d748",
+      "3beb47c1e8fe2766",
+      "3c1bea102bcf6d3d",
+      "3ce8be2bc5df32c5",
+      "433ebf23b076025b",
+      "46980e5cb2dd5ca8",
+      "4b96a47c24018e42",
+      "4d1e6bb9817933e2",
+      "4fad3f3e2c1c02b1",
+      "5fbd5b0ec3a9e370",
+      "5fd95e8be1a4dc9e",
+      "663b1884e0978845",
+      "6725cb67436e0bcc",
+      "67f4064924d9b2ea",
+      "6801203404932d10",
+      "6a56d9ca33e0d86e",
+      "6b849de67514db5c",
+      "6cc5027c781c0bd3",
+      "709cb75831b06b8d",
+      "70c54568cad01ff1",
+      "7346d5c7d994da94",
+      "77b85bb717991d6c",
+      "800aa1cdec1b6baf",
+      "80a9cebcdb90ed02",
+      "8292e7eef49ec47c",
+      "83c3cc1c467859ce",
+      "8771b0cad094e949",
+      "87f431e0523c87cc",
+      "89e06625882a2038",
+      "8dea6e96b1264f65",
+      "9058a0beb511042d",
+      "956c075b40eba1d2",
+      "a08f8ff7dabf1c94",
+      "a63d1432f3acfa26",
+      "a9c334944a446503",
+      "aa13bb669fd4f409",
+      "ab63d4985044151b",
+      "b8349ba44ef30aff",
+      "b8368ff5e55cdaf0",
+      "bb81ab5c42366f38",
+      "bd97e5a0db2a2060",
+      "c74e8c14ce4b579a",
+      "ca4f8944ee3d4d22",
+      "ccaf880f1cf8f2ac",
+      "cdf2768e98015cd8",
+      "d1bb6ae2504a2106",
+      "d475abc8d21599f4",
+      "d673fa444f67c79f",
+      "da64aec515cd1af5",
+      "dbe93a98aef60683",
+      "dc6bd4b397d980c6",
+      "dd23eb9e136ea38a",
+      "ddbbdc2e3f5a747b",
+      "e36a626cd85aa959",
+      "e4f74ac3578601e5",
+      "e556be5d75f48750",
+      "ea111919dd4d5158",
+      "eb1994590aeb9b89",
+      "efe4ded91d76c0a4",
+      "f10bcb3062d81418",
+      "f1dbd4b57a662790",
+      "f4ad2f4ce18e781e",
+      "ff27abe1f6b61ccd"
+    ],
+    "per_stage": [
+      {
+        "stage": "ocr",
+        "low_rate_per_page": 0.013,
+        "high_rate_per_page": 0.071265,
+        "low_usd": 20.28,
+        "high_usd": 111.17
+      },
+      {
+        "stage": "clean",
+        "low_rate_per_page": 0.0026,
+        "high_rate_per_page": 0.031995,
+        "low_usd": 4.06,
+        "high_usd": 49.91
+      },
+      {
+        "stage": "judge",
+        "low_rate_per_page": 0.017389,
+        "high_rate_per_page": 0.08655,
+        "low_usd": 27.13,
+        "high_usd": 135.02
+      },
+      {
+        "stage": "embed",
+        "low_rate_per_page": 3e-05,
+        "high_rate_per_page": 0.000492,
+        "low_usd": 0.05,
+        "high_usd": 0.77
+      }
+    ]
+  },
+  "fetch": {
+    "new_fetched": 0,
+    "new_failed": 78,
+    "old_fetched": 0,
+    "old_failed": 0,
+    "failures": [
+      {
+        "card_id": "663b1884e0978845",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "3beb47c1e8fe2766",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "b8368ff5e55cdaf0",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "ddbbdc2e3f5a747b",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "da64aec515cd1af5",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "6a56d9ca33e0d86e",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "1cbb3faf45fde18c",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "a9c334944a446503",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "67f4064924d9b2ea",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "f1dbd4b57a662790",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "ca4f8944ee3d4d22",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "8dea6e96b1264f65",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "218d3c1b9029790f",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "8292e7eef49ec47c",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "f10bcb3062d81418",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "3744fffef738d748",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "d475abc8d21599f4",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "6725cb67436e0bcc",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "f4ad2f4ce18e781e",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "1b12388706b102b2",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "118cdf31795e8688",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "46980e5cb2dd5ca8",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "dd23eb9e136ea38a",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "3c1bea102bcf6d3d",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "01462c0ae7ae11fa",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "a63d1432f3acfa26",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "709cb75831b06b8d",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "6b849de67514db5c",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "19f8d58d2610e47d",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "e556be5d75f48750",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "5fd95e8be1a4dc9e",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "3ce8be2bc5df32c5",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "b8349ba44ef30aff",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "6801203404932d10",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "bb81ab5c42366f38",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "a08f8ff7dabf1c94",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "d1bb6ae2504a2106",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "e36a626cd85aa959",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "9058a0beb511042d",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "80a9cebcdb90ed02",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "6cc5027c781c0bd3",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "956c075b40eba1d2",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "7346d5c7d994da94",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "d673fa444f67c79f",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "dbe93a98aef60683",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "4d1e6bb9817933e2",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "ab63d4985044151b",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "4fad3f3e2c1c02b1",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "09794af6a3bc6a5e",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "35dd9f7cf7d7cb3f",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "261728141373c200",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "77b85bb717991d6c",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "83c3cc1c467859ce",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "cdf2768e98015cd8",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "bd97e5a0db2a2060",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "ccaf880f1cf8f2ac",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "aa13bb669fd4f409",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "32d89510251cd07b",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "ff27abe1f6b61ccd",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "89e06625882a2038",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "8771b0cad094e949",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "25edd8c1a04e5089",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "433ebf23b076025b",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "0a239f61280c04b7",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "70c54568cad01ff1",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "eb1994590aeb9b89",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "1ab1fbad13704efe",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "800aa1cdec1b6baf",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "c74e8c14ce4b579a",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "5fbd5b0ec3a9e370",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "e4f74ac3578601e5",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "ea111919dd4d5158",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "efe4ded91d76c0a4",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "22e637784f0c387b",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "dc6bd4b397d980c6",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "87f431e0523c87cc",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "055ff525cef32663",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "4b96a47c24018e42",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      }
+    ]
+  },
+  "generated_by": {
+    "tool": "poll_snapshot.py",
+    "version": "r7c31",
+    "poll_run_id": 48798654194,
+    "poll_commit": "a1f0547"
+  }
+}
