@@ -106,7 +106,11 @@ _ROW_BUCKET = "row_changes"
 # read as a bucket and must agree with its summary count; an unrecognised
 # key that is not a list is refused outright.
 _RECEIPT_META_KEYS = frozenset({"tranche_sha256", "prior_manifest_sha", "summary",
-                                "auto_approve_metadata_resaves"})
+                                "auto_approve_metadata_resaves", "release_window"})
+# A summary count whose rows sit under a differently named top-level key (the
+# tranche diff writes ``release_window_resolved`` beside ``release_window_rows``).
+_ROWS_KEY = {"release_window_resolved": "release_window_rows"}
+_COUNT_KEY = {rows: count for count, rows in _ROWS_KEY.items()}
 
 
 class ReceiptError(ValueError):
@@ -136,7 +140,7 @@ def _checked_summary(receipt: dict[str, Any], tranche_sha: str) -> dict[str, int
     for name, count in summary.items():
         if not isinstance(count, int) or isinstance(count, bool) or count < 0:
             raise ReceiptError(f"summary bucket {name} is not a non-negative integer")
-        rows = receipt.get(name)
+        rows = receipt.get(_ROWS_KEY.get(name, name))
         listed = len(rows) if isinstance(rows, list) else None
         if (listed is None and count) or (listed is not None and listed != count):
             raise ReceiptError(f"summary bucket {name}={count} disagrees with its rows")
@@ -152,7 +156,7 @@ def _check_top_level(receipt: dict[str, Any], summary: dict[str, Any]) -> None:
             continue
         if not isinstance(value, list):
             raise ReceiptError(f"unrecognised receipt key {name}")
-        if value and name not in summary:
+        if value and _COUNT_KEY.get(name, name) not in summary:
             raise ReceiptError(f"bucket {name} has {len(value)} row(s) but no summary count")
 
 
