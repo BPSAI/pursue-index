@@ -31,6 +31,12 @@
       "card_count": 446
     },
     {
+      "filename": "38774ae94b329d9d820b007dbbd27154648be479996d0819b13287e924fc92e9.json",
+      "csv_sha256": "38774ae94b329d9d820b007dbbd27154648be479996d0819b13287e924fc92e9",
+      "fetched_at": "2026-12-11T13:07:57.497861Z",
+      "card_count": 602
+    },
+    {
       "filename": "48db08be39605efd86e1d92fe6af3cda7730e1da6a4b5741d37a30712ebf5e04.json",
       "csv_sha256": "48db08be39605efd86e1d92fe6af3cda7730e1da6a4b5741d37a30712ebf5e04",
       "fetched_at": "2026-06-12T15:04:42.063222Z",
