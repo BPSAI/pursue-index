@@ -12,12 +12,13 @@ name: CF Managed bots drift check
 #
 # Either direction warrants an issue + operator update of the const.
 # Source-of-truth is the live ``/robots.txt`` body, not CF's docs
-# (which lag the actual feature rollout). Schedule: Mondays 09:00 UTC
-# so any drift surfaces at the start of the operator week.
+# (which lag the actual feature rollout). Schedule: Tuesdays 09:00 UTC
+# so any drift surfaces early in the operator week.
 
 on:
   schedule:
-    - cron: '0 9 * * 1'  # Mondays 09:00 UTC
+    # Tuesday, not Monday: schedules with `1` in a day field have not fired since 2026-10-26.
+    - cron: '0 9 * * 2'  # Tuesdays 09:00 UTC
   workflow_dispatch:
 
 permissions:
