@@ -1,0 +1,3445 @@
+{
+  "schema_version": "1.1.0",
+  "tranche_sha256": "38774ae94b329d9d820b007dbbd27154648be479996d0819b13287e924fc92e9",
+  "tranche_sha12": "38774ae94b32",
+  "detected_at": "2026-12-11T13:09:43+00:00",
+  "generated_at": "2026-12-11T13:09:43+00:00",
+  "status": "stop-and-ask",
+  "stop_reasons": [
+    "01462c0ae7ae11fa: no byte verdict (new_fetch_failed)",
+    "09794af6a3bc6a5e: no byte verdict (new_fetch_failed)",
+    "099642ffe944f07a: no byte verdict (new_fetch_failed)",
+    "0a239f61280c04b7: no byte verdict (new_fetch_failed)",
+    "118cdf31795e8688: no byte verdict (new_fetch_failed)",
+    "150bb8c9ec2ec4ef: no byte verdict (new_fetch_failed)",
+    "19f8d58d2610e47d: no byte verdict (new_fetch_failed)",
+    "1a6803789389d94c: no byte verdict (new_fetch_failed)",
+    "1b12388706b102b2: no byte verdict (new_fetch_failed)",
+    "1cbb3faf45fde18c: no byte verdict (new_fetch_failed)",
+    "1ea4aa21421ae21a: no byte verdict (new_fetch_failed)",
+    "1fba74109e14a796: no byte verdict (new_fetch_failed)",
+    "218d3c1b9029790f: no byte verdict (new_fetch_failed)",
+    "2336391652e464e7: no byte verdict (new_fetch_failed)",
+    "2614d548abf00afe: no byte verdict (new_fetch_failed)",
+    "261728141373c200: no byte verdict (new_fetch_failed)",
+    "283d3e74494d62e9: no byte verdict (new_fetch_failed)",
+    "2bec7c552fdf002a: no byte verdict (new_fetch_failed)",
+    "2bf3cd0066c4d9f1: no byte verdict (new_fetch_failed)",
+    "31142d2382afe7fa: no byte verdict (new_fetch_failed)",
+    "35dd9f7cf7d7cb3f: no byte verdict (new_fetch_failed)",
+    "3744fffef738d748: no byte verdict (new_fetch_failed)",
+    "37c98c6519fe820e: no byte verdict (new_fetch_failed)",
+    "3b15eee7e4ab2adf: no byte verdict (new_fetch_failed)",
+    "3beb47c1e8fe2766: no byte verdict (new_fetch_failed)",
+    "3c1bea102bcf6d3d: no byte verdict (new_fetch_failed)",
+    "3ce8be2bc5df32c5: no byte verdict (new_fetch_failed)",
+    "46980e5cb2dd5ca8: no byte verdict (new_fetch_failed)",
+    "489b0d2796e42492: no byte verdict (new_fetch_failed)",
+    "4957cfac5bb36849: no byte verdict (new_fetch_failed)",
+    "49db6ad32f03b3d2: no byte verdict (new_fetch_failed)",
+    "4d1e6bb9817933e2: no byte verdict (new_fetch_failed)",
+    "4fad3f3e2c1c02b1: no byte verdict (new_fetch_failed)",
+    "5237441ce69474c3: no byte verdict (new_fetch_failed)",
+    "53b2c13d968c20a7: no byte verdict (new_fetch_failed)",
+    "560ed76e934fc3cf: no byte verdict (new_fetch_failed)",
+    "5644ea176ffa7d3f: no byte verdict (new_fetch_failed)",
+    "59ff75534541ceba: no byte verdict (new_fetch_failed)",
+    "5b981a6a76d7aee2: no byte verdict (new_fetch_failed)",
+    "5ded41ba35cfb81a: no byte verdict (new_fetch_failed)",
+    "632436ec6e59e1b6: no byte verdict (new_fetch_failed)",
+    "6629630e75c13a36: no byte verdict (new_fetch_failed)",
+    "663b1884e0978845: no byte verdict (new_fetch_failed)",
+    "6725cb67436e0bcc: no byte verdict (new_fetch_failed)",
+    "67f4064924d9b2ea: no byte verdict (new_fetch_failed)",
+    "6a56d9ca33e0d86e: no byte verdict (new_fetch_failed)",
+    "709cb75831b06b8d: no byte verdict (new_fetch_failed)",
+    "7346d5c7d994da94: no byte verdict (new_fetch_failed)",
+    "74ba46dddb1c0635: no byte verdict (new_fetch_failed)",
+    "7786bc783b363997: no byte verdict (new_fetch_failed)",
+    "77b85bb717991d6c: no byte verdict (new_fetch_failed)",
+    "7a3e7b2ddf6ec315: no byte verdict (new_fetch_failed)",
+    "7e250f980dbe04bd: no byte verdict (new_fetch_failed)",
+    "7e9e515272a733b6: no byte verdict (new_fetch_failed)",
+    "824e82661efd9be6: no byte verdict (new_fetch_failed)",
+    "8292e7eef49ec47c: no byte verdict (new_fetch_failed)",
+    "83b3d09a7f57df2c: no byte verdict (new_fetch_failed)",
+    "83c3cc1c467859ce: no byte verdict (new_fetch_failed)",
+    "85ff4af4c370705d: no byte verdict (new_fetch_failed)",
+    "86d7a1d863e0aa9c: no byte verdict (new_fetch_failed)",
+    "875793f99e80eef5: no byte verdict (new_fetch_failed)",
+    "8dbfa2ff9b54cd49: no byte verdict (new_fetch_failed)",
+    "8dea6e96b1264f65: no byte verdict (new_fetch_failed)",
+    "9058a0beb511042d: no byte verdict (new_fetch_failed)",
+    "933cbe3adb3f05f2: no byte verdict (new_fetch_failed)",
+    "956c075b40eba1d2: no byte verdict (new_fetch_failed)",
+    "9857104c43a78005: no byte verdict (new_fetch_failed)",
+    "9c4d434f127e470b: no byte verdict (new_fetch_failed)",
+    "9e3f07c8857646ee: no byte verdict (new_fetch_failed)",
+    "a63d1432f3acfa26: no byte verdict (new_fetch_failed)",
+    "a9c334944a446503: no byte verdict (new_fetch_failed)",
+    "a9ff06eb31aa121d: no byte verdict (new_fetch_failed)",
+    "ab63d4985044151b: no byte verdict (new_fetch_failed)",
+    "b070c32d59e29aea: no byte verdict (new_fetch_failed)",
+    "b8368ff5e55cdaf0: no byte verdict (new_fetch_failed)",
+    "bb81ab5c42366f38: no byte verdict (new_fetch_failed)",
+    "bcd18465476c6e16: no byte verdict (new_fetch_failed)",
+    "bd97e5a0db2a2060: no byte verdict (new_fetch_failed)",
+    "c1bd264ba5e53aa7: no byte verdict (new_fetch_failed)",
+    "ca4f8944ee3d4d22: no byte verdict (new_fetch_failed)",
+    "ccf0dc3288839eed: no byte verdict (new_fetch_failed)",
+    "cdf2768e98015cd8: no byte verdict (new_fetch_failed)",
+    "d1bb6ae2504a2106: no byte verdict (new_fetch_failed)",
+    "d475abc8d21599f4: no byte verdict (new_fetch_failed)",
+    "d673fa444f67c79f: no byte verdict (new_fetch_failed)",
+    "dbe93a98aef60683: no byte verdict (new_fetch_failed)",
+    "dd23eb9e136ea38a: no byte verdict (new_fetch_failed)",
+    "ddbbdc2e3f5a747b: no byte verdict (new_fetch_failed)",
+    "e36a626cd85aa959: no byte verdict (new_fetch_failed)",
+    "e556be5d75f48750: no byte verdict (new_fetch_failed)",
+    "ee59dc931c3c5a32: no byte verdict (new_fetch_failed)",
+    "eec55b38d442a47b: no byte verdict (new_fetch_failed)",
+    "f10bcb3062d81418: no byte verdict (new_fetch_failed)",
+    "f1ce486d2d219ba9: no byte verdict (new_fetch_failed)",
+    "f4ad2f4ce18e781e: no byte verdict (new_fetch_failed)",
+    "f834e90fde691f96: no byte verdict (new_fetch_failed)",
+    "estimate partial: 118 scoped card(s) priced per card (page count unavailable)",
+    "f1dbd4b57a662790 (DOW-UAP-D276, Smoke Object AARO Memorandum for Record, 2026): date_unresolved incident_date '7/18/05' (no_century_evidence)",
+    "632436ec6e59e1b6 (DOW-UAP-D165, Unresolved Radar Detection, North America, 2023): date_unresolved incident_date '7/15/05' (no_century_evidence)",
+    "2614d548abf00afe (DOW-UAP-D186, DIA Information Memorandum on AATIP (AAWSAP), December 2010): date_unresolved incident_date '12/10/26' (no_century_evidence)",
+    "ee59dc931c3c5a32 (DOW-UAP-D201, Air Intelligence Information Report, Iran, 1957): date_unresolved incident_date '5/10/05' (no_century_evidence)",
+    "04a82a0332cfe988 (DOW-UAP-PR166, Unresolved UAP Report, Middle East, 2020): date_unresolved still open since bae7455d6b5d incident_date '7/12/05' (no_century_evidence)",
+    "6c65ac68d3cf00f3 (DOW-UAP-PR168, Unresolved UAP Report, Middle East, 2026): date_unresolved still open since bae7455d6b5d incident_date '7/18/05' (no_century_evidence)",
+    "c178dd1cd7415f1c (DOW-UAP-PR169, Unresolved UAP Report, Middle East, 2023): date_unresolved still open since bae7455d6b5d incident_date '7/15/05' (no_century_evidence)"
+  ],
+  "tranche_issue": 399,
+  "supersedes": [],
+  "manifest": {
+    "old_row_count": 521,
+    "new_row_count": 602,
+    "prior_manifest_sha256": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+    "new_snapshot_sha256": "38774ae94b329d9d820b007dbbd27154648be479996d0819b13287e924fc92e9"
+  },
+  "diff": {
+    "renames_confirmed": 0,
+    "new_content": 25,
+    "quarantined": 96,
+    "removed": 40,
+    "field_only_changes": 0,
+    "row_changes": 0,
+    "restored_unchanged": 0,
+    "restored_modified": 0,
+    "restored_unknown": 0
+  },
+  "candidates": [
+    {
+      "kind": "quarantine",
+      "new_card_id": "01462c0ae7ae11fa",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D231, Flying Object Report, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "09794af6a3bc6a5e",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D260, Project Blue Book Case File, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "099642ffe944f07a",
+      "old_card_id": "1112b7dd6ccb2120",
+      "new_title": "FAA-UAP-D006, SkyWatch Incident Report, Washington, 2022",
+      "old_title": "DOW-UAP-D196, Air Intelligence Information Report, Washington, 1957",
+      "continuity_signals": [
+        "same incident_location (Washington)"
+      ],
+      "old_byte_sha256": "689fc36c5b9497ac7940a9253134e37c626847bdf5bf864210109b8d616c7d8d",
+      "new_byte_sha256": null,
+      "old_byte_size": 10650939,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "0a239f61280c04b7",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D277- Flying_Saucers_March_1948_to_July_1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "118cdf31795e8688",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D227, Air Intelligence Information Report, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "filename Levenshtein distance 3"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "150bb8c9ec2ec4ef",
+      "old_card_id": "46b0bdbffa5057ca",
+      "new_title": "DOW-UAP-D198, Air Intelligence Information Report, Japan, 1957",
+      "old_title": "DOW-UAP-D198, Air Intelligence Information Report, Japan, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (10/2/1957)",
+        "same incident_location (Japan)",
+        "matching numeric id 198",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "aa08a3d2c6af81767d9a01ee4b278b347932739caf1611c2425c03fe5ded4300",
+      "new_byte_sha256": null,
+      "old_byte_size": 2023242,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "19f8d58d2610e47d",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D236, Flying Object Report, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "1a6803789389d94c",
+      "old_card_id": "1692a5ac126b1882",
+      "new_title": "DOW-UAP-D195, Air Intelligence Information Report, New Mexico, 1957",
+      "old_title": "DOW-UAP-D195, Air Intelligence Information Report, New Mexico, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (11/4/1957)",
+        "same incident_location (New Mexico)",
+        "matching numeric id 195",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "c624c30edbb0ea09976246e21b63b23b411009a57903ef2d3c2e33088a919674",
+      "new_byte_sha256": null,
+      "old_byte_size": 12732691,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "1b12388706b102b2",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D225, Air Intelligence Information Report, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "1cbb3faf45fde18c",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D251, Project Blue Book Case File, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "1ea4aa21421ae21a",
+      "old_card_id": "87e825d57fc835d5",
+      "new_title": "DOW-UAP-D182, AAWSAP Statement of Work, August 2008",
+      "old_title": "DOW-UAP-D182, AAWSAP Statement of Work, August 2008",
+      "continuity_signals": [
+        "same agency + same incident_date (8/22/2008)",
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 182",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "fc84698755632a7b9f00784d765952f5b81a93acc0fc430287c2dff6d520ccb5",
+      "new_byte_sha256": null,
+      "old_byte_size": 808324,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "1fba74109e14a796",
+      "old_card_id": "02e22fd004affc47",
+      "new_title": "CIA-UAP-D025, Proposal to Consider Psychological Warfare Implications of UFO-Related Issues, 1952",
+      "old_title": "CIA-UAP-D025, Proposal to Consider Psychological Warfare Implications of UFO-Related Issues, 1952",
+      "continuity_signals": [
+        "same agency + same incident_date (10/2/1952)",
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 25",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "7c313718bcb8445fb17e84fbc79c5f8822cfea96b0cc15ccb07817b912462ca9",
+      "new_byte_sha256": null,
+      "old_byte_size": 10299797,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "218d3c1b9029790f",
+      "old_card_id": "1112b7dd6ccb2120",
+      "new_title": "DOW-UAP-D217, Air Intelligence Information Report, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D196, Air Intelligence Information Report, Washington, 1957",
+      "continuity_signals": [
+        "filename Levenshtein distance 7"
+      ],
+      "old_byte_sha256": "689fc36c5b9497ac7940a9253134e37c626847bdf5bf864210109b8d616c7d8d",
+      "new_byte_sha256": null,
+      "old_byte_size": 10650939,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "2336391652e464e7",
+      "old_card_id": "eb84be089be1d2ad",
+      "new_title": "DOW-UAP-D187, DIA Talking Paper for Senator Reid Engagement, January 2009",
+      "old_title": "DOW-UAP-D187, DIA Talking Paper for Senator Reid Engagement, January 2009",
+      "continuity_signals": [
+        "same agency + same incident_date (1/2/2009)",
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 187",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "fa4ccf3c5f4845b727d61afbcc910711c1aa4f299d940e7bd846af935ffccf1e",
+      "new_byte_sha256": null,
+      "old_byte_size": 69214,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "2614d548abf00afe",
+      "old_card_id": "e19fbb338efc608c",
+      "new_title": "DOW-UAP-D186, DIA Information Memorandum on AATIP (AAWSAP), December 2010",
+      "old_title": "DOW-UAP-D186, DIA Information Memorandum on AATIP (AAWSAP), December 2010",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 186",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "7cad36cd5860f42d04e786d3960dfb593ea1b9e5c705163adcc2b2121c23ae2e",
+      "new_byte_sha256": null,
+      "old_byte_size": 94329,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "261728141373c200",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D263, Project Blue Book Case File, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "283d3e74494d62e9",
+      "old_card_id": "82159bfd9c8a37a2",
+      "new_title": "CIA-UAP-D027, Office of Scientific Intelligence Briefing on \u201cFlying Saucers,\u201d 1952",
+      "old_title": "CIA-UAP-D027, Office of Scientific Intelligence Briefing on \u201cFlying Saucers,\u201d 1952",
+      "continuity_signals": [
+        "same agency + same incident_date (8/14/1952)",
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 27",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "cc7b83c815f91f1a8e1710cff3b287b1c578a69665f56a0140ee755a9f48983a",
+      "new_byte_sha256": null,
+      "old_byte_size": 3938105,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "2bec7c552fdf002a",
+      "old_card_id": "9c56a31448466b18",
+      "new_title": "DOW-UAP-D205, Air Intelligence Information Report, Japan, 1956",
+      "old_title": "DOW-UAP-D205, Air Intelligence Information Report, Japan, 1956",
+      "continuity_signals": [
+        "same agency + same incident_date (12/17/1956)",
+        "same incident_location (Japan)",
+        "matching numeric id 205",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "e6bd0d26ec339371945f751c272cf1a05a6cc3c6db47270290acd87330a8a12e",
+      "new_byte_sha256": null,
+      "old_byte_size": 6818785,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "2bf3cd0066c4d9f1",
+      "old_card_id": "d7fb87e7264437e1",
+      "new_title": "DOW-UAP-D189, Air Intelligence Information Report, Virginia, 1957",
+      "old_title": "DOW-UAP-D189, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (10/13/1957)",
+        "same incident_location (Virginia)",
+        "matching numeric id 189",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "5e57da39e316e669a69472125dd7f88c27beed1cbf73c302783ce82b1473431e",
+      "new_byte_sha256": null,
+      "old_byte_size": 7054539,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "31142d2382afe7fa",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "NARA-UAP-D001, Informal Correspondence Concerning UFO Recovery, George W. Bush Presidential Library, 2006",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "35dd9f7cf7d7cb3f",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D262, Project Blue Book Case File, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "3744fffef738d748",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D221, Air Intelligence Information Report, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)",
+        "filename Levenshtein distance 3"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "37c98c6519fe820e",
+      "old_card_id": "aabeb328d198e646",
+      "new_title": "DOW-UAP-D191, Air Intelligence Information Report, Texas, 1957",
+      "old_title": "DOW-UAP-D191, Air Intelligence Information Report, Texas, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (11/2/1957)",
+        "same incident_location (Texas)",
+        "matching numeric id 191",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "f68183478c9024c0c14b1042a927e17c362e9dd66d67fcf3189bc29e27773bfb",
+      "new_byte_sha256": null,
+      "old_byte_size": 41064706,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "3b15eee7e4ab2adf",
+      "old_card_id": "a0af4c515f2652c5",
+      "new_title": "DOW-UAP-D203, Air Intelligence Information Report, California, 1957",
+      "old_title": "DOW-UAP-D203, Air Intelligence Information Report, California, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (9/5/1957)",
+        "same incident_location (Canada)",
+        "matching numeric id 203",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "3a895b66d9edbb015de59ec5ed7e1e5b6a49e596b20b6ab2d22414b7b86d4b45",
+      "new_byte_sha256": null,
+      "old_byte_size": 15498782,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "3beb47c1e8fe2766",
+      "old_card_id": "46b0bdbffa5057ca",
+      "new_title": "DOW-UAP-D218, Air Intelligence Information Report, Maryland, 1952",
+      "old_title": "DOW-UAP-D198, Air Intelligence Information Report, Japan, 1957",
+      "continuity_signals": [
+        "filename Levenshtein distance 8"
+      ],
+      "old_byte_sha256": "aa08a3d2c6af81767d9a01ee4b278b347932739caf1611c2425c03fe5ded4300",
+      "new_byte_sha256": null,
+      "old_byte_size": 2023242,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "3c1bea102bcf6d3d",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D230, Flying Object Report, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "3ce8be2bc5df32c5",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D239, Flying Object Report, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "46980e5cb2dd5ca8",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D228, Air Intelligence Information Report, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)",
+        "filename Levenshtein distance 3"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "489b0d2796e42492",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same agency + same incident_date (10/30/2009)",
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 188",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "4957cfac5bb36849",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "NARA-UAP-D002, George W. Bush Presidential Library, Informal Correspondence Concerning a Flying Disk Observation, 2004",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "49db6ad32f03b3d2",
+      "old_card_id": "e17f6bbdcf28f734",
+      "new_title": "DOW-UAP-D208, Unresolved UAP Report, California, 1965",
+      "old_title": "DOW-UAP-D208, Unresolved UAP Report, California, 1965",
+      "continuity_signals": [
+        "same agency + same incident_date (8/8/1965)",
+        "same incident_location (California)",
+        "matching numeric id 208",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "fe0bf7fdc0452d7779237fb7d8d5795e2e969cbb245bec113a3e8b59e282448c",
+      "new_byte_sha256": null,
+      "old_byte_size": 1988609,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "4d1e6bb9817933e2",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D256, Project Blue Book Case File, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "4fad3f3e2c1c02b1",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D259, Project Blue Book Case File, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "5237441ce69474c3",
+      "old_card_id": "78cc379f877a9b6f",
+      "new_title": "DOW-UAP-D200, Air Intelligence Information Report, Peru, 1957",
+      "old_title": "DOW-UAP-D200, Air Intelligence Information Report, Peru, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (10/28/1957)",
+        "same incident_location (Peru)",
+        "matching numeric id 200",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "621735603f8d9b1362eec40e10b52680b1eaf1f3320f76b75143b3c01fd78e46",
+      "new_byte_sha256": null,
+      "old_byte_size": 3863679,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "53b2c13d968c20a7",
+      "old_card_id": "3450511c8f84fe3d",
+      "new_title": "DOW-UAP-D183-Correspondence from Senator Harry Reid, June 2009",
+      "old_title": "DOW-UAP-D183-Correspondence from Senator Harry Reid, June 2009",
+      "continuity_signals": [
+        "same agency + same incident_date (6/24/2009)",
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 183",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "f7dce86c6a5256b0d84a3e4444bd174f487a2cb7e690bb7ca710041179bda915",
+      "new_byte_sha256": null,
+      "old_byte_size": 330014,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "560ed76e934fc3cf",
+      "old_card_id": "85845b4df2788776",
+      "new_title": "DOW-UAP-D185, Review of AAWSAP Special Access Program Request, November 2009",
+      "old_title": "DOW-UAP-D185, Review of AAWSAP Special Access Program Request, November 2009",
+      "continuity_signals": [
+        "same agency + same incident_date (11/13/2009)",
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 185",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "eb7c8e63dba1faced3947a1b0500a5b9f9e7ab7c043c740ffd876896b19c967a",
+      "new_byte_sha256": null,
+      "old_byte_size": 237006,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "5644ea176ffa7d3f",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (11/6/1957)",
+        "same incident_location (Virginia)",
+        "matching numeric id 204",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "59ff75534541ceba",
+      "old_card_id": "e7fe45b51f32ed87",
+      "new_title": "CIA-UAP-D024, Approval in Principle, Research Concerned with UFOs, 1952",
+      "old_title": "CIA-UAP-D024, Approval in Principle, Research Concerned with UFOs, 1952",
+      "continuity_signals": [
+        "same agency + same incident_date (Late 1952)",
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 24",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "a7f6c2359afbb5c63a040e6e86915ec7a90c9aea878b148fcb22be36637c6d49",
+      "new_byte_sha256": null,
+      "old_byte_size": 966983,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "5b981a6a76d7aee2",
+      "old_card_id": "e17f6bbdcf28f734",
+      "new_title": "FAA-UAP-D012, SkyWatch Incident Report, California, 2024",
+      "old_title": "DOW-UAP-D208, Unresolved UAP Report, California, 1965",
+      "continuity_signals": [
+        "same incident_location (California)"
+      ],
+      "old_byte_sha256": "fe0bf7fdc0452d7779237fb7d8d5795e2e969cbb245bec113a3e8b59e282448c",
+      "new_byte_sha256": null,
+      "old_byte_size": 1988609,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "5ded41ba35cfb81a",
+      "old_card_id": "3733c21347b9cf9c",
+      "new_title": "DOW-UAP-D202, Air Intelligence Information Report, Peru, 1957",
+      "old_title": "DOW-UAP-D202, Air Intelligence Information Report, Peru, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (11/8/1957)",
+        "same incident_location (Peru)",
+        "matching numeric id 202",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "79f08d66a981199c32f4f2595fd1c2d31925cb01f19b9fb43b8c54d873fce0ea",
+      "new_byte_sha256": null,
+      "old_byte_size": 10677044,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "632436ec6e59e1b6",
+      "old_card_id": "ca4a3d21010eda4b",
+      "new_title": "DOW-UAP-D165, Unresolved Radar Detection, North America, 2023",
+      "old_title": "DOW-UAP-D165, Unresolved Radar Detection, North America, 2023",
+      "continuity_signals": [
+        "same incident_location (Western United States)",
+        "matching numeric id 165",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "3ed1d55124c1bd0063ebd62c47ed29719636402247bcd97a4c066201239ee012",
+      "new_byte_sha256": null,
+      "old_byte_size": 158839,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "6629630e75c13a36",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "FAA-UAP-D007, SkyWatch Incident Report, Virginia, 2023",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "663b1884e0978845",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D215, Air Intelligence Information Report, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "6725cb67436e0bcc",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D223, Air Intelligence Information Report, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "67f4064924d9b2ea",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D261, Project Blue Book Case File, Virginia, 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "6a56d9ca33e0d86e",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D250, Project Blue Book Case File, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "709cb75831b06b8d",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D234, Flying Object Report, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "7346d5c7d994da94",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D253, Project Blue Book Case File, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "74ba46dddb1c0635",
+      "old_card_id": "410d4f43f987ebe0",
+      "new_title": "DOW-UAP-D194, Air Intelligence Information Report, New Mexico, 1957",
+      "old_title": "DOW-UAP-D194, Air Intelligence Information Report, New Mexico, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (11/4/1957)",
+        "same incident_location (New Mexico)",
+        "matching numeric id 194",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "293e533abd44248390fbd0c91ad8f15c5ad78016378682ffb05d37b7688b63e6",
+      "new_byte_sha256": null,
+      "old_byte_size": 13017233,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "7786bc783b363997",
+      "old_card_id": "8a91112c87333afb",
+      "new_title": "DOW-UAP-D210, Unresolved UAP Report, California, 1957",
+      "old_title": "DOW-UAP-D210, Unresolved UAP Report, California, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (12/1/1957)",
+        "same incident_location (California)",
+        "matching numeric id 210",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "e33a87a63b61b72cc688233a736cb482734ff1766e04774d83723aa9a4bf1234",
+      "new_byte_sha256": null,
+      "old_byte_size": 2516951,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "77b85bb717991d6c",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D264, Project Blue Book Case File, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "7a3e7b2ddf6ec315",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-PR172, General Samford Press Conference, Part 2, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "7e250f980dbe04bd",
+      "old_card_id": "38c1c66ea5d971c9",
+      "new_title": "DOW-UAP-D172, BAASS Ten-Month Report, July 2009",
+      "old_title": "DOW-UAP-D172, BAASS Ten-Month Report, July 2009",
+      "continuity_signals": [
+        "same agency + same incident_date (7/30/2009)",
+        "same incident_location (Las Vegas, Nevada)",
+        "matching numeric id 172",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "e77a2ce47520686fe2cacc55ce8fdf7820a7614a4eefe9cc0c75b19dff7f4472",
+      "new_byte_sha256": null,
+      "old_byte_size": 65880859,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "7e9e515272a733b6",
+      "old_card_id": "0fc485e6efefdd92",
+      "new_title": "CIA-UAP-D029, Official Diary Entry on \u201cFlying Saucers,\u201d 1952",
+      "old_title": "CIA-UAP-D029, Official Diary Entry on \u201cFlying Saucers,\u201d 1952",
+      "continuity_signals": [
+        "same agency + same incident_date (10/28/1952)",
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 29",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "c16239abc63bf145befc043e768e6b63231dfe73b944ee64a0f2de498ff80c0f",
+      "new_byte_sha256": null,
+      "old_byte_size": 699347,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "824e82661efd9be6",
+      "old_card_id": "12fdfdceb484077d",
+      "new_title": "DOW-UAP-D193, Air Intelligence Information Report, New Mexico, 1957",
+      "old_title": "DOW-UAP-D193, Air Intelligence Information Report, New Mexico, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (11/13/1957)",
+        "same incident_location (New Mexico)",
+        "matching numeric id 193",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "4a0bbbf4191db06f27ba87babe157dde21c67300ac239b639f81115303361fc3",
+      "new_byte_sha256": null,
+      "old_byte_size": 14515063,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "8292e7eef49ec47c",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D219, Air Intelligence Information Report, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)",
+        "filename Levenshtein distance 4"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "83b3d09a7f57df2c",
+      "old_card_id": "f4ab0c81beca7768",
+      "new_title": "DOW-UAP-D197, Air Intelligence Information Report, Michigan, 1957",
+      "old_title": "DOW-UAP-D197, Air Intelligence Information Report, Michigan, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (10/13/1957)",
+        "same incident_location (Michigan)",
+        "matching numeric id 197",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "444c4feba08658822441ed484d0ea542fbd7a87db213eac3424596438d7d0023",
+      "new_byte_sha256": null,
+      "old_byte_size": 6950894,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "83c3cc1c467859ce",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D265, Project Blue Book July 1952 File, Folder 1, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "85ff4af4c370705d",
+      "old_card_id": "f2ddd70dd412e9a6",
+      "new_title": "DOW-UAP-D209, Unresolved UAP Report, California, 1955",
+      "old_title": "DOW-UAP-D209, Unresolved UAP Report, California, 1955",
+      "continuity_signals": [
+        "same agency + same incident_date (3/15/1955)",
+        "same incident_location (California)",
+        "matching numeric id 209",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "01ef9cd3d51ada517008acc3d7103db801e601b7b3516f770bf75488ca032ec8",
+      "new_byte_sha256": null,
+      "old_byte_size": 674056,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "86d7a1d863e0aa9c",
+      "old_card_id": "40fedc1b5ac50804",
+      "new_title": "DOW-UAP-D192, Air Intelligence Information Report, Nebraska, 1957",
+      "old_title": "DOW-UAP-D192, Air Intelligence Information Report, Nebraska, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (11/5/1957)",
+        "same incident_location (Nebraska)",
+        "matching numeric id 192",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "e51a571a8cde60179645face924b6e3467145fe042b76e095d64129579496961",
+      "new_byte_sha256": null,
+      "old_byte_size": 19786967,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "875793f99e80eef5",
+      "old_card_id": "e17f6bbdcf28f734",
+      "new_title": "FAA-UAP-D010, SkyWatch Incident Report, California, 2023",
+      "old_title": "DOW-UAP-D208, Unresolved UAP Report, California, 1965",
+      "continuity_signals": [
+        "same incident_location (California)"
+      ],
+      "old_byte_sha256": "fe0bf7fdc0452d7779237fb7d8d5795e2e969cbb245bec113a3e8b59e282448c",
+      "new_byte_sha256": null,
+      "old_byte_size": 1988609,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "8dbfa2ff9b54cd49",
+      "old_card_id": "1112b7dd6ccb2120",
+      "new_title": "DOW-UAP-D196, Air Intelligence Information Report, Washington, 1957",
+      "old_title": "DOW-UAP-D196, Air Intelligence Information Report, Washington, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (10/19/1957)",
+        "same incident_location (Washington)",
+        "matching numeric id 196",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "689fc36c5b9497ac7940a9253134e37c626847bdf5bf864210109b8d616c7d8d",
+      "new_byte_sha256": null,
+      "old_byte_size": 10650939,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "8dea6e96b1264f65",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D216, Air Intelligence Information Report, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "9058a0beb511042d",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D247, Project Blue Book Case File, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "933cbe3adb3f05f2",
+      "old_card_id": "7b0ca66a91c704d1",
+      "new_title": "DOW-UAP-D184, AAWSAP Talking Paper for Senator Reid Engagement, May 2009",
+      "old_title": "DOW-UAP-D184, AAWSAP Talking Paper for Senator Reid Engagement, May 2009",
+      "continuity_signals": [
+        "same agency + same incident_date (5/4/2009)",
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 184",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "00d35350e4f29b915f8279b0c4fcbef7a29147df67a52b8a4fc37a16fd53787f",
+      "new_byte_sha256": null,
+      "old_byte_size": 97625,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "956c075b40eba1d2",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D252, Project Blue Book Case File, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "9857104c43a78005",
+      "old_card_id": "91c156310f4b438a",
+      "new_title": "DOW-UAP-D211, Unresolved UAP Report, California, 1956",
+      "old_title": "DOW-UAP-D211, Unresolved UAP Report, California, 1956",
+      "continuity_signals": [
+        "same agency + same incident_date (8/21/1956)",
+        "same incident_location (California)",
+        "matching numeric id 211",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "c0a300d594792a2b2cd136255f29f77ca6bfefd20d5c9ee22befaea9de1d9a4d",
+      "new_byte_sha256": null,
+      "old_byte_size": 438773,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "9c4d434f127e470b",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-PR171, General Samford Press Conference, Part 1, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "9e3f07c8857646ee",
+      "old_card_id": "71634d539b50cb08",
+      "new_title": "DOW-UAP-D190, Air Intelligence Information Report, Massachusetts, 1957",
+      "old_title": "DOW-UAP-D190, Air Intelligence Information Report, Massachusetts, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (10/12/1957)",
+        "same incident_location (Massachusetts)",
+        "matching numeric id 190",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "28a26b391e981ad2ee347548b7fd7cc51eba5ba1a97faa0ff80e2b22f814febe",
+      "new_byte_sha256": null,
+      "old_byte_size": 14179735,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "a63d1432f3acfa26",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D232, Flying Object Report, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "a9c334944a446503",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D258, Project Blue Book Case File, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "a9ff06eb31aa121d",
+      "old_card_id": "fa93265239231a44",
+      "new_title": "CIA-UAP-D028, Assessment of National Security Issues Relating to \u201cFlying Saucers,\u201d 1952",
+      "old_title": "CIA-UAP-D028, Assessment of National Security Issues Relating to \u201cFlying Saucers,\u201d 1952",
+      "continuity_signals": [
+        "same agency + same incident_date (10/13/1952)",
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 28",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "f17fd0343afa76340d11906f7bcfa92aa05a0bfb06b8da05ad4dee951be4c817",
+      "new_byte_sha256": null,
+      "old_byte_size": 1342134,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "ab63d4985044151b",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D257, Project Blue Book Case File, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "b070c32d59e29aea",
+      "old_card_id": "41b2beb95f631614",
+      "new_title": "DOW-UAP-D213, Unresolved UAP Report, California, 1949",
+      "old_title": "DOW-UAP-D213, Unresolved UAP Report, California, 1949",
+      "continuity_signals": [
+        "same agency + same incident_date (6/17/1949)",
+        "same incident_location (California)",
+        "matching numeric id 213",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "c01f37b81070119cf91077888eff34b5f7c85ea717694422edb90a2306f8f76f",
+      "new_byte_sha256": null,
+      "old_byte_size": 2800761,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "b8368ff5e55cdaf0",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D226, Air Intelligence Information Report, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)",
+        "filename Levenshtein distance 3"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "bb81ab5c42366f38",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D242, Flying Object Report, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "bcd18465476c6e16",
+      "old_card_id": "43981ff03d1a20cd",
+      "new_title": "DOW-UAP-D207, Unresolved UAP Report, California, 1956",
+      "old_title": "DOW-UAP-D207, Unresolved UAP Report, California, 1956",
+      "continuity_signals": [
+        "same agency + same incident_date (8/22/1956)",
+        "same incident_location (California)",
+        "matching numeric id 207",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "3cea20ac9d66cb0432220c74e65825781fbca6733d8950efb0425c26d8d8ffbf",
+      "new_byte_sha256": null,
+      "old_byte_size": 853871,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "bd97e5a0db2a2060",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D267, General Samford Press Conference Transcript, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "c1bd264ba5e53aa7",
+      "old_card_id": "92ae35347234224a",
+      "new_title": "CIA-UAP-D026, Summary Assessment of \u201cFlying Saucers,\u201d 1952",
+      "old_title": "CIA-UAP-D026, Summary Assessment of \u201cFlying Saucers,\u201d 1952",
+      "continuity_signals": [
+        "same agency + same incident_date (8/1/1952)",
+        "same incident_location (Washington, D.C.)",
+        "matching numeric id 26",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "595957b4d0be80043217d2e2e1836a799fde708da8ee569a22fc23779590fa8f",
+      "new_byte_sha256": null,
+      "old_byte_size": 1077421,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "ca4f8944ee3d4d22",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D214, U.S. Air Force Flying Discs File, 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "ccf0dc3288839eed",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-PR173, General Samford Press Conference, Part 3, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "cdf2768e98015cd8",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D266, Project Blue Book July 1952 File, Folder 2, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "d1bb6ae2504a2106",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D244, Flying Object Report, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "d475abc8d21599f4",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D222, Air Intelligence Information Report, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)",
+        "filename Levenshtein distance 3"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "d673fa444f67c79f",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D254, Project Blue Book Case File, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "dbe93a98aef60683",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D255, Project Blue Book Case File, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "dd23eb9e136ea38a",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D229, Flying Object Report, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "ddbbdc2e3f5a747b",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D233, Excerpt from USAF UFO Report, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "e36a626cd85aa959",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D246, Flying Object Report, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "e556be5d75f48750",
+      "old_card_id": "2c859e85c982478e",
+      "new_title": "DOW-UAP-D237, Flying Object Report, Washington, D.C., 1952",
+      "old_title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "continuity_signals": [
+        "same incident_location (Washington, D.C.)"
+      ],
+      "old_byte_sha256": "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320",
+      "new_byte_sha256": null,
+      "old_byte_size": 551489,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "ee59dc931c3c5a32",
+      "old_card_id": "277c4861b2c8f432",
+      "new_title": "DOW-UAP-D201, Air Intelligence Information Report, Iran, 1957",
+      "old_title": "DOW-UAP-D201, Air Intelligence Information Report, Iran, 1957",
+      "continuity_signals": [
+        "same incident_location (Iran)",
+        "matching numeric id 201",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "d97b5fe67f8bc3b1c9eb15e295ebe89264bd0effdd2ec72dbc798db80e0da28c",
+      "new_byte_sha256": null,
+      "old_byte_size": 4077291,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "eec55b38d442a47b",
+      "old_card_id": "ba7b99c93f272808",
+      "new_title": "DOW-UAP-D206, Unresolved UAP Report, California, 1953",
+      "old_title": "DOW-UAP-D206, Unresolved UAP Report, California, 1953",
+      "continuity_signals": [
+        "same agency + same incident_date (12/16/1953)",
+        "same incident_location (California)",
+        "matching numeric id 206",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "b0957ab5c2df409e3370811ee5bbbcc8ccbb1595ec6e3291a3b3c2f48b0f1756",
+      "new_byte_sha256": null,
+      "old_byte_size": 3401672,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "f10bcb3062d81418",
+      "old_card_id": "277c4861b2c8f432",
+      "new_title": "DOW-UAP-D220, Air Intelligence Information Report, Maryland, 1952",
+      "old_title": "DOW-UAP-D201, Air Intelligence Information Report, Iran, 1957",
+      "continuity_signals": [
+        "filename Levenshtein distance 8"
+      ],
+      "old_byte_sha256": "d97b5fe67f8bc3b1c9eb15e295ebe89264bd0effdd2ec72dbc798db80e0da28c",
+      "new_byte_sha256": null,
+      "old_byte_size": 4077291,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "f1ce486d2d219ba9",
+      "old_card_id": "b3eb75295aabe90f",
+      "new_title": "DOW-UAP-D212, Unresolved UAP Report, California, 1966",
+      "old_title": "DOW-UAP-D212, Unresolved UAP Report, California, 1966",
+      "continuity_signals": [
+        "same agency + same incident_date (11/30/1966)",
+        "same incident_location (California)",
+        "matching numeric id 212",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "70c42e63e165f1c82f9a0ae19930c7ba261080ad39806cde56f21e030e751004",
+      "new_byte_sha256": null,
+      "old_byte_size": 7533687,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "f4ad2f4ce18e781e",
+      "old_card_id": "c0a0002c885b68f4",
+      "new_title": "DOW-UAP-D224, Air Intelligence Information Report, Virginia, 1952",
+      "old_title": "DOW-UAP-D204, Air Intelligence Information Report, Virginia, 1957",
+      "continuity_signals": [
+        "same incident_location (Virginia)",
+        "filename Levenshtein distance 3"
+      ],
+      "old_byte_sha256": "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e",
+      "new_byte_sha256": null,
+      "old_byte_size": 17988137,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    },
+    {
+      "kind": "quarantine",
+      "new_card_id": "f834e90fde691f96",
+      "old_card_id": "a174b43c290ec6b8",
+      "new_title": "DOW-UAP-D199, Air Intelligence Information Report, Iran, 1957",
+      "old_title": "DOW-UAP-D199, Air Intelligence Information Report, Iran, 1957",
+      "continuity_signals": [
+        "same agency + same incident_date (10/23/1957)",
+        "same incident_location (Iran)",
+        "matching numeric id 199",
+        "filename Levenshtein distance 0"
+      ],
+      "old_byte_sha256": "9a71cca06d58214853d74a106b36bfefc412750219266bd0521771391543e4f1",
+      "new_byte_sha256": null,
+      "old_byte_size": 3856188,
+      "new_byte_size": null,
+      "byte_verdict": null,
+      "byte_verdict_reason": "new_fetch_failed",
+      "evidence": null,
+      "stop_and_ask": true,
+      "recommended_disposition": "operator-rule-required"
+    }
+  ],
+  "scope": {
+    "card_count": 118,
+    "cards": [
+      {
+        "card_id": "060b245344506d49",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D001"
+      },
+      {
+        "card_id": "106aef8619d09fe5",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D004"
+      },
+      {
+        "card_id": "25edd8c1a04e5089",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D274"
+      },
+      {
+        "card_id": "32d89510251cd07b",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D270"
+      },
+      {
+        "card_id": "39f083913ba64281",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D002"
+      },
+      {
+        "card_id": "433ebf23b076025b",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D275"
+      },
+      {
+        "card_id": "518d4e90e55d57ed",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D005"
+      },
+      {
+        "card_id": "5fd95e8be1a4dc9e",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D238"
+      },
+      {
+        "card_id": "6801203404932d10",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D241"
+      },
+      {
+        "card_id": "6b849de67514db5c",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D235"
+      },
+      {
+        "card_id": "6cc5027c781c0bd3",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D249"
+      },
+      {
+        "card_id": "80a9cebcdb90ed02",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D248"
+      },
+      {
+        "card_id": "8771b0cad094e949",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D273"
+      },
+      {
+        "card_id": "89e06625882a2038",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D272"
+      },
+      {
+        "card_id": "8f85962ca364f8f9",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D003"
+      },
+      {
+        "card_id": "a08f8ff7dabf1c94",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D243"
+      },
+      {
+        "card_id": "aa13bb669fd4f409",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D269"
+      },
+      {
+        "card_id": "aa91f604cfbf2961",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D008"
+      },
+      {
+        "card_id": "b387970a6993323c",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D011"
+      },
+      {
+        "card_id": "b8349ba44ef30aff",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D240"
+      },
+      {
+        "card_id": "ccaf880f1cf8f2ac",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D268"
+      },
+      {
+        "card_id": "da64aec515cd1af5",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D245"
+      },
+      {
+        "card_id": "e8a12fa8fe76164d",
+        "reason": "new",
+        "doc_id": "FAA-UAP-D009"
+      },
+      {
+        "card_id": "f1dbd4b57a662790",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D276"
+      },
+      {
+        "card_id": "ff27abe1f6b61ccd",
+        "reason": "new",
+        "doc_id": "DOW-UAP-D271"
+      },
+      {
+        "card_id": "01462c0ae7ae11fa",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D231"
+      },
+      {
+        "card_id": "09794af6a3bc6a5e",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D260"
+      },
+      {
+        "card_id": "099642ffe944f07a",
+        "reason": "quarantined-new",
+        "doc_id": "FAA-UAP-D006"
+      },
+      {
+        "card_id": "0a239f61280c04b7",
+        "reason": "quarantined-new"
+      },
+      {
+        "card_id": "118cdf31795e8688",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D227"
+      },
+      {
+        "card_id": "150bb8c9ec2ec4ef",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D198"
+      },
+      {
+        "card_id": "19f8d58d2610e47d",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D236"
+      },
+      {
+        "card_id": "1a6803789389d94c",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D195"
+      },
+      {
+        "card_id": "1b12388706b102b2",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D225"
+      },
+      {
+        "card_id": "1cbb3faf45fde18c",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D251"
+      },
+      {
+        "card_id": "1ea4aa21421ae21a",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D182"
+      },
+      {
+        "card_id": "1fba74109e14a796",
+        "reason": "quarantined-new",
+        "doc_id": "CIA-UAP-D025"
+      },
+      {
+        "card_id": "218d3c1b9029790f",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D217"
+      },
+      {
+        "card_id": "2336391652e464e7",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D187"
+      },
+      {
+        "card_id": "2614d548abf00afe",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D186"
+      },
+      {
+        "card_id": "261728141373c200",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D263"
+      },
+      {
+        "card_id": "283d3e74494d62e9",
+        "reason": "quarantined-new",
+        "doc_id": "CIA-UAP-D027"
+      },
+      {
+        "card_id": "2bec7c552fdf002a",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D205"
+      },
+      {
+        "card_id": "2bf3cd0066c4d9f1",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D189"
+      },
+      {
+        "card_id": "31142d2382afe7fa",
+        "reason": "quarantined-new",
+        "doc_id": "NARA-UAP-D001"
+      },
+      {
+        "card_id": "35dd9f7cf7d7cb3f",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D262"
+      },
+      {
+        "card_id": "3744fffef738d748",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D221"
+      },
+      {
+        "card_id": "37c98c6519fe820e",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D191"
+      },
+      {
+        "card_id": "3b15eee7e4ab2adf",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D203"
+      },
+      {
+        "card_id": "3beb47c1e8fe2766",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D218"
+      },
+      {
+        "card_id": "3c1bea102bcf6d3d",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D230"
+      },
+      {
+        "card_id": "3ce8be2bc5df32c5",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D239"
+      },
+      {
+        "card_id": "46980e5cb2dd5ca8",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D228"
+      },
+      {
+        "card_id": "489b0d2796e42492",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D188"
+      },
+      {
+        "card_id": "4957cfac5bb36849",
+        "reason": "quarantined-new",
+        "doc_id": "NARA-UAP-D002"
+      },
+      {
+        "card_id": "49db6ad32f03b3d2",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D208"
+      },
+      {
+        "card_id": "4d1e6bb9817933e2",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D256"
+      },
+      {
+        "card_id": "4fad3f3e2c1c02b1",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D259"
+      },
+      {
+        "card_id": "5237441ce69474c3",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D200"
+      },
+      {
+        "card_id": "53b2c13d968c20a7",
+        "reason": "quarantined-new"
+      },
+      {
+        "card_id": "560ed76e934fc3cf",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D185"
+      },
+      {
+        "card_id": "5644ea176ffa7d3f",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D204"
+      },
+      {
+        "card_id": "59ff75534541ceba",
+        "reason": "quarantined-new",
+        "doc_id": "CIA-UAP-D024"
+      },
+      {
+        "card_id": "5b981a6a76d7aee2",
+        "reason": "quarantined-new",
+        "doc_id": "FAA-UAP-D012"
+      },
+      {
+        "card_id": "5ded41ba35cfb81a",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D202"
+      },
+      {
+        "card_id": "632436ec6e59e1b6",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D165"
+      },
+      {
+        "card_id": "6629630e75c13a36",
+        "reason": "quarantined-new",
+        "doc_id": "FAA-UAP-D007"
+      },
+      {
+        "card_id": "663b1884e0978845",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D215"
+      },
+      {
+        "card_id": "6725cb67436e0bcc",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D223"
+      },
+      {
+        "card_id": "67f4064924d9b2ea",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D261"
+      },
+      {
+        "card_id": "6a56d9ca33e0d86e",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D250"
+      },
+      {
+        "card_id": "709cb75831b06b8d",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D234"
+      },
+      {
+        "card_id": "7346d5c7d994da94",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D253"
+      },
+      {
+        "card_id": "74ba46dddb1c0635",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D194"
+      },
+      {
+        "card_id": "7786bc783b363997",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D210"
+      },
+      {
+        "card_id": "77b85bb717991d6c",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D264"
+      },
+      {
+        "card_id": "7e250f980dbe04bd",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D172"
+      },
+      {
+        "card_id": "7e9e515272a733b6",
+        "reason": "quarantined-new",
+        "doc_id": "CIA-UAP-D029"
+      },
+      {
+        "card_id": "824e82661efd9be6",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D193"
+      },
+      {
+        "card_id": "8292e7eef49ec47c",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D219"
+      },
+      {
+        "card_id": "83b3d09a7f57df2c",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D197"
+      },
+      {
+        "card_id": "83c3cc1c467859ce",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D265"
+      },
+      {
+        "card_id": "85ff4af4c370705d",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D209"
+      },
+      {
+        "card_id": "86d7a1d863e0aa9c",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D192"
+      },
+      {
+        "card_id": "875793f99e80eef5",
+        "reason": "quarantined-new",
+        "doc_id": "FAA-UAP-D010"
+      },
+      {
+        "card_id": "8dbfa2ff9b54cd49",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D196"
+      },
+      {
+        "card_id": "8dea6e96b1264f65",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D216"
+      },
+      {
+        "card_id": "9058a0beb511042d",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D247"
+      },
+      {
+        "card_id": "933cbe3adb3f05f2",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D184"
+      },
+      {
+        "card_id": "956c075b40eba1d2",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D252"
+      },
+      {
+        "card_id": "9857104c43a78005",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D211"
+      },
+      {
+        "card_id": "9e3f07c8857646ee",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D190"
+      },
+      {
+        "card_id": "a63d1432f3acfa26",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D232"
+      },
+      {
+        "card_id": "a9c334944a446503",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D258"
+      },
+      {
+        "card_id": "a9ff06eb31aa121d",
+        "reason": "quarantined-new",
+        "doc_id": "CIA-UAP-D028"
+      },
+      {
+        "card_id": "ab63d4985044151b",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D257"
+      },
+      {
+        "card_id": "b070c32d59e29aea",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D213"
+      },
+      {
+        "card_id": "b8368ff5e55cdaf0",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D226"
+      },
+      {
+        "card_id": "bb81ab5c42366f38",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D242"
+      },
+      {
+        "card_id": "bcd18465476c6e16",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D207"
+      },
+      {
+        "card_id": "bd97e5a0db2a2060",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D267"
+      },
+      {
+        "card_id": "c1bd264ba5e53aa7",
+        "reason": "quarantined-new",
+        "doc_id": "CIA-UAP-D026"
+      },
+      {
+        "card_id": "ca4f8944ee3d4d22",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D214"
+      },
+      {
+        "card_id": "cdf2768e98015cd8",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D266"
+      },
+      {
+        "card_id": "d1bb6ae2504a2106",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D244"
+      },
+      {
+        "card_id": "d475abc8d21599f4",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D222"
+      },
+      {
+        "card_id": "d673fa444f67c79f",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D254"
+      },
+      {
+        "card_id": "dbe93a98aef60683",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D255"
+      },
+      {
+        "card_id": "dd23eb9e136ea38a",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D229"
+      },
+      {
+        "card_id": "ddbbdc2e3f5a747b",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D233"
+      },
+      {
+        "card_id": "e36a626cd85aa959",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D246"
+      },
+      {
+        "card_id": "e556be5d75f48750",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D237"
+      },
+      {
+        "card_id": "ee59dc931c3c5a32",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D201"
+      },
+      {
+        "card_id": "eec55b38d442a47b",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D206"
+      },
+      {
+        "card_id": "f10bcb3062d81418",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D220"
+      },
+      {
+        "card_id": "f1ce486d2d219ba9",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D212"
+      },
+      {
+        "card_id": "f4ad2f4ce18e781e",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D224"
+      },
+      {
+        "card_id": "f834e90fde691f96",
+        "reason": "quarantined-new",
+        "doc_id": "DOW-UAP-D199"
+      }
+    ]
+  },
+  "pages": {
+    "total": 0,
+    "source": "unavailable",
+    "largest": []
+  },
+  "estimate": {
+    "basis": "per-card-fallback",
+    "partial": true,
+    "judge_figure_label": "metered",
+    "cap_margin": 0.5,
+    "low_usd": 77.93,
+    "high_usd": 449.12,
+    "recommended_cap_usd": 117.0,
+    "retry_ceiling_usd": 313.18,
+    "max_billable_usd": 762.3,
+    "fallback_cards": [
+      "060b245344506d49",
+      "106aef8619d09fe5",
+      "25edd8c1a04e5089",
+      "32d89510251cd07b",
+      "39f083913ba64281",
+      "433ebf23b076025b",
+      "518d4e90e55d57ed",
+      "5fd95e8be1a4dc9e",
+      "6801203404932d10",
+      "6b849de67514db5c",
+      "6cc5027c781c0bd3",
+      "80a9cebcdb90ed02",
+      "8771b0cad094e949",
+      "89e06625882a2038",
+      "8f85962ca364f8f9",
+      "a08f8ff7dabf1c94",
+      "aa13bb669fd4f409",
+      "aa91f604cfbf2961",
+      "b387970a6993323c",
+      "b8349ba44ef30aff",
+      "ccaf880f1cf8f2ac",
+      "da64aec515cd1af5",
+      "e8a12fa8fe76164d",
+      "f1dbd4b57a662790",
+      "ff27abe1f6b61ccd",
+      "01462c0ae7ae11fa",
+      "09794af6a3bc6a5e",
+      "099642ffe944f07a",
+      "0a239f61280c04b7",
+      "118cdf31795e8688",
+      "150bb8c9ec2ec4ef",
+      "19f8d58d2610e47d",
+      "1a6803789389d94c",
+      "1b12388706b102b2",
+      "1cbb3faf45fde18c",
+      "1ea4aa21421ae21a",
+      "1fba74109e14a796",
+      "218d3c1b9029790f",
+      "2336391652e464e7",
+      "2614d548abf00afe",
+      "261728141373c200",
+      "283d3e74494d62e9",
+      "2bec7c552fdf002a",
+      "2bf3cd0066c4d9f1",
+      "31142d2382afe7fa",
+      "35dd9f7cf7d7cb3f",
+      "3744fffef738d748",
+      "37c98c6519fe820e",
+      "3b15eee7e4ab2adf",
+      "3beb47c1e8fe2766",
+      "3c1bea102bcf6d3d",
+      "3ce8be2bc5df32c5",
+      "46980e5cb2dd5ca8",
+      "489b0d2796e42492",
+      "4957cfac5bb36849",
+      "49db6ad32f03b3d2",
+      "4d1e6bb9817933e2",
+      "4fad3f3e2c1c02b1",
+      "5237441ce69474c3",
+      "53b2c13d968c20a7",
+      "560ed76e934fc3cf",
+      "5644ea176ffa7d3f",
+      "59ff75534541ceba",
+      "5b981a6a76d7aee2",
+      "5ded41ba35cfb81a",
+      "632436ec6e59e1b6",
+      "6629630e75c13a36",
+      "663b1884e0978845",
+      "6725cb67436e0bcc",
+      "67f4064924d9b2ea",
+      "6a56d9ca33e0d86e",
+      "709cb75831b06b8d",
+      "7346d5c7d994da94",
+      "74ba46dddb1c0635",
+      "7786bc783b363997",
+      "77b85bb717991d6c",
+      "7e250f980dbe04bd",
+      "7e9e515272a733b6",
+      "824e82661efd9be6",
+      "8292e7eef49ec47c",
+      "83b3d09a7f57df2c",
+      "83c3cc1c467859ce",
+      "85ff4af4c370705d",
+      "86d7a1d863e0aa9c",
+      "875793f99e80eef5",
+      "8dbfa2ff9b54cd49",
+      "8dea6e96b1264f65",
+      "9058a0beb511042d",
+      "933cbe3adb3f05f2",
+      "956c075b40eba1d2",
+      "9857104c43a78005",
+      "9e3f07c8857646ee",
+      "a63d1432f3acfa26",
+      "a9c334944a446503",
+      "a9ff06eb31aa121d",
+      "ab63d4985044151b",
+      "b070c32d59e29aea",
+      "b8368ff5e55cdaf0",
+      "bb81ab5c42366f38",
+      "bcd18465476c6e16",
+      "bd97e5a0db2a2060",
+      "c1bd264ba5e53aa7",
+      "ca4f8944ee3d4d22",
+      "cdf2768e98015cd8",
+      "d1bb6ae2504a2106",
+      "d475abc8d21599f4",
+      "d673fa444f67c79f",
+      "dbe93a98aef60683",
+      "dd23eb9e136ea38a",
+      "ddbbdc2e3f5a747b",
+      "e36a626cd85aa959",
+      "e556be5d75f48750",
+      "ee59dc931c3c5a32",
+      "eec55b38d442a47b",
+      "f10bcb3062d81418",
+      "f1ce486d2d219ba9",
+      "f4ad2f4ce18e781e",
+      "f834e90fde691f96"
+    ],
+    "per_stage": [
+      {
+        "stage": "ocr",
+        "low_rate_per_page": 0.013,
+        "high_rate_per_page": 0.071265,
+        "low_usd": 30.68,
+        "high_usd": 168.19
+      },
+      {
+        "stage": "clean",
+        "low_rate_per_page": 0.0026,
+        "high_rate_per_page": 0.031995,
+        "low_usd": 6.14,
+        "high_usd": 75.51
+      },
+      {
+        "stage": "judge",
+        "low_rate_per_page": 0.017389,
+        "high_rate_per_page": 0.08655,
+        "low_usd": 41.04,
+        "high_usd": 204.26
+      },
+      {
+        "stage": "embed",
+        "low_rate_per_page": 3e-05,
+        "high_rate_per_page": 0.000492,
+        "low_usd": 0.07,
+        "high_usd": 1.16
+      }
+    ]
+  },
+  "fetch": {
+    "new_fetched": 0,
+    "new_failed": 118,
+    "old_fetched": 40,
+    "old_failed": 0,
+    "failures": [
+      {
+        "card_id": "663b1884e0978845",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "3beb47c1e8fe2766",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "b8368ff5e55cdaf0",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "ddbbdc2e3f5a747b",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "da64aec515cd1af5",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "6a56d9ca33e0d86e",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "1cbb3faf45fde18c",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "a9c334944a446503",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "67f4064924d9b2ea",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "f1dbd4b57a662790",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "59ff75534541ceba",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "1fba74109e14a796",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "c1bd264ba5e53aa7",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "283d3e74494d62e9",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "a9ff06eb31aa121d",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "7e9e515272a733b6",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "632436ec6e59e1b6",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "7e250f980dbe04bd",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "1ea4aa21421ae21a",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "53b2c13d968c20a7",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "933cbe3adb3f05f2",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "560ed76e934fc3cf",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "2614d548abf00afe",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "2336391652e464e7",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "489b0d2796e42492",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "2bf3cd0066c4d9f1",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "9e3f07c8857646ee",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "37c98c6519fe820e",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "86d7a1d863e0aa9c",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "824e82661efd9be6",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "74ba46dddb1c0635",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "1a6803789389d94c",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "8dbfa2ff9b54cd49",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "83b3d09a7f57df2c",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "150bb8c9ec2ec4ef",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "f834e90fde691f96",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "5237441ce69474c3",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "ee59dc931c3c5a32",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "5ded41ba35cfb81a",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "3b15eee7e4ab2adf",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "5644ea176ffa7d3f",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "2bec7c552fdf002a",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "eec55b38d442a47b",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "bcd18465476c6e16",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "49db6ad32f03b3d2",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "85ff4af4c370705d",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "7786bc783b363997",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "9857104c43a78005",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "f1ce486d2d219ba9",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "b070c32d59e29aea",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "ca4f8944ee3d4d22",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "8dea6e96b1264f65",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "218d3c1b9029790f",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "8292e7eef49ec47c",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "f10bcb3062d81418",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "3744fffef738d748",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "d475abc8d21599f4",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "6725cb67436e0bcc",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "f4ad2f4ce18e781e",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "1b12388706b102b2",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "118cdf31795e8688",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "46980e5cb2dd5ca8",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "dd23eb9e136ea38a",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "3c1bea102bcf6d3d",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "01462c0ae7ae11fa",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "a63d1432f3acfa26",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "709cb75831b06b8d",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "6b849de67514db5c",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "19f8d58d2610e47d",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "e556be5d75f48750",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "5fd95e8be1a4dc9e",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "3ce8be2bc5df32c5",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "b8349ba44ef30aff",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "6801203404932d10",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "bb81ab5c42366f38",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "a08f8ff7dabf1c94",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "d1bb6ae2504a2106",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "e36a626cd85aa959",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "9058a0beb511042d",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "80a9cebcdb90ed02",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "6cc5027c781c0bd3",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "956c075b40eba1d2",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "7346d5c7d994da94",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "d673fa444f67c79f",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "dbe93a98aef60683",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "4d1e6bb9817933e2",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "ab63d4985044151b",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "4fad3f3e2c1c02b1",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "09794af6a3bc6a5e",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "35dd9f7cf7d7cb3f",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "261728141373c200",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "77b85bb717991d6c",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "83c3cc1c467859ce",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "cdf2768e98015cd8",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "bd97e5a0db2a2060",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "ccaf880f1cf8f2ac",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "aa13bb669fd4f409",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "32d89510251cd07b",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "ff27abe1f6b61ccd",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "89e06625882a2038",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "8771b0cad094e949",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "25edd8c1a04e5089",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "433ebf23b076025b",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "0a239f61280c04b7",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "060b245344506d49",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "39f083913ba64281",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "8f85962ca364f8f9",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "106aef8619d09fe5",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "518d4e90e55d57ed",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "099642ffe944f07a",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "6629630e75c13a36",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "aa91f604cfbf2961",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "e8a12fa8fe76164d",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "875793f99e80eef5",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "b387970a6993323c",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "5b981a6a76d7aee2",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "31142d2382afe7fa",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      },
+      {
+        "card_id": "4957cfac5bb36849",
+        "side": "new",
+        "reason": "new_fetch_failed"
+      }
+    ]
+  },
+  "generated_by": {
+    "tool": "poll_snapshot.py",
+    "version": "r7c31",
+    "poll_run_id": 48788582652,
+    "poll_commit": "8743be8"
+  }
+}
