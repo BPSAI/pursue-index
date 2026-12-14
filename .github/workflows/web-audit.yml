@@ -20,7 +20,8 @@ name: web-audit
 on:
   pull_request:
   schedule:
-    - cron: "17 6 * * 1"
+    # Tuesday, not Monday: GitHub stopped firing crons with `1` in a day field after 2026-10-26.
+    - cron: "17 6 * * 2"
   workflow_dispatch:
 
 permissions:

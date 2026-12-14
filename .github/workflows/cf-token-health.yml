@@ -19,9 +19,9 @@ name: Cloudflare token health check
 #   non-zeros. Recommended by laverna in the PR #24 security review.
 #
 # Triggering posture:
-#   * schedule: Mondays 12:00 UTC. Picked to land mid-morning EU /
-#     pre-business-hours US so a failure surfaces before the operator's
-#     workweek starts. Cron uses GH Actions UTC; no DST drift.
+#   * schedule: Tuesdays 12:00 UTC. Picked to land mid-morning EU /
+#     pre-business-hours US so a failure surfaces early in the operator's
+#     workweek. Cron uses GH Actions UTC; no DST drift.
 #   * workflow_dispatch: operator-driven re-run after a token rotation
 #     or to confirm a fix.
 #
@@ -46,7 +46,8 @@ name: Cloudflare token health check
 
 on:
   schedule:
-    - cron: "0 12 * * 1"   # Mondays 12:00 UTC
+    # Tuesday, not Monday: GitHub stopped firing crons with `1` in a day field after 2026-10-26.
+    - cron: "0 12 * * 2"   # Tuesdays 12:00 UTC
   workflow_dispatch:
 
 permissions:
