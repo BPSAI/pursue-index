@@ -1,0 +1,1386 @@
+{
+  "tranche_sha256": "d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52",
+  "prior_manifest_sha": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+  "summary": {
+    "renames_confirmed": 0,
+    "new_content": 81,
+    "quarantined": 0,
+    "restored_unchanged": 0,
+    "restored_modified": 0,
+    "restored_unknown": 0,
+    "removed": 0,
+    "field_only_changes": 7,
+    "row_changes": 0,
+    "date_unresolved": 1,
+    "date_open": 6,
+    "release_window_resolved": 81
+  },
+  "renames_confirmed": [],
+  "new_content": [
+    {
+      "new_card_id": "01462c0ae7ae11fa",
+      "title": "DOW-UAP-D231, Flying Object Report, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D231-Flying_Object_Report_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D231-Flying_Object_Report_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "055ff525cef32663",
+      "title": "NARA-UAP-D001, Informal Correspondence Concerning UFO Recovery, George W. Bush Presidential Library, 2006",
+      "asset_filename": "NARA-UAP-D001-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_UFO_Recovery_2006.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/NARA-UAP-D001-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_UFO_Recovery_2006.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "09794af6a3bc6a5e",
+      "title": "DOW-UAP-D260, Project Blue Book Case File, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D260-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D260-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "0a239f61280c04b7",
+      "title": "DOW-UAP-D277- Flying_Saucers_March_1948_to_July_1952",
+      "asset_filename": "DOW-UAP-D277-Flying_Sacuers_March_1948_to_July_1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D277-Flying_Sacuers_March_1948_to_July_1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "118cdf31795e8688",
+      "title": "DOW-UAP-D227, Air Intelligence Information Report, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D227-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D227-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "19f8d58d2610e47d",
+      "title": "DOW-UAP-D236, Flying Object Report, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D236-Flying_Object_Report_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D236-Flying_Object_Report_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "1ab1fbad13704efe",
+      "title": "FAA-UAP-D003, SkyWatch Incident Report, Atlantic Ocean, 2016",
+      "asset_filename": "FAA-UAP-D003-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D003-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "1b12388706b102b2",
+      "title": "DOW-UAP-D225, Air Intelligence Information Report, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D225-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D225-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "1cbb3faf45fde18c",
+      "title": "DOW-UAP-D251, Project Blue Book Case File, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D251-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D251-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "218d3c1b9029790f",
+      "title": "DOW-UAP-D217, Air Intelligence Information Report, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D217-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D217-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "22e637784f0c387b",
+      "title": "FAA-UAP-D010, SkyWatch Incident Report, California, 2023",
+      "asset_filename": "FAA-UAP-D010-SkyWatch_Incident_Report_California-2023.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D010-SkyWatch_Incident_Report_California-2023.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "25edd8c1a04e5089",
+      "title": "DOW-UAP-D274, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2019",
+      "asset_filename": "DOW-UAP-D274-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2019.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D274-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2019.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "261728141373c200",
+      "title": "DOW-UAP-D263, Project Blue Book Case File, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D263-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D263-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "32d89510251cd07b",
+      "title": "DOW-UAP-D270, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014",
+      "asset_filename": "DOW-UAP-D270-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D270-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "35dd9f7cf7d7cb3f",
+      "title": "DOW-UAP-D262, Project Blue Book Case File, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D262-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D262-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "3744fffef738d748",
+      "title": "DOW-UAP-D221, Air Intelligence Information Report, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D221-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D221-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "3beb47c1e8fe2766",
+      "title": "DOW-UAP-D218, Air Intelligence Information Report, Maryland, 1952",
+      "asset_filename": "DOW-UAP-D218-Air_Intelligence_Information_Report_Maryland-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D218-Air_Intelligence_Information_Report_Maryland-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "3c1bea102bcf6d3d",
+      "title": "DOW-UAP-D230, Flying Object Report, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D230-Flying_Object_Report_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D230-Flying_Object_Report_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "3ce8be2bc5df32c5",
+      "title": "DOW-UAP-D239, Flying Object Report, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D239-Flying_Object_Report_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D239-Flying_Object_Report_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "433ebf23b076025b",
+      "title": "DOW-UAP-D275, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014",
+      "asset_filename": "DOW-UAP-D275-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D275-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "46980e5cb2dd5ca8",
+      "title": "DOW-UAP-D228, Air Intelligence Information Report, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D228-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D228-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "4b96a47c24018e42",
+      "title": "NARA-UAP-D002, George W. Bush Presidential Library, Informal Correspondence Concerning a Flying Disk Observation, 2004",
+      "asset_filename": "NARA-UAP-D002-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_a_Flying_Disk_Observation_2004.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/NARA-UAP-D002-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_a_Flying_Disk_Observation_2004.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "4d1e6bb9817933e2",
+      "title": "DOW-UAP-D256, Project Blue Book Case File, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D256-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D256-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "4fad3f3e2c1c02b1",
+      "title": "DOW-UAP-D259, Project Blue Book Case File, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D259-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D259-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "5fbd5b0ec3a9e370",
+      "title": "FAA-UAP-D006, SkyWatch Incident Report, Washington, 2022",
+      "asset_filename": "FAA-UAP-D006-SkyWatch_Incident_Report_Pacific_Ocean-2022.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D006-SkyWatch_Incident_Report_Pacific_Ocean-2022.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "5fd95e8be1a4dc9e",
+      "title": "DOW-UAP-D238, Flash CIRVIS Evaluation, 1952",
+      "asset_filename": "DOW-UAP-D238- Flying_Object_Report_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D238-%20Flying_Object_Report_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "663b1884e0978845",
+      "title": "DOW-UAP-D215, Air Intelligence Information Report, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D215-Air_Intelligence_Information_Report_Washington_D.C-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D215-Air_Intelligence_Information_Report_Washington_D.C-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "6725cb67436e0bcc",
+      "title": "DOW-UAP-D223, Air Intelligence Information Report, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D223-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D223-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "67f4064924d9b2ea",
+      "title": "DOW-UAP-D261, Project Blue Book Case File, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D261-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D261-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "6801203404932d10",
+      "title": "DOW-UAP-D241, Flying Object Report, Maryland, 1952",
+      "asset_filename": "DOW-UAP-D241-Flying_Object_Report_Maryland-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D241-Flying_Object_Report_Maryland-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "6a56d9ca33e0d86e",
+      "title": "DOW-UAP-D250, Project Blue Book Case File, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D250-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D250-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "6b849de67514db5c",
+      "title": "DOW-UAP-D235, Flying Object Report, Virginia and West Virginia, 1952",
+      "asset_filename": "DOW-UAP-D235-Flying_Object_Report_Virginia_and_West_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D235-Flying_Object_Report_Virginia_and_West_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "6cc5027c781c0bd3",
+      "title": "DOW-UAP-D249, Project Blue Book Case File, Maryland, 1952",
+      "asset_filename": "DOW-UAP-D249-Project_Blue_Book_Case_File_Maryland-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D249-Project_Blue_Book_Case_File_Maryland-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "709cb75831b06b8d",
+      "title": "DOW-UAP-D234, Flying Object Report, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D234-Flying_Object_Report_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D234-Flying_Object_Report_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "70c54568cad01ff1",
+      "title": "FAA-UAP-D001, SkyWatch Incident Report, Atlantic Ocean, 2015",
+      "asset_filename": "FAA-UAP-D001-SkyWatch_Incident_Report_Atlantic_Ocean-2015.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D001-SkyWatch_Incident_Report_Atlantic_Ocean-2015.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "7346d5c7d994da94",
+      "title": "DOW-UAP-D253, Project Blue Book Case File, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D253-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D253-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "77b85bb717991d6c",
+      "title": "DOW-UAP-D264, Project Blue Book Case File, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D264-Project_Blue_Book_Case_File_Washington_ DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D264-Project_Blue_Book_Case_File_Washington_%20DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "7a3e7b2ddf6ec315",
+      "title": "DOW-UAP-PR172, General Samford Press Conference, Part 2, Washington, D.C., 1952",
+      "asset_filename": null,
+      "asset_url": null,
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "800aa1cdec1b6baf",
+      "title": "FAA-UAP-D004, SkyWatch Incident Report, Atlantic Ocean, 2016",
+      "asset_filename": "FAA-UAP-D004-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D004-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "80a9cebcdb90ed02",
+      "title": "DOW-UAP-D248, Project Blue Book Case File, Maryland, 1952",
+      "asset_filename": "DOW-UAP-D248-Project_Blue_Book_Case_File_Maryland-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D248-Project_Blue_Book_Case_File_Maryland-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "8292e7eef49ec47c",
+      "title": "DOW-UAP-D219, Air Intelligence Information Report, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D219- Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D219-%20Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "83c3cc1c467859ce",
+      "title": "DOW-UAP-D265, Project Blue Book July 1952 File, Folder 1, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D265-Project_Blue_Book_July_1952_File_Folder_1_ Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D265-Project_Blue_Book_July_1952_File_Folder_1_%20Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "8771b0cad094e949",
+      "title": "DOW-UAP-D273, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014",
+      "asset_filename": "DOW-UAP-D273-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D273-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "87f431e0523c87cc",
+      "title": "FAA-UAP-D012, SkyWatch Incident Report, California, 2024",
+      "asset_filename": "FAA-UAP-D012-SkyWatch_Incident_Report_California-2024.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D012-SkyWatch_Incident_Report_California-2024.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "89e06625882a2038",
+      "title": "DOW-UAP-D272, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014",
+      "asset_filename": "DOW-UAP-D272- US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D272-%20US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "8dea6e96b1264f65",
+      "title": "DOW-UAP-D216, Air Intelligence Information Report, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D216- Air_Intelligence_Information_Report_Washington_ DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D216-%20Air_Intelligence_Information_Report_Washington_%20DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "9058a0beb511042d",
+      "title": "DOW-UAP-D247, Project Blue Book Case File, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D247-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D247-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "956c075b40eba1d2",
+      "title": "DOW-UAP-D252, Project Blue Book Case File, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D252-Project_Blue_Book_Case_File_Washington_ DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D252-Project_Blue_Book_Case_File_Washington_%20DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "9c4d434f127e470b",
+      "title": "DOW-UAP-PR171, General Samford Press Conference, Part 1, Washington, D.C., 1952",
+      "asset_filename": null,
+      "asset_url": null,
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "a08f8ff7dabf1c94",
+      "title": "DOW-UAP-D243, Flying Object Report, Maryland, 1952",
+      "asset_filename": "DOW-UAP-D243-Flying_Object_Report_Maryland-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D243-Flying_Object_Report_Maryland-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "a63d1432f3acfa26",
+      "title": "DOW-UAP-D232, Flying Object Report, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D232-Flying_Object_Report_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D232-Flying_Object_Report_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "a9c334944a446503",
+      "title": "DOW-UAP-D258, Project Blue Book Case File, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D258-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D258-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "aa13bb669fd4f409",
+      "title": "DOW-UAP-D269, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013",
+      "asset_filename": "DOW-UAP-D269-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D269-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "ab63d4985044151b",
+      "title": "DOW-UAP-D257, Project Blue Book Case File, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D257-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D257-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "b8349ba44ef30aff",
+      "title": "DOW-UAP-D240, Flying Object Report, Maryland, 1952",
+      "asset_filename": "DOW-UAP-D240-Flying_Object_Report_Maryland-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D240-Flying_Object_Report_Maryland-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "b8368ff5e55cdaf0",
+      "title": "DOW-UAP-D226, Air Intelligence Information Report, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D226-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D226-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "bb81ab5c42366f38",
+      "title": "DOW-UAP-D242, Flying Object Report, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D242-Flying_Object_Report_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D242-Flying_Object_Report_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "bd97e5a0db2a2060",
+      "title": "DOW-UAP-D267, General Samford Press Conference Transcript, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D267-General_Samford_Press_Conference_Transcript_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D267-General_Samford_Press_Conference_Transcript_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "c74e8c14ce4b579a",
+      "title": "FAA-UAP-D005, SkyWatch Incident Report, Atlantic Ocean, 2020",
+      "asset_filename": "FAA-UAP-D005-SkyWatch_Incident_Report_Atlantic_Ocean-2020.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D005-SkyWatch_Incident_Report_Atlantic_Ocean-2020.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "ca4f8944ee3d4d22",
+      "title": "DOW-UAP-D214, U.S. Air Force Flying Discs File, 1952",
+      "asset_filename": "DOW-UAP-D214-US_Air_Force_Flying_Discs_File-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D214-US_Air_Force_Flying_Discs_File-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "ccaf880f1cf8f2ac",
+      "title": "DOW-UAP-D268, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013",
+      "asset_filename": "DOW-UAP-D268-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D268-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "ccf0dc3288839eed",
+      "title": "DOW-UAP-PR173, General Samford Press Conference, Part 3, Washington, D.C., 1952",
+      "asset_filename": null,
+      "asset_url": null,
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "cdf2768e98015cd8",
+      "title": "DOW-UAP-D266, Project Blue Book July 1952 File, Folder 2, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D266- Project_Blue_Book_July_1952_File_Folder_2_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D266-%20Project_Blue_Book_July_1952_File_Folder_2_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "d1bb6ae2504a2106",
+      "title": "DOW-UAP-D244, Flying Object Report, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D244-Flying_Object_Report_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D244-Flying_Object_Report_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "d475abc8d21599f4",
+      "title": "DOW-UAP-D222, Air Intelligence Information Report, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D222-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D222-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "d673fa444f67c79f",
+      "title": "DOW-UAP-D254, Project Blue Book Case File, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D254-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D254-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "da64aec515cd1af5",
+      "title": "DOW-UAP-D245, Flying Object Report, Maryland, 1952",
+      "asset_filename": "DOW-UAP-D245-Flying_Object_Report_Maryland-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D245-Flying_Object_Report_Maryland-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "dbe93a98aef60683",
+      "title": "DOW-UAP-D255, Project Blue Book Case File, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D255-Project_Blue_Book_Case_File_Washington_ DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D255-Project_Blue_Book_Case_File_Washington_%20DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "dc6bd4b397d980c6",
+      "title": "FAA-UAP-D011, SkyWatch Incident Report, Florida, 2024",
+      "asset_filename": "FAA-UAP-D011-SkyWatch_Incident_Report_Florida-2024.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D011-SkyWatch_Incident_Report_Florida-2024.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "dd23eb9e136ea38a",
+      "title": "DOW-UAP-D229, Flying Object Report, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D229-Flying_Object_Report_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D229-Flying_Object_Report_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "ddbbdc2e3f5a747b",
+      "title": "DOW-UAP-D233, Excerpt from USAF UFO Report, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D233-Excerpt_from_USAF_UFO_Report_Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D233-Excerpt_from_USAF_UFO_Report_Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "e36a626cd85aa959",
+      "title": "DOW-UAP-D246, Flying Object Report, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D246-Flying_Object_Report_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D246-Flying_Object_Report_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "e4f74ac3578601e5",
+      "title": "FAA-UAP-D007, SkyWatch Incident Report, Virginia, 2023",
+      "asset_filename": "FAA-UAP-D007-SkyWatch_Incident_Report_Virginia-2023.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D007-SkyWatch_Incident_Report_Virginia-2023.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "e556be5d75f48750",
+      "title": "DOW-UAP-D237, Flying Object Report, Washington, D.C., 1952",
+      "asset_filename": "DOW-UAP-D237-Flying_Object_Report_Washington_DC-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D237-Flying_Object_Report_Washington_DC-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "ea111919dd4d5158",
+      "title": "FAA-UAP-D008, SkyWatch Incident Report, Vermont, 2023",
+      "asset_filename": "FAA-UAP-D008-SkyWatch_Incident_Report_Vermont-2023.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D008-SkyWatch_Incident_Report_Vermont-2023.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "eb1994590aeb9b89",
+      "title": "FAA-UAP-D002, SkyWatch Incident Report, Atlantic Ocean, 2016",
+      "asset_filename": "FAA-UAP-D002-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D002-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "efe4ded91d76c0a4",
+      "title": "FAA-UAP-D009, SkyWatch Incident Report, Arizona, 2023",
+      "asset_filename": "FAA-UAP-D009-SkyWatch_Incident_Report_Arizona-2023.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D009-SkyWatch_Incident_Report_Arizona-2023.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "f10bcb3062d81418",
+      "title": "DOW-UAP-D220, Air Intelligence Information Report, Maryland, 1952",
+      "asset_filename": "DOW-UAP-D220-Air_Intelligence_Information_Report_Maryland-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D220-Air_Intelligence_Information_Report_Maryland-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "f1dbd4b57a662790",
+      "title": "DOW-UAP-D276, Smoke Object AARO Memorandum for Record, 2026",
+      "asset_filename": "DOW-UAP-D276-MFR_Reviewed_UAP_Smoke.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D276-MFR_Reviewed_UAP_Smoke.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "f4ad2f4ce18e781e",
+      "title": "DOW-UAP-D224, Air Intelligence Information Report, Virginia, 1952",
+      "asset_filename": "DOW-UAP-D224-Air_Intelligence_Information_Report_ Virginia-1952.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D224-Air_Intelligence_Information_Report_%20Virginia-1952.pdf",
+      "byte_sha256": null
+    },
+    {
+      "new_card_id": "ff27abe1f6b61ccd",
+      "title": "DOW-UAP-D271, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013",
+      "asset_filename": "DOW-UAP-D271-US-Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
+      "asset_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D271-US-Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
+      "byte_sha256": null
+    }
+  ],
+  "quarantined": [],
+  "restored_unchanged": [],
+  "restored_modified": [],
+  "restored_unknown": [],
+  "removed": [],
+  "field_only_changes": [
+    {
+      "card_id": "0824ea3832738511",
+      "diffs": [
+        {
+          "field": "modal_image_url",
+          "old": "https://www.war.gov/medialink/ufo/sept-18/release-06/thumbs/DOW-UAP-D148_AAWSAP-DIRD-Detection-and-High-Resolution-Tracking-of-Vehicles-at-Hypersonic-Velocities-November-20-2010.jpg",
+          "new": "https://war.gov/Portals/1/Interactive/2026/UFO/release-06/DOW-UAP-D148_AAWSAP-DIRD-Detection-and-High-Resolution-Tracking-of-Vehicles-at-Hypersonic-Velocities-November-20-2010.png"
+        }
+      ]
+    },
+    {
+      "card_id": "0fc485e6efefdd92",
+      "diffs": [
+        {
+          "field": "featured",
+          "old": true,
+          "new": false
+        }
+      ]
+    },
+    {
+      "card_id": "38c1c66ea5d971c9",
+      "diffs": [
+        {
+          "field": "featured",
+          "old": true,
+          "new": false
+        }
+      ]
+    },
+    {
+      "card_id": "71634d539b50cb08",
+      "diffs": [
+        {
+          "field": "featured",
+          "old": true,
+          "new": false
+        }
+      ]
+    },
+    {
+      "card_id": "82159bfd9c8a37a2",
+      "diffs": [
+        {
+          "field": "featured",
+          "old": true,
+          "new": false
+        }
+      ]
+    },
+    {
+      "card_id": "ca4a3d21010eda4b",
+      "diffs": [
+        {
+          "field": "featured",
+          "old": true,
+          "new": false
+        }
+      ]
+    },
+    {
+      "card_id": "f4ab0c81beca7768",
+      "diffs": [
+        {
+          "field": "featured",
+          "old": true,
+          "new": false
+        }
+      ]
+    }
+  ],
+  "row_changes": [],
+  "date_unresolved": [
+    {
+      "card_id": "f1dbd4b57a662790",
+      "title": "DOW-UAP-D276, Smoke Object AARO Memorandum for Record, 2026",
+      "field": "incident_date",
+      "raw": "7/18/05",
+      "reason": "no_century_evidence"
+    }
+  ],
+  "date_open": [
+    {
+      "card_id": "ca4a3d21010eda4b",
+      "title": "DOW-UAP-D165, Unresolved Radar Detection, North America, 2023",
+      "field": "incident_date",
+      "raw": "7/15/05",
+      "reason": "no_century_evidence",
+      "first_flagged_in": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+      "first_flagged_at": "2026-11-21T00:48:48.520889Z"
+    },
+    {
+      "card_id": "e19fbb338efc608c",
+      "title": "DOW-UAP-D186, DIA Information Memorandum on AATIP (AAWSAP), December 2010",
+      "field": "incident_date",
+      "raw": "12/10/26",
+      "reason": "no_century_evidence",
+      "first_flagged_in": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+      "first_flagged_at": "2026-11-21T00:48:48.520889Z"
+    },
+    {
+      "card_id": "277c4861b2c8f432",
+      "title": "DOW-UAP-D201, Air Intelligence Information Report, Iran, 1957",
+      "field": "incident_date",
+      "raw": "5/10/05",
+      "reason": "no_century_evidence",
+      "first_flagged_in": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+      "first_flagged_at": "2026-11-21T00:48:48.520889Z"
+    },
+    {
+      "card_id": "04a82a0332cfe988",
+      "title": "DOW-UAP-PR166, Unresolved UAP Report, Middle East, 2020",
+      "field": "incident_date",
+      "raw": "7/12/05",
+      "reason": "no_century_evidence",
+      "first_flagged_in": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+      "first_flagged_at": "2026-11-21T00:48:48.520889Z"
+    },
+    {
+      "card_id": "6c65ac68d3cf00f3",
+      "title": "DOW-UAP-PR168, Unresolved UAP Report, Middle East, 2026",
+      "field": "incident_date",
+      "raw": "7/18/05",
+      "reason": "no_century_evidence",
+      "first_flagged_in": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+      "first_flagged_at": "2026-11-21T00:48:48.520889Z"
+    },
+    {
+      "card_id": "c178dd1cd7415f1c",
+      "title": "DOW-UAP-PR169, Unresolved UAP Report, Middle East, 2023",
+      "field": "incident_date",
+      "raw": "7/15/05",
+      "reason": "no_century_evidence",
+      "first_flagged_in": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+      "first_flagged_at": "2026-11-21T00:48:48.520889Z"
+    }
+  ],
+  "release_window": {
+    "lower": 2026,
+    "upper": 2026,
+    "source": "lower: earliest 4-digit release_date year in the prior manifest; upper: year of the new manifest's fetched_at"
+  },
+  "release_window_rows": [
+    {
+      "card_id": "663b1884e0978845",
+      "title": "DOW-UAP-D215, Air Intelligence Information Report, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "3beb47c1e8fe2766",
+      "title": "DOW-UAP-D218, Air Intelligence Information Report, Maryland, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "b8368ff5e55cdaf0",
+      "title": "DOW-UAP-D226, Air Intelligence Information Report, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "ddbbdc2e3f5a747b",
+      "title": "DOW-UAP-D233, Excerpt from USAF UFO Report, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "da64aec515cd1af5",
+      "title": "DOW-UAP-D245, Flying Object Report, Maryland, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "6a56d9ca33e0d86e",
+      "title": "DOW-UAP-D250, Project Blue Book Case File, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "1cbb3faf45fde18c",
+      "title": "DOW-UAP-D251, Project Blue Book Case File, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "a9c334944a446503",
+      "title": "DOW-UAP-D258, Project Blue Book Case File, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "67f4064924d9b2ea",
+      "title": "DOW-UAP-D261, Project Blue Book Case File, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "f1dbd4b57a662790",
+      "title": "DOW-UAP-D276, Smoke Object AARO Memorandum for Record, 2026",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "9c4d434f127e470b",
+      "title": "DOW-UAP-PR171, General Samford Press Conference, Part 1, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "7a3e7b2ddf6ec315",
+      "title": "DOW-UAP-PR172, General Samford Press Conference, Part 2, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "ccf0dc3288839eed",
+      "title": "DOW-UAP-PR173, General Samford Press Conference, Part 3, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "ca4f8944ee3d4d22",
+      "title": "DOW-UAP-D214, U.S. Air Force Flying Discs File, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "8dea6e96b1264f65",
+      "title": "DOW-UAP-D216, Air Intelligence Information Report, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "218d3c1b9029790f",
+      "title": "DOW-UAP-D217, Air Intelligence Information Report, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "8292e7eef49ec47c",
+      "title": "DOW-UAP-D219, Air Intelligence Information Report, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "f10bcb3062d81418",
+      "title": "DOW-UAP-D220, Air Intelligence Information Report, Maryland, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "3744fffef738d748",
+      "title": "DOW-UAP-D221, Air Intelligence Information Report, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "d475abc8d21599f4",
+      "title": "DOW-UAP-D222, Air Intelligence Information Report, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "6725cb67436e0bcc",
+      "title": "DOW-UAP-D223, Air Intelligence Information Report, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "f4ad2f4ce18e781e",
+      "title": "DOW-UAP-D224, Air Intelligence Information Report, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "1b12388706b102b2",
+      "title": "DOW-UAP-D225, Air Intelligence Information Report, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "118cdf31795e8688",
+      "title": "DOW-UAP-D227, Air Intelligence Information Report, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "46980e5cb2dd5ca8",
+      "title": "DOW-UAP-D228, Air Intelligence Information Report, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "dd23eb9e136ea38a",
+      "title": "DOW-UAP-D229, Flying Object Report, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "3c1bea102bcf6d3d",
+      "title": "DOW-UAP-D230, Flying Object Report, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "01462c0ae7ae11fa",
+      "title": "DOW-UAP-D231, Flying Object Report, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "a63d1432f3acfa26",
+      "title": "DOW-UAP-D232, Flying Object Report, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "709cb75831b06b8d",
+      "title": "DOW-UAP-D234, Flying Object Report, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "6b849de67514db5c",
+      "title": "DOW-UAP-D235, Flying Object Report, Virginia and West Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "19f8d58d2610e47d",
+      "title": "DOW-UAP-D236, Flying Object Report, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "e556be5d75f48750",
+      "title": "DOW-UAP-D237, Flying Object Report, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "5fd95e8be1a4dc9e",
+      "title": "DOW-UAP-D238, Flash CIRVIS Evaluation, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "3ce8be2bc5df32c5",
+      "title": "DOW-UAP-D239, Flying Object Report, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "b8349ba44ef30aff",
+      "title": "DOW-UAP-D240, Flying Object Report, Maryland, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "6801203404932d10",
+      "title": "DOW-UAP-D241, Flying Object Report, Maryland, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "bb81ab5c42366f38",
+      "title": "DOW-UAP-D242, Flying Object Report, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "a08f8ff7dabf1c94",
+      "title": "DOW-UAP-D243, Flying Object Report, Maryland, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "d1bb6ae2504a2106",
+      "title": "DOW-UAP-D244, Flying Object Report, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "e36a626cd85aa959",
+      "title": "DOW-UAP-D246, Flying Object Report, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "9058a0beb511042d",
+      "title": "DOW-UAP-D247, Project Blue Book Case File, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "80a9cebcdb90ed02",
+      "title": "DOW-UAP-D248, Project Blue Book Case File, Maryland, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "6cc5027c781c0bd3",
+      "title": "DOW-UAP-D249, Project Blue Book Case File, Maryland, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "956c075b40eba1d2",
+      "title": "DOW-UAP-D252, Project Blue Book Case File, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "7346d5c7d994da94",
+      "title": "DOW-UAP-D253, Project Blue Book Case File, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "d673fa444f67c79f",
+      "title": "DOW-UAP-D254, Project Blue Book Case File, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "dbe93a98aef60683",
+      "title": "DOW-UAP-D255, Project Blue Book Case File, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "4d1e6bb9817933e2",
+      "title": "DOW-UAP-D256, Project Blue Book Case File, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "ab63d4985044151b",
+      "title": "DOW-UAP-D257, Project Blue Book Case File, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "4fad3f3e2c1c02b1",
+      "title": "DOW-UAP-D259, Project Blue Book Case File, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "09794af6a3bc6a5e",
+      "title": "DOW-UAP-D260, Project Blue Book Case File, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "35dd9f7cf7d7cb3f",
+      "title": "DOW-UAP-D262, Project Blue Book Case File, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "261728141373c200",
+      "title": "DOW-UAP-D263, Project Blue Book Case File, Virginia, 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "77b85bb717991d6c",
+      "title": "DOW-UAP-D264, Project Blue Book Case File, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "83c3cc1c467859ce",
+      "title": "DOW-UAP-D265, Project Blue Book July 1952 File, Folder 1, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "cdf2768e98015cd8",
+      "title": "DOW-UAP-D266, Project Blue Book July 1952 File, Folder 2, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "bd97e5a0db2a2060",
+      "title": "DOW-UAP-D267, General Samford Press Conference Transcript, Washington, D.C., 1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "ccaf880f1cf8f2ac",
+      "title": "DOW-UAP-D268, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "aa13bb669fd4f409",
+      "title": "DOW-UAP-D269, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "32d89510251cd07b",
+      "title": "DOW-UAP-D270, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "ff27abe1f6b61ccd",
+      "title": "DOW-UAP-D271, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "89e06625882a2038",
+      "title": "DOW-UAP-D272, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "8771b0cad094e949",
+      "title": "DOW-UAP-D273, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "25edd8c1a04e5089",
+      "title": "DOW-UAP-D274, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2019",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "433ebf23b076025b",
+      "title": "DOW-UAP-D275, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "0a239f61280c04b7",
+      "title": "DOW-UAP-D277- Flying_Saucers_March_1948_to_July_1952",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "70c54568cad01ff1",
+      "title": "FAA-UAP-D001, SkyWatch Incident Report, Atlantic Ocean, 2015",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "eb1994590aeb9b89",
+      "title": "FAA-UAP-D002, SkyWatch Incident Report, Atlantic Ocean, 2016",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "1ab1fbad13704efe",
+      "title": "FAA-UAP-D003, SkyWatch Incident Report, Atlantic Ocean, 2016",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "800aa1cdec1b6baf",
+      "title": "FAA-UAP-D004, SkyWatch Incident Report, Atlantic Ocean, 2016",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "c74e8c14ce4b579a",
+      "title": "FAA-UAP-D005, SkyWatch Incident Report, Atlantic Ocean, 2020",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "5fbd5b0ec3a9e370",
+      "title": "FAA-UAP-D006, SkyWatch Incident Report, Washington, 2022",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "e4f74ac3578601e5",
+      "title": "FAA-UAP-D007, SkyWatch Incident Report, Virginia, 2023",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "ea111919dd4d5158",
+      "title": "FAA-UAP-D008, SkyWatch Incident Report, Vermont, 2023",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "efe4ded91d76c0a4",
+      "title": "FAA-UAP-D009, SkyWatch Incident Report, Arizona, 2023",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "22e637784f0c387b",
+      "title": "FAA-UAP-D010, SkyWatch Incident Report, California, 2023",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "dc6bd4b397d980c6",
+      "title": "FAA-UAP-D011, SkyWatch Incident Report, Florida, 2024",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "87f431e0523c87cc",
+      "title": "FAA-UAP-D012, SkyWatch Incident Report, California, 2024",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "055ff525cef32663",
+      "title": "NARA-UAP-D001, Informal Correspondence Concerning UFO Recovery, George W. Bush Presidential Library, 2006",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    },
+    {
+      "card_id": "4b96a47c24018e42",
+      "title": "NARA-UAP-D002, George W. Bush Presidential Library, Informal Correspondence Concerning a Flying Disk Observation, 2004",
+      "field": "release_date",
+      "raw": "12/11/26",
+      "value": "12/11/2026",
+      "evidence": "release-window"
+    }
+  ]
+}
