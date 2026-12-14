@@ -1,7 +1,7 @@
 """``pursue tranche autopilot`` -- unattended local promote of a metadata-only tranche.
 
 Thin glue over ``pursue_index.tranche_autopilot``: resolve the checkout, build
-the child environment, run, exit with the engine's code (10/20/21/30/40; see
+the child environment, run, exit with the engine's code (10/20/21/30/40/41; see
 ``tranche_autopilot.outcome``). Nothing here or in the engine publishes: the
 result JSON lists the commands a human runs to push and merge.
 """

@@ -218,7 +218,7 @@ def test_stopped_run_reports_tracked_paths_it_left_modified(tmp_path: Path) -> N
 def test_refusal_before_any_step_reports_nothing_left_modified(tmp_path: Path) -> None:
     repo = make_checkout(tmp_path, None)
     code, doc = _run(tmp_path, repo, FakeRunner(repo))
-    assert code == ExitCode.PRECONDITION
+    assert code == ExitCode.AWAITING_POLL_PR
     assert doc["left_modified"] == []
 
 

@@ -85,7 +85,8 @@ def _stop(code: ExitCode, message: str, outcome: str | None = None) -> Autopilot
 def _load_receipt(cfg: AutopilotConfig) -> dict[str, Any]:
     path = receipt_path(cfg.repo_root, cfg.tranche_sha)
     if not path.is_file():
-        raise _stop(ExitCode.PRECONDITION, f"receipt missing: {path.name}")
+        raise _stop(ExitCode.AWAITING_POLL_PR,
+                    f"waiting for poll PR: receipt missing: {path.name}")
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:

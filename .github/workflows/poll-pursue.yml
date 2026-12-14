@@ -36,8 +36,14 @@ name: Poll PURSUE for new tranches
 #       rolling branch with one open PR; a new commit is based on the
 #       existing branch, never force-pushed.
 #   Fetched CSV bytes (changed/benign/pending) are verified, then saved as a
-#   90-day workflow artifact BEFORE any commit or push: on 2026-11-20 a
+#   workflow artifact BEFORE any commit or push: on 2026-11-20 a
 #   short-lived upstream CSV existed only in a refused commit and was lost.
+#   The step asks for 90 days, but GitHub applies the organisation's Actions
+#   artifact-retention setting when it is lower: it was 5 days on 2026-12-13,
+#   so an artifact is a short-term safety net, not an archive. The durable
+#   copy of the bytes is `data/raw/csv/<sha>.csv` on the poll branch, which
+#   stays safe only while that branch (or its PR) is kept. The R2 asset
+#   archive below covers referenced PDF and image assets only, not the CSV.
 #   Write failures are continue-on-error and re-raised by the final
 #   "Propagate failure exit code" step, so they can no longer skip the R2
 #   archive or the tranche-detected issue (run 44745191817).

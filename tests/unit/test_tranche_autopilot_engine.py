@@ -102,11 +102,21 @@ def test_bad_sha_is_refused_before_anything_runs(tmp_path: Path, sha: str) -> No
     assert doc["tranche_sha"] is None
 
 
-def test_missing_receipt_is_a_missing_precondition(tmp_path: Path) -> None:
+def test_missing_receipt_waits_for_the_poll_pr(tmp_path: Path) -> None:
     repo = make_checkout(tmp_path, None)
     code, doc = _run(tmp_path, repo, FakeRunner(repo))
-    assert code == ExitCode.PRECONDITION
-    assert "receipt missing" in doc["message"]
+    assert code == ExitCode.AWAITING_POLL_PR == 41
+    assert doc["outcome"] == "awaiting-poll-pr"
+    assert "waiting for poll PR" in doc["message"] and "receipt missing" in doc["message"]
+    assert all(s["status"] == "not-run" for s in doc["steps"])
+
+
+def test_waiting_result_validates_against_the_schema(tmp_path: Path) -> None:
+    repo = make_checkout(tmp_path, None)
+    _, doc = _run(tmp_path, repo, FakeRunner(repo))
+    props = json.loads(Path("schemas/tranche-autopilot-result.schema.json").read_text())["properties"]
+    assert doc["exit_code"] in props["exit_code"]["enum"]
+    assert doc["outcome"] in props["outcome"]["enum"]
 
 
 def test_dirty_tree_is_refused(tmp_path: Path) -> None:
