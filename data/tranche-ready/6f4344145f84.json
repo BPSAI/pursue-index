@@ -4,17 +4,8 @@
   "tranche_sha12": "6f4344145f84",
   "detected_at": "2026-12-11T14:08:28+00:00",
   "generated_at": "2026-12-11T14:08:28+00:00",
-  "status": "stop-and-ask",
-  "stop_reasons": [
-    "estimate partial: 78 scoped card(s) priced per card (page count unavailable)",
-    "f1dbd4b57a662790 (DOW-UAP-D276, Smoke Object AARO Memorandum for Record, 2026): date_unresolved incident_date '7/18/05' (no_century_evidence)",
-    "ca4a3d21010eda4b (DOW-UAP-D165, Unresolved Radar Detection, North America, 2023): date_unresolved still open since bae7455d6b5d incident_date '7/15/05' (no_century_evidence)",
-    "e19fbb338efc608c (DOW-UAP-D186, DIA Information Memorandum on AATIP (AAWSAP), December 2010): date_unresolved still open since bae7455d6b5d incident_date '12/10/26' (no_century_evidence)",
-    "277c4861b2c8f432 (DOW-UAP-D201, Air Intelligence Information Report, Iran, 1957): date_unresolved still open since bae7455d6b5d incident_date '5/10/05' (no_century_evidence)",
-    "04a82a0332cfe988 (DOW-UAP-PR166, Unresolved UAP Report, Middle East, 2020): date_unresolved still open since bae7455d6b5d incident_date '7/12/05' (no_century_evidence)",
-    "6c65ac68d3cf00f3 (DOW-UAP-PR168, Unresolved UAP Report, Middle East, 2026): date_unresolved still open since bae7455d6b5d incident_date '7/18/05' (no_century_evidence)",
-    "c178dd1cd7415f1c (DOW-UAP-PR169, Unresolved UAP Report, Middle East, 2023): date_unresolved still open since bae7455d6b5d incident_date '7/15/05' (no_century_evidence)"
-  ],
+  "status": "superseded",
+  "stop_reasons": [],
   "tranche_issue": 401,
   "supersedes": [],
   "manifest": {
