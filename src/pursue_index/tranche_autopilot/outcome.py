@@ -10,7 +10,11 @@ code  outcome                 meaning
                               opens the pull request and merges
 20    refused-needs-lease     the tranche carries content work (new, renamed,
                               quarantined, restored cards, added rows, or a
-                              non-empty worklist); run the attended release
+                              non-empty worklist). This command does not
+                              ingest; the scheduler hands the tranche to the
+                              capped ingest lane, which needs no per-tranche
+                              approval. (The outcome string is kept for the
+                              result-schema contract.)
 21    refused-ineligible      not a metadata-only tranche the autopilot may
                               promote (removed cards, a non-allowlisted
                               field, ...)
@@ -30,7 +34,11 @@ from __future__ import annotations
 
 from enum import IntEnum
 
-__all__ = ["AutopilotStopError", "ExitCode", "Outcome"]
+__all__ = ["INGEST_HANDOFF", "AutopilotStopError", "ExitCode", "Outcome"]
+
+# Exit 20's message prefix: content work goes to the capped ingest lane that the
+# scheduler runs, with no per-tranche operator approval.
+INGEST_HANDOFF = "content work for the ingest lane"
 
 
 class ExitCode(IntEnum):

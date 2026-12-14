@@ -46,9 +46,10 @@ def autopilot_cmd(
 ) -> None:
     """Approve, gate and promote a metadata-only tranche, then commit locally.
 
-    Exit codes: 10 done (operator pushes/merges), 20 needs the attended
-    release, 21 ineligible or superseded, 30 a gate failed, 40 a precondition
-    is missing. The result JSON is written on every exit.
+    Exit codes: 10 done (operator pushes/merges), 20 content work for the
+    capped ingest lane, 21 ineligible or superseded, 30 a gate failed, 40 a
+    precondition is missing, 41 waiting for the poll PR. The result JSON is
+    written on every exit.
     """
     # Imported here: the engine reads ``cli.worklist``, and ``cli/__init__``
     # loads this module while building the app, so a top-level import cycles.

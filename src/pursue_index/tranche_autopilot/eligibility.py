@@ -6,15 +6,16 @@ field-level edits on cards that already exist, and every edited field is on
 :data:`ALLOWED_FIELDS`. Anything else refuses:
 
 * content work -- a new, renamed, re-saved, quarantined or restored card, or
-  a row added to an existing card -- needs the attended release
+  a row added to an existing card -- is not promoted here: it goes to the
+  capped ingest lane, which runs with no per-tranche operator approval
   (:attr:`ExitCode.NEEDS_LEASE`, 20);
 * everything else that is not an allowlisted field edit -- a removed card, a
   removed row, a field outside the allowlist, a summary bucket this code does
   not know -- is ineligible (:attr:`ExitCode.INELIGIBLE`, 21).
 
-Precedence: when a receipt has both, 20 wins. Content work always needs the
-attended release, and that release reviews the whole receipt anyway, so it
-is the more useful answer; the 21 reasons are still listed.
+Precedence: when a receipt has both, 20 wins. Content work always goes to the
+ingest lane, which reads the whole receipt anyway, so it is the more useful
+answer; the 21 reasons are still listed.
 
 A receipt that cannot be trusted to answer -- wrong tranche, missing summary
 bucket, counts that disagree with the listed rows -- raises

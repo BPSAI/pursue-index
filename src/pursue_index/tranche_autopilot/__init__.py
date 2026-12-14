@@ -7,7 +7,8 @@ check, storage verify, the local promote, ``make ship-ready`` and the web
 tests, then one local commit.
 It never publishes anything: pushing the branch, opening the pull request and
 merging it stay with the operator, and the result JSON spells out those
-commands as text.
+commands as text. A tranche with content work exits 20: the scheduler hands it
+to the capped ingest lane, which needs no per-tranche approval.
 
 Modules:
 
