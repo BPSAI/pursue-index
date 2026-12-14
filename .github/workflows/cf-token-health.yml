@@ -46,7 +46,7 @@ name: Cloudflare token health check
 
 on:
   schedule:
-    # Tuesday, not Monday: GitHub stopped firing crons with `1` in a day field after 2026-10-26.
+    # Tuesday, not Monday: schedules with `1` in a day field have not fired since 2026-10-26.
     - cron: "0 12 * * 2"   # Tuesdays 12:00 UTC
   workflow_dispatch:
 
