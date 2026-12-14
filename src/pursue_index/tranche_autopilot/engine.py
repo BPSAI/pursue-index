@@ -28,7 +28,12 @@ from pursue_index.tranche_autopilot.gitops import (
     modified_tracked_paths,
     origin_url,
 )
-from pursue_index.tranche_autopilot.outcome import AutopilotStopError, ExitCode, Outcome
+from pursue_index.tranche_autopilot.outcome import (
+    INGEST_HANDOFF,
+    AutopilotStopError,
+    ExitCode,
+    Outcome,
+)
 from pursue_index.tranche_autopilot.result import (
     SCHEMA_VERSION,
     Step,
@@ -172,7 +177,10 @@ class _Run:
         receipt = _load_receipt(cfg)
         self.eligibility = _assess(cfg, receipt)
         if self.eligibility.code is not None:
-            raise _stop(self.eligibility.code, "; ".join(self.eligibility.reasons))
+            reasons = "; ".join(self.eligibility.reasons)
+            if self.eligibility.code is ExitCode.NEEDS_LEASE:
+                reasons = f"{INGEST_HANDOFF}: {reasons}"
+            raise _stop(self.eligibility.code, reasons)
         # Children resolve the data paths against the checkout being promoted,
         # not whichever checkout the package was imported from.
         env = {**cfg.env, "PURSUE_REPO_ROOT": str(cfg.repo_root)}

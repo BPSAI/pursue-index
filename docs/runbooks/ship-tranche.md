@@ -375,10 +375,14 @@ or a URL-scoped `http.<url>.<var>` whose URL git matches against
 autopilot. The fetch also forces `http.sslVerify=true` and clears
 `http.extraHeader`. A failed fetch fails the step closed.
 
-Exit codes: `10` promoted and committed locally; `20` the tranche needs the
-full attended release above; `21` ineligible, or superseded by a newer poll
-commit; `30` a gate failed (the result names the step); `40` a precondition is
-missing. The result JSON (`schemas/tranche-autopilot-result.schema.json`)
+Exit codes: `10` promoted and committed locally; `20` the tranche has content
+work (the outcome string `refused-needs-lease` is kept for the result schema):
+the autopilot does not ingest it, and the scheduler hands it to the capped
+ingest lane (steps 3-12 above), which runs with no per-tranche operator
+approval and stops before publish; `21` ineligible, or superseded by a newer
+poll commit; `30` a gate failed (the result names the step); `40` a
+precondition is missing; `41` the diff receipt's poll pull request has not
+merged yet (nothing ran; retry once it has). The result JSON (`schemas/tranche-autopilot-result.schema.json`)
 records every step with its status and duration, the commit sha, the changed
 paths, and `operator_next`: the push, pull-request and merge commands, as text.
 
@@ -397,6 +401,7 @@ branch, opens the PR and merges it. Steps 14-15 also stay attended.
   rename or quarantine needs a ruling. Spend is bounded by each stage's cap.
 - **Never** move the OCR/embed spend or CF deploy into CI — the poll workflow's credential isolation is load-bearing.
 - **Never** use `git push origin main` directly — create a PR and merge it (CF Workers Builds fire on merge).
-- If running headless with no human to approve, STOP after step 4 and report.
+- A headless run goes no further than the capped ingest lane (steps 3-12, each stage under its
+  spend cap); it stops before step 13 (deploy) and reports. Spend over the cap stops and asks.
   Exception: a metadata-only tranche may run `pursue tranche autopilot` (see
   above) through a local commit; the deploy gate still waits for a human.

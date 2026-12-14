@@ -163,6 +163,15 @@ def test_content_receipt_exits_20_without_running_steps(tmp_path: Path) -> None:
     assert runner.release_calls() == []
 
 
+def test_exit_20_hands_content_work_to_the_ingest_lane(tmp_path: Path) -> None:
+    """Content work no longer waits for an attended release: the scheduler runs
+    the capped ingest lane on 20, so the message says where the work goes."""
+    repo = make_checkout(tmp_path, with_bucket(receipt(), "new_content", [{"new_card_id": "n"}]))
+    code, doc = _run(tmp_path, repo, FakeRunner(repo))
+    assert code == ExitCode.NEEDS_LEASE
+    assert doc["message"] == "content work for the ingest lane: new_content=1"
+
+
 @pytest.mark.parametrize("kind", ["pdf", "av"])
 def test_non_empty_worklist_after_dry_run_needs_a_lease(tmp_path: Path, kind: str) -> None:
     repo = make_checkout(tmp_path, receipt())
@@ -178,6 +187,7 @@ def test_non_empty_worklist_after_dry_run_needs_a_lease(tmp_path: Path, kind: st
     code, doc = _run(tmp_path, repo, runner)
     assert code == ExitCode.NEEDS_LEASE
     assert doc["failed_step"] == "dry-run-scope"
+    assert "dry run scoped content work; hand it to the ingest lane" in doc["message"]
     assert ["pursue", "storage", "verify"] not in runner.calls
 
 

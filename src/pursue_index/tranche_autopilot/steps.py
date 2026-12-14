@@ -86,7 +86,7 @@ def _refuse_content_work(step: Step, lists: WorklistCheck, what: str) -> None:
         step.status = "failed"
         step.exit_code = None
         raise AutopilotStopError(ExitCode.NEEDS_LEASE,
-                                 f"{what} scoped content work; run the attended release")
+                                 f"{what} scoped content work; hand it to the ingest lane")
 
 
 def _run(ctx: Context, step: Step, argv: Sequence[str], timeout: float,
@@ -136,7 +136,7 @@ def dry_run_scope(ctx: Context) -> None:
     except AutopilotStopError as stop:
         if ctx.steps["approve"].status == "ok":  # this run recorded the approval
             stop.message += ("; note: this run recorded an autopilot approval for the "
-                             "tranche -- the attended release must review it afresh")
+                             "tranche -- the ingest lane treats the tranche as approved")
         raise
 
 
