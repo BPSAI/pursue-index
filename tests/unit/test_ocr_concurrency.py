@@ -27,7 +27,7 @@ from typer.testing import CliRunner
 from pursue_index.ocr import pipeline as ocr_pipeline
 from pursue_index.scrape.types import Manifest
 
-_OPERATED_LLM_CONCURRENCY = 8
+_OPERATED_LLM_CONCURRENCY = 48
 
 
 def _empty_manifest() -> Manifest:

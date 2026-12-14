@@ -2,7 +2,8 @@
 
 Encodes the operated methodology as a hard gate: refuse to spend on OCR unless
 the engine is the operated Sonnet path (llm-dots / llm), concurrency is the
-operated 8, and the Anthropic key resolves. This is the guard that makes the
+operated 48 (a value below 8 is refused outright: it looks like the download
+concurrency), and the Anthropic key resolves. This is the guard that makes the
 Release-4 fumble (stale env → tesseract-primary, download-concurrency 4
 mis-borrowed for OCR) impossible to repeat.
 """
@@ -35,6 +36,18 @@ def test_preflight_refuses_low_concurrency():
     r = preflight_ocr(engine="llm-dots", concurrency=4, anthropic_key_present=True)
     assert r.ok is False
     assert any("concurrenc" in e.lower() for e in r.errors)
+
+
+def test_the_operated_ocr_concurrency_is_48_and_the_floor_stays_8():
+    from pursue_index.release import ship
+
+    assert ship.OCR_CONCURRENCY_OF_RECORD == 48
+    assert ship.OCR_MIN_CONCURRENCY == 8
+    assert preflight_ocr(engine="llm-dots", concurrency=48, anthropic_key_present=True).ok
+    for low in (4, 7):
+        r = preflight_ocr(engine="llm-dots", concurrency=low, anthropic_key_present=True)
+        assert not r.ok and any("operated 48" in e for e in r.errors), low
+    assert "--concurrency 48" in " ".join(ship.OPERATED_STAGE_SEQUENCE)
 
 
 def test_preflight_refuses_missing_key():

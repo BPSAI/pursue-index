@@ -80,7 +80,7 @@ _OPT_RUN_FORCE = typer.Option(
     False, "--force", help="With --from-diff: force re-OCR (overwrite status=ok)."
 )
 _OPT_RUN_CONCURRENCY = typer.Option(
-    None, "--concurrency", help="With --from-diff: OCR concurrency passthrough (operated: 8)."
+    None, "--concurrency", help="With --from-diff: OCR concurrency passthrough (operated: 48)."
 )
 _OPT_APPROVE_LOG = typer.Option(_default("DEFAULT_APPROVAL_LOG"), "--log")
 _OPT_APPROVE_ALIASES = typer.Option(_default("DEFAULT_ALIASES"), "--aliases")

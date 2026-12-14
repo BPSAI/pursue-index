@@ -130,8 +130,8 @@ _OPT_FORCE = typer.Option(
 _OPT_CONCURRENCY = typer.Option(
     None,
     "--concurrency",
-    help="How many cards are open at once. Operated: --engine llm-dots --concurrency 8 "
-    "(also PURSUE_OCR_LLM_CONCURRENCY env var); defaults to 8 if unset. Requests in "
+    help="How many cards are open at once. Operated: --engine llm-dots --concurrency 48 "
+    "(also PURSUE_OCR_LLM_CONCURRENCY env var); defaults to 48 if unset. Requests in "
     "flight are bounded by --page-concurrency.",
 )
 _OPT_PAGE_CONCURRENCY = typer.Option(

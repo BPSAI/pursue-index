@@ -236,14 +236,14 @@ def resolve_engine(engine: EngineName | None) -> EngineName:
 
 def _concurrency_for(engine: EngineName) -> int:
     """Engine-aware concurrency. LLM/auto parallelize via ``PURSUE_OCR_LLM_CONCURRENCY``
-    (default 8 — the operated value, verified in logs before spend); surya stays at 1
+    (default 48 — the operated value, verified in logs before spend); surya stays at 1
     (single GPU can't truly parallelize); tesseract caps at cpu_count."""
     if engine in ("llm", "auto", "llm-dots"):
         # llm-dots: llm calls parallelize like llm; the rare dots fallback
         # runs one page at a time (``PagePool.hand_off``), so card-level
-        # concurrency is safe. Default matches the operated `--concurrency 8`
+        # concurrency is safe. Default matches the operated `--concurrency 48`
         # config; PURSUE_OCR_LLM_CONCURRENCY env var still wins for testing.
-        return int(os.getenv("PURSUE_OCR_LLM_CONCURRENCY", "8"))
+        return int(os.getenv("PURSUE_OCR_LLM_CONCURRENCY", "48"))
     if engine in ("surya", "dots"):
         # surya: single GPU. dots: a single persistent GPU worker with one
         # stdin/stdout channel — concurrent calls would interleave and corrupt
@@ -264,7 +264,7 @@ async def ocr_all(
 
     ``concurrency`` is how many cards are open at once. Unset, tesseract caps at
     ``min(4, cpu_count)``; surya stays at 1 (single GPU); LLM/auto default to
-    ``PURSUE_OCR_LLM_CONCURRENCY`` (=8, the operated value).
+    ``PURSUE_OCR_LLM_CONCURRENCY`` (=48, the operated value).
     ``page_concurrency`` is how many pages the API-backed engines have in flight
     across all open cards; unset, it is ``settings.page_concurrency``. The other
     engines run one page per open card.
