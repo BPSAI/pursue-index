@@ -68,7 +68,7 @@ def run_scoped_stages(
     is the operator escape hatch for a large tranche; ``None`` uses the embed
     default. ``engine``/``force``/``concurrency`` pass through to the OCR stage so
     the one-command path can run the operated forced all-Sonnet config
-    (``--engine llm-dots --force --concurrency 8``); defaults keep the prior
+    (``--engine llm-dots --force --concurrency 48``); defaults keep the prior
     contract.
     """
     from pursue_index.cli.download_ocr_cli import download_run

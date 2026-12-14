@@ -109,7 +109,7 @@ def _enforce_ocr_preflight(engine: str | None, concurrency: int | None) -> None:
             typer.echo(f"[preflight] {err}", err=True)
         typer.echo(
             "refusing to spend on OCR — the operated methodology is not satisfied "
-            "(pass --engine llm-dots --concurrency 8, or fix the env). See above.",
+            "(pass --engine llm-dots --concurrency 48, or fix the env). See above.",
             err=True,
         )
         raise typer.Exit(1)

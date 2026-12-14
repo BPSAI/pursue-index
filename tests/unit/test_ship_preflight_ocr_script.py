@@ -37,7 +37,7 @@ def test_preflight_reads_the_effective_config_from_the_env_when_flags_are_omitte
 
 def test_runbook_runs_the_script_not_inline_python() -> None:
     text = (REPO_ROOT / "docs" / "runbooks" / "ship-tranche.md").read_text()
-    assert "python scripts/ship_preflight_ocr.py --engine llm-dots --concurrency 8" in text
+    assert "python scripts/ship_preflight_ocr.py --engine llm-dots --concurrency 48" in text
     assert "python -c" not in text
     assert "Bash(git:*)" not in text
     # A tracked doc grants nothing; the operator-local command carries its own tool grants.
@@ -55,3 +55,11 @@ def test_a_non_ascii_digit_concurrency_is_treated_as_unset_not_a_crash() -> None
     env = {"ANTHROPIC_API_KEY": "k", "PURSUE_OCR_ENGINE": "llm-dots",
            "PURSUE_OCR_LLM_CONCURRENCY": "٨"}  # Arabic-indic digit eight
     assert ship_preflight_ocr.main([], env) == 1
+
+
+def test_runbook_ocr_step_gives_the_operated_in_flight_limits() -> None:
+    text = (REPO_ROOT / "docs" / "runbooks" / "ship-tranche.md").read_text()
+    step = text[text.index("6. **OCR") :]
+    step = step[: step.index("\n7.")]
+    assert "--concurrency 48 --page-concurrency 48" in step
+    assert "--concurrency 8" not in text

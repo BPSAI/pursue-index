@@ -18,7 +18,7 @@ $ARGUMENTS
   the operator's credential file is sourced after the approval step (step 3).
   Details of that file live in the private ops runbook.
 - The operated config is non-negotiable: OCR `--engine llm-dots` (Sonnet 4.6, dots
-  content-filter backstop) at `--concurrency 8`. tesseract/surya/auto are retired.
+  content-filter backstop) at `--concurrency 48 --page-concurrency 48`. tesseract/surya/auto are retired.
 - Each spending stage runs in its own memory scope (no budget carryover between stages).
 - **Fresh worktree setup.** A new `git worktree` shares nothing with the checkout
   it came from, and a shared virtualenv's editable install imports the *other*
@@ -66,7 +66,7 @@ $ARGUMENTS
    ```
    pursue storage verify   # NAS + main R2 (pursue-pdfs) + backup R2 (pursue-pdfs-backup) all configured
    pursue ingest run --tranche "$SHA" --from-diff --dry-run   # scope + WRITES data/ingest-worklist.txt, no spend
-   python scripts/ship_preflight_ocr.py --engine llm-dots --concurrency 8   # same values as step 6; key present
+   python scripts/ship_preflight_ocr.py --engine llm-dots --concurrency 48   # same values as step 6; key present
    ```
    If the preflight fails (engine not llm-dots/llm, concurrency < 8, or no key), STOP and fix — do not spend.
    `pursue storage verify` exits non-zero if any tier is unconfigured; read its
@@ -126,7 +126,7 @@ $ARGUMENTS
     `--live-smoke <card_id> --budget-usd <usd>` to smoke-test a single card; the cap
     is required, and a file whose duration would pass it is not sent. Transcript sidecars land
     under the OCR data root next to each card's other sidecars.
-6. **OCR (the spend):** `pursue ocr run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt --engine llm-dots --concurrency 8 --force --budget-usd "$OCR_BUDGET_USD"`.
+6. **OCR (the spend):** `pursue ocr run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt --engine llm-dots --concurrency 48 --page-concurrency 48 --force --budget-usd "$OCR_BUDGET_USD"`.
    `--budget-usd` is this stage's hard cost cap, and a paid engine is refused without
    it. At the cap no more requests are sent, unfinished cards are marked failed and keep
    their previous rows, and the command prints `BUDGET EXCEEDED` and exits 2. Re-run to
