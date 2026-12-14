@@ -12,9 +12,10 @@
   "properties": {
     "schema_version": {"const": "1.0.0"},
     "tranche_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
-    "exit_code": {"enum": [10, 20, 21, 30, 40]},
+    "exit_code": {"enum": [10, 20, 21, 30, 40, 41]},
     "outcome": {"enum": ["done-needs-operator", "refused-needs-lease", "refused-ineligible",
-                         "refused-superseded", "gate-failed", "precondition-missing"]},
+                         "refused-superseded", "gate-failed", "precondition-missing",
+                         "awaiting-poll-pr"]},
     "message": {"type": "string"},
     "started_at": {"type": "string", "format": "date-time"},
     "finished_at": {"type": "string", "format": "date-time"},

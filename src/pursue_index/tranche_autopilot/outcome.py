@@ -18,7 +18,11 @@ code  outcome                 meaning
 30    gate-failed             a release gate exited non-zero; the result
                               names the step
 40    precondition-missing    an input the run needs is absent or malformed
-                              (bad sha, no receipt, dirty tree, no data root)
+                              (bad sha, unusable receipt, dirty tree, no
+                              data root)
+41    awaiting-poll-pr        the diff receipt is not in the checkout: the
+                              poll pull request that carries it has not
+                              merged. Nothing ran; retry once it has
 ====  ======================  ==============================================
 """
 
@@ -35,6 +39,7 @@ class ExitCode(IntEnum):
     INELIGIBLE = 21
     GATE_FAILED = 30
     PRECONDITION = 40
+    AWAITING_POLL_PR = 41
 
 
 class Outcome:
@@ -46,6 +51,7 @@ class Outcome:
     SUPERSEDED = "refused-superseded"
     GATE_FAILED = "gate-failed"
     PRECONDITION = "precondition-missing"
+    AWAITING_POLL_PR = "awaiting-poll-pr"
 
 
 _DEFAULT_OUTCOME = {
@@ -54,6 +60,7 @@ _DEFAULT_OUTCOME = {
     ExitCode.INELIGIBLE: Outcome.INELIGIBLE,
     ExitCode.GATE_FAILED: Outcome.GATE_FAILED,
     ExitCode.PRECONDITION: Outcome.PRECONDITION,
+    ExitCode.AWAITING_POLL_PR: Outcome.AWAITING_POLL_PR,
 }
 
 
