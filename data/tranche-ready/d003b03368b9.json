@@ -16,7 +16,20 @@
     "c178dd1cd7415f1c (DOW-UAP-PR169, Unresolved UAP Report, Middle East, 2023): date_unresolved still open since bae7455d6b5d incident_date '7/15/05' (no_century_evidence)"
   ],
   "tranche_issue": 404,
-  "supersedes": [],
+  "supersedes": [
+    {
+      "tranche_sha256": "38774ae94b329d9d820b007dbbd27154648be479996d0819b13287e924fc92e9",
+      "tranche_sha12": "38774ae94b32",
+      "issue": 399,
+      "reason": "replaced-by-newer"
+    },
+    {
+      "tranche_sha256": "6f4344145f8438cbd155526bc13b99ce6f4ae1daf56751324704555eb3615ef6",
+      "tranche_sha12": "6f4344145f84",
+      "issue": 401,
+      "reason": "replaced-by-newer"
+    }
+  ],
   "manifest": {
     "old_row_count": 521,
     "new_row_count": 602,
