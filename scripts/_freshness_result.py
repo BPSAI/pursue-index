@@ -20,10 +20,27 @@ class Result:
     unregistered_stale: list[tuple[str, date]] = field(default_factory=list)
     unregistered_undated: list[str] = field(default_factory=list)
     checked: int = 0
+    # ``--exempt-unverifiable-cards``: None when the flag is not given (record and
+    # report are then exactly as without the feature). Exempt cards that are
+    # unverifiable go in ``exempt_unverifiable``, outside the ceiling; listed ids
+    # that are not unverifiable are ``exempt_unused``.
+    exempt: frozenset[str] | None = None
+    exempt_unverifiable: list[tuple[str, str]] = field(default_factory=list)
 
     max_unverifiable: int | None = None
     max_unregistered_stale: int | None = None
     unregistered_days: int = UNREGISTERED_STALE_DAYS
+
+    def add_unverifiable(self, card_id: str, reason: str) -> None:
+        if self.exempt is not None and card_id in self.exempt:
+            self.exempt_unverifiable.append((card_id, reason))
+        else:
+            self.unverifiable.append((card_id, reason))
+
+    @property
+    def exempt_unused(self) -> list[str]:
+        used = {c for c, _ in self.exempt_unverifiable}
+        return sorted((self.exempt or frozenset()) - used)
 
     @property
     def over_ceiling(self) -> bool:
@@ -43,7 +60,7 @@ class Result:
 
     def record(self) -> dict:
         """Deterministic release record (no timestamps, so a rerun is byte-stable)."""
-        return {
+        rec = {
             "schema": RECORD_SCHEMA,
             "checked": self.checked,
             "stale": len(self.stale),
@@ -65,3 +82,10 @@ class Result:
                 "cards": [{"card_id": c, "reason": r} for c, r in self.unverifiable],
             },
         }
+        if self.exempt is not None:
+            rec["exempt_unverifiable"] = {
+                "count": len(self.exempt_unverifiable),
+                "cards": [{"card_id": c, "reason": r} for c, r in self.exempt_unverifiable],
+            }
+            rec["exempt_unused"] = {"count": len(self.exempt_unused), "cards": self.exempt_unused}
+        return rec
