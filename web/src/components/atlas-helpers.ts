@@ -40,6 +40,8 @@ export const AGENCY_ORDER = [
   "Local Law Enforcement",
   "Office of the Director of National Intelligence",
   "U.S. Government",
+  "Federal Aviation Administration",
+  "National Archives and Records Administration",
 ] as const;
 
 /** RGB triplet (0..1) plus alpha (0..1) — regl-scatterplot color shape. */
@@ -71,6 +73,9 @@ export function agencyToCategory(agency: string): number {
  *   - Office of the Director of National
  *     Intelligence                               → signal-lilac   #c6a9ff
  *   - U.S. Government                            → signal-mint    #7dffb0
+ *   - Federal Aviation Administration            → signal-rose    #ff8fb8
+ *   - National Archives and Records
+ *     Administration                             → signal-sand    #e0b890
  *   - UNKNOWN                                    → text-dim       #9ba6b3
  *
  * (text-dim was #6b7783 prior to the WCAG AA bump; if you re-tune it
@@ -90,6 +95,8 @@ export function categoryColors(): RgbaColor[] {
     hexToRgba("#e37bff"),
     hexToRgba("#c6a9ff"),
     hexToRgba("#7dffb0"),
+    hexToRgba("#ff8fb8"),
+    hexToRgba("#e0b890"),
     hexToRgba("#9ba6b3"),
   ];
 }

@@ -43,6 +43,8 @@
   --color-signal-magenta: #e37bff;
   --color-signal-lilac: #c6a9ff;
   --color-signal-mint: #7dffb0;
+  --color-signal-rose: #ff8fb8;
+  --color-signal-sand: #e0b890;
 
   /* fonts */
   --font-mono: "JetBrains Mono", "Berkeley Mono", "IBM Plex Mono",
