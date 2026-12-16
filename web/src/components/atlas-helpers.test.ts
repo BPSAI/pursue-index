@@ -43,6 +43,8 @@ test("AGENCY_ORDER is the canonical agency ordering", () => {
     "Local Law Enforcement",
     "Office of the Director of National Intelligence",
     "U.S. Government",
+    "Federal Aviation Administration",
+    "National Archives and Records Administration",
   ]);
 });
 
@@ -58,6 +60,8 @@ test("agencyToCategory maps known agencies to their stable index", () => {
   assert.equal(agencyToCategory("Local Law Enforcement"), 8);
   assert.equal(agencyToCategory("Office of the Director of National Intelligence"), 9);
   assert.equal(agencyToCategory("U.S. Government"), 10);
+  assert.equal(agencyToCategory("Federal Aviation Administration"), 11);
+  assert.equal(agencyToCategory("National Archives and Records Administration"), 12);
 });
 
 test("agencyToCategory returns the unknown bucket for missing agencies", () => {

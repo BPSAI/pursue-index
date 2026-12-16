@@ -57,6 +57,8 @@ TEXT_FOREGROUNDS = {
     "signal-magenta": "#e37bff",
     "signal-lilac": "#c6a9ff",
     "signal-mint": "#7dffb0",
+    "signal-rose": "#ff8fb8",
+    "signal-sand": "#e0b890",
 }
 
 WCAG_AA_NORMAL = 4.5  # body text
