@@ -13,10 +13,13 @@ fail the gate.
 
 A published PDF card that is still without a registry PDF row more than
 ``--unregistered-days`` (default 3) days after its manifest ``release_date`` (the
-publication date) is ``unregistered-stale``: counted, listed with the date used, and
-failing above ``--max-unregistered-stale N`` exactly as ``unverifiable`` does. One with
-no parseable ``release_date`` cannot be aged, so it is ``unregistered-undated``: listed,
-recorded, and counted against that same ceiling, never skipped.
+publication date) is ``unregistered-stale``: counted and listed with the date used. One
+with no parseable ``release_date`` cannot be aged, so it is ``unregistered-undated``:
+listed, recorded, and counted alongside it, never skipped. The registry is written by
+the backup archive (``r2_archive_assets.py``), which must not block shipping, so this
+class never fails the gate: above ``--max-unregistered-stale N`` it prints a ``WARN``
+line and sets ``unregistered_over_ceiling`` in the ``--record`` file, exit code
+unaffected.
 
 A card with no ``meta.json`` or no recorded ``pdf_sha256`` has no input sha to
 compare, and the scoping rule never re-OCRs it. It is reported as
@@ -150,9 +153,10 @@ def _report_lines(res: Result) -> list[str]:
         )
     if res.over_stale_ceiling:
         lines.append(
-            f"unregistered-stale + undated count "
-            f"{len(res.unregistered_stale) + len(res.unregistered_undated)} exceeds the ceiling "
-            f"{res.max_unregistered_stale} (--max-unregistered-stale)"
+            f"WARN: {len(res.unregistered_stale) + len(res.unregistered_undated)} PDF card(s) "
+            f"have no registry row after more than {res.unregistered_days} days (or no release "
+            "date): the backup archive is behind; not a ship blocker "
+            f"(--max-unregistered-stale {res.max_unregistered_stale})"
         )
     lines.append(f"ocr input freshness: {'FAILED' if res.failed else 'OK'} ({counts})")
     return lines
@@ -182,8 +186,8 @@ def main(argv: list[str] | None = None, today: date | None = None) -> int:
     )
     parser.add_argument(
         "--max-unregistered-stale", type=_non_negative, default=None, metavar="N",
-        help="fail when more than N PDF cards are unregistered-stale or unregistered-undated "
-        "(default: warn only)",
+        help="print a WARN line (never fail) when more than N PDF cards are unregistered-stale "
+        "or unregistered-undated: the backup archive is behind (default: no WARN line)",
     )
     args = parser.parse_args(argv)
     try:

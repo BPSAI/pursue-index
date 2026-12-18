@@ -31,6 +31,7 @@ class Result:
 
     @property
     def over_stale_ceiling(self) -> bool:
+        """Above the warn threshold: the backup archive is behind. Never a failure."""
         return (
             self.max_unregistered_stale is not None
             and len(self.unregistered_stale) + len(self.unregistered_undated)
@@ -39,7 +40,9 @@ class Result:
 
     @property
     def failed(self) -> bool:
-        return bool(self.stale) or self.over_ceiling or self.over_stale_ceiling
+        # unregistered-stale/undated is deliberately absent: the registry is written by
+        # the backup archive, which must not block shipping.
+        return bool(self.stale) or self.over_ceiling
 
     def record(self) -> dict:
         """Deterministic release record (no timestamps, so a rerun is byte-stable)."""
@@ -56,6 +59,7 @@ class Result:
                 "cards": sorted(c for c, _ in self.unregistered_stale),
                 "days": self.unregistered_days,
             },
+            "unregistered_over_ceiling": self.over_stale_ceiling,
             "unregistered_undated_pdf_cards": {
                 "count": len(self.unregistered_undated),
                 "cards": sorted(self.unregistered_undated),
