@@ -14,6 +14,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from _r2_pace import Pacer
 from _r2_verdict_bundle import covered_line, print_accepted_summary
 from _wayback_annotations import escape_command
 
@@ -67,6 +68,7 @@ class RunState:
     started_at: str = ""  # when the run began; recorded so a rescan can start before its rows
     byte_budget: int | None = None  # ``--max-bytes-per-run``; caps each fetch's ceiling
     budget_hit: bool = False  # a fetch stopped at the budget left, not at its own ceiling
+    pacer: Pacer = field(default_factory=lambda: Pacer(0))  # gap between HEAD/GET requests
 
     @classmethod
     def for_run(cls, args, manifest, approved: frozenset[str], started: str) -> RunState:
@@ -76,6 +78,7 @@ class RunState:
         budget = args.max_bytes_per_run if args.full_hash else None
         state = cls(full_hash=args.full_hash, started_at=started, byte_budget=budget)
         state.allowed_hosts = approved
+        state.pacer = Pacer(getattr(args, "pace_seconds", 0))
         return state
 
     def fetch_ceiling(self, ceiling: int) -> int:
