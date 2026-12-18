@@ -1,7 +1,8 @@
 """Content-addressed asset archive to Cloudflare R2.
 
-Triggered by the auto-poll workflow on detected upstream CSV change.
-For every card in the new manifest with an ``asset_url``, this script:
+Triggered by the auto-poll workflow on detected upstream CSV change, and on later
+ticks for the tranche cards still without a registry row (``--worklist``, from
+``r2_archive_backlog.py``). For every card in scope with an ``asset_url``, this script:
 
   1. HEADs the URL to get current content-length / ETag.
   2. Compares against the most recent registry row for that
@@ -61,13 +62,22 @@ recorded size is fetched and hashed as usual and raises a ``SIZE ALERT`` (counte
 
 Failure modes:
 
-  * Missing R2 credentials → ``--full-hash`` (the weekly verify) fails closed,
-    exit 1. Every other caller warns, skips the archive step and exits 0, so a
-    poll tick before the secrets exist is not a failure. ``--dry-run`` needs none.
+  * Missing R2 credentials → ``--full-hash`` (the weekly verify), a scoped run
+    (``--worklist`` / ``--tranche``) and ``--require-credentials`` (both poll-lane
+    runs pass it) fail closed, exit 1. An unscoped run without that flag warns,
+    skips the archive step and exits 0. ``--dry-run`` needs none.
   * Per-card fetch failures → log the URL + error, continue to the
     next card. The registry only records successful archives.
   * Same byte sha already in archive → idempotent: still upload to
     ``<card_id>.<ext>`` (current pointer) but skip the archive PUT.
+
+``--worklist FILE`` (one card_id per line) or ``--tranche SHA12`` (the cards that
+tranche's diff names; its manifest snapshot unless ``--manifest`` is given) scopes a
+run to those cards, intersected with ``--asset-types``. An unknown card id or a
+missing diff fails the run; neither combines with ``--full-hash``. A scoped
+``--dry-run`` only lists the scoped cards and makes no request at all.
+
+``--pace-seconds`` (default 1.0) spaces every HEAD and GET to the asset host.
 
 ``--asset-types PDF,IMG`` restricts a run to those types (the poll lane uses it
 to keep large VID/AUD fetches out of the 30-minute tick; the daily HEAD pass and
@@ -90,7 +100,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import argparse
-import os
 import tempfile
 from typing import Any
 
@@ -100,6 +109,7 @@ from pursue_index.paths import repo_root
 _REPO_ROOT = repo_root()
 
 from _r2_archive_put import put_archive_and_current
+from _r2_creds import make_r2_client, no_credentials
 from _r2_drift_out import add_drift_out_arg, write_drift_out
 from _r2_drift_scan import (
     drift_window_start,
@@ -131,6 +141,7 @@ from _r2_run_state import (
     staleness_outcome,
     write_run_record,
 )
+from _r2_scope import ScopeError, add_scope_args, check_scope_args, is_scoped, load_cards
 from _r2_verdict_bundle import VerdictBundleError, add_verdict_bundle_arg, load_verdicts
 
 from pursue_index.byte_dispositions import (
@@ -145,41 +156,11 @@ DEFAULT_REGISTRY = _REPO_ROOT / "data" / "asset-bytes-registry.jsonl"
 DEFAULT_DISPOSITIONS = _REPO_ROOT / "data" / "byte-change-dispositions.jsonl"
 DEFAULT_VERDICT_BUNDLE = _REPO_ROOT / "web" / "src" / "data" / "verdict-bundle.json"
 DEFAULT_APPROVED_HOSTS = _REPO_ROOT / "data" / "approved-asset-hosts.json"
+DEFAULT_TRANCHE_DIFFS = _REPO_ROOT / "data" / "tranche-diffs"
+DEFAULT_SNAPSHOTS = _REPO_ROOT / "data" / "manifests" / "snapshots"
 DEFAULT_BUCKET = "pursue-pdfs"
 # Every asset type the registry tracks.
 ASSET_TYPES = ("PDF", "IMG", "VID", "AUD")
-
-
-def make_r2_client():
-    """boto3 client for R2's S3-compatible endpoint, or None on no creds."""
-    try:
-        import boto3  # type: ignore[import-untyped]
-    except ImportError:
-        print("[r2-archive] boto3 not installed", file=sys.stderr)
-        return None
-    # GH Actions secrets use CF_ACCOUNT_ID (per the workflow's env
-    # block); operator's local .env uses PURSUE_CF_ACCOUNT_ID (existing
-    # naming convention for project-scoped env vars). Accept either so
-    # the same script works in both contexts without renaming a
-    # production secret.
-    aid = os.environ.get("CF_ACCOUNT_ID") or os.environ.get(
-        "PURSUE_CF_ACCOUNT_ID"
-    )
-    akid = os.environ.get("R2_ACCESS_KEY_ID")
-    sak = os.environ.get("R2_SECRET_ACCESS_KEY")
-    if not (aid and akid and sak):
-        print(
-            "[r2-archive] credentials not set; "
-            "need CF_ACCOUNT_ID + R2_ACCESS_KEY_ID + R2_SECRET_ACCESS_KEY"
-        )
-        return None
-    return boto3.client(
-        "s3",
-        endpoint_url=f"https://{aid}.r2.cloudflarestorage.com",
-        aws_access_key_id=akid,
-        aws_secret_access_key=sak,
-        region_name="auto",
-    )
 
 
 # Allowlisted asset extensions and the Content-Type stored for each.
@@ -251,6 +232,7 @@ def _process_card(
     # Only this asset's rows: a card's newest row may belong to another asset.
     rows = rows_for_asset(registry.get(card.card_id), card.asset_url, card.asset_filename)
     hosts = state.allowed_hosts
+    state.pacer.wait()
     with for_card(card.card_id):
         head = head_asset(card.asset_url, hosts)
     cl, etag, last_modified = head
@@ -267,6 +249,7 @@ def _process_card(
         body = Path(tmp) / "asset"
         ceiling = state.fetch_ceiling(hard_ceiling(rows))
         try:
+            state.pacer.wait()
             with for_card(card.card_id):
                 byte_sha, size = fetch_asset(
                     card.asset_url, body, max_bytes=ceiling, allowed_hosts=hosts,
@@ -354,7 +337,10 @@ def _record_or_dryrun(
 
 
 def _core_args(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument(
+        "--manifest", type=Path, default=None,
+        help="Manifest to read (default: latest.json; with --tranche, that tranche's snapshot).",
+    )
     parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY)
     parser.add_argument(
         "--approved-hosts",
@@ -382,6 +368,10 @@ def _core_args(parser: argparse.ArgumentParser) -> None:
         help=f"Comma-separated asset types to process (default: {','.join(ASSET_TYPES)}). "
         "The poll lane passes PDF,IMG.",
     )
+    parser.add_argument(
+        "--pace-seconds", type=float, default=1.0,
+        help="Gap between requests to the asset host, HEAD pass included (0 disables).",
+    )
 
 
 def _verify_args(parser: argparse.ArgumentParser) -> None:
@@ -389,8 +379,8 @@ def _verify_args(parser: argparse.ArgumentParser) -> None:
         "--full-hash",
         action="store_true",
         help="Fetch and hash every published asset, whatever HEAD reports. "
-        "Requires --max-bytes-per-run. This is the only mode that fails when R2 "
-        "credentials are missing; every other mode warns, skips and exits 0.",
+        "Requires --max-bytes-per-run. Fails when R2 credentials are missing, as do "
+        "scoped runs and --require-credentials; an unscoped run warns and skips.",
     )
     parser.add_argument(
         "--max-bytes-per-run",
@@ -439,45 +429,31 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     _core_args(parser)
     _verify_args(parser)
+    add_scope_args(parser, DEFAULT_TRANCHE_DIFFS, DEFAULT_SNAPSHOTS)
     args = parser.parse_args(argv)
+    check_scope_args(parser, args)
     if args.full_hash and not (args.max_bytes_per_run and args.max_bytes_per_run > 0):
         parser.error("--full-hash requires --max-bytes-per-run N (a positive byte count)")
     if args.max_bytes_per_run is not None and not args.full_hash:
         parser.error("--max-bytes-per-run only applies with --full-hash")
+    if args.pace_seconds < 0:
+        parser.error("--pace-seconds must be >= 0")
     if not args.asset_types or set(args.asset_types) - set(ASSET_TYPES):
         parser.error(f"--asset-types must be a non-empty subset of {','.join(ASSET_TYPES)}")
     return args
 
 
-def _no_credentials(args) -> int:
-    """No R2 client: the weekly full-hash fails closed; every other caller warns and skips."""
-    if args.full_hash:
-        print(
-            "[r2-archive] ERROR: R2 credentials are required for --full-hash (CF_ACCOUNT_ID, "
-            "R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY) and boto3 must be installed; a weekly "
-            "pass that cannot archive must not look like a pass.",
-            file=sys.stderr,
-        )
-        return 1
-    print(
-        "[r2-archive] WARNING: R2 credentials not set (or boto3 missing); "
-        "skipping the archive step.",
-        file=sys.stderr,
-    )
-    return staleness_outcome(args)
-
-
-def _selection(manifest, args) -> tuple[list[Any], list[Any], list[Any]]:
+def _selection(cards, args) -> tuple[list[Any], list[Any], list[Any]]:
     """``(in_scope, eligible, selected)``: the cards of the chosen asset types, those of them
     with an upstream URL, and those cut to ``--limit``."""
-    in_scope = [c for c in manifest.cards if c.asset_type in args.asset_types]
+    in_scope = [c for c in cards if c.asset_type in args.asset_types]
     eligible = [c for c in in_scope if c.asset_url]
     return in_scope, eligible, eligible[: args.limit] if args.limit else eligible
 
 
-def _select_cards(manifest, args, state: RunState) -> list[Any]:
+def _select_cards(cards, args, state: RunState) -> list[Any]:
     """The cards this run covers; records why a ``--full-hash`` run is not a complete one."""
-    in_scope, eligible, selected = _selection(manifest, args)
+    in_scope, eligible, selected = _selection(cards, args)
     state.no_upstream_url = len(in_scope) - len(eligible)
     if set(args.asset_types) != set(ASSET_TYPES):
         state.partial_reason = f"--asset-types {','.join(args.asset_types)} is a subset"
@@ -521,20 +497,17 @@ def _drift_coverage(args: argparse.Namespace) -> tuple[dict, dict]:
 
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
-
     try:
         dispositions, verdicts = _drift_coverage(args)
-    except (ByteDispositionError, VerdictBundleError) as exc:
-        print(f"[r2-archive] ERROR: {exc}", file=sys.stderr)
-        return 1
-
-    try:
         approved = load_approved_hosts(args.approved_hosts)
-    except ApprovedHostsError as exc:
+        manifest, cards = load_cards(args, DEFAULT_MANIFEST, load_manifest)
+    except (ByteDispositionError, VerdictBundleError, ApprovedHostsError, ScopeError) as exc:
         print(f"[r2-archive] ERROR: {exc}", file=sys.stderr)
         return 1
-
-    manifest = load_manifest(args.manifest)
+    if args.dry_run and is_scoped(args):  # list the scope; no request at all
+        for c in _selection(cards, args)[2]:
+            print(f"[r2-archive] DRY-RUN scoped {c.card_id} {c.asset_type} {c.asset_filename}")
+        return 0
     registry = load_registry(args.registry)
     print(
         f"[r2-archive] registry has {sum(len(v) for v in registry.values())} "
@@ -548,12 +521,12 @@ def main(argv: list[str] | None = None) -> int:
     if client is None and not args.dry_run:
         # The skip must not hide an unlisted host: name each one and fail the run.
         # Only the cards this run would have processed count; others' hosts neither block nor allow.
-        selected = _selection(manifest, args)[2]
+        selected = _selection(cards, args)[2]
         unlisted = [c for c in selected if unlisted_card_hosts(c, approved, args.approved_hosts)]
-        return max(_no_credentials(args), 1 if unlisted else 0)
+        return max(no_credentials(args), 1 if unlisted else 0)
 
     state = RunState.for_run(args, manifest, approved, started)
-    eligible = _select_cards(manifest, args, state)
+    eligible = _select_cards(cards, args, state)
     state.begin(registry, manifest.cards, eligible)
     _run_cards(args, eligible, registry, client, state, approved)
     print(state.summary_line())
