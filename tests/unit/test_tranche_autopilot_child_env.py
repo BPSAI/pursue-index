@@ -66,9 +66,11 @@ def test_only_storage_verify_gets_the_storage_credentials(tmp_path: Path) -> Non
 def test_every_pursue_name_in_the_code_is_allowed_or_excluded() -> None:
     root = Path(__file__).resolve().parents[2]
     found = subprocess.run(
-        ["git", "-C", str(root), "grep", "-ohE", r"PURSUE_[A-Z0-9_]+", "--",
+        ["git", "-C", str(root), "grep", "-ohE", r"PURSUE_[A-Za-z0-9_]+", "--",
          "src", "scripts", "Makefile", "web/scripts", "web/src"],
         capture_output=True, text=True, check=True).stdout.split()
+    # Whole tokens only: web/src/data holds upstream text (e.g. a file named
+    # "..._PURSUE_Final_...jpg"), and a mixed-case token is never an env name.
     names = {n for n in found if re.fullmatch(r"PURSUE_[A-Z0-9_]*[A-Z0-9]", n)}
     names -= {"PURSUE_ALLOWED", "PURSUE_EXCLUDED"}  # the lists themselves
     unclassified = names - set(PURSUE_ALLOWED) - set(PURSUE_EXCLUDED)
