@@ -1,18 +1,18 @@
 {
   "schema": "pursue-chunked-asset/1",
   "name": "embeddings.bin",
-  "size": 33718272,
-  "sha256": "3818301217144c537cfd2e78d0b2ecfb3c820431746c5ca316791d1054db5d2d",
+  "size": 36843520,
+  "sha256": "c97eef990926bef6307b61bd42093135c1d9d1a71369641414d4325bf24984bc",
   "parts": [
     {
-      "path": "embeddings.bin.part-000-059489fb4616.bin",
-      "size": 16859136,
-      "sha256": "059489fb4616ff38e492ded572a6b662362c43e7800a6fa1a63aa68637699417"
+      "path": "embeddings.bin.part-000-73b21e7648f8.bin",
+      "size": 18421760,
+      "sha256": "73b21e7648f8862f7e35d48b984942f622f37cd17746222fd31721bbd31adb73"
     },
     {
-      "path": "embeddings.bin.part-001-c61d0295a978.bin",
-      "size": 16859136,
-      "sha256": "c61d0295a9785f5222d36ae8c13a1333d10ef2972d4522a9a02d45bf344846e4"
+      "path": "embeddings.bin.part-001-0171419b024e.bin",
+      "size": 18421760,
+      "sha256": "0171419b024ee08dc2796642ab3dfbe41107943037122d1c3ecbee0e8b8460d4"
     }
   ]
 }

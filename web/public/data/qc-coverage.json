@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "generated_from": {
-    "manifest_csv_sha256": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
-    "manifest_fetched_at": "2026-11-21T00:48:48.520889Z",
+    "manifest_csv_sha256": "d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52",
+    "manifest_fetched_at": "2026-12-11T22:06:31.300451Z",
     "clean_qc_bundle": {
       "bundle_schema_version": 1,
       "generated_at": "2026-11-22T03:43:38+00:00",
@@ -10,21 +10,179 @@
       "judge_model": "claude-sonnet-4-6"
     }
   },
-  "total_cards": 509,
+  "total_cards": 590,
   "status_counts": {
     "judged": 338,
     "partially_judged": 0,
     "stale": 0,
-    "unverified_transcript": 16,
+    "unverified_transcript": 19,
     "asr_verified": 0,
     "review": 0,
     "operator_reviewed_vision": 30,
     "unverified_vision": 0,
     "no_text": 125,
-    "unverified_other": 0
+    "unverified_other": 78
   },
-  "unverified_other": [],
-  "unverified_other_reasons": {},
+  "unverified_other": [
+    "01462c0ae7ae11fa",
+    "055ff525cef32663",
+    "09794af6a3bc6a5e",
+    "0a239f61280c04b7",
+    "118cdf31795e8688",
+    "19f8d58d2610e47d",
+    "1ab1fbad13704efe",
+    "1b12388706b102b2",
+    "1cbb3faf45fde18c",
+    "218d3c1b9029790f",
+    "22e637784f0c387b",
+    "25edd8c1a04e5089",
+    "261728141373c200",
+    "32d89510251cd07b",
+    "35dd9f7cf7d7cb3f",
+    "3744fffef738d748",
+    "3beb47c1e8fe2766",
+    "3c1bea102bcf6d3d",
+    "3ce8be2bc5df32c5",
+    "433ebf23b076025b",
+    "46980e5cb2dd5ca8",
+    "4b96a47c24018e42",
+    "4d1e6bb9817933e2",
+    "4fad3f3e2c1c02b1",
+    "5fbd5b0ec3a9e370",
+    "5fd95e8be1a4dc9e",
+    "663b1884e0978845",
+    "6725cb67436e0bcc",
+    "67f4064924d9b2ea",
+    "6801203404932d10",
+    "6a56d9ca33e0d86e",
+    "6b849de67514db5c",
+    "6cc5027c781c0bd3",
+    "709cb75831b06b8d",
+    "70c54568cad01ff1",
+    "7346d5c7d994da94",
+    "77b85bb717991d6c",
+    "800aa1cdec1b6baf",
+    "80a9cebcdb90ed02",
+    "8292e7eef49ec47c",
+    "83c3cc1c467859ce",
+    "8771b0cad094e949",
+    "87f431e0523c87cc",
+    "89e06625882a2038",
+    "8dea6e96b1264f65",
+    "9058a0beb511042d",
+    "956c075b40eba1d2",
+    "a08f8ff7dabf1c94",
+    "a63d1432f3acfa26",
+    "a9c334944a446503",
+    "aa13bb669fd4f409",
+    "ab63d4985044151b",
+    "b8349ba44ef30aff",
+    "b8368ff5e55cdaf0",
+    "bb81ab5c42366f38",
+    "bd97e5a0db2a2060",
+    "c74e8c14ce4b579a",
+    "ca4f8944ee3d4d22",
+    "ccaf880f1cf8f2ac",
+    "cdf2768e98015cd8",
+    "d1bb6ae2504a2106",
+    "d475abc8d21599f4",
+    "d673fa444f67c79f",
+    "da64aec515cd1af5",
+    "dbe93a98aef60683",
+    "dc6bd4b397d980c6",
+    "dd23eb9e136ea38a",
+    "ddbbdc2e3f5a747b",
+    "e36a626cd85aa959",
+    "e4f74ac3578601e5",
+    "e556be5d75f48750",
+    "ea111919dd4d5158",
+    "eb1994590aeb9b89",
+    "efe4ded91d76c0a4",
+    "f10bcb3062d81418",
+    "f1dbd4b57a662790",
+    "f4ad2f4ce18e781e",
+    "ff27abe1f6b61ccd"
+  ],
+  "unverified_other_reasons": {
+    "01462c0ae7ae11fa": "carries text that no QC status covers",
+    "055ff525cef32663": "carries text that no QC status covers",
+    "09794af6a3bc6a5e": "carries text that no QC status covers",
+    "0a239f61280c04b7": "carries text that no QC status covers",
+    "118cdf31795e8688": "carries text that no QC status covers",
+    "19f8d58d2610e47d": "carries text that no QC status covers",
+    "1ab1fbad13704efe": "carries text that no QC status covers",
+    "1b12388706b102b2": "carries text that no QC status covers",
+    "1cbb3faf45fde18c": "carries text that no QC status covers",
+    "218d3c1b9029790f": "carries text that no QC status covers",
+    "22e637784f0c387b": "carries text that no QC status covers",
+    "25edd8c1a04e5089": "carries text that no QC status covers",
+    "261728141373c200": "carries text that no QC status covers",
+    "32d89510251cd07b": "carries text that no QC status covers",
+    "35dd9f7cf7d7cb3f": "carries text that no QC status covers",
+    "3744fffef738d748": "carries text that no QC status covers",
+    "3beb47c1e8fe2766": "carries text that no QC status covers",
+    "3c1bea102bcf6d3d": "carries text that no QC status covers",
+    "3ce8be2bc5df32c5": "carries text that no QC status covers",
+    "433ebf23b076025b": "carries text that no QC status covers",
+    "46980e5cb2dd5ca8": "carries text that no QC status covers",
+    "4b96a47c24018e42": "carries text that no QC status covers",
+    "4d1e6bb9817933e2": "carries text that no QC status covers",
+    "4fad3f3e2c1c02b1": "carries text that no QC status covers",
+    "5fbd5b0ec3a9e370": "carries text that no QC status covers",
+    "5fd95e8be1a4dc9e": "carries text that no QC status covers",
+    "663b1884e0978845": "carries text that no QC status covers",
+    "6725cb67436e0bcc": "carries text that no QC status covers",
+    "67f4064924d9b2ea": "carries text that no QC status covers",
+    "6801203404932d10": "carries text that no QC status covers",
+    "6a56d9ca33e0d86e": "carries text that no QC status covers",
+    "6b849de67514db5c": "carries text that no QC status covers",
+    "6cc5027c781c0bd3": "carries text that no QC status covers",
+    "709cb75831b06b8d": "carries text that no QC status covers",
+    "70c54568cad01ff1": "carries text that no QC status covers",
+    "7346d5c7d994da94": "carries text that no QC status covers",
+    "77b85bb717991d6c": "carries text that no QC status covers",
+    "800aa1cdec1b6baf": "carries text that no QC status covers",
+    "80a9cebcdb90ed02": "carries text that no QC status covers",
+    "8292e7eef49ec47c": "carries text that no QC status covers",
+    "83c3cc1c467859ce": "carries text that no QC status covers",
+    "8771b0cad094e949": "carries text that no QC status covers",
+    "87f431e0523c87cc": "carries text that no QC status covers",
+    "89e06625882a2038": "carries text that no QC status covers",
+    "8dea6e96b1264f65": "carries text that no QC status covers",
+    "9058a0beb511042d": "carries text that no QC status covers",
+    "956c075b40eba1d2": "carries text that no QC status covers",
+    "a08f8ff7dabf1c94": "carries text that no QC status covers",
+    "a63d1432f3acfa26": "carries text that no QC status covers",
+    "a9c334944a446503": "carries text that no QC status covers",
+    "aa13bb669fd4f409": "carries text that no QC status covers",
+    "ab63d4985044151b": "carries text that no QC status covers",
+    "b8349ba44ef30aff": "carries text that no QC status covers",
+    "b8368ff5e55cdaf0": "carries text that no QC status covers",
+    "bb81ab5c42366f38": "carries text that no QC status covers",
+    "bd97e5a0db2a2060": "carries text that no QC status covers",
+    "c74e8c14ce4b579a": "carries text that no QC status covers",
+    "ca4f8944ee3d4d22": "carries text that no QC status covers",
+    "ccaf880f1cf8f2ac": "carries text that no QC status covers",
+    "cdf2768e98015cd8": "carries text that no QC status covers",
+    "d1bb6ae2504a2106": "carries text that no QC status covers",
+    "d475abc8d21599f4": "carries text that no QC status covers",
+    "d673fa444f67c79f": "carries text that no QC status covers",
+    "da64aec515cd1af5": "carries text that no QC status covers",
+    "dbe93a98aef60683": "carries text that no QC status covers",
+    "dc6bd4b397d980c6": "carries text that no QC status covers",
+    "dd23eb9e136ea38a": "carries text that no QC status covers",
+    "ddbbdc2e3f5a747b": "carries text that no QC status covers",
+    "e36a626cd85aa959": "carries text that no QC status covers",
+    "e4f74ac3578601e5": "carries text that no QC status covers",
+    "e556be5d75f48750": "carries text that no QC status covers",
+    "ea111919dd4d5158": "carries text that no QC status covers",
+    "eb1994590aeb9b89": "carries text that no QC status covers",
+    "efe4ded91d76c0a4": "carries text that no QC status covers",
+    "f10bcb3062d81418": "carries text that no QC status covers",
+    "f1dbd4b57a662790": "carries text that no QC status covers",
+    "f4ad2f4ce18e781e": "carries text that no QC status covers",
+    "ff27abe1f6b61ccd": "carries text that no QC status covers"
+  },
   "bundle_cards_not_in_manifest": [],
   "bundle_missing_digests": false,
   "vision_text_pages_in_judged_cards": {
@@ -38,6 +196,13 @@
         "AUD"
       ],
       "status": "unverified_transcript"
+    },
+    {
+      "card_id": "01462c0ae7ae11fa",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "01765a63bbd3f02f",
@@ -135,6 +300,13 @@
       ]
     },
     {
+      "card_id": "055ff525cef32663",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "0699b4948ba6fb90",
       "asset_types": [
         "VID"
@@ -206,6 +378,13 @@
       "status": "judged"
     },
     {
+      "card_id": "09794af6a3bc6a5e",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "09ab9032c16fbaa2",
       "asset_types": [
         "PDF"
@@ -232,6 +411,13 @@
         "VID"
       ],
       "status": "no_text"
+    },
+    {
+      "card_id": "0a239f61280c04b7",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "0aa52db3ec97c002",
@@ -337,6 +523,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "118cdf31795e8688",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "11913b109df5d044",
@@ -454,11 +647,32 @@
       "status": "judged"
     },
     {
+      "card_id": "19f8d58d2610e47d",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
+      "card_id": "1ab1fbad13704efe",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "1af7a333fa99bdd9",
       "asset_types": [
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "1b12388706b102b2",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "1b33dafd36c74c06",
@@ -501,6 +715,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "1cbb3faf45fde18c",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "1cc0bf60aba6d0eb",
@@ -562,6 +783,13 @@
       "status": "no_text"
     },
     {
+      "card_id": "218d3c1b9029790f",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "218e167fbd265d91",
       "asset_types": [
         "PDF"
@@ -581,6 +809,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "22e637784f0c387b",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "22e9a98032b28fc5",
@@ -632,11 +867,25 @@
       "status": "judged"
     },
     {
+      "card_id": "25edd8c1a04e5089",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "260eb5f4eba61b65",
       "asset_types": [
         "IMG"
       ],
       "status": "operator_reviewed_vision"
+    },
+    {
+      "card_id": "261728141373c200",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "2681dbf5da52e042",
@@ -779,6 +1028,13 @@
       "status": "judged"
     },
     {
+      "card_id": "32d89510251cd07b",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "338995394c698b33",
       "asset_types": [
         "PDF"
@@ -814,6 +1070,13 @@
       "status": "operator_reviewed_vision"
     },
     {
+      "card_id": "35dd9f7cf7d7cb3f",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "35e0a7cff95a3e93",
       "asset_types": [
         "AUD"
@@ -833,6 +1096,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "3744fffef738d748",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "3746998b8c506e5c",
@@ -923,6 +1193,27 @@
       "status": "judged"
     },
     {
+      "card_id": "3beb47c1e8fe2766",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
+      "card_id": "3c1bea102bcf6d3d",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
+      "card_id": "3ce8be2bc5df32c5",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "3d74932e77e7868e",
       "asset_types": [
         "PDF"
@@ -991,6 +1282,13 @@
         "VID"
       ],
       "status": "no_text"
+    },
+    {
+      "card_id": "433ebf23b076025b",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "4382ccbf2a39513d",
@@ -1066,6 +1364,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "46980e5cb2dd5ca8",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "46b0bdbffa5057ca",
@@ -1163,6 +1468,13 @@
       "status": "judged"
     },
     {
+      "card_id": "4b96a47c24018e42",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "4cf7750d0dd1edd3",
       "asset_types": [
         "PDF"
@@ -1173,11 +1485,25 @@
       ]
     },
     {
+      "card_id": "4d1e6bb9817933e2",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "4ea340f612c3f8c2",
       "asset_types": [
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "4fad3f3e2c1c02b1",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "5193addba248e2e6",
@@ -1334,6 +1660,20 @@
       "status": "no_text"
     },
     {
+      "card_id": "5fbd5b0ec3a9e370",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
+      "card_id": "5fd95e8be1a4dc9e",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "5ffbe11403179567",
       "asset_types": [
         "VID"
@@ -1423,6 +1763,13 @@
       ]
     },
     {
+      "card_id": "663b1884e0978845",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "669dd29723dd423f",
       "asset_types": [
         "PDF"
@@ -1435,6 +1782,13 @@
         "VID"
       ],
       "status": "no_text"
+    },
+    {
+      "card_id": "6725cb67436e0bcc",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "672ae7eab15481ff",
@@ -1461,11 +1815,32 @@
       ]
     },
     {
+      "card_id": "67f4064924d9b2ea",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
+      "card_id": "6801203404932d10",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "69f1874d972fb44c",
       "asset_types": [
         "AUD"
       ],
       "status": "unverified_transcript"
+    },
+    {
+      "card_id": "6a56d9ca33e0d86e",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "6a7a525ada83a4d6",
@@ -1480,6 +1855,13 @@
         "AUD"
       ],
       "status": "unverified_transcript"
+    },
+    {
+      "card_id": "6b849de67514db5c",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "6bda02c546051f43",
@@ -1501,6 +1883,13 @@
         "VID"
       ],
       "status": "no_text"
+    },
+    {
+      "card_id": "6cc5027c781c0bd3",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "6d7faf71150107e9",
@@ -1538,6 +1927,20 @@
       "status": "judged"
     },
     {
+      "card_id": "709cb75831b06b8d",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
+      "card_id": "70c54568cad01ff1",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "71634d539b50cb08",
       "asset_types": [
         "PDF"
@@ -1550,6 +1953,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "7346d5c7d994da94",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "765a28effad5ab93",
@@ -1578,6 +1988,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "77b85bb717991d6c",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "78236aa834b34246",
@@ -1641,6 +2058,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "7a3e7b2ddf6ec315",
+      "asset_types": [
+        "AUD"
+      ],
+      "status": "unverified_transcript"
     },
     {
       "card_id": "7a47542be1be6d1f",
@@ -1765,11 +2189,25 @@
       "status": "judged"
     },
     {
+      "card_id": "800aa1cdec1b6baf",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "804d5367a7e29ee0",
       "asset_types": [
         "VID"
       ],
       "status": "no_text"
+    },
+    {
+      "card_id": "80a9cebcdb90ed02",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "811e54fbf8cff4cc",
@@ -1822,6 +2260,13 @@
       "status": "judged"
     },
     {
+      "card_id": "8292e7eef49ec47c",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "82f2e60220d94740",
       "asset_types": [
         "PDF"
@@ -1841,6 +2286,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "83c3cc1c467859ce",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "83de7afa55d15b09",
@@ -1892,6 +2344,13 @@
       "status": "no_text"
     },
     {
+      "card_id": "8771b0cad094e949",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "878ff82834953ea7",
       "asset_types": [
         "PDF"
@@ -1911,6 +2370,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "87f431e0523c87cc",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "88443d8d0c5b0c44",
@@ -1933,6 +2399,13 @@
         "VID"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "89e06625882a2038",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "8a91112c87333afb",
@@ -1994,6 +2467,13 @@
       "status": "no_text"
     },
     {
+      "card_id": "8dea6e96b1264f65",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "8dfcf1050947c6d3",
       "asset_types": [
         "PDF"
@@ -2027,6 +2507,13 @@
         "VID"
       ],
       "status": "no_text"
+    },
+    {
+      "card_id": "9058a0beb511042d",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "907982561e907539",
@@ -2119,6 +2606,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "956c075b40eba1d2",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "96f4d5e8c8f90ee5",
@@ -2223,6 +2717,13 @@
       "status": "judged"
     },
     {
+      "card_id": "9c4d434f127e470b",
+      "asset_types": [
+        "AUD"
+      ],
+      "status": "unverified_transcript"
+    },
+    {
       "card_id": "9c56a31448466b18",
       "asset_types": [
         "PDF"
@@ -2277,6 +2778,13 @@
         "VID"
       ],
       "status": "no_text"
+    },
+    {
+      "card_id": "a08f8ff7dabf1c94",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "a0af4c515f2652c5",
@@ -2356,6 +2864,13 @@
       "status": "judged"
     },
     {
+      "card_id": "a63d1432f3acfa26",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "a7455a1d0c406174",
       "asset_types": [
         "AUD"
@@ -2412,6 +2927,20 @@
       "status": "judged"
     },
     {
+      "card_id": "a9c334944a446503",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
+      "card_id": "aa13bb669fd4f409",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "aa2e4d84861d5006",
       "asset_types": [
         "AUD"
@@ -2452,6 +2981,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "ab63d4985044151b",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "ac9f24575bf2c5de",
@@ -2702,6 +3238,20 @@
       "status": "judged"
     },
     {
+      "card_id": "b8349ba44ef30aff",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
+      "card_id": "b8368ff5e55cdaf0",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "b869fd5353d5c853",
       "asset_types": [
         "PDF"
@@ -2743,6 +3293,13 @@
         "VID"
       ],
       "status": "no_text"
+    },
+    {
+      "card_id": "bb81ab5c42366f38",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "bbc494426d526bdc",
@@ -2796,6 +3353,13 @@
         "IMG"
       ],
       "status": "operator_reviewed_vision"
+    },
+    {
+      "card_id": "bd97e5a0db2a2060",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "bdf033d4a47eaad3",
@@ -2954,6 +3518,13 @@
       "status": "no_text"
     },
     {
+      "card_id": "c74e8c14ce4b579a",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "c788c17e8cc32230",
       "asset_types": [
         "PDF",
@@ -3004,6 +3575,13 @@
       "status": "judged"
     },
     {
+      "card_id": "ca4f8944ee3d4d22",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "ca537f49a429b502",
       "asset_types": [
         "VID"
@@ -3046,6 +3624,13 @@
       "status": "no_text"
     },
     {
+      "card_id": "ccaf880f1cf8f2ac",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "ccb9a10f4d8b2c3d",
       "asset_types": [
         "PDF"
@@ -3060,11 +3645,25 @@
       "status": "judged"
     },
     {
+      "card_id": "ccf0dc3288839eed",
+      "asset_types": [
+        "AUD"
+      ],
+      "status": "unverified_transcript"
+    },
+    {
       "card_id": "cd8858cf829e6ef7",
       "asset_types": [
         "VID"
       ],
       "status": "no_text"
+    },
+    {
+      "card_id": "cdf2768e98015cd8",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "ce9a5971eec321e8",
@@ -3109,6 +3708,13 @@
       "status": "judged"
     },
     {
+      "card_id": "d1bb6ae2504a2106",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "d1f561b646aaed40",
       "asset_types": [
         "IMG"
@@ -3130,6 +3736,13 @@
       "status": "no_text"
     },
     {
+      "card_id": "d475abc8d21599f4",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "d6016299267e9604",
       "asset_types": [
         "PDF"
@@ -3142,6 +3755,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "d673fa444f67c79f",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "d6efb186cd925560",
@@ -3222,6 +3842,13 @@
       "status": "judged"
     },
     {
+      "card_id": "da64aec515cd1af5",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "da746aeac188479d",
       "asset_types": [
         "VID"
@@ -3236,11 +3863,39 @@
       "status": "operator_reviewed_vision"
     },
     {
+      "card_id": "dbe93a98aef60683",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
+      "card_id": "dc6bd4b397d980c6",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "dc9f45a9ec6feb00",
       "asset_types": [
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "dd23eb9e136ea38a",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
+      "card_id": "ddbbdc2e3f5a747b",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "df252334c73a9019",
@@ -3323,11 +3978,32 @@
       "status": "judged"
     },
     {
+      "card_id": "e36a626cd85aa959",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "e418f6fe8d2a4595",
       "asset_types": [
         "IMG"
       ],
       "status": "operator_reviewed_vision"
+    },
+    {
+      "card_id": "e4f74ac3578601e5",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
+      "card_id": "e556be5d75f48750",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "e5c4575f838f0175",
@@ -3391,6 +4067,13 @@
       "status": "judged"
     },
     {
+      "card_id": "ea111919dd4d5158",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "ea18e274b06b352e",
       "asset_types": [
         "PDF"
@@ -3410,6 +4093,13 @@
         "VID"
       ],
       "status": "no_text"
+    },
+    {
+      "card_id": "eb1994590aeb9b89",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "eb84be089be1d2ad",
@@ -3465,11 +4155,32 @@
       "status": "unverified_transcript"
     },
     {
+      "card_id": "efe4ded91d76c0a4",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
       "card_id": "f101096677191bf4",
       "asset_types": [
         "VID"
       ],
       "status": "no_text"
+    },
+    {
+      "card_id": "f10bcb3062d81418",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
+    },
+    {
+      "card_id": "f1dbd4b57a662790",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "f2a08ed7a261c1a2",
@@ -3505,6 +4216,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "f4ad2f4ce18e781e",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "f52425adaa32c4f2",
@@ -3669,6 +4387,13 @@
         "PDF"
       ],
       "status": "judged"
+    },
+    {
+      "card_id": "ff27abe1f6b61ccd",
+      "asset_types": [
+        "PDF"
+      ],
+      "status": "unverified_other"
     },
     {
       "card_id": "ff28c2957fe10ad3",
