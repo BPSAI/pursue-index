@@ -173,8 +173,11 @@ ship-env:
 # few unprovenanced cards warn instead of gating the release. 0 would make the class a
 # gate. Lower it as cards are re-OCR'd (see docs/runbooks/ship-tranche.md, step 12).
 OCR_MAX_UNVERIFIABLE ?= 5
-# Same shape for a published PDF card still without a registry row more than 3 days after
-# its release date (unregistered-stale). Measured 2026-11-21: 0 such cards; default 2.
+# Warn threshold (never a failure) for published PDF cards still without a registry row
+# more than 3 days after their release date (unregistered-stale) or with no release date
+# (unregistered-undated). The registry is written by the backup archive, which must not
+# block shipping: above this count the gate prints a WARN line and records
+# unregistered_over_ceiling. Measured 2026-11-21: 0 such cards; default 2.
 OCR_MAX_UNREGISTERED_STALE ?= 2
 .PHONY: ocr-input-freshness
 # Under `make -j` it must still wait for the ship-env guard.
