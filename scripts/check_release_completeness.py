@@ -1,25 +1,28 @@
-"""Release completeness gate — refuse a release with missing transcripts or A/V bytes.
+"""Release completeness gate — refuse a release with missing or corrupt transcripts.
 
 Nothing else gates a release on audio transcription or on the A/V bytes being
 registered: the ``pages.json`` coverage spec is ``require_no_missing=False`` by
 design and the poster gate only fires in CI on a pull request. This is the
 first target of ``make ship-ready``.
 
-Three independent checks, all reported before exiting:
+Three independent checks, all reported before exiting (the A/V bytes one warns only):
 
 * **Transcripts** — every AUD card in the manifest needs
   ``<ocr_dir>/<card_id>/pages.jsonl`` with an ``engine: assemblyai`` row, or a
   committed waiver row (``card_id`` + ``reason``) in
   ``data/transcript-waivers.jsonl``. Honoured waivers are printed.
-* **A/V bytes** — every VID/AUD card needs a registry row whose ``current_key``
-  is ``<card_id>.<ext>`` for an audio/video extension. (A paired PDF's
-  ``<card_id>.pdf`` row is not the A/V bytes.)
+* **A/V bytes (warn-only)** — every VID/AUD card should have a registry row
+  whose ``current_key`` is ``<card_id>.<ext>`` for an audio/video extension.
+  (A paired PDF's ``<card_id>.pdf`` row is not the A/V bytes.) A card without
+  one prints a ``WARN:`` line and does not fail: the registry row stands in for
+  the backup archive, which does not gate shipping.
 * **Transcript shape** — no assemblyai sidecar may carry the channel-duplication
   shape: one-word utterances repeated back to back, as when a dual-mono file
   is transcribed as two channels. A waiver excuses a missing transcript, never a corrupt one.
 
-Repo and data root only; no network. Exit 0 clean, 1 on any problem or on an
-input that cannot be read (a gate that cannot look must not pass).
+Repo and data root only; no network. Exit 0 clean or with only WARN lines, 1 on
+any problem or on an input that cannot be read (a gate that cannot look must not
+pass).
 
 Usage::
 
@@ -72,7 +75,8 @@ class Report:
 
     @property
     def problems(self) -> int:
-        return len(self.missing_transcripts) + len(self.missing_bytes) + len(self.duplicated)
+        # missing_bytes is deliberately absent: it reads backup-archive state.
+        return len(self.missing_transcripts) + len(self.duplicated)
 
 
 def _read_jsonl(path: Path, label: str) -> list[dict[str, Any]]:
@@ -207,7 +211,8 @@ def render(report: Report) -> list[str]:
     lines = [f"waived transcript: {cid} — {why}" for cid, why in report.waived]
     lines += [f"missing transcript: {cid}" for cid in report.missing_transcripts]
     lines += [
-        f"missing A/V bytes: {cid} (no registry row with current_key {cid}.<ext>)"
+        f"WARN: no registered A/V bytes: {cid} (no registry row with current_key "
+        f"{cid}.<ext>): the registry stands in for the backup archive; not a ship blocker"
         for cid in report.missing_bytes
     ]
     lines += [
@@ -216,13 +221,13 @@ def render(report: Report) -> list[str]:
     ]
     counts = (
         f"{report.checked_aud} AUD, {report.checked_av} VID/AUD checked, "
-        f"{len(report.waived)} waived"
+        f"{len(report.waived)} waived, "
+        f"{len(report.missing_bytes)} A/V card(s) with no registry row (warn-only)"
     )
     if report.problems:
         lines.append(
             f"release completeness: {report.problems} problem(s) — "
             f"{len(report.missing_transcripts)} missing transcript, "
-            f"{len(report.missing_bytes)} missing A/V bytes, "
             f"{len(report.duplicated)} channel-duplicated ({counts})"
         )
     else:

@@ -74,11 +74,13 @@ storage_app = typer.Typer(
 
 @storage_app.command("verify")
 def verify_cmd() -> None:
-    """Verify all three storage tiers are configured; surface the DR risk.
+    """Verify the storage tiers are configured; surface the DR risk.
 
-    Exit 0 iff every tier resolves its configuring env keys AND the data root
-    is reachable (a ``stat`` of ``PURSUE_DATA_ROOT`` — configured is not the
-    same as mounted). The same-account backup risk is printed as a WARNING but
+    Exit 0 iff every ship-blocking tier (NAS, main R2) resolves its configuring
+    env keys AND the data root is reachable (a ``stat`` of ``PURSUE_DATA_ROOT``
+    — configured is not the same as mounted). A missing backup R2 tier prints a
+    ``WARN:`` line and does not fail: the backup archive does not gate
+    shipping. The same-account backup risk is printed as a WARNING but
     does not fail the check (it is a durability-posture finding needing an
     operator decision, not a misconfiguration). OCR coverage
     (``<manifest cards with pages.jsonl>/<manifest cards>``) is reported for a

@@ -64,13 +64,15 @@ $ARGUMENTS
 4. **VERIFY-BEFORE-SPEND (the guard).** Before any OCR, confirm the operated
    methodology + the 3-tier storage contract, or REFUSE:
    ```
-   pursue storage verify   # NAS + main R2 (pursue-pdfs) + backup R2 (pursue-pdfs-backup) all configured
+   pursue storage verify   # NAS + main R2 (pursue-pdfs) configured; backup R2 (pursue-pdfs-backup) warn-only
    pursue ingest run --tranche "$SHA" --from-diff --dry-run   # scope + WRITES data/ingest-worklist.txt, no spend
    python scripts/ship_preflight_ocr.py --engine llm-dots --concurrency 48   # same values as step 6; key present
    ```
    If the preflight fails (engine not llm-dots/llm, concurrency < 8, or no key), STOP and fix — do not spend.
-   `pursue storage verify` exits non-zero if any tier is unconfigured; read its
-   WARNING lines; backup-tier caveats are documented in the private ops runbook.
+   `pursue storage verify` exits non-zero if the NAS or main R2 tier is
+   unconfigured. A missing backup R2 tier prints a `WARN:` line and exits 0: the
+   backup archive does not gate shipping. Read its WARN/WARNING lines;
+   backup-tier caveats are documented in the private ops runbook.
    The `--from-diff --dry-run` step MATERIALIZES `data/ingest-worklist.txt` for
    the detected tranche (credential-free, no spend) so the OCR step below runs on
    the RIGHT card set — do not skip it (Codex #101 P1).

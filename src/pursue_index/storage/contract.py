@@ -3,7 +3,8 @@
 Operational truth about WHERE archived assets live must be executable, not a
 memory note (the same drift class that caused the Release-4 fumble). This module
 is the single source of truth for the three-tier archive contract and a
-credential-free preflight that verifies all three tiers are configured.
+credential-free preflight that verifies the tiers are configured (the backup
+tier is warn-only: the backup archive does not gate shipping).
 
 The contract: every archived asset (PDF / IMG / A/V bytes) must land in
 **three** tiers —
@@ -45,6 +46,9 @@ class StorageTier:
     bucket: str | None  # None for the NAS filesystem tier
     written_by: str  # which pipeline stage writes this tier (codified)
     required_env: tuple[str, ...]
+    # False for the backup archive: the operator ruled it does not gate shipping,
+    # so its missing credentials warn instead of failing the preflight.
+    blocks_ship: bool = True
 
 
 # Canonical three-tier contract. Order is durability order: NAS first (staged at
@@ -75,6 +79,7 @@ STORAGE_CONTRACT: tuple[StorageTier, ...] = (
             "BACKUP_R2_ACCESS_KEY_ID",
             "BACKUP_R2_SECRET_ACCESS_KEY",
         ),
+        blocks_ship=False,
     ),
 )
 
@@ -91,13 +96,23 @@ def _primary_account(env: Mapping[str, str]) -> str | None:
     return env.get("R2_ACCOUNT_ID") or env.get("PURSUE_CF_ACCOUNT_ID") or None
 
 
+def _warn_only_line(tier: StorageTier, absent: list[str]) -> str:
+    return (
+        f"WARN: {tier.display} is not configured (missing: {', '.join(absent)}): "
+        "the backup archive's third copy is unmet this run (the mirror cron "
+        "cannot write); not a ship blocker"
+    )
+
+
 def verify_storage_contract(env: Mapping[str, str]) -> StorageVerifyResult:
     """Check all three tiers are configured; surface the same-account risk.
 
     Credential-free: only checks for the PRESENCE of the configuring env keys,
     never reads their secret values and never touches the network. ``ok`` is
-    True iff every tier's required env keys resolve. The same-account backup
-    state is reported as a warning (not an error) — it is a durability posture
+    True iff every ship-blocking tier's (NAS, main R2) required env keys
+    resolve. A missing backup tier still lands in ``missing`` but only adds a
+    ``WARN:`` warning: the backup archive does not gate shipping. The
+    same-account backup state is likewise a warning — a durability posture
     finding, not a misconfiguration that should block a release.
     """
     missing: dict[str, list[str]] = {}
@@ -106,12 +121,8 @@ def verify_storage_contract(env: Mapping[str, str]) -> StorageVerifyResult:
         if absent:
             missing[tier.name] = absent
 
-    warnings: list[str] = []
-    if "r2_backup" in missing:
-        warnings.append(
-            "backup R2 tier is not fully configured — the third-copy durability "
-            "guarantee is UNMET this run (mirror cron cannot write)."
-        )
+    warnings = [_warn_only_line(t, missing[t.name]) for t in STORAGE_CONTRACT
+                if not t.blocks_ship and t.name in missing]
 
     primary_acct = _primary_account(env)
     backup_acct = env.get("BACKUP_R2_ACCOUNT_ID")
@@ -126,8 +137,9 @@ def verify_storage_contract(env: Mapping[str, str]) -> StorageVerifyResult:
             "decision."
         )
 
+    blocking = {t.name for t in STORAGE_CONTRACT if t.blocks_ship}
     return StorageVerifyResult(
-        ok=not missing,
+        ok=not blocking.intersection(missing),
         missing=missing,
         warnings=warnings,
         same_account_backup=same_account,
@@ -139,12 +151,14 @@ def render_contract_summary(result: StorageVerifyResult) -> str:
     lines = ["### Storage contract (3-tier durability)", ""]
     for tier in STORAGE_CONTRACT:
         absent = result.missing.get(tier.name, [])
-        mark = "MISSING" if absent else "ok"
+        mark = ("MISSING" if tier.blocks_ship else "MISSING (warn-only)") if absent else "ok"
         detail = f" (missing: {', '.join(absent)})" if absent else ""
         lines.append(f"* `{tier.name}` — {tier.display} — {mark}{detail}")
         lines.append(f"    * written by: {tier.written_by}")
     lines.append("")
-    lines.append(f"**All tiers configured:** {'yes' if result.ok else 'NO'}")
+    lines.append(f"**Ship-blocking tiers configured:** {'yes' if result.ok else 'NO'}")
+    lines.append(f"**All tiers configured:** {'NO' if result.missing else 'yes'}")
     for warn in result.warnings:
-        lines.append(f"> WARNING: {warn}")
+        # A warn-only tier's line is already a ``WARN:`` line; print it as is.
+        lines.append(warn if warn.startswith("WARN:") else f"> WARNING: {warn}")
     return "\n".join(lines)

@@ -13,6 +13,12 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { buildByteHistory, loadExclusionKeys } from "./build_byte_history.mjs";
+import {
+  assertByteHistoryInManifest,
+  findStaleExclusions,
+  findUrlInstability,
+  warnRegistryInvariant,
+} from "./byte_history_invariants.mjs";
 
 // Dead imports/helpers removed (PR #79).
 // `mkdirSync`, `writeFileSync`, `rmSync`, `tmpdir`, `join`,
@@ -334,12 +340,14 @@ function _readJson(path) {
 
 describe("registry invariant — URL-stability across non-excluded entries", () => {
   // This is the recurrence-detector for the 2026-05-11/12 pipeline-
-  // evolution misroute event. Every card_id in
-  // the registry should have exactly one distinct asset_url across all
-  // non-excluded fetches. If a future event registers a different URL
-  // under an existing card_id, this test fails before anything ships
-  // and the operator decides whether to add an exclusion entry or
-  // investigate the pipeline regression.
+  // evolution misroute event. Every card_id in the registry should have
+  // exactly one distinct asset_url across all non-excluded fetches.
+  //
+  // WARN-ONLY: the registry is written by the backup archive, and the
+  // operator ruled that backup-archive state does not gate shipping. An
+  // offender prints a WARN line (and a ::warning annotation in CI) for the
+  // operator to decide on an exclusion entry or a pipeline fix; the test
+  // still passes. See byte_history_invariants.mjs.
   // Wrap JSON.parse(line) so a malformed (PR #79)
   // registry row names the file + line index, not just position N.
   function _parseRegistryLine(path, line, idx) {
@@ -353,73 +361,39 @@ describe("registry invariant — URL-stability across non-excluded entries", () 
     }
   }
 
+  function _registryRows() {
+    const lines = readFileSync(REGISTRY_PATH, "utf-8").split("\n");
+    const rows = [];
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].trim()) rows.push(_parseRegistryLine(REGISTRY_PATH, lines[i], i));
+    }
+    return rows;
+  }
+
   testWithDataFiles(
-    "every card_id in the live registry has one distinct asset_url (after exclusions)",
+    "every card_id in the live registry has one distinct asset_url (after exclusions) [warn-only]",
     "URL-stability invariant",
     [REGISTRY_PATH],
     () => {
       const exclusionKeys = existsSync(EXCLUSIONS_PATH)
         ? loadExclusionKeys(_readJson(EXCLUSIONS_PATH))
         : new Set();
-      const text = readFileSync(REGISTRY_PATH, "utf-8");
-      const urlsByCard = new Map();
-      const lines = text.split("\n");
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        if (!line.trim()) continue;
-        const row = _parseRegistryLine(REGISTRY_PATH, line, i);
-        const cid = row.card_id;
-        if (!cid) continue;
-        if (exclusionKeys.has(`${cid}|${row.byte_sha256}`)) continue;
-        const set = urlsByCard.get(cid) ?? new Set();
-        set.add(row.asset_url);
-        urlsByCard.set(cid, set);
-      }
-      const offenders = [];
-      for (const [cid, urls] of urlsByCard) {
-        if (urls.size > 1) {
-          offenders.push({ card_id: cid, urls: [...urls] });
-        }
-      }
-      assert.equal(
-        offenders.length,
-        0,
-        `Cards with multiple asset_urls (after exclusions): ${JSON.stringify(offenders, null, 2)}\n\n` +
-        `If this fires for a new card, the pipeline registered a different URL under an existing card_id. ` +
-        `Either add an entry to data/byte-history-exclusions.json (with operator justification + opsec_ref) ` +
-        `or investigate the pipeline.`
+      warnRegistryInvariant(
+        "URL-stability invariant (add an exclusion to data/byte-history-exclusions.json " +
+        "with operator justification, or investigate the pipeline)",
+        findUrlInstability(_registryRows(), exclusionKeys),
       );
     },
   );
 
   testWithDataFiles(
-    "every exclusion entry corresponds to a real registry row (no stale exclusions)",
+    "every exclusion entry corresponds to a real registry row (no stale exclusions) [warn-only]",
     "stale-exclusion check",
     [EXCLUSIONS_PATH, REGISTRY_PATH],
     () => {
-      const doc = _readJson(EXCLUSIONS_PATH);
-      const registryKeys = new Set();
-      const text = readFileSync(REGISTRY_PATH, "utf-8");
-      const lines = text.split("\n");
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        if (!line.trim()) continue;
-        const row = _parseRegistryLine(REGISTRY_PATH, line, i);
-        if (row.card_id && row.byte_sha256) {
-          registryKeys.add(`${row.card_id}|${row.byte_sha256}`);
-        }
-      }
-      const stale = [];
-      for (const ex of doc.exclusions || []) {
-        const key = `${ex.card_id}|${ex.byte_sha256}`;
-        if (!registryKeys.has(key)) {
-          stale.push(ex);
-        }
-      }
-      assert.equal(
-        stale.length,
-        0,
-        `Stale exclusion entries (no matching registry row): ${JSON.stringify(stale, null, 2)}`
+      warnRegistryInvariant(
+        "stale-exclusion check (exclusion entries with no matching registry row)",
+        findStaleExclusions(_readJson(EXCLUSIONS_PATH), _registryRows()),
       );
     },
   );
@@ -485,26 +459,8 @@ describe("byte-history ⊆ manifest invariant", () => {
     "byte-history/manifest invariant",
     [BYTE_HISTORY_PATH, MANIFEST_PATH],
     () => {
-      const byteHistory = _readJson(BYTE_HISTORY_PATH);
-      const manifest = _readJson(MANIFEST_PATH);
-      const manifestIds = new Set(
-        (manifest.cards ?? []).map((c) => c.card_id).filter(Boolean),
-      );
-      const orphans = [];
-      for (const cardId of Object.keys(byteHistory)) {
-        if (!manifestIds.has(cardId)) orphans.push(cardId);
-      }
-      assert.equal(
-        orphans.length,
-        0,
-        `byte-history.json has ${orphans.length} card_id(s) not in manifest.json: ` +
-        `${JSON.stringify(orphans)}. The /altered/<card_id>/ detail page renders ` +
-        `for these but its "see /card/<card_id>/" cross-link 404s. Either: (a) ` +
-        `restore the manifest entries (preferred if the cards are still ` +
-        `upstream-published), (b) add an exclusion to ` +
-        `data/byte-history-exclusions.json (if the registry rows are misroutes), ` +
-        `or (c) prune the registry rows (rare — invokes append-only break).`,
-      );
+      // Ship-blocking: throws on an orphan (see byte_history_invariants.mjs).
+      assertByteHistoryInManifest(_readJson(BYTE_HISTORY_PATH), _readJson(MANIFEST_PATH));
     },
   );
 });
