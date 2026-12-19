@@ -280,8 +280,10 @@ rebuild-derivatives:
 	@# when it does, or an atlas that cannot import leaves them unbuilt too.
 	@# embed precedes atlas because atlas projects the embed index.
 	@#
-	@# Requires the NAS embed root + r2-mirror (present in the operator ship
-	@# env; same precondition as embed above).
+	@# Requires the NAS embed root (present in the operator ship env; same
+	@# precondition as embed above). The posters read the NAS r2-mirror; a
+	@# missing mirror is backup-archive state, so build_video_posters warns
+	@# and keeps the committed posters rather than failing the target.
 	@echo "==> Propagate derived payloads (embed / posters / atlas)"
 	@$(PYTHON) scripts/build_embed_data.py $(SHRINK_ARGS)
 	@# The Worker's retrieval text (data/retrieve/): pages.json cut to what
