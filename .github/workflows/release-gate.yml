@@ -146,6 +146,8 @@ on:
       - "web/src/lib/byte-display.ts"
       - "web/scripts/build_byte_history.mjs"
       - "web/scripts/build_byte_history.test.mjs"
+      - "web/scripts/byte_history_invariants.mjs"
+      - "web/scripts/byte_history_invariants.test.mjs"
       # /cite names csvs[0] as the current manifest's CSV.
       - "web/scripts/build_csv_archive.mjs"
       - "web/scripts/build_csv_archive.test.mjs"
