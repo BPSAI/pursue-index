@@ -1,5 +1,5 @@
 {
- "builder_commit": "97e7d4518d1e192ef9c871af01e7fa9f6bdccb61",
+ "builder_commit": "6f004b6703b575de3bfa7c0abfa373e63b26b832",
  "files": {
   "data/card-aliases.json": "18153141ca83ef08080eef66acf46e6545694da74ec047d1059685ec318a54a8",
   "data/display_dates.json": "30371c73f8895e1e82df58bea6f4d3c8dc53d1b52d19be7e2682023b9abc1af1",
@@ -1136,8 +1136,8 @@
   "web/public/data/video-posters/ff28c2957fe10ad3.jpg": "cdb20540c438f47315c9b874df5a1d87ba43670d92cb6e808bf1a57cfeac85d2",
   "web/public/data/video-posters/ffd9dfd4bceb163f.jpg": "ef42689274dfc8eff4e2228c48d3437e74b1dc82dd84323bcc38ed30a7f37e17",
   "web/public/data/video-posters/index.json": "863a66caafeeec13538bc9490cea862050c89cade74b258988b01af1176914e4",
-  "web/public/llms-full.txt": "217803f2e81d3463c182c54d6fb752993558d633ea5bb590813ab609625440af",
-  "web/public/llms.txt": "86a5f76b5d4ec9a59307f8c94751d8750aa13daf6550621bedd8000c46391a67",
+  "web/public/llms-full.txt": "d9f6f6fb9eed52c7693d3cc1177c9ecd4f4800395de76733aef8bff019e876a7",
+  "web/public/llms.txt": "19a99f32a98c6a48a5e6886f1d0a50376379f0476a09c45e292b7d6d45a19084",
   "web/src/data/byte-history.json": "318a494cdd2186c4247622532fcf0bd951fd51bceabdf3d6ef31549f0ce394b6",
   "web/src/data/image-observations/04b9179a7637d6ad.json": "1f363102f741a42a32566bd25210230fdd72f140b3d27860c25f9c38c4f7de44",
   "web/src/data/image-observations/052b7e0358386432.json": "6c1087a8eaf32fbfc6523528005a7217795f3e574856afef2bb70b663f793723",
