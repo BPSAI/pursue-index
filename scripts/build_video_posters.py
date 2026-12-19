@@ -34,10 +34,10 @@ Auto-invoked: ``make rebuild-derivatives`` runs this as one of the four
 derived-payload builders, and ``ingest_run.promote_snapshot`` runs it on
 every manifest promote. It is no longer an operator-only manual step.
 
-Exit codes: returns 1 (loud failure) when the R2 mirror root is absent —
-a misconfiguration the caller must fix, not silently tolerate. Per-card
-gaps (no registry row, missing mirror byte, ffmpeg error) are counted and
-logged but do not fail the run; the summary reports every skip.
+Exit codes: an absent R2 mirror root (backup-archive state, not a ship
+gate) prints a ``WARN:`` line, keeps the committed posters and returns 0.
+Per-card gaps (no registry row, missing mirror byte, ffmpeg error) are
+counted and logged but do not fail the run; the summary reports every skip.
 
 The script does NOT mutate the manifest; the gallery reads the sidecar
 JSON. The ``extract_dod_filename`` / ``scrape_dod_filename`` helpers below
@@ -341,8 +341,9 @@ def main(argv: list[str] | None = None) -> int:
 
         mirror_root = settings.data_root / "r2-mirror"
     if not mirror_root.exists():
-        print(f"[posters] r2 mirror root not found: {mirror_root}")
-        return 1
+        # Backup-archive state never gates shipping: keep the committed posters.
+        print(f"WARN: no r2-mirror at {mirror_root}: keeping committed posters; not a ship blocker")
+        return 0
 
     return build(
         manifest_path=args.manifest,

@@ -1,8 +1,9 @@
 """`pursue storage verify` — preflight the 3-tier storage-durability contract.
 
 Thin glue over ``pursue_index.storage.contract`` (all logic + the same-account
-finding live there). Exits non-zero if any tier (NAS / main R2 / backup R2) is
-not configured, so the operator's ship path can gate on it before a release.
+finding live there). Exits non-zero if a ship-blocking tier (NAS / main R2) is
+not configured, so the operator's ship path can gate on it before a release; a
+missing backup R2 tier is reported as a warning and does not change the exit.
 Credential-free: checks env-key presence only, never reads secret values.
 """
 
@@ -74,11 +75,13 @@ storage_app = typer.Typer(
 
 @storage_app.command("verify")
 def verify_cmd() -> None:
-    """Verify all three storage tiers are configured; surface the DR risk.
+    """Verify the storage tiers are configured; surface the DR risk.
 
-    Exit 0 iff every tier resolves its configuring env keys AND the data root
-    is reachable (a ``stat`` of ``PURSUE_DATA_ROOT`` — configured is not the
-    same as mounted). The same-account backup risk is printed as a WARNING but
+    Exit 0 iff every ship-blocking tier (NAS, main R2) resolves its configuring
+    env keys AND the data root is reachable (a ``stat`` of ``PURSUE_DATA_ROOT``
+    — configured is not the same as mounted). A missing backup R2 tier prints a
+    ``WARN:`` line and does not fail: the backup archive does not gate
+    shipping. The same-account backup risk is printed as a WARNING but
     does not fail the check (it is a durability-posture finding needing an
     operator decision, not a misconfiguration). OCR coverage
     (``<manifest cards with pages.jsonl>/<manifest cards>``) is reported for a

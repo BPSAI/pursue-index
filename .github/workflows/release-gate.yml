@@ -146,6 +146,8 @@ on:
       - "web/src/lib/byte-display.ts"
       - "web/scripts/build_byte_history.mjs"
       - "web/scripts/build_byte_history.test.mjs"
+      - "web/scripts/byte_history_invariants.mjs"
+      - "web/scripts/byte_history_invariants.test.mjs"
       # /cite names csvs[0] as the current manifest's CSV.
       - "web/scripts/build_csv_archive.mjs"
       - "web/scripts/build_csv_archive.test.mjs"
@@ -388,9 +390,17 @@ jobs:
         # + test:lib only (Nayru PR #79 round-4 P1): no point
         # re-running test:api-page or the build-script unit tests
         # here — they cover unrelated surfaces.
+        # The registry invariants (URL-stability, stale exclusions) are
+        # warn-only: the registry is backup-archive state, which does not
+        # gate shipping, so an offender prints a WARN line and a ::warning
+        # annotation. The spec reporter passes test stdout through at
+        # column 0 (the TAP reporter prefixes it with "# "), which is what
+        # lets the runner turn that line into an annotation.
+        # byte-history ⊆ manifest stays blocking.
         working-directory: web
         env:
           PURSUE_STRICT_INVARIANTS: "1"
+          NODE_OPTIONS: --test-reporter=spec
         run: npm run test:byte-history && npm run test:card-provenance && npm run test:csv-archive && npm run test:lib
 
       - name: 5d — /api page drift check (worker constants, private values)
