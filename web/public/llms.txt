@@ -4,7 +4,7 @@
 > Primary-source documents, OCR transcripts, page-level citations.
 > Source: https://pursueindex.com
 
-> Manifest: 521 cards · csv_sha256 bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247
+> Manifest: 602 cards · csv_sha256 d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52
 
 ## Meta
 
@@ -18,12 +18,19 @@
 
 ## Cards
 
-- [82159bfd9c8a37a2 — CIA-UAP-D027, Office of Scientific Intelligence Briefing on “Flying Saucers,” 1952](https://pursueindex.com/card/82159bfd9c8a37a2): CIA (8/14/1952).
-- [0fc485e6efefdd92 — CIA-UAP-D029, Official Diary Entry on “Flying Saucers,” 1952](https://pursueindex.com/card/0fc485e6efefdd92): CIA (10/28/1952).
-- [ca4a3d21010eda4b — DOW-UAP-D165, Unresolved Radar Detection, North America, 2023](https://pursueindex.com/card/ca4a3d21010eda4b): Department of War (11/20/2026).
-- [38c1c66ea5d971c9 — DOW-UAP-D172, BAASS Ten-Month Report, July 2009](https://pursueindex.com/card/38c1c66ea5d971c9): Department of War (7/30/2009).
-- [71634d539b50cb08 — DOW-UAP-D190, Air Intelligence Information Report, Massachusetts, 1957](https://pursueindex.com/card/71634d539b50cb08): Department of War (10/12/1957).
-- [f4ab0c81beca7768 — DOW-UAP-D197, Air Intelligence Information Report, Michigan, 1957](https://pursueindex.com/card/f4ab0c81beca7768): Department of War (10/13/1957).
+- [663b1884e0978845 — DOW-UAP-D215, Air Intelligence Information Report, Washington, D.C., 1952](https://pursueindex.com/card/663b1884e0978845): Department of War (7/20/1952).
+- [3beb47c1e8fe2766 — DOW-UAP-D218, Air Intelligence Information Report, Maryland, 1952](https://pursueindex.com/card/3beb47c1e8fe2766): Department of War (7/21/1952).
+- [b8368ff5e55cdaf0 — DOW-UAP-D226, Air Intelligence Information Report, Virginia, 1952](https://pursueindex.com/card/b8368ff5e55cdaf0): Department of War (7/25/1952).
+- [ddbbdc2e3f5a747b — DOW-UAP-D233, Excerpt from USAF UFO Report, Virginia, 1952](https://pursueindex.com/card/ddbbdc2e3f5a747b): Department of War (7/14/1952).
+- [da64aec515cd1af5 — DOW-UAP-D245, Flying Object Report, Maryland, 1952](https://pursueindex.com/card/da64aec515cd1af5): Department of War (7/29/1952).
+- [6a56d9ca33e0d86e — DOW-UAP-D250, Project Blue Book Case File, Virginia, 1952](https://pursueindex.com/card/6a56d9ca33e0d86e): Department of War (7/26/1952).
+- [1cbb3faf45fde18c — DOW-UAP-D251, Project Blue Book Case File, Virginia, 1952](https://pursueindex.com/card/1cbb3faf45fde18c): Department of War (7/27/1952).
+- [a9c334944a446503 — DOW-UAP-D258, Project Blue Book Case File, Washington, D.C., 1952](https://pursueindex.com/card/a9c334944a446503): Department of War (8/6/1952).
+- [67f4064924d9b2ea — DOW-UAP-D261, Project Blue Book Case File, Virginia, 1952](https://pursueindex.com/card/67f4064924d9b2ea): Department of War (8/11/1952).
+- [f1dbd4b57a662790 — DOW-UAP-D276, Smoke Object AARO Memorandum for Record, 2026](https://pursueindex.com/card/f1dbd4b57a662790): Department of War (12/11/2026).
+- [9c4d434f127e470b — DOW-UAP-PR171, General Samford Press Conference, Part 1, Washington, D.C., 1952](https://pursueindex.com/card/9c4d434f127e470b): Department of War (7/29/1952).
+- [7a3e7b2ddf6ec315 — DOW-UAP-PR172, General Samford Press Conference, Part 2, Washington, D.C., 1952](https://pursueindex.com/card/7a3e7b2ddf6ec315): Department of War (7/29/1952).
+- [ccf0dc3288839eed — DOW-UAP-PR173, General Samford Press Conference, Part 3, Washington, D.C., 1952](https://pursueindex.com/card/ccf0dc3288839eed): Department of War (7/29/1952).
 - [9e677b8697685311 — 18_100754_ General 1946-7_Vol_2](https://pursueindex.com/card/9e677b8697685311): Department of War (12/30/1947).
 - [9317a6ea91f7425c — 18_6369445_General_1948_Vol_1](https://pursueindex.com/card/9317a6ea91f7425c): Department of War (6/15/1948).
 - [973c1f75f55d0d39 — 255_413270_UFO's_and_Defense_What_Should_we_Prepare_For](https://pursueindex.com/card/973c1f75f55d0d39): NASA (5/8/2026).
@@ -82,7 +89,9 @@
 - [e7fe45b51f32ed87 — CIA-UAP-D024, Approval in Principle, Research Concerned with UFOs, 1952](https://pursueindex.com/card/e7fe45b51f32ed87): CIA (Late 1952).
 - [02e22fd004affc47 — CIA-UAP-D025, Proposal to Consider Psychological Warfare Implications of UFO-Related Issues, 1952](https://pursueindex.com/card/02e22fd004affc47): CIA (10/2/1952).
 - [92ae35347234224a — CIA-UAP-D026, Summary Assessment of “Flying Saucers,” 1952](https://pursueindex.com/card/92ae35347234224a): CIA (8/1/1952).
+- [82159bfd9c8a37a2 — CIA-UAP-D027, Office of Scientific Intelligence Briefing on “Flying Saucers,” 1952](https://pursueindex.com/card/82159bfd9c8a37a2): CIA (8/14/1952).
 - [fa93265239231a44 — CIA-UAP-D028, Assessment of National Security Issues Relating to “Flying Saucers,” 1952](https://pursueindex.com/card/fa93265239231a44): CIA (10/13/1952).
+- [0fc485e6efefdd92 — CIA-UAP-D029, Official Diary Entry on “Flying Saucers,” 1952](https://pursueindex.com/card/0fc485e6efefdd92): CIA (10/28/1952).
 - [aaafecbc47103f4b — DOE-UAP-D001, Enhanced PANTEX Imagery](https://pursueindex.com/card/aaafecbc47103f4b): Department of Energy (5/22/2026).
 - [8156067f7ff4b983 — DOE-UAP-D002, James Tuck Correspondence, 1970s](https://pursueindex.com/card/8156067f7ff4b983): Department of Energy (1970s).
 - [b1c6f5c4a7fbeee1 — DOE-UAP-D003, Pajarito Astronomers Invitation, 1986](https://pursueindex.com/card/b1c6f5c4a7fbeee1): Department of Energy (5/20/1986).
@@ -220,12 +229,14 @@
 - [d3cb04b8e4d55dc1 — DOW-UAP-D162, Air Intelligence Information Report, Alaska, 1953](https://pursueindex.com/card/d3cb04b8e4d55dc1): Department of War (12/1/1953).
 - [81fe3a1b9cd4bf42 — DOW-UAP-D163, Air Intelligence Information Report, Sweden, 1953](https://pursueindex.com/card/81fe3a1b9cd4bf42): Department of War (12/17/1953).
 - [6f5beb626837fa74 — DOW-UAP-D164, Flying Object Report, Indiana, 1953](https://pursueindex.com/card/6f5beb626837fa74): Department of War (12/1/1953).
+- [ca4a3d21010eda4b — DOW-UAP-D165, Unresolved Radar Detection, North America, 2023](https://pursueindex.com/card/ca4a3d21010eda4b): Department of War (11/20/2026).
 - [9bd42e0157fe4697 — DOW-UAP-D166, MUFON Reports Prepared for BAASS, November 2008](https://pursueindex.com/card/9bd42e0157fe4697): Department of War (11/1/2008).
 - [149f0e075ae4517d — DOW-UAP-D167, Project Capella, December 2008](https://pursueindex.com/card/149f0e075ae4517d): Department of War (12/10/2008).
 - [b87355e7ab051114 — DOW-UAP-D168, BAASS Project Management Plan, December 2008](https://pursueindex.com/card/b87355e7ab051114): Department of War (12/2/2008).
 - [85fd315af4b25993 — DOW-UAP-D169, BAASS Monthly Report, March 2009](https://pursueindex.com/card/85fd315af4b25993): Department of War (4/10/2009).
 - [12a7f37083cf2b87 — DOW-UAP-D170, BAASS Monthly Report, April 2009](https://pursueindex.com/card/12a7f37083cf2b87): Department of War (4/1/2009).
 - [6a7a525ada83a4d6 — DOW-UAP-D171, BAASS Monthly Report, June 2009](https://pursueindex.com/card/6a7a525ada83a4d6): Department of War (7/9/2009).
+- [38c1c66ea5d971c9 — DOW-UAP-D172, BAASS Ten-Month Report, July 2009](https://pursueindex.com/card/38c1c66ea5d971c9): Department of War (7/30/2009).
 - [ffea128d68063d60 — DOW-UAP-D173, BAASS Monthly Report, November 2009](https://pursueindex.com/card/ffea128d68063d60): Department of War (11/1/2009).
 - [d6016299267e9604 — DOW-UAP-D174, Utah Ranch Investigation Report, April 2010](https://pursueindex.com/card/d6016299267e9604): Department of War (March, April 2010).
 - [82f2e60220d94740 — DOW-UAP-D175, BAASS Self-Assessment of UAP Analysis Capabilities, November 2010](https://pursueindex.com/card/82f2e60220d94740): Department of War (11/23/2010).
@@ -243,12 +254,14 @@
 - [eb84be089be1d2ad — DOW-UAP-D187, DIA Talking Paper for Senator Reid Engagement, January 2009](https://pursueindex.com/card/eb84be089be1d2ad): Department of War (1/2/2009).
 - [2c859e85c982478e — DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009](https://pursueindex.com/card/2c859e85c982478e): Department of War (10/30/2009).
 - [d7fb87e7264437e1 — DOW-UAP-D189, Air Intelligence Information Report, Virginia, 1957](https://pursueindex.com/card/d7fb87e7264437e1): Department of War (10/13/1957).
+- [71634d539b50cb08 — DOW-UAP-D190, Air Intelligence Information Report, Massachusetts, 1957](https://pursueindex.com/card/71634d539b50cb08): Department of War (10/12/1957).
 - [aabeb328d198e646 — DOW-UAP-D191, Air Intelligence Information Report, Texas, 1957](https://pursueindex.com/card/aabeb328d198e646): Department of War (11/2/1957).
 - [40fedc1b5ac50804 — DOW-UAP-D192, Air Intelligence Information Report, Nebraska, 1957](https://pursueindex.com/card/40fedc1b5ac50804): Department of War (11/5/1957).
 - [12fdfdceb484077d — DOW-UAP-D193, Air Intelligence Information Report, New Mexico, 1957](https://pursueindex.com/card/12fdfdceb484077d): Department of War (11/13/1957).
 - [410d4f43f987ebe0 — DOW-UAP-D194, Air Intelligence Information Report, New Mexico, 1957](https://pursueindex.com/card/410d4f43f987ebe0): Department of War (11/4/1957).
 - [1692a5ac126b1882 — DOW-UAP-D195, Air Intelligence Information Report, New Mexico, 1957](https://pursueindex.com/card/1692a5ac126b1882): Department of War (11/4/1957).
 - [1112b7dd6ccb2120 — DOW-UAP-D196, Air Intelligence Information Report, Washington, 1957](https://pursueindex.com/card/1112b7dd6ccb2120): Department of War (10/19/1957).
+- [f4ab0c81beca7768 — DOW-UAP-D197, Air Intelligence Information Report, Michigan, 1957](https://pursueindex.com/card/f4ab0c81beca7768): Department of War (10/13/1957).
 - [46b0bdbffa5057ca — DOW-UAP-D198, Air Intelligence Information Report, Japan, 1957](https://pursueindex.com/card/46b0bdbffa5057ca): Department of War (10/2/1957).
 - [a174b43c290ec6b8 — DOW-UAP-D199, Air Intelligence Information Report, Iran, 1957](https://pursueindex.com/card/a174b43c290ec6b8): Department of War (10/23/1957).
 - [78cc379f877a9b6f — DOW-UAP-D200, Air Intelligence Information Report, Peru, 1957](https://pursueindex.com/card/78cc379f877a9b6f): Department of War (10/28/1957).
@@ -265,6 +278,60 @@
 - [91c156310f4b438a — DOW-UAP-D211, Unresolved UAP Report, California, 1956](https://pursueindex.com/card/91c156310f4b438a): Department of War (8/21/1956).
 - [b3eb75295aabe90f — DOW-UAP-D212, Unresolved UAP Report, California, 1966](https://pursueindex.com/card/b3eb75295aabe90f): Department of War (11/30/1966).
 - [41b2beb95f631614 — DOW-UAP-D213, Unresolved UAP Report, California, 1949](https://pursueindex.com/card/41b2beb95f631614): Department of War (6/17/1949).
+- [ca4f8944ee3d4d22 — DOW-UAP-D214, U.S. Air Force Flying Discs File, 1952](https://pursueindex.com/card/ca4f8944ee3d4d22): Department of War (8/1/1952).
+- [8dea6e96b1264f65 — DOW-UAP-D216, Air Intelligence Information Report, Washington, D.C., 1952](https://pursueindex.com/card/8dea6e96b1264f65): Department of War (7/20/1952).
+- [218d3c1b9029790f — DOW-UAP-D217, Air Intelligence Information Report, Washington, D.C., 1952](https://pursueindex.com/card/218d3c1b9029790f): Department of War (7/12/1952).
+- [8292e7eef49ec47c — DOW-UAP-D219, Air Intelligence Information Report, Virginia, 1952](https://pursueindex.com/card/8292e7eef49ec47c): Department of War (7/10/1952).
+- [f10bcb3062d81418 — DOW-UAP-D220, Air Intelligence Information Report, Maryland, 1952](https://pursueindex.com/card/f10bcb3062d81418): Department of War (7/28/1952).
+- [3744fffef738d748 — DOW-UAP-D221, Air Intelligence Information Report, Virginia, 1952](https://pursueindex.com/card/3744fffef738d748): Department of War (7/26/1952).
+- [d475abc8d21599f4 — DOW-UAP-D222, Air Intelligence Information Report, Virginia, 1952](https://pursueindex.com/card/d475abc8d21599f4): Department of War (7/26/1952).
+- [6725cb67436e0bcc — DOW-UAP-D223, Air Intelligence Information Report, Washington, D.C., 1952](https://pursueindex.com/card/6725cb67436e0bcc): Department of War (7/13/1952).
+- [f4ad2f4ce18e781e — DOW-UAP-D224, Air Intelligence Information Report, Virginia, 1952](https://pursueindex.com/card/f4ad2f4ce18e781e): Department of War (7/23/1952).
+- [1b12388706b102b2 — DOW-UAP-D225, Air Intelligence Information Report, Washington, D.C., 1952](https://pursueindex.com/card/1b12388706b102b2): Department of War (7/26/1952).
+- [118cdf31795e8688 — DOW-UAP-D227, Air Intelligence Information Report, Virginia, 1952](https://pursueindex.com/card/118cdf31795e8688): Department of War (7/25/1952).
+- [46980e5cb2dd5ca8 — DOW-UAP-D228, Air Intelligence Information Report, Virginia, 1952](https://pursueindex.com/card/46980e5cb2dd5ca8): Department of War (8/11/1952).
+- [dd23eb9e136ea38a — DOW-UAP-D229, Flying Object Report, Virginia, 1952](https://pursueindex.com/card/dd23eb9e136ea38a): Department of War (8/5/1952).
+- [3c1bea102bcf6d3d — DOW-UAP-D230, Flying Object Report, Washington, D.C., 1952](https://pursueindex.com/card/3c1bea102bcf6d3d): Department of War (8/5/1952).
+- [01462c0ae7ae11fa — DOW-UAP-D231, Flying Object Report, Washington, D.C., 1952](https://pursueindex.com/card/01462c0ae7ae11fa): Department of War (8/7/1952).
+- [a63d1432f3acfa26 — DOW-UAP-D232, Flying Object Report, Washington, D.C., 1952](https://pursueindex.com/card/a63d1432f3acfa26): Department of War (9/12/1952).
+- [709cb75831b06b8d — DOW-UAP-D234, Flying Object Report, Washington, D.C., 1952](https://pursueindex.com/card/709cb75831b06b8d): Department of War (7/18/1952).
+- [6b849de67514db5c — DOW-UAP-D235, Flying Object Report, Virginia and West Virginia, 1952](https://pursueindex.com/card/6b849de67514db5c): Department of War (7/20/1952).
+- [19f8d58d2610e47d — DOW-UAP-D236, Flying Object Report, Virginia, 1952](https://pursueindex.com/card/19f8d58d2610e47d): Department of War (7/19/1952).
+- [e556be5d75f48750 — DOW-UAP-D237, Flying Object Report, Washington, D.C., 1952](https://pursueindex.com/card/e556be5d75f48750): Department of War (7/23/1952).
+- [5fd95e8be1a4dc9e — DOW-UAP-D238, Flash CIRVIS Evaluation, 1952](https://pursueindex.com/card/5fd95e8be1a4dc9e): Department of War (7/23/1952).
+- [3ce8be2bc5df32c5 — DOW-UAP-D239, Flying Object Report, Washington, D.C., 1952](https://pursueindex.com/card/3ce8be2bc5df32c5): Department of War (7/24/1952).
+- [b8349ba44ef30aff — DOW-UAP-D240, Flying Object Report, Maryland, 1952](https://pursueindex.com/card/b8349ba44ef30aff): Department of War (7/27/1952).
+- [6801203404932d10 — DOW-UAP-D241, Flying Object Report, Maryland, 1952](https://pursueindex.com/card/6801203404932d10): Department of War (7/27/1952).
+- [bb81ab5c42366f38 — DOW-UAP-D242, Flying Object Report, Virginia, 1952](https://pursueindex.com/card/bb81ab5c42366f38): Department of War (7/28/1952).
+- [a08f8ff7dabf1c94 — DOW-UAP-D243, Flying Object Report, Maryland, 1952](https://pursueindex.com/card/a08f8ff7dabf1c94): Department of War (7/27/1952).
+- [d1bb6ae2504a2106 — DOW-UAP-D244, Flying Object Report, Virginia, 1952](https://pursueindex.com/card/d1bb6ae2504a2106): Department of War (7/29/1952).
+- [e36a626cd85aa959 — DOW-UAP-D246, Flying Object Report, Washington, D.C., 1952](https://pursueindex.com/card/e36a626cd85aa959): Department of War (7/31/1952).
+- [9058a0beb511042d — DOW-UAP-D247, Project Blue Book Case File, Virginia, 1952](https://pursueindex.com/card/9058a0beb511042d): Department of War (7/28/1952).
+- [80a9cebcdb90ed02 — DOW-UAP-D248, Project Blue Book Case File, Maryland, 1952](https://pursueindex.com/card/80a9cebcdb90ed02): Department of War (7/27/1952).
+- [6cc5027c781c0bd3 — DOW-UAP-D249, Project Blue Book Case File, Maryland, 1952](https://pursueindex.com/card/6cc5027c781c0bd3): Department of War (7/29/1952).
+- [956c075b40eba1d2 — DOW-UAP-D252, Project Blue Book Case File, Washington, D.C., 1952](https://pursueindex.com/card/956c075b40eba1d2): Department of War (8/1/1952).
+- [7346d5c7d994da94 — DOW-UAP-D253, Project Blue Book Case File, Virginia, 1952](https://pursueindex.com/card/7346d5c7d994da94): Department of War (8/5/1952).
+- [d673fa444f67c79f — DOW-UAP-D254, Project Blue Book Case File, Virginia, 1952](https://pursueindex.com/card/d673fa444f67c79f): Department of War (8/5/1952).
+- [dbe93a98aef60683 — DOW-UAP-D255, Project Blue Book Case File, Washington, D.C., 1952](https://pursueindex.com/card/dbe93a98aef60683): Department of War (8/5/1952).
+- [4d1e6bb9817933e2 — DOW-UAP-D256, Project Blue Book Case File, Washington, D.C., 1952](https://pursueindex.com/card/4d1e6bb9817933e2): Department of War (8/5/1952).
+- [ab63d4985044151b — DOW-UAP-D257, Project Blue Book Case File, Washington, D.C., 1952](https://pursueindex.com/card/ab63d4985044151b): Department of War (8/1/1952).
+- [4fad3f3e2c1c02b1 — DOW-UAP-D259, Project Blue Book Case File, Washington, D.C., 1952](https://pursueindex.com/card/4fad3f3e2c1c02b1): Department of War (8/7/1952).
+- [09794af6a3bc6a5e — DOW-UAP-D260, Project Blue Book Case File, Washington, D.C., 1952](https://pursueindex.com/card/09794af6a3bc6a5e): Department of War (1952-1953).
+- [35dd9f7cf7d7cb3f — DOW-UAP-D262, Project Blue Book Case File, Virginia, 1952](https://pursueindex.com/card/35dd9f7cf7d7cb3f): Department of War (8/11/1952).
+- [261728141373c200 — DOW-UAP-D263, Project Blue Book Case File, Virginia, 1952](https://pursueindex.com/card/261728141373c200): Department of War (8/13/1952).
+- [77b85bb717991d6c — DOW-UAP-D264, Project Blue Book Case File, Washington, D.C., 1952](https://pursueindex.com/card/77b85bb717991d6c): Department of War (8/11/1952).
+- [83c3cc1c467859ce — DOW-UAP-D265, Project Blue Book July 1952 File, Folder 1, Washington, D.C., 1952](https://pursueindex.com/card/83c3cc1c467859ce): Department of War (7/1/1952).
+- [cdf2768e98015cd8 — DOW-UAP-D266, Project Blue Book July 1952 File, Folder 2, Washington, D.C., 1952](https://pursueindex.com/card/cdf2768e98015cd8): Department of War (7/1/1952).
+- [bd97e5a0db2a2060 — DOW-UAP-D267, General Samford Press Conference Transcript, Washington, D.C., 1952](https://pursueindex.com/card/bd97e5a0db2a2060): Department of War (7/29/1952).
+- [ccaf880f1cf8f2ac — DOW-UAP-D268, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013](https://pursueindex.com/card/ccaf880f1cf8f2ac): Department of War (11/18/2013).
+- [aa13bb669fd4f409 — DOW-UAP-D269, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013](https://pursueindex.com/card/aa13bb669fd4f409): Department of War (12/18/2013).
+- [32d89510251cd07b — DOW-UAP-D270, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014](https://pursueindex.com/card/32d89510251cd07b): Department of War (4/23/2014).
+- [ff27abe1f6b61ccd — DOW-UAP-D271, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013](https://pursueindex.com/card/ff27abe1f6b61ccd): Department of War (6/27/2013).
+- [89e06625882a2038 — DOW-UAP-D272, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014](https://pursueindex.com/card/89e06625882a2038): Department of War (4/24/2014).
+- [8771b0cad094e949 — DOW-UAP-D273, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014](https://pursueindex.com/card/8771b0cad094e949): Department of War (3/26/2014).
+- [25edd8c1a04e5089 — DOW-UAP-D274, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2019](https://pursueindex.com/card/25edd8c1a04e5089): Department of War (2/13/2019).
+- [433ebf23b076025b — DOW-UAP-D275, U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014](https://pursueindex.com/card/433ebf23b076025b): Department of War (4/27/2014).
+- [0a239f61280c04b7 — DOW-UAP-D277- Flying_Saucers_March_1948_to_July_1952](https://pursueindex.com/card/0a239f61280c04b7): Department of War (7/1/1952).
 - [c1c59236394f7b14 — DOW-UAP-PR019, Unresolved UAP Report, Middle East, May 2022](https://pursueindex.com/card/c1c59236394f7b14): Department of War (5/8/2026).
 - [1b522e779e72877c — DOW-UAP-PR020, Unresolved UAP Report, Kuwait, May 2022](https://pursueindex.com/card/1b522e779e72877c): Department of War (5/8/2026).
 - [43db2719407a7897 — DOW-UAP-PR021, Unresolved UAP Report, Iraq, May 2022](https://pursueindex.com/card/43db2719407a7897): Department of War (5/8/2026).
@@ -397,6 +464,18 @@
 - [c178dd1cd7415f1c — DOW-UAP-PR169, Unresolved UAP Report, Middle East, 2023](https://pursueindex.com/card/c178dd1cd7415f1c): Department of War (11/20/2026).
 - [ea1e7c4a981bdd8b — EOP-UAP-D001, NASC Inquiry into Bahia, Brazil Incident, November 13, 1963](https://pursueindex.com/card/ea1e7c4a981bdd8b): Executive Office of the President (11/13/1963).
 - [38e700c6f51082f0 — EOP-UAP-D002, Memorandum on Interagency Coordination for the Recovery of Foreign Materiel, May 1963](https://pursueindex.com/card/38e700c6f51082f0): Executive Office of the President (5/29/1963).
+- [70c54568cad01ff1 — FAA-UAP-D001, SkyWatch Incident Report, Atlantic Ocean, 2015](https://pursueindex.com/card/70c54568cad01ff1): Federal Aviation Administration (11/23/2015).
+- [eb1994590aeb9b89 — FAA-UAP-D002, SkyWatch Incident Report, Atlantic Ocean, 2016](https://pursueindex.com/card/eb1994590aeb9b89): Federal Aviation Administration (1/12/2016).
+- [1ab1fbad13704efe — FAA-UAP-D003, SkyWatch Incident Report, Atlantic Ocean, 2016](https://pursueindex.com/card/1ab1fbad13704efe): Federal Aviation Administration (1/21/2016).
+- [800aa1cdec1b6baf — FAA-UAP-D004, SkyWatch Incident Report, Atlantic Ocean, 2016](https://pursueindex.com/card/800aa1cdec1b6baf): Federal Aviation Administration (2/3/2016).
+- [c74e8c14ce4b579a — FAA-UAP-D005, SkyWatch Incident Report, Atlantic Ocean, 2020](https://pursueindex.com/card/c74e8c14ce4b579a): Federal Aviation Administration (6/19/2020).
+- [5fbd5b0ec3a9e370 — FAA-UAP-D006, SkyWatch Incident Report, Washington, 2022](https://pursueindex.com/card/5fbd5b0ec3a9e370): Federal Aviation Administration (3/9/2022).
+- [e4f74ac3578601e5 — FAA-UAP-D007, SkyWatch Incident Report, Virginia, 2023](https://pursueindex.com/card/e4f74ac3578601e5): Federal Aviation Administration (2/2/2023).
+- [ea111919dd4d5158 — FAA-UAP-D008, SkyWatch Incident Report, Vermont, 2023](https://pursueindex.com/card/ea111919dd4d5158): Federal Aviation Administration (2/16/2023).
+- [efe4ded91d76c0a4 — FAA-UAP-D009, SkyWatch Incident Report, Arizona, 2023](https://pursueindex.com/card/efe4ded91d76c0a4): Federal Aviation Administration (3/8/2023).
+- [22e637784f0c387b — FAA-UAP-D010, SkyWatch Incident Report, California, 2023](https://pursueindex.com/card/22e637784f0c387b): Federal Aviation Administration (3/20/2023).
+- [dc6bd4b397d980c6 — FAA-UAP-D011, SkyWatch Incident Report, Florida, 2024](https://pursueindex.com/card/dc6bd4b397d980c6): Federal Aviation Administration (1/29/2024).
+- [87f431e0523c87cc — FAA-UAP-D012, SkyWatch Incident Report, California, 2024](https://pursueindex.com/card/87f431e0523c87cc): Federal Aviation Administration (9/17/2024).
 - [3893e5d0279db3b1 — FBI Photo A001](https://pursueindex.com/card/3893e5d0279db3b1): FBI (Late 2025).
 - [ba30b5fdb4f6d153 — FBI Photo A002](https://pursueindex.com/card/ba30b5fdb4f6d153): FBI (Late 2025).
 - [93cbdaad1d4ac853 — FBI Photo A003](https://pursueindex.com/card/93cbdaad1d4ac853): FBI (Late 2025).
@@ -490,6 +569,8 @@
 - [78236aa834b34246 — LLE-UAP-PR002, Unresolved UAP Report, Colorado, October 2023](https://pursueindex.com/card/78236aa834b34246): Local Law Enforcement (October, 2023).
 - [f55d5c010b11b301 — LLE-UAP-PR003, Unresolved UAP Report, Colorado, October 2023](https://pursueindex.com/card/f55d5c010b11b301): Local Law Enforcement (October, 2023).
 - [cb8be77a22e07f9b — LLE-UAP-PR004, Unresolved UAP Report, Colorado, January 2024](https://pursueindex.com/card/cb8be77a22e07f9b): Local Law Enforcement (October, 2023).
+- [055ff525cef32663 — NARA-UAP-D001, Informal Correspondence Concerning UFO Recovery, George W. Bush Presidential Library, 2006](https://pursueindex.com/card/055ff525cef32663): National Archives and Records Administration (3/28/2006).
+- [4b96a47c24018e42 — NARA-UAP-D002, George W. Bush Presidential Library, Informal Correspondence Concerning a Flying Disk Observation, 2004](https://pursueindex.com/card/4b96a47c24018e42): National Archives and Records Administration (3/12/2004).
 - [5d9d3147f0b62d0c — NASA-UAP-D001, Apollo 12 Transcript, 1969](https://pursueindex.com/card/5d9d3147f0b62d0c): NASA (1969).
 - [78dc972c0c143d1e — NASA-UAP-D002, Apollo 17 Transcript, 1972](https://pursueindex.com/card/78dc972c0c143d1e): NASA (1972).
 - [48e4bc1bdb5a66e8 — NASA-UAP-D003, Gemini 7 Transcript, 1965](https://pursueindex.com/card/48e4bc1bdb5a66e8): NASA (12/5/1965).

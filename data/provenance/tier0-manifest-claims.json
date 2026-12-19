@@ -2,8 +2,8 @@
   "schema": "tier0-manifest-provenance/v2",
   "tier": "tier-0",
   "corpus_manifest_url": "https://www.war.gov/Portals/1/Interactive/2026/UFO/uap-data.csv",
-  "csv_sha256": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
-  "card_row_count": 521,
+  "csv_sha256": "d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52",
+  "card_row_count": 602,
   "claim_count": 22,
   "uncitable_prior_source_skipped": {
     "count": 0,

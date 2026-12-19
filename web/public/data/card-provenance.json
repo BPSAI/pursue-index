@@ -1,27 +1,27 @@
 {
   "schema": "card-provenance/v1",
   "generated_from": {
-    "manifest_csv_sha256": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+    "manifest_csv_sha256": "d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52",
     "claim_artifacts": {
       "tier0": {
-        "manifest_csv_sha256": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+        "manifest_csv_sha256": "d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52",
         "applied": true
       },
       "identifier": {
-        "manifest_csv_sha256": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+        "manifest_csv_sha256": "d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52",
         "applied": true
       },
       "ntrs": {
-        "manifest_csv_sha256": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+        "manifest_csv_sha256": "d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52",
         "applied": true
       },
       "era": {
-        "manifest_csv_sha256": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
+        "manifest_csv_sha256": "d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52",
         "applied": true
       }
     }
   },
-  "total_cards": 509,
+  "total_cards": 590,
   "cards": {
     "002eaa383e76a277": {
       "claim_status": "no_claim",
@@ -47,6 +47,38 @@
         }
       ],
       "cleaned_text": [],
+      "altered": false
+    },
+    "01462c0ae7ae11fa": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D231-Flying_Object_Report_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": false
     },
     "01765a63bbd3f02f": {
@@ -404,6 +436,38 @@
       ],
       "altered": false
     },
+    "055ff525cef32663": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/NARA-UAP-D001-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_UFO_Recovery_2006.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
     "0699b4948ba6fb90": {
       "claim_status": "no_claim",
       "claim": null,
@@ -638,6 +702,38 @@
       ],
       "altered": false
     },
+    "09794af6a3bc6a5e": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D260-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 6
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 6
+        }
+      ],
+      "altered": false
+    },
     "09ab9032c16fbaa2": {
       "claim_status": "no_claim",
       "claim": null,
@@ -722,6 +818,38 @@
       ],
       "text_sources": [],
       "cleaned_text": [],
+      "altered": false
+    },
+    "0a239f61280c04b7": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D277-Flying_Sacuers_March_1948_to_July_1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 407
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 406
+        }
+      ],
       "altered": false
     },
     "0aa52db3ec97c002": {
@@ -1161,6 +1289,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 6
+        }
+      ],
+      "altered": false
+    },
+    "118cdf31795e8688": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D227-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 19
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 19
         }
       ],
       "altered": false
@@ -1626,6 +1786,70 @@
       ],
       "altered": true
     },
+    "19f8d58d2610e47d": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D236-Flying_Object_Report_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
+      "altered": false
+    },
+    "1ab1fbad13704efe": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D003-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
     "1af7a333fa99bdd9": {
       "claim_status": "no_claim",
       "claim": null,
@@ -1654,6 +1878,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 2
+        }
+      ],
+      "altered": false
+    },
+    "1b12388706b102b2": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D225-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 11
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 11
         }
       ],
       "altered": false
@@ -1826,6 +2082,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 17
+        }
+      ],
+      "altered": false
+    },
+    "1cbb3faf45fde18c": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D251-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 9
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 9
         }
       ],
       "altered": false
@@ -2059,6 +2347,38 @@
       "cleaned_text": [],
       "altered": false
     },
+    "218d3c1b9029790f": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D217-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
+      "altered": false
+    },
     "218e167fbd265d91": {
       "claim_status": "no_claim",
       "claim": null,
@@ -2151,6 +2471,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 7
+        }
+      ],
+      "altered": false
+    },
+    "22e637784f0c387b": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D010-SkyWatch_Incident_Report_California-2023.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
         }
       ],
       "altered": false
@@ -2358,6 +2710,38 @@
       ],
       "altered": false
     },
+    "25edd8c1a04e5089": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D274-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2019.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
+      "altered": false
+    },
     "260eb5f4eba61b65": {
       "claim_status": "no_claim",
       "claim": null,
@@ -2382,6 +2766,38 @@
         }
       ],
       "cleaned_text": [],
+      "altered": false
+    },
+    "261728141373c200": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D263-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "2681dbf5da52e042": {
@@ -2942,6 +3358,38 @@
       ],
       "altered": false
     },
+    "32d89510251cd07b": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D270-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
+      "altered": false
+    },
     "338995394c698b33": {
       "claim_status": "no_claim",
       "claim": null,
@@ -3096,6 +3544,38 @@
       "cleaned_text": [],
       "altered": false
     },
+    "35dd9f7cf7d7cb3f": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D262-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
+      "altered": false
+    },
     "35e0a7cff95a3e93": {
       "claim_status": "no_claim",
       "claim": null,
@@ -3182,6 +3662,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 6
+        }
+      ],
+      "altered": false
+    },
+    "3744fffef738d748": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D221-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 7
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 7
         }
       ],
       "altered": false
@@ -3548,6 +4060,102 @@
       ],
       "altered": false
     },
+    "3beb47c1e8fe2766": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D218-Air_Intelligence_Information_Report_Maryland-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
+    "3c1bea102bcf6d3d": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D230-Flying_Object_Report_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
+      "altered": false
+    },
+    "3ce8be2bc5df32c5": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D239-Flying_Object_Report_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
+      "altered": false
+    },
     "3d74932e77e7868e": {
       "claim_status": "no_claim",
       "claim": null,
@@ -3820,6 +4428,38 @@
       ],
       "text_sources": [],
       "cleaned_text": [],
+      "altered": false
+    },
+    "433ebf23b076025b": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D275-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": false
     },
     "4382ccbf2a39513d": {
@@ -4102,6 +4742,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 56
+        }
+      ],
+      "altered": false
+    },
+    "46980e5cb2dd5ca8": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D228-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 6
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 6
         }
       ],
       "altered": false
@@ -4491,6 +5163,38 @@
       ],
       "altered": true
     },
+    "4b96a47c24018e42": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/NARA-UAP-D002-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_a_Flying_Disk_Observation_2004.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
     "4cf7750d0dd1edd3": {
       "claim_status": "no_claim",
       "claim": null,
@@ -4517,6 +5221,38 @@
       "cleaned_text": [],
       "altered": false
     },
+    "4d1e6bb9817933e2": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D256-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
     "4ea340f612c3f8c2": {
       "claim_status": "no_claim",
       "claim": null,
@@ -4529,6 +5265,38 @@
           "byte_size": 522591,
           "first_fetched_at": "2026-08-09T06:26:24.398657+00:00",
           "latest_fetched_at": "2026-08-09T06:26:24.398657+00:00"
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
+      "altered": false
+    },
+    "4fad3f3e2c1c02b1": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D259-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
         }
       ],
       "text_sources": [
@@ -5120,6 +5888,70 @@
       "cleaned_text": [],
       "altered": false
     },
+    "5fbd5b0ec3a9e370": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D006-SkyWatch_Incident_Report_Pacific_Ocean-2022.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
+    "5fd95e8be1a4dc9e": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D238-%20Flying_Object_Report_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
+      "altered": false
+    },
     "5ffbe11403179567": {
       "claim_status": "no_claim",
       "claim": null,
@@ -5457,6 +6289,38 @@
       ],
       "altered": false
     },
+    "663b1884e0978845": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D215-Air_Intelligence_Information_Report_Washington_D.C-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 11
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 11
+        }
+      ],
+      "altered": false
+    },
     "669dd29723dd423f": {
       "claim_status": "no_claim",
       "claim": null,
@@ -5505,6 +6369,38 @@
       ],
       "text_sources": [],
       "cleaned_text": [],
+      "altered": false
+    },
+    "6725cb67436e0bcc": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D223-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "672ae7eab15481ff": {
@@ -5619,6 +6515,70 @@
       ],
       "altered": true
     },
+    "67f4064924d9b2ea": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D261-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 17
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 17
+        }
+      ],
+      "altered": false
+    },
+    "6801203404932d10": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D241-Flying_Object_Report_Maryland-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
+      "altered": false
+    },
     "69f1874d972fb44c": {
       "claim_status": "no_claim",
       "claim": null,
@@ -5643,6 +6603,38 @@
         }
       ],
       "cleaned_text": [],
+      "altered": false
+    },
+    "6a56d9ca33e0d86e": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D250-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 19
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 19
+        }
+      ],
       "altered": false
     },
     "6a7a525ada83a4d6": {
@@ -5701,6 +6693,38 @@
         }
       ],
       "cleaned_text": [],
+      "altered": false
+    },
+    "6b849de67514db5c": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D235-Flying_Object_Report_Virginia_and_West_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": false
     },
     "6bda02c546051f43": {
@@ -5783,6 +6807,38 @@
       ],
       "text_sources": [],
       "cleaned_text": [],
+      "altered": false
+    },
+    "6cc5027c781c0bd3": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D249-Project_Blue_Book_Case_File_Maryland-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 8
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 8
+        }
+      ],
       "altered": false
     },
     "6d7faf71150107e9": {
@@ -5931,6 +6987,70 @@
       ],
       "altered": false
     },
+    "709cb75831b06b8d": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D234-Flying_Object_Report_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
+      "altered": false
+    },
+    "70c54568cad01ff1": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D001-SkyWatch_Incident_Report_Atlantic_Ocean-2015.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
     "71634d539b50cb08": {
       "claim_status": "no_claim",
       "claim": null,
@@ -5991,6 +7111,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 6
+        }
+      ],
+      "altered": false
+    },
+    "7346d5c7d994da94": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D253-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
         }
       ],
       "altered": false
@@ -6105,6 +7257,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 113
+        }
+      ],
+      "altered": false
+    },
+    "77b85bb717991d6c": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D264-Project_Blue_Book_Case_File_Washington_%20DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 10
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 10
         }
       ],
       "altered": false
@@ -6369,6 +7553,32 @@
           "pages": 57
         }
       ],
+      "altered": false
+    },
+    "7a3e7b2ddf6ec315": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "AUD",
+          "source_url": "https://www.dvidshub.net/video/1032660",
+          "source_url_basis": "dvids_video_id",
+          "byte_sha256": "118eb191c468772782c8927ff7ba755e598e441e277d699180fa7750012127a8",
+          "byte_size": 280709827,
+          "first_fetched_at": "2026-12-17T14:42:29.891209+00:00",
+          "latest_fetched_at": "2026-12-17T14:42:29.891209+00:00"
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "transcript",
+          "engine": "assemblyai",
+          "model": null,
+          "model_basis": "service_default",
+          "pages": 15
+        }
+      ],
+      "cleaned_text": [],
       "altered": false
     },
     "7a47542be1be6d1f": {
@@ -6864,6 +8074,38 @@
       ],
       "altered": true
     },
+    "800aa1cdec1b6baf": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D004-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
     "804d5367a7e29ee0": {
       "claim_status": "no_claim",
       "claim": null,
@@ -6880,6 +8122,38 @@
       ],
       "text_sources": [],
       "cleaned_text": [],
+      "altered": false
+    },
+    "80a9cebcdb90ed02": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D248-Project_Blue_Book_Case_File_Maryland-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": false
     },
     "811e54fbf8cff4cc": {
@@ -7086,6 +8360,38 @@
       ],
       "altered": false
     },
+    "8292e7eef49ec47c": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D219-%20Air_Intelligence_Information_Report_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
+      "altered": false
+    },
     "82f2e60220d94740": {
       "claim_status": "no_claim",
       "claim": null,
@@ -7164,6 +8470,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 2
+        }
+      ],
+      "altered": false
+    },
+    "83c3cc1c467859ce": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D265-Project_Blue_Book_July_1952_File_Folder_1_%20Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 228
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 228
         }
       ],
       "altered": false
@@ -7364,6 +8702,38 @@
       "cleaned_text": [],
       "altered": false
     },
+    "8771b0cad094e949": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D273-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
+      "altered": false
+    },
     "878ff82834953ea7": {
       "claim_status": "no_claim",
       "claim": null,
@@ -7456,6 +8826,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 7
+        }
+      ],
+      "altered": false
+    },
+    "87f431e0523c87cc": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D012-SkyWatch_Incident_Report_California-2024.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
         }
       ],
       "altered": false
@@ -7561,6 +8963,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 1
+        }
+      ],
+      "altered": false
+    },
+    "89e06625882a2038": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D272-%20US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
         }
       ],
       "altered": false
@@ -7809,6 +9243,38 @@
       "cleaned_text": [],
       "altered": false
     },
+    "8dea6e96b1264f65": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D216-%20Air_Intelligence_Information_Report_Washington_%20DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 7
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 7
+        }
+      ],
+      "altered": false
+    },
     "8dfcf1050947c6d3": {
       "claim_status": "no_claim",
       "claim": null,
@@ -7953,6 +9419,38 @@
       ],
       "text_sources": [],
       "cleaned_text": [],
+      "altered": false
+    },
+    "9058a0beb511042d": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D247-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
       "altered": false
     },
     "907982561e907539": {
@@ -8353,6 +9851,38 @@
         }
       ],
       "altered": true
+    },
+    "956c075b40eba1d2": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D252-Project_Blue_Book_Case_File_Washington_%20DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 2
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 2
+        }
+      ],
+      "altered": false
     },
     "96f4d5e8c8f90ee5": {
       "claim_status": "no_claim",
@@ -8823,6 +10353,32 @@
       ],
       "altered": false
     },
+    "9c4d434f127e470b": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "AUD",
+          "source_url": "https://www.dvidshub.net/video/1032655",
+          "source_url_basis": "dvids_video_id",
+          "byte_sha256": "37ac6f1f5ed56099ed774a6caa394c97e63031a5eb8c2a975ba6e54e820fd31d",
+          "byte_size": 214424391,
+          "first_fetched_at": "2026-12-17T14:42:36.756536+00:00",
+          "latest_fetched_at": "2026-12-17T14:42:36.756536+00:00"
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "transcript",
+          "engine": "assemblyai",
+          "model": null,
+          "model_basis": "service_default",
+          "pages": 8
+        }
+      ],
+      "cleaned_text": [],
+      "altered": false
+    },
     "9c56a31448466b18": {
       "claim_status": "no_claim",
       "claim": null,
@@ -9015,6 +10571,38 @@
       ],
       "text_sources": [],
       "cleaned_text": [],
+      "altered": false
+    },
+    "a08f8ff7dabf1c94": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D243-Flying_Object_Report_Maryland-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
       "altered": false
     },
     "a0af4c515f2652c5": {
@@ -9349,6 +10937,38 @@
       ],
       "altered": false
     },
+    "a63d1432f3acfa26": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D232-Flying_Object_Report_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 9
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 9
+        }
+      ],
+      "altered": false
+    },
     "a7455a1d0c406174": {
       "claim_status": "no_claim",
       "claim": null,
@@ -9551,6 +11171,70 @@
       ],
       "altered": false
     },
+    "a9c334944a446503": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D258-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
+      "altered": false
+    },
+    "aa13bb669fd4f409": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D269-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
+      "altered": false
+    },
     "aa2e4d84861d5006": {
       "claim_status": "no_claim",
       "claim": null,
@@ -9726,6 +11410,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 55
+        }
+      ],
+      "altered": false
+    },
+    "ab63d4985044151b": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D257-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 8
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 8
         }
       ],
       "altered": false
@@ -10720,6 +12436,70 @@
       ],
       "altered": false
     },
+    "b8349ba44ef30aff": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D240-Flying_Object_Report_Maryland-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
+      "altered": false
+    },
+    "b8368ff5e55cdaf0": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D226-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
+      "altered": false
+    },
     "b869fd5353d5c853": {
       "claim_status": "no_claim",
       "claim": null,
@@ -10890,6 +12670,38 @@
       ],
       "text_sources": [],
       "cleaned_text": [],
+      "altered": false
+    },
+    "bb81ab5c42366f38": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D242-Flying_Object_Report_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": false
     },
     "bbc494426d526bdc": {
@@ -11082,6 +12894,38 @@
         }
       ],
       "cleaned_text": [],
+      "altered": false
+    },
+    "bd97e5a0db2a2060": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D267-General_Samford_Press_Conference_Transcript_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 29
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 29
+        }
+      ],
       "altered": false
     },
     "bdf033d4a47eaad3": {
@@ -11707,6 +13551,38 @@
       "cleaned_text": [],
       "altered": false
     },
+    "c74e8c14ce4b579a": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D005-SkyWatch_Incident_Report_Atlantic_Ocean-2020.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
     "c788c17e8cc32230": {
       "claim_status": "no_claim",
       "claim": null,
@@ -11912,6 +13788,38 @@
       ],
       "altered": false
     },
+    "ca4f8944ee3d4d22": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D214-US_Air_Force_Flying_Discs_File-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 325
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 324
+        }
+      ],
+      "altered": false
+    },
     "ca537f49a429b502": {
       "claim_status": "no_claim",
       "claim": null,
@@ -12062,6 +13970,38 @@
       "cleaned_text": [],
       "altered": false
     },
+    "ccaf880f1cf8f2ac": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D268-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
+      "altered": false
+    },
     "ccb9a10f4d8b2c3d": {
       "claim_status": "no_claim",
       "claim": null,
@@ -12126,6 +14066,32 @@
       ],
       "altered": true
     },
+    "ccf0dc3288839eed": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "AUD",
+          "source_url": "https://www.dvidshub.net/video/1032662",
+          "source_url_basis": "dvids_video_id",
+          "byte_sha256": "9a5d9c61e45afdf83448da16add4de2be2eb7febd989fba023acecab333379a8",
+          "byte_size": 149824365,
+          "first_fetched_at": "2026-12-17T14:42:43.410186+00:00",
+          "latest_fetched_at": "2026-12-17T14:42:43.410186+00:00"
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "transcript",
+          "engine": "assemblyai",
+          "model": null,
+          "model_basis": "service_default",
+          "pages": 8
+        }
+      ],
+      "cleaned_text": [],
+      "altered": false
+    },
     "cd8858cf829e6ef7": {
       "claim_status": "no_claim",
       "claim": null,
@@ -12142,6 +14108,38 @@
       ],
       "text_sources": [],
       "cleaned_text": [],
+      "altered": false
+    },
+    "cdf2768e98015cd8": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D266-%20Project_Blue_Book_July_1952_File_Folder_2_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 182
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 182
+        }
+      ],
       "altered": false
     },
     "ce9a5971eec321e8": {
@@ -12288,6 +14286,38 @@
       ],
       "altered": false
     },
+    "d1bb6ae2504a2106": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D244-Flying_Object_Report_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
+      "altered": false
+    },
     "d1f561b646aaed40": {
       "claim_status": "no_claim",
       "claim": null,
@@ -12364,6 +14394,38 @@
       "cleaned_text": [],
       "altered": false
     },
+    "d475abc8d21599f4": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D222-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
+      "altered": false
+    },
     "d6016299267e9604": {
       "claim_status": "no_claim",
       "claim": null,
@@ -12424,6 +14486,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 32
+        }
+      ],
+      "altered": false
+    },
+    "d673fa444f67c79f": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D254-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
         }
       ],
       "altered": false
@@ -12756,6 +14850,38 @@
       ],
       "altered": false
     },
+    "da64aec515cd1af5": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D245-Flying_Object_Report_Maryland-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
+      "altered": false
+    },
     "da746aeac188479d": {
       "claim_status": "no_claim",
       "claim": null,
@@ -12800,6 +14926,70 @@
       "cleaned_text": [],
       "altered": false
     },
+    "dbe93a98aef60683": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D255-Project_Blue_Book_Case_File_Washington_%20DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
+    "dc6bd4b397d980c6": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D011-SkyWatch_Incident_Report_Florida-2024.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
     "dc9f45a9ec6feb00": {
       "claim_status": "no_claim",
       "claim": null,
@@ -12831,6 +15021,70 @@
         }
       ],
       "altered": true
+    },
+    "dd23eb9e136ea38a": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D229-Flying_Object_Report_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
+      "altered": false
+    },
+    "ddbbdc2e3f5a747b": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D233-Excerpt_from_USAF_UFO_Report_Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
+      "altered": false
     },
     "df252334c73a9019": {
       "claim_status": "no_claim",
@@ -13158,6 +15412,38 @@
       ],
       "altered": false
     },
+    "e36a626cd85aa959": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D246-Flying_Object_Report_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
+        }
+      ],
+      "altered": false
+    },
     "e418f6fe8d2a4595": {
       "claim_status": "no_claim",
       "claim": null,
@@ -13182,6 +15468,70 @@
         }
       ],
       "cleaned_text": [],
+      "altered": false
+    },
+    "e4f74ac3578601e5": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D007-SkyWatch_Incident_Report_Virginia-2023.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
+    "e556be5d75f48750": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D237-Flying_Object_Report_Washington_DC-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
+        }
+      ],
       "altered": false
     },
     "e5c4575f838f0175": {
@@ -13469,6 +15819,38 @@
       ],
       "altered": false
     },
+    "ea111919dd4d5158": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D008-SkyWatch_Incident_Report_Vermont-2023.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
     "ea18e274b06b352e": {
       "claim_status": "no_claim",
       "claim": null,
@@ -13549,6 +15931,38 @@
       ],
       "text_sources": [],
       "cleaned_text": [],
+      "altered": false
+    },
+    "eb1994590aeb9b89": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D002-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "altered": false
     },
     "eb84be089be1d2ad": {
@@ -13738,6 +16152,38 @@
       "cleaned_text": [],
       "altered": false
     },
+    "efe4ded91d76c0a4": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D009-SkyWatch_Incident_Report_Arizona-2023.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 1
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
+      "altered": false
+    },
     "f101096677191bf4": {
       "claim_status": "no_claim",
       "claim": null,
@@ -13754,6 +16200,70 @@
       ],
       "text_sources": [],
       "cleaned_text": [],
+      "altered": false
+    },
+    "f10bcb3062d81418": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D220-Air_Intelligence_Information_Report_Maryland-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
+      "altered": false
+    },
+    "f1dbd4b57a662790": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D276-MFR_Reviewed_UAP_Smoke.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 5
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 5
+        }
+      ],
       "altered": false
     },
     "f2a08ed7a261c1a2": {
@@ -13893,6 +16403,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 7
+        }
+      ],
+      "altered": false
+    },
+    "f4ad2f4ce18e781e": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D224-Air_Intelligence_Information_Report_%20Virginia-1952.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 3
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 3
         }
       ],
       "altered": false
@@ -14564,6 +17106,38 @@
           "model": "claude-haiku-4-5-20251001",
           "model_basis": "recorded",
           "pages": 253
+        }
+      ],
+      "altered": false
+    },
+    "ff27abe1f6b61ccd": {
+      "claim_status": "no_claim",
+      "claim": null,
+      "files": [
+        {
+          "asset_type": "PDF",
+          "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D271-US-Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
+          "source_url_basis": "asset_url",
+          "byte_sha256": null,
+          "byte_size": null,
+          "first_fetched_at": null,
+          "latest_fetched_at": null
+        }
+      ],
+      "text_sources": [
+        {
+          "method": "ocr",
+          "engine": "llm",
+          "model": "claude-sonnet-4-6",
+          "model_basis": "pipeline_setting",
+          "pages": 4
+        }
+      ],
+      "cleaned_text": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "model_basis": "recorded",
+          "pages": 4
         }
       ],
       "altered": false
