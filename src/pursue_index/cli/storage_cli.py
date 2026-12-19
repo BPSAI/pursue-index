@@ -1,8 +1,9 @@
 """`pursue storage verify` — preflight the 3-tier storage-durability contract.
 
 Thin glue over ``pursue_index.storage.contract`` (all logic + the same-account
-finding live there). Exits non-zero if any tier (NAS / main R2 / backup R2) is
-not configured, so the operator's ship path can gate on it before a release.
+finding live there). Exits non-zero if a ship-blocking tier (NAS / main R2) is
+not configured, so the operator's ship path can gate on it before a release; a
+missing backup R2 tier is reported as a warning and does not change the exit.
 Credential-free: checks env-key presence only, never reads secret values.
 """
 
