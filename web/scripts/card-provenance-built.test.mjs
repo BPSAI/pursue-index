@@ -24,6 +24,12 @@ describe("built card pages", { skip: !built && "dist/ not built" }, () => {
     for (const [id, entry] of Object.entries(cards)) {
       const html = panel(id);
       for (const f of entry.files) {
+        // A file with no asset-bytes registry row yet (the backup archive has not
+        // reached it) has no sha or fetch dates: the panel says so instead.
+        if (f.byte_sha256 === null) {
+          assert.ok(html.includes("No fetch recorded"), `${id}: no fetch recorded`);
+          continue;
+        }
         assert.ok(html.includes(f.byte_sha256), `${id}: ${f.byte_sha256}`);
         assert.ok(html.includes(f.first_fetched_at.slice(0, 10)), `${id}: first fetch`);
         assert.ok(html.includes(f.latest_fetched_at.slice(0, 10)), `${id}: latest fetch`);
