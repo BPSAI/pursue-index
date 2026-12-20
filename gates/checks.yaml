@@ -135,7 +135,7 @@ checks:
     class: block
     harm: broken
     reason: the site does not build, or a verdict-bundle assertion fails on import
-    reads: [web sources, published payloads]
+    reads: [web sources, published payloads, asset-bytes-registry.jsonl]
     decision: D-100-E7 row 15 (the build every page-coverage check reads; not itself a classification row)
     surfaces:
       ship-ready: astro-build
@@ -493,4 +493,5 @@ unruled:
   - {row: release-completeness, breaks: a missing or malformed asset-bytes-registry.jsonl fails the target}
   - {row: rebuild-derivatives, breaks: the byte-history and card-provenance builders read asset-bytes-registry.jsonl and fail without it}
   - {row: byte-history-registry-file, breaks: a missing (strict) or malformed asset-bytes-registry.jsonl throws in the byte-history registry tests and fails the run}
+  - {row: astro-build, breaks: "npm run build runs prebuild, whose byte-history and card-provenance builders read asset-bytes-registry.jsonl and fail when it is missing or malformed"}
   - {row: registry-root, breaks: the registry root is computed from asset-bytes-registry.jsonl and fails on a missing or empty registry}
