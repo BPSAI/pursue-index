@@ -16,7 +16,7 @@
 #   that turns a missing registry into a failure.
 #
 # Each row is classed as the check behaves on main today. This file declares;
-# it changes no check. "D-100-E7 row N" cites the row of the operator-reviewed
+# it changes no check. "D-100-E7 row N" cites that row of the ruled
 # ship-path classification; where a check is not in that table the decision
 # says so.
 #
