@@ -375,6 +375,15 @@ checks:
     reads: [asset-bytes-registry.jsonl, byte-history exclusions]
     surfaces: {release-gate: "5c", autopilot: web-tests}
 
+  - id: byte-history-registry-file
+    cmd: cd web && PURSUE_STRICT_INVARIANTS=1 npm run test:byte-history
+    class: block
+    harm: broken
+    reason: the registry tests in the same run throw when asset-bytes-registry.jsonl is missing (under PURSUE_STRICT_INVARIANTS=1) or has a malformed line (always), so the run fails
+    reads: [asset-bytes-registry.jsonl]
+    decision: D-100-E7 row 22
+    surfaces: {release-gate: "5c", autopilot: web-tests}
+
   - id: web-test-card-provenance
     cmd: cd web && npm run test:card-provenance
     class: block
@@ -483,4 +492,5 @@ setup:
 unruled:
   - {row: release-completeness, breaks: a missing or malformed asset-bytes-registry.jsonl fails the target}
   - {row: rebuild-derivatives, breaks: the byte-history and card-provenance builders read asset-bytes-registry.jsonl and fail without it}
+  - {row: byte-history-registry-file, breaks: a missing (strict) or malformed asset-bytes-registry.jsonl throws in the byte-history registry tests and fails the run}
   - {row: registry-root, breaks: the registry root is computed from asset-bytes-registry.jsonl and fails on a missing or empty registry}
