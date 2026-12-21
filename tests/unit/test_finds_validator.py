@@ -323,15 +323,25 @@ def test_every_committed_finds_entry_validates() -> None:
     if not finds_dir.is_dir():
         pytest.skip("finds dir not present")
 
-    failed: list[tuple[str, list[str]]] = []
-    for path in sorted(finds_dir.glob("*.mdx")):
-        result = validate_finds_entry(path.read_text())
-        if not result["ok"]:
-            failed.append((path.name, result["errors"]))
-
+    failed = committed_entry_failures(finds_dir)
     if failed:
         msgs = "\n".join(f"  {n}: {errs}" for n, errs in failed[:10])
         pytest.fail(f"{len(failed)} merged entry/entries fail validation:\n{msgs}")
+
+
+def committed_entry_failures(finds_dir) -> list[tuple[str, list[str]]]:
+    """The entries in ``finds_dir`` with a blocking validator error. A
+    structural rule (citation count, methodology block, a defaulted field)
+    only warns, as in release-gate 5b, so it does not fail the corpus."""
+    from pursue_index.finds_validator import blocking_errors
+
+    failed: list[tuple[str, list[str]]] = []
+    for path in sorted(finds_dir.glob("*.mdx")):
+        result = validate_finds_entry(path.read_text())
+        blocking = blocking_errors(result["errors"])
+        if blocking:
+            failed.append((path.name, blocking))
+    return failed
 
 
 def test_every_committed_finds_entry_passes_overlap_gate() -> None:

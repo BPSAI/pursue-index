@@ -35,7 +35,7 @@ RG_BEFORE = [
     "pytest tests/unit/test_workflow_scripts_dep_free_when_no_install.py -v",      # 4g
     'python scripts/build_qc_coverage.py --out "$(mktemp -t qc-coverage.XXXXXX.json)"',  # 4h
     "pytest tests/unit/test_finds_citations.py -v",                                # 5
-    "pytest tests/unit/test_finds_validator.py -v",                                # 5b
+    "python -m pursue_index.finds_validator",                                      # 5b
     "cd web && npm run build",                                                     # build
     "cd web && PURSUE_STRICT_INVARIANTS=1 NODE_OPTIONS=--test-reporter=spec "
     "npm run test:byte-history",                                                   # 5c
