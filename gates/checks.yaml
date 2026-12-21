@@ -569,8 +569,17 @@ setup:
 # its own ruling; the meta-test fails if one stops reading backup state, so
 # this list can only shrink.
 unruled:
-  - {row: release-completeness, breaks: a missing or malformed asset-bytes-registry.jsonl fails the target}
   - {row: rebuild-derivatives, breaks: the byte-history and card-provenance builders read asset-bytes-registry.jsonl and fail without it}
   - {row: byte-history-registry-file, breaks: a missing (strict) or malformed asset-bytes-registry.jsonl throws in the byte-history registry tests and fails the run}
   - {row: astro-build, breaks: "npm run build runs prebuild, whose byte-history and card-provenance builders read asset-bytes-registry.jsonl and fail when it is missing or malformed"}
   - {row: registry-root, breaks: the registry root is computed from asset-bytes-registry.jsonl and fails on a missing or empty registry}
+
+# Block rows that read backup state and have a ruling that keeps them
+# blocking. The row keeps its declared reads, so the audit still sees them;
+# the meta-test excuses them as it excuses `unruled`, and fails if one stops
+# reading backup state.
+ruled:
+  - row: release-completeness
+    ruling: >-
+      the operator's ruling (2026-12-19): a missing or unparseable registry
+      file is a broken checkout, not backup state, and stays blocking

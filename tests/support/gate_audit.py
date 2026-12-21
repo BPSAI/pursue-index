@@ -15,8 +15,8 @@ from pursue_index.gates.registry import GateRow, Registry
 from tests.support.gate_surfaces import Step, runner_calls
 
 __all__ = ["BACKUP_TOKENS", "SUBSET_ROW", "backup_read_violations", "release_gate_problems",
-           "runs_a_check", "ship_ready_problems", "stale_bindings", "stale_scripts",
-           "stale_unruled", "undeclared_entries", "undeclared_scripts"]
+           "runs_a_check", "ship_ready_problems", "stale_bindings", "stale_ruled",
+           "stale_scripts", "stale_unruled", "undeclared_entries", "undeclared_scripts"]
 
 # Names a blocking row may not read: backup-archive state (D-100 item 12).
 BACKUP_TOKENS = ("asset-bytes-registry.jsonl", "BACKUP_R2_", "r2-mirror",
@@ -138,14 +138,18 @@ def _valid_exempt(row: GateRow) -> bool:
                 and "byte-sha comparison" in ex["read"] and "not backup state" in ex["read"])
 
 
-def _excused(row: GateRow, unruled: set[str]) -> bool:
+def _excused(row: GateRow, listed: set[str]) -> bool:
     is_subset_row = (row.id, row.reads) == SUBSET_ROW
-    return is_subset_row or _valid_exempt(row) or row.id in unruled
+    return is_subset_row or _valid_exempt(row) or row.id in listed
 
 
 def backup_read_violations(registry: Registry) -> list[str]:
-    """``block`` rows whose cmd or reads name backup state, with no excuse."""
-    unruled = {u.row for u in registry.unruled}
+    """``block`` rows whose cmd or reads name backup state, with no excuse.
+
+    A row listed in ``unruled`` (awaiting a ruling) or ``ruled`` (its ruling
+    keeps it blocking) is excused; either way it keeps its declared reads.
+    """
+    unruled = {u.row for u in registry.unruled} | {r.row for r in registry.ruled}
     out = []
     for row in registry.rows:
         names = _backup_names(row) if row.cls == "block" else []
@@ -155,8 +159,17 @@ def backup_read_violations(registry: Registry) -> list[str]:
     return out
 
 
+def _stale(registry: Registry, kind: str, rows: Iterable[str]) -> list[str]:
+    return [f"{kind} row {rid!r} no longer reads backup state as a block row; remove it"
+            for rid in rows
+            if (row := registry.row(rid)).cls != "block" or not _backup_names(row)]
+
+
 def stale_unruled(registry: Registry) -> list[str]:
     """``unruled`` entries whose row no longer breaks the rule: remove them."""
-    return [f"unruled row {u.row!r} no longer reads backup state as a block row; remove it"
-            for u in registry.unruled
-            if (row := registry.row(u.row)).cls != "block" or not _backup_names(row)]
+    return _stale(registry, "unruled", (u.row for u in registry.unruled))
+
+
+def stale_ruled(registry: Registry) -> list[str]:
+    """``ruled`` entries whose row no longer reads backup state: remove them."""
+    return _stale(registry, "ruled", (r.row for r in registry.ruled))

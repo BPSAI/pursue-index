@@ -87,3 +87,34 @@ def test_a_registry_that_is_not_version_1_is_refused(tmp_path: Path, head: str) 
     path.write_text(head + "checks:\n" + _WARN_ROW.format(id="w1"), encoding="utf-8")
     with pytest.raises(RegistryError, match="version"):
         load_registry(path)
+
+
+# ---- ruled: block rows whose backup read has a ruling (GR1.4) ---------------
+
+_RULING = "the operator's ruling: a missing registry is a broken checkout"
+
+
+def test_a_ruled_entry_loads_with_its_ruling(tmp_path: Path) -> None:
+    body = _BLOCK_ROW + f"ruled:\n  - {{row: b1, ruling: \"{_RULING}\"}}\n"
+    reg = load_registry(_write(tmp_path, body))
+    assert [(r.row, r.ruling) for r in reg.ruled] == [("b1", _RULING)]
+
+
+def test_a_ruled_entry_for_an_unknown_row_is_refused(tmp_path: Path) -> None:
+    body = _BLOCK_ROW + f"ruled:\n  - {{row: nope, ruling: \"{_RULING}\"}}\n"
+    with pytest.raises(RegistryError, match=r"ruled names unknown row 'nope'"):
+        load_registry(_write(tmp_path, body))
+
+
+def test_a_row_both_ruled_and_unruled_is_refused(tmp_path: Path) -> None:
+    body = (_BLOCK_ROW + f"ruled:\n  - {{row: b1, ruling: \"{_RULING}\"}}\n"
+            "unruled:\n  - {row: b1, breaks: a missing registry fails it}\n")
+    with pytest.raises(RegistryError, match=r"'b1' is in both ruled and unruled"):
+        load_registry(_write(tmp_path, body))
+
+
+@pytest.mark.parametrize("ruling", ['""', '"   "', "null"])
+def test_a_ruled_entry_with_an_empty_ruling_is_refused(tmp_path: Path, ruling: str) -> None:
+    body = _BLOCK_ROW + f"ruled:\n  - {{row: b1, ruling: {ruling}}}\n"
+    with pytest.raises(RegistryError, match=r"ruled entry for 'b1' has an empty ruling"):
+        load_registry(_write(tmp_path, body))
