@@ -31,8 +31,8 @@ RG_BEFORE = [
     "python scripts/check_asset_budget.py web/public",                             # 4d
     "python scripts/build_stamp.py verify --root .",                               # 4d.1
     "python scripts/build_retrieve_rows.py --check",                               # 4e
-    "pytest tests/unit/test_runbook_verify_deploy_isolated_import.py -v",          # 4f
-    "pytest tests/unit/test_workflow_scripts_dep_free_when_no_install.py -v",      # 4g
+    "python scripts/workflow_tests_gate.py tests/unit/test_runbook_verify_deploy_isolated_import.py",          # 4f
+    "python scripts/workflow_tests_gate.py tests/unit/test_workflow_scripts_dep_free_when_no_install.py",      # 4g
     'python scripts/build_qc_coverage.py --out "$(mktemp -t qc-coverage.XXXXXX.json)"',  # 4h
     "pytest tests/unit/test_finds_citations.py -v",                                # 5
     "python -m pursue_index.finds_validator",                                      # 5b
@@ -113,10 +113,10 @@ def test_ship_ready_runs_the_release_gate_web_and_pytest_rows(registry) -> None:
     local = set(_cmds(registry, "ship-ready"))
     web = {c for c in RG_NOW if "npm run test:" in c}
     assert web <= local
-    pytest_rows = {c for c in RG_BEFORE if c.startswith("pytest ")}
+    pytest_rows = {c for c in RG_BEFORE if c.startswith(("pytest ", "python scripts/workflow_tests_gate.py "))}
     assert pytest_rows - local == {
-        "pytest tests/unit/test_runbook_verify_deploy_isolated_import.py -v",
-        "pytest tests/unit/test_workflow_scripts_dep_free_when_no_install.py -v"}
+        "python scripts/workflow_tests_gate.py tests/unit/test_runbook_verify_deploy_isolated_import.py",
+        "python scripts/workflow_tests_gate.py tests/unit/test_workflow_scripts_dep_free_when_no_install.py"}
 
 
 def test_runner_surfaces_hold_only_runnable_commands(registry) -> None:

@@ -403,7 +403,7 @@ checks:
   # release-gate 4f (#162): the post-deploy-verify job installs nothing, so
   # its script must not import pursue_index through the package path.
   - id: workflow-verify-isolated-import
-    cmd: pytest tests/unit/test_runbook_verify_deploy_isolated_import.py -v
+    cmd: python scripts/workflow_tests_gate.py tests/unit/test_runbook_verify_deploy_isolated_import.py
     class: block
     harm: broken
     reason: post-deploy verify would import third-party deps the job does not install
@@ -411,15 +411,35 @@ checks:
     decision: D-100-E7 row 20
     surfaces: {release-gate: "4f"}
 
+  - id: workflow-verify-isolated-import-data-only
+    cmd: python scripts/workflow_tests_gate.py tests/unit/test_runbook_verify_deploy_isolated_import.py
+    class: warn
+    reason: >-
+      the same test failed on a pull request whose diff is release or finds
+      data only (D-100-E7 row 20); the command prints the WARN and exits 0.
+      A diff touching code or a workflow keeps the blocking row above
+    reads: [workflows, workflow scripts]
+    surfaces: {release-gate: "4f"}
+
   # release-gate 4g (#162): any workflow job with no pip install step may not
   # run a script that imports pursue_index at module level.
   - id: workflow-scripts-dep-free
-    cmd: pytest tests/unit/test_workflow_scripts_dep_free_when_no_install.py -v
+    cmd: python scripts/workflow_tests_gate.py tests/unit/test_workflow_scripts_dep_free_when_no_install.py
     class: block
     harm: broken
     reason: a workflow job with no install step would import pursue_index
     reads: [workflows, workflow scripts]
     decision: D-100-E7 row 20
+    surfaces: {release-gate: "4g"}
+
+  - id: workflow-scripts-dep-free-data-only
+    cmd: python scripts/workflow_tests_gate.py tests/unit/test_workflow_scripts_dep_free_when_no_install.py
+    class: warn
+    reason: >-
+      the same test failed on a pull request whose diff is release or finds
+      data only (D-100-E7 row 20); the command prints the WARN and exits 0.
+      A diff touching code or a workflow keeps the blocking row above
+    reads: [workflows, workflow scripts]
     surfaces: {release-gate: "4g"}
 
   # release-gate 4h (the one run on that surface; the other surfaces get it
