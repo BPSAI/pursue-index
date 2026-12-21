@@ -149,12 +149,50 @@ def test_the_tracking_job_skips_with_a_warning_when_the_secret_is_absent():
     step = next(s for s in _track()["steps"] if "run" in s and "tracking_issue" in s["run"])
     assert "WEB_AUDIT_ISSUE_TOKEN" in step["env"]["GH_TOKEN"]
     assert "::warning" in step["run"] and "WEB_AUDIT_ISSUE_TOKEN" in step["run"]
+    assert r"\|" not in step["run"]
     assert "exit 0" in step["run"]
 
 
-def test_the_tracking_job_targets_the_private_repo_and_inlines_nothing():
-    text = WORKFLOW.read_text(encoding="utf-8")
-    assert "--repo BPSAI/pursue-opsec" in text
-    step = next(s for s in _track()["steps"] if "run" in s and "tracking_issue" in s["run"])
+def test_the_public_workflow_names_no_private_repo():
+    text = WORKFLOW.read_text(encoding="utf-8").lower()
+    assert "ops" + "ec" not in text  # the private repo's name stays out of the file
+
+
+def _tracking_step() -> dict:
+    return next(s for s in _track()["steps"] if "run" in s and "tracking_issue" in s["run"])
+
+
+def test_the_target_repo_comes_from_a_variable_through_env():
+    step = _tracking_step()
+    assert "vars.WEB_AUDIT_ISSUE_REPO" in step["env"]["ISSUE_REPO"]
+    assert "github.repository" in step["env"]["CURRENT_REPO"]
     assert "${{" not in step["run"]
     assert "needs.audit.outputs.advisories" in step["env"]["ADVISORIES"]
+
+
+def _run_tracking(env_extra: dict) -> subprocess.CompletedProcess:
+    run = _tracking_step()["run"].replace(
+        "python3 -I scripts/web_audit_tracking_issue.py", "echo FILED"
+    )
+    env = {"PATH": os.environ["PATH"], **env_extra}
+    return subprocess.run(["bash", "-e", "-c", run], env=env, capture_output=True, text=True)
+
+
+@pytest.mark.parametrize(
+    ("env", "named"),
+    [
+        ({"GH_TOKEN": "t"}, "WEB_AUDIT_ISSUE_REPO"),
+        ({"ISSUE_REPO": "o/n"}, "WEB_AUDIT_ISSUE_TOKEN"),
+        ({}, "WEB_AUDIT_ISSUE_REPO"),
+    ],
+)
+def test_a_missing_variable_or_secret_warns_and_exits_zero(env, named):
+    r = _run_tracking(env)
+    assert r.returncode == 0
+    assert r.stdout.count("::warning") == 1 and named in r.stdout
+    assert "FILED" not in r.stdout
+
+
+def test_both_set_runs_the_script():
+    r = _run_tracking({"GH_TOKEN": "t", "ISSUE_REPO": "o/n"})
+    assert r.returncode == 0 and "FILED" in r.stdout and "::warning" not in r.stdout

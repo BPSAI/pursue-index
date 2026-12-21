@@ -15,12 +15,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 
 TITLE = "web-audit: npm advisories reported on main"
 MAX_ADVISORY_CHARS = 20_000
+REPO_RE = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 
 
 def build_issue_body(advisories: str, run_url: str) -> str:
@@ -42,6 +44,15 @@ def plan_action(open_issues: list[dict]) -> tuple[str, int | None]:
     return ("update", min(numbers)) if numbers else ("create", None)
 
 
+def check_target(repo: str, current_repo: str) -> str | None:
+    """A reason to refuse ``repo``, or None. Never the public (current) repo."""
+    if not REPO_RE.fullmatch(repo):
+        return f"target {repo!r} is not of the form owner/name"
+    if repo.lower() == current_repo.lower():
+        return "target is this public repository; the issue must go in a private one"
+    return None
+
+
 def _gh(*args: str) -> str:
     done = subprocess.run(["gh", *args], capture_output=True, text=True, check=True)
     return done.stdout
@@ -50,7 +61,12 @@ def _gh(*args: str) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
+    ap.add_argument("--current-repo", required=True)
     args = ap.parse_args(argv)
+    problem = check_target(args.repo, args.current_repo)
+    if problem:
+        print(f"refusing to file: {problem}", file=sys.stderr)
+        return 2
     body = build_issue_body(os.environ.get("ADVISORIES", ""), os.environ["RUN_URL"])
     listing = _gh(
         "issue", "list", "--repo", args.repo, "--state", "open",

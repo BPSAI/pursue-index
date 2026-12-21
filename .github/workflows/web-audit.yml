@@ -242,10 +242,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.WEB_AUDIT_ISSUE_TOKEN }}
           ADVISORIES: ${{ needs.audit.outputs.advisories }}
+          ISSUE_REPO: ${{ vars.WEB_AUDIT_ISSUE_REPO }}
+          CURRENT_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          missing=""
+          [ -n "$ISSUE_REPO" ] || missing="the repository variable WEB_AUDIT_ISSUE_REPO"
           if [ -z "$GH_TOKEN" ]; then
-            echo "::warning title=tracking issue skipped::The repository secret WEB_AUDIT_ISSUE_TOKEN is not set, so no tracking issue was opened or updated. The advisories are in the audit job log."
+            missing="${missing:+$missing and }the repository secret WEB_AUDIT_ISSUE_TOKEN"
+          fi
+          if [ -n "$missing" ]; then
+            echo "::warning title=tracking issue skipped::$missing is not set, so no tracking issue was opened or updated. The advisories are in the audit job log."
             exit 0
           fi
-          python3 -I scripts/web_audit_tracking_issue.py --repo BPSAI/pursue-opsec
+          python3 -I scripts/web_audit_tracking_issue.py --repo "$ISSUE_REPO" --current-repo "$CURRENT_REPO"

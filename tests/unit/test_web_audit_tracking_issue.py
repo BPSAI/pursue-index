@@ -53,3 +53,27 @@ def test_several_matches_update_the_oldest():
 def test_title_match_is_exact():
     issues = [{"number": 2, "title": ti.TITLE + " (copy)"}]
     assert ti.plan_action(issues) == ("create", None)
+
+
+# --- the target repo is validated, and never the public repo -----------------
+
+
+def test_a_malformed_repo_is_refused(monkeypatch, capsys):
+    monkeypatch.setenv("RUN_URL", RUN)
+    for bad in ("", "justname", "a/b/c", "a b/c", "/c", "a/"):
+        assert ti.main(["--repo", bad, "--current-repo", "o/pub"]) != 0
+    assert "owner/name" in capsys.readouterr().err
+
+
+def test_the_public_repo_itself_is_refused(monkeypatch, capsys):
+    monkeypatch.setenv("RUN_URL", RUN)
+    assert ti.main(["--repo", "O/Pub", "--current-repo", "o/pub"]) != 0
+    assert "public" in capsys.readouterr().err
+
+
+def test_a_valid_other_repo_is_accepted(monkeypatch):
+    monkeypatch.setenv("RUN_URL", RUN)
+    calls = []
+    monkeypatch.setattr(ti, "_gh", lambda *a: calls.append(a) or "[]")
+    assert ti.main(["--repo", "o/private", "--current-repo", "o/pub"]) == 0
+    assert any(a[:2] == ("issue", "create") for a in calls)
