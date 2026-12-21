@@ -202,8 +202,8 @@ def test_test_target_uses_the_repo_interpreter() -> None:
 
 def test_the_bytes_registry_readers_left_unruled(registry: Registry) -> None:
     # GR3.11: the byte-history run, the rebuild and the site build warn on a
-    # missing or malformed bytes registry; GR3.10 settled registry-root.
-    assert [u.row for u in registry.unruled] == []
+    # missing or malformed bytes registry; only registry-root (GR3.10) waits.
+    assert [u.row for u in registry.unruled] == ["registry-root"]
     for rid in ("byte-history-registry-file", "rebuild-derivatives", "astro-build",
                 "python-suite"):
         row = registry.row(rid)
@@ -211,8 +211,7 @@ def test_the_bytes_registry_readers_left_unruled(registry: Registry) -> None:
 
 
 def test_the_registry_root_rows_after_gr3_10(registry: Registry) -> None:
-    ruled = {r.row: r.ruling for r in registry.ruled}
-    assert "broken checkout" in ruled["registry-root"]
+    assert "registry-root" not in {r.row for r in registry.ruled}
     post = registry.row("registry-root-on-promote")
     assert post.cls == "warn" and post.surfaces == {}
     assert "backup state" in post.reason and "post-merge" in post.reason

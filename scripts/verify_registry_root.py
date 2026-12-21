@@ -48,7 +48,7 @@ _SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
-from registry_root import (  # noqa: E402
+from registry_root import (
     canonicalize_row,
     compute_registry_root,
     leaf_hash,
@@ -81,7 +81,8 @@ def find_first_divergent_index(
     (the position where current ran out) — that's also "different"
     semantically.
     """
-    for i, (cur, exp) in enumerate(zip(current, expected)):
+    # strict=False: unequal lengths are expected; the length check below reports them.
+    for i, (cur, exp) in enumerate(zip(current, expected, strict=False)):
         if cur != exp:
             return i
     if len(current) != len(expected):
