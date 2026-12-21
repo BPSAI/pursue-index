@@ -307,9 +307,21 @@ checks:
   # Offline; reads only committed files.
   - id: llms-txt-fresh
     cmd: python scripts/build_llms_txt.py --check
+    class: warn
+    reason: >-
+      freshness. llms.txt describes a previous release; the command prints WARN and exits 0,
+      and make ship-ready regenerates both files (rebuild-derivatives) before the stamp
+    reads: [manifest, llms.txt]
+    surfaces: {release-gate: "4b"}
+
+  # The same command's other failure modes (an unreadable manifest, a missing
+  # llms file) exit non-zero: the checkout is broken. `--strict` restores the
+  # old exit on staleness for anyone who wants it.
+  - id: llms-txt-readable
+    cmd: python scripts/build_llms_txt.py --check
     class: block
-    harm: wrong
-    reason: llms.txt describes a previous release
+    harm: broken
+    reason: the manifest or an llms file cannot be read, so the discovery files cannot be checked
     reads: [manifest, llms.txt]
     decision: D-100-E7 row 16
     surfaces: {release-gate: "4b"}
