@@ -175,7 +175,7 @@ def load_registry(path: Path) -> Registry:
         raise RegistryError(f"{path}: expected a mapping with a `checks` list")
     if data.get("version") != 1 or isinstance(data.get("version"), bool):
         raise RegistryError(f"{path}: version must be 1, got {data.get('version')!r}")
-    rows =[_row(raw, i) for i, raw in enumerate(data["checks"])]
+    rows = [_row(raw, i) for i, raw in enumerate(data["checks"])]
     setup = [SetupEntry(**e) for e in _entries(data.get("setup"), "setup",
                                                 ("surface", "entry", "reason"))]
     unruled = [UnruledEntry(**e) for e in _entries(data.get("unruled"), "unruled",
