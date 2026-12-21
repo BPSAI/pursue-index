@@ -193,3 +193,68 @@ def test_the_classifier_audits_a_superset_of_what_the_workflow_copies():
     assert pc.is_helper("scripts/_web_audit_v2.py")
     assert pc.needs_audit("scripts/_web_audit_Upper.py")
     assert pc.needs_audit("scripts/_web_audit_x-y.py")
+
+
+# --- GR3.7: block only when a package manifest or lockfile changes --------
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "web/package.json",
+        "web/package-lock.json",
+        "worker/package.json",
+        "worker/package-lock.json",
+    ],
+)
+def test_package_manifests_and_lockfiles_block(path):
+    assert pc.classify(path) == "block"
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "web/src/data/finds/f1.json",
+        "web/src/pages/index.astro",
+        "worker/index.js",
+        "web/audit-build-only.json",
+    ],
+)
+def test_other_covered_paths_warn(path):
+    assert pc.classify(path) == "warn"
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "scripts/web_audit_gate.py",
+        "scripts/_web_audit_graph.py",
+        ".github/workflows/web-audit.yml",
+        ".node-version",
+        ".npmrc",
+        "web/.npmrc",
+        "worker/.npmrc",
+    ],
+)
+def test_changes_to_the_gate_or_its_inputs_stay_blocking(path):
+    """They change what the audit decides, so they cannot be downgraded."""
+    assert pc.classify(path) == "block"
+
+
+def test_an_unrelated_path_is_none():
+    assert pc.classify("docs/a.md") == "none"
+
+
+def test_a_quoted_path_blocks():
+    assert pc.classify('"web/caf\\303\\251.json"') == "block"
+
+
+def test_cli_data_only_diff_warns_and_lockfile_blocks():
+    assert _run(b"web/src/data/finds/f1.json\0docs/a.md\0") == "warn"
+    assert _run(b"web/src/data/finds/f1.json\0web/package-lock.json\0") == "true"
+    assert _run(b"docs/a.md\0") == "false"
+
+
+def test_cli_stays_compatible_with_the_old_boolean_contract():
+    """Old workflow + new classifier: anything audited is not "false"."""
+    assert _run(b"web/src/data/x.json\0") != "false"
