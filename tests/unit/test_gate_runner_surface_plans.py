@@ -48,6 +48,13 @@ RG_BEFORE = [
     "python scripts/check_asset_budget.py web/dist",                               # 6c
     "cd worker && npm test",                                                       # 9
 ]
+# One web test set (GR2.3): the two web scripts only the autopilot ran
+# before now run on every surface, after the build like the other 5c rows.
+RG_ADDED = [
+    "cd web && npm run test:cards-summary",                                        # 5c
+    "cd web && npm run test:deploy-stamp",                                         # 5c
+]
+RG_NOW = RG_BEFORE + RG_ADDED
 _BUILD = "cd web && npm run build"
 
 
@@ -62,7 +69,7 @@ def _cmds(registry, surface: str, cls: str = "all") -> list[str]:
 
 def test_release_gate_runs_the_commands_it_ran_before(registry) -> None:
     cmds = _cmds(registry, "release-gate")
-    assert sorted(cmds) == sorted(RG_BEFORE)
+    assert sorted(cmds) == sorted(RG_NOW)
     assert len(cmds) == len(set(cmds))  # each once
 
 
@@ -75,7 +82,7 @@ def test_release_gate_checks_committed_bytes_before_the_build(registry) -> None:
 def test_release_gate_block_and_warn_steps_split_the_commands(registry) -> None:
     block, warn = _cmds(registry, "release-gate", "block"), _cmds(registry, "release-gate", "warn")
     assert not set(block) & set(warn)
-    assert sorted(block + warn) == sorted(RG_BEFORE)
+    assert sorted(block + warn) == sorted(RG_NOW)
 
 
 def _ids(registry, surface: str) -> list[str]:
@@ -104,7 +111,7 @@ def test_ship_ready_closes_with_the_stamp_verify(registry) -> None:
 
 def test_ship_ready_runs_the_release_gate_web_and_pytest_rows(registry) -> None:
     local = set(_cmds(registry, "ship-ready"))
-    web = {c for c in RG_BEFORE if "npm run test:" in c}
+    web = {c for c in RG_NOW if "npm run test:" in c}
     assert web <= local
     pytest_rows = {c for c in RG_BEFORE if c.startswith("pytest ")}
     assert pytest_rows - local == {

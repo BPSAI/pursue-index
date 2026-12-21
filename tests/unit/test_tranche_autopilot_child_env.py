@@ -20,6 +20,7 @@ from pursue_index.tranche_autopilot.child_env import (
     storage_env,
 )
 from tests.support.autopilot_fakes import SHA, FakeRunner, make_checkout, receipt
+from tests.support.autopilot_gate_fakes import gate_entry
 
 _PARENT = {
     "PATH": "/usr/bin", "HOME": "/home/op", "SSH_AUTH_SOCK": "/tmp/agent",
@@ -58,7 +59,7 @@ def test_only_storage_verify_gets_the_storage_credentials(tmp_path: Path) -> Non
         if env is None:
             continue
         has_storage = "R2_SECRET_ACCESS_KEY" in env
-        assert has_storage == (argv[-2:] == ["storage", "verify"]), argv
+        assert has_storage == (gate_entry(argv) == "storage-verify"), argv
         assert "SSH_AUTH_SOCK" not in env, argv
         assert "ANTHROPIC_API_KEY" not in env and "GH_TOKEN" not in env
 
@@ -121,22 +122,24 @@ def _step_envs(tmp_path: Path) -> dict[str, dict[str, str]]:
     seen: dict[str, dict[str, str]] = {}
     for argv, env in zip(runner.calls, runner.envs, strict=True):
         if env is not None and argv[0] != "git":
-            seen[" ".join(argv[:3])] = dict(env)
+            entry = gate_entry(argv)
+            seen[f"gates {entry}" if entry else " ".join(argv[:3])] = dict(env)
     return seen
 
 
 def test_each_step_gets_only_the_home_and_path_it_needs(tmp_path: Path) -> None:
     seen = _step_envs(tmp_path)
 
-    # Release builds and the web tests run tools found on PATH and keep caches in HOME.
-    for name in ("make ship-ready", "npm run test"):
-        env = next(e for k, e in seen.items() if k.startswith(name))
-        assert env["PATH"] == "/usr/bin" and env["HOME"] == "/home/op", name
+    # The release build and its web tests run tools found on PATH and keep
+    # caches in HOME; they run in the ship-ready runner call.
+    env = seen["gates ship-ready"]
+    assert env["PATH"] == "/usr/bin" and env["HOME"] == "/home/op"
+    assert not any(k.startswith(("make", "npm")) for k in seen)
     # The ingest commands find git on PATH; nothing they run reads HOME.
     for name in ("pursue ingest approve", "pursue ingest run"):
         env = next(e for k, e in seen.items() if k.startswith(name))
         assert env["PATH"] == "/usr/bin" and "HOME" not in env, name
     # The storage check holds the storage credentials and needs neither.
-    env = next(e for k, e in seen.items() if k.startswith("pursue storage verify"))
+    env = seen["gates storage-verify"]
     assert "PATH" not in env and "HOME" not in env
     assert "R2_SECRET_ACCESS_KEY" in env

@@ -14,6 +14,7 @@ import pytest
 
 from pursue_index.poll_freshness import PollCheckError
 from pursue_index.tranche_autopilot import AutopilotConfig, ExitCode, run_autopilot
+from pursue_index.tranche_autopilot.gates import gate_argv
 from pursue_index.tranche_autopilot.runner import CommandResult
 from pursue_index.tranche_autopilot.steps import STEP_NAMES
 from tests.support.autopilot_fakes import (
@@ -27,6 +28,7 @@ from tests.support.autopilot_fakes import (
     write_av_worklist,
     write_pdf_worklist,
 )
+from tests.support.autopilot_gate_fakes import as_gate, gate_entry
 
 _run = run_engine
 _steps = steps_by_name
@@ -44,15 +46,15 @@ def test_happy_path_runs_every_step_in_order_and_commits(tmp_path: Path) -> None
         ["pursue", "ingest", "approve", "--tranche", SHA, "--note",
          runner.release_calls()[1][-1]],
         ["pursue", "ingest", "run", "--tranche", SHA, "--from-diff", "--dry-run"],
-        ["pursue", "storage", "verify"],
+        gate_argv("storage-verify", runner.release_calls()[3][-1]),
         ["pursue", "ingest", "run", "--tranche", SHA],
-        ["make", "ship-ready"],
-        ["npm", "run", "test"],
+        gate_argv("ship-ready", runner.release_calls()[5][-1]),
     ]
     assert "autopilot" in runner.release_calls()[1][-1]
     assert [s["name"] for s in doc["steps"]] == list(STEP_NAMES)
     statuses = {n: s["status"] for n, s in _steps(doc).items()}
     assert statuses.pop("ocr-preflight") == "skipped"
+    assert statuses.pop("web-tests") == "skipped"  # its rows ran in ship-ready
     assert set(statuses.values()) == {"ok"}
     assert all(s["duration_s"] >= 0 for s in doc["steps"])
 
@@ -73,13 +75,13 @@ def test_happy_path_runs_every_step_in_order_and_commits(tmp_path: Path) -> None
     assert status == ""
 
 
-def test_web_tests_run_in_the_web_directory(tmp_path: Path) -> None:
+def test_the_gate_runner_runs_from_the_checkout(tmp_path: Path) -> None:
     repo = make_checkout(tmp_path, receipt())
     seen: list[Path] = []
     runner = FakeRunner(repo)
-    runner.handlers[("npm", "run", "test")] = lambda a, c: (seen.append(c), CommandResult(0))[1]
+    runner.gates["ship-ready"] = as_gate(lambda a, c: (seen.append(c), CommandResult(0))[1])
     _run(tmp_path, repo, runner)
-    assert seen == [repo / "web"]
+    assert seen == [repo]
 
 
 def test_already_approved_skips_approve(tmp_path: Path) -> None:
@@ -188,7 +190,7 @@ def test_non_empty_worklist_after_dry_run_needs_a_lease(tmp_path: Path, kind: st
     assert code == ExitCode.NEEDS_LEASE
     assert doc["failed_step"] == "dry-run-scope"
     assert "dry run scoped content work; hand it to the ingest lane" in doc["message"]
-    assert ["pursue", "storage", "verify"] not in runner.calls
+    assert not any(gate_entry(c) for c in runner.calls)
 
 
 def test_leftover_av_worklist_for_another_tranche_is_ignored(tmp_path: Path) -> None:
@@ -215,16 +217,15 @@ def test_dry_run_that_leaves_no_worklist_for_this_tranche_fails_the_gate(tmp_pat
     assert doc["failed_step"] == "dry-run-scope"
 
 
-@pytest.mark.parametrize("prefix,step", [
-    (("pursue", "ingest", "approve"), "approve"),
-    (("pursue", "storage", "verify"), "storage-verify"),
-    (("make", "ship-ready"), "ship-ready"),
-    (("npm", "run", "test"), "web-tests"),
-])
-def test_gate_failure_exits_30_naming_the_step(tmp_path: Path, prefix, step: str) -> None:
+@pytest.mark.parametrize("step", ["approve", "storage-verify", "ship-ready"])
+def test_gate_failure_exits_30_naming_the_step(tmp_path: Path, step: str) -> None:
     repo = make_checkout(tmp_path, receipt())
     runner = FakeRunner(repo)
-    runner.handlers[prefix] = lambda a, c: CommandResult(2, "", "boom")
+    fail = lambda a, c: CommandResult(2, "", "boom")  # noqa: E731
+    if step == "approve":
+        runner.handlers[("pursue", "ingest", "approve")] = fail
+    else:
+        runner.gates[step] = fail
     code, doc = _run(tmp_path, repo, runner)
     assert code == ExitCode.GATE_FAILED == 30
     assert doc["failed_step"] == step
@@ -322,7 +323,7 @@ def test_redaction_happens_before_truncation(tmp_path: Path) -> None:
     repo = make_checkout(tmp_path, receipt())
     runner = FakeRunner(repo)
     secret = "API_KEY=" + "x" * 700  # the 600-char tail would drop the API_KEY= prefix
-    runner.handlers[("pursue", "storage", "verify")] = lambda a, c: CommandResult(1, "", secret)
+    runner.gates["storage-verify"] = lambda a, c: CommandResult(1, "", secret)
     _code, doc = _run(tmp_path, repo, runner)
     assert "xxxx" not in _steps(doc)["storage-verify"]["detail"]
 

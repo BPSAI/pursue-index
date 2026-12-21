@@ -21,6 +21,8 @@ from pursue_index.poll_freshness import PollCheckError
 from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, step_env
 from pursue_index.tranche_autopilot.eligibility import Eligibility
 from pursue_index.tranche_autopilot.fetch_target import fetch_target_problem
+from pursue_index.tranche_autopilot.gates import run_entry
+from pursue_index.tranche_autopilot.gates import tail as _tail
 from pursue_index.tranche_autopilot.gitops import (
     GitError,
     changed_paths,
@@ -31,7 +33,7 @@ from pursue_index.tranche_autopilot.gitops import (
 )
 from pursue_index.tranche_autopilot.isolated_fetch import fetch_main
 from pursue_index.tranche_autopilot.outcome import AutopilotStopError, ExitCode, Outcome
-from pursue_index.tranche_autopilot.result import Step, commit_message, redact
+from pursue_index.tranche_autopilot.result import Step, commit_message
 from pursue_index.tranche_autopilot.runner import PURSUE, CommandResult, Runner
 from pursue_index.tranche_autopilot.worklists import (
     WorklistCheck,
@@ -50,7 +52,6 @@ STEP_NAMES: tuple[str, ...] = (
 # site sources), so build or test byproducts are refused, not committed.
 COMMITTABLE_TOP_DIRS = frozenset({"data", "web"})
 NEW_FILE_PREFIXES = ("data/", "web/public/", "web/src/")
-_DETAIL_CHARS = 600
 
 
 @dataclass
@@ -68,12 +69,7 @@ class Context:
     changed: dict[str, Any] | None = None
     storage_env: Mapping[str, str] = field(default_factory=dict, repr=False)
     fetch_slug: str = INDEX_SLUG
-
-
-def _tail(result: CommandResult) -> str:
-    # Redact the whole output first: a cut could split a secret from its prefix.
-    text = redact((result.stderr or result.stdout or "").strip())
-    return text[-_DETAIL_CHARS:]
+    warnings: list[dict[str, str]] = field(default_factory=list)
 
 
 def _refuse_content_work(step: Step, lists: WorklistCheck, what: str) -> None:
@@ -141,9 +137,9 @@ def dry_run_scope(ctx: Context) -> None:
 
 
 def storage_verify(ctx: Context) -> None:
-    # The only step that gets the storage credentials.
-    _run(ctx, ctx.steps["storage-verify"], [PURSUE, "storage", "verify"], timeout=300,
-         env={**step_env(ctx.env, "storage-verify"), **ctx.storage_env})
+    # The only runner call that gets the storage credentials (least privilege).
+    run_entry(ctx.runner, ctx.repo_root, ctx.steps["storage-verify"],
+              {**step_env(ctx.env, "storage-verify"), **ctx.storage_env}, 300, ctx.warnings)
 
 
 def ocr_preflight(ctx: Context) -> None:
@@ -192,12 +188,17 @@ def promote(ctx: Context) -> None:
 
 
 def ship_ready(ctx: Context) -> None:
-    _run(ctx, ctx.steps["ship-ready"], ["make", "ship-ready"], timeout=4 * 3600)
+    # The registry rows `make ship-ready` runs (the meta-test holds the two
+    # selections equal), called directly so the record of warnings is read.
+    run_entry(ctx.runner, ctx.repo_root, ctx.steps["ship-ready"],
+              step_env(ctx.env, "ship-ready"), 4 * 3600, ctx.warnings)
 
 
 def web_tests(ctx: Context) -> None:
-    _run(ctx, ctx.steps["web-tests"], ["npm", "run", "test"], timeout=3600,
-         cwd=ctx.repo_root / "web")
+    # One web test set: the release gate's 5c/5d rows, which ship-ready runs
+    # (before its closing stamp-verify), so they never run twice.
+    ctx.steps["web-tests"].finish(
+        "skipped", "the web test rows (release-gate 5c/5d) ran in ship-ready")
 
 
 def commit(ctx: Context) -> None:

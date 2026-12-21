@@ -15,6 +15,11 @@ def test_pursue_runs_as_this_interpreter() -> None:
     assert pursue_argv(["make", "ship-ready"]) == ["make", "ship-ready"]
 
 
+def test_the_gate_runner_runs_as_this_interpreter() -> None:
+    assert pursue_argv(["python", "scripts/run_gates.py", "--surface", "autopilot"]) == [
+        sys.executable, "scripts/run_gates.py", "--surface", "autopilot"]
+
+
 def test_timeout_kills_the_process_group(tmp_path: Path) -> None:
     marker = tmp_path / "late"
     script = f"(sleep 2; touch {marker}) & sleep 30"

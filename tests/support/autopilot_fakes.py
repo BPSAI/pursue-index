@@ -1,24 +1,26 @@
 """Fakes for ``pursue tranche autopilot`` tests: a tmp checkout and a runner.
 
 ``FakeRunner`` records every argv. ``git`` runs for real inside the tmp
-checkout (local only, no remote); ``pursue``/``make``/``npm`` are simulated
-by per-command handlers so no release step ever really runs.
+checkout (local only, no remote); ``pursue`` and the gate runner are
+simulated by per-command handlers so no release step ever really runs. A
+gate-runner call (``python scripts/run_gates.py ... --entry E --json P``) is
+answered by ``gates[E]``, which writes the result record to ``P`` the way the
+runner does (``autopilot_gate_fakes``); by default every row passes.
 """
 
 from __future__ import annotations
 
 import json
 import subprocess
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from pursue_index.tranche_autopilot import AutopilotConfig, run_autopilot
 from pursue_index.tranche_autopilot.runner import CommandResult
+from tests.support.autopilot_gate_fakes import Handler, gate_entry, gate_record, gate_row
 
 SHA = "ab" * 32
 OTHER_SHA = "cd" * 32
-
-Handler = Callable[[Sequence[str], Path], CommandResult]
 
 
 def receipt(sha: str = SHA, **overrides: object) -> dict:
@@ -93,12 +95,10 @@ class FakeRunner:
         self.sha = sha
         self.calls: list[list[str]] = []
         self.envs: list[Mapping[str, str] | None] = []
+        self.gates: dict[str, Handler] = {}
         self.handlers: dict[tuple[str, ...], Handler] = {
             ("pursue", "ingest", "check"): lambda a, c: CommandResult(1, "", "NOT approved"),
             ("pursue", "ingest", "approve"): lambda a, c: CommandResult(0, "approved"),
-            ("pursue", "storage", "verify"): lambda a, c: CommandResult(0, "ok"),
-            ("make", "ship-ready"): lambda a, c: CommandResult(0, "ALL GATES PASSED"),
-            ("npm", "run", "test"): lambda a, c: CommandResult(0, "passed"),
             # The freshness recheck fetches origin; tests simulate it.
             ("git", "-c"): lambda a, c: CommandResult(0, ""),
         }
@@ -114,6 +114,9 @@ class FakeRunner:
     def _handler(self, argv: Sequence[str]) -> Handler:
         if list(argv[:3]) == ["pursue", "ingest", "run"]:
             return self.dry_run if "--dry-run" in argv else self.promote
+        entry = gate_entry(argv)
+        if entry is not None:
+            return self.gates.get(entry, gate_record(0, [gate_row(entry)]))
         for prefix in sorted(self.handlers, key=len, reverse=True):
             if tuple(argv[: len(prefix)]) == prefix:
                 return self.handlers[prefix]

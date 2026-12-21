@@ -101,7 +101,7 @@ def commit_message(tranche_sha: str, summary: dict[str, int], fields: list[str])
         f"Fields edited: {', '.join(fields) or '(none)'}\n\n"
         "Promoted locally by `pursue tranche autopilot`: data-root preflight,\n"
         "scope preview, approve, dry-run scope check (both work-lists empty),\n"
-        "storage verify, promote, make ship-ready, web tests.\n"
+        "storage verify, promote, and the ship-ready gate rows (with the web tests).\n"
     )
 
 

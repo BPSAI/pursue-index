@@ -17,11 +17,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
-__all__ = ["PURSUE", "CommandResult", "Runner", "SubprocessRunner", "pursue_argv"]
+__all__ = ["PURSUE", "PYTHON", "CommandResult", "Runner", "SubprocessRunner", "pursue_argv"]
 
-# Logical program name used in step records; resolved to the running
-# interpreter's own CLI so a child never picks up another checkout's install.
+# Logical program names used in step records; resolved to the running
+# interpreter (its own CLI for PURSUE) so a child never picks up another
+# checkout's install.
 PURSUE = "pursue"
+PYTHON = "python"
 
 
 @dataclass(frozen=True)
@@ -39,9 +41,11 @@ class Runner(Protocol):
 
 
 def pursue_argv(argv: Sequence[str]) -> list[str]:
-    """``pursue ...`` as the interpreter that is running this code."""
+    """``pursue ...`` / ``python ...`` as the interpreter that is running this code."""
     if argv and argv[0] == PURSUE:
         return [sys.executable, "-m", "pursue_index.cli.commands", *argv[1:]]
+    if argv and argv[0] == PYTHON:
+        return [sys.executable, *argv[1:]]
     return list(argv)
 
 

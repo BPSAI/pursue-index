@@ -30,7 +30,7 @@ def _doc(tmp_path: Path, repo: Path, runner: FakeRunner, sha: str = SHA) -> tupl
 
 
 def _gate_fail(runner: FakeRunner) -> FakeRunner:
-    runner.handlers[("make", "ship-ready")] = lambda a, c: CommandResult(2, "", "red")
+    runner.gates["ship-ready"] = lambda a, c: CommandResult(2, "", "red")
     return runner
 
 

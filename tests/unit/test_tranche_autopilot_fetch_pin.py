@@ -25,6 +25,7 @@ from pursue_index.tranche_autopilot.child_env import (
 )
 from pursue_index.tranche_autopilot.runner import CommandResult, SubprocessRunner
 from tests.support.autopilot_fakes import FakeRunner, make_checkout, receipt, run_engine
+from tests.support.autopilot_gate_fakes import as_gate
 
 _PINNED = "https://github.com/BPSAI/pursue-index.git"
 _REFSPEC = "+refs/heads/main:refs/remotes/origin/main"
@@ -141,7 +142,7 @@ def test_an_origin_changed_during_the_run_fails_the_recheck(tmp_path: Path) -> N
         _git(repo, "remote", "set-url", "origin", "https://github.com/acme/widgets.git")
         return CommandResult(0, "passed")
 
-    runner.handlers[("npm", "run", "test")] = retarget
+    runner.gates["ship-ready"] = as_gate(retarget)
     code, doc = run_engine(tmp_path, repo, runner)
     assert code == ExitCode.GATE_FAILED
     assert doc["failed_step"] == "freshness-recheck"
