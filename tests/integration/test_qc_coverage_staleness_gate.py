@@ -275,7 +275,7 @@ def test_an_unchanged_corpus_rebuilt_from_the_same_sidecars_has_zero_stale_cards
     assert doc["status_counts"]["judged"] == 3
 
 
-def test_one_changed_page_fails_the_gate_on_the_stale_card(tmp_path: Path) -> None:
+def test_one_changed_page_warns_and_the_stale_card_shows_as_unjudged(tmp_path: Path) -> None:
     rows_by_card = _sidecar_rows()
     _setup_fixture(tmp_path, rows_by_card)
 
@@ -297,12 +297,19 @@ def test_one_changed_page_fails_the_gate_on_the_stale_card(tmp_path: Path) -> No
     ]))
     restamp_provenance(tmp_path)
 
+    bundle = json.loads((tmp_path / "clean-qc-bundle.json").read_text())
+    old_digest = next(c["judged_pages_digest"] for c in bundle["cards"] if c["card_id"] == "card-two")
+
     proc, out_path = _run_gate(tmp_path)
-    assert proc.returncode == 1, proc.stdout + proc.stderr
-    assert "stale card-two" in proc.stdout
-    doc = json.loads(out_path.read_text())
-    assert doc["status_counts"]["stale"] == 1
-    stale = [c["card_id"] for c in doc["cards"] if c["status"] == "stale"]
-    assert stale == ["card-two"]
-    # The other two cards' content is untouched -- still judged.
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "WARN" in proc.stdout and "card-two" in proc.stdout
+    text = out_path.read_text()
+    doc = json.loads(text)
+    by_id = {c["card_id"]: c["status"] for c in doc["cards"]}
+    # Shown as unjudged: no judged or stale verdict for bytes the judge did not read.
+    assert by_id["card-two"] not in ("judged", "stale", "partially_judged")
+    assert doc["status_counts"]["stale"] == 0
     assert doc["status_counts"]["judged"] == 2
+    assert old_digest not in text
+    # The other two cards' content is untouched -- still judged.
+    assert by_id["card-one"] == by_id["card-three"] == "judged"
