@@ -234,6 +234,8 @@ on:
       - "scripts/run_gates.py"
       - "scripts/_gate_plan.py"
       - "scripts/_gate_record.py"
+      - "scripts/workflow_tests_gate.py"
+      - "scripts/workflow_tests_mode.py"
       - "src/pursue_index/gates/registry.py"
   workflow_dispatch:
 
@@ -247,6 +249,10 @@ jobs:
       # actions/checkout v6.0.2 — pinned to SHA per SEC-001.
       - name: Check out
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          # Full history: the workflow-tests step reads the base commit's
+          # path rule and diffs base...head.
+          fetch-depth: 0
 
       # actions/setup-python v6.0.0 — pinned to SHA per SEC-001.
       - name: Set up Python
@@ -306,6 +312,13 @@ jobs:
         # step (and stops the run). A `warn` row that shares a block row's
         # command is reported by that command's own WARN lines and
         # ::warning annotations, passed through.
+        # GATE_* feed scripts/workflow_tests_gate.py (row 20): it warns
+        # instead of failing only on a pull request whose diff is data only,
+        # by the base commit's path rule. Shas come in through env.
+        env:
+          GATE_EVENT: ${{ github.event_name }}
+          GATE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GATE_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python scripts/run_gates.py --surface release-gate --class block
 
       - name: Gates — warn
