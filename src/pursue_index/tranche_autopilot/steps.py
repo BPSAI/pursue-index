@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from pursue_index.poll_freshness import PollCheckError
-from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, step_env
+from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, ship_env, step_env
 from pursue_index.tranche_autopilot.eligibility import Eligibility
 from pursue_index.tranche_autopilot.fetch_target import fetch_target_problem
 from pursue_index.tranche_autopilot.gates import run_entry
@@ -70,6 +70,8 @@ class Context:
     storage_env: Mapping[str, str] = field(default_factory=dict, repr=False)
     fetch_slug: str = INDEX_SLUG
     warnings: list[dict[str, str]] = field(default_factory=list)
+    # The checked ship interpreter (ship_python); ship-ready refuses to run without one.
+    ship_python: str = ""
 
 
 def _refuse_content_work(step: Step, lists: WorklistCheck, what: str) -> None:
@@ -190,8 +192,12 @@ def promote(ctx: Context) -> None:
 def ship_ready(ctx: Context) -> None:
     # The registry rows `make ship-ready` runs (the meta-test holds the two
     # selections equal), called directly so the record of warnings is read.
-    run_entry(ctx.runner, ctx.repo_root, ctx.steps["ship-ready"],
-              step_env(ctx.env, "ship-ready"), 4 * 3600, ctx.warnings)
+    # Under the ship interpreter with no PYTHONPATH: check_ship_env refuses both
+    # the engine's PYTHONPATH and a pursue_index that is not the checkout's.
+    if not ctx.ship_python:
+        raise AutopilotStopError(ExitCode.PRECONDITION, "no ship interpreter (--ship-python)")
+    run_entry(ctx.runner, ctx.repo_root, ctx.steps["ship-ready"], ship_env(ctx.env),
+              4 * 3600, ctx.warnings, python=ctx.ship_python)
 
 
 def web_tests(ctx: Context) -> None:

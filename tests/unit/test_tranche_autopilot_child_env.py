@@ -19,7 +19,7 @@ from pursue_index.tranche_autopilot.child_env import (
     base_env,
     storage_env,
 )
-from tests.support.autopilot_fakes import SHA, FakeRunner, make_checkout, receipt
+from tests.support.autopilot_fakes import SHA, FakeRunner, make_checkout, make_ship_python, receipt
 from tests.support.autopilot_gate_fakes import gate_entry
 
 _PARENT = {
@@ -53,7 +53,7 @@ def test_only_storage_verify_gets_the_storage_credentials(tmp_path: Path) -> Non
     code = run_autopilot(AutopilotConfig(
         SHA, tmp_path / "result.json", repo, runner,
         base_env(_PARENT | {"PURSUE_DATA_ROOT": str(tmp_path / "root")}, "/pkg/src"),
-        lambda _r: 0, storage_env=storage_env(_PARENT)))
+        lambda _r: 0, storage_env=storage_env(_PARENT), ship_python=make_ship_python(tmp_path)))
     assert code == ExitCode.DONE
     for argv, env in zip(runner.calls, runner.envs, strict=True):
         if env is None:
@@ -117,7 +117,7 @@ def _step_envs(tmp_path: Path) -> dict[str, dict[str, str]]:
     code = run_autopilot(AutopilotConfig(
         SHA, tmp_path / "result.json", repo, runner,
         base_env(_PARENT | {"PURSUE_DATA_ROOT": str(tmp_path / "root")}, "/pkg/src"),
-        lambda _r: 0, storage_env=storage_env(_PARENT)))
+        lambda _r: 0, storage_env=storage_env(_PARENT), ship_python=make_ship_python(tmp_path)))
     assert code == ExitCode.DONE
     seen: dict[str, dict[str, str]] = {}
     for argv, env in zip(runner.calls, runner.envs, strict=True):

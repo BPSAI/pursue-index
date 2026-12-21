@@ -18,6 +18,7 @@ Modules:
 * ``worklists`` -- the post-dry-run "both worklists are empty" check.
 * ``gitops`` -- clean-tree check, branch, changed paths, local commit.
 * ``steps`` / ``engine`` -- the ordered steps and the driver.
+* ``ship_python`` -- the interpreter ship-ready runs under (``--ship-python``).
 * ``result`` -- the result document and its schema.
 """
 

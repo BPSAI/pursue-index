@@ -17,7 +17,7 @@ import pursue_index.cli.tranche_cli as tranche_cli
 import pursue_index.tranche_autopilot as package
 from pursue_index.tranche_autopilot import AutopilotConfig, ExitCode, run_autopilot
 from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, fetch_argv
-from tests.support.autopilot_fakes import SHA, FakeRunner, make_checkout, receipt
+from tests.support.autopilot_fakes import SHA, FakeRunner, make_checkout, make_ship_python, receipt
 
 _FORBIDDEN_TOKENS = {"push", "merge", "pr"}
 _PROCESS_APIS = {"system", "popen", "Popen", "run", "call", "check_call", "check_output",
@@ -74,7 +74,7 @@ def test_a_successful_run_never_publishes(tmp_path: Path) -> None:
     out = tmp_path / "result.json"
     code = run_autopilot(AutopilotConfig(SHA, out, repo, runner,
                                          {"PURSUE_DATA_ROOT": str(tmp_path / "root")},
-                                         lambda _r: 0))
+                                         lambda _r: 0, ship_python=make_ship_python(tmp_path)))
     assert code == ExitCode.DONE
     for argv in runner.calls:
         assert argv[0] != "gh", argv

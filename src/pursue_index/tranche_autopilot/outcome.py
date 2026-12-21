@@ -23,7 +23,7 @@ code  outcome                 meaning
                               names the step
 40    precondition-missing    an input the run needs is absent or malformed
                               (bad sha, unusable receipt, dirty tree, no
-                              data root)
+                              data root, no usable --ship-python)
 41    awaiting-poll-pr        the diff receipt is not in the checkout: the
                               poll pull request that carries it has not
                               merged. Nothing ran; retry once it has
