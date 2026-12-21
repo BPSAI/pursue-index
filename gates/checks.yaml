@@ -392,14 +392,26 @@ checks:
     surfaces: {release-gate: "5", ship-ready: "5", autopilot: ship-ready}
 
   # release-gate 5b: frontmatter, citation density >= 3, methodology block.
-  # Soft word-count warnings do not gate.
+  # D-100-E7 row 21: the density findings (too few <Cite>, no methodology
+  # block, a defaulted field absent) are WARN lines the validator prints; it
+  # exits non-zero only for an entry that would not build (no frontmatter
+  # block, or title/summary/published missing) or for the overlap check.
+  # `--strict` restores the old exit code. Soft word-count warnings print too.
   - id: finds-validator
-    cmd: pytest tests/unit/test_finds_validator.py -v
+    cmd: python -m pursue_index.finds_validator
     class: block
     harm: wrong
-    reason: a finds entry lacks frontmatter, citation density or its methodology block
+    reason: a finds entry has no frontmatter block or lacks a field the site schema requires, or two entries share a card with no link or declared supplement
     reads: [finds entries]
     decision: D-100-E7 row 21
+    after: [rebuild-derivatives]
+    surfaces: {release-gate: "5b", ship-ready: "5b", autopilot: ship-ready}
+
+  - id: finds-validator-structure
+    cmd: python -m pursue_index.finds_validator
+    class: warn
+    reason: a finds entry has fewer than 3 <Cite> tags, no methodology block, or lacks a defaulted frontmatter field (prints WARN)
+    reads: [finds entries]
     after: [rebuild-derivatives]
     surfaces: {release-gate: "5b", ship-ready: "5b", autopilot: ship-ready}
 

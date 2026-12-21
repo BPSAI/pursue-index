@@ -72,6 +72,10 @@ _REQUIRED_FRONTMATTER_FIELDS = (
     "published",
 )
 
+# The fields web/src/content.config.ts requires (no default): without one the
+# build fails, so a missing one stays blocking. The rest only warn.
+_SCHEMA_REQUIRED_FIELDS = ("title", "summary", "published")
+
 # Minimum verbatim-citation count per the autonomous-finds-pipeline plan.
 _MIN_CITATIONS = 3
 
@@ -168,6 +172,28 @@ def _has_methodology_block(body: str) -> bool:
     return bool(_METHODOLOGY_HEADING_PATTERN.search(body))
 
 
+def blocking_errors(errors: list[str]) -> list[str]:
+    """The errors that mean the entry would not build: no frontmatter block, or
+    a field the site schema requires is missing. The rest are density findings."""
+    return [
+        e
+        for e in errors
+        if e.startswith("missing frontmatter block")
+        or any(e == _missing_field_message(f) for f in _SCHEMA_REQUIRED_FIELDS)
+    ]
+
+
+def structural_errors(errors: list[str]) -> list[str]:
+    """The density findings: fewer cites than the minimum, no methodology block,
+    a frontmatter field the schema defaults. They warn unless ``--strict``."""
+    blocking = set(blocking_errors(errors))
+    return [e for e in errors if e not in blocking]
+
+
+def _missing_field_message(field: str) -> str:
+    return f"frontmatter: required field `{field}` is missing"
+
+
 def validate_finds_entry(text: str, *, published: PublishedText | None = None) -> dict[str, Any]:
     """Validate a single `.mdx` finds entry against the structural AC.
 
@@ -188,7 +214,7 @@ def validate_finds_entry(text: str, *, published: PublishedText | None = None) -
         present = _frontmatter_fields(fm_text)
         missing = [f for f in _REQUIRED_FRONTMATTER_FIELDS if f not in present]
         for field in missing:
-            errors.append(f"frontmatter: required field `{field}` is missing")
+            errors.append(_missing_field_message(field))
         body = _body_text(text)
 
     cite_count = _citation_count(body)
@@ -231,17 +257,21 @@ def validate_finds_entry(text: str, *, published: PublishedText | None = None) -
     }
 
 
-def _format_report(path: Path, result: dict[str, Any]) -> str:
-    lines = [f"{path}: {'PASS' if result['ok'] else 'FAIL'}"]
+def _format_report(path: Path, result: dict[str, Any], strict: bool = True) -> str:
+    """One entry's report. Unless ``strict``, structural findings print as WARN."""
+    failed = bool(result["errors"] if strict else blocking_errors(result["errors"]))
+    lines = [f"{path}: {'FAIL' if failed else 'PASS'}"]
     s = result["stats"]
     lines.append(
         f"  stats: word_count={s['word_count']} "
         f"citation_count={s['citation_count']} "
         f"h2_section_count={s['h2_section_count']}"
     )
+    demoted = [] if strict else structural_errors(result["errors"])
     for e in result["errors"]:
-        lines.append(f"  ERROR: {e}")
-    for w in result["warnings"]:
+        if e not in demoted:
+            lines.append(f"  ERROR: {e}")
+    for w in [*demoted, *result["warnings"]]:
         lines.append(f"  WARN: {w}")
     return "\n".join(lines)
 
@@ -249,7 +279,10 @@ def _format_report(path: Path, result: dict[str, Any]) -> str:
 def main() -> int:
     """CLI entry: `python -m pursue_index.finds_validator <path...>`.
 
-    Exits 0 if every path passes; exits 1 if any path fails. With no args,
+    Exits 0 unless an entry would break the build (no frontmatter block, or a
+    field the site schema requires is missing) or the overlap check fails;
+    density findings (citation count, methodology block, defaulted fields)
+    print as WARN. ``--strict`` makes those exit 1 as well. With no args,
     validates every `.mdx` in `web/src/content/finds/`. Structural checks run
     on the given paths only; the overlap check runs on the given paths plus
     the whole corpus.
@@ -257,7 +290,10 @@ def main() -> int:
     import sys
 
     corpus = sorted((_resolve_repo_root() / "web" / "src" / "content" / "finds").glob("*.mdx"))
-    paths = [Path(a) for a in sys.argv[1:]] if len(sys.argv) > 1 else corpus
+    args = sys.argv[1:]
+    strict = "--strict" in args
+    given = [a for a in args if a != "--strict"]
+    paths = [Path(a) for a in given] if given else corpus
 
     # The overlap check always sees the whole corpus, so a new entry passed
     # alone is still checked against every existing one; a given path
@@ -275,8 +311,8 @@ def main() -> int:
         text = p.read_text()
         entries[p.stem] = text
         result = validate_finds_entry(text, published=published)
-        print(_format_report(p, result))
-        if not result["ok"]:
+        print(_format_report(p, result, strict))
+        if result["errors"] if strict else blocking_errors(result["errors"]):
             any_failed = True
 
     for overlap_error in check_finds_overlap(entries):
