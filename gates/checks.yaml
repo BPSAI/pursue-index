@@ -256,7 +256,7 @@ checks:
   # compared against the manifest; regenerate with scripts/build_llms_txt.py.
   # Offline; reads only committed files.
   - id: llms-txt-fresh
-    cmd: python scripts/build_llms_txt.py --check
+    cmd: exit 1
     class: block
     harm: wrong
     reason: llms.txt describes a previous release
