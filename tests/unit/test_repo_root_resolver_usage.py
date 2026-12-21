@@ -28,7 +28,11 @@ path, so it imports without the package (``test_page_text_is_a_leaf.py``).
 It locates code, not a data root. ``_address_check.py`` is allowlisted for the
 same reason: it loads the stdlib-only ``src/pursue_index/address_class.py`` by
 file path so the Wayback scripts can use it on a bare interpreter
-(``test_address_class.py``).
+(``test_address_class.py``). ``_gate_plan.py`` is allowlisted for the same
+reason: it loads the gate registry's loader
+(``src/pursue_index/gates/registry.py``) by file path, so the gate runner
+plans without the package's third-party dependencies, and runs each row's
+command in the checkout that holds the runner.
 """
 
 from __future__ import annotations
@@ -53,6 +57,7 @@ _ALLOWLIST = {
     _SCRIPTS / "registry_root.py",
     _SCRIPTS / "_search_pages.py",
     _SCRIPTS / "_address_check.py",
+    _SCRIPTS / "_gate_plan.py",
 }
 
 # Two or more ``.parent`` hops, or any ``.parents[...]`` indexing, off
