@@ -74,8 +74,8 @@ class Record:
                 res.status, res.output_tail = ("fail" if r.cls == "block" else "warn"), tail
                 lines += self._report(r, code)
             self.rows.append(res)
-        self.blocked = self.blocked or any(
-            r.cls == "block" for r in group.rows) and code != 0
+        self.blocked = self.blocked or (
+            any(r.cls == "block" for r in group.rows) and code != 0)
         return lines
 
     @staticmethod

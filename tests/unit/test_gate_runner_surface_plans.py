@@ -96,6 +96,12 @@ def test_ship_ready_keeps_its_build_order(registry) -> None:
         assert ids.index("astro-build") < ids.index(built), built
 
 
+def test_ship_ready_closes_with_the_stamp_verify(registry) -> None:
+    # The closing check: nothing may run after it, as the old recipe line did.
+    ids = _ids(registry, "ship-ready")
+    assert ids[-1] == "ship-ready-stamp-verify", ids[ids.index("ship-ready-stamp-verify"):]
+
+
 def test_ship_ready_runs_the_release_gate_web_and_pytest_rows(registry) -> None:
     local = set(_cmds(registry, "ship-ready"))
     web = {c for c in RG_BEFORE if "npm run test:" in c}

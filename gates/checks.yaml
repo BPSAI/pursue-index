@@ -235,7 +235,7 @@ checks:
     reason: published bytes differ from what the build wrote, the stamp is missing, or its commit is not on the published branch
     reads: [build stamp, published data, origin/main]
     decision: D-100-E7 row 8
-    after: [stamp]
+    after: [stamp, asset-budget-dist, python-suite, card-page-coverage, alias-destinations, web-test-api-page, web-test-lib, byte-history-in-manifest, web-test-card-provenance, web-test-csv-archive]
     surfaces: {ship-ready: stamp-verify, autopilot: ship-ready}
 
   # ---- release-gate steps (ship-ready runs those labelled for it too) ----
