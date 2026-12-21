@@ -10,7 +10,7 @@
                "failed_step", "promote_commits", "changed_paths", "left_modified",
                "warnings", "operator_next"],
   "properties": {
-    "schema_version": {"const": "1.0.0"},
+    "schema_version": {"const": "1.1.0"},
     "tranche_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
     "exit_code": {"enum": [10, 20, 21, 30, 40, 41]},
     "outcome": {"enum": ["done-needs-operator", "refused-needs-lease", "refused-ineligible",
