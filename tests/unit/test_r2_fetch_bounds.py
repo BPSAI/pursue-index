@@ -13,6 +13,7 @@ if str(_SCRIPTS) not in sys.path:
 
 import _r2_fetch  # noqa: E402
 
+from tests.support.committed_registry import committed_registry_rows  # noqa: E402
 from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, sha  # noqa: E402
 
 pytestmark = pytest.mark.usefixtures("dns")
@@ -230,7 +231,6 @@ def test_a_known_asset_larger_than_the_absolute_ceiling_is_not_refused():
 
 
 def test_every_registered_asset_fits_under_its_own_hard_ceiling():
-    import json
-    rows = [json.loads(line) for line in (Path(__file__).resolve().parents[2] / "data" / "asset-bytes-registry.jsonl").read_text().splitlines() if line.strip()]
+    rows = committed_registry_rows()
     too_big = [r["card_id"] for r in rows if (r.get("byte_size") or 0) > _r2_fetch.hard_ceiling([r])]
     assert too_big == []

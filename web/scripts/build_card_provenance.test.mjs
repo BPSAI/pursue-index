@@ -8,6 +8,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { buildCardProvenance, loadSources, serialize } from "./build_card_provenance.mjs";
+import { warnBytesRegistry } from "./_bytes_registry.mjs";
 
 const CSV = "c".repeat(64);
 const MANIFEST_URL = "https://www.example.gov/data.csv";
@@ -282,6 +283,12 @@ describe("committed corpus", () => {
   const here = dirname(fileURLToPath(import.meta.url));
   const src = loadSources();
   const doc = buildCardProvenance(src);
+  if (src.registryProblem) {
+    // Backup state: the checks below read the committed fetch records instead.
+    warnBytesRegistry(src.registryProblem, "the committed-corpus checks read the committed fetch records", {
+      log: console.log,
+    });
+  }
 
   test("every manifest card has an entry, and nothing else does", () => {
     const ids = [...new Set(src.manifest.cards.map((c) => c.card_id))].sort();

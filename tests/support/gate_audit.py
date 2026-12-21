@@ -138,14 +138,18 @@ def _valid_exempt(row: GateRow) -> bool:
                 and "byte-sha comparison" in ex["read"] and "not backup state" in ex["read"])
 
 
-def _excused(row: GateRow, unruled: set[str]) -> bool:
+def _excused(row: GateRow, listed: set[str]) -> bool:
     is_subset_row = (row.id, row.reads) == SUBSET_ROW
-    return is_subset_row or _valid_exempt(row) or row.id in unruled
+    return is_subset_row or _valid_exempt(row) or row.id in listed
 
 
 def backup_read_violations(registry: Registry) -> list[str]:
-    """``block`` rows whose cmd or reads name backup state, with no excuse."""
-    unruled = {u.row for u in registry.unruled}
+    """``block`` rows whose cmd or reads name backup state, with no excuse.
+
+    A row listed in ``unruled`` (awaiting a ruling) or ``ruled`` (its ruling
+    keeps it blocking) is excused; either way it keeps its declared reads.
+    """
+    unruled = {u.row for u in registry.unruled} | {r.row for r in registry.ruled}
     out = []
     for row in registry.rows:
         names = _backup_names(row) if row.cls == "block" else []
@@ -156,7 +160,10 @@ def backup_read_violations(registry: Registry) -> list[str]:
 
 
 def stale_unruled(registry: Registry) -> list[str]:
-    """``unruled`` entries whose row no longer breaks the rule: remove them."""
-    return [f"unruled row {u.row!r} no longer reads backup state as a block row; remove it"
-            for u in registry.unruled
-            if (row := registry.row(u.row)).cls != "block" or not _backup_names(row)]
+    """``unruled`` and ``ruled`` entries whose row no longer reads backup state as
+    a block row: remove them. Each message names its list."""
+    listed = [("unruled", u.row) for u in registry.unruled] + \
+        [("ruled", r.row) for r in registry.ruled]
+    return [f"{kind} row {rid!r} no longer reads backup state as a block row; remove it"
+            for kind, rid in listed
+            if (row := registry.row(rid)).cls != "block" or not _backup_names(row)]

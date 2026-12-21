@@ -38,7 +38,8 @@
 # Shared cmd: rows with the same cmd are one command, run once. Its block rows
 # fail on a non-zero exit; its warn rows are the WARN lines the command prints
 # itself, passed through. The registry-backed sub-steps of
-# rebuild-derivatives (byte-history verdicts, video posters) share its cmd.
+# rebuild-derivatives (byte-history verdicts, video posters, the bytes
+# registry's readers) share its cmd.
 
 version: 1
 
@@ -107,7 +108,7 @@ checks:
     class: block
     harm: wrong
     reason: a builder failed or the corpus shrank, so a derived payload would be stale or missing cards
-    reads: [manifest, pages.json, NAS embed root, asset-bytes-registry.jsonl]
+    reads: [manifest, pages.json, NAS embed root]
     decision: D-100-E7 row 9
     after: [build-commit]
     surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
@@ -125,6 +126,17 @@ checks:
     class: warn
     reason: backup state. A missing NAS r2-mirror warns and keeps the committed posters
     reads: [manifest, r2-mirror]
+    after: [build-commit]
+    surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
+
+  - id: rebuild-derivatives-bytes-registry
+    cmd: make rebuild-derivatives
+    class: warn
+    reason: >-
+      backup state. A missing or malformed bytes registry prints WARN; byte-history,
+      the video-card index and the video posters keep their committed payloads, and
+      card provenance keeps the committed fetch record of each unchanged source
+    reads: [asset-bytes-registry.jsonl]
     after: [build-commit]
     surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
 
@@ -153,11 +165,27 @@ checks:
     class: block
     harm: broken
     reason: the site does not build, or a verdict-bundle assertion fails on import
-    reads: [web sources, published payloads, asset-bytes-registry.jsonl]
+    reads: [web sources, published payloads]
     decision: D-100-E7 row 15 (the build every page-coverage check reads; not itself a classification row)
     # After the data writes, and after every check of committed bytes: the
     # prebuild rewrites stamped files (csv/index.json gets a fresh
     # generated_at), so those checks must read the bytes as committed.
+    after: [registry-root, snapshot-rotate, asset-budget-public, snapshot-mirror,
+            llms-txt-fresh, derived-payload-coverage, build-stamp-verify,
+            retrieve-rows-fresh, workflow-verify-isolated-import,
+            workflow-scripts-dep-free, qc-coverage, finds-citations, finds-validator]
+    surfaces:
+      ship-ready: astro-build
+      release-gate: build
+      autopilot: ship-ready
+
+  - id: astro-build-bytes-registry
+    cmd: cd web && npm run build
+    class: warn
+    reason: >-
+      backup state. The prebuild's byte-history and card-provenance builders print WARN
+      on a missing or malformed bytes registry and keep the committed fetch records
+    reads: [asset-bytes-registry.jsonl]
     after: [registry-root, snapshot-rotate, asset-budget-public, snapshot-mirror,
             llms-txt-fresh, derived-payload-coverage, build-stamp-verify,
             retrieve-rows-fresh, workflow-verify-isolated-import,
@@ -207,6 +235,16 @@ checks:
     reason: the Python suite fails (code and data-reading tests together)
     reads: [code, committed data, web/dist]
     decision: D-100-E7 row 13
+    after: [astro-build, stamp]
+    surfaces: {ship-ready: test, autopilot: ship-ready}
+
+  - id: python-suite-bytes-registry
+    cmd: make test
+    class: warn
+    reason: >-
+      backup state. Tests that read the committed bytes registry skip, with a reason
+      starting WARN, when it is missing or malformed (tests/support/committed_registry.py)
+    reads: [asset-bytes-registry.jsonl]
     after: [astro-build, stamp]
     surfaces: {ship-ready: test, autopilot: ship-ready}
 
@@ -425,7 +463,8 @@ checks:
     surfaces: {autopilot: web-tests}
 
   # release-gate 5c: PURSUE_STRICT_INVARIANTS=1 turns the byte-history tests'
-  # file-missing skip into a failure, so CI cannot pass on stripped data. The
+  # file-missing skip into a failure, so CI cannot pass on stripped data,
+  # for every input but the bytes registry (backup state: WARN and skip). The
   # spec reporter passes test stdout through at column 0, so the registry
   # invariants' ::warning lines become annotations. One run serves the three
   # byte-history rows.
@@ -449,11 +488,9 @@ checks:
 
   - id: byte-history-registry-file
     cmd: cd web && PURSUE_STRICT_INVARIANTS=1 NODE_OPTIONS=--test-reporter=spec npm run test:byte-history
-    class: block
-    harm: broken
-    reason: the registry tests in the same run throw when asset-bytes-registry.jsonl is missing (under PURSUE_STRICT_INVARIANTS=1) or has a malformed line (always), so the run fails
+    class: warn
+    reason: backup state. A missing or malformed asset-bytes-registry.jsonl prints WARN and skips the registry tests, strict or not; the run still passes
     reads: [asset-bytes-registry.jsonl]
-    decision: D-100-E7 row 22
     after: [astro-build]
     surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: [web-tests, ship-ready]}
 
@@ -464,6 +501,14 @@ checks:
     reason: the card-provenance builder or its built pages are wrong
     reads: [card provenance payload, web/dist]
     decision: D-100-E7 row 22
+    after: [astro-build]
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: [web-tests, ship-ready]}
+
+  - id: card-provenance-bytes-registry
+    cmd: cd web && npm run test:card-provenance
+    class: warn
+    reason: backup state. The committed-corpus checks print WARN on a missing or malformed bytes registry and read the committed fetch records instead
+    reads: [asset-bytes-registry.jsonl]
     after: [astro-build]
     surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: [web-tests, ship-ready]}
 
@@ -569,8 +614,14 @@ setup:
 # its own ruling; the meta-test fails if one stops reading backup state, so
 # this list can only shrink.
 unruled:
-  - {row: release-completeness, breaks: a missing or malformed asset-bytes-registry.jsonl fails the target}
-  - {row: rebuild-derivatives, breaks: the byte-history and card-provenance builders read asset-bytes-registry.jsonl and fail without it}
-  - {row: byte-history-registry-file, breaks: a missing (strict) or malformed asset-bytes-registry.jsonl throws in the byte-history registry tests and fails the run}
-  - {row: astro-build, breaks: "npm run build runs prebuild, whose byte-history and card-provenance builders read asset-bytes-registry.jsonl and fail when it is missing or malformed"}
   - {row: registry-root, breaks: the registry root is computed from asset-bytes-registry.jsonl and fails on a missing or empty registry}
+
+# Block rows that read backup state and have a ruling that keeps them
+# blocking. The row keeps its declared reads, so the audit still sees them;
+# the meta-test excuses them as it excuses `unruled`, and fails if one stops
+# reading backup state.
+ruled:
+  - row: release-completeness
+    ruling: >-
+      the operator's ruling (2026-12-19): a missing or unparseable registry
+      file is a broken checkout, not backup state, and stays blocking

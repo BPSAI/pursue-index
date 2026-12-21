@@ -10,7 +10,7 @@ that), so what they run is the registry's rows by construction. Here:
   and no row names a step the autopilot no longer has;
 * no ``block`` row reads backup-archive state unless it is the byte-history
   subset-of-manifest row, carries a valid ``exempt:``, or is recorded as
-  ``unruled`` awaiting a ruling.
+  ``unruled`` awaiting a ruling, or ``ruled`` (its ruling keeps it blocking).
 
 The first tests feed fixtures to the same parsers; the rest run on the repo.
 This file and ``test_gate_surfaces_runner.py`` replace the hand-pinned
@@ -122,6 +122,33 @@ def test_the_subset_row_and_a_valid_exempt_may_read_backup_names(tmp_path: Path)
     assert audit.backup_read_violations(load_registry(tmp_path / "c.yaml")) == []
 
 
+_RULED = ("ruled:\n  - {row: snapshot-mirror, ruling: \"the operator's ruling: a missing "
+          "registry is a broken checkout, not backup state\"}\n")
+
+
+def _reading_registry(fixture_repo: dict[str, Path], tail: str = "") -> Registry:
+    text = fixture_repo["registry"].read_text().replace(
+        "reads: [manifest]", "reads: [manifest, asset-bytes-registry.jsonl]")
+    fixture_repo["registry"].write_text(text + tail)
+    return load_registry(fixture_repo["registry"])
+
+
+def test_a_ruled_block_row_reading_the_registry_is_excused(
+        fixture_repo: dict[str, Path]) -> None:
+    reg = _reading_registry(fixture_repo, _RULED)
+    assert audit.backup_read_violations(reg) == []
+    assert reg.row("snapshot-mirror").reads == ("manifest", "asset-bytes-registry.jsonl")
+    assert audit.stale_unruled(reg) == []
+
+
+def test_a_ruled_row_that_no_longer_reads_backup_state_is_named(
+        fixture_repo: dict[str, Path]) -> None:
+    fixture_repo["registry"].write_text(fixture_repo["registry"].read_text() + _RULED)
+    found = audit.stale_unruled(load_registry(fixture_repo["registry"]))
+    assert found == ["ruled row 'snapshot-mirror' no longer reads backup state "
+                     "as a block row; remove it"]
+
+
 # ---- the repo itself --------------------------------------------------------
 
 
@@ -150,6 +177,13 @@ def test_no_block_row_reads_backup_state(registry: Registry) -> None:
     assert audit.stale_unruled(registry) == []
 
 
+def test_release_completeness_is_ruled_not_unruled(registry: Registry) -> None:
+    ruled = {r.row: r.ruling for r in registry.ruled}
+    assert "broken checkout" in ruled.get("release-completeness", "")
+    assert "the operator" in ruled["release-completeness"]
+    assert "release-completeness" not in {u.row for u in registry.unruled}
+
+
 def test_an_edit_to_the_registry_runs_the_python_suite() -> None:
     import importlib.util
 
@@ -164,3 +198,13 @@ def test_an_edit_to_the_registry_runs_the_python_suite() -> None:
 def test_test_target_uses_the_repo_interpreter() -> None:
     _, recipe = surfaces.make_target(ROOT / "Makefile", "test")
     assert recipe == ["$(PYTHON) -m pytest"]
+
+
+def test_the_bytes_registry_readers_left_unruled(registry: Registry) -> None:
+    # GR3.11: the byte-history run, the rebuild and the site build warn on a
+    # missing or malformed bytes registry; only registry-root (GR3.10) waits.
+    assert [u.row for u in registry.unruled] == ["registry-root"]
+    for rid in ("byte-history-registry-file", "rebuild-derivatives", "astro-build",
+                "python-suite"):
+        row = registry.row(rid)
+        assert row.cls == "warn" or "asset-bytes-registry.jsonl" not in row.reads, rid

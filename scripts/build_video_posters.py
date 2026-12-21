@@ -57,7 +57,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import argparse
-import json
 import re
 import urllib.request
 
@@ -65,6 +64,9 @@ from pursue_index.paths import repo_root
 
 _REPO_ROOT = repo_root()
 
+from _video_poster_index import load_index, load_source_shas, save_index
+
+from pursue_index.release.bytes_registry import registry_problem, warn_unavailable
 from pursue_index.scrape.manifest import load_manifest
 from pursue_index.vision.video_frames import POSTER_FRACTION, extract_frame
 from pursue_index.vision.video_source import load_clip_rows
@@ -129,40 +131,6 @@ def extract_poster(video: Path, out_jpg: Path, at_fraction: float = POSTER_FRACT
     except Exception as exc:
         print(f"[posters] ffmpeg fail {video.name}: {exc}")
         return False
-
-
-def _read_index(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    try:
-        data = json.loads(path.read_text())
-    except json.JSONDecodeError:
-        return {}
-    return data if isinstance(data, dict) else {}
-
-
-def load_index(path: Path) -> dict[str, str]:
-    """The ``card_id → poster filename`` map the gallery reads."""
-    return dict(_read_index(path).get("posters", {}))
-
-
-def load_source_shas(path: Path) -> dict[str, str]:
-    """The ``card_id → byte_sha256`` the poster on disk was extracted from.
-
-    Absent for an index written before posters recorded their source, in
-    which case every card reads as stale and is regenerated once.
-    """
-    return dict(_read_index(path).get("sources", {}))
-
-
-def save_index(path: Path, mapping: dict[str, str], sources: dict[str, str]) -> None:
-    payload = {
-        "posters": mapping,
-        "sources": sources,
-        "count": len(mapping),
-    }
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2))
 
 
 def load_registry_sha_map(registry_path: Path) -> dict[str, str]:
@@ -343,6 +311,12 @@ def main(argv: list[str] | None = None) -> int:
     if not mirror_root.exists():
         # Backup-archive state never gates shipping: keep the committed posters.
         print(f"WARN: no r2-mirror at {mirror_root}: keeping committed posters; not a ship blocker")
+        return 0
+    problem = registry_problem(args.registry)
+    if problem:
+        # The registry is backup state too: without all of it, a card's
+        # current bytes are unknown, so no poster is re-derived or pruned.
+        warn_unavailable(problem, "the video posters keep the committed posters")
         return 0
 
     return build(

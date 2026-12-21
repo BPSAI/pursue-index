@@ -10,8 +10,10 @@ The class rule:
 
 New rows default to ``warn``; a row with no ``class`` is refused so the
 choice is always written down. Besides ``checks``, the file lists ``setup``
-entries (a surface step that runs no check, such as a dependency install) and
-``unruled`` rows (a recorded misfit with the class rule, awaiting a ruling).
+entries (a surface step that runs no check, such as a dependency install),
+``unruled`` rows (a recorded misfit with the class rule, awaiting a ruling) and
+``ruled`` rows (a block row whose backup read has a ruling that keeps it
+blocking; the row keeps its declared reads, so nothing is hidden).
 """
 
 from __future__ import annotations
@@ -23,7 +25,7 @@ from typing import Any
 import yaml
 
 __all__ = ["CLASSES", "HARMS", "SURFACES", "GateRow", "Registry", "RegistryError",
-           "SetupEntry", "UnruledEntry", "load_registry"]
+           "RuledEntry", "SetupEntry", "UnruledEntry", "load_registry"]
 
 CLASSES = ("block", "warn")
 HARMS = ("wrong", "broken", "unsafe", "leak")
@@ -64,10 +66,17 @@ class UnruledEntry:
 
 
 @dataclass(frozen=True)
+class RuledEntry:
+    row: str
+    ruling: str
+
+
+@dataclass(frozen=True)
 class Registry:
     rows: tuple[GateRow, ...]
     setup: tuple[SetupEntry, ...] = ()
     unruled: tuple[UnruledEntry, ...] = ()
+    ruled: tuple[RuledEntry, ...] = ()
 
     def row(self, row_id: str) -> GateRow:
         for r in self.rows:
@@ -149,8 +158,20 @@ def _entries(raw: Any, name: str, fields: tuple[str, ...]) -> list[dict[str, str
     return raw
 
 
+def _check_ruled(ruled: list[RuledEntry], unruled: list[UnruledEntry],
+                 seen: set[str]) -> None:
+    pending = {u.row for u in unruled}
+    for r in ruled:
+        if r.row not in seen:
+            raise RegistryError(f"ruled names unknown row {r.row!r}")
+        if not isinstance(r.ruling, str) or not r.ruling.strip():
+            raise RegistryError(f"ruled entry for {r.row!r} has an empty ruling")
+        if r.row in pending:
+            raise RegistryError(f"row {r.row!r} is in both ruled and unruled")
+
+
 def _cross_check(rows: list[GateRow], setup: list[SetupEntry],
-                 unruled: list[UnruledEntry]) -> None:
+                 unruled: list[UnruledEntry], ruled: list[RuledEntry]) -> None:
     seen: set[str] = set()
     for r in rows:
         if r.id in seen:
@@ -166,6 +187,7 @@ def _cross_check(rows: list[GateRow], setup: list[SetupEntry],
     for u in unruled:
         if u.row not in seen:
             raise RegistryError(f"unruled names unknown row {u.row!r}")
+    _check_ruled(ruled, unruled, seen)
 
 
 def load_registry(path: Path) -> Registry:
@@ -180,5 +202,7 @@ def load_registry(path: Path) -> Registry:
                                                 ("surface", "entry", "reason"))]
     unruled = [UnruledEntry(**e) for e in _entries(data.get("unruled"), "unruled",
                                                     ("row", "breaks"))]
-    _cross_check(rows, setup, unruled)
-    return Registry(tuple(rows), tuple(setup), tuple(unruled))
+    ruled = [RuledEntry(**e) for e in _entries(data.get("ruled"), "ruled",
+                                                ("row", "ruling"))]
+    _cross_check(rows, setup, unruled, ruled)
+    return Registry(tuple(rows), tuple(setup), tuple(unruled), tuple(ruled))

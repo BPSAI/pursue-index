@@ -19,6 +19,7 @@ import {
   findUrlInstability,
   warnRegistryInvariant,
 } from "./byte_history_invariants.mjs";
+import { readBytesRegistry, warnBytesRegistry } from "./_bytes_registry.mjs";
 
 // Dead imports/helpers removed (PR #79).
 // `mkdirSync`, `writeFileSync`, `rmSync`, `tmpdir`, `join`,
@@ -259,7 +260,9 @@ describe("loadExclusionKeys + exclusion filtering", () => {
 });
 
 // PURSUE_STRICT_INVARIANTS=1 turns the file-missing skip path into a
-// hard fail. The release-pipeline CI runs with this set so a CI
+// hard fail, for every input except the bytes registry (GR3.11): the
+// registry is backup state, so when it is missing or malformed the registry
+// tests print a WARN line and skip, strict or not (see testWithRegistry). The release-pipeline CI runs with this set so a CI
 // misconfig that strips data/asset-bytes-registry.jsonl can't silently
 // pass the invariant gates that depend on it. Local + fresh-clone
 // runs (no env var) get a true skip (via node:test's t.skip) so the
@@ -348,52 +351,47 @@ describe("registry invariant — URL-stability across non-excluded entries", () 
   // offender prints a WARN line (and a ::warning annotation in CI) for the
   // operator to decide on an exclusion entry or a pipeline fix; the test
   // still passes. See byte_history_invariants.mjs.
-  // Wrap JSON.parse(line) so a malformed (PR #79)
-  // registry row names the file + line index, not just position N.
-  function _parseRegistryLine(path, line, idx) {
-    try {
-      return JSON.parse(line);
-    } catch (err) {
-      throw new Error(
-        `[byte-history.test] failed to parse JSONL ${path} line ${idx + 1}: ` +
-        `${err instanceof Error ? err.message : String(err)}`,
-      );
-    }
+  //
+  // A missing or malformed registry (one bad line makes it unusable) is
+  // backup state too: WARN naming the registry and the reason, and skip,
+  // even under PURSUE_STRICT_INVARIANTS=1. Any other input listed in
+  // `paths` still goes through the strict missing-file rule.
+  function testWithRegistry(name, label, paths, body) {
+    testWithDataFiles(name, label, paths, (t) => {
+      const { rows, problem } = readBytesRegistry(REGISTRY_PATH);
+      if (problem) {
+        warnBytesRegistry(problem, `skipping the ${label}`, { log: console.log });
+        t.skip(`${label}: ${REGISTRY_PATH} unavailable (${problem})`);
+        return;
+      }
+      body(t, rows);
+    });
   }
 
-  function _registryRows() {
-    const lines = readFileSync(REGISTRY_PATH, "utf-8").split("\n");
-    const rows = [];
-    for (let i = 0; i < lines.length; i++) {
-      if (lines[i].trim()) rows.push(_parseRegistryLine(REGISTRY_PATH, lines[i], i));
-    }
-    return rows;
-  }
-
-  testWithDataFiles(
+  testWithRegistry(
     "every card_id in the live registry has one distinct asset_url (after exclusions) [warn-only]",
     "URL-stability invariant",
-    [REGISTRY_PATH],
-    () => {
+    [],
+    (_t, rows) => {
       const exclusionKeys = existsSync(EXCLUSIONS_PATH)
         ? loadExclusionKeys(_readJson(EXCLUSIONS_PATH))
         : new Set();
       warnRegistryInvariant(
         "URL-stability invariant (add an exclusion to data/byte-history-exclusions.json " +
         "with operator justification, or investigate the pipeline)",
-        findUrlInstability(_registryRows(), exclusionKeys),
+        findUrlInstability(rows, exclusionKeys),
       );
     },
   );
 
-  testWithDataFiles(
+  testWithRegistry(
     "every exclusion entry corresponds to a real registry row (no stale exclusions) [warn-only]",
     "stale-exclusion check",
-    [EXCLUSIONS_PATH, REGISTRY_PATH],
-    () => {
+    [EXCLUSIONS_PATH],
+    (_t, rows) => {
       warnRegistryInvariant(
         "stale-exclusion check (exclusion entries with no matching registry row)",
-        findStaleExclusions(_readJson(EXCLUSIONS_PATH), _registryRows()),
+        findStaleExclusions(_readJson(EXCLUSIONS_PATH), rows),
       );
     },
   );

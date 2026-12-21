@@ -20,18 +20,24 @@
 // as in `make rebuild-derivatives`, after build_byte_history.mjs, so registry
 // rows that land between releases reach the card pages and /altered together.
 // Unchanged inputs give byte-identical output.
+//
+// The bytes registry is backup state, which never blocks shipping. When it is
+// missing or has a malformed line, the build warns and rebuilds everything
+// else; each file keeps the committed payload's fetch record for the same
+// source, and any other file has none (the card page says "No fetch recorded").
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { readAssetJsonSync } from "../src/lib/chunked-asset.js";
+import { readBytesRegistry, warnBytesRegistry } from "./_bytes_registry.mjs";
 import { indexClaims, rowKeys } from "./_card_provenance_claims.mjs";
-import { cleanedTextFor, filesFor, textSourcesFor } from "./_card_provenance_sources.mjs";
+import { carryFetches, cleanedTextFor, filesFor, textSourcesFor } from "./_card_provenance_sources.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(here, "../..");
-const OUT = resolve(here, "../public/data/card-provenance.json");
+const OUT_REL = "web/public/data/card-provenance.json";
 export const SCHEMA = "card-provenance/v1";
 
 const CLAIM_ARTIFACTS = {
@@ -51,8 +57,13 @@ function groupByCard(rows) {
   return groups;
 }
 
-/** Pure transform from the parsed sources to the payload. */
-export function buildCardProvenance({ manifest, registryRows, byteHistory, pages, cleanedPages, artifacts }) {
+/**
+ * Pure transform from the parsed sources to the payload. `committedFiles`
+ * (card_id -> committed entry) is given only when the registry is unusable.
+ */
+export function buildCardProvenance({
+  manifest, registryRows, byteHistory, pages, cleanedPages, artifacts, committedFiles = null,
+}) {
   const unnamed = manifest.cards.findIndex((c) => !c.card_id);
   if (unnamed !== -1) throw new Error(`[build_card_provenance] manifest row ${unnamed} has no card_id`);
   const claims = indexClaims(artifacts, manifest.csv_sha256);
@@ -66,7 +77,9 @@ export function buildCardProvenance({ manifest, registryRows, byteHistory, pages
     const own = rows.get(id);
     cards[id] = {
       ...claims.claimFor(own.map((r) => r.key)),
-      files: filesFor(own.map((r) => r.card), fetches.get(id) ?? []),
+      files: committedFiles
+        ? carryFetches(filesFor(own.map((r) => r.card), []), committedFiles[id]?.files)
+        : filesFor(own.map((r) => r.card), fetches.get(id) ?? []),
       text_sources: textSourcesFor(text.get(id) ?? []),
       cleaned_text: cleanedTextFor(cleaned.get(id) ?? []),
       altered: Object.hasOwn(byteHistory, id),
@@ -82,8 +95,19 @@ export function buildCardProvenance({ manifest, registryRows, byteHistory, pages
 
 export const serialize = (doc) => `${JSON.stringify(doc, null, 2)}\n`;
 
-/** Read every input from the checkout. A missing one fails the build. */
+/** Card_id -> committed entry, from the committed payload if there is one. */
+function committedCards(root) {
+  const path = resolve(root, OUT_REL);
+  return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")).cards ?? {}) : {};
+}
+
+/**
+ * Read every input from the checkout. A missing one fails the build, except
+ * the bytes registry (backup state): then `registryProblem` says why, and
+ * `committedFiles` carries the committed payload's fetch records.
+ */
 export function loadSources(root = ROOT) {
+  const registry = readBytesRegistry(resolve(root, "data/asset-bytes-registry.jsonl"));
   const readJson = (rel) => JSON.parse(readFileSync(resolve(root, rel), "utf8"));
   const readPages = (name, pick) => {
     const pages = pick(readAssetJsonSync(resolve(root, "web/public/data", name), { existsSync, readFileSync }));
@@ -92,10 +116,9 @@ export function loadSources(root = ROOT) {
   };
   return {
     manifest: readJson("web/src/data/manifest.json"),
-    registryRows: readFileSync(resolve(root, "data/asset-bytes-registry.jsonl"), "utf8")
-      .split("\n")
-      .filter((line) => line.trim())
-      .map((line) => JSON.parse(line)),
+    registryRows: registry.rows ?? [],
+    registryProblem: registry.problem,
+    committedFiles: registry.problem ? committedCards(root) : null,
     byteHistory: readJson("web/src/data/byte-history.json"),
     pages: readPages("pages.json", (doc) => doc),
     cleanedPages: readPages("pages-cleaned.json", (doc) => doc?.pages),
@@ -105,20 +128,26 @@ export function loadSources(root = ROOT) {
   };
 }
 
-function main() {
-  const doc = buildCardProvenance(loadSources());
-  for (const [name, { applied }] of Object.entries(doc.generated_from.claim_artifacts)) {
-    if (!applied) {
-      console.warn(
-        `[build_card_provenance] ${CLAIM_ARTIFACTS[name]} was built from another manifest revision; not used`,
-      );
-    }
+/** Build and write the payload under `root`; `log` takes the warnings. */
+export function writeCardProvenance({ root = ROOT, log = console.warn, env = process.env } = {}) {
+  const sources = loadSources(root);
+  if (sources.registryProblem) {
+    warnBytesRegistry(
+      sources.registryProblem,
+      "card provenance keeps the committed fetch record of each unchanged source; other files show none",
+      { log, env },
+    );
   }
-  mkdirSync(dirname(OUT), { recursive: true });
-  writeFileSync(OUT, serialize(doc), "utf8");
+  const doc = buildCardProvenance(sources);
+  for (const [name, { applied }] of Object.entries(doc.generated_from.claim_artifacts)) {
+    if (!applied) log(`[build_card_provenance] ${CLAIM_ARTIFACTS[name]} was built from another manifest revision; not used`);
+  }
+  const out = resolve(root, OUT_REL);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, serialize(doc), "utf8");
   const claimed = Object.values(doc.cards).filter((c) => c.claim).length;
-  console.log(`build_card_provenance: ${doc.total_cards} cards, ${claimed} with a prior-release claim → ${OUT}`);
+  console.log(`build_card_provenance: ${doc.total_cards} cards, ${claimed} with a prior-release claim → ${out}`);
 }
 
-// Only run main() when invoked as a script (not when imported by tests).
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) main();
+// Only run when invoked as a script (not when imported by tests).
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) writeCardProvenance();

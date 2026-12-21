@@ -67,6 +67,23 @@ export function filesFor(cards, registryRows) {
   return [...files.values()];
 }
 
+const FETCH_FIELDS = ["byte_sha256", "byte_size", "first_fetched_at", "latest_fetched_at"];
+
+/**
+ * With the registry unusable: each file keeps the fetch record the committed
+ * payload has for the same card and the same source, and any other file keeps
+ * none. A record is never moved onto a source it was not fetched from.
+ */
+export function carryFetches(files, committedFiles) {
+  return files.map((file) => {
+    const prior = file.source_url
+      ? (committedFiles ?? []).find((f) => f.source_url === file.source_url && f.asset_type === file.asset_type)
+      : undefined;
+    if (!prior) return file;
+    return { ...file, ...Object.fromEntries(FETCH_FIELDS.map((k) => [k, prior[k] ?? null])) };
+  });
+}
+
 function sourceOf(page) {
   if ((page.text ?? "").startsWith(OBSERVATIONS_HEADER)) {
     // A video's description has ", video keyframes" after the model name.
