@@ -158,6 +158,43 @@ def render_documents(manifest: dict, *, ocr_dir: Path) -> dict[Path, str]:
     return out
 
 
+def _check(manifest: dict, rendered: dict[Path, str], *, strict: bool) -> int:
+    """``--check``: WARN (exit 0, or 1 with ``strict``) on stale files; exit 1 if
+    the provenance check itself fails."""
+    # Compare RENDERED CONTENT, not just the provenance line. Card metadata
+    # can change without moving the count or the upstream csv_sha256 — a
+    # curated display_date overlay does exactly that — and a hand-edit moves
+    # neither; nor does a corrected `/finds` article. Rendering and diffing
+    # catches all four.
+    #
+    # Safe without the NAS mounted: with no live OCR every excerpt falls
+    # back to the published text, so the render is deterministic in CI.
+    stale = [
+        path.name
+        for path, new in rendered.items()
+        if path.read_text(encoding="utf-8") != new
+    ]
+    result = check_geo_freshness(
+        card_count=len(manifest["cards"]),
+        csv_sha256=manifest["csv_sha256"],
+        documents={
+            p.name: p.read_text(encoding="utf-8") for p in (LLMS_TXT, LLMS_FULL_TXT)
+        },
+    )
+    if stale:
+        print(
+            "WARN: GEO discovery metadata is STALE — regenerate with "
+            "`python scripts/build_llms_txt.py` (make ship-ready does):"
+        )
+        for name in stale:
+            print(f"  * {name}: rendered output differs from the committed file")
+        for problem in result.problems:
+            print(f"  * {problem}")
+        return 1 if strict else 0
+    print(render_freshness_report(result))
+    return 0 if result.ok else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
@@ -181,38 +218,7 @@ def main(argv: list[str] | None = None) -> int:
     rendered = render_documents(manifest, ocr_dir=ocr_dir)
 
     if args.check:
-        # Compare RENDERED CONTENT, not just the provenance line. Card metadata
-        # can change without moving the count or the upstream csv_sha256 — a
-        # curated display_date overlay does exactly that — and a hand-edit moves
-        # neither; nor does a corrected `/finds` article. Rendering and diffing
-        # catches all four.
-        #
-        # Safe without the NAS mounted: with no live OCR every excerpt falls
-        # back to the published text, so the render is deterministic in CI.
-        stale = [
-            path.name
-            for path, new in rendered.items()
-            if path.read_text(encoding="utf-8") != new
-        ]
-        result = check_geo_freshness(
-            card_count=len(manifest["cards"]),
-            csv_sha256=manifest["csv_sha256"],
-            documents={
-                p.name: p.read_text(encoding="utf-8") for p in (LLMS_TXT, LLMS_FULL_TXT)
-            },
-        )
-        if stale:
-            print(
-                "WARN: GEO discovery metadata is STALE — regenerate with "
-                "`python scripts/build_llms_txt.py` (make ship-ready does):"
-            )
-            for name in stale:
-                print(f"  * {name}: rendered output differs from the committed file")
-            for problem in result.problems:
-                print(f"  * {problem}")
-            return 1 if args.strict else 0
-        print(render_freshness_report(result))
-        return 0 if result.ok else 1
+        return _check(manifest, rendered, strict=args.strict)
 
     if args.diff:
         for path, new in rendered.items():

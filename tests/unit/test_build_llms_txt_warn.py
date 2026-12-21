@@ -74,8 +74,7 @@ def _plan(surface: str) -> list[str]:
 def test_ship_ready_regenerates_llms_before_the_stamp():
     lines = _plan("ship-ready")
     regen = [i for i, ln in enumerate(lines) if "scripts/build_llms_txt.py 2>&1" in ln]
-    stamp = [i for i, ln in enumerate(lines) if "build_stamp.py" in ln and " write" in ln
-             or "build_stamp.py write" in ln]
+    stamp = [i for i, ln in enumerate(lines) if "build_stamp.py" in ln and " write" in ln]
     assert regen, "ship-ready does not regenerate llms.txt"
     assert stamp, "ship-ready has no stamp step"
     assert max(regen) < min(stamp)
