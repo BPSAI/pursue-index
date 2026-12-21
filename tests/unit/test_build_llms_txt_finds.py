@@ -128,7 +128,7 @@ def test_check_fails_when_a_find_changes_until_regenerated(tmp_path):
 
     mdx = root / "web" / "src" / "content" / "finds" / "a-find.mdx"
     mdx.write_text(_MDX.replace("the original quote", "the corrected quote"), encoding="utf-8")
-    stale = _run(root, "--check")
+    stale = _run(root, "--check", "--strict")
     assert stale.returncode == 1
     assert "llms-full.txt" in stale.stdout
 
@@ -167,7 +167,7 @@ def test_check_fails_when_a_find_is_added_until_llms_txt_is_regenerated(tmp_path
     _run(root)
     finds_dir = root / "web" / "src" / "content" / "finds"
     (finds_dir / "b-find.mdx").write_text(_MDX.replace("A Find", "B Find"), encoding="utf-8")
-    stale = _run(root, "--check")
+    stale = _run(root, "--check", "--strict")
     assert stale.returncode == 1
     assert "llms.txt" in stale.stdout.replace("llms-full.txt", "")
 
