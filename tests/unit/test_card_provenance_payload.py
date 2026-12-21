@@ -153,8 +153,13 @@ def test_every_site_build_refreshes_it() -> None:
 
 
 def test_the_release_gate_runs_its_tests() -> None:
+    from tests.support.gate_runner import plan_module
+
+    gp = plan_module()
+    # release-gate runs the registry's rows through scripts/run_gates.py.
+    cmds = [g.cmd for g in gp.plan(gp.load(), "release-gate", "block")]
+    assert "cd web && npm run test:card-provenance" in cmds
     gate = (ROOT / ".github" / "workflows" / "release-gate.yml").read_text(encoding="utf-8")
-    assert "npm run test:card-provenance" in gate
     scripts = json.loads((WEB / "package.json").read_text(encoding="utf-8"))["scripts"]
     assert "npm run test:card-provenance" in scripts["test"]
     for path in ("web/scripts/build_card_provenance.mjs", "data/provenance/**"):

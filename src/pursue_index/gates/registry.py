@@ -173,7 +173,9 @@ def load_registry(path: Path) -> Registry:
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, dict) or not isinstance(data.get("checks"), list):
         raise RegistryError(f"{path}: expected a mapping with a `checks` list")
-    rows = [_row(raw, i) for i, raw in enumerate(data["checks"])]
+    if data.get("version") != 1 or isinstance(data.get("version"), bool):
+        raise RegistryError(f"{path}: version must be 1, got {data.get('version')!r}")
+    rows =[_row(raw, i) for i, raw in enumerate(data["checks"])]
     setup = [SetupEntry(**e) for e in _entries(data.get("setup"), "setup",
                                                 ("surface", "entry", "reason"))]
     unruled = [UnruledEntry(**e) for e in _entries(data.get("unruled"), "unruled",

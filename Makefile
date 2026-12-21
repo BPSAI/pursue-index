@@ -75,11 +75,15 @@ clean:
 # `make ship-ready` runs the full deterministic-AC chain pre-commit.
 
 .PHONY: ship-ready
-# Order matters: astro-build BEFORE test/gate-mirror so test_dist_dir_exists +
-# test_card_page_coverage can see the freshly-built dist tree. `test` is here
-# because no CI job runs the unit suite; gate-mirror then mirrors release-gate.
-# (Caught 2026-05-22 on a clean rebuild — those integration tests
-# rely on web/dist being current.)
+# The checks and the build steps are rows of gates/checks.yaml, run by
+# scripts/run_gates.py: each row's cmd as written, in the order the rows'
+# `after:` declares (guard, release completeness, OCR input freshness,
+# build-commit, rebuild-derivatives, registry-root and snapshot-rotate, the
+# checks of the rebuilt data, astro-build, stamp, the checks of web/dist and
+# the unit suite, then stamp-verify). A failing `block` row stops the run; a
+# failing `warn` row prints WARN and the run goes on. So the release gate's
+# own rows (its pytest steps and its 5c/5d web tests) run here as they do in
+# CI, from the one registry.
 #
 # build-commit runs before any builder and records the commit whose code builds
 # the release. stamp writes data/build-stamp.json after the last data write,
@@ -87,16 +91,23 @@ clean:
 # site generators, and build_csv_archive.mjs stamps a fresh generated_at into
 # web/public/data/csv/index.json on every run. The stamp is then required, and its
 # commit must be on the published branch, so every release cites code anyone
-# can check out.
+# can check out (stamp-verify).
+#
+# ship-env, the interpreter guard, is the one prerequisite: it runs before the
+# runner starts, because every `python` row runs under $(PYTHON). The runner
+# runs its row again first; it is cheap.
 #
 # INTERMEDIATES_LABEL=vX.Y.Z (optional) also packs the release's intermediates
 # archive (docs/intermediates.md) after the derivatives are rebuilt and the data
 # root is final, rebuild-checks it, and pins it in the stamp; the label is
-# checked before any build time is spent. Both hang off the prerequisites
-# below (see "Intermediates release asset"), so this line is the same either
-# way. Unset, ship-ready is unchanged.
-ship-ready: ship-env release-completeness ocr-input-freshness build-commit rebuild-derivatives registry-root snapshot-rotate astro-build stamp asset-budget test gate-mirror arch-check staleness
-	@$(PYTHON) scripts/build_stamp.py verify --root . --require --public-ref '$(PUBLIC_REF)'$(INTERMEDIATES_STAMP_ARG)
+# checked before any build time is spent. Both hang off the release-completeness
+# and stamp targets (see "Intermediates release asset"), and make passes the
+# label to the runner's `make` rows. Unset, ship-ready is unchanged.
+#
+# `+`: under `make -n` the runner still runs, in --dry-run, and prints each
+# row's command (a `make` row expanded with `make -n`) without running it.
+ship-ready: ship-env
+	+@$(PYTHON) scripts/run_gates.py --surface ship-ready --class all$(if $(findstring n,$(firstword -$(MAKEFLAGS))), --dry-run)
 	@echo ""
 	@echo "ship-ready: ALL GATES PASSED. Safe to commit."
 	@echo "  next: git add -A && git commit -m '...' && git push origin feature-branch && open PR to main"
@@ -126,7 +137,7 @@ STAMP_CODE_CLEAN = out=$$(git status --porcelain --untracked-files=all -- $(STAM
 STAMP_NO_IGNORED_CODE = ign=$$(git ls-files --others --ignored --exclude-standard -- $(STAMP_CODE_PATHS)) \
 	&& test -z "$$(printf '%s\n' "$$ign" | grep -vE '^$$|(^|/)__pycache__/[^/]+\.pyc$$|^src/[^/]+\.egg-info/' || true)"
 
-.PHONY: build-commit stamp
+.PHONY: build-commit stamp stamp-verify
 build-commit:
 	@$(STAMP_CODE_CLEAN) \
 		|| { echo "build-commit: uncommitted code under $(STAMP_CODE_PATHS)" >&2; exit 1; }
@@ -146,6 +157,12 @@ stamp:
 	@$(STAMP_NO_IGNORED_CODE) \
 		|| { echo "stamp: gitignored files appeared under the code paths" >&2; exit 1; }
 	@$(PYTHON) scripts/build_stamp.py write --root . --builder-commit "$$(cat "$(BUILT_WITH)")"$(INTERMEDIATES_STAMP_ARG)
+
+# The release's closing check (ship-ready runs it last): the stamp is present,
+# every published file matches it, its commit is on the published branch, and
+# with INTERMEDIATES_LABEL the pinned intermediates tarball matches.
+stamp-verify:
+	@$(PYTHON) scripts/build_stamp.py verify --root . --require --public-ref '$(PUBLIC_REF)'$(INTERMEDIATES_STAMP_ARG)
 
 # Refuse a release before spending build time
 # on it when an AUD card has no transcript, a VID/AUD card has no registered
@@ -192,19 +209,6 @@ ocr-input-freshness:
 # matching their parts. Runs after astro-build so web/dist is current.
 asset-budget:
 	$(PYTHON) scripts/check_asset_budget.py
-
-.PHONY: gate-mirror
-# Local mirror of CI release-gate checks: snapshot mirror coverage, finds citations,
-# finds validator, card page coverage, alias destinations, derived payload coverage.
-gate-mirror:
-	$(PYTHON) -m pytest tests/unit/test_snapshot_mirror_coverage.py \
-	       tests/unit/test_finds_citations.py \
-	       tests/unit/test_finds_validator.py \
-	       tests/integration/test_card_page_coverage.py \
-	       tests/integration/test_alias_destinations.py \
-	       tests/integration/test_derived_payload_coverage.py
-	@# Mirrors release-gate step 4h: fail-closed, no downgrade switch.
-	$(PYTHON) scripts/build_qc_coverage.py --out "$$(mktemp -t qc-coverage.XXXXXX.json)"
 
 .PHONY: staleness
 staleness:
@@ -381,9 +385,13 @@ SEMVER_TAG_RE = ^v[0-9]+\.[0-9]+\.[0-9]+$$
 # rebuild-check compares).
 ifneq ($(INTERMEDIATES_LABEL),)
 release-completeness: intermediates-label
-# Declared, not left to ship-ready's prerequisite order, so `make -j` can't
-# pack before the data root is final.
+# Declared, so a direct `make stamp` (or `make -j`) can't pack before the data
+# root is final. Under the gate runner (RUN_GATES=1) the registry orders stamp
+# after rebuild-derivatives instead, which has already run: the edge would
+# rebuild every derivative a second time, after the site build.
+ifeq ($(RUN_GATES),)
 intermediates-pack: rebuild-derivatives
+endif
 stamp: intermediates-pack
 endif
 

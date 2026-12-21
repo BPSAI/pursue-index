@@ -79,3 +79,11 @@ def test_a_row_with_no_class_says_new_rows_default_to_warn(tmp_path: Path) -> No
     body = _WARN_ROW.format(id="w1").replace("    class: warn\n", "")
     with pytest.raises(RegistryError, match=r"w1.*new rows default to `warn`"):
         load_registry(_write(tmp_path, body))
+
+
+@pytest.mark.parametrize("head", ["", "version: 2\n", "version: '1'\n"])
+def test_a_registry_that_is_not_version_1_is_refused(tmp_path: Path, head: str) -> None:
+    path = tmp_path / "checks.yaml"
+    path.write_text(head + "checks:\n" + _WARN_ROW.format(id="w1"), encoding="utf-8")
+    with pytest.raises(RegistryError, match="version"):
+        load_registry(path)

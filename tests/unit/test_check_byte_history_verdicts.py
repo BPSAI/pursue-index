@@ -163,7 +163,10 @@ def test_the_notice_can_never_fail_the_recipe() -> None:
     assert call.rstrip().endswith("|| true")
 
 
-def test_ship_ready_depends_on_rebuild_derivatives() -> None:
-    text = (ROOT / "Makefile").read_text()
-    rule = next(ln for ln in text.splitlines() if ln.startswith("ship-ready:"))
-    assert "rebuild-derivatives" in rule.split(":", 1)[1].split()
+def test_ship_ready_runs_rebuild_derivatives() -> None:
+    from tests.support.gate_runner import planned_ids
+
+    ids = planned_ids("ship-ready")
+    assert "rebuild-derivatives" in ids
+    # The verdicts notice runs inside that target, so it shares its command.
+    assert ids.index("byte-history-verdicts") == ids.index("rebuild-derivatives") + 1
