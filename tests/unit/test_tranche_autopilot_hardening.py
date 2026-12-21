@@ -21,6 +21,7 @@ from tests.support.autopilot_fakes import (
     steps_by_name,
     write_pdf_worklist,
 )
+from tests.support.autopilot_gate_fakes import as_gate
 
 _run = run_engine
 _steps = steps_by_name
@@ -58,7 +59,7 @@ def test_unexpected_error_still_writes_a_result_with_a_documented_code(tmp_path:
     def explode(argv, cwd):
         raise RuntimeError("bug")
 
-    runner.handlers[("pursue", "storage", "verify")] = explode
+    runner.gates["storage-verify"] = explode
     code, doc = _run(tmp_path, repo, runner)
     assert code == ExitCode.GATE_FAILED
     assert doc["failed_step"] == "storage-verify"
@@ -84,7 +85,7 @@ def test_changes_outside_data_and_web_are_not_committed(tmp_path: Path) -> None:
         (repo / "stray.log").write_text("x")
         return CommandResult(0)
 
-    runner.handlers[("make", "ship-ready")] = ship_ready
+    runner.gates["ship-ready"] = as_gate(ship_ready)
     code, doc = _run(tmp_path, repo, runner)
     assert code == ExitCode.GATE_FAILED
     assert doc["failed_step"] == "commit"
@@ -96,7 +97,7 @@ def test_child_output_is_redacted_in_the_result(tmp_path: Path) -> None:
     repo = make_checkout(tmp_path, receipt())
     runner = FakeRunner(repo)
     leak = "ANTHROPIC_API_KEY=sk-ant-abcdefghijklmnop failed; token sk-abcdefghijklmnopqr"
-    runner.handlers[("pursue", "storage", "verify")] = lambda a, c: CommandResult(1, "", leak)
+    runner.gates["storage-verify"] = lambda a, c: CommandResult(1, "", leak)
     _code, doc = _run(tmp_path, repo, runner)
     detail = _steps(doc)["storage-verify"]["detail"]
     assert "sk-" not in detail
@@ -107,12 +108,12 @@ def test_new_build_byproducts_are_not_committed(tmp_path: Path) -> None:
     repo = make_checkout(tmp_path, receipt())
     runner = FakeRunner(repo)
 
-    def web_tests(argv, cwd):
+    def web_tests(argv, cwd):  # the web test rows run in the ship-ready call
         (repo / "web" / "coverage").mkdir()
         (repo / "web" / "coverage" / "lcov.info").write_text("x")
         return CommandResult(0)
 
-    runner.handlers[("npm", "run", "test")] = web_tests
+    runner.gates["ship-ready"] = as_gate(web_tests)
     code, doc = _run(tmp_path, repo, runner)
     assert code == ExitCode.GATE_FAILED
     assert "web/coverage/lcov.info" in _steps(doc)["commit"]["detail"]
@@ -127,7 +128,7 @@ def test_new_files_under_site_data_are_committed(tmp_path: Path) -> None:
         (repo / "web" / "public" / "data" / "cards.json").write_text("{}")
         return CommandResult(0)
 
-    runner.handlers[("make", "ship-ready")] = ship_ready
+    runner.gates["ship-ready"] = as_gate(ship_ready)
     code, doc = _run(tmp_path, repo, runner)
     assert code == ExitCode.DONE
     assert "web/public/data/cards.json" in doc["changed_paths"]["paths"]
@@ -205,7 +206,7 @@ def test_hashes_and_ordinary_text_are_not_redacted() -> None:
 def test_stopped_run_reports_tracked_paths_it_left_modified(tmp_path: Path) -> None:
     repo = make_checkout(tmp_path, receipt())
     runner = FakeRunner(repo)
-    runner.handlers[("make", "ship-ready")] = lambda a, c: CommandResult(2, "", "red")
+    runner.gates["ship-ready"] = lambda a, c: CommandResult(2, "", "red")
     code, doc = _run(tmp_path, repo, runner)
     assert code == ExitCode.GATE_FAILED
     # dry run rewrote the work-list, promote rewrote the manifest; nothing is undone

@@ -30,7 +30,7 @@ def _doc(tmp_path: Path, repo: Path, runner: FakeRunner, sha: str = SHA) -> tupl
 
 
 def _gate_fail(runner: FakeRunner) -> FakeRunner:
-    runner.handlers[("make", "ship-ready")] = lambda a, c: CommandResult(2, "", "red")
+    runner.gates["ship-ready"] = lambda a, c: CommandResult(2, "", "red")
     return runner
 
 
@@ -91,3 +91,11 @@ def test_refusal_without_checkout_never_writes_into_a_checkout(tmp_path: Path) -
     repo = make_checkout(tmp_path, receipt())
     assert refuse_without_checkout(SHA, repo / "r.json", "x") == ExitCode.PRECONDITION
     assert not (repo / "r.json").exists()
+
+
+def test_the_schema_version_moved_with_the_required_warnings_field() -> None:
+    # `warnings` became a required field, so the version says so (1.1.0).
+    from pursue_index.tranche_autopilot.result import SCHEMA_VERSION
+    schema = _schema()
+    assert "warnings" in schema["required"]
+    assert schema["properties"]["schema_version"]["const"] == SCHEMA_VERSION == "1.1.0"

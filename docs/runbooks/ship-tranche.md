@@ -359,10 +359,19 @@ It then runs, in order: a `PURSUE_DATA_ROOT` preflight; an in-process preview
 of the work-list scope (so nothing is approved for a tranche that turns out
 to need OCR or A/V work); approve (skipped when `pursue ingest check` already
 passes); the `--from-diff --dry-run` scope check (both work-lists must be
-empty); `pursue storage verify`; the OCR preflight (recorded as skipped: an
-empty work-list has nothing to OCR); promote; `make ship-ready`;
-`cd web && npm run test`; one local commit (only paths under `data/` and
-`web/`); and a poll freshness re-check.
+empty); storage verify; the OCR preflight (recorded as skipped: an
+empty work-list has nothing to OCR); promote; ship-ready; one local commit
+(only paths under `data/` and `web/`); and a poll freshness re-check.
+
+Storage verify and ship-ready each run their rows of `gates/checks.yaml`
+through the gate runner, `scripts/run_gates.py --surface autopilot --class all
+--entry <step> --json <record>`. Ship-ready selects the same rows, in the same
+order, as `make ship-ready`, including the release gate's web test rows (5c,
+5d). So the web-tests step is recorded as skipped: its rows ran once, inside
+ship-ready. Only the storage-verify call is given the storage credentials. A
+failing `warn` row does not stop the run and is listed in the result's
+`warnings`. A failing `block` row stops it with exit `30`, and the message
+names the row.
 
 The re-check fetches `main` from `BPSAI/pursue-index` over anonymous HTTPS,
 with an empty temporary `HOME`. That repo is pinned and is never read from

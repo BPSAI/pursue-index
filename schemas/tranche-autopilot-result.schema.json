@@ -8,9 +8,9 @@
   "required": ["schema_version", "tranche_sha", "exit_code", "outcome", "message",
                "started_at", "finished_at", "repo_root", "branch", "eligibility", "steps",
                "failed_step", "promote_commits", "changed_paths", "left_modified",
-               "operator_next"],
+               "warnings", "operator_next"],
   "properties": {
-    "schema_version": {"const": "1.0.0"},
+    "schema_version": {"const": "1.1.0"},
     "tranche_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
     "exit_code": {"enum": [10, 20, 21, 30, 40, 41]},
     "outcome": {"enum": ["done-needs-operator", "refused-needs-lease", "refused-ineligible",
@@ -59,6 +59,21 @@
     "left_modified": {
       "description": "Tracked paths a stopped run left changed after it began mutating the checkout; reported, never discarded. Empty on success.",
       "type": "array", "items": {"type": "string"}
+    },
+    "warnings": {
+      "description": "Gate-registry warn rows that fired in a check step (scripts/run_gates.py): a failing warn row, or a warn row whose WARN lines its shared block command printed. They never stop the run.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step", "row", "status", "detail"],
+        "properties": {
+          "step": {"type": "string"},
+          "row": {"type": "string"},
+          "status": {"enum": ["warn", "shared"]},
+          "detail": {"type": "string"}
+        }
+      }
     },
     "operator_next": {"type": "array", "items": {"type": "string"}}
   },

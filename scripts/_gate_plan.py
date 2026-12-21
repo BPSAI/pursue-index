@@ -4,7 +4,10 @@ Used by ``scripts/run_gates.py``. Stdlib plus PyYAML only: the registry loader
 (``src/pursue_index/gates/registry.py``) is loaded by file path, so planning
 never imports the ``pursue_index`` package or its third-party dependencies.
 
-* **Selection.** The rows whose ``surfaces`` name the surface.
+* **Selection.** The rows whose ``surfaces`` name the surface; with
+  ``entry``, only those whose entries on that surface include it (the
+  autopilot makes one call per check step, so each call gets only the
+  environment its own rows need).
 * **One run per command.** Rows that share a ``cmd`` (a block row and the warn
   rows it prints WARN lines for) are one :class:`Group`, run once.
 * **Class.** ``block`` takes every command with at least one block row, its
@@ -99,9 +102,21 @@ def _order(groups: list[Group]) -> list[Group]:
     return [groups[i] for i in done]
 
 
-def plan(registry: Any, surface: str, cls: str, only: str | None = None) -> list[Group]:
-    """The commands ``surface`` runs for ``cls``, in order; ``only`` picks one row."""
+def _on_surface(registry: Any, surface: str, entry: str | None) -> list[Any]:
     rows = [r for r in registry.rows if surface in r.surfaces]
+    if entry is None:
+        return rows
+    picked = [r for r in rows if entry in r.surfaces[surface]]
+    if not picked:
+        raise PlanError(f"--entry {entry!r}: no row on surface {surface} names it")
+    return picked
+
+
+def plan(registry: Any, surface: str, cls: str, only: str | None = None,
+         entry: str | None = None) -> list[Group]:
+    """The commands ``surface`` runs for ``cls``, in order; ``only`` picks one row,
+    ``entry`` the rows bound to that one surface entry."""
+    rows = _on_surface(registry, surface, entry)
     groups = _groups(rows)
     if only is not None:
         if only not in {r.id for r in registry.rows}:

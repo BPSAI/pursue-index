@@ -30,10 +30,14 @@
 # breaks ties). `make ship-ready` (after its ship-env guard) and the two
 # release-gate runner steps run nothing else; the meta-test holds them to
 # that. On those two surfaces an entry is a label, printed with the row: the
-# old Make target or release-gate step number. autopilot entries are still
-# STEP_NAMES in src/pursue_index/tranche_autopilot/steps.py; the autopilot's
-# ship-ready entry is the rows `make ship-ready` runs. The web `test:*`
-# scripts are matched by `npm run test:<name>` in a row's cmd.
+# old Make target or release-gate step number. autopilot entries are
+# STEP_NAMES in src/pursue_index/tranche_autopilot/steps.py, and each check
+# step is one runner call, `--surface autopilot --entry <step>`, so only the
+# storage-verify call is given the storage credentials. The autopilot's
+# ship-ready entry is the rows `make ship-ready` runs, and each runnable row
+# has exactly one autopilot entry, so nothing runs twice; the meta-test holds
+# both. The web `test:*` scripts are matched by `npm run test:<name>` in a
+# row's cmd; the autopilot, ship-ready and the release gate run one set.
 #
 # Shared cmd: rows with the same cmd are one command, run once. Its block rows
 # fail on a non-zero exit; its warn rows are the WARN lines the command prints
@@ -273,7 +277,7 @@ checks:
     reason: published bytes differ from what the build wrote, the stamp is missing, or its commit is not on the published branch
     reads: [build stamp, published data, origin/main]
     decision: D-100-E7 row 8
-    after: [stamp, asset-budget-dist, python-suite, card-page-coverage, alias-destinations, web-test-api-page, web-test-lib, byte-history-in-manifest, web-test-card-provenance, web-test-csv-archive]
+    after: [stamp, asset-budget-dist, python-suite, card-page-coverage, alias-destinations, web-test-api-page, web-test-lib, byte-history-in-manifest, web-test-card-provenance, web-test-csv-archive, web-test-cards-summary, web-test-deploy-stamp]
     surfaces: {ship-ready: stamp-verify, autopilot: ship-ready}
 
   # ---- release-gate steps (ship-ready runs those labelled for it too) ----
@@ -430,7 +434,8 @@ checks:
     decision: D-100-E7 row 25
     surfaces: {release-gate: "9"}
 
-  # ---- web test:* scripts (release-gate 5c/5d and the autopilot's web-tests) ----
+  # ---- web test:* scripts (release-gate 5c/5d; ship-ready and the autopilot run
+  # the same set, the autopilot inside its ship-ready call) ----
   # release-gate 5d: the check deploy-cf runs before wrangler deploy; needs
   # web/dist.
   - id: web-test-api-page
@@ -441,7 +446,7 @@ checks:
     reads: [web/dist, worker constants]
     decision: D-100-E7 row 24
     after: [astro-build]
-    surfaces: {release-gate: "5d", ship-ready: "5d", autopilot: [web-tests, ship-ready]}
+    surfaces: {release-gate: "5d", ship-ready: "5d", autopilot: ship-ready}
 
   - id: web-test-lib
     cmd: cd web && npm run test:lib
@@ -451,7 +456,7 @@ checks:
     reads: [web sources]
     decision: D-100-E7 row 23
     after: [astro-build]
-    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: [web-tests, ship-ready]}
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
 
   - id: web-test-cards-summary
     cmd: cd web && npm run test:cards-summary
@@ -460,7 +465,8 @@ checks:
     reason: the cards-summary builder tests fail
     reads: [web scripts]
     decision: D-100-E7 row 23
-    surfaces: {autopilot: web-tests}
+    after: [astro-build]
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
 
   # release-gate 5c: PURSUE_STRICT_INVARIANTS=1 turns the byte-history tests'
   # file-missing skip into a failure, so CI cannot pass on stripped data,
@@ -476,7 +482,7 @@ checks:
     reads: [manifest, byte-history]
     decision: D-100-E7 row 22
     after: [astro-build]
-    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: [web-tests, ship-ready]}
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
 
   - id: byte-history-registry-invariants
     cmd: cd web && PURSUE_STRICT_INVARIANTS=1 NODE_OPTIONS=--test-reporter=spec npm run test:byte-history
@@ -484,7 +490,7 @@ checks:
     reason: backup state. The registry invariants (URL-stability, stale exclusions) print WARN and a CI annotation in the same run
     reads: [asset-bytes-registry.jsonl, byte-history exclusions]
     after: [astro-build]
-    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: [web-tests, ship-ready]}
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
 
   - id: byte-history-registry-file
     cmd: cd web && PURSUE_STRICT_INVARIANTS=1 NODE_OPTIONS=--test-reporter=spec npm run test:byte-history
@@ -492,7 +498,7 @@ checks:
     reason: backup state. A missing or malformed asset-bytes-registry.jsonl prints WARN and skips the registry tests, strict or not; the run still passes
     reads: [asset-bytes-registry.jsonl]
     after: [astro-build]
-    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: [web-tests, ship-ready]}
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
 
   - id: web-test-card-provenance
     cmd: cd web && npm run test:card-provenance
@@ -502,7 +508,7 @@ checks:
     reads: [card provenance payload, web/dist]
     decision: D-100-E7 row 22
     after: [astro-build]
-    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: [web-tests, ship-ready]}
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
 
   - id: card-provenance-bytes-registry
     cmd: cd web && npm run test:card-provenance
@@ -510,7 +516,7 @@ checks:
     reason: backup state. The committed-corpus checks print WARN on a missing or malformed bytes registry and read the committed fetch records instead
     reads: [asset-bytes-registry.jsonl]
     after: [astro-build]
-    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: [web-tests, ship-ready]}
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
 
   - id: web-test-csv-archive
     cmd: cd web && npm run test:csv-archive
@@ -520,7 +526,7 @@ checks:
     reads: [web scripts]
     decision: D-100-E7 row 22
     after: [astro-build]
-    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: [web-tests, ship-ready]}
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
 
   - id: web-test-deploy-stamp
     cmd: cd web && npm run test:deploy-stamp
@@ -529,7 +535,8 @@ checks:
     reason: the deploy-stamp writer tests fail
     reads: [web scripts]
     decision: D-100-E7 row 23
-    surfaces: {autopilot: web-tests}
+    after: [astro-build]
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
 
   - id: web-test-finds-built
     cmd: cd web && npm run test:finds-built
@@ -607,6 +614,7 @@ setup:
   - {surface: release-gate, entry: Install worker deps (npm ci), reason: installs the Worker's dependencies}
   - {surface: autopilot, entry: approve, reason: records the approval of a metadata-only tranche (a state change)}
   - {surface: autopilot, entry: ocr-preflight, reason: always skipped; the dry run has already refused any OCR work}
+  - {surface: autopilot, entry: web-tests, reason: "always skipped; its web test rows (release-gate 5c/5d) run in the ship-ready call, so they run once"}
   - {surface: autopilot, entry: promote, reason: runs the promote (a state change)}
   - {surface: autopilot, entry: commit, reason: commits the promote's changes (a state change)}
 

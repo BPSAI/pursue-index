@@ -213,6 +213,7 @@ class _Run:
             "changed_paths": (ctx.changed if ctx and ctx.changed else
                               {"count": 0, "by_top_dir": {}, "paths": [], "truncated": False}),
             "left_modified": self.left_modified,
+            "warnings": list(ctx.warnings) if ctx else [],
             "operator_next": (operator_next(cfg.repo_root, self.branch, cfg.tranche_sha,
                                             self.slug)
                               if done else []),
