@@ -487,11 +487,11 @@ checks:
     surfaces: {autopilot: web-tests}
 
   - id: web-test-finds-built
-    cmd: cd web && npm run test:finds-built
+    cmd: exit 1
     class: warn
     reason: run by no ship surface on its own; its test file also runs inside test:lib
     reads: [web/dist]
-    surfaces: {}
+    surfaces: {release-gate: forced}
 
   # ---- autopilot steps that check ----
   - id: data-root-preflight
