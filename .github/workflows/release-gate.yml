@@ -34,9 +34,11 @@ name: Release gate — deploy-side coherence
 #                              cleaned page is tied per page to the OCR
 #                              text published now
 #
-# Each step fails fast with an actionable one-line message so the
-# operator sees "fix X then re-push" instead of a wall of green
-# except one buried red.
+# Every check is a row of gates/checks.yaml, which says whether it blocks
+# or warns, and why. This job runs them through scripts/run_gates.py in two
+# steps: the block step fails fast with an actionable message, so the
+# operator sees "fix X then re-push" instead of a wall of green except one
+# buried red; the warn step annotates and never fails the job.
 #
 # Paths gating: scoped to files that can cause a sync gap. PRs that
 # only touch worker code or finds entries don't get blocked on
@@ -219,6 +221,13 @@ on:
       # instead of parsing the whole of pages.json. Test 9, below.
       - "worker/**"
       - "web/public/data/retrieve/**"
+      # The gate registry and its runner: a change to a row, its order or
+      # the runner changes what this job runs.
+      - "gates/checks.yaml"
+      - "scripts/run_gates.py"
+      - "scripts/_gate_plan.py"
+      - "scripts/_gate_record.py"
+      - "src/pursue_index/gates/registry.py"
   workflow_dispatch:
 
 permissions:
@@ -229,10 +238,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # actions/checkout v6.0.2 — pinned to SHA per SEC-001.
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Check out
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
 
       # actions/setup-python v6.0.0 — pinned to SHA per SEC-001.
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
         with:
           python-version: "3.12"
 
@@ -241,118 +252,13 @@ jobs:
         # imports ``pursue_index.finds_validator``, and the package
         # __init__ pulls structlog + pydantic settings — so a pytest-only
         # install ModuleNotFoundErrors on collection (red since
-        # 2026-05-28). Install the package (editable). Still far faster
-        # than the downstream npm install + Astro build, so the fail-fast
-        # ordering of these cheap gates holds.
+        # 2026-05-28). Install the package (editable). The runner itself
+        # needs only PyYAML, which the package already depends on.
         run: pip install -e . pytest
 
-      # ---------------------------------------------------------------
-      # Cheap unit gates — run first so we fail fast before npm install.
-      # ---------------------------------------------------------------
-      - name: 1+2+3+4 — Snapshot mirror coherence (4 invariants)
-        # latest.json byte-equal to build manifest; pipeline/web snapshot
-        # dirs in sync; index.json covers web side; paired snapshots
-        # byte-equal. All four invariants in one test file.
-        run: pytest tests/unit/test_snapshot_mirror_coverage.py -v
-
-      - name: 4b — GEO discovery metadata freshness (LS1.4)
-        # llms.txt / llms-full.txt describe the corpus to model crawlers. They
-        # were hand-maintained, so a tranche that added cards left them
-        # advertising the previous release with nothing to catch it. The
-        # provenance line each carries is compared against the manifest; a
-        # mismatch means regenerate with `python scripts/build_llms_txt.py`.
-        # Credential-free and offline — reads only committed files.
-        run: python scripts/build_llms_txt.py --check
-
-      - name: 4c — Derived payload coverage (every payload covers the manifest)
-        # T47.11. Freshness was gated for some surfaces; coverage was
-        # gated for none — no shipped artifact was ever asserted to
-        # cover the sources it is derived from, so a tranche could land
-        # green while search, the atlas, posters and thumbnails still
-        # described the previous release. Parametrized over the specs in
-        # tests/support/payload_specs.py, where each payload's
-        # eligibility predicate (and what it legitimately excludes) is
-        # written down in one place. Reads only committed files —
-        # latest.json and pages.json — so it needs no credentials, no
-        # NAS mount and no network, and runs here with the cheap gates
-        # rather than after the Astro build.
-        run: pytest tests/integration/test_derived_payload_coverage.py -v
-
-      - name: 4d — Static asset size budget (web/public)
-        # Fail-closed: Workers refuses any static asset over 25 MiB and the
-        # deploy fails on the first one. Every file under web/public must
-        # be <= 24 MiB (1 MiB margin), and every *.chunks.json manifest must
-        # match its parts. Fix an oversize payload with
-        # `python scripts/chunk_public_assets.py` (lossless split).
-        run: python scripts/check_asset_budget.py web/public
-
-      - name: 4d.1 — Build stamp (published bytes are what the build wrote)
-        # data/build-stamp.json records a sha256 for every published-data
-        # file and the build's commit. When it is present, every bundle file
-        # must match it and none may be missing or unstamped; a hand edit
-        # after the build fails here. Until every promote writes a stamp, a
-        # missing stamp passes with a notice. Standard library only.
-        run: python scripts/build_stamp.py verify --root .
-
-      - name: 4e — Retrieve-rows payload freshness (Worker read path)
-        # scripts/build_retrieve_rows.py derives web/public/data/retrieve/
-        # from the committed embed_index.json + pages.json; the Worker
-        # reads only this payload on /api/retrieve and /api/chat instead
-        # of parsing all of pages.json (see #159/#161). A stale committed
-        # payload here is the same class of drift as 4b/4c — reads only
-        # committed files, so it runs with the cheap gates.
-        run: python scripts/build_retrieve_rows.py --check
-
-      - name: 4f — Post-deploy verify runs with no third-party deps (#162)
-        # Regression test for the fix in PR #163: the post-deploy-verify
-        # workflow job installs no dependencies, so the script must not
-        # import pursue_index via the package path (which runs
-        # __init__.py and requires structlog/pydantic-settings).
-        run: pytest tests/unit/test_runbook_verify_deploy_isolated_import.py -v
-
-      - name: 4g — No workflow script imports pursue_index without deps (#162)
-        # Sweeps every .github/workflows/*.yml job; for any job with no
-        # `pip install` step, statically checks that its scripts don't
-        # import pursue_index at module level. Guards the whole bug class
-        # 4f fixed one instance of, so a future workflow migration can't
-        # reintroduce it elsewhere.
-        run: pytest tests/unit/test_workflow_scripts_dep_free_when_no_install.py -v
-
-      - name: 4h — QC coverage digest + per-page provenance gate
-        # scripts/build_qc_coverage.py classifies every card and exits 1 when
-        # a judged card is stale (its page content changed since the clean-QC
-        # sweep) or cannot be verified: a judged page that cannot be tied to
-        # the OCR text published now (pages-cleaned.json's per-page
-        # ocr_page_sha256 / pages_json_text_sha256), or a malformed
-        # pages-cleaned.json row (named in the output). A bundle with no
-        # judged_pages_digest has nothing to verify and passes with a notice.
-        # Reads only committed files; writes its payload to a temp path so
-        # the checkout is untouched.
-        #
-        # Fail-closed: no switch downgrades a failure. A stale or
-        # unverifiable judged page blocks the release until the cleaned
-        # asset is rebuilt beside the bundle.
-        run: python scripts/build_qc_coverage.py --out "$RUNNER_TEMP/qc-coverage.json"
-
-      - name: 5 — Citation resolution (every <Cite> in /finds)
-        # Existing test; included here for the single-status-check
-        # ergonomics. A finds entry citing a dead card_id is a silent
-        # 404 in prod editorial credibility.
-        run: pytest tests/unit/test_finds_citations.py -v
-
-      - name: 5b — Finds structural validator (every .mdx)
-        # Closes the autonomous-finds-pipeline plan's "structural
-        # validation" gate at the public-repo boundary. Catches missing
-        # frontmatter, citation density below 3, missing methodology
-        # block. Soft word-count warnings don't gate. Both human-written
-        # and bot-opened entries pass through this gate identically.
-        run: pytest tests/unit/test_finds_validator.py -v
-
-      # ---------------------------------------------------------------
-      # Build-dependent gates — need npm + Astro to produce web/dist/.
-      # ---------------------------------------------------------------
       # actions/setup-node v6.4.0 — pinned to SHA per SEC-001.
-      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+      - name: Set up Node
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
         with:
           # Node comes from web/.nvmrc (22.23.4), the one pin shared with the
           # Workers build's root .node-version; web/package.json engines is
@@ -364,77 +270,40 @@ jobs:
           cache: "npm"
           cache-dependency-path: web/package-lock.json
 
-      - name: Install web deps + build
+      - name: Install web deps
         # `npm ci` is reproducible from the committed lockfile; `npm
-        # install` would float minor versions. Build output lands in
-        # web/dist/ for the test-api-page snapshot + the coverage
-        # tests below. The verdict-bundle.ts module runs
-        # assertBundleSchema + assertBundleStatsConsistent at module
-        # scope on first import (Vaivora PR #79 round-4 P1 #1 — the
-        # asserts moved OUT of loadVerdictBundle() so they fire on
-        # import regardless of consumer call patterns); a bundle
-        # drift fails this step loudly.
+        # install` would float minor versions. Scripts stay off here; the
+        # site build (`npm run build`, with its prebuild) is the registry's
+        # astro-build row, which the runner runs after the checks of
+        # committed bytes and before the checks of web/dist.
         working-directory: web
-        run: |
-          npm ci --ignore-scripts
-          npm run build
-
-      - name: 5c — ALTR invariant tests (strict mode)
-        # The URL-stability / stale-exclusion / bundle-symmetry /
-        # byte-history-vs-manifest / schema-gate tests are the
-        # recurrence-detector gates for the 2026-05-11 pipeline
-        # misroute event and the follow-on schema drift.
-        # PURSUE_STRICT_INVARIANTS=1 turns the file-missing skip
-        # path in the byte-history tests into a hard fail so CI
-        # can't pass on stripped data. Scoped to test:byte-history
-        # + test:lib only (Nayru PR #79 round-4 P1): no point
-        # re-running test:api-page or the build-script unit tests
-        # here — they cover unrelated surfaces.
-        # The registry invariants (URL-stability, stale exclusions) are
-        # warn-only: the registry is backup-archive state, which does not
-        # gate shipping, so an offender prints a WARN line and a ::warning
-        # annotation. The spec reporter passes test stdout through at
-        # column 0 (the TAP reporter prefixes it with "# "), which is what
-        # lets the runner turn that line into an annotation.
-        # byte-history ⊆ manifest stays blocking.
-        working-directory: web
-        env:
-          PURSUE_STRICT_INVARIANTS: "1"
-          NODE_OPTIONS: --test-reporter=spec
-        run: npm run test:byte-history && npm run test:card-provenance && npm run test:csv-archive && npm run test:lib
-
-      - name: 5d — /api page drift check (worker constants, private values)
-        # The same check deploy-cf runs before `wrangler deploy`. It runs here
-        # too because deploy-cf is dispatch-only now: without this, a page
-        # change that breaks the check merges green and is found only when a
-        # fallback deploy fails. Needs the web/dist build from step 5b.
-        working-directory: web
-        run: npm run test:api-page
-
-      - name: 6a — Card-page coverage (every manifest card_id → dist page)
-        run: pytest tests/integration/test_card_page_coverage.py -v
-
-      - name: 6b — Alias destinations (every alias terminal → dist page)
-        run: pytest tests/integration/test_alias_destinations.py -v
-
-      - name: 6c — Static asset size budget (web/dist)
-        # Same gate over the built tree wrangler uploads, so an asset the
-        # build itself generates (not only what is committed under
-        # web/public) cannot slip past the 24 MiB budget.
-        run: python scripts/check_asset_budget.py web/dist
+        run: npm ci --ignore-scripts
 
       - name: Install worker deps (npm ci)
-        # Node is already set up above (web/.nvmrc, for the web build) — reused
-        # here rather than a second actions/setup-node step. worker/ has
-        # its own lockfile and is not part of the web/ npm workspace.
+        # worker/ has its own lockfile and is not part of the web/ npm
+        # workspace. Installed up front so the gate steps below only check.
         working-directory: worker
         run: npm ci
 
-      - name: 9 — Worker test suite (incl. #159/#161 cold-retrieval budget)
-        # node --test tests/*.test.js. Includes cold_memory.test.js: a
-        # child-process probe (--expose-gc) asserting a cold /api/retrieve
-        # over the committed corpus peaks under 64 MiB — half the 128 MiB
-        # Workers isolate limit — the AC #159 asked for so corpus growth
-        # regresses in CI, not production.
-        working-directory: worker
-        run: npm test
+      # ---------------------------------------------------------------
+      # The checks. Every check this job runs is a row of gates/checks.yaml,
+      # run by scripts/run_gates.py exactly as the row's `cmd` says, each
+      # distinct command once, ordered by the rows' `after:` (the checks of
+      # committed bytes, then the site build, then the checks of web/dist and
+      # the Worker suite). A row's comment in the registry says what it
+      # catches. tests/unit/test_gate_surfaces_runner.py fails if any other
+      # step here runs a check.
+      # ---------------------------------------------------------------
+      - name: Gates — block
+        # Every command with a `block` row. The first failure fails the
+        # step (and stops the run). A `warn` row that shares a block row's
+        # command is reported by that command's own WARN lines and
+        # ::warning annotations, passed through.
+        run: python scripts/run_gates.py --surface release-gate --class block
+
+      - name: Gates — warn
+        # Every command whose rows are all `warn`. A failure prints
+        # `WARN: <id>: <reason>` and a ::warning annotation; the step never
+        # fails the job.
+        continue-on-error: true
+        run: python scripts/run_gates.py --surface release-gate --class warn

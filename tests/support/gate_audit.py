@@ -12,8 +12,10 @@ import re
 from collections.abc import Iterable
 
 from pursue_index.gates.registry import GateRow, Registry
+from tests.support.gate_surfaces import Step, runner_calls
 
-__all__ = ["BACKUP_TOKENS", "SUBSET_ROW", "backup_read_violations", "stale_bindings",
+__all__ = ["BACKUP_TOKENS", "SUBSET_ROW", "backup_read_violations", "release_gate_problems",
+           "runs_a_check", "ship_ready_problems", "stale_bindings", "stale_scripts",
            "stale_unruled", "undeclared_entries", "undeclared_scripts"]
 
 # Names a blocking row may not read: backup-archive state (D-100 item 12).
@@ -23,6 +25,12 @@ BACKUP_TOKENS = ("asset-bytes-registry.jsonl", "BACKUP_R2_", "r2-mirror",
 SUBSET_ROW = ("byte-history-in-manifest", ("manifest", "byte-history"))
 _EXEMPT_DECISION = re.compile(r"^D-100-E7 row \d+\b")
 _WHERE = "has no row in gates/checks.yaml"
+# How a check starts: a surface step outside the runner may not start one.
+_CHECK_START = ("pytest", "python -m pytest", "npm test", "npm run", "node --test", "make ")
+_SEGMENTS = re.compile(r"&&|\|\||[;|\n]")
+_CD_OR_ENV = re.compile(r"^(?:cd \S+ && |[A-Z_]+=\S* )+")
+_ENV = re.compile(r"^(?:[A-Z_]+=\S*\s+)+")
+_WEB_SCRIPT = re.compile(r"npm run (test:[\w:-]+)")
 
 
 def _bound(registry: Registry, surface: str) -> set[str]:
@@ -48,6 +56,75 @@ def undeclared_scripts(registry: Registry, scripts: Iterable[str]) -> list[str]:
     return [f"web/package.json script {s!r} {_WHERE}" for s in scripts
             if not any(re.search(rf"npm run {re.escape(s)}(?![\w:-])", r.cmd)
                        for r in registry.rows)]
+
+
+def stale_scripts(registry: Registry, scripts: Iterable[str]) -> list[str]:
+    """Rows whose ``cmd`` runs a ``test:*`` script that ``web/package.json`` lacks."""
+    present = set(scripts)
+    return [f"row {r.id!r} runs web script {s!r}, which web/package.json does not define"
+            for r in registry.rows for s in _WEB_SCRIPT.findall(r.cmd) if s not in present]
+
+
+def runs_a_check(registry: Registry, command: str) -> bool:
+    """Whether ``command`` runs a registry row's command, or anything check-shaped."""
+    cores = {_CD_OR_ENV.sub("", r.cmd) for r in registry.rows}
+    if any(c in command for c in cores):
+        return True
+    for seg in _SEGMENTS.split(command):
+        seg = _ENV.sub("", seg.strip())
+        if seg.startswith(_CHECK_START) or "scripts/" in seg:
+            return True
+    return False
+
+
+def ship_ready_problems(registry: Registry, prereqs: list[str], recipe: list[str]) -> list[str]:
+    """``ship-ready`` runs the ship-env guard, then the runner, and no check of its own."""
+    out = [f"ship-ready runs {p!r} outside the runner" for p in prereqs if p != "ship-env"]
+    guard = next((r for r in registry.rows if r.id == "ship-env"), None)
+    if "ship-env" not in prereqs or not guard or guard.cls != "block" \
+            or "ship-ready" not in guard.surfaces:
+        out.append("ship-ready must first run ship-env, a block row on ship-ready")
+    calls = [c for line in recipe for c in runner_calls(line)]
+    if calls != [("ship-ready", "all")]:
+        out.append(f"ship-ready must call the runner once, for all classes: got {calls}")
+    for line in recipe:
+        bare = line.lstrip("@+- ")
+        if runner_calls(line) or bare.startswith(("#", "echo")):
+            continue
+        if runs_a_check(registry, line):
+            out.append(f"ship-ready recipe runs a check outside the runner: {line}")
+    return out
+
+
+def _runner_step_problems(steps: list[Step]) -> list[str]:
+    calls = [(c, s) for s in steps for c in runner_calls(s.run)]
+    if [c for c, _ in calls] != [("release-gate", "block"), ("release-gate", "warn")]:
+        return ["release-gate must call the runner for block, then for warn: "
+                f"got {[c for c, _ in calls]}"]
+    (_, block), (_, warn) = calls
+    out = [] if not block.continue_on_error else [
+        "release-gate block step must not continue on error"]
+    return out + ([] if warn.continue_on_error else [
+        "release-gate warn step must set continue-on-error: true"])
+
+
+def release_gate_problems(registry: Registry, steps: list[Step]) -> list[str]:
+    """Two runner steps (block, then warn); every other step is setup that checks nothing."""
+    out = _runner_step_problems(steps)
+    setup = {s.entry for s in registry.setup if s.surface == "release-gate"}
+    labels = set()
+    for step in steps:
+        if runner_calls(step.run):
+            continue
+        labels.add(step.label)
+        if step.label not in setup:
+            out.append(f"release-gate step {step.label!r} is neither a runner step "
+                       "nor declared setup")
+        elif runs_a_check(registry, step.run):
+            out.append(f"release-gate setup step {step.label!r} runs a check: "
+                       f"{step.run.strip()}")
+    return out + [f"release-gate setup entry {e!r} is not a step"
+                  for e in sorted(setup - labels)]
 
 
 def _backup_names(row: GateRow) -> list[str]:
