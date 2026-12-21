@@ -208,3 +208,10 @@ def test_the_bytes_registry_readers_left_unruled(registry: Registry) -> None:
                 "python-suite"):
         row = registry.row(rid)
         assert row.cls == "warn" or "asset-bytes-registry.jsonl" not in row.reads, rid
+
+
+def test_the_registry_root_rows_after_gr3_10(registry: Registry) -> None:
+    assert "registry-root" not in {r.row for r in registry.ruled}
+    post = registry.row("registry-root-on-promote")
+    assert post.cls == "warn" and post.surfaces == {}
+    assert "backup state" in post.reason and "post-merge" in post.reason

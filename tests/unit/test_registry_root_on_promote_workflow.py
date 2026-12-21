@@ -95,3 +95,12 @@ def test_verify_step_invokes_verify_script_with_empty_signed_source() -> None:
     assert "--registry data/asset-bytes-registry.jsonl" in cmd
     assert "--root data/registry-root.txt" in cmd
     assert '--signed-source ""' in cmd
+
+
+def test_verify_step_warns_on_a_mismatch() -> None:
+    """GR3.10 (D-100-E7 row 27): drift is a warning; the job stays green."""
+    steps = _job()["steps"]
+    verify_step = next(
+        s for s in steps if s.get("name", "").startswith("Verify registry-root")
+    )
+    assert "--mismatch-warn" in verify_step["run"]
