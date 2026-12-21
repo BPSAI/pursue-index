@@ -12,8 +12,8 @@ Also reads ``pages-cleaned.json`` (chunk-aware) for each page's committed
 ``source_page_sha256`` and recomputes each judged card's digest against
 the bundle's ``judged_pages_digest`` (R7C.15). A mismatch is a ``stale``
 card -- a re-OCR or re-clean that changed page CONTENTS without changing
-the page COUNT -- and this script's exit code fails the gate when any
-card is stale. Each judged page must also be tied, per page, to the OCR
+the page COUNT. Its verdict is dropped from the payload (the card shows
+as unjudged), a WARN line names it, and the exit code stays 0. Each judged page must also be tied, per page, to the OCR
 text published now (``pursue_index.clean.qc.page_provenance``): cleaned from
 the OCR row the corpus selects, and that OCR text is what pages.json
 publishes (or, for an image-only page, pages.json publishes a vision
@@ -234,18 +234,22 @@ def build(
     pages_cleaned_path: Path | None = None,
     asr_diff_bundle_path: Path | None = None,
     reader: _AssetReader | None = None,
+    stale_out: list[str] | None = None,
 ) -> dict:
     """Read the sources, write the coverage payload, return it.
 
     Pass the ``reader`` the verification pass will use so each chunked asset
-    is reassembled once for the whole run.
+    is reassembled once for the whole run. A card whose judged digest no
+    longer matches its pages is dropped from the bundle before the payload
+    is built, so it shows as unjudged and no verdict for bytes the judge did
+    not read is published; its id is appended to ``stale_out``.
     """
     reader = reader or _AssetReader()
     observations = json.loads(observations_path.read_text(encoding="utf-8"))
     pages = reader.read(pages_path)
-    doc = build_coverage(
-        json.loads(manifest_path.read_text(encoding="utf-8")),
-        reader.read(bundle_path),
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    bundle = reader.read(bundle_path)
+    args = (
         pages,
         observations,
         # The same rendering the search payload uses; a missing or malformed
@@ -255,6 +259,13 @@ def build(
         _asr_diff_status(asr_diff_bundle_path, pages) if asr_diff_bundle_path else {},
         load_review_record(),
     )
+    doc = build_coverage(manifest, bundle, *args)
+    stale = {c["card_id"] for c in doc["cards"] if c["status"] == "stale"}
+    if stale:
+        if stale_out is not None:
+            stale_out.extend(sorted(stale))
+        kept = [c for c in bundle["cards"] if c["card_id"] not in stale]
+        doc = build_coverage(manifest, {**bundle, "cards": kept}, *args)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
     return doc
@@ -271,8 +282,9 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
     reader = _AssetReader()
+    stale_ids: list[str] = []
     doc = build(
-        reader=reader,
+        reader=reader, stale_out=stale_ids,
         manifest_path=args.manifest, bundle_path=args.bundle,
         pages_path=args.pages, pages_cleaned_path=args.pages_cleaned,
         observations_path=args.observations,
@@ -299,12 +311,11 @@ def main() -> int:
             "(pre-R7C.15) -- staleness check skipped, judged cards verified "
             "by page_count only."
         )
-    stale_ids = sorted(c["card_id"] for c in doc["cards"] if c["status"] == "stale")
+    for card_id in stale_ids:
+        print(f"qc-coverage: WARN stale {card_id}: page content changed since the "
+              "sweep; its verdict is dropped and the card shows as unjudged")
     if stale_ids:
-        for card_id in stale_ids:
-            print(f"qc-coverage: stale {card_id}: page content changed since the sweep")
-        print(f"qc-coverage: {len(stale_ids)} stale card(s) -- failing the gate")
-        return 1
+        print(f"qc-coverage: WARN {len(stale_ids)} stale card(s) shown as unjudged")
     return 0
 
 
