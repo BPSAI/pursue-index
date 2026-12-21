@@ -127,3 +127,22 @@ def test_registry_rows_for_5_and_5b() -> None:
     assert rows["finds-validator-structure"].cls == "warn"
     assert rows["finds-validator"].cls == "block"
     assert rows["finds-validator"].cmd == rows["finds-validator-structure"].cmd
+
+
+def test_the_corpus_check_fails_only_on_blocking_errors(tmp_path: Path) -> None:
+    """The main pytest job's corpus check must not stop an entry that 5b only
+    warns about (here: two <Cite> tags, under the minimum)."""
+    sys.path.insert(0, str(ROOT / "tests" / "unit"))
+    try:
+        from test_finds_validator import committed_entry_failures
+    finally:
+        sys.path.pop(0)
+    finds = tmp_path / "finds"
+    finds.mkdir()
+    (finds / "two-cites.mdx").write_text(_FM + _TWO_CITES)
+    assert committed_entry_failures(finds) == []
+
+    (finds / "no-frontmatter.mdx").write_text(_TWO_CITES)
+    names = [name for name, _ in committed_entry_failures(finds)]
+    assert names == ["no-frontmatter.mdx"]
+
