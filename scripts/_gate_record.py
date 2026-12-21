@@ -98,13 +98,14 @@ class Record:
         verdict = "BLOCKED" if self.blocked else "ok"
         return [*lines, f"run_gates: {self.surface} --class {cls}: {tally}: {verdict}"]
 
-    def as_dict(self, cls: str) -> dict[str, Any]:
+    def as_dict(self, cls: str, entry: str | None = None) -> dict[str, Any]:
         return {
-            "surface": self.surface, "class": cls, "blocked": self.blocked,
+            "surface": self.surface, "class": cls, "entry": entry, "blocked": self.blocked,
             "failed": [r.id for r in self.rows if r.status == "fail"],
             "warnings": [r.id for r in self.rows if r.status == "warn"],
             "rows": [asdict(r) for r in self.rows],
         }
 
-    def write(self, path: Path, cls: str) -> None:
-        Path(path).write_text(json.dumps(self.as_dict(cls), indent=2) + "\n", encoding="utf-8")
+    def write(self, path: Path, cls: str, entry: str | None = None) -> None:
+        text = json.dumps(self.as_dict(cls, entry), indent=2) + "\n"
+        Path(path).write_text(text, encoding="utf-8")

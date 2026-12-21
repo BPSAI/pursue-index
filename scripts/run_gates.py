@@ -2,12 +2,15 @@
 """Run the gate registry's checks for one surface: ``gates/checks.yaml``.
 
     run_gates.py --surface {ship-ready,release-gate,autopilot} --class {block,warn,all}
-                 [--only <id>] [--json <path>] [--dry-run]
+                 [--entry <name>] [--only <id>] [--json <path>] [--dry-run]
 
 Each selected row's ``cmd`` runs as written, under bash with pipefail, from
 the repository root; a leading ``python``, ``pytest`` or ``pursue`` resolves
-to the interpreter running this script. Rows that share a ``cmd`` run it once
-(see ``_gate_plan.py`` for selection, ``--class`` and ``after:`` ordering).
+to the interpreter running this script, and ``make`` rows get it as
+``PYTHON``, so the ship-env guard checks the interpreter the ``python`` rows
+run under. Rows that share a ``cmd`` run it once (see ``_gate_plan.py`` for
+selection, ``--class`` and ``after:`` ordering). ``--entry`` runs only the rows
+bound to one entry of the surface (the autopilot calls it once per step).
 
 * A failing ``block`` row exits 1 and stops the run: what follows may depend
   on it (a stamp after a failed build).
@@ -65,6 +68,7 @@ def _child_env(shims: Path) -> dict[str, str]:
     env = dict(os.environ)
     env["PATH"] = os.pathsep.join(p for p in (str(shims), env.get("PATH", "")) if p)
     env["RUN_GATES"] = "1"  # the Makefile leaves ordering to the registry
+    env["PYTHON"] = sys.executable  # make rows (the ship-env guard) use this interpreter
     return env
 
 
@@ -120,6 +124,7 @@ def _args(argv: list[str] | None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     p.add_argument("--surface", required=True, choices=SURFACES)
     p.add_argument("--class", dest="cls", default="all", choices=gp.CLASSES)
+    p.add_argument("--entry", help="run only the rows bound to this surface entry")
     p.add_argument("--only", help="run the command of this one row (debugging)")
     p.add_argument("--json", type=Path, help="write the result record here")
     p.add_argument("--dry-run", action="store_true", help="print the commands; run none")
@@ -130,7 +135,8 @@ def _args(argv: list[str] | None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = _args(argv)
     try:
-        groups = gp.plan(gp.load(args.registry), args.surface, args.cls, args.only)
+        groups = gp.plan(gp.load(args.registry), args.surface, args.cls, args.only,
+                         args.entry)
     except gp.PlanError as exc:
         print(f"run_gates: {exc}", file=sys.stderr)
         return 2
@@ -138,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     for line in record.summary(args.cls):
         print(line)
     if args.json:
-        record.write(args.json, args.cls)
+        record.write(args.json, args.cls, args.entry)
     return 1 if record.blocked else 0
 
 
