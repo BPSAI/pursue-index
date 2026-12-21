@@ -1,0 +1,182 @@
+"""Load and validate ``gates/checks.yaml``: every ship-path check and its class.
+
+The class rule:
+
+* ``block``: a failure means the public site is wrong, broken or unsafe, or
+  leaks something private. The row names its ``harm`` and the ``decision``
+  that ratified it.
+* ``warn``: completeness, provenance, backup or archive state, QC coverage,
+  freshness. It never changes an exit code.
+
+New rows default to ``warn``; a row with no ``class`` is refused so the
+choice is always written down. Besides ``checks``, the file lists ``setup``
+entries (a surface step that runs no check, such as a dependency install) and
+``unruled`` rows (a recorded misfit with the class rule, awaiting a ruling).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+__all__ = ["CLASSES", "HARMS", "SURFACES", "GateRow", "Registry", "RegistryError",
+           "SetupEntry", "UnruledEntry", "load_registry"]
+
+CLASSES = ("block", "warn")
+HARMS = ("wrong", "broken", "unsafe", "leak")
+SURFACES = ("ship-ready", "release-gate", "autopilot")
+_REQUIRED = ("id", "cmd", "reason", "reads", "surfaces")
+_OPTIONAL = ("class", "harm", "decision", "after", "exempt")
+
+
+class RegistryError(ValueError):
+    """The registry file is malformed, or a row breaks the schema."""
+
+
+@dataclass(frozen=True)
+class GateRow:
+    id: str
+    cmd: str
+    cls: str
+    reason: str
+    reads: tuple[str, ...]
+    surfaces: dict[str, tuple[str, ...]]
+    harm: str | None = None
+    decision: str | None = None
+    after: tuple[str, ...] = ()
+    exempt: dict[str, str] | None = None
+
+
+@dataclass(frozen=True)
+class SetupEntry:
+    surface: str
+    entry: str
+    reason: str
+
+
+@dataclass(frozen=True)
+class UnruledEntry:
+    row: str
+    breaks: str
+
+
+@dataclass(frozen=True)
+class Registry:
+    rows: tuple[GateRow, ...]
+    setup: tuple[SetupEntry, ...] = ()
+    unruled: tuple[UnruledEntry, ...] = ()
+
+    def row(self, row_id: str) -> GateRow:
+        for r in self.rows:
+            if r.id == row_id:
+                return r
+        raise KeyError(row_id)
+
+
+def _str_list(value: Any, where: str) -> tuple[str, ...]:
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list) or not all(isinstance(v, str) and v for v in value):
+        raise RegistryError(f"{where}: expected a string or a list of strings")
+    return tuple(value)
+
+
+def _surfaces(raw: Any, rid: str) -> dict[str, tuple[str, ...]]:
+    if not isinstance(raw, dict):
+        raise RegistryError(f"row {rid}: surfaces must map a surface to its entry names")
+    unknown = sorted(set(raw) - set(SURFACES))
+    if unknown:
+        raise RegistryError(f"row {rid}: unknown surface {unknown}; known: {list(SURFACES)}")
+    return {s: _str_list(v, f"row {rid}: surfaces.{s}") for s, v in raw.items()}
+
+
+def _class_fields(raw: dict[str, Any], rid: str) -> str:
+    if "class" not in raw:
+        raise RegistryError(
+            f"row {rid}: no class; new rows default to `warn`: add `class: warn`, "
+            "or `class: block` with its harm and decision")
+    cls = raw["class"]
+    if cls not in CLASSES:
+        raise RegistryError(f"row {rid}: class {cls!r} is not one of {list(CLASSES)}")
+    if cls == "block":
+        if raw.get("harm") not in HARMS:
+            raise RegistryError(f"row {rid}: a block row needs harm, one of {list(HARMS)}")
+        if not isinstance(raw.get("decision"), str) or not raw["decision"].strip():
+            raise RegistryError(f"row {rid}: a block row needs a decision citing its ruling")
+    return str(cls)
+
+
+def _exempt(raw: Any, rid: str) -> dict[str, str] | None:
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) != {"decision", "read"} or \
+            not all(isinstance(v, str) and v.strip() for v in raw.values()):
+        raise RegistryError(f"row {rid}: exempt must have exactly a decision and a read")
+    return dict(raw)
+
+
+def _row(raw: Any, index: int) -> GateRow:
+    if not isinstance(raw, dict):
+        raise RegistryError(f"checks[{index}]: a row must be a mapping")
+    rid = str(raw.get("id") or f"checks[{index}]")
+    missing = [f for f in _REQUIRED if f not in raw]
+    if missing:
+        raise RegistryError(f"row {rid}: missing field(s) {missing}")
+    unknown = sorted(set(raw) - set(_REQUIRED) - set(_OPTIONAL))
+    if unknown:
+        raise RegistryError(f"row {rid}: unknown field(s) {unknown}")
+    cls = _class_fields(raw, rid)
+    return GateRow(
+        id=rid, cmd=str(raw["cmd"]), cls=cls, reason=str(raw["reason"]),
+        reads=_str_list(raw["reads"], f"row {rid}: reads") if raw["reads"] else (),
+        surfaces=_surfaces(raw["surfaces"], rid),
+        harm=raw.get("harm"), decision=raw.get("decision"),
+        after=_str_list(raw["after"], f"row {rid}: after") if raw.get("after") else (),
+        exempt=_exempt(raw.get("exempt"), rid),
+    )
+
+
+def _entries(raw: Any, name: str, fields: tuple[str, ...]) -> list[dict[str, str]]:
+    raw = raw or []
+    if not isinstance(raw, list):
+        raise RegistryError(f"{name} must be a list")
+    for i, item in enumerate(raw):
+        if not isinstance(item, dict) or set(item) != set(fields):
+            raise RegistryError(f"{name}[{i}]: expected exactly the fields {list(fields)}")
+    return raw
+
+
+def _cross_check(rows: list[GateRow], setup: list[SetupEntry],
+                 unruled: list[UnruledEntry]) -> None:
+    seen: set[str] = set()
+    for r in rows:
+        if r.id in seen:
+            raise RegistryError(f"duplicate id {r.id!r}")
+        seen.add(r.id)
+    for r in rows:
+        for dep in r.after:
+            if dep not in seen:
+                raise RegistryError(f"row {r.id}: after names unknown row {dep!r}")
+    for s in setup:
+        if s.surface not in SURFACES:
+            raise RegistryError(f"setup entry {s.entry!r}: unknown surface {s.surface!r}")
+    for u in unruled:
+        if u.row not in seen:
+            raise RegistryError(f"unruled names unknown row {u.row!r}")
+
+
+def load_registry(path: Path) -> Registry:
+    """Parse and validate the registry at ``path``; raises :class:`RegistryError`."""
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("checks"), list):
+        raise RegistryError(f"{path}: expected a mapping with a `checks` list")
+    rows = [_row(raw, i) for i, raw in enumerate(data["checks"])]
+    setup = [SetupEntry(**e) for e in _entries(data.get("setup"), "setup",
+                                                ("surface", "entry", "reason"))]
+    unruled = [UnruledEntry(**e) for e in _entries(data.get("unruled"), "unruled",
+                                                    ("row", "breaks"))]
+    _cross_check(rows, setup, unruled)
+    return Registry(tuple(rows), tuple(setup), tuple(unruled))
