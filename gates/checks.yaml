@@ -62,9 +62,17 @@ checks:
     cmd: make release-completeness
     class: block
     harm: wrong
-    reason: an AUD card would publish with no transcript, or a channel-duplicated one
+    reason: an AUD card would publish with a corrupt transcript (an unparseable sidecar line) or a channel-duplicated one
     reads: [manifest, transcript sidecars, completeness waivers, asset-bytes-registry.jsonl]
     decision: D-100-E7 row 6
+    after: [ship-env]
+    surfaces: {ship-ready: release-completeness, autopilot: ship-ready}
+
+  - id: release-completeness-missing-transcript
+    cmd: make release-completeness
+    class: warn
+    reason: completeness. An AUD card with no transcript and no waiver is named in a WARN line; its page shows no transcript rather than an empty or wrong one (a corrupt one stays blocking)
+    reads: [manifest, transcript sidecars, completeness waivers]
     after: [ship-env]
     surfaces: {ship-ready: release-completeness, autopilot: ship-ready}
 
@@ -260,13 +268,25 @@ checks:
     after: [ship-env]
     surfaces: {ship-ready: arch-check, autopilot: ship-ready}
 
+  # D-100-E7 row 12 (computer-pursue#28, GR3.2). One command, two rows: the
+  # script prints WARN for a stale hardcoded count and exits 0 (--strict keeps
+  # the old exit); every other rule still exits 1. An unreadable manifest also
+  # still fails.
   - id: staleness
     cmd: make staleness
     class: block
     harm: wrong
-    reason: docs or pages carry a hardcoded corpus count that no longer matches
+    reason: a doc or runbook carries a stale URL or path, a push-to-main or hand-run tranche-diff instruction, an unchained clean-qc publish, or a finds step without its overlap record; or the manifest is unreadable
     reads: [manifest, docs, pages]
     decision: D-100-E7 row 12
+    after: [rebuild-derivatives]
+    surfaces: {ship-ready: staleness, autopilot: ship-ready}
+
+  - id: staleness-counts
+    cmd: make staleness
+    class: warn
+    reason: docs or pages carry a hardcoded corpus count (cards, pages, agencies) that no longer matches the manifest. The script prints WARN and exits 0 (D-100-E7 row 12)
+    reads: [manifest, docs, pages]
     after: [rebuild-derivatives]
     surfaces: {ship-ready: staleness, autopilot: ship-ready}
 
@@ -299,9 +319,21 @@ checks:
   # Offline; reads only committed files.
   - id: llms-txt-fresh
     cmd: python scripts/build_llms_txt.py --check
+    class: warn
+    reason: >-
+      freshness. llms.txt describes a previous release; the command prints WARN and exits 0,
+      and make ship-ready regenerates both files (rebuild-derivatives) before the stamp
+    reads: [manifest, llms.txt]
+    surfaces: {release-gate: "4b"}
+
+  # The same command's other failure modes (an unreadable manifest, a missing
+  # llms file) exit non-zero: the checkout is broken. `--strict` restores the
+  # old exit on staleness for anyone who wants it.
+  - id: llms-txt-readable
+    cmd: python scripts/build_llms_txt.py --check
     class: block
-    harm: wrong
-    reason: llms.txt describes a previous release
+    harm: broken
+    reason: the manifest or an llms file cannot be read, so the discovery files cannot be checked
     reads: [manifest, llms.txt]
     decision: D-100-E7 row 16
     surfaces: {release-gate: "4b"}
@@ -313,9 +345,21 @@ checks:
     cmd: pytest tests/integration/test_derived_payload_coverage.py -v
     class: block
     harm: wrong
-    reason: a derived payload (search, atlas, posters, thumbnails, QC, provenance) does not cover every eligible card
+    reason: a derived payload holds a stale entry, or the QC-coverage or card-provenance payload does not cover every eligible card (a missing provenance entry fails the site build)
     reads: [manifest, pages.json, derived payloads]
     decision: D-100-E7 row 17
+    after: [rebuild-derivatives]
+    surfaces: {release-gate: "4c", ship-ready: "4c", autopilot: ship-ready}
+
+  # Row 17, missing-coverage half: a card absent from the embed index, atlas
+  # layout, video posters, thumbnails or image observations is unsearchable, off
+  # the map or unillustrated, and its page still builds. The pytest run prints
+  # the count and card ids as a WARN line and passes.
+  - id: derived-payload-coverage-missing
+    cmd: pytest tests/integration/test_derived_payload_coverage.py -v
+    class: warn
+    reason: a card is missing from the embed index, atlas layout, video posters, thumbnails or image observations (prints WARN with the count and card ids)
+    reads: [manifest, pages.json, derived payloads]
     after: [rebuild-derivatives]
     surfaces: {release-gate: "4c", ship-ready: "4c", autopilot: ship-ready}
 
@@ -384,21 +428,38 @@ checks:
     reads: [workflows, workflow scripts]
     surfaces: {release-gate: "4g"}
 
-  # release-gate 4h: exits 1 when a judged card is stale or a judged page
-  # cannot be tied to the OCR text published now. Fail-closed, no downgrade
-  # switch. Writes its payload to a temp file, so the checkout is untouched.
+  # release-gate 4h (the one run on that surface; the other surfaces get it
+  # through rebuild-derivatives, which already runs this script on the real
+  # payload): exits 1 when a judged page cannot be tied to the OCR text
+  # published now. A stale judged card is not a failure: the script drops its
+  # verdict, prints a WARN line and exits 0 (qc-stale-card below). Writes its
+  # payload to a temp file, so the checkout is untouched.
   - id: qc-coverage
     cmd: python scripts/build_qc_coverage.py --out "$(mktemp -t qc-coverage.XXXXXX.json)"
     class: block
     harm: wrong
-    reason: a judged QC card is stale or cannot be tied to the OCR text published now
+    reason: a judged QC page cannot be tied to the OCR text published now
     reads: [manifest, clean-QC bundle, pages.json, pages-cleaned.json]
-    decision: D-100-E7 row 10
+    decision: D-100-E7 row 10 (the digest-verification half; the stale-card half is qc-stale-card)
     after: [rebuild-derivatives]
     surfaces:
       release-gate: "4h"
-      ship-ready: "4h"
-      autopilot: ship-ready
+
+  # D-100-E7 row 10: a stale judged card (a verdict for bytes the judge did not
+  # read) warns. The script drops the verdict from the payload so the site
+  # shows the card as unjudged, and prints the WARN line this row passes
+  # through. On ship-ready and the autopilot it is the WARN line of
+  # rebuild-derivatives' own run of the script; on the release gate it is the
+  # WARN line of the 4h run (qc-coverage above), which shares its command.
+  - id: qc-stale-card
+    cmd: make rebuild-derivatives
+    class: warn
+    reason: >-
+      QC coverage. A judged card whose pages changed since the sweep has its
+      verdict dropped and shows as unjudged; never a stale verdict
+    reads: [clean-QC bundle, pages-cleaned.json]
+    after: [build-commit]
+    surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
 
   # release-gate 5: a finds entry citing a dead card_id is a public 404.
   - id: finds-citations

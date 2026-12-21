@@ -70,4 +70,4 @@ def test_generator_regenerates_the_line_from_data_and_check_sees_drift(tmp_path)
 
     bundle["verdicts"][f"{3:016x}"] = {"category": "content_change"}
     (data / "verdict-bundle.json").write_text(json.dumps(bundle), encoding="utf-8")
-    assert _run(root, "--check").returncode == 1
+    assert _run(root, "--check", "--strict").returncode == 1
