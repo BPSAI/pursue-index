@@ -62,9 +62,17 @@ checks:
     cmd: make release-completeness
     class: block
     harm: wrong
-    reason: an AUD card would publish with no transcript, or a channel-duplicated one
+    reason: an AUD card would publish with a corrupt transcript (an unparseable sidecar line) or a channel-duplicated one
     reads: [manifest, transcript sidecars, completeness waivers, asset-bytes-registry.jsonl]
     decision: D-100-E7 row 6
+    after: [ship-env]
+    surfaces: {ship-ready: release-completeness, autopilot: ship-ready}
+
+  - id: release-completeness-missing-transcript
+    cmd: make release-completeness
+    class: warn
+    reason: completeness. An AUD card with no transcript and no waiver is named in a WARN line; its page shows no transcript rather than an empty or wrong one (a corrupt one stays blocking)
+    reads: [manifest, transcript sidecars, completeness waivers]
     after: [ship-env]
     surfaces: {ship-ready: release-completeness, autopilot: ship-ready}
 

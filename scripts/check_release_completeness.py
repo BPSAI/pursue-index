@@ -5,12 +5,16 @@ registered: the ``pages.json`` coverage spec is ``require_no_missing=False`` by
 design and the poster gate only fires in CI on a pull request. This is the
 first target of ``make ship-ready``.
 
-Three independent checks, all reported before exiting (the A/V bytes one warns only):
+Three independent checks, all reported before exiting (the A/V bytes one and a
+missing transcript warn only):
 
-* **Transcripts** — every AUD card in the manifest needs
+* **Transcripts** — every AUD card in the manifest should have
   ``<ocr_dir>/<card_id>/pages.jsonl`` with an ``engine: assemblyai`` row, or a
   committed waiver row (``card_id`` + ``reason``) in
-  ``data/transcript-waivers.jsonl``. Honoured waivers are printed.
+  ``data/transcript-waivers.jsonl``. Honoured waivers are printed. A card with
+  neither prints a ``WARN:`` line and does not fail (D-100-E7 row 6; the card
+  page shows "no transcript"). A sidecar with an unparseable line is corrupt
+  and fails.
 * **A/V bytes (warn-only)** — every VID/AUD card should have a registry row
   whose ``current_key`` is ``<card_id>.<ext>`` for an audio/video extension.
   (A paired PDF's ``<card_id>.pdf`` row is not the A/V bytes.) A card without
@@ -69,6 +73,7 @@ class Report:
     missing_transcripts: list[str] = field(default_factory=list)
     missing_bytes: list[str] = field(default_factory=list)
     duplicated: list[str] = field(default_factory=list)
+    corrupt: list[str] = field(default_factory=list)
     waived: list[tuple[str, str]] = field(default_factory=list)
     checked_aud: int = 0
     checked_av: int = 0
@@ -76,7 +81,9 @@ class Report:
     @property
     def problems(self) -> int:
         # missing_bytes is deliberately absent: it reads backup-archive state.
-        return len(self.missing_transcripts) + len(self.duplicated)
+        # missing_transcripts is absent too (D-100-E7 row 6): a card with no
+        # transcript shows as "no transcript" on its page; only a corrupt one blocks.
+        return len(self.corrupt) + len(self.duplicated)
 
 
 def _read_jsonl(path: Path, label: str) -> list[dict[str, Any]]:
@@ -132,23 +139,27 @@ def load_av_keys(registry: Path) -> set[str]:
     return {str(r["current_key"]) for r in rows if r.get("current_key")}
 
 
-def _sidecar_rows(pages_path: Path) -> list[dict[str, Any]] | None:
-    """The assemblyai rows of a card's sidecar, or ``None`` when it has none."""
+def _sidecar_rows(pages_path: Path) -> tuple[list[dict[str, Any]] | None, bool]:
+    """``(assemblyai rows or None when it has none, any line unparseable)``."""
     if not pages_path.exists():
-        return None
+        return None, False
     try:
         lines = pages_path.read_text(encoding="utf-8").splitlines()
     except OSError as exc:
         raise CompletenessError(f"cannot read sidecar {pages_path}: {exc}") from exc
     rows: list[dict[str, Any]] = []
+    corrupt = False
     for line in lines:
+        if not line.strip():
+            continue
         try:
             row = json.loads(line)
         except json.JSONDecodeError:
+            corrupt = True
             continue
         if isinstance(row, dict) and row.get("engine") == TRANSCRIPT_ENGINE:
             rows.append(row)
-    return rows or None
+    return rows or None, corrupt
 
 
 def _utterances(rows: list[dict[str, Any]]) -> list[dict[str, object]]:
@@ -170,8 +181,10 @@ def check_transcripts(
     aud_ids: list[str], ocr_dir: Path, waivers: dict[str, str], report: Report
 ) -> None:
     for card_id in aud_ids:
-        rows = _sidecar_rows(ocr_dir / card_id / "pages.jsonl")
-        if rows is None:
+        rows, corrupt = _sidecar_rows(ocr_dir / card_id / "pages.jsonl")
+        if corrupt:
+            report.corrupt.append(card_id)
+        elif rows is None:
             if card_id in waivers:
                 report.waived.append((card_id, waivers[card_id]))
             else:
@@ -209,7 +222,13 @@ def run_checks(manifest: Path, data_root: Path, registry: Path, waivers_path: Pa
 
 def render(report: Report) -> list[str]:
     lines = [f"waived transcript: {cid} — {why}" for cid, why in report.waived]
-    lines += [f"missing transcript: {cid}" for cid in report.missing_transcripts]
+    lines += [
+        f"WARN: missing transcript: {cid} (the card page shows no transcript; not a ship blocker)"
+        for cid in report.missing_transcripts
+    ]
+    lines += [
+        f"corrupt transcript: {cid} (a sidecar line is not valid JSON)" for cid in report.corrupt
+    ]
     lines += [
         f"WARN: no registered A/V bytes: {cid} (no registry row with current_key "
         f"{cid}.<ext>): the registry stands in for the backup archive; not a ship blocker"
@@ -222,12 +241,13 @@ def render(report: Report) -> list[str]:
     counts = (
         f"{report.checked_aud} AUD, {report.checked_av} VID/AUD checked, "
         f"{len(report.waived)} waived, "
+        f"{len(report.missing_transcripts)} missing transcript (warn-only), "
         f"{len(report.missing_bytes)} A/V card(s) with no registry row (warn-only)"
     )
     if report.problems:
         lines.append(
             f"release completeness: {report.problems} problem(s) — "
-            f"{len(report.missing_transcripts)} missing transcript, "
+            f"{len(report.corrupt)} corrupt, "
             f"{len(report.duplicated)} channel-duplicated ({counts})"
         )
     else:
