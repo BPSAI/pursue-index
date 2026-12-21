@@ -17,6 +17,7 @@ if str(_REPO / "scripts") not in sys.path:
 import _tranche_classify as classify  # noqa: E402
 
 from pursue_index.tranche_manifest import display_rows_by_card_id  # noqa: E402
+from tests.support.committed_registry import committed_registry_lines  # noqa: E402
 
 CID = "c1c59236394f7b14"
 
@@ -24,9 +25,7 @@ CID = "c1c59236394f7b14"
 def _data():
     """The card's committed rows up to its newest DVIDS (video) row: the scenario this
     replay pins. Later appends (e.g. a re-observation of the PDF) must not move it."""
-    rows = [json.loads(line) for line in
-            (_REPO / "data" / "asset-bytes-registry.jsonl").read_text().splitlines()
-            if CID in line]
+    rows = [json.loads(line) for line in committed_registry_lines() if CID in line]
     last_video = max(i for i, r in enumerate(rows)
                      if r["asset_url"].startswith("https://www.dvidshub.net/"))
     registry = rows[: last_video + 1]

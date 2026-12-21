@@ -15,8 +15,8 @@ from pursue_index.gates.registry import GateRow, Registry
 from tests.support.gate_surfaces import Step, runner_calls
 
 __all__ = ["BACKUP_TOKENS", "SUBSET_ROW", "backup_read_violations", "release_gate_problems",
-           "runs_a_check", "ship_ready_problems", "stale_bindings", "stale_ruled",
-           "stale_scripts", "stale_unruled", "undeclared_entries", "undeclared_scripts"]
+           "runs_a_check", "ship_ready_problems", "stale_bindings", "stale_scripts",
+           "stale_unruled", "undeclared_entries", "undeclared_scripts"]
 
 # Names a blocking row may not read: backup-archive state (D-100 item 12).
 BACKUP_TOKENS = ("asset-bytes-registry.jsonl", "BACKUP_R2_", "r2-mirror",
@@ -159,17 +159,11 @@ def backup_read_violations(registry: Registry) -> list[str]:
     return out
 
 
-def _stale(registry: Registry, kind: str, rows: Iterable[str]) -> list[str]:
-    return [f"{kind} row {rid!r} no longer reads backup state as a block row; remove it"
-            for rid in rows
-            if (row := registry.row(rid)).cls != "block" or not _backup_names(row)]
-
-
 def stale_unruled(registry: Registry) -> list[str]:
-    """``unruled`` entries whose row no longer breaks the rule: remove them."""
-    return _stale(registry, "unruled", (u.row for u in registry.unruled))
-
-
-def stale_ruled(registry: Registry) -> list[str]:
-    """``ruled`` entries whose row no longer reads backup state: remove them."""
-    return _stale(registry, "ruled", (r.row for r in registry.ruled))
+    """``unruled`` and ``ruled`` entries whose row no longer reads backup state as
+    a block row: remove them. Each message names its list."""
+    listed = [("unruled", u.row) for u in registry.unruled] + \
+        [("ruled", r.row) for r in registry.ruled]
+    return [f"{kind} row {rid!r} no longer reads backup state as a block row; remove it"
+            for kind, rid in listed
+            if (row := registry.row(rid)).cls != "block" or not _backup_names(row)]

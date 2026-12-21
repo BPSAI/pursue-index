@@ -138,13 +138,13 @@ def test_a_ruled_block_row_reading_the_registry_is_excused(
     reg = _reading_registry(fixture_repo, _RULED)
     assert audit.backup_read_violations(reg) == []
     assert reg.row("snapshot-mirror").reads == ("manifest", "asset-bytes-registry.jsonl")
-    assert audit.stale_ruled(reg) == []
+    assert audit.stale_unruled(reg) == []
 
 
 def test_a_ruled_row_that_no_longer_reads_backup_state_is_named(
         fixture_repo: dict[str, Path]) -> None:
     fixture_repo["registry"].write_text(fixture_repo["registry"].read_text() + _RULED)
-    found = audit.stale_ruled(load_registry(fixture_repo["registry"]))
+    found = audit.stale_unruled(load_registry(fixture_repo["registry"]))
     assert found == ["ruled row 'snapshot-mirror' no longer reads backup state "
                      "as a block row; remove it"]
 
@@ -175,7 +175,6 @@ def test_every_web_test_script_has_a_row_and_every_row_a_script(registry: Regist
 def test_no_block_row_reads_backup_state(registry: Registry) -> None:
     assert audit.backup_read_violations(registry) == []
     assert audit.stale_unruled(registry) == []
-    assert audit.stale_ruled(registry) == []
 
 
 def test_release_completeness_is_ruled_not_unruled(registry: Registry) -> None:
@@ -199,3 +198,13 @@ def test_an_edit_to_the_registry_runs_the_python_suite() -> None:
 def test_test_target_uses_the_repo_interpreter() -> None:
     _, recipe = surfaces.make_target(ROOT / "Makefile", "test")
     assert recipe == ["$(PYTHON) -m pytest"]
+
+
+def test_the_bytes_registry_readers_left_unruled(registry: Registry) -> None:
+    # GR3.11: the byte-history run, the rebuild and the site build warn on a
+    # missing or malformed bytes registry; only registry-root (GR3.10) waits.
+    assert [u.row for u in registry.unruled] == ["registry-root"]
+    for rid in ("byte-history-registry-file", "rebuild-derivatives", "astro-build",
+                "python-suite"):
+        row = registry.row(rid)
+        assert row.cls == "warn" or "asset-bytes-registry.jsonl" not in row.reads, rid

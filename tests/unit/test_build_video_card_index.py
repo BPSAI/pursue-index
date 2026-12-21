@@ -98,20 +98,12 @@ def test_build_dedupes_repeated_card_ids(tmp_path: Path) -> None:
     assert out["count"] == 1
 
 
-def test_build_tolerates_blank_and_malformed_lines(tmp_path: Path) -> None:
+def test_build_tolerates_blank_lines(tmp_path: Path) -> None:
+    # A malformed line is another matter: the whole registry is then unusable
+    # and the committed payload is kept (test_bytes_registry_unavailable.py).
     registry = tmp_path / "registry.jsonl"
     out_path = tmp_path / "out.json"
-    registry.write_text(
-        "\n".join(
-            [
-                "",
-                "not json at all",
-                _reg_line("good", "good.mp4"),
-                "   ",
-            ]
-        )
-        + "\n"
-    )
+    registry.write_text("\n".join(["", _reg_line("good", "good.mp4"), "   "]) + "\n")
 
     build_video_card_index.build(registry_path=registry, out_path=out_path)
 

@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests.support.committed_registry import committed_registry_rows
 from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -165,12 +166,10 @@ def _corpus_bytes() -> int:
     """Bytes of every published asset at its latest registry row, keyed per asset
     (card + asset URL), so a card's other asset never stands in for this one."""
     reg: dict[tuple[str, str], dict] = {}
-    for line in (ROOT / "data/asset-bytes-registry.jsonl").read_text().splitlines():
-        if line.strip():
-            row = json.loads(line)
-            key = (row["card_id"], row["asset_url"])
-            if key not in reg or row["fetched_at"] >= reg[key]["fetched_at"]:
-                reg[key] = row
+    for row in committed_registry_rows():
+        key = (row["card_id"], row["asset_url"])
+        if key not in reg or row["fetched_at"] >= reg[key]["fetched_at"]:
+            reg[key] = row
     cards = json.loads((ROOT / "data/manifests/latest.json").read_text())["cards"]
     keys = [
         (c["card_id"], str(c["asset_url"]))

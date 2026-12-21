@@ -130,7 +130,9 @@ OBSERVED = [
 def test_replaying_the_nine_observed_fetches_against_the_real_data_reports_no_drift(
     tmp_path, monkeypatch, capsys
 ):
-    registry = r2.load_registry(_REPO / "data" / "asset-bytes-registry.jsonl")
+    from tests.support.committed_registry import committed_registry_path
+
+    registry = r2.load_registry(committed_registry_path())
     cards = {c["card_id"]: c for c in json.loads(
         (_REPO / "data" / "manifests" / "latest.json").read_text())["cards"]
         if c["asset_type"] == "PDF"}

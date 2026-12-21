@@ -13,6 +13,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from tests.support.committed_registry import committed_registry_lines
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA = REPO_ROOT / "data"
 RECEIPT = DATA / "tranche-diffs" / "tranche-diff-096ef2c0058a"
@@ -59,7 +61,8 @@ def receipt_time_registry(out: Path, extra_rows: list[dict] | None = None) -> Pa
         return {c["card_id"] for c in json.loads(path.read_text())["cards"]}
 
     added = ids(NEW_MANIFEST) - ids(OLD_MANIFEST)
-    lines = (DATA / "asset-bytes-registry.jsonl").read_text().splitlines()
-    kept = [ln for ln in lines if ln.strip() and json.loads(ln)["card_id"] not in added]
+    # Skips the test (WARN reason) when the committed registry is unusable.
+    lines = committed_registry_lines(DATA / "asset-bytes-registry.jsonl")
+    kept = [ln for ln in lines if json.loads(ln)["card_id"] not in added]
     out.write_text("\n".join(kept + [json.dumps(r) for r in extra_rows or []]) + "\n")
     return out
