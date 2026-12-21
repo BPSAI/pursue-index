@@ -113,17 +113,6 @@ checks:
     after: [build-commit]
     surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
 
-  - id: rebuild-derivatives-bytes-registry
-    cmd: make rebuild-derivatives
-    class: warn
-    reason: >-
-      backup state. A missing or malformed bytes registry prints WARN; byte-history,
-      the video-card index and the video posters keep their committed payloads, and
-      card provenance keeps the committed fetch record of each unchanged source
-    reads: [asset-bytes-registry.jsonl]
-    after: [build-commit]
-    surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
-
   - id: byte-history-verdicts
     cmd: make rebuild-derivatives
     class: warn
@@ -137,6 +126,17 @@ checks:
     class: warn
     reason: backup state. A missing NAS r2-mirror warns and keeps the committed posters
     reads: [manifest, r2-mirror]
+    after: [build-commit]
+    surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
+
+  - id: rebuild-derivatives-bytes-registry
+    cmd: make rebuild-derivatives
+    class: warn
+    reason: >-
+      backup state. A missing or malformed bytes registry prints WARN; byte-history,
+      the video-card index and the video posters keep their committed payloads, and
+      card provenance keeps the committed fetch record of each unchanged source
+    reads: [asset-bytes-registry.jsonl]
     after: [build-commit]
     surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
 
