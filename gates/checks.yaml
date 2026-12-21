@@ -154,6 +154,20 @@ checks:
     after: [rebuild-derivatives]
     surfaces: {ship-ready: registry-root, autopilot: ship-ready}
 
+  # D-100-E7 row 27, post-merge: runs in registry-root-on-promote.yml after a
+  # push to main, on no ship-path surface, so `surfaces` is empty. A root
+  # that does not match the registry warns with both roots and the job stays
+  # green; a missing root file or registry stays an error. The daily signed
+  # verify (verify-registry-root) is unchanged.
+  - id: registry-root-on-promote
+    cmd: python scripts/verify_registry_root.py --registry data/asset-bytes-registry.jsonl --root data/registry-root.txt --signed-source "" --mismatch-warn
+    class: warn
+    reason: >-
+      backup state, post-merge. The committed registry root not matching the
+      registry is reported as a warning with both roots and the job stays green
+    reads: [asset-bytes-registry.jsonl, registry-root.txt]
+    surfaces: {}
+
   - id: snapshot-rotate
     cmd: make snapshot-rotate
     class: block
@@ -621,8 +635,7 @@ setup:
 # Block rows that read backup state today, recorded as they behave. Each needs
 # its own ruling; the meta-test fails if one stops reading backup state, so
 # this list can only shrink.
-unruled:
-  - {row: registry-root, breaks: the registry root is computed from asset-bytes-registry.jsonl and fails on a missing or empty registry}
+unruled: []
 
 # Block rows that read backup state and have a ruling that keeps them
 # blocking. The row keeps its declared reads, so the audit still sees them;
@@ -633,3 +646,11 @@ ruled:
     ruling: >-
       the operator's ruling (2026-12-19): a missing or unparseable registry
       file is a broken checkout, not backup state, and stays blocking
+  # GR3.10: `make registry-root` recomputes the root and fails only when the
+  # registry is missing or empty, which is a broken checkout, so it stays
+  # blocking. The mismatch check is the post-merge row registry-root-on-promote.
+  - row: registry-root
+    ruling: >-
+      the operator's ruling (2026-12-19): a missing or unparseable registry
+      file is a broken checkout, not backup state, and stays blocking; the
+      recompute fails on nothing else

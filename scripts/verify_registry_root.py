@@ -32,6 +32,9 @@ Exit codes:
       attested to — see the signature-verify lane for that side).
   1 — mismatch, missing root file, corrupt root file. Workflow
       should file a ``registry-root-mismatch`` issue.
+
+With ``--mismatch-warn`` (the post-merge check) a mismatch prints a
+``::warning::`` with both roots and exits 0; the other failures stay 1.
 """
 
 from __future__ import annotations
@@ -148,6 +151,16 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
             " the baseline tag."
         ),
     )
+    parser.add_argument(
+        "--mismatch-warn",
+        action="store_true",
+        help=(
+            "Report a root mismatch as a ::warning:: naming both roots and"
+            " exit 0 (the post-merge check; registry-root drift is backup"
+            " state). A missing or corrupt root file, or a missing or"
+            " malformed registry, stays an error."
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -182,6 +195,19 @@ def main(argv: list[str] | None = None) -> int:
             f" {row_count} rows ({first_ts} → {last_ts})"
         )
         return 0
+    if args.mismatch_warn:
+        print(
+            "::warning::registry-root mismatch (backup state, job stays green):"
+            f" expected={stored} actual={recomputed} - the registry was edited"
+            " without refreshing registry-root.txt, OR one of the two files"
+            " has been tampered with; run `make registry-root` and have the"
+            " operator sign the tag"
+        )
+        return 0
+    return _fail_on_mismatch(args, stored, recomputed)
+
+
+def _fail_on_mismatch(args: argparse.Namespace, stored: str, recomputed: str) -> int:
     print(
         f"::error::registry-root mismatch: stored={stored[:16]}...,"
         f" recomputed={recomputed[:16]}... — the registry was edited"
