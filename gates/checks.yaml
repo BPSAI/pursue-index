@@ -260,13 +260,25 @@ checks:
     after: [ship-env]
     surfaces: {ship-ready: arch-check, autopilot: ship-ready}
 
+  # D-100-E7 row 12 (computer-pursue#28, GR3.2). One command, two rows: the
+  # script prints WARN for a stale hardcoded count and exits 0 (--strict keeps
+  # the old exit); every other rule still exits 1. An unreadable manifest also
+  # still fails.
   - id: staleness
     cmd: make staleness
     class: block
     harm: wrong
-    reason: docs or pages carry a hardcoded corpus count that no longer matches
+    reason: a doc or runbook carries a stale URL or path, a push-to-main or hand-run tranche-diff instruction, an unchained clean-qc publish, or a finds step without its overlap record; or the manifest is unreadable
     reads: [manifest, docs, pages]
     decision: D-100-E7 row 12
+    after: [rebuild-derivatives]
+    surfaces: {ship-ready: staleness, autopilot: ship-ready}
+
+  - id: staleness-counts
+    cmd: make staleness
+    class: warn
+    reason: docs or pages carry a hardcoded corpus count (cards, pages, agencies) that no longer matches the manifest. The script prints WARN and exits 0 (D-100-E7 row 12)
+    reads: [manifest, docs, pages]
     after: [rebuild-derivatives]
     surfaces: {ship-ready: staleness, autopilot: ship-ready}
 
