@@ -70,7 +70,7 @@ from pursue_index.release.chunked_asset import asset_exists
 from tests.support.payload_coverage import (
     CoverageResult,
     PayloadSpec,
-    describe_failure,
+    check_coverage,
     evaluate,
     json_loader,
 )
@@ -109,5 +109,7 @@ def test_payload_covers_its_eligible_manifest_entries(spec: PayloadSpec) -> None
     without re-deriving the diff by hand.
     """
     result: CoverageResult = evaluate(spec, _LOAD)
-    if not result.ok:
-        pytest.fail(describe_failure(result))
+    try:
+        check_coverage(result)
+    except AssertionError as exc:
+        pytest.fail(str(exc), pytrace=False)

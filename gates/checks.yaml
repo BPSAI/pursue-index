@@ -321,9 +321,21 @@ checks:
     cmd: pytest tests/integration/test_derived_payload_coverage.py -v
     class: block
     harm: wrong
-    reason: a derived payload (search, atlas, posters, thumbnails, QC, provenance) does not cover every eligible card
+    reason: a derived payload holds a stale entry, or the QC-coverage or card-provenance payload does not cover every eligible card (a missing provenance entry fails the site build)
     reads: [manifest, pages.json, derived payloads]
     decision: D-100-E7 row 17
+    after: [rebuild-derivatives]
+    surfaces: {release-gate: "4c", ship-ready: "4c", autopilot: ship-ready}
+
+  # Row 17, missing-coverage half: a card absent from the embed index, atlas
+  # layout, video posters, thumbnails or image observations is unsearchable, off
+  # the map or unillustrated, and its page still builds. The pytest run prints
+  # the count and card ids as a WARN line and passes.
+  - id: derived-payload-coverage-missing
+    cmd: pytest tests/integration/test_derived_payload_coverage.py -v
+    class: warn
+    reason: a card is missing from the embed index, atlas layout, video posters, thumbnails or image observations (prints WARN with the count and card ids)
+    reads: [manifest, pages.json, derived payloads]
     after: [rebuild-derivatives]
     surfaces: {release-gate: "4c", ship-ready: "4c", autopilot: ship-ready}
 
