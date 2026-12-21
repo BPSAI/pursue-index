@@ -22,9 +22,10 @@ name: web-audit
 # manifest or lockfile of web/ or worker/ changed, or when the gate, its
 # inputs or this workflow changed. Any other covered path (web/src/data, pages,
 # Worker code) still runs the audit but only warns: the advisories are printed
-# as a ::warning:: and the check stays green. Scheduled and manual runs are
-# warn-only too; when they warn, the `track` job opens or updates ONE tracking
-# issue in a private repository. The `audit` job is credential-free:
+# as a ::warning:: and the check stays green. Scheduled and manual runs block
+# (a red run), as before. On those, whenever the audit found advisories (a
+# gate step failed), the `track` job opens or updates ONE tracking issue in a
+# private repository. The `audit` job is credential-free:
 # read-only token, no secrets. Only `track` reads a secret, and it never runs
 # for a pull request.
 on:
@@ -62,7 +63,7 @@ jobs:
       # has none (first PR after it is added, unreadable base) the audit runs.
       # Paths are NUL-separated and unquoted; --no-renames lists both sides of
       # a move. If the diff can't be computed the classifier gets no input and
-      # fails safe to auditing. Non-PR events always audit, in warn mode.
+      # fails safe to auditing. Non-PR events always audit, in block mode.
       #
       # The classifier prints false (skip), warn, or true (block). false/true
       # are the old boolean contract, so the first PR after this lands, which
@@ -82,8 +83,6 @@ jobs:
             if git show "$BASE_SHA:scripts/web_audit_paths_changed.py" > "$classifier"; then
               verdict=$( { git -c core.quotePath=false diff --no-renames --name-only -z "$BASE_SHA...$HEAD_SHA" || true; } | python3 -I "$classifier") || verdict=true
             fi
-          else
-            verdict=warn
           fi
           # Only an explicit "false" skips and only an explicit "warn" warns;
           # an empty or odd result audits as blocking.
@@ -185,7 +184,7 @@ jobs:
       # The Worker ships at runtime, so there are no build-only exemptions:
       # any high or critical advisory fails.
       - name: npm audit (Worker production dependencies)
-        if: steps.changes.outputs.audit == 'true'
+        if: ${{ !cancelled() && steps.changes.outputs.audit == 'true' }}
         run: |
           dir=$(mktemp -d "$RUNNER_TEMP/audit-worker.XXXXXX")
           user_rc=$(mktemp "$RUNNER_TEMP/empty-user-npmrc.XXXXXX")
@@ -195,7 +194,7 @@ jobs:
           npm audit --omit=dev --json --registry=https://registry.npmjs.org/ --userconfig="$user_rc" --globalconfig="$global_rc" > "$RUNNER_TEMP/worker-audit.json" || true
       - name: Gate (Worker, runtime)
         id: gate_worker
-        if: steps.changes.outputs.audit == 'true'
+        if: ${{ !cancelled() && steps.changes.outputs.audit == 'true' }}
         continue-on-error: ${{ steps.changes.outputs.mode == 'warn' }}
         env:
           GATE: ${{ steps.inputs.outputs.gate }}
@@ -204,14 +203,19 @@ jobs:
           python3 -I "$GATE" "$RUNNER_TEMP/worker-audit.json" --runtime > "$RUNNER_TEMP/gate-worker.txt" 2>&1 || rc=$?
           cat "$RUNNER_TEMP/gate-worker.txt"
           exit "$rc"
-      # Warn mode only reaches this step: in block mode a failed gate has
-      # already failed the job. Prints the warning and hands the (truncated)
-      # advisory text to the `track` job as data, with a random delimiter.
-      - name: Report advisories (warn mode)
+      # Runs after a failed gate in either mode (!cancelled(), so a blocking
+      # failure does not skip it; the job still ends red). In warn mode it
+      # prints the warning; in both it hands the (truncated) advisory text to
+      # the `track` job as data, with a random delimiter.
+      - name: Report advisories
         id: report
-        if: steps.changes.outputs.audit == 'true' && (steps.gate_web.outcome == 'failure' || steps.gate_worker.outcome == 'failure')
+        if: ${{ !cancelled() && steps.changes.outputs.audit == 'true' && (steps.gate_web.outcome == 'failure' || steps.gate_worker.outcome == 'failure') }}
+        env:
+          MODE: ${{ steps.changes.outputs.mode }}
         run: |
-          echo "::warning title=web-audit advisories::The npm advisory audit reported advisories. This run is warn-only; the gate output above lists them."
+          if [ "$MODE" = "warn" ]; then
+            echo "::warning title=web-audit advisories::The npm advisory audit reported advisories. This run is warn-only; the gate output above lists them."
+          fi
           delim="ADV_$(openssl rand -hex 12)"
           {
             echo "warned=true"
@@ -225,13 +229,14 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
   # Opens or updates the one tracking issue in a private repository when a
-  # scheduled or manual audit warned. Never runs for a pull request. The token
+  # scheduled or manual audit found advisories (it runs even though that audit
+  # job failed, hence always()). Never runs for a pull request. The token
   # is a repository secret; when it is absent the step warns and exits 0, it
   # never fails the run. The advisory text arrives through env, never inlined.
   track:
     name: web-audit-track
     needs: audit
-    if: needs.audit.outputs.warned == 'true' && github.event_name != 'pull_request'
+    if: ${{ always() && needs.audit.outputs.warned == 'true' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

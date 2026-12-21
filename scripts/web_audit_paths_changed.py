@@ -17,7 +17,8 @@ the web app, the Worker, the gate or the Node pin changed.
 Fails safe: empty input (no diff could be computed) prints ``true``, and so
 does any C-quoted path. Blocking paths are the package manifests and lockfiles
 of web/ and worker/, plus everything that changes what the gate decides (the
-gate, its helpers, this file, the workflow, the Node pin, any .npmrc). Any
+gate, its helpers, its exemption allowlist web/audit-build-only.json, this
+file, the workflow, the Node pin, any .npmrc). Any
 other audited path (web/src/data, pages, worker code) only warns.
 
 The workflow runs the BASE branch's copy of this file, so a pull request
@@ -57,6 +58,8 @@ BLOCKING_FILES = {
     "worker/package.json",
     "worker/package-lock.json",
     "web/.nvmrc",
+    # The gate's advisory-exemption allowlist, read from base by the workflow.
+    "web/audit-build-only.json",
 }
 
 

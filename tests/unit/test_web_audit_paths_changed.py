@@ -217,7 +217,6 @@ def test_package_manifests_and_lockfiles_block(path):
         "web/src/data/finds/f1.json",
         "web/src/pages/index.astro",
         "worker/index.js",
-        "web/audit-build-only.json",
     ],
 )
 def test_other_covered_paths_warn(path):
@@ -230,6 +229,7 @@ def test_other_covered_paths_warn(path):
         "scripts/web_audit_gate.py",
         "scripts/_web_audit_graph.py",
         ".github/workflows/web-audit.yml",
+        "web/audit-build-only.json",
         ".node-version",
         ".npmrc",
         "web/.npmrc",

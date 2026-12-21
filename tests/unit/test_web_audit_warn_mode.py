@@ -81,10 +81,36 @@ def test_an_unrelated_diff_skips_the_audit():
     assert _changes("pull_request", NEW, ["docs/a.md"])["audit"] == "false"
 
 
-def test_scheduled_and_manual_runs_audit_in_warn_mode():
+def test_scheduled_and_manual_runs_audit_in_block_mode():
     for event in ("schedule", "workflow_dispatch"):
         out = _changes(event, None, [])
-        assert (out["audit"], out["mode"]) == ("true", "warn")
+        assert (out["audit"], out["mode"]) == ("true", "block")
+
+
+def test_every_gate_input_read_from_base_is_a_blocking_path():
+    """Whatever the "inputs" step reads from the base commit decides the
+    audit, so a change to it must never be downgraded to a warning."""
+    run = next(s for s in _wf()["jobs"]["audit"]["steps"] if s.get("id") == "inputs")["run"]
+    for path in ("scripts/web_audit_gate.py", "web/audit-build-only.json"):
+        assert path in run, path
+        assert _classify(path) == "block", path
+
+
+def _classify(path: str) -> str:
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import web_audit_paths_changed as pc
+
+    return pc.classify(path)
+
+
+def test_the_tracking_job_runs_after_a_failed_scheduled_gate():
+    job = _wf()["jobs"]["track"]
+    assert "always()" in job["if"]
+    steps = {s.get("id"): s for s in _wf()["jobs"]["audit"]["steps"]}
+    assert "always()" in steps["report"]["if"] or "!cancelled()" in steps["report"]["if"]
+    assert "!cancelled()" in steps["gate_worker"]["if"]
 
 
 # --- the first PR meets the OLD base classifier (true/false only) ----------
@@ -113,7 +139,7 @@ def _steps() -> dict:
     return {s.get("name"): s for s in _wf()["jobs"]["audit"]["steps"]}
 
 
-def test_the_gates_are_non_blocking_only_in_warn_mode():
+def test_the_gates_are_non_blocking_only_in_warn_mode():  # PR data-only diffs
     for name in ("Gate", "Gate (Worker, runtime)"):
         cond = _steps()[name]["continue-on-error"]
         assert "steps.changes.outputs.mode == 'warn'" in cond
