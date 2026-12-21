@@ -62,7 +62,7 @@ def test_missing_root_file_stays_an_error_with_the_flag(tmp_path: Path) -> None:
 
 
 def test_missing_registry_stays_an_error_with_the_flag(tmp_path: Path) -> None:
-    _, root, actual = _setup(tmp_path, _STALE)
+    _, root, _actual = _setup(tmp_path, _STALE)
     assert _run(tmp_path / "absent.jsonl", root, "--mismatch-warn") == 1
 
 
