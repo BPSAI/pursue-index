@@ -1,4 +1,4 @@
-version: 3.0.9
+version: 3.0.15
 project:
   name: pursue-index
   description: Citable interface to U.S. DoW PURSUE Release 01 (UAP documents)
@@ -60,17 +60,9 @@ routing:
     architecture: claude-opus-4-6
 estimation:
   complexity_to_hours:
-    xs:
-      range:
-      - 0
-      - 15
-      hours:
-      - 0.5
-      - 1.0
-      - 2.0
     s:
       range:
-      - 16
+      - 0
       - 30
       hours:
       - 1.0
@@ -79,27 +71,19 @@ estimation:
     m:
       range:
       - 31
-      - 50
+      - 60
       hours:
       - 2.0
       - 4.0
       - 8.0
     l:
       range:
-      - 51
-      - 75
+      - 61
+      - 100
       hours:
       - 4.0
       - 8.0
       - 16.0
-    xl:
-      range:
-      - 76
-      - 100
-      hours:
-      - 8.0
-      - 16.0
-      - 32.0
 token_estimates:
   base_context: 15000
   per_complexity_point: 500
@@ -235,6 +219,9 @@ review:
   codex_fallback:
     enabled: true
   native_authors: []
+  native_round_cap: 3
+  connector:
+    pr_budget: 1
 llm:
   providers:
     ollama:
