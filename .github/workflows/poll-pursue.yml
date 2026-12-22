@@ -397,8 +397,16 @@ jobs:
       # referenced PDF/IMG to Cloudflare R2 under archive/<byte_sha>.<ext>
       # so a silent same-URL-different-bytes overlay can't fool the
       # archive. Maintains data/asset-bytes-registry.jsonl as the audit
-      # log. Runs on ANY poll (changed or unchanged) because the
-      # per-card HEAD pre-flight short-circuits unchanged assets cheaply.
+      # log. Two runs, both PDF/IMG only, paced (--pace-seconds) and with
+      # --require-credentials:
+      #   * the first-tick archive (r2_archive): the first tick that sees a
+      #     changed sha, every card of its manifest, rows onto poll/<sha12>;
+      #   * the retry (r2_backlog + r2_retry): every other tick lists the
+      #     tranche cards (tranche-diffs on main, current snapshot) that still
+      #     have no registry row and archives exactly those, rows onto the
+      #     rolling verify/registry branch. A quiet tick with an empty
+      #     backlog makes no request. Added after tranche d003b03368b9 got
+      #     no rows from a one-shot tick that had no credentials.
       #
       # Required repo secrets (operator action to set up):
       #   R2_ACCESS_KEY_ID
@@ -407,8 +415,9 @@ jobs:
       #                             instead of secrets, but kept in
       #                             secrets for path simplicity)
       #
-      # If any of those are missing the script exits 0 cleanly so the
-      # workflow doesn't fail. Add them in:
+      # If any of those are missing the archive step fails and the run goes
+      # red (re-raised by "Propagate failure exit code"); the retry keeps
+      # trying on every tick until the rows exist. Add them in:
       #   Repo → Settings → Secrets and variables → Actions
       # then re-run the workflow (workflow_dispatch) or wait for the
       # next 30-minute cron tick.
@@ -443,8 +452,14 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         # PDF and IMG only: large VID/AUD fetches stay out of the 30-minute tick.
         # The daily HEAD pass and the weekly full hash cover them. Missing R2
-        # credentials warn and skip here (exit 0); only the weekly fails closed.
-        run: python scripts/r2_archive_assets.py --asset-types PDF,IMG --drift-out "$RUNNER_TEMP/new-bytes.txt"
+        # credentials fail this step (--require-credentials); continue-on-error
+        # keeps the registry commit and the issue running, and "Propagate
+        # failure exit code" turns the run red. Cards left without rows are
+        # picked up by the retry below on later ticks.
+        run: >-
+          python scripts/r2_archive_assets.py --asset-types PDF,IMG
+          --require-credentials --pace-seconds 1
+          --drift-out "$RUNNER_TEMP/new-bytes.txt"
         continue-on-error: true
 
       - name: Expose changed published bytes
@@ -510,6 +525,125 @@ jobs:
           else
             echo "No new registry rows."
           fi
+
+      # Retry of the asset archive (d003b03368b9). Every tick that did not run
+      # the first-tick archive above checks for tranche PDF/IMG cards that
+      # still have no registry row and archives exactly those. Rows go to the
+      # rolling verify/registry branch (SEC-004: the same branch and single
+      # needs-operator PR the daily and weekly verify append to; all three
+      # workflows share the pursue-registry-writers lock), never main. The
+      # backlog counts a row on main or on that branch as present, so a row
+      # awaiting merge is not fetched again. Net-new cards have no earlier
+      # row, so the retry never reports drift (no --drift-out). Each step is
+      # continue-on-error and re-raised by "Propagate failure exit code".
+      - name: Prepare verify/registry worktree (archive retry)
+        id: retry_wt
+        if: steps.poll.outcome == 'success' && steps.r2_archive.outcome == 'skipped'
+        continue-on-error: true
+        env:
+          VERIFY_BRANCH: verify/registry
+        run: |
+          wt="$RUNNER_TEMP/r2-retry-registry"
+          rc=0
+          git ls-remote --exit-code --heads origin "refs/heads/${VERIFY_BRANCH}" > /dev/null || rc=$?
+          case "$rc" in
+            0) git fetch --no-tags --depth=1 origin "refs/heads/${VERIFY_BRANCH}"
+               git worktree add --detach "$wt" FETCH_HEAD
+               echo "on_origin=true" >> "$GITHUB_OUTPUT" ;;
+            2) git worktree add --detach "$wt" HEAD ;;
+            *) echo "::error::git ls-remote failed (exit ${rc}) for ${VERIFY_BRANCH}"
+               exit 1 ;;
+          esac
+          echo "dir=${wt}" >> "$GITHUB_OUTPUT"
+
+      - name: List tranche cards still without registry rows
+        # Local files only (no network): prints count=, manifest= and worklist=.
+        id: r2_backlog
+        if: steps.retry_wt.outcome == 'success'
+        continue-on-error: true
+        env:
+          WT: ${{ steps.retry_wt.outputs.dir }}
+        run: |
+          python scripts/r2_archive_backlog.py \
+            --registry data/asset-bytes-registry.jsonl \
+            --registry "$WT/data/asset-bytes-registry.jsonl" \
+            --worklist-out "$RUNNER_TEMP/r2-retry-worklist.txt" >> "$GITHUB_OUTPUT"
+
+      - name: Install archive deps for the retry
+        # Same hash-pinned set as the first-tick archive (SEC-001).
+        if: steps.r2_backlog.outcome == 'success' && steps.r2_backlog.outputs.count != '0'
+        run: |
+          python -m pip install --require-hashes -r requirements-archive.txt
+
+      - name: Retry the R2 asset archive for cards without rows
+        id: r2_retry
+        if: steps.r2_backlog.outcome == 'success' && steps.r2_backlog.outputs.count != '0'
+        continue-on-error: true
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          WT: ${{ steps.retry_wt.outputs.dir }}
+          WORKLIST: ${{ steps.r2_backlog.outputs.worklist }}
+          MANIFEST: ${{ steps.r2_backlog.outputs.manifest }}
+        run: |
+          python scripts/r2_archive_assets.py \
+            --manifest "$MANIFEST" \
+            --worklist "$WORKLIST" \
+            --registry "$WT/data/asset-bytes-registry.jsonl" \
+            --asset-types PDF,IMG \
+            --require-credentials --pace-seconds 1
+
+      - name: Commit retried registry rows onto verify/registry
+        # Rows written before a failure are real, so they are committed on
+        # failure too; the last step re-raises.
+        id: retry_commit
+        if: >-
+          (steps.r2_retry.outcome == 'success' || steps.r2_retry.outcome == 'failure')
+        continue-on-error: true
+        env:
+          WT: ${{ steps.retry_wt.outputs.dir }}
+          VERIFY_BRANCH: verify/registry
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f "$WT/data/asset-bytes-registry.jsonl" ]; then
+            python scripts/registry_root.py \
+              --registry "$WT/data/asset-bytes-registry.jsonl" \
+              --root "$WT/data/registry-root.txt" \
+              --manifest "$WT/data/registry-root-manifest.txt"
+            git -C "$WT" add data/asset-bytes-registry.jsonl \
+                    data/registry-root.txt \
+                    data/registry-root-manifest.txt
+          fi
+          if ! git -C "$WT" diff --cached --quiet; then
+            new_rows=$(git -C "$WT" diff --cached -- data/asset-bytes-registry.jsonl | grep -c '^+{' || true)
+            git -C "$WT" commit -m "chore(poll): r2 archive retry +${new_rows} byte-sha row(s)"
+            # Push from the main checkout (it holds the checkout credentials;
+            # the worktree shares its object store). Fast-forward only.
+            git push origin "$(git -C "$WT" rev-parse HEAD):refs/heads/${VERIFY_BRANCH}"
+            echo "appended=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No new registry rows from the retry."
+          fi
+
+      - name: Keep one open verify/registry PR (archive retry)
+        id: retry_pr
+        if: steps.retry_commit.outputs.appended == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERIFY_BRANCH: verify/registry
+        run: |
+          # Fail closed on a lookup error rather than risk a duplicate PR.
+          open=$(gh pr list --head "$VERIFY_BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            echo "Open PR #${open} already carries ${VERIFY_BRANCH}; not opening another."
+            exit 0
+          fi
+          gh pr create --base main --head "$VERIFY_BRANCH" --label needs-operator \
+            --title "chore(verify): asset-bytes-registry rows (byte-verify and poll archive retry)" \
+            --body "Rolling bot branch for appended asset-bytes-registry rows (with registry-root.txt + registry-root-manifest.txt refreshed in lockstep): the daily and weekly byte-verify, and the poll lane's archive retry for tranche cards that had no row. Later runs add commits on top of this branch; it is never force-pushed. Merge to record the rows on main, then sign a fresh registry-root tag. If main's registry moved while this was open (a promote), update this branch from main before merging. Opened with GITHUB_TOKEN, so no other workflow ran on it."
 
       - name: Open tranche-detected issue
         # Skip the issue on bootstrap — there's no actual change to alert on,
@@ -647,7 +781,10 @@ jobs:
           steps.pdf_health.outcome == 'failure' || steps.branch.outcome == 'failure' ||
           steps.r2_archive.outcome == 'failure' ||
           steps.sha_commit.outcome == 'failure' || steps.registry_commit.outcome == 'failure' ||
-          steps.csv_artifact.outcome == 'failure'
+          steps.csv_artifact.outcome == 'failure' ||
+          steps.retry_wt.outcome == 'failure' || steps.r2_backlog.outcome == 'failure' ||
+          steps.r2_retry.outcome == 'failure' || steps.retry_commit.outcome == 'failure' ||
+          steps.retry_pr.outcome == 'failure'
         run: exit 1
 
   # ==================================================================
