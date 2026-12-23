@@ -1,9 +1,12 @@
 version: 1
-updated_at: '2026-12-23T04:05:29.751277+00:00'
+updated_at: '2026-12-23T04:08:05.134485+00:00'
 last_transition:
-  event: task_done
-  at: '2026-12-23T04:05:29.751277+00:00'
-  task_id: CLS2.1
+  event: task_blocked
+  at: '2026-12-23T04:08:05.134485+00:00'
+  task_id: CLS2.2
+  category: ac_gate_unmet
+  detail_ref: transition_details.jsonl#a1373c17927549cf
+  reason: ac_gate_unmet
 transitions:
 - event: dispatch
   at: '2026-12-23T03:51:30.313057+00:00'
@@ -11,7 +14,22 @@ transitions:
 - event: task_done
   at: '2026-12-23T04:05:29.751277+00:00'
   task_id: CLS2.1
+- event: dispatch
+  at: '2026-12-23T04:05:32.596228+00:00'
+  task_id: CLS2.2
+- event: task_blocked
+  at: '2026-12-23T04:08:05.134485+00:00'
+  task_id: CLS2.2
+  category: ac_gate_unmet
+  detail_ref: transition_details.jsonl#a1373c17927549cf
+  reason: ac_gate_unmet
 tasks:
   CLS2.1:
     status: done
     updated_at: '2026-12-23T04:05:29.751277+00:00'
+  CLS2.2:
+    status: blocked
+    updated_at: '2026-12-23T04:08:05.134485+00:00'
+    category: ac_gate_unmet
+    detail_ref: transition_details.jsonl#a1373c17927549cf
+    reason: ac_gate_unmet
