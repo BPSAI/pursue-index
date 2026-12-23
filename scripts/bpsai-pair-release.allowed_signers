@@ -1,0 +1,7 @@
+# The bpsai-pair release signing key (FIDO2 sk-ed25519). install-bpsai-pair.sh
+# installs a release's bootstrap lock only when this key signed its exact bytes:
+#   ssh-keygen -Y verify -f <this file> -I bpsai-pair-release -n bpsai-pair-lock
+# The signature is made after publish by `bpsai-pair release sign-lock <version>`.
+# Maintained by the paircoder release payload -- do not hand-edit; rotating the
+# key is a payload release.
+bpsai-pair-release namespaces="bpsai-pair-lock" sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIAOTiLoy+ni4yk1ZzFi6vAWLSduAPsQbFI3ZlsQpGV2hAAAAEXNzaDpicHNhaS1yZWxlYXNl
