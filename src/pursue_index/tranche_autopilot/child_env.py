@@ -80,6 +80,18 @@ def step_env(env: Mapping[str, str], step_name: str) -> dict[str, str]:
             if (k not in ("PATH", "HOME") or k in keep) and k not in STORAGE_KEYS}
 
 
+# Each makes an interpreter import code other than the checkout's own;
+# scripts/check_ship_env.py (ship-ready's first row) refuses every one of them.
+IMPORT_VARS = ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE")
+
+
+def ship_env(env: Mapping[str, str]) -> dict[str, str]:
+    """The ship-ready call's environment (and the ship interpreter's probe):
+    ``step_env(env, "ship-ready")`` without ``IMPORT_VARS``. Ship-ready runs
+    under the ship interpreter, whose own install is the checkout's package."""
+    return {k: v for k, v in step_env(env, "ship-ready").items() if k not in IMPORT_VARS}
+
+
 def storage_env(environ: Mapping[str, str]) -> dict[str, str]:
     """The storage credentials, for `pursue storage verify` only."""
     return {k: environ[k] for k in STORAGE_KEYS if k in environ}

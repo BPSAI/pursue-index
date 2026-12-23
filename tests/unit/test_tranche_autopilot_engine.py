@@ -21,6 +21,7 @@ from tests.support.autopilot_fakes import (
     SHA,
     FakeRunner,
     make_checkout,
+    make_ship_python,
     receipt,
     run_engine,
     steps_by_name,
@@ -48,7 +49,8 @@ def test_happy_path_runs_every_step_in_order_and_commits(tmp_path: Path) -> None
         ["pursue", "ingest", "run", "--tranche", SHA, "--from-diff", "--dry-run"],
         gate_argv("storage-verify", runner.release_calls()[3][-1]),
         ["pursue", "ingest", "run", "--tranche", SHA],
-        gate_argv("ship-ready", runner.release_calls()[5][-1]),
+        gate_argv("ship-ready", runner.release_calls()[5][-1],
+                  str(make_ship_python(tmp_path))),
     ]
     assert "autopilot" in runner.release_calls()[1][-1]
     assert [s["name"] for s in doc["steps"]] == list(STEP_NAMES)
@@ -261,7 +263,8 @@ def test_data_root_preflight_exits_40_before_promote(tmp_path: Path, how: str) -
     runner = FakeRunner(repo)
     env = {} if how == "unset" else {"PURSUE_DATA_ROOT": str(tmp_path / "nope")}
     out = tmp_path / "r.json"
-    code = run_autopilot(AutopilotConfig(SHA, out, repo, runner, env, lambda _r: 0))
+    code = run_autopilot(AutopilotConfig(SHA, out, repo, runner, env, lambda _r: 0,
+                                         ship_python=make_ship_python(tmp_path)))
     doc = json.loads(out.read_text())
     assert code == ExitCode.PRECONDITION
     assert doc["failed_step"] == "data-root-preflight"

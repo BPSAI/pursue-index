@@ -28,6 +28,7 @@ from pursue_index.tranche_autopilot.steps import STEP_NAMES
 from tests.support.autopilot_fakes import (
     SHA,
     FakeRunner,
+    is_probe,
     make_checkout,
     receipt,
     run_engine,
@@ -98,7 +99,7 @@ def test_the_autopilot_runs_no_check_except_through_the_runner(
                   if "autopilot" in r.surfaces and not _runnable(r.cmd)}
     called = []
     for argv in runner.calls:
-        if argv[0] == "git":
+        if argv[0] == "git" or is_probe(argv):  # the probe is a precondition, not a check
             continue
         entry = gate_entry(argv)
         if entry is not None:

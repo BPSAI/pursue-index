@@ -18,6 +18,7 @@ from pathlib import Path
 from pursue_index.tranche_autopilot import AutopilotConfig, run_autopilot
 from pursue_index.tranche_autopilot.runner import CommandResult
 from tests.support.autopilot_gate_fakes import Handler, gate_entry, gate_record, gate_row
+from tests.support.autopilot_ship_fakes import is_probe, make_ship_python
 
 SHA = "ab" * 32
 OTHER_SHA = "cd" * 32
@@ -93,6 +94,9 @@ class FakeRunner:
     def __init__(self, repo: Path, sha: str = SHA) -> None:
         self.repo = repo
         self.sha = sha
+        # Where the ship interpreter's probe says its pursue_index imports from.
+        self.ship_pkg = (repo / "src" / "pursue_index").resolve()
+        self.ship_probe: Handler = lambda a, c: CommandResult(0, f"{self.ship_pkg}\n")
         self.calls: list[list[str]] = []
         self.envs: list[Mapping[str, str] | None] = []
         self.gates: dict[str, Handler] = {}
@@ -112,6 +116,8 @@ class FakeRunner:
         return CommandResult(0, "promoted")
 
     def _handler(self, argv: Sequence[str]) -> Handler:
+        if is_probe(argv):
+            return self.ship_probe
         if list(argv[:3]) == ["pursue", "ingest", "run"]:
             return self.dry_run if "--dry-run" in argv else self.promote
         entry = gate_entry(argv)
@@ -145,12 +151,14 @@ class FakeRunner:
         ref.write_text(f"{head}\n")
 
     def release_calls(self) -> list[list[str]]:
-        return [c for c in self.calls if c[0] != "git"]
+        return [c for c in self.calls if c[0] != "git" and not is_probe(c)]
 
 
 def run_engine(tmp_path: Path, repo: Path, runner: FakeRunner, *, behind=lambda _r: 0,
          sha: str = SHA, data_root: Path | None = None, expected_slug: str | None = None,
-         env: Mapping[str, str] | None = None) -> tuple[int, dict]:
+         env: Mapping[str, str] | None = None,
+         ship_python: Path | None | bool = True) -> tuple[int, dict]:
+    """``ship_python=True`` makes a stand-in (``make_ship_python``); None passes none."""
     root = data_root if data_root is not None else tmp_path / "data-root"
     root.mkdir(exist_ok=True)
     out = tmp_path / "out" / "result.json"
@@ -158,6 +166,7 @@ def run_engine(tmp_path: Path, repo: Path, runner: FakeRunner, *, behind=lambda 
     code = run_autopilot(AutopilotConfig(
         tranche_sha=sha, result_path=out, repo_root=repo, runner=runner,
         env={"PURSUE_DATA_ROOT": str(root), **(env or {})}, behind=behind, **pinned,
+        ship_python=make_ship_python(tmp_path) if ship_python is True else ship_python,
     ))
     return code, json.loads(out.read_text())
 

@@ -20,6 +20,7 @@ from pursue_index.tranche_autopilot.runner import CommandResult
 from tests.support.autopilot_fakes import (
     FakeRunner,
     make_checkout,
+    make_ship_python,
     receipt,
     run_engine,
     steps_by_name,
@@ -41,8 +42,9 @@ def test_each_check_step_is_one_runner_call_for_its_entry(tmp_path: Path) -> Non
     assert code == ExitCode.DONE
     calls = _gate_calls(runner)
     assert [gate_entry(c) for c in calls] == ["storage-verify", "ship-ready"]
+    python = {"storage-verify": "python", "ship-ready": str(make_ship_python(tmp_path))}
     for call in calls:
-        assert call[:7] == ["python", "scripts/run_gates.py", "--surface", "autopilot",
+        assert call[:7] == [python[call[7]], "scripts/run_gates.py", "--surface", "autopilot",
                             "--class", "all", "--entry"]
         assert call[8] == "--json" and not Path(call[9]).is_relative_to(repo)
     assert not any(c[0] in ("make", "npm") for c in runner.calls)
@@ -131,7 +133,7 @@ def test_only_the_storage_verify_call_sees_a_storage_credential(tmp_path: Path) 
     run_autopilot(AutopilotConfig(
         "ab" * 32, tmp_path / "out.json", repo, runner,
         {"PURSUE_DATA_ROOT": str(tmp_path / "root"), "PATH": "/usr/bin", **creds},
-        lambda _r: 0, storage_env=creds))
+        lambda _r: 0, storage_env=creds, ship_python=make_ship_python(tmp_path)))
     seen = 0
     for argv, env in zip(runner.calls, runner.envs, strict=True):
         names = set(env or {})

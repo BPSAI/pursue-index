@@ -13,7 +13,14 @@ from pursue_index.tranche_autopilot import AutopilotConfig, ExitCode, run_autopi
 from pursue_index.tranche_autopilot.result import schema_path
 from pursue_index.tranche_autopilot.runner import CommandResult
 from pursue_index.tranche_ready.schema import load_schema, validate
-from tests.support.autopilot_fakes import SHA, FakeRunner, make_checkout, receipt, with_bucket
+from tests.support.autopilot_fakes import (
+    SHA,
+    FakeRunner,
+    make_checkout,
+    make_ship_python,
+    receipt,
+    with_bucket,
+)
 
 
 def _schema() -> dict:
@@ -25,7 +32,7 @@ def _doc(tmp_path: Path, repo: Path, runner: FakeRunner, sha: str = SHA) -> tupl
     out = tmp_path / "result.json"
     code = run_autopilot(AutopilotConfig(sha, out, repo, runner,
                                          {"PURSUE_DATA_ROOT": str(tmp_path / "root")},
-                                         lambda _r: 0))
+                                         lambda _r: 0, ship_python=make_ship_python(tmp_path)))
     return code, json.loads(out.read_text())
 
 

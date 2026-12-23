@@ -15,7 +15,7 @@ from pathlib import Path
 from pursue_index.tranche_autopilot.runner import CommandResult
 
 Handler = Callable[[Sequence[str], Path], CommandResult]
-GATES = ("python", "scripts/run_gates.py")
+GATES_SCRIPT = "scripts/run_gates.py"
 
 
 def gate_row(rid: str, status: str = "pass", cls: str = "block",
@@ -55,7 +55,8 @@ def as_gate(handler: Handler) -> Handler:
 
 
 def gate_entry(argv: Sequence[str]) -> str | None:
-    """The ``--entry`` of a gate-runner call, or None for any other command."""
-    if tuple(argv[:2]) != GATES:
+    """The ``--entry`` of a gate-runner call (whichever interpreter runs it), or
+    None for any other command."""
+    if list(argv[1:2]) != [GATES_SCRIPT]:  # argv[0]: "python" or the ship interpreter
         return None
     return list(argv)[list(argv).index("--entry") + 1]

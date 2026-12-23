@@ -2,7 +2,8 @@
 
 Order: validate the sha; check the checkout (result path outside it, clean
 tree, on a branch other than main) and poll freshness; load and assess the
-receipt; then the steps in ``steps.STEP_NAMES``. The result is written on
+receipt; check the ship interpreter (``ship_python``); then the steps in
+``steps.STEP_NAMES``. The result is written on
 every exit; the return value is the process exit code.
 """
 
@@ -18,7 +19,7 @@ from typing import Any
 from pursue_index.poll_freshness import PollCheckError, commits_behind_on_poll_paths
 from pursue_index.scrape.variants import VariantMismatchError, checkout_digest, variant_path
 from pursue_index.tranche_autopilot import steps as rs
-from pursue_index.tranche_autopilot.child_env import INDEX_SLUG
+from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, ship_env
 from pursue_index.tranche_autopilot.eligibility import Eligibility, ReceiptError, assess
 from pursue_index.tranche_autopilot.fetch_target import fetch_target_problem, valid_slug
 from pursue_index.tranche_autopilot.gitops import (
@@ -44,6 +45,7 @@ from pursue_index.tranche_autopilot.result import (
     write_result,
 )
 from pursue_index.tranche_autopilot.runner import CommandResult, Runner
+from pursue_index.tranche_autopilot.ship_python import ship_python_problem
 
 __all__ = ["AutopilotConfig", "receipt_path", "refuse_without_checkout", "run_autopilot"]
 
@@ -66,6 +68,8 @@ class AutopilotConfig:
     storage_env: Mapping[str, str] = field(default_factory=dict, repr=False)
     # The repo the freshness recheck fetches; never read from git config.
     expected_slug: str = INDEX_SLUG
+    # The python that runs ship-ready (see tranche_autopilot.ship_python).
+    ship_python: Path | None = None
 
 
 def receipt_path(repo_root: Path, tranche_sha: str) -> Path:
@@ -184,10 +188,15 @@ class _Run:
         # Children resolve the data paths against the checkout being promoted,
         # not whichever checkout the package was imported from.
         env = {**cfg.env, "PURSUE_REPO_ROOT": str(cfg.repo_root)}
+        problem = ship_python_problem(cfg.runner, cfg.repo_root, cfg.ship_python,
+                                      ship_env(env))
+        if problem is not None:
+            raise _stop(ExitCode.PRECONDITION, problem)
         self.ctx = rs.Context(cfg.tranche_sha, cfg.repo_root, cfg.runner, env, cfg.behind,
                              self.eligibility, self.steps, receipt, behind_baseline=baseline,
                              storage_env=cfg.storage_env,
-                             fetch_slug=cfg.expected_slug)
+                             fetch_slug=cfg.expected_slug,
+                             ship_python=str(cfg.ship_python))
         for step_fn in _RUN_ORDER:
             step_fn(self.ctx)
 

@@ -349,8 +349,22 @@ fetch and no spend. Step 14 runs in delta mode for such a tranche: it only repor
 on cards that existing finds cite, and drafts nothing. For such a tranche, steps 3-12 may run unattended:
 
 ```
-pursue tranche autopilot --tranche "$SHA" --result <path outside the checkout>.json
+pursue tranche autopilot --tranche "$SHA" --result <path outside the checkout>.json \
+  --ship-python <venv outside the checkout>/bin/python
 ```
+
+`--ship-python` names the interpreter that runs ship-ready: a virtualenv
+installed from this checkout (`pip install -e '.[dev,llm,embed,r2,og,build-tools]'`)
+and kept outside it, so its `pursue_index` is the checkout's own
+`src/pursue_index` (see 'fresh worktree setup' above). Ship-ready's first row,
+`scripts/check_ship_env.py`, refuses a `PYTHONPATH` and any other
+`pursue_index`, so ship-ready runs under that interpreter with no
+`PYTHONPATH`, `PYTHONHOME`, `PYTHONSTARTUP` or `PYTHONUSERBASE`; every other
+step keeps the autopilot's own interpreter and environment. Before any step
+runs, the autopilot runs the interpreter once (`-c`, no `PYTHONPATH`) to ask
+where its `pursue_index` imports from. No `--ship-python`, a path that is not
+an absolute path to an executable file, or a `pursue_index` from anywhere else
+stops the run with exit `40` and a message naming the fix.
 
 It runs from a clean checkout on a release branch (never `main`) and refuses
 unless every receipt bucket other than `field_only_changes` is zero and every
@@ -392,7 +406,7 @@ the autopilot does not ingest it, and the scheduler hands it to the capped
 ingest lane (steps 3-12 above), which runs with no per-tranche operator
 approval and stops before publish; `21` ineligible, or superseded by a newer
 poll commit; `30` a gate failed (the result names the step); `40` a
-precondition is missing; `41` the diff receipt's poll pull request has not
+precondition is missing (including the `--ship-python` interpreter); `41` the diff receipt's poll pull request has not
 merged yet (nothing ran; retry once it has). The result JSON (`schemas/tranche-autopilot-result.schema.json`)
 records every step with its status and duration, the commit sha, the changed
 paths, and `operator_next`: the push, pull-request and merge commands, as text.

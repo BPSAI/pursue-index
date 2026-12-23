@@ -40,9 +40,10 @@ def tail(result: CommandResult) -> str:
     return text[-_DETAIL_CHARS:]
 
 
-def gate_argv(entry: str, record: Path) -> list[str]:
-    """The runner call for one autopilot entry, writing its record to ``record``."""
-    return [PYTHON, GATES_SCRIPT, "--surface", "autopilot", "--class", "all",
+def gate_argv(entry: str, record: Path, python: str = PYTHON) -> list[str]:
+    """The runner call for one autopilot entry, writing its record to ``record``,
+    under ``python`` (the engine's own interpreter unless one is named)."""
+    return [python, GATES_SCRIPT, "--surface", "autopilot", "--class", "all",
             "--entry", entry, "--json", str(record)]
 
 
@@ -92,14 +93,14 @@ def _why(code: int, record: Mapping[str, Any] | None) -> str:
 
 
 def run_entry(runner: Runner, repo_root: Path, step: Step, env: Mapping[str, str],
-              timeout: float, warnings: list[dict[str, str]]) -> None:
+              timeout: float, warnings: list[dict[str, str]], python: str = PYTHON) -> None:
     """Run ``step``'s registry rows; append its warnings; stop on a block failure.
 
     Fails closed: a non-zero exit, or an exit 0 with no readable record, stops
     the tick (``GATE_FAILED``) naming the failed block row when there is one.
     """
     with tempfile.TemporaryDirectory(prefix="autopilot-gates-") as tmp:
-        argv = gate_argv(step.name, Path(tmp) / "gates.json")
+        argv = gate_argv(step.name, Path(tmp) / "gates.json", python)
         step.command = shlex.join(argv)
         step.start()
         result = runner(argv, cwd=repo_root, timeout=timeout, env=env)
