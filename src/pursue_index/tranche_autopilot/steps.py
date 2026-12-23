@@ -35,6 +35,7 @@ from pursue_index.tranche_autopilot.isolated_fetch import fetch_main
 from pursue_index.tranche_autopilot.outcome import AutopilotStopError, ExitCode, Outcome
 from pursue_index.tranche_autopilot.result import Step, commit_message
 from pursue_index.tranche_autopilot.runner import PURSUE, CommandResult, Runner
+from pursue_index.tranche_autopilot.ship_python import run_ship_ready
 from pursue_index.tranche_autopilot.worklists import (
     WorklistCheck,
     WorklistError,
@@ -196,8 +197,8 @@ def ship_ready(ctx: Context) -> None:
     # the engine's PYTHONPATH and a pursue_index that is not the checkout's.
     if not ctx.ship_python:
         raise AutopilotStopError(ExitCode.PRECONDITION, "no ship interpreter (--ship-python)")
-    run_entry(ctx.runner, ctx.repo_root, ctx.steps["ship-ready"], ship_env(ctx.env),
-              4 * 3600, ctx.warnings, python=ctx.ship_python)
+    run_ship_ready(ctx.runner, ctx.repo_root, ctx.steps["ship-ready"], ship_env(ctx.env),
+                   4 * 3600, ctx.warnings, Path(ctx.ship_python))
 
 
 def web_tests(ctx: Context) -> None:

@@ -11,10 +11,15 @@ before any step runs.
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 from pursue_index.tranche_autopilot import ExitCode
-from pursue_index.tranche_autopilot.runner import CommandResult
+from pursue_index.tranche_autopilot import steps as rs
+from pursue_index.tranche_autopilot.eligibility import Eligibility
+from pursue_index.tranche_autopilot.outcome import AutopilotStopError
+from pursue_index.tranche_autopilot.result import Step
+from pursue_index.tranche_autopilot.runner import CommandResult, SubprocessRunner
 from tests.support.autopilot_fakes import (
     FakeRunner,
     is_probe,
@@ -121,6 +126,82 @@ def test_a_missing_or_non_executable_ship_interpreter_stops_with_40(tmp_path: Pa
         _refused_before_any_step(runner, doc, code)
         assert not any(is_probe(c) for c in runner.calls)
         assert "--ship-python" in doc["message"]
+
+
+_SENTINEL_ENV = {"PYTHONPATH": "/sentinel/engine/src/should-not-leak"}
+
+
+def _ship_ready_ctx(repo_root: Path, ship_python: str,
+                    env: dict[str, str] | None = None) -> rs.Context:
+    """A ``ship-ready``-only context: a real ``SubprocessRunner``, no other
+    step state needed to exercise ``rs.ship_ready`` on its own."""
+    eligibility = Eligibility("eligible", None)
+    steps = {name: Step(name) for name in rs.STEP_NAMES}
+    return rs.Context("ab" * 32, repo_root, SubprocessRunner(), env or {}, lambda _r: 0,
+                      eligibility, steps, {}, ship_python=ship_python)
+
+
+def test_a_ship_interpreter_that_cannot_be_found_stops_ship_ready_with_40(
+        tmp_path: Path) -> None:
+    ctx = _ship_ready_ctx(tmp_path, str(tmp_path / "no-such-ship-python"), _SENTINEL_ENV)
+    try:
+        rs.ship_ready(ctx)
+        raise AssertionError("ship_ready did not stop the run")
+    except AutopilotStopError as exc:
+        assert exc.code == ExitCode.PRECONDITION == 40
+        assert "--ship-python" in exc.message
+        assert "FileNotFoundError" in exc.message
+        assert _SENTINEL_ENV["PYTHONPATH"] not in exc.message
+
+
+def test_a_ship_interpreter_file_that_is_not_executable_stops_ship_ready_with_40(
+        tmp_path: Path) -> None:
+    plain = tmp_path / "plain-file"
+    plain.write_text("")
+    os.chmod(plain, 0o644)
+    ctx = _ship_ready_ctx(tmp_path, str(plain), _SENTINEL_ENV)
+    try:
+        rs.ship_ready(ctx)
+        raise AssertionError("ship_ready did not stop the run")
+    except AutopilotStopError as exc:
+        assert exc.code == ExitCode.PRECONDITION == 40
+        assert "--ship-python" in exc.message
+        assert "PermissionError" in exc.message
+        assert _SENTINEL_ENV["PYTHONPATH"] not in exc.message
+
+
+def test_a_ship_interpreter_with_no_valid_executable_format_stops_ship_ready_with_40(
+        tmp_path: Path) -> None:
+    # Passes the file/exec-bit check (``file_problem``) but still can't be
+    # launched: the kernel refuses to exec it (ENOEXEC), raising ``OSError``
+    # from ``subprocess.Popen`` itself, not from a stat check.
+    bad = tmp_path / "bad-format-python"
+    bad.write_bytes(b"\x00\x01not a real executable\x02")
+    os.chmod(bad, 0o755)
+    ctx = _ship_ready_ctx(tmp_path, str(bad), _SENTINEL_ENV)
+    try:
+        rs.ship_ready(ctx)
+        raise AssertionError("ship_ready did not stop the run")
+    except AutopilotStopError as exc:
+        assert exc.code == ExitCode.PRECONDITION == 40
+        assert "--ship-python" in exc.message
+        assert "OSError" in exc.message
+        assert _SENTINEL_ENV["PYTHONPATH"] not in exc.message
+
+
+def test_ship_ready_that_launches_and_exits_non_zero_is_still_gate_failed(
+        tmp_path: Path) -> None:
+    # The ship interpreter itself launches fine (a real python); the gate
+    # runner it invokes is the one that fails -- unchanged: exit 30.
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts" / "run_gates.py").write_text(
+        "import sys\nsys.exit(3)\n")
+    ctx = _ship_ready_ctx(tmp_path, sys.executable)
+    try:
+        rs.ship_ready(ctx)
+        raise AssertionError("ship_ready did not stop the run")
+    except AutopilotStopError as exc:
+        assert exc.code == ExitCode.GATE_FAILED == 30
 
 
 def test_the_cli_passes_the_ship_interpreter_as_an_absolute_unresolved_path(
