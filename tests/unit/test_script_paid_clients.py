@@ -19,7 +19,9 @@ from typing import Any
 
 import anthropic
 import pytest
+from pydantic import SecretStr
 
+from pursue_index.config import settings
 from tests.support import api_errors as err
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -48,7 +50,9 @@ def drafter(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Any:
         built.append(kw)
         return sdk
 
-    monkeypatch.setattr(mod, "anthropic_api_key", lambda: "test-key")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.delenv("ANTHROPIC_PROFILE", raising=False)
+    monkeypatch.setattr(settings, "anthropic_profile", "")
     monkeypatch.setattr(anthropic, "Anthropic", build)
     monkeypatch.setattr("pursue_index.anthropic_retry._FIRST_BACKOFF_S", 0.0)
     cards = [{"card_id": f"c{i}", "title": f"Card {i}"} for i in range(3)]
@@ -86,6 +90,24 @@ def test_drafting_builds_its_client_without_hidden_retries(drafter: Any, tmp_pat
     assert _draft(drafter, tmp_path, "--budget-usd", "5") == 0
     assert drafter.test_built[0]["max_retries"] == 0
     assert drafter.test_sdk.sent == 3
+
+
+def test_drafting_signs_in_with_a_named_profile_in_place_of_a_key(
+    drafter: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ANTHROPIC_PROFILE", "test-profile")
+    assert _draft(drafter, tmp_path, "--budget-usd", "5") == 0
+    assert drafter.test_built[0]["profile"] == "test-profile"
+    assert "api_key" not in drafter.test_built[0]
+
+
+def test_drafting_refuses_with_no_credential(
+    drafter: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setattr(settings, "anthropic_api_key", SecretStr(""))
+    assert _draft(drafter, tmp_path, "--budget-usd", "5") == 2
+    assert drafter.test_built == []
 
 
 def test_drafting_counts_lost_attempts_and_stops_at_the_cap(

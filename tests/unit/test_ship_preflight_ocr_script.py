@@ -63,3 +63,14 @@ def test_runbook_ocr_step_gives_the_operated_in_flight_limits() -> None:
     step = step[: step.index("\n7.")]
     assert "--concurrency 48 --page-concurrency 48" in step
     assert "--concurrency 8" not in text
+
+
+def test_preflight_passes_with_a_named_profile_and_no_key() -> None:
+    argv = ["--engine", "llm-dots", "--concurrency", "8"]
+    assert ship_preflight_ocr.main(argv, {"ANTHROPIC_PROFILE": "test-profile"}) == 0
+
+
+def test_preflight_does_not_count_a_shared_profile_name() -> None:
+    argv = ["--engine", "llm-dots", "--concurrency", "8"]
+    for shared in ("default", "admin", "  "):
+        assert ship_preflight_ocr.main(argv, {"ANTHROPIC_PROFILE": shared}) == 1, shared

@@ -57,7 +57,11 @@ from typing import Any
 from pursue_index.anthropic_client import PageClient
 from pursue_index.anthropic_retry import UNCERTAIN_RETRIES
 from pursue_index.api_billing import AttemptMeter, answer_cost_usd
-from pursue_index.config.credentials import anthropic_api_key
+from pursue_index.config.credentials import (
+    MissingAPIKeyError,
+    anthropic_credential_present,
+    build_anthropic_client,
+)
 from pursue_index.model_rates import HAIKU_4_5, SONNET_4_6, ModelRates
 from pursue_index.paths import repo_root
 
@@ -389,8 +393,9 @@ def _draft_cards(
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
 
-    if not anthropic_api_key():
-        print("ANTHROPIC_API_KEY not set; refusing to run", file=sys.stderr)
+    if not anthropic_credential_present():
+        print("neither ANTHROPIC_PROFILE nor ANTHROPIC_API_KEY is set; refusing to run",
+              file=sys.stderr)
         return 2
 
     try:
@@ -400,7 +405,11 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     # No SDK retries: ``anthropic_retry`` retries, and each attempt is counted.
-    client = anthropic.Anthropic(api_key=anthropic_api_key(), max_retries=0)
+    try:
+        client = build_anthropic_client(anthropic.Anthropic, max_retries=0)
+    except MissingAPIKeyError as exc:
+        print(f"{exc}; refusing to run", file=sys.stderr)
+        return 2
 
     manifest = json.loads(args.manifest.read_text())
     cards = manifest["cards"]
