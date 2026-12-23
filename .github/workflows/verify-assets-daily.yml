@@ -184,6 +184,24 @@ jobs:
             --report /tmp/preserved-verify-report.json
         continue-on-error: true
 
+      - name: Mint a narrowed App token for the bot-branch push + PR
+        # Events caused by GITHUB_TOKEN don't start workflows, so a PR opened
+        # or updated with it never gets the required `pytest` check and can't
+        # land. Minted only when the commit step below will actually run
+        # (same `if:` condition), scoped to this repo, contents+PR write only.
+        # app-id, not client-id: the CI_APP_ID secret holds the App ID.
+        id: app-token
+        if: >-
+          (steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
+          && steps.wt.outcome == 'success'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.CI_APP_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          repositories: pursue-index
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Commit registry updates (when verify ran)
         # Sprint 4e: refresh data/registry-root.txt +
         # data/registry-root-manifest.txt in lockstep so the
@@ -204,6 +222,7 @@ jobs:
         env:
           WT: ${{ steps.wt.outputs.dir }}
           VERIFY_BRANCH: verify/registry
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -223,8 +242,16 @@ jobs:
             new_rows=$(git -C "$WT" diff --cached -- data/asset-bytes-registry.jsonl | grep -c '^+{' || true)
             git -C "$WT" commit -m "chore(verify): daily byte-verify caught +${new_rows} row(s)"
             # Push from the main checkout (it holds the checkout credentials;
-            # the worktree shares its object store).
+            # the worktree shares its object store). The App token authenticates
+            # only this one push: GIT_CONFIG_* env vars set immediately before it
+            # and unset immediately after, never written to any git config file,
+            # never printed.
+            basic=$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)
+            export GIT_CONFIG_COUNT=1
+            export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+            export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${basic}"
             git push origin "$(git -C "$WT" rev-parse HEAD):refs/heads/${VERIFY_BRANCH}"
+            unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
             echo "appended=true" >> "$GITHUB_OUTPUT"
           else
             echo "No byte changes detected today."
@@ -235,7 +262,7 @@ jobs:
         if: steps.wt.outputs.on_origin == 'true' || steps.registry_commit.outputs.appended == 'true'
         continue-on-error: true
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           VERIFY_BRANCH: verify/registry
         run: |
           # Fail closed on a lookup error rather than risk a duplicate PR.
@@ -250,7 +277,7 @@ jobs:
             --force 2>/dev/null || true
           gh pr create --base main --head "$VERIFY_BRANCH" --label needs-operator \
             --title "chore(verify): daily byte-verify registry rows" \
-            --body "Rolling bot branch for the daily byte-verify's appended asset-bytes-registry rows (with registry-root.txt + registry-root-manifest.txt refreshed in lockstep). Later days add commits on top of this branch; it is never force-pushed. Merge to record the rows on main, then sign a fresh registry-root tag. If main's registry moved while this was open (a promote), update this branch from main before merging. Opened with GITHUB_TOKEN, so no other workflow ran on it."
+            --body "Rolling bot branch for the daily byte-verify's appended asset-bytes-registry rows (with registry-root.txt + registry-root-manifest.txt refreshed in lockstep). Later days add commits on top of this branch; it is never force-pushed. Merge to record the rows on main, then sign a fresh registry-root tag. If main's registry moved while this was open (a promote), update this branch from main before merging. Pushed and opened with a narrowed App token, so this PR's checks run."
 
       - name: Open issue when silent overlay caught
         # If the daily verify added new registry rows, that means an
@@ -344,6 +371,7 @@ jobs:
           else
             report_excerpt="(report file not produced; check run log)"
           fi
+          # shellcheck disable=SC2016  # the markdown code-fence backticks below are literal, not command substitution
           gh issue create \
             --title "[integrity] Preserved card tampering detected" \
             --label "preserved-tampered" \
@@ -494,6 +522,7 @@ jobs:
           else
             log_excerpt="(verify log not captured)"
           fi
+          # shellcheck disable=SC2016  # the markdown code-fence backticks below are literal, not command substitution
           gh issue create \
             --title "[integrity] Signing verification failed on $FAILED_TAG" \
             --label "signing-failure" \
@@ -529,6 +558,7 @@ jobs:
             exit 0
           fi
           current_root=$(tr -d '[:space:]' < data/registry-root.txt)
+          # shellcheck disable=SC2016  # the inline-code backticks below are literal, not command substitution
           gh issue create \
             --title "[integrity] Current registry-root not covered by signed tag" \
             --label "signing-stale" \

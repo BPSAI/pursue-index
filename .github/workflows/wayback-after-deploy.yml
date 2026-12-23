@@ -176,6 +176,22 @@ jobs:
             --delay-seconds 5 \
             --max-urls 225
 
+      - name: Mint a narrowed App token for the bot-branch push + PR
+        # Events caused by GITHUB_TOKEN don't start workflows, so a PR opened
+        # or updated with it never gets the required `pytest` check and can't
+        # land. Minted only when the commit step below will actually run
+        # (same `if:` condition), scoped to this repo, contents+PR write only.
+        # app-id, not client-id: the CI_APP_ID secret holds the App ID.
+        if: always()
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.CI_APP_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          repositories: pursue-index
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Commit updated wayback-history.json
         # H2: stage the file BEFORE the diff so newly-created (untracked)
         # history files are detected. ``git diff --quiet <path>`` does
@@ -195,6 +211,7 @@ jobs:
         id: commit
         env:
           WAYBACK_BRANCH: wayback/history
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -226,13 +243,21 @@ jobs:
             exit 0
           fi
           git commit -m "chore(wayback): update save history after wayback-after-deploy"
+          # The App token authenticates only this one push: GIT_CONFIG_* env
+          # vars set immediately before it and unset immediately after, never
+          # written to any git config file, never printed.
+          basic=$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${basic}"
           git push origin "HEAD:refs/heads/${WAYBACK_BRANCH}"
+          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
       - name: Keep one open wayback/history PR
         if: always() && (steps.commit.outputs.on_origin == 'true' || steps.commit.outputs.pushed == 'true')
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           WAYBACK_BRANCH: wayback/history
         run: |
           # Fail closed on a lookup error rather than risk a duplicate PR.
@@ -247,4 +272,4 @@ jobs:
             --force 2>/dev/null || true
           gh pr create --base main --head "$WAYBACK_BRANCH" --label needs-operator \
             --title "chore(wayback): save history" \
-            --body "Rolling bot branch for data/wayback-history.json, the record of which URLs were saved to the Internet Archive and when. Later runs add commits on top of this branch; it is never force-pushed. Merge to record the history on main. Opened with GITHUB_TOKEN, so its pull_request checks wait at action_required until a maintainer approves the run."
+            --body "Rolling bot branch for data/wayback-history.json, the record of which URLs were saved to the Internet Archive and when. Later runs add commits on top of this branch; it is never force-pushed. Merge to record the history on main. Pushed and opened with a narrowed App token, so this PR's checks run."

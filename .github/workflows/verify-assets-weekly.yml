@@ -110,12 +110,29 @@ jobs:
             --fail-on-drift \
             --max-bytes-per-run "$MAX_BYTES"
 
+      - name: Mint a narrowed App token for the bot-branch push + PR
+        # Events caused by GITHUB_TOKEN don't start workflows, so a PR opened
+        # or updated with it never gets the required `pytest` check and can't
+        # land. Minted only when the commit step below will actually run
+        # (same `if:` condition), scoped to this repo, contents+PR write only.
+        # app-id, not client-id: the CI_APP_ID secret holds the App ID.
+        id: app-token
+        if: always() && steps.wt.outcome == 'success' && (steps.hash.outcome == 'success' || steps.hash.outcome == 'failure')
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.CI_APP_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          repositories: pursue-index
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Commit registry rows and the run record
         id: registry_commit
         if: always() && steps.wt.outcome == 'success' && (steps.hash.outcome == 'success' || steps.hash.outcome == 'failure')
         env:
           WT: ${{ steps.wt.outputs.dir }}
           VERIFY_BRANCH: verify/registry
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -138,7 +155,15 @@ jobs:
             new_rows=$(git -C "$WT" diff --cached -- data/asset-bytes-registry.jsonl | grep -c '^+{' || true)
             git -C "$WT" commit -m "chore(verify): weekly full-hash +${new_rows} row(s)"
             # Push from the main checkout (it holds the checkout credentials).
+            # The App token authenticates only this one push: GIT_CONFIG_*
+            # env vars set immediately before it and unset immediately after,
+            # never written to any git config file, never printed.
+            basic=$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)
+            export GIT_CONFIG_COUNT=1
+            export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+            export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${basic}"
             git push origin "$(git -C "$WT" rev-parse HEAD):refs/heads/${VERIFY_BRANCH}"
+            unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
             echo "appended=true" >> "$GITHUB_OUTPUT"
           else
             echo "Nothing new to record."
@@ -148,7 +173,7 @@ jobs:
         id: verify_pr
         if: always() && (steps.wt.outputs.on_origin == 'true' || steps.registry_commit.outputs.appended == 'true')
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           VERIFY_BRANCH: verify/registry
         run: |
           open=$(gh pr list --head "$VERIFY_BRANCH" --base main --state open --json number --jq '.[0].number // empty')
