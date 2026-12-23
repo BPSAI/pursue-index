@@ -245,13 +245,20 @@ jobs:
           git commit -m "chore(wayback): update save history after wayback-after-deploy"
           # The App token authenticates only this one push: GIT_CONFIG_* env
           # vars set immediately before it and unset immediately after, never
-          # written to any git config file, never printed.
+          # written to any git config file, never printed. actions/checkout
+          # already left an AUTHORIZATION extraheader for GITHUB_TOKEN in
+          # this repo's local config; http.extraheader is multi-valued, so
+          # index 0 resets it to empty BEFORE index 1 adds the App token's
+          # header, or the push would carry both and still authenticate
+          # with GITHUB_TOKEN.
           basic=$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)
-          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_COUNT=2
           export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${basic}"
+          export GIT_CONFIG_VALUE_0=""
+          export GIT_CONFIG_KEY_1=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_1="AUTHORIZATION: basic ${basic}"
           git push origin "HEAD:refs/heads/${WAYBACK_BRANCH}"
-          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0 GIT_CONFIG_KEY_1 GIT_CONFIG_VALUE_1
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
       - name: Keep one open wayback/history PR

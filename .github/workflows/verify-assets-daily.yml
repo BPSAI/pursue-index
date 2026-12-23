@@ -187,13 +187,25 @@ jobs:
       - name: Mint a narrowed App token for the bot-branch push + PR
         # Events caused by GITHUB_TOKEN don't start workflows, so a PR opened
         # or updated with it never gets the required `pytest` check and can't
-        # land. Minted only when the commit step below will actually run
-        # (same `if:` condition), scoped to this repo, contents+PR write only.
-        # app-id, not client-id: the CI_APP_ID secret holds the App ID.
+        # land. Minted whenever EITHER the commit step below OR the rolling-PR
+        # step further down will run -- the `if:` is the OR of those two
+        # steps' own conditions, so a skipped/cancelled verify step that still
+        # leaves the PR step runnable doesn't strand it with an empty
+        # GH_TOKEN. The PR step's own condition is
+        # `steps.wt.outputs.on_origin == 'true' || steps.registry_commit.outputs.appended == 'true'`;
+        # only the `on_origin` half is repeated here -- `registry_commit`
+        # hasn't run yet at this point in the job (actionlint rejects a
+        # forward reference to it), and `appended == 'true'` can only be
+        # true when the commit step's OWN condition (the push step's
+        # condition, already OR'd in below) was true, so that half adds no
+        # case this OR doesn't already cover. Scoped to this repo,
+        # contents+PR write only. app-id, not client-id: the CI_APP_ID
+        # secret holds the App ID.
         id: app-token
         if: >-
-          (steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
-          && steps.wt.outcome == 'success'
+          ((steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
+          && steps.wt.outcome == 'success')
+          || steps.wt.outputs.on_origin == 'true'
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ secrets.CI_APP_ID }}
@@ -245,13 +257,19 @@ jobs:
             # the worktree shares its object store). The App token authenticates
             # only this one push: GIT_CONFIG_* env vars set immediately before it
             # and unset immediately after, never written to any git config file,
-            # never printed.
+            # never printed. actions/checkout already left an AUTHORIZATION
+            # extraheader for GITHUB_TOKEN in this repo's local config;
+            # http.extraheader is multi-valued, so index 0 resets it to empty
+            # BEFORE index 1 adds the App token's header, or the push would
+            # carry both and still authenticate with GITHUB_TOKEN.
             basic=$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)
-            export GIT_CONFIG_COUNT=1
+            export GIT_CONFIG_COUNT=2
             export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
-            export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${basic}"
+            export GIT_CONFIG_VALUE_0=""
+            export GIT_CONFIG_KEY_1=http.https://github.com/.extraheader
+            export GIT_CONFIG_VALUE_1="AUTHORIZATION: basic ${basic}"
             git push origin "$(git -C "$WT" rev-parse HEAD):refs/heads/${VERIFY_BRANCH}"
-            unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+            unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0 GIT_CONFIG_KEY_1 GIT_CONFIG_VALUE_1
             echo "appended=true" >> "$GITHUB_OUTPUT"
           else
             echo "No byte changes detected today."

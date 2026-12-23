@@ -1,5 +1,5 @@
-"""CLS2.2: the three rolling bot-PR workflows push + open/update their PR
-with a narrowed GitHub App token, not ``GITHUB_TOKEN``.
+"""CLS2.2/CLS2.3: the three rolling bot-PR workflows push + open/update their
+PR with a narrowed GitHub App token, not ``GITHUB_TOKEN``.
 
 Events caused by ``GITHUB_TOKEN`` don't start workflows, so the required
 check never ran on ``verify/registry`` or ``wayback/history`` PRs and they
@@ -11,11 +11,27 @@ written to git config) and ``GH_TOKEN`` on the step that lists/creates/edits
 the rolling PR. Every other step -- including every issue-opening step, the
 checkout ``token:`` input and the job-level ``permissions:`` block -- is
 untouched and keeps ``GITHUB_TOKEN``.
+
+CLS2.3 fixes two follow-on bugs in that design:
+
+* ``http.extraheader`` is multi-valued, so a single ``GIT_CONFIG_COUNT=1``
+  entry only *adds* a second Authorization header after the one
+  ``actions/checkout`` already left in the repo's local config -- it never
+  replaces it, so the push kept authenticating with ``GITHUB_TOKEN``. The
+  push block now resets the header (an empty value at index 0) before
+  adding the App token's header (index 1).
+* In ``verify-assets-weekly.yml`` and ``verify-assets-daily.yml``, the
+  ``app-token`` step's own ``if:`` only covered the push step, not the
+  rolling-PR step further down, so a skipped/cancelled push step could
+  strand the PR step with an empty ``GH_TOKEN``. The ``app-token`` step's
+  ``if:`` is now the OR of both steps' own conditions.
 """
 
 from __future__ import annotations
 
+import os
 import re
+import subprocess
 from functools import lru_cache
 from pathlib import Path
 
@@ -107,19 +123,123 @@ def test_app_token_with_block_has_exactly_the_required_keys(name, job_id, push_i
     }, name
 
 
+def _norm_cond(cond) -> str:
+    """Whitespace-collapsed ``if:`` expression text for substring checks."""
+    return re.sub(r"\s+", "", str(cond or ""))
+
+
+def _strip_leading_always(cond: str) -> str:
+    """Drop one leading ``always() &&`` conjunct (already whitespace-collapsed)."""
+    return re.sub(r"^always\(\)&&", "", cond, count=1)
+
+
 @pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
-def test_app_token_step_shares_the_push_steps_if_condition_and_runs_first(
+def test_app_token_if_covers_the_push_steps_condition_and_runs_first(
     name, job_id, push_id, pr_id
 ) -> None:
+    """The app-token step must run whenever the push step will -- CLS2.2's
+    original invariant, now phrased as "covers" rather than "equals" since
+    CLS2.3 widens the app-token condition to also cover the PR step (see
+    the OR test below)."""
     steps = _steps(name, job_id)
     app_token = _app_token_step(name, job_id)
     push_step = _step_by_id(name, job_id, push_id)
-    assert app_token.get("if") == push_step.get("if"), name
+
+    app_cond = _norm_cond(app_token.get("if"))
+    push_core = _strip_leading_always(_norm_cond(push_step.get("if")))
+    assert push_core in app_cond, (name, app_cond, push_core)
+    # always() on the push step must still gate the app-token step.
+    if "always()" in _norm_cond(push_step.get("if")):
+        assert "always()" in app_cond, name
+
     app_token_idx = next(i for i, s in enumerate(steps) if s is app_token)
     push_idx = next(i for i, s in enumerate(steps) if s is push_step)
     assert app_token_idx < push_idx, name
     # Directly before: nothing else sits between the mint and the push.
     assert push_idx - app_token_idx == 1, name
+
+
+# wayback-after-deploy.yml already used `always()` for its app-token step,
+# which is unconditionally true and already covers its PR step -- no `if:`
+# change was needed there (CLS2.3 scope is daily + weekly only).
+WORKFLOWS_WITH_OR_FIX = [w for w in WORKFLOWS if w[0] != "wayback-after-deploy.yml"]
+
+
+def _strip_wrapping_parens(expr: str) -> str:
+    """Strip one layer of parens that wrap the WHOLE expression (not just
+    its first operand)."""
+    if not (expr.startswith("(") and expr.endswith(")")):
+        return expr
+    depth = 0
+    for i, c in enumerate(expr):
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth == 0 and i != len(expr) - 1:
+                return expr  # closes before the end -- not a single wrapping pair
+    return expr[1:-1]
+
+
+def _split_top_level_or(expr: str) -> list[str]:
+    """Split on `||` at paren-depth 0 (whitespace-collapsed input)."""
+    parts: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    i = 0
+    while i < len(expr):
+        c = expr[i]
+        if c == "(":
+            depth += 1
+            buf.append(c)
+        elif c == ")":
+            depth -= 1
+            buf.append(c)
+        elif c == "|" and depth == 0 and expr[i : i + 2] == "||":
+            parts.append("".join(buf))
+            buf = []
+            i += 1
+        else:
+            buf.append(c)
+        i += 1
+    parts.append("".join(buf))
+    return parts
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS_WITH_OR_FIX)
+def test_app_token_if_is_or_of_push_and_pr_conditions(name, job_id, push_id, pr_id) -> None:
+    """CLS2.3: the app-token step's `if:` must also cover the rolling-PR
+    step, not just the push step, or a skipped/cancelled push step strands
+    the PR step with an empty GH_TOKEN.
+
+    Every OR-operand of the PR step's own condition must be covered by the
+    app-token condition -- either present there verbatim, or (since the
+    push step hasn't run yet at the point app-token's `if:` is evaluated,
+    and referencing its not-yet-populated outputs there is an actionlint
+    forward-reference error) an output of the push step itself, which is
+    already implied because the push step's own condition is one of the
+    OR operands here."""
+    app_token = _app_token_step(name, job_id)
+    push_step = _step_by_id(name, job_id, push_id)
+    pr_step = _step_by_id(name, job_id, pr_id)
+
+    app_cond = _norm_cond(app_token.get("if"))
+    push_core = _strip_leading_always(_norm_cond(push_step.get("if")))
+    pr_core = _strip_wrapping_parens(_strip_leading_always(_norm_cond(pr_step.get("if"))))
+
+    assert push_core in app_cond, (name, app_cond, push_core)
+    assert "||" in app_cond, name
+
+    push_output_ref = f"steps.{push_id}.outputs."
+    for operand in _split_top_level_or(pr_core):
+        covered = operand in app_cond or push_output_ref in operand
+        assert covered, (name, "uncovered PR operand", operand, app_cond)
+
+    # always() appears on the combined condition iff either operand had it.
+    had_always = "always()" in _norm_cond(push_step.get("if")) or "always()" in _norm_cond(
+        pr_step.get("if")
+    )
+    assert ("always()" in app_cond) == had_always, name
 
 
 @pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
@@ -175,8 +295,13 @@ def test_push_command_uses_app_token_for_that_command_only(name, job_id, push_id
     assert not other_app_token_lines, f"{name}: $APP_TOKEN used outside the base64 computation: {other_app_token_lines}"
 
     assert "AUTHORIZATION: basic" in run, name
+    # CLS2.3: index 0 resets the checkout's extraheader (empty value);
+    # index 1 carries the App token's header. A single index would only
+    # ADD a second header after actions/checkout's, not replace it.
     assert "GIT_CONFIG_KEY_0=http.https://github.com/.extraheader" in run, name
-    assert 'GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${basic}"' in run, name
+    assert "GIT_CONFIG_KEY_1=http.https://github.com/.extraheader" in run, name
+    assert 'GIT_CONFIG_VALUE_0=""' in run, name
+    assert 'GIT_CONFIG_VALUE_1="AUTHORIZATION: basic ${basic}"' in run, name
 
     # Never a bare `git config` write of the token/header (only the
     # GIT_CONFIG_* env-var scoping above, or a `-c` override, touches no
@@ -241,3 +366,88 @@ def test_permissions_and_checkout_token_are_untouched(name, job_id, push_id, pr_
         if str(step.get("uses", "")).startswith("actions/checkout@")
     ]
     assert checkout_tokens == [EXPECTED_CHECKOUT_TOKEN[name]], name
+
+
+# CLS2.3: the push block must reset actions/checkout's extraheader (an
+# empty value at index 0) before adding the App token's header (index 1),
+# immediately `unset`ing all five GIT_CONFIG_* vars right after the push.
+_PUSH_BLOCK_RE = re.compile(
+    r"export GIT_CONFIG_COUNT=(?P<count>\S+)\n"
+    r"[ \t]*export GIT_CONFIG_KEY_0=(?P<key0>\S+)\n"
+    r'[ \t]*export GIT_CONFIG_VALUE_0="(?P<value0>[^"\n]*)"\n'
+    r"[ \t]*export GIT_CONFIG_KEY_1=(?P<key1>\S+)\n"
+    r'[ \t]*export GIT_CONFIG_VALUE_1="(?P<value1>[^"\n]*)"\n'
+    r"[ \t]*(?P<push_line>git push origin [^\n]+)\n"
+    r"[ \t]*unset (?P<unset_vars>[^\n]+)\n"
+)
+
+_EXTRAHEADER_KEY = "http.https://github.com/.extraheader"
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
+def test_push_block_resets_extraheader_before_app_token_header(
+    name, job_id, push_id, pr_id
+) -> None:
+    run = _step_by_id(name, job_id, push_id)["run"]
+    m = _PUSH_BLOCK_RE.search(run)
+    assert m, f"{name}: GIT_CONFIG_* reset-then-App-header block not found directly before the push"
+
+    assert m.group("count") == "2", name
+    assert m.group("key0") == _EXTRAHEADER_KEY, name
+    assert m.group("key1") == _EXTRAHEADER_KEY, name
+    assert m.group("value0") == "", name
+    assert m.group("value1") == "AUTHORIZATION: basic ${basic}", name
+
+    unset_vars = set(m.group("unset_vars").split())
+    assert unset_vars == {
+        "GIT_CONFIG_COUNT",
+        "GIT_CONFIG_KEY_0",
+        "GIT_CONFIG_VALUE_0",
+        "GIT_CONFIG_KEY_1",
+        "GIT_CONFIG_VALUE_1",
+    }, name
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
+def test_git_config_get_all_returns_reset_then_app_header_last(
+    name, job_id, push_id, pr_id, tmp_path
+) -> None:
+    """Exercises the real `git config --get-all` behavior: a checkout-style
+    header already in local config, then the workflow's own GIT_CONFIG_*
+    values applied as env vars for one `git config` read -- same mechanism
+    the push command itself relies on."""
+    run = _step_by_id(name, job_id, push_id)["run"]
+    m = _PUSH_BLOCK_RE.search(run)
+    assert m, f"{name}: GIT_CONFIG_* reset-then-App-header block not found"
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    checkout_header = "AUTHORIZATION: basic Y2hlY2tvdXQtdG9rZW4="
+    subprocess.run(
+        ["git", "config", "--add", _EXTRAHEADER_KEY, checkout_header],
+        cwd=repo,
+        check=True,
+    )
+
+    basic = "QVBQLVRPS0VOLWJhc2U2NA=="
+    value1 = m.group("value1").replace("${basic}", basic)
+    env = dict(os.environ)
+    env["GIT_CONFIG_COUNT"] = m.group("count")
+    env["GIT_CONFIG_KEY_0"] = m.group("key0")
+    env["GIT_CONFIG_VALUE_0"] = m.group("value0")
+    env["GIT_CONFIG_KEY_1"] = m.group("key1")
+    env["GIT_CONFIG_VALUE_1"] = value1
+
+    result = subprocess.run(
+        ["git", "config", "--get-all", _EXTRAHEADER_KEY],
+        cwd=repo,
+        check=True,
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+    values = result.stdout.splitlines()
+
+    assert values[0] == checkout_header, (name, values)
+    assert values[-2:] == ["", f"AUTHORIZATION: basic {basic}"], (name, values)
