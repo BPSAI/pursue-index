@@ -27,14 +27,17 @@ import sys
 from pathlib import Path
 
 import pytest
+from curl_cffi.requests.exceptions import ConnectionError as CffiConnectionError
+from curl_cffi.requests.exceptions import HTTPError as CffiHTTPError
+from curl_cffi.requests.exceptions import Timeout as CffiTimeout
 
 # scripts/ is not a package; add it to sys.path so the module imports
 _SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _poll_retry  # noqa: E402
 import poll_pursue  # noqa: E402
-
 
 _BODY_A = b"col1,col2\r\nfoo,bar\r\n"
 _BODY_B = b"col1,col2\r\nfoo,bar\r\nbaz,qux\r\n"
@@ -525,3 +528,95 @@ def test_state_file_takes_precedence_over_manifest(
 
     assert isinstance(result, poll_pursue.Unchanged)
     assert result.sha == sha_a
+
+
+def _stub_fetch_sequence(monkeypatch: pytest.MonkeyPatch, answers: list[object]) -> list[int]:
+    """Stub ``fetch_raw_csv`` with one answer per call; each answer is
+    either a body (bytes) or an exception instance to raise. Returns a
+    list whose length grows by one on each call (a call counter).
+    """
+    calls: list[int] = []
+    remaining = list(answers)
+
+    def _fake() -> bytes:
+        calls.append(1)
+        answer = remaining.pop(0)
+        if isinstance(answer, BaseException):
+            raise answer
+        return answer  # type: ignore[return-value]
+
+    monkeypatch.setattr(poll_pursue, "fetch_raw_csv", _fake)
+    return calls
+
+
+def test_a_single_timeout_then_success_returns_success_with_no_failure(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A transport timeout is retried once, after a short backoff; a
+    success on the retry is the poll's final answer, with no Failed
+    recorded anywhere.
+
+    The retried fetch returns the same bytes as the last-known sha (an
+    unchanged upstream), which takes the single-fetch "current" guard
+    path — isolating the assertion from the unrelated confirm-by-refetch
+    behavior a *changed* sha would trigger.
+    """
+    monkeypatch.setattr(_poll_retry.time, "sleep", lambda s: None)
+    calls = _stub_fetch_sequence(
+        monkeypatch, [CffiTimeout("timed out"), _BODY_A]
+    )
+    state = tmp_path / "data" / "last-known-csv-sha.txt"
+    state.parent.mkdir(parents=True)
+    sha_a = poll_pursue.sha256_hex(_BODY_A)
+    state.write_text(f"{sha_a}  2026-05-08T00:00:00Z\n")
+
+    result = poll_pursue.poll(state, csv_archive_dir=None)
+
+    assert len(calls) == 2
+    assert isinstance(result, poll_pursue.Unchanged)
+    assert result.sha == sha_a
+
+
+def test_two_consecutive_timeouts_give_one_failure_after_exactly_one_retry(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A second timeout, on the retry, is the end of the budget: exactly
+    one retry is attempted (two calls total), and the poll reports a
+    single Failed result.
+    """
+    monkeypatch.setattr(_poll_retry.time, "sleep", lambda s: None)
+    calls = _stub_fetch_sequence(
+        monkeypatch, [CffiTimeout("timed out"), CffiConnectionError("still down")]
+    )
+    state = tmp_path / "data" / "last-known-csv-sha.txt"
+    state.parent.mkdir(parents=True)
+    state.write_text(f"{poll_pursue.sha256_hex(_BODY_A)}  2026-05-08T00:00:00Z\n")
+
+    result = poll_pursue.poll(state)
+
+    assert len(calls) == 2
+    assert isinstance(result, poll_pursue.Failed)
+    assert result.extra.get("exception_type") == "ConnectionError"
+
+
+def test_an_http_error_status_is_not_retried(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An HTTP status the source returned (``raise_for_status()``) is not
+    a transport failure, so it must not be retried — only one fetch
+    attempt should happen before the poll reports Failed.
+    """
+    monkeypatch.setattr(_poll_retry.time, "sleep", lambda s: None)
+    calls = _stub_fetch_sequence(monkeypatch, [CffiHTTPError("HTTP Error 403: Forbidden")])
+    state = tmp_path / "data" / "last-known-csv-sha.txt"
+    state.parent.mkdir(parents=True)
+    state.write_text(f"{poll_pursue.sha256_hex(_BODY_A)}  2026-05-08T00:00:00Z\n")
+
+    result = poll_pursue.poll(state)
+
+    assert len(calls) == 1
+    assert isinstance(result, poll_pursue.Failed)
+    assert result.extra.get("exception_type") == "HTTPError"

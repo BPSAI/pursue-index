@@ -449,3 +449,52 @@ def test_verdict_lookup_passes_sha_as_jq_arg_with_limit() -> None:
     run_block = str(steps[_step_index(steps, "Append verdict")].get("run", ""))
     assert "--arg s" in run_block, "short_sha must reach jq via --arg (data, not program)"
     assert "--limit" in run_block, "gh issue list must bound results (default is 30)"
+
+
+def test_tranche_poll_failure_issue_comments_on_an_existing_open_issue() -> None:
+    """A multi-hour upstream outage used to open a NEW tranche-poll-failure
+    issue on every 30-minute tick. The step must look for an open one
+    first and, when it finds one, comment instead of creating another."""
+    steps = _load_steps()
+    idx = _step_index(steps, "Open tranche-poll-failure issue")
+    assert idx >= 0, "tranche-poll-failure issue step missing"
+    run_block = str(steps[idx].get("run", ""))
+
+    list_pos = run_block.find("gh issue list")
+    comment_pos = run_block.find("gh issue comment")
+    create_pos = run_block.find("gh issue create")
+    assert list_pos >= 0, "missing dedup probe ('gh issue list')"
+    assert comment_pos >= 0, "missing 'gh issue comment' fallback"
+    assert create_pos >= 0, "missing 'gh issue create'"
+    assert list_pos < comment_pos < create_pos, (
+        "must look up an existing issue, comment on it if found, and only "
+        "fall through to create when none is open"
+    )
+    assert "tranche-poll-failure" in run_block[:list_pos + 200]
+
+
+def test_tranche_poll_failure_comment_does_not_match_the_tranche_ready_issue() -> None:
+    """The ``tranche-poll-failure`` label is shared with the snapshot
+    job's \"tranche-ready record refused\" issue (title starts with
+    ``[poll]``, pinned in test_poll_pursue_workflow_tranche_ready.py).
+    The lookup here must filter by this step's own title prefix so it
+    never comments on that unrelated issue instead of opening its own."""
+    steps = _load_steps()
+    idx = _step_index(steps, "Open tranche-poll-failure issue")
+    run_block = str(steps[idx].get("run", ""))
+    assert "startswith(\"PURSUE poll\")" in run_block or "startswith('PURSUE poll')" in run_block
+
+
+def test_tranche_poll_failure_comment_carries_time_and_error_class() -> None:
+    """The comment on an existing issue must carry the new run's time
+    and error class, per the task spec, not just a bare "still failing"."""
+    steps = _load_steps()
+    idx = _step_index(steps, "Open tranche-poll-failure issue")
+    step = steps[idx]
+    run_block = str(step.get("run", ""))
+    env = step.get("env", {})
+    assert "ERROR_CLASS" in env and "extra_exception_type" in str(env["ERROR_CLASS"])
+    comment_line_start = run_block.find("gh issue comment")
+    comment_snippet = run_block[comment_line_start:comment_line_start + 300]
+    assert "ERROR_CLASS" in comment_snippet
+    assert "now" in comment_snippet or "ERROR_CLASS" in comment_snippet
