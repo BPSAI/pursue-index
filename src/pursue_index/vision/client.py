@@ -73,7 +73,7 @@ _client: Any = None
 
 
 class VisionClientError(RuntimeError):
-    """The vision client cannot be built: no SDK or no key."""
+    """The vision client cannot be built: no SDK, or no credential that signs in."""
 
 
 def _get_anthropic_client() -> Any:
@@ -88,17 +88,27 @@ def _get_anthropic_client() -> Any:
             "the anthropic SDK is not installed; no call was made"
         ) from exc
 
-    from pursue_index.config.credentials import anthropic_api_key
+    from pursue_index.config.credentials import (
+        MissingAPIKeyError,
+        anthropic_client_kwargs,
+        build_anthropic_client,
+    )
 
     try:
-        key = anthropic_api_key()
+        anthropic_client_kwargs()
+    except MissingAPIKeyError as exc:
+        raise VisionClientError(f"{exc}; no call was made") from None
     except Exception:  # noqa: BLE001 - never surface a lookup error; it may carry the value
-        key = None
-    if not key:
-        raise VisionClientError("ANTHROPIC_API_KEY is not set; no call was made")
-    # No SDK retries: each resend can be billed, but the spend meter sees one
-    # call. A failed item stays outstanding and the next run picks it up.
-    _client = anthropic.Anthropic(api_key=key, max_retries=0)
+        raise VisionClientError(
+            "the Anthropic credential lookup failed: check ANTHROPIC_PROFILE or "
+            "ANTHROPIC_API_KEY; no call was made"
+        ) from None
+    try:
+        # No SDK retries: each resend can be billed, but the spend meter sees one
+        # call. A failed item stays outstanding and the next run picks it up.
+        _client = build_anthropic_client(anthropic.Anthropic, max_retries=0)
+    except MissingAPIKeyError as exc:
+        raise VisionClientError(f"{exc}; no call was made") from None
     return _client
 
 

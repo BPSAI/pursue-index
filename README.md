@@ -262,7 +262,7 @@ make install
 
 # Copy and edit config
 cp .env.example .env
-$EDITOR .env   # at minimum: PURSUE_DATA_ROOT, ANTHROPIC_API_KEY, VOYAGE_API_KEY, PURSUE_DOTS_PYTHON
+$EDITOR .env   # at minimum: PURSUE_DATA_ROOT, ANTHROPIC_PROFILE (or ANTHROPIC_API_KEY), VOYAGE_API_KEY, PURSUE_DOTS_PYTHON
 
 # Run the pipeline
 pursue scrape run

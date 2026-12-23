@@ -23,7 +23,7 @@ import argparse
 import os
 from collections.abc import Mapping, Sequence
 
-from pursue_index.config.credentials import anthropic_api_key
+from pursue_index.config.credentials import anthropic_credential_present
 from pursue_index.release.ship import preflight_ocr
 
 
@@ -37,7 +37,7 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
     result = preflight_ocr(
         engine=args.engine or env.get("PURSUE_OCR_ENGINE"),
         concurrency=args.concurrency if args.concurrency is not None else (int(raw) if raw.isascii() and raw.isdigit() else None),
-        anthropic_key_present=bool(env.get("ANTHROPIC_API_KEY") or (env is os.environ and anthropic_api_key())),
+        anthropic_credential_present=anthropic_credential_present(env),
     )
     print(result)
     return 0 if result.ok else 1
