@@ -48,7 +48,7 @@ class PreflightResult:
 
 
 def preflight_ocr(
-    *, engine: str | None, concurrency: int | None, anthropic_key_present: bool
+    *, engine: str | None, concurrency: int | None, anthropic_credential_present: bool
 ) -> PreflightResult:
     """Refuse to spend on OCR unless the operated methodology is satisfied.
 
@@ -68,8 +68,12 @@ def preflight_ocr(
             f"OCR concurrency {concurrency!r} < operated {OCR_CONCURRENCY_OF_RECORD}. "
             f"The download concurrency (4) is NOT the OCR value."
         )
-    if not anthropic_key_present:
-        errors.append("ANTHROPIC_API_KEY not resolved — OCR would fail; refusing to spend.")
+    if not anthropic_credential_present:
+        errors.append(
+            "neither a named profile nor a key was resolved for Anthropic — OCR would "
+            "fail; refusing to spend. Set ANTHROPIC_PROFILE to a profile signed in with "
+            "`ant auth login --profile <name>`, or set ANTHROPIC_API_KEY."
+        )
     return PreflightResult(ok=not errors, errors=errors)
 
 

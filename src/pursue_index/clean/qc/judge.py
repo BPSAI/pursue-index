@@ -43,14 +43,14 @@ def _get_client() -> Any:
     global _client
     if _client is not None:
         return _client
-    from pursue_index.config.credentials import require_anthropic_api_key
+    from pursue_index.config.credentials import anthropic_client_kwargs, build_anthropic_client
 
-    key = require_anthropic_api_key()  # refuse before the SDK can look for credentials itself
+    anthropic_client_kwargs()  # refuse before the SDK can look for credentials itself
     import anthropic  # type: ignore[import-not-found]
 
     # No SDK retries: ``anthropic_retry`` retries, and the meter sees each attempt.
-    _client = anthropic.Anthropic(
-        api_key=key, max_retries=0,
+    _client = build_anthropic_client(
+        anthropic.Anthropic, max_retries=0,
         timeout=anthropic.Timeout(READ_TIMEOUT_S, connect=CONNECT_TIMEOUT_S),
     )
     return _client

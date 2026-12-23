@@ -284,3 +284,21 @@ def test_the_truth_pass_reads_its_own_models_cache(monkeypatch: pytest.MonkeyPat
     rb.benchmark_card("abc", entry, None, truth, rb.Budget())
     assert calls == ["claude-sonnet-4-6"]
 
+
+
+def test_live_run_accepts_a_named_profile_with_no_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from pydantic import SecretStr
+
+    from pursue_index.config import settings
+
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setattr(settings, "anthropic_api_key", SecretStr(""))
+    monkeypatch.setenv("ANTHROPIC_PROFILE", "test-profile")
+    monkeypatch.setattr(rb, "parse_golden", lambda: [])
+    monkeypatch.setattr(rb, "missing_engines", lambda: [])
+    monkeypatch.setattr(rb.settings, "ocr_llm_model", "claude-haiku-4-5")
+    monkeypatch.setattr(rb, "load_manifest", lambda p: (_ for _ in ()).throw(RuntimeError("past-gate")))
+    with pytest.raises(RuntimeError, match="past-gate"):
+        rb.main(["--hard-cap-usd", "1"])

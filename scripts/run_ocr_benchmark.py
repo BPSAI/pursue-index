@@ -60,7 +60,7 @@ from _ocr_benchmark_llm import (
 from pdf2image import convert_from_path
 
 from pursue_index.config import settings
-from pursue_index.config.credentials import anthropic_api_key
+from pursue_index.config.credentials import anthropic_credential_present
 from pursue_index.download.downloader import asset_path_for
 from pursue_index.ocr import pipeline as ocr_pipeline
 from pursue_index.ocr import surya as ocr_surya
@@ -239,10 +239,11 @@ def main(argv: list[str] | None = None):
     if problems:
         sys.exit("run_ocr_benchmark: an engine can't run here, so the benchmark "
                  "would fail on every card:\n  " + "\n  ".join(problems))
-    if not anthropic_api_key():
+    if not anthropic_credential_present():
         sys.exit(
-            "ANTHROPIC_API_KEY is not set. Export it (or put it in .env) before "
-            "running the benchmark — get a key at https://console.anthropic.com/."
+            "No Anthropic credential is set. Set ANTHROPIC_PROFILE to a profile signed "
+            "in with `ant auth login --profile <name>`, or set ANTHROPIC_API_KEY "
+            "(environment or .env), before running the benchmark."
         )
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)

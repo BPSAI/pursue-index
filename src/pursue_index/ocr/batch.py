@@ -7,7 +7,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from pursue_index import get_logger
-from pursue_index.config.credentials import require_anthropic_api_key
+from pursue_index.config.credentials import anthropic_client_kwargs
 from pursue_index.ocr.budget import PAID_ENGINES, OcrBudget
 from pursue_index.ocr.card_meta import failure_reason
 from pursue_index.page_pool import PagePool
@@ -30,9 +30,10 @@ class OcrBatchError(RuntimeError):
 
 
 def require_credentials(engine: str) -> None:
-    """Raise ``MissingAPIKeyError`` if ``engine`` calls the API and no key is set."""
+    """Raise ``MissingAnthropicCredentialError`` if ``engine`` calls the API and
+    neither a named profile nor a key is set."""
     if engine in PAID_ENGINES:
-        require_anthropic_api_key()
+        anthropic_client_kwargs()
 
 
 def _card_error(out_dir: Path, run: Callable[[], bool]) -> str | None:

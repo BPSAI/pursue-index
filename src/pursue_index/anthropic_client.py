@@ -91,17 +91,19 @@ class PageClient:
 def build_page_client() -> PageClient:
     """Construct the client. Lazy-imports the SDK (an optional extra).
 
-    Raises ``MissingAPIKeyError`` before touching the SDK when no key is
-    configured: given none, the SDK would look for credentials itself.
+    Signs in with a named profile, else a key. Raises
+    ``MissingAnthropicCredentialError`` before touching the SDK when neither is
+    configured (given none, the SDK would look for credentials itself), and when
+    the named profile is not signed in.
     """
-    from pursue_index.config.credentials import require_anthropic_api_key
+    from pursue_index.config.credentials import anthropic_client_kwargs, build_anthropic_client
 
-    key = require_anthropic_api_key()
+    anthropic_client_kwargs()  # refuse before the SDK is imported
 
     import anthropic
 
-    return PageClient(anthropic.Anthropic(
-        api_key=key,
+    return PageClient(build_anthropic_client(
+        anthropic.Anthropic,
         max_retries=0,  # ``anthropic_retry`` does the retrying
         timeout=anthropic.Timeout(READ_TIMEOUT_S, connect=CONNECT_TIMEOUT_S),
         http_client=anthropic.DefaultHttpxClient(

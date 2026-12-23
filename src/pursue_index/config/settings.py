@@ -86,8 +86,15 @@ class Settings(BaseSettings):
     ocr_llm_model: str = "claude-sonnet-4-6"
     ocr_llm_threshold: float = 70.0
 
-    # Read from ANTHROPIC_API_KEY (no PURSUE_ prefix) in the environment or .env.
-    # Clients resolve it via ``config.credentials.anthropic_api_key`` (env wins).
+    # The paid Anthropic clients sign in with a named OAuth profile when one is
+    # set (ANTHROPIC_PROFILE, created by ``ant auth login --profile <name>``),
+    # else with an API key (ANTHROPIC_API_KEY); neither carries a PURSUE_ prefix
+    # and either may live in the environment or .env. A shared name (``default``,
+    # ``admin``) counts as unset. Clients resolve both through
+    # ``config.credentials.anthropic_client_kwargs`` (environment wins).
+    anthropic_profile: str = Field(
+        default="", validation_alias=AliasChoices("ANTHROPIC_PROFILE")
+    )
     anthropic_api_key: SecretStr = Field(
         default=SecretStr(""), validation_alias=AliasChoices("ANTHROPIC_API_KEY")
     )
