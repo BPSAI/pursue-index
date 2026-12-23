@@ -48,7 +48,7 @@ fi
 
 cd "${REPO_ROOT}"
 
-if ! python scripts/runbook_staleness_check.py; then
+if ! python scripts/runbook_staleness_check.py --strict; then
   cat <<MSG
 
 Commit blocked by Phase 4 staleness check.

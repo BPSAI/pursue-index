@@ -11,12 +11,11 @@ name: Verify registry-root on promote
 # (annoying but recoverable), or (b) one of the two files has been
 # tampered with (the threat tier-2 exists to catch).
 #
-# Unlike the post-deploy companion workflows (wayback, indexnow,
-# close-tranche), this one is ALLOWED TO FAIL — registry-root drift
-# is exactly the integrity signal we want to surface, and the cost
-# of a red check is the right shape for "stop and investigate before
-# the next promote." This is the one workflow whose red state is
-# load-bearing.
+# GR3.10 (D-100-E7 row 27): a root MISMATCH is backup state, so it is
+# reported as a ``::warning::`` naming the expected and actual roots and
+# the job stays green. A missing root file or an unreadable registry is a
+# broken checkout and still fails the job. The daily signed-root verify
+# (verify-assets-daily.yml) is unchanged and remains the integrity gate.
 #
 # Trigger expansion: push paths cover both the registry itself AND
 # the root file. A direct edit to registry-root.txt without a
@@ -59,10 +58,9 @@ jobs:
           python-version: "3.12"
 
       - name: Verify registry-root matches current registry
-        # The verify script exits non-zero on mismatch — this step
-        # then FAILS the workflow on purpose. Operator gets a red
-        # check and investigates before the next promote lands on
-        # top of a drifted root.
+        # ``--mismatch-warn``: a mismatch prints a warning with both
+        # roots and exits 0. A missing root file or registry still
+        # exits non-zero and fails the step.
         #
         # ``--signed-source`` is left empty here: the divergence
         # locator needs the bytes from the latest signed tag, which
@@ -72,4 +70,5 @@ jobs:
           python scripts/verify_registry_root.py \
             --registry data/asset-bytes-registry.jsonl \
             --root data/registry-root.txt \
-            --signed-source ""
+            --signed-source "" \
+            --mismatch-warn

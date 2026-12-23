@@ -16,8 +16,9 @@ history (see ``tests/support/payload_coverage_red_demo.py``).
 
 from __future__ import annotations
 
+import warnings
 from collections.abc import Callable, Hashable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -50,6 +51,10 @@ class PayloadSpec:
     require_no_extra: bool
     key_label: str
     rationale: str
+    #: Missing entries warn instead of blocking (D-100-E7 row 17). Extras
+    #: still block. Only for payloads whose absent entry leaves a card
+    #: unsearchable or unillustrated, never one that breaks or misstates a page.
+    missing_is_warning: bool = False
 
     @property
     def id(self) -> str:
@@ -146,3 +151,27 @@ def describe_failure(result: CoverageResult, limit: int = FAILURE_SAMPLE_LIMIT) 
         )
     lines.append("  Rebuild with `make rebuild-derivatives` and commit the result.")
     return "\n".join(lines)
+
+
+def _format_warning(result: CoverageResult, limit: int) -> str:
+    spec = result.spec
+    return (
+        f"WARN: {spec.payload} lacks {len(result.missing)} eligible "
+        f"{spec.key_label}: {_format_sample(result.missing, limit)}. "
+        "Rebuild with `make rebuild-derivatives` and commit the result."
+    )
+
+
+def check_coverage(result: CoverageResult, limit: int = FAILURE_SAMPLE_LIMIT) -> None:
+    """Fail on what blocks; warn (and pass) on missing entries a spec downgrades.
+
+    The warning is a ``UserWarning`` so pytest prints it in its summary, which
+    is what the gate runner passes through as the row's WARN line.
+    """
+    spec = result.spec
+    warn_missing = spec.missing_is_warning and bool(result.missing)
+    blocking = replace(result, missing=[]) if spec.missing_is_warning else result
+    if not blocking.ok:
+        raise AssertionError(describe_failure(blocking, limit))
+    if warn_missing:
+        warnings.warn(_format_warning(result, limit), UserWarning, stacklevel=2)

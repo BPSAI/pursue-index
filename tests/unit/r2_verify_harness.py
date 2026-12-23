@@ -52,6 +52,7 @@ class World:
         monkeypatch.setattr(r2, "fetch_asset", self._fetch)
         monkeypatch.setattr(r2, "make_r2_client", lambda: object() if self.creds else None)
         monkeypatch.setattr(r2, "put_archive_and_current", lambda *a, **k: False)
+        monkeypatch.setattr("_r2_pace._sleep", lambda _s: None)  # pacing never really sleeps
 
     def _head(self, u, allowed_hosts=None):
         self.headed.append(str(u))

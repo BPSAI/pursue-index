@@ -158,21 +158,29 @@ data/audit-log.jsonl
 # >>> paircoder managed
 .claude/.settings-*.tmp
 .claude/agent-memory/**
+.claude/hooks/__pycache__/**
 .claude/settings.local.json
 .claude/worktrees/**
 .paircoder/.cli_version
+.paircoder/.previous_cli_version
 .paircoder/cache/**
 .paircoder/engage/runs/*.log
 .paircoder/engage/runs/base_attestations.json
+.paircoder/engage/runs/branch_run_owners.json
 .paircoder/feedback/**
 .paircoder/history/benchmarks/matrix/**
 .paircoder/hooks/**
 .paircoder/reviews/**
+.paircoder/run-tokens/**
 .paircoder/telemetry/**
 docs/portfolio/status.yaml.lock
 .paircoder/history/*
 !.paircoder/history/bypass_log.jsonl
+!.paircoder/history/task_state_history_archive.jsonl
 !.paircoder/history/archived-tasks/
+.paircoder/context/state.md.lock
+.paircoder/rulings/.allocate.lock
+.paircoder/task_state.json.lock
 # <<< paircoder managed
 
 # Refused tranche-ready diagnosis + local full diff (public issue body is value-free)
