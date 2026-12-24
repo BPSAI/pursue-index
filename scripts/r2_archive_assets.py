@@ -110,7 +110,7 @@ _REPO_ROOT = repo_root()
 
 from _r2_archive_put import put_archive_and_current
 from _r2_creds import make_r2_client, no_credentials
-from _r2_drift_out import add_drift_out_arg, write_drift_out
+from _r2_drift_out import add_drift_out_arg, add_failed_out_arg, write_drift_out, write_failed_out
 from _r2_drift_scan import (
     drift_window_start,
     gate_marker_path,
@@ -118,9 +118,9 @@ from _r2_drift_scan import (
     registry_drift_since,  # noqa: F401  (re-exported)
     scan_registry,
 )
-from _r2_failed_out import add_failed_out_arg, write_failed_out
 from _r2_fetch import (
     FetchOverCapError,
+    FetchRefusedError,
     byte_cap,
     fetch_asset,
     for_card,
@@ -215,7 +215,7 @@ def _process_card(
     registry_path: Path,
     state: RunState | None = None,
 ) -> str:
-    """Return 'new' | 'unchanged' | 'archive-hit' | 'head-unchanged' | 'fail'.
+    """Return 'new' | 'unchanged' | 'archive-hit' | 'head-unchanged' | 'fail' | 'refused'.
 
     ``unchanged`` means the bytes were fetched, hashed and equal the latest registry row
     of the same asset URL. ``head-unchanged`` means HEAD matched and nothing was hashed
@@ -259,8 +259,8 @@ def _process_card(
             print(f"[r2-archive] over the hard ceiling {card.card_id}: {exc}")
             return "fail"
         except Exception as exc:
-            print(f"[r2-archive] fetch fail {card.card_id}: {exc}")
-            return "fail"
+            print(f"[r2-archive] {'refused' if (r := isinstance(exc, FetchRefusedError)) else 'fetch fail'} {card.card_id}: {exc}")
+            return "refused" if r else "fail"
         state.note_growth(card.card_id, last_known_size(rows), size, byte_cap(rows))
         state.note_hashed(size, encoded=getattr(head, "encoded", False))
         # Only the LATEST row decides: bytes equal to an older row are a revert.
@@ -474,17 +474,18 @@ def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -
             expected = last_known_size(known) or 0
             if state.bytes_hashed + expected > args.max_bytes_per_run:
                 state.over_budget, state.unhashed = True, len(eligible) - i
-                return
+                break
         result = _process_card(
             card, registry, client, args.bucket, args.dry_run, args.registry, state
         )
         state.tally(card.card_id, result)
         if args.full_hash and state.budget_hit:  # the budget left, not the asset, was the bound
             state.over_budget, state.unhashed = True, len(eligible) - i
-            return
+            break
         if args.full_hash and state.bytes_hashed > args.max_bytes_per_run:
             state.over_budget, state.unhashed = True, len(eligible) - i - 1
-            return
+            break
+    write_failed_out(args, state)
 
 
 def _drift_coverage(args: argparse.Namespace) -> tuple[dict, dict]:
@@ -534,7 +535,6 @@ def main(argv: list[str] | None = None) -> int:
     eligible = _select_cards(cards, args, state)
     state.begin(registry, manifest.cards, eligible)
     _run_cards(args, eligible, registry, client, state, approved)
-    write_failed_out(args, state)
     print(state.summary_line())
 
     c = state.counts

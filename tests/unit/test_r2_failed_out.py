@@ -48,3 +48,47 @@ def test_no_file_for_an_unscoped_or_dry_run(w, tmp_path):
     assert not out.exists()
     assert w.run("--worklist", _worklist(w, card_id(1)), "--dry-run", "--failed-out", str(out)) == 0
     assert not out.exists()
+
+
+def _redirecting_fetch(w: World, monkeypatch, exc_for):
+    """Make the card at ``url(n)`` fail its fetch with ``exc_for(n)`` (None: the normal fetch)."""
+    import r2_archive_assets as r2
+
+    def fetch(u, dest, **limits):
+        for n in range(1, 10):
+            if str(u) == url(n) and (exc := exc_for(n)) is not None:
+                raise exc
+        return w._fetch(u, dest, **limits)
+
+    monkeypatch.setattr(r2, "fetch_asset", fetch)
+
+
+def test_a_redirect_policy_refusal_is_not_listed_but_still_fails_the_run(w, tmp_path, monkeypatch, capsys):
+    from _r2_hosts import check_hop
+
+    ok, redirected = w.add_card(1), w.add_card(2)
+
+    def refusal(n):
+        if n != 2:
+            return None
+        try:
+            check_hop(url(2), "http://evil.example.net/c2.pdf")  # a redirect off https
+        except Exception as exc:
+            return exc
+
+    _redirecting_fetch(w, monkeypatch, refusal)
+    out = tmp_path / "failed.json"
+    rc = w.run("--worklist", _worklist(w, ok, redirected), "--failed-out", str(out))
+    assert rc != 0
+    assert json.loads(out.read_text()) == {"failed": []}
+    assert "refused" in capsys.readouterr().out
+
+
+def test_too_many_redirects_is_an_ordinary_failure_and_is_listed(w, tmp_path, monkeypatch):
+    from _r2_url import FetchLimitError
+
+    ok, looping = w.add_card(1), w.add_card(2)
+    _redirecting_fetch(w, monkeypatch, lambda n: FetchLimitError("more than 5 redirects") if n == 2 else None)
+    out = tmp_path / "failed.json"
+    assert w.run("--worklist", _worklist(w, ok, looping), "--failed-out", str(out)) != 0
+    assert json.loads(out.read_text()) == {"failed": [looping]}

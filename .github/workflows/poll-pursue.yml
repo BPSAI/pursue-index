@@ -542,6 +542,9 @@ jobs:
         continue-on-error: true
         env:
           VERIFY_BRANCH: verify/registry
+          # The commit this run checked out, not HEAD: an earlier step may have moved
+          # HEAD onto poll/<sha12> with the poll commit on it.
+          BASE_SHA: ${{ github.sha }}
         run: |
           wt="$RUNNER_TEMP/r2-retry-registry"
           rc=0
@@ -550,7 +553,7 @@ jobs:
             0) git fetch --no-tags --depth=1 origin "refs/heads/${VERIFY_BRANCH}"
                git worktree add --detach "$wt" FETCH_HEAD
                echo "on_origin=true" >> "$GITHUB_OUTPUT" ;;
-            2) git worktree add --detach "$wt" HEAD ;;
+            2) git worktree add --detach "$wt" "$BASE_SHA" ;;
             *) echo "::error::git ls-remote failed (exit ${rc}) for ${VERIFY_BRANCH}"
                exit 1 ;;
           esac

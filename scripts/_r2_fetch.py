@@ -32,6 +32,7 @@ from _r2_hosts import (  # noqa: F401  (re-exported: callers import these from h
     ANY_HOST,
     AnyHost,
     FetchLimitError,
+    FetchRefusedError,
     allowed_hosts_from_urls,
     check_hop,
     check_host,

@@ -126,3 +126,12 @@ def test_the_retry_pr_body_and_commit_message_mention_the_ledger() -> None:
     run = _by_id("retry_pr")["run"]
     assert "retry-failure ledger" in run and "deleting a ledger entry re-enables" in run
     assert "retry ledger updated" in _by_id("retry_commit")["run"]
+
+
+def test_the_retry_worktree_is_built_from_the_checked_out_sha_not_head() -> None:
+    step = _by_id("retry_wt")
+    base = step["env"]["BASE_SHA"]
+    assert base == "${{ github.sha }}"
+    assert "${{" not in step["run"]  # never interpolated into the script
+    assert 'worktree add --detach "$wt" "$BASE_SHA"' in step["run"]
+    assert 'worktree add --detach "$wt" HEAD' not in step["run"]

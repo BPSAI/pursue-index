@@ -84,7 +84,9 @@ class RunState:
 
     def tally(self, card_id: str, result: str) -> None:
         """Count one ``_process_card`` result; a fetch failure also names its card."""
-        self.counts[result] = self.counts.get(result, 0) + 1
+        # "refused" (a policy refusal) counts as a failure but is never listed for the ledger.
+        key = "fail" if result == "refused" else result
+        self.counts[key] = self.counts.get(key, 0) + 1
         if result == "fail":
             self.failed.append(card_id)
 

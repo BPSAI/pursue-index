@@ -14,6 +14,14 @@ class FetchLimitError(Exception):
     """A fetch broke a bound: too large, too many redirects, or a host off the allowlist."""
 
 
+class FetchRefusedError(FetchLimitError):
+    """A fetch was refused by policy: host off the allowlist, scheme not https, a refused
+    redirect port, or a non-public address. Raised for the first request and for every
+    redirect hop. These refusals are never charged to the retry ledger: the card is not
+    listed in ``--failed-out`` (the run still fails). "More than N redirects" and size
+    overruns stay plain ``FetchLimitError`` and are charged like any failed fetch."""
+
+
 class ParsedUrl(NamedTuple):
     """One URL, parsed once: what every check and the request itself go by."""
 
