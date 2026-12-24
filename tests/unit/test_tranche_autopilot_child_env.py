@@ -15,7 +15,10 @@ from pursue_index.tranche_autopilot import AutopilotConfig, ExitCode, run_autopi
 from pursue_index.tranche_autopilot.child_env import (
     PURSUE_ALLOWED,
     PURSUE_EXCLUDED,
+    STORAGE_ACCOUNT_KEYS,
     STORAGE_KEYS,
+    STORAGE_PRESENT,
+    STORAGE_SECRET_KEYS,
     base_env,
     storage_env,
 )
@@ -44,6 +47,70 @@ def test_the_storage_env_holds_only_storage_keys() -> None:
     assert set(storage_env(_PARENT)) == {"R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY",
                                          "BACKUP_R2_SECRET_ACCESS_KEY"}
     assert set(storage_env(_PARENT)) <= set(STORAGE_KEYS)
+
+
+_SECRETS = {
+    "R2_ACCESS_KEY_ID": "fixture-ak-1", "R2_SECRET_ACCESS_KEY": "fixture-sk-1",
+    "BACKUP_R2_ACCESS_KEY_ID": "fixture-ak-2", "BACKUP_R2_SECRET_ACCESS_KEY": "fixture-sk-2",
+}
+_ACCOUNTS = {"R2_ACCOUNT_ID": "acct-primary", "BACKUP_R2_ACCOUNT_ID": "acct-backup"}
+_FULL = {**_SECRETS, **_ACCOUNTS}
+
+
+def test_the_split_tuples_union_to_the_storage_keys() -> None:
+    assert set(STORAGE_SECRET_KEYS) | set(STORAGE_ACCOUNT_KEYS) == set(STORAGE_KEYS)
+    assert not set(STORAGE_SECRET_KEYS) & set(STORAGE_ACCOUNT_KEYS)
+
+
+def test_storage_env_passes_markers_for_secrets_and_accounts_unchanged() -> None:
+    env = storage_env({**_FULL, "PATH": "/usr/bin"})
+    assert not set(env.values()) & set(_SECRETS.values())
+    assert {k: env[k] for k in _SECRETS} == dict.fromkeys(_SECRETS, STORAGE_PRESENT)
+    assert {k: env[k] for k in _ACCOUNTS} == _ACCOUNTS
+    assert set(env) == set(STORAGE_KEYS)
+
+
+def test_an_unset_or_empty_secret_is_absent_from_the_storage_env() -> None:
+    parent = {**_FULL, "R2_SECRET_ACCESS_KEY": "", "BACKUP_R2_ACCESS_KEY_ID": ""}
+    del parent["BACKUP_R2_SECRET_ACCESS_KEY"]
+    env = storage_env(parent)
+    assert set(env) == {"R2_ACCESS_KEY_ID", "R2_ACCOUNT_ID", "BACKUP_R2_ACCOUNT_ID"}
+
+
+def test_the_storage_verdict_is_the_same_with_markers() -> None:
+    from pursue_index.storage.contract import verify_storage_contract
+
+    same_acct = {**_FULL, "BACKUP_R2_ACCOUNT_ID": "acct-primary"}
+    no_primary_secret = {k: v for k, v in _FULL.items() if k != "R2_SECRET_ACCESS_KEY"}
+    no_backup = {k: v for k, v in _FULL.items() if not k.startswith("BACKUP_")}
+    for parent in (_FULL, no_primary_secret, no_backup, same_acct):
+        real = verify_storage_contract({"PURSUE_DATA_ROOT": "/x", **parent})
+        marked = verify_storage_contract({"PURSUE_DATA_ROOT": "/x", **storage_env(parent)})
+        assert (marked.ok, marked.missing, marked.same_account_backup) == (
+            real.ok, real.missing, real.same_account_backup)
+    assert verify_storage_contract({"PURSUE_DATA_ROOT": "/x", **storage_env(same_acct)}
+                                   ).same_account_backup
+
+
+def test_the_storage_verify_call_receives_no_secret_value(tmp_path: Path) -> None:
+    repo = make_checkout(tmp_path, receipt())
+    runner = FakeRunner(repo)
+    (tmp_path / "root").mkdir()
+    code = run_autopilot(AutopilotConfig(
+        SHA, tmp_path / "result.json", repo, runner,
+        base_env(_PARENT | _FULL | {"PURSUE_DATA_ROOT": str(tmp_path / "root")}, "/pkg/src"),
+        lambda _r: 0, storage_env=storage_env(_PARENT | _FULL),
+        ship_python=make_ship_python(tmp_path)))
+    assert code == ExitCode.DONE
+    seen = 0
+    for argv, env in zip(runner.calls, runner.envs, strict=True):
+        if env is None:
+            continue
+        assert not set(env.values()) & set(_SECRETS.values()), argv
+        if gate_entry(argv) == "storage-verify":
+            seen += 1
+            assert env["R2_SECRET_ACCESS_KEY"] == STORAGE_PRESENT
+    assert seen == 1
 
 
 def test_only_storage_verify_gets_the_storage_credentials(tmp_path: Path) -> None:
