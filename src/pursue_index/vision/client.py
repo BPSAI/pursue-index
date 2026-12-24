@@ -73,7 +73,15 @@ _client: Any = None
 
 
 class VisionClientError(RuntimeError):
-    """The vision client cannot be built: no SDK, or no credential that signs in."""
+    """The vision client cannot be built: no SDK, or no credential that signs in.
+
+    ``never_sent`` is True when a request was refused before it was sent, so it
+    was not billed.
+    """
+
+    def __init__(self, message: str, *, never_sent: bool = False) -> None:
+        super().__init__(message)
+        self.never_sent = never_sent
 
 
 def _get_anthropic_client() -> Any:
@@ -226,8 +234,9 @@ def _usage_dict(usage: Any) -> dict[str, int] | None:
 
 
 def _send(client: Any, request: dict[str, Any]) -> Any:
-    """One request. A profile whose token is missing or expired refuses here,
-    as ``VisionClientError`` without the SDK's text (which names a path)."""
+    """One request. A profile whose login is missing, has ended or cannot be
+    refreshed refuses here, as an unbilled ``VisionClientError`` without the
+    SDK's text (which can name a path)."""
     from pursue_index.config.credentials import (
         MissingAPIKeyError,
         refusing_unsigned_profile,
@@ -237,7 +246,7 @@ def _send(client: Any, request: dict[str, Any]) -> Any:
         return refusing_unsigned_profile(lambda: client.messages.create(**request))
     except MissingAPIKeyError as exc:
         message = str(exc)
-    raise VisionClientError(message) from None
+    raise VisionClientError(message, never_sent=True) from None
 
 
 def examine_image(

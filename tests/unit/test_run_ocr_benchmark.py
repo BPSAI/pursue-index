@@ -286,6 +286,7 @@ def test_the_truth_pass_reads_its_own_models_cache(monkeypatch: pytest.MonkeyPat
 
 
 
+@pytest.mark.usefixtures("profile_on_disk")
 def test_live_run_accepts_a_named_profile_with_no_key(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

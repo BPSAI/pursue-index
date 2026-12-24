@@ -5,6 +5,8 @@ Environment and settings are monkeypatched throughout; no SDK is called.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 from pydantic import SecretStr
 
@@ -22,7 +24,8 @@ _KEY = "dummy-key"
 
 
 @pytest.fixture(autouse=True)
-def _nothing_configured(monkeypatch: pytest.MonkeyPatch) -> None:
+def _nothing_configured(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(tmp_path))
     monkeypatch.delenv("ANTHROPIC_PROFILE", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.setattr(settings._real(), "anthropic_profile", "")
@@ -135,7 +138,7 @@ def test_the_refusal_never_carries_a_value(monkeypatch: pytest.MonkeyPatch) -> N
 
 
 @pytest.mark.parametrize(("env", "present"), [
-    ({"ANTHROPIC_PROFILE": _PROFILE}, True),
+    # A named profile also has to build a client; see test_anthropic_request_refusal.
     ({"ANTHROPIC_API_KEY": _KEY}, True),
     ({"ANTHROPIC_PROFILE": "default"}, False),
     ({}, False),

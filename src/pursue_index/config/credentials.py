@@ -10,9 +10,10 @@ with an API key, else it is not built. The profile wins over a key, so a stray
 key cannot bill a run in place of the named sign-in.
 
 A named profile that is not on disk refuses when the client is built. A profile
-whose token is missing or expired builds a client and refuses at its first
-request: send each request through ``refusing_unsigned_profile``. Both refusals are
-``MissingAnthropicCredentialError`` without the SDK's text, which names a path.
+whose login is missing, has ended or cannot be refreshed builds a client and
+refuses at its first request: send each request through
+``refusing_unsigned_profile``. Every such refusal is
+``MissingAnthropicCredentialError`` without the SDK's text, which can name a path.
 """
 
 from __future__ import annotations
@@ -29,7 +30,13 @@ _SHARED_PROFILES = frozenset({"", "default", "admin"})
 
 
 class MissingAPIKeyError(RuntimeError):
-    """No Anthropic credential is configured."""
+    """No Anthropic credential is configured.
+
+    ``never_sent``: the refusal came before any request was sent, so it was not
+    billed (``api_billing.was_unread`` reads it).
+    """
+
+    never_sent = True
 
 
 class MissingAnthropicCredentialError(MissingAPIKeyError):
@@ -47,10 +54,9 @@ _NO_CREDENTIAL = (
 )
 
 _PROFILE_NOT_SIGNED_IN = (
-    "the Anthropic profile named by ANTHROPIC_PROFILE is not signed in: a profile "
-    "that is not on disk refuses when the client is built, and one whose token is "
-    "missing or expired refuses at the first request, so no request was sent. "
-    "Fix: run `ant auth login --profile <name>` for that profile, or unset "
+    "the Anthropic profile named by ANTHROPIC_PROFILE could not sign in: its "
+    "login is missing, has ended, or could not be refreshed, so no request was "
+    "sent. Fix: run `ant auth login --profile <name>` for that profile, or unset "
     "ANTHROPIC_PROFILE to fall back to ANTHROPIC_API_KEY. There is no bypass."
 )
 
@@ -104,25 +110,49 @@ def anthropic_client_kwargs() -> dict[str, str]:
 def anthropic_credential_present(env: Mapping[str, str] | None = None) -> bool:
     """Whether a client could be given a credential (a named profile or a key).
 
-    With ``env``, only that mapping is read (no settings/.env fallback).
+    With ``env``, only that mapping is read (no settings/.env fallback). A named
+    profile counts only if an SDK client builds with it (no request is sent), so
+    a profile with no config on disk, or no SDK installed, counts as absent. A
+    key is not checked against anything.
     """
     if env is not None and env is not os.environ:
-        key = env.get("ANTHROPIC_API_KEY") or ""
-        return bool(_profile_from(env.get("ANTHROPIC_PROFILE")) or key.strip())
+        profile = _profile_from(env.get("ANTHROPIC_PROFILE"))
+        if profile:
+            return _profile_builds_a_client({"profile": profile})
+        return bool((env.get("ANTHROPIC_API_KEY") or "").strip())
     try:
-        anthropic_client_kwargs()
+        credential = anthropic_client_kwargs()
     except MissingAPIKeyError:
         return False
+    return "profile" not in credential or _profile_builds_a_client(credential)
+
+
+def _profile_builds_a_client(credential: dict[str, str]) -> bool:
+    try:
+        import anthropic
+    except ImportError:
+        return False
+    try:
+        client = refusing_unsigned_profile(
+            lambda: anthropic.Anthropic(**credential, max_retries=0)
+        )
+    except Exception:  # noqa: BLE001 - any failure to build counts as absent
+        return False
+    close = getattr(client, "close", None)
+    if callable(close):
+        close()
     return True
 
 
 def build_anthropic_client(factory: Callable[..., Any], **options: Any) -> Any:
     """``factory(**anthropic_client_kwargs(), **options)``.
 
-    The SDK raises ``CredentialsError`` at construction when the named profile
-    is not on disk. That becomes ``MissingAnthropicCredentialError`` without the
-    SDK's text or cause, which can name a file path. A missing or expired token
-    passes here and fails at the first request; see ``refusing_unsigned_profile``.
+    A named profile that is not on disk can refuse here, at construction. A
+    profile whose login is missing, has ended or cannot be refreshed usually
+    builds and refuses at the first request instead; see
+    ``refusing_unsigned_profile``. Either way the refusal is
+    ``MissingAnthropicCredentialError`` without the SDK's text or cause, which
+    can name a file path.
     """
     credential = anthropic_client_kwargs()
     return refusing_unsigned_profile(lambda: factory(**credential, **options))
@@ -132,8 +162,9 @@ _T = TypeVar("_T")
 
 
 def refusing_unsigned_profile(send: Callable[[], _T]) -> _T:
-    """``send()``, with the SDK's ``CredentialsError`` raised as
-    ``MissingAnthropicCredentialError``.
+    """``send()``, with the SDK's sign-in failures (``CredentialsError``, and
+    ``WorkloadIdentityError`` from a refresh that has no refresh token, cannot
+    connect or is refused) raised as ``MissingAnthropicCredentialError``.
 
     Send each request (and build each client) through it. The SDK's text,
     cause and context are dropped: they can name a token file path, and a
@@ -153,5 +184,11 @@ def _is_sdk_credentials_error(exc: Exception) -> bool:
         import anthropic
     except ImportError:
         return False
-    credentials_error = getattr(anthropic, "CredentialsError", None)
-    return isinstance(credentials_error, type) and isinstance(exc, credentials_error)
+    kinds = [getattr(anthropic, "CredentialsError", None)]
+    try:
+        from anthropic.lib.credentials import WorkloadIdentityError
+    except (ImportError, AttributeError):
+        pass
+    else:
+        kinds.append(WorkloadIdentityError)
+    return any(isinstance(kind, type) and isinstance(exc, kind) for kind in kinds)

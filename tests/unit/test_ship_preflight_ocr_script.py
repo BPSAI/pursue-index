@@ -6,6 +6,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
@@ -65,6 +67,7 @@ def test_runbook_ocr_step_gives_the_operated_in_flight_limits() -> None:
     assert "--concurrency 8" not in text
 
 
+@pytest.mark.usefixtures("profile_on_disk")
 def test_preflight_passes_with_a_named_profile_and_no_key() -> None:
     argv = ["--engine", "llm-dots", "--concurrency", "8"]
     assert ship_preflight_ocr.main(argv, {"ANTHROPIC_PROFILE": "test-profile"}) == 0

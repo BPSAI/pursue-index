@@ -53,6 +53,7 @@ def test_ship_preflight_script_refuses_with_no_key_anywhere(monkeypatch) -> None
     assert ship_preflight_ocr.main(argv) == 1
 
 
+@pytest.mark.usefixtures("profile_on_disk")
 def test_ship_preflight_script_accepts_a_settings_only_profile(monkeypatch) -> None:
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_PROFILE", raising=False)
@@ -62,7 +63,7 @@ def test_ship_preflight_script_accepts_a_settings_only_profile(monkeypatch) -> N
     assert ship_preflight_ocr.main(argv) == 0
 
 
-@pytest.mark.usefixtures("pursue_data_root")
+@pytest.mark.usefixtures("pursue_data_root", "profile_on_disk")
 def test_from_diff_spend_accepts_a_profile_with_no_key(tmp_path, monkeypatch) -> None:
     diff_dir = tmp_path / "plans"
     base._write_diff(diff_dir, base._TRANCHE, base._new_content_two_cards())

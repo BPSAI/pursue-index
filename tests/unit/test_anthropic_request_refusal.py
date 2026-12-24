@@ -1,8 +1,9 @@
-"""A profile that is not signed in refuses at the first request without SDK text.
+"""A profile that cannot sign in refuses without SDK text.
 
-A named profile whose token file is missing or expired builds a client, and
-the SDK raises ``CredentialsError`` (whose text names a token file path) only
-when a request is sent. Each paid client turns that into this module's refusal.
+A named profile whose login is missing, has ended or cannot be refreshed builds
+a client, and the SDK raises ``CredentialsError`` or ``WorkloadIdentityError``
+(whose text can name a credentials file path) only when a request is sent.
+Each paid client turns either into this module's refusal.
 
 The fakes below raise from ``messages.create``; the real-SDK tests build
 ``anthropic.Anthropic`` against a throwaway config directory and a closed local
@@ -11,11 +12,15 @@ port, and refuse any socket connection, so nothing leaves the machine.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import socket
+import sys
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, ClassVar
 
 import anthropic
 import pytest
@@ -27,7 +32,9 @@ from pursue_index.clean.qc import judge as qc_judge
 from pursue_index.config import settings
 from pursue_index.config.credentials import (
     MissingAnthropicCredentialError,
+    anthropic_credential_present,
     build_anthropic_client,
+    refusing_unsigned_profile,
 )
 from pursue_index.vision import client as vision_client
 
@@ -37,13 +44,18 @@ _REQUEST: dict[str, Any] = {
     "model": "m", "max_tokens": 1, "messages": [{"role": "user", "content": "x"}],
 }
 _CLOSED_PORT = "http://127.0.0.1:9"
+_REAL_CONNECT = socket.socket.connect
+_SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
+sys.path.insert(0, str(_SCRIPTS))
 
 
 def _assert_is_the_refusal(exc: BaseException, *, forbidden: str = _SDK_TEXT) -> None:
     text = str(exc)
     assert "ANTHROPIC_PROFILE" in text
     assert "ant auth login --profile <name>" in text
-    assert "first request" in text
+    assert "missing, has ended, or could not be refreshed" in text
+    assert "no request was sent" in text
+    assert "There is no bypass." in text
     assert forbidden not in text
     assert "/" not in text.replace("--profile <name>", ""), "no filesystem path"
     assert exc.__cause__ is None
@@ -150,3 +162,272 @@ def test_real_sdk_profile_without_a_token_refuses_at_the_first_request(
         PageClient(client).messages.create(**_REQUEST)
     _assert_no_path(caught.value, tmp_path)
     assert sdk_home == []
+
+
+# --- An ended login: the SDK's refresh failure is the same refusal ----------
+
+_WORKLOAD_TEXT = (
+    "credentials file for profile 'p' must include 'refresh_token': "
+    "/opt/sdk-config/credentials/x.json"
+)
+
+
+def _workload_identity_error() -> type[Exception]:
+    from anthropic.lib.credentials import WorkloadIdentityError
+
+    return WorkloadIdentityError
+
+
+@pytest.mark.parametrize("make_error", [
+    lambda: anthropic.CredentialsError(_SDK_TEXT),
+    lambda: _workload_identity_error()(_WORKLOAD_TEXT),
+], ids=["credentials-error", "workload-identity-error"])
+def test_both_sdk_sign_in_errors_become_the_refusal(make_error: Any) -> None:
+    def send() -> None:
+        raise make_error()
+
+    with pytest.raises(MissingAnthropicCredentialError) as caught:
+        refusing_unsigned_profile(send)
+    _assert_is_the_refusal(caught.value)
+    assert "/opt/sdk-config" not in str(caught.value)
+
+
+def test_an_unrelated_error_is_not_mapped() -> None:
+    def send() -> None:
+        raise ValueError("other")
+
+    with pytest.raises(ValueError, match="other"):
+        refusing_unsigned_profile(send)
+
+
+def _write_login(
+    tmp_path: Path, credentials: dict[str, Any] | None, *, client_id: bool = True,
+) -> None:
+    """An interactive-login profile; with ``client_id`` its token is refreshed
+    on expiry. ``credentials`` is written to the profile's credentials file."""
+    authentication: dict[str, Any] = {"type": "user_oauth"}
+    if client_id:
+        authentication["client_id"] = "test-client"
+    for folder, body in (("configs", {"authentication": authentication}),
+                         ("credentials", credentials)):
+        if body is None:
+            continue
+        (tmp_path / folder).mkdir(exist_ok=True)
+        path = tmp_path / folder / f"{_PROFILE}.json"
+        path.write_text(json.dumps(body))
+        path.chmod(0o600)
+
+
+_EXPIRED = {"access_token": "expired-access", "refresh_token": "refresh-me",
+            "expires_at": 1_000_000_000}
+
+
+def _only_loopback(attempted: list[Any]) -> None:
+    assert all(addr[0] in ("127.0.0.1", "::1") for addr in attempted), attempted
+
+
+def _refusal_from_first_request(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                base_url: str = _CLOSED_PORT) -> BaseException:
+    monkeypatch.setenv("ANTHROPIC_PROFILE", _PROFILE)
+    client = build_anthropic_client(anthropic.Anthropic, base_url=base_url, max_retries=0)
+    with pytest.raises(MissingAnthropicCredentialError) as caught:
+        PageClient(client).messages.create(**_REQUEST)
+    _assert_no_path(caught.value, tmp_path)
+    return caught.value
+
+
+def test_real_sdk_expired_token_whose_refresh_cannot_connect_refuses(
+    sdk_home: list[Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _write_login(tmp_path, dict(_EXPIRED))
+    _refusal_from_first_request(tmp_path, monkeypatch)
+    assert sdk_home, "the refresh was attempted"
+    _only_loopback(sdk_home)
+
+
+class _TokenEndpoint(BaseHTTPRequestHandler):
+    """Answers every request 400, as a token endpoint refusing the refresh grant."""
+
+    paths: ClassVar[list[str]] = []
+
+    def do_POST(self) -> None:  # noqa: N802 - the handler's required name
+        type(self).paths.append(self.path)
+        self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        body = json.dumps({"error": "invalid_grant"}).encode()
+        self.send_response(400)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *_: Any) -> None:
+        return None
+
+
+def test_real_sdk_refresh_refused_by_the_token_endpoint_refuses(
+    sdk_home: list[Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    server = ThreadingHTTPServer(("127.0.0.1", 0), _TokenEndpoint)
+    _TokenEndpoint.paths = []
+    stub = server.server_address[:2]
+
+    def connect(self: socket.socket, address: Any) -> None:
+        sdk_home.append(address)
+        if tuple(address[:2]) != stub:
+            raise OSError("network disabled in this test")
+        _REAL_CONNECT(self, address)
+
+    monkeypatch.setattr(socket.socket, "connect", connect)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        _write_login(tmp_path, dict(_EXPIRED))
+        _refusal_from_first_request(
+            tmp_path, monkeypatch, base_url=f"http://127.0.0.1:{stub[1]}",
+        )
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert _TokenEndpoint.paths, "the refresh grant reached the stub"
+    assert all("/oauth/" in path for path in _TokenEndpoint.paths), "no message was sent"
+    _only_loopback(sdk_home)
+
+
+def test_real_sdk_expired_token_without_a_refresh_token_refuses(
+    sdk_home: list[Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The SDK's own text for this case names the credentials file."""
+    _write_login(tmp_path, {"access_token": "expired-access", "expires_at": 1_000_000_000})
+    refusal = _refusal_from_first_request(tmp_path, monkeypatch)
+    assert "credentials" not in str(refusal).replace("Anthropic credential", "")
+    assert sdk_home == []
+
+
+def test_real_sdk_a_stray_key_loses_to_a_profile_without_a_token(
+    sdk_home: list[Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    canary = "canary-key-never-sent"
+    monkeypatch.setenv("ANTHROPIC_API_KEY", canary)
+    _write_login(tmp_path, None)
+    refusal = _refusal_from_first_request(tmp_path, monkeypatch)
+    assert canary not in str(refusal)
+    assert sdk_home == [], "nothing was sent with the key"
+
+
+# --- Preflight builds the client --------------------------------------------
+
+
+def test_preflight_refuses_a_named_profile_with_no_config(
+    sdk_home: list[Any], monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ANTHROPIC_PROFILE", _PROFILE)
+    assert anthropic_credential_present() is False
+    assert anthropic_credential_present({"ANTHROPIC_PROFILE": _PROFILE}) is False
+    assert sdk_home == []
+
+
+def test_preflight_accepts_a_named_profile_that_builds_a_client(
+    sdk_home: list[Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _write_login(tmp_path, dict(_EXPIRED))
+    assert anthropic_credential_present({"ANTHROPIC_PROFILE": _PROFILE}) is True
+    monkeypatch.setenv("ANTHROPIC_PROFILE", _PROFILE)
+    assert anthropic_credential_present() is True
+    assert sdk_home == []
+
+
+def test_preflight_accepts_a_key_without_building_a_client(
+    sdk_home: list[Any], monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def no_client(*_: Any, **__: Any) -> Any:
+        raise AssertionError("a key-only credential builds no client")
+
+    monkeypatch.setattr(anthropic, "Anthropic", no_client)
+    assert anthropic_credential_present({"ANTHROPIC_API_KEY": "k"}) is True
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
+    assert anthropic_credential_present() is True
+    assert sdk_home == []
+
+
+def test_preflight_counts_a_profile_as_absent_without_the_sdk(
+    sdk_home: list[Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _write_login(tmp_path, dict(_EXPIRED))
+    monkeypatch.setitem(sys.modules, "anthropic", None)
+    assert anthropic_credential_present({"ANTHROPIC_PROFILE": _PROFILE}) is False
+    monkeypatch.setenv("ANTHROPIC_PROFILE", _PROFILE)
+    assert anthropic_credential_present() is False
+
+
+def test_ship_preflight_script_exits_1_for_a_profile_with_no_config(
+    sdk_home: list[Any], monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import ship_preflight_ocr  # type: ignore[import-not-found]
+
+    argv = ["--engine", "llm-dots", "--concurrency", "48"]
+    assert ship_preflight_ocr.main(argv, {"ANTHROPIC_PROFILE": _PROFILE}) == 1
+    monkeypatch.setenv("ANTHROPIC_PROFILE", _PROFILE)
+    assert ship_preflight_ocr.main(argv) == 1
+    assert sdk_home == []
+
+
+# --- No traceback on the paid paths -----------------------------------------
+
+
+class _EndedLoginSDK(_RefusingSDK):
+    def _create(self, **_: Any) -> Any:
+        self.calls += 1
+        raise _workload_identity_error()(_WORKLOAD_TEXT)
+
+
+def test_vision_send_turns_an_ended_login_into_an_unbilled_vision_error() -> None:
+    sdk = _EndedLoginSDK()
+    with pytest.raises(vision_client.VisionClientError) as caught:
+        vision_client._send(sdk, dict(_REQUEST))
+    _assert_is_the_refusal(caught.value, forbidden="/opt/sdk-config")
+    assert vision_client.refused_unbilled(caught.value)
+    assert sdk.calls == 1
+
+
+def test_an_ended_login_is_not_charged_to_a_page_attempt() -> None:
+    from pursue_index.api_billing import AttemptMeter
+
+    sdk = _EndedLoginSDK()
+    meter = AttemptMeter(1.0)
+    with pytest.raises(MissingAnthropicCredentialError):
+        PageClient(sdk).through(meter).messages.create(**_REQUEST)
+    assert meter.failed_usd == 0.0
+    assert sdk.calls == 1, "not retried"
+
+
+def test_draft_display_dates_reports_an_ended_login_without_a_traceback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str],
+) -> None:
+    spec = importlib.util.spec_from_file_location(
+        "draft_display_dates_refusal", _SCRIPTS / "draft_display_dates.py",
+    )
+    assert spec and spec.loader
+    draft = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(draft)
+
+    sdk = _EndedLoginSDK()
+    monkeypatch.setattr(draft, "anthropic_credential_present", lambda: True)
+    monkeypatch.setattr(draft, "build_anthropic_client", lambda *_, **__: sdk)
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"cards": [{"card_id": "c1", "title": "t"}]}))
+    pages = tmp_path / "pages.json"
+    pages.write_text(json.dumps([{"card_id": "c1", "page": 1, "text": "x"}]))
+    output = tmp_path / "out.jsonl"
+
+    code = draft.main([
+        "--manifest", str(manifest), "--pages", str(pages), "--output", str(output),
+        "--budget-usd", "1",
+    ])
+    out, err = capsys.readouterr()
+    assert code == 1
+    assert "Traceback" not in out + err
+    assert "MissingAnthropicCredentialError" in out
+    assert "/opt/sdk-config" not in out + err
+    assert str(tmp_path / "credentials") not in out + err
+    assert not output.exists() or output.read_text() == ""
+    assert sdk.calls == 1, "not retried"
