@@ -10,7 +10,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 
-import r2_archive_assets as r2
+
+import _r2_card as r2_card
 
 from tests.unit.r2_verify_harness import OLD_BODY, World, url
 
@@ -35,7 +36,7 @@ def _crash_head(w, monkeypatch, exc_for):
             raise exc
         return orig(u, *args, **kw)
 
-    monkeypatch.setattr(r2, "head_asset", head)
+    monkeypatch.setattr(r2_card, "head_asset", head)
 
 
 def _gate(w) -> list[str]:
@@ -71,12 +72,12 @@ def test_a_completed_passing_gate_run_still_writes_the_marker(w):
 def test_a_crash_after_the_pointer_put_stops_uncharged_and_names_the_card(w, tmp_path, monkeypatch, capsys):
     ids = [w.add_card(n) for n in (1, 2, 3)]
     puts: list[str] = []
-    monkeypatch.setattr(r2, "put_archive_and_current", lambda c, b, a, cur, *x: puts.append(cur) or False)
+    monkeypatch.setattr(r2_card, "put_archive_and_current", lambda c, b, a, cur, *x: puts.append(cur) or False)
 
     def boom(*_a, **_k):
         raise RuntimeError("registry write failed")
 
-    monkeypatch.setattr(r2, "_record_or_dryrun", boom)
+    monkeypatch.setattr(r2_card, "_record_or_dryrun", boom)
     out = tmp_path / "failed.json"
     assert w.run("--worklist", _worklist(w, *ids), "--failed-out", str(out)) != 0
     assert json.loads(out.read_text()) == {"failed": []}
@@ -96,7 +97,7 @@ def test_a_crash_before_the_put_is_still_charged_per_card(w, tmp_path, monkeypat
             raise RuntimeError("put failed")
         return False
 
-    monkeypatch.setattr(r2, "put_archive_and_current", put)
+    monkeypatch.setattr(r2_card, "put_archive_and_current", put)
     out = tmp_path / "failed.json"
     assert w.run("--worklist", _worklist(w, *ids), "--failed-out", str(out)) != 0
     assert json.loads(out.read_text()) == {"failed": [ids[1]]}

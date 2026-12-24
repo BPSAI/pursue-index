@@ -11,6 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 
+import _r2_card as r2_card
 import r2_archive_assets as r2
 from _r2_crash import is_run_wide
 from _r2_ledger import split_held
@@ -38,7 +39,7 @@ def test_a_crashing_card_is_charged_later_cards_run_and_the_exit_is_nonzero(w, t
             raise RuntimeError("upload boom")
         return orig(u, *args, **kw)
 
-    monkeypatch.setattr(r2, "head_asset", head)
+    monkeypatch.setattr(r2_card, "head_asset", head)
     out = tmp_path / "failed.json"
     rc = w.run("--worklist", _worklist(w, a, b, c), "--failed-out", str(out))
     assert rc != 0
@@ -89,7 +90,7 @@ def test_an_unscoped_run_with_a_refused_redirect_host_exits_nonzero(w, monkeypat
     def fetch(u, dest, **limits):
         check_host("https://evil.example.net/c1.pdf", frozenset({"www.war.gov"}))
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     assert w.run() != 0
 
 
@@ -126,7 +127,7 @@ def _crash_head(w, monkeypatch, exc_for):
             raise exc
         return orig(u, *args, **kw)
 
-    monkeypatch.setattr(r2, "head_asset", head)
+    monkeypatch.setattr(r2_card, "head_asset", head)
 
 
 def test_is_run_wide_classifies_by_class_name_and_error_code():
@@ -235,7 +236,7 @@ def test_a_crash_after_drift_is_appended_leaves_no_drift_entry(w, tmp_path, monk
     def boom(*_a, **_k):
         raise RuntimeError("registry write failed")
 
-    monkeypatch.setattr(r2, "_record_or_dryrun", boom)
+    monkeypatch.setattr(r2_card, "_record_or_dryrun", boom)
     drift = tmp_path / "drift.json"
     w.run("--worklist", _worklist(w, a), "--drift-out", str(drift))
     assert not drift.exists() or a not in drift.read_text()
@@ -275,7 +276,7 @@ def test_a_complete_full_hash_run_still_appends_its_record(w):
     assert len(lines) == 1 and json.loads(lines[0])["cards_hashed"] == 1
 
 
-class _Over(r2.FetchOverCapError):
+class _Over(r2_card.FetchOverCapError):
     def __str__(self) -> str:
         return "big\n::error::pwned"
 
@@ -286,7 +287,7 @@ def test_the_hard_ceiling_line_escapes_a_workflow_command_and_newline(w, monkeyp
     def fetch(u, dest, **limits):
         raise _Over(observed=1, cap=1, declared=True)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     w.run()
     lines = capsys.readouterr().out.splitlines()
     assert any("over the hard ceiling" in ln and "%0A" in ln for ln in lines)

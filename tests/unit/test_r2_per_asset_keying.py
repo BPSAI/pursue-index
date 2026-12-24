@@ -7,12 +7,15 @@ from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 
-import pytest
-
+# The harness puts scripts/ on sys.path, so it must import before the scripts/ modules.
+# isort: off
 from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
 
-import _r2_fetch  # noqa: E402  (scripts/ is on sys.path via the harness)
-import _r2_drift_scan  # noqa: E402
+import _r2_card as r2_card
+import _r2_drift_scan
+import _r2_fetch
+# isort: on
+import pytest
 
 _REPO = Path(__file__).resolve().parents[2]
 VIDEO_URL = "https://www.dvidshub.net/video/1006056"
@@ -142,11 +145,11 @@ def test_replaying_the_nine_observed_fetches_against_the_real_data_reports_no_dr
         assert m["asset_type"] == "PDF"
         card = SimpleNamespace(card_id=cid, asset_url=m["asset_url"],
                                asset_filename=m["asset_filename"], asset_type="PDF")
-        monkeypatch.setattr(r2, "head_asset", lambda u, *_a, **_k: (None, None, None))
-        monkeypatch.setattr(r2, "fetch_asset", lambda u, d, _s=digest, **_k: (_s, 1))
+        monkeypatch.setattr(r2_card, "head_asset", lambda u, *_a, **_k: (None, None, None))
+        monkeypatch.setattr(r2_card, "fetch_asset", lambda u, d, _s=digest, **_k: (_s, 1))
         state = r2.RunState()
         state.full_hash = True
-        result = r2._process_card(card, registry, object(), "b", True, tmp_path / "r.jsonl", state)
+        result = r2_card._process_card(card, registry, object(), "b", True, tmp_path / "r.jsonl", state)
         drift += state.drift
         assert result in ("unchanged", "new"), (cid, result)
     assert drift == []
@@ -186,8 +189,8 @@ def _moved_world(w: World, monkeypatch, digest):
            "archive_key": "k", "current_key": "k", "fetched_at": "2026-05-01T00:00:00+00:00"}
     video = {**old, "asset_url": VIDEO_URL, "asset_filename": "1.mp4",
              "byte_sha256": sha(VIDEO_BODY), "fetched_at": "2026-06-01T00:00:00+00:00"}
-    monkeypatch.setattr(r2, "head_asset", lambda u, *_a, **_k: (None, None, None))
-    monkeypatch.setattr(r2, "fetch_asset", lambda u, d, **_k: (digest, 9))
+    monkeypatch.setattr(r2_card, "head_asset", lambda u, *_a, **_k: (None, None, None))
+    monkeypatch.setattr(r2_card, "fetch_asset", lambda u, d, **_k: (digest, 9))
     card = SimpleNamespace(card_id=CID, asset_url=NEW_PDF_URL, asset_filename="a.pdf",
                            asset_type="PDF")
     state = r2.RunState()
@@ -197,7 +200,7 @@ def _moved_world(w: World, monkeypatch, digest):
 
 def test_a_moved_pdf_with_the_same_sha_is_unchanged(w, monkeypatch, tmp_path):
     card, reg, state = _moved_world(w, monkeypatch, sha(OLD_BODY))
-    out = r2._process_card(card, reg, object(), "b", True, tmp_path / "r.jsonl", state)
+    out = r2_card._process_card(card, reg, object(), "b", True, tmp_path / "r.jsonl", state)
     assert out == "unchanged"
     assert state.drift == []
 
@@ -206,14 +209,14 @@ def test_a_moved_pdf_with_a_different_sha_is_drift_against_the_old_pdf_row(
     w, monkeypatch, tmp_path
 ):
     card, reg, state = _moved_world(w, monkeypatch, sha(NEW_BODY))
-    r2._process_card(card, reg, object(), "b", True, tmp_path / "r.jsonl", state)
+    r2_card._process_card(card, reg, object(), "b", True, tmp_path / "r.jsonl", state)
     assert state.drift == [(CID, sha(OLD_BODY), sha(NEW_BODY))]
 
 
 def test_a_new_url_whose_only_prior_row_is_a_video_is_net_new(w, monkeypatch, tmp_path):
     card, reg, state = _moved_world(w, monkeypatch, sha(NEW_BODY))
     reg[CID] = reg[CID][1:]  # only the video row remains
-    out = r2._process_card(card, reg, object(), "b", True, tmp_path / "r.jsonl", state)
+    out = r2_card._process_card(card, reg, object(), "b", True, tmp_path / "r.jsonl", state)
     assert out == "new"
     assert state.drift == []
 

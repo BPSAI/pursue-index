@@ -12,12 +12,13 @@ _SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _r2_card as r2_card  # noqa: E402
 import _r2_hosts  # noqa: E402
 import _r2_type_change as tc  # noqa: E402
 import _r2_url  # noqa: E402
 from _r2_fetch import HeadResult  # noqa: E402
 
-from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2  # noqa: E402
+from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World  # noqa: E402
 
 DRIFT_FLAGS = ("--fail-on-drift",)
 
@@ -110,7 +111,7 @@ def test_a_run_with_two_encoded_assets_reports_their_fetches_and_bytes(tmp_path,
     w = World(tmp_path, monkeypatch)
     for n in (1, 2):
         w.add_card(n, prior=OLD_BODY, body=NEW_BODY)
-    monkeypatch.setattr(r2, "head_asset", lambda u, allowed_hosts=None, **_k: HeadResult((None, None, None), encoded=True))
+    monkeypatch.setattr(r2_card, "head_asset", lambda u, allowed_hosts=None, **_k: HeadResult((None, None, None), encoded=True))
     assert w.run() == 0
     assert f"encoded-head fetches: 2 (bytes {2 * len(NEW_BODY)})" in capsys.readouterr().out
 

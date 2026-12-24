@@ -52,7 +52,7 @@ def test_no_file_for_an_unscoped_or_dry_run(w, tmp_path):
 
 def _redirecting_fetch(w: World, monkeypatch, exc_for):
     """Make the card at ``url(n)`` fail its fetch with ``exc_for(n)`` (None: the normal fetch)."""
-    import r2_archive_assets as r2
+    import _r2_card as r2_card
 
     def fetch(u, dest, **limits):
         for n in range(1, 10):
@@ -60,7 +60,7 @@ def _redirecting_fetch(w: World, monkeypatch, exc_for):
                 raise exc
         return w._fetch(u, dest, **limits)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
 
 
 def test_a_redirect_to_an_unapproved_host_is_not_listed_but_still_fails_the_run(w, tmp_path, monkeypatch, capsys):
