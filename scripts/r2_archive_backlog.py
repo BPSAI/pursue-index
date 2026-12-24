@@ -14,6 +14,15 @@ A row in any ``--registry`` (repeatable: main's, and the rolling branch's rows s
 awaiting merge) counts as present. Writes the worklist (one card_id per line) to ``--worklist-out`` and prints
 ``count=N``, ``manifest=PATH`` and ``worklist=PATH`` lines (for ``$GITHUB_OUTPUT``);
 the per-tranche tally goes to stderr. Reads local files only; no network.
+
+Failure ledger: ``--ledger`` (``data/r2-archive-retry-failures.json``, card_id -> count of
+consecutive failed retries; see ``_r2_ledger``) caps the retry. A missing card whose count
+is at or above ``--quarantine-after`` (default 3) goes on no worklist; it is counted as
+``quarantined=N`` and gets one ``::warning::`` line on stderr (card_id and count only, escaped), so
+``count=`` covers non-quarantined cards and a card that can never succeed stops failing
+every poll run. ``--record`` is the other mode: given ``--worklist`` (the retried cards),
+it adds 1 to each card still without a row, drops those that now have one, and prints
+``failed=N`` / ``recovered=N``. A malformed ledger is ``ERROR`` on stderr and exit 2.
 """
 
 from __future__ import annotations
@@ -31,6 +40,7 @@ import json
 from typing import Any
 
 from _r2_head import rows_for_asset
+from _r2_ledger import LedgerError, load_ledger, record_pass, save_ledger, warning_line
 from _r2_registry import load_registry
 from _r2_scope import ScopeError, tranche_card_ids
 
@@ -110,18 +120,61 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--last-known-sha", type=Path, default=_DATA / "last-known-csv-sha.txt")
     parser.add_argument("--snapshots-dir", type=Path, default=_DATA / "manifests" / "snapshots")
     parser.add_argument("--tranche-diffs-dir", type=Path, default=_DATA / "tranche-diffs")
-    parser.add_argument("--worklist-out", type=Path, required=True)
+    parser.add_argument("--worklist-out", type=Path)
+    parser.add_argument("--ledger", type=Path, default=None, help="Retry-failure ledger JSON.")
+    parser.add_argument("--quarantine-after", type=int, default=3)
+    parser.add_argument("--record", action="store_true", help="Record a retry pass in --ledger.")
+    parser.add_argument("--worklist", type=Path, help="With --record: the retried card ids.")
+    parser.add_argument("--manifest", type=Path, default=None, help="With --record: the manifest.")
     parser.add_argument(
         "--asset-types", default=("PDF", "IMG"),
         type=lambda v: tuple(t.strip().upper() for t in v.split(",") if t.strip()),
     )
     args = parser.parse_args(argv)
     args.registry = args.registry or [_DATA / "asset-bytes-registry.jsonl"]
+    if args.record and not (args.worklist and args.ledger):
+        parser.error("--record needs --worklist and --ledger")
+    if not args.record and not args.worklist_out:
+        parser.error("--worklist-out is required")
     return args
+
+
+def _record(args: argparse.Namespace) -> int:
+    try:
+        ledger = load_ledger(args.ledger)
+    except LedgerError as exc:
+        print(f"[r2-backlog] ERROR: {exc}", file=sys.stderr)
+        return 2
+    try:
+        manifest_path = args.manifest or current_manifest(args.last_known_sha, args.snapshots_dir)
+        cards = list(load_manifest(manifest_path).cards)
+        registry = merged_registry(args.registry)
+        worklist = [ln.strip() for ln in args.worklist.read_text().splitlines()
+                    if ln.strip() and not ln.lstrip().startswith("#")]
+    except (ScopeError, OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"[r2-backlog] ERROR: {exc}", file=sys.stderr)
+        return 1
+    still_missing = {
+        c.card_id for c in cards
+        if c.card_id in worklist and not rows_for_asset(
+            registry.get(c.card_id), c.asset_url, c.asset_filename)
+    }
+    new, failed, recovered = record_pass(ledger, worklist, still_missing)
+    if new != ledger or args.ledger.is_file():
+        save_ledger(args.ledger, new)
+    print(f"failed={failed}\nrecovered={recovered}")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
+    if args.record:
+        return _record(args)
+    try:
+        ledger = load_ledger(args.ledger)
+    except LedgerError as exc:
+        print(f"[r2-backlog] ERROR: {exc}", file=sys.stderr)
+        return 2
     try:
         manifest_path = current_manifest(args.last_known_sha, args.snapshots_dir)
         try:
@@ -136,12 +189,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[r2-backlog] ERROR: {exc}", file=sys.stderr)
         return 1
     ids = sorted({i for v in found.values() for i in v})
+    held = [i for i in ids if ledger.get(i, 0) >= args.quarantine_after]
+    ids = [i for i in ids if i not in held]
     for sha12, tranche in found.items():
         print(f"[r2-backlog] tranche {sha12}: {len(tranche)} card(s) without a registry row",
               file=sys.stderr)
     args.worklist_out.parent.mkdir(parents=True, exist_ok=True)
     args.worklist_out.write_text("".join(f"{i}\n" for i in ids))
-    print(f"count={len(ids)}\nmanifest={manifest_path}\nworklist={args.worklist_out}")
+    for cid in held:
+        print(warning_line(cid, ledger[cid]), file=sys.stderr)  # not stdout: that is $GITHUB_OUTPUT
+    print(f"count={len(ids)}\nquarantined={len(held)}\nmanifest={manifest_path}\nworklist={args.worklist_out}")
     return 0
 
 

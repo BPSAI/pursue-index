@@ -567,6 +567,7 @@ jobs:
           python scripts/r2_archive_backlog.py \
             --registry data/asset-bytes-registry.jsonl \
             --registry "$WT/data/asset-bytes-registry.jsonl" \
+            --ledger "$WT/data/r2-archive-retry-failures.json" \
             --worklist-out "$RUNNER_TEMP/r2-retry-worklist.txt" >> "$GITHUB_OUTPUT"
 
       - name: Install archive deps for the retry
@@ -594,6 +595,27 @@ jobs:
             --asset-types PDF,IMG \
             --require-credentials --pace-seconds 1
 
+      - name: Record the retry's failures in the quarantine ledger
+        # data/r2-archive-retry-failures.json (card_id -> consecutive failed
+        # retries) caps the retry: the listing quarantines a card at 3, so a card
+        # that can never succeed stops failing every poll run (it warns instead).
+        # Each worklist card still without a row gains 1; recovered cards are
+        # dropped. Runs whether the retry succeeded or failed.
+        id: r2_record
+        if: >-
+          (steps.r2_retry.outcome == 'success' || steps.r2_retry.outcome == 'failure')
+        continue-on-error: true
+        env:
+          WT: ${{ steps.retry_wt.outputs.dir }}
+          WORKLIST: ${{ steps.r2_backlog.outputs.worklist }}
+          MANIFEST: ${{ steps.r2_backlog.outputs.manifest }}
+        run: |
+          python scripts/r2_archive_backlog.py --record \
+            --worklist "$WORKLIST" --manifest "$MANIFEST" \
+            --registry data/asset-bytes-registry.jsonl \
+            --registry "$WT/data/asset-bytes-registry.jsonl" \
+            --ledger "$WT/data/r2-archive-retry-failures.json"
+
       - name: Commit retried registry rows onto verify/registry
         # Rows written before a failure are real, so they are committed on
         # failure too; the last step re-raises.
@@ -615,6 +637,9 @@ jobs:
             git -C "$WT" add data/asset-bytes-registry.jsonl \
                     data/registry-root.txt \
                     data/registry-root-manifest.txt
+          fi
+          if [ -f "$WT/data/r2-archive-retry-failures.json" ]; then
+            git -C "$WT" add data/r2-archive-retry-failures.json
           fi
           if ! git -C "$WT" diff --cached --quiet; then
             new_rows=$(git -C "$WT" diff --cached -- data/asset-bytes-registry.jsonl | grep -c '^+{' || true)
