@@ -39,8 +39,8 @@ name: Release gate — deploy-side coherence
 # steps: two block steps, one before the dependency installs (the rows marked
 # `phase: pre-install`) and one after, then the warn step. A block step fails
 # fast with an actionable message, so the operator sees "fix X then re-push"
-# instead of a wall of green except one buried red; the warn step annotates and never fails the job, and runs every
-# warn row once (it takes no --phase).
+# instead of a wall of green except one buried red; the warn step annotates and
+# never fails the job, and runs every warn row once (it takes no --phase).
 #
 # Paths gating: scoped to files that can cause a sync gap. PRs that
 # only touch worker code or finds entries don't get blocked on
@@ -290,6 +290,11 @@ jobs:
       # so they run (and can fail the job) before an install script has run.
       # A failure here stops the job: nothing below runs, so npm ci never does.
       - name: Gates — block (pre-install)
+        # GATE_* feed scripts/workflow_tests_gate.py (row 20), as in the step below.
+        env:
+          GATE_EVENT: ${{ github.event_name }}
+          GATE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GATE_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python scripts/run_gates.py --surface release-gate --class block --phase pre-install
 
       - name: Install web deps

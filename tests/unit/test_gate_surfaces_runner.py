@@ -213,6 +213,23 @@ def test_the_pre_install_block_step_stops_the_job_before_npm_ci() -> None:
     assert "continue-on-error" not in raw[pre[0]]
 
 
+def test_every_block_step_running_a_workflow_tests_row_sets_the_gate_env(
+        registry: Registry) -> None:
+    raw = yaml.safe_load(WORKFLOW.read_text())["jobs"]["release-gate"]["steps"]
+    names = {"GATE_EVENT", "GATE_BASE_SHA", "GATE_HEAD_SHA"}
+    checked = []
+    for step in raw:
+        run = step.get("run", "")
+        if "run_gates.py" not in run or "--class block" not in run:
+            continue
+        # Every row that runs workflow_tests_gate.py is a pre-install row today, but the
+        # env is required of both block steps so a row moved between phases stays covered.
+        assert any("workflow_tests_gate.py" in r.cmd for r in registry.rows)
+        checked.append(step["name"])
+        assert names <= set(step.get("env") or {}), step["name"]
+    assert len(checked) == 2
+
+
 def test_no_pre_install_row_needs_node_modules(registry: Registry) -> None:
     pre = [r for r in registry.rows if r.phase == "pre-install"]
     assert pre
