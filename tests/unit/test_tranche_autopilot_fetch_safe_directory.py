@@ -28,7 +28,7 @@ class _OwnedByAnotherUser(FakeRunner):
     """git's refusal of a checkout owned by another user, on the checkout's first read."""
 
     def __call__(self, argv: Sequence[str], *, cwd: Path, timeout: float,
-                 env: Mapping[str, str] | None = None) -> CommandResult:
+                 env: Mapping[str, str]) -> CommandResult:
         if "rev-parse" in argv and "--git-common-dir" in argv and not (env or {}).get("GIT_DIR"):
             self.calls.append(list(argv))
             self.envs.append(env)

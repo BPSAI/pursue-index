@@ -34,6 +34,14 @@ export function findStaleExclusions(doc, rows) {
 }
 
 /**
+ * Escape the message (data) part of a GitHub Actions workflow command.
+ * `%` is encoded first so the later encodings are not double-encoded.
+ */
+export function escapeWorkflowData(text) {
+  return String(text).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+}
+
+/**
  * Report a registry invariant's offenders without failing.
  *
  * Prints one `WARN:` line, and under GitHub Actions one `::warning`
@@ -46,8 +54,7 @@ export function warnRegistryInvariant(label, offenders, { log = console.log, env
     `the backup archive writes; not a ship blocker: ${JSON.stringify(offenders)}`;
   log(`WARN: ${message}`);
   if (env.GITHUB_ACTIONS === "true") {
-    // Annotation values may not contain raw newlines.
-    log(`::warning title=backup registry invariant::${message.replace(/\r?\n/g, " ")}`);
+    log(`::warning title=backup registry invariant::${escapeWorkflowData(message)}`);
   }
   return offenders.length;
 }

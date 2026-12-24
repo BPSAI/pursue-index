@@ -19,6 +19,7 @@ This file and ``test_gate_surfaces_runner.py`` replace the hand-pinned
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -116,7 +117,7 @@ def test_the_subset_row_and_a_valid_exempt_may_read_backup_names(tmp_path: Path)
               "read: 'byte-sha comparison of upstream bytes, not backup state'}\n")
     body = (row.format(id="byte-history-in-manifest", reads="[manifest, byte-history]",
                        cmd="PURSUE_STRICT_INVARIANTS=1 npm run test:byte-history")
-            + row.format(id="scope", reads="[asset-bytes-registry.jsonl]", cmd="pursue x")
+            + row.format(id="scope-preview", reads="[asset-bytes-registry.jsonl]", cmd="pursue x")
             + exempt)
     (tmp_path / "c.yaml").write_text("version: 1\nchecks:\n" + body)
     assert audit.backup_read_violations(load_registry(tmp_path / "c.yaml")) == []
@@ -215,3 +216,42 @@ def test_the_registry_root_rows_after_gr3_10(registry: Registry) -> None:
     post = registry.row("registry-root-on-promote")
     assert post.cls == "warn" and post.surfaces == {}
     assert "backup state" in post.reason and "post-merge" in post.reason
+
+
+_PROSE = "the registry read is a byte-sha comparison of upstream bytes, not backup state"
+
+
+def _exempt_registry(tmp_path: Path, rid: str, *, decision: str = "D-100-E7 row 2",
+                     read: str = _PROSE) -> Registry:
+    body = (f"  - id: {rid}\n    cmd: pursue x\n    class: block\n    harm: wrong\n"
+            "    reason: r\n    reads: [asset-bytes-registry.jsonl]\n"
+            "    decision: D-100-E7 row 2\n    surfaces: {autopilot: x}\n"
+            f"    exempt: {{decision: '{decision}', read: '{read}'}}\n")
+    (tmp_path / "c.yaml").write_text("version: 1\nchecks:\n" + body)
+    return load_registry(tmp_path / "c.yaml")
+
+
+def test_an_unlisted_row_cannot_excuse_itself_by_copying_the_prose(tmp_path: Path) -> None:
+    assert "brand-new-row" not in audit.EXEMPT_ROWS
+    found = audit.backup_read_violations(_exempt_registry(tmp_path, "brand-new-row"))
+    assert found == ["block row 'brand-new-row' reads backup state "
+                     "(asset-bytes-registry.jsonl) with no valid exempt"]
+
+
+def test_an_allowlisted_row_is_excused_whatever_its_prose_says(tmp_path: Path) -> None:
+    reg = _exempt_registry(tmp_path, "scope-preview", read="anything at all")
+    assert audit.backup_read_violations(reg) == []
+
+
+@pytest.mark.parametrize("decision, read", [("D-100-E7 row 2", " "), ("some other ruling", "x")])
+def test_an_allowlisted_row_with_empty_read_or_bad_decision_is_not_excused(
+        tmp_path: Path, decision: str, read: str) -> None:
+    # The loader rejects an empty read, so swap the exempt in after loading.
+    reg = _exempt_registry(tmp_path, "scope-preview")
+    bad = replace(reg.rows[0], exempt={"decision": decision, "read": read})
+    assert len(audit.backup_read_violations(replace(reg, rows=(bad,)))) == 1
+
+
+def test_the_exempt_rows_are_exactly_the_allowlist(registry: Registry) -> None:
+    carrying = {r.id for r in registry.rows if r.exempt}
+    assert carrying == set(audit.EXEMPT_ROWS)

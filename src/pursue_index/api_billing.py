@@ -10,7 +10,9 @@ turned it away before doing any work:
 * too large to accept (413);
 * invalid (a 400 that is not a content-filter block), which includes an empty
   credit balance;
-* never connected, so never sent.
+* never connected, so never sent;
+* refused before sending, an error marked ``never_sent`` (a credential that
+  could not sign in).
 
 A content-filter block is the exception among 400s. The model ran before the
 filter stopped its output, so the block counts at the worst case until a real
@@ -68,6 +70,8 @@ def _never_connected(exc: BaseException) -> bool:
 
 def was_unread(exc: Any) -> bool:
     """True if the request was turned away before any work, so was not billed."""
+    if getattr(exc, "never_sent", False) is True:
+        return True
     if is_content_filter(exc):
         return False
     status = getattr(exc, "status_code", None)

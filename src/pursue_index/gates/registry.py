@@ -25,13 +25,14 @@ from typing import Any
 import yaml
 
 __all__ = ["CLASSES", "HARMS", "SURFACES", "GateRow", "Registry", "RegistryError",
-           "RuledEntry", "SetupEntry", "UnruledEntry", "load_registry"]
+           "PHASES", "RuledEntry", "SetupEntry", "UnruledEntry", "load_registry"]
 
 CLASSES = ("block", "warn")
 HARMS = ("wrong", "broken", "unsafe", "leak")
 SURFACES = ("ship-ready", "release-gate", "autopilot")
 _REQUIRED = ("id", "cmd", "reason", "reads", "surfaces")
-_OPTIONAL = ("class", "harm", "decision", "after", "exempt")
+_OPTIONAL = ("class", "harm", "decision", "after", "exempt", "phase")
+PHASES = ("pre-install", "post-install")
 
 
 class RegistryError(ValueError):
@@ -50,6 +51,7 @@ class GateRow:
     decision: str | None = None
     after: tuple[str, ...] = ()
     exempt: dict[str, str] | None = None
+    phase: str | None = None  # "pre-install", or None for a row that runs after the installs
 
 
 @dataclass(frozen=True)
@@ -57,6 +59,7 @@ class SetupEntry:
     surface: str
     entry: str
     reason: str
+    cmd: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -127,6 +130,13 @@ def _exempt(raw: Any, rid: str) -> dict[str, str] | None:
     return dict(raw)
 
 
+def _phase(raw: dict[str, Any], rid: str) -> str | None:
+    phase = raw.get("phase")
+    if phase is not None and phase != "pre-install":
+        raise RegistryError(f"row {rid}: phase must be `pre-install` or absent, got {phase!r}")
+    return phase
+
+
 def _row(raw: Any, index: int) -> GateRow:
     if not isinstance(raw, dict):
         raise RegistryError(f"checks[{index}]: a row must be a mapping")
@@ -144,18 +154,39 @@ def _row(raw: Any, index: int) -> GateRow:
         surfaces=_surfaces(raw["surfaces"], rid),
         harm=raw.get("harm"), decision=raw.get("decision"),
         after=_str_list(raw["after"], f"row {rid}: after") if raw.get("after") else (),
-        exempt=_exempt(raw.get("exempt"), rid),
+        exempt=_exempt(raw.get("exempt"), rid), phase=_phase(raw, rid),
     )
 
 
-def _entries(raw: Any, name: str, fields: tuple[str, ...]) -> list[dict[str, str]]:
+def _entries(raw: Any, name: str, fields: tuple[str, ...],
+             optional: tuple[str, ...] = ()) -> list[dict[str, Any]]:
     raw = raw or []
     if not isinstance(raw, list):
         raise RegistryError(f"{name} must be a list")
     for i, item in enumerate(raw):
-        if not isinstance(item, dict) or set(item) != set(fields):
-            raise RegistryError(f"{name}[{i}]: expected exactly the fields {list(fields)}")
+        if not isinstance(item, dict) or not set(fields) <= set(item) \
+                or set(item) - set(fields) - set(optional):
+            expected = list(fields) + [f"{o} (optional)" for o in optional]
+            raise RegistryError(f"{name}[{i}]: expected exactly the fields {expected}")
     return raw
+
+
+def _setup_entry(raw: dict[str, Any]) -> SetupEntry:
+    """A setup entry; its optional ``cmd`` is a string or a list of strings."""
+    cmd = raw.get("cmd", ())
+    if "cmd" in raw:
+        items = [cmd] if isinstance(cmd, str) else cmd
+        if not isinstance(items, list) or not items \
+                or not all(isinstance(c, str) and c.strip() for c in items):
+            raise RegistryError(
+                f"setup entry {raw['entry']!r}: cmd must be one non-empty command string "
+                f"or a non-empty list of them, got {cmd!r}; a step with no cmd is declared "
+                "to start nothing, so an empty cmd would declare nothing. "
+                "fix: write the command template(s) the step starts, or omit cmd. "
+                "There is no bypass: the loader always refuses it.")
+        cmd = tuple(items)
+    return SetupEntry(surface=raw["surface"], entry=raw["entry"], reason=raw["reason"],
+                      cmd=tuple(cmd))
 
 
 def _check_ruled(ruled: list[RuledEntry], unruled: list[UnruledEntry],
@@ -198,8 +229,8 @@ def load_registry(path: Path) -> Registry:
     if data.get("version") != 1 or isinstance(data.get("version"), bool):
         raise RegistryError(f"{path}: version must be 1, got {data.get('version')!r}")
     rows = [_row(raw, i) for i, raw in enumerate(data["checks"])]
-    setup = [SetupEntry(**e) for e in _entries(data.get("setup"), "setup",
-                                                ("surface", "entry", "reason"))]
+    setup = [_setup_entry(e) for e in _entries(data.get("setup"), "setup",
+                                                ("surface", "entry", "reason"), ("cmd",))]
     unruled = [UnruledEntry(**e) for e in _entries(data.get("unruled"), "unruled",
                                                     ("row", "breaks"))]
     ruled = [RuledEntry(**e) for e in _entries(data.get("ruled"), "ruled",

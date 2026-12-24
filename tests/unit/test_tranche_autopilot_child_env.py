@@ -13,10 +13,15 @@ from pathlib import Path
 
 from pursue_index.tranche_autopilot import AutopilotConfig, ExitCode, run_autopilot
 from pursue_index.tranche_autopilot.child_env import (
+    IMPORT_VARS,
     PURSUE_ALLOWED,
     PURSUE_EXCLUDED,
+    STORAGE_ACCOUNT_KEYS,
     STORAGE_KEYS,
+    STORAGE_PRESENT,
+    STORAGE_SECRET_KEYS,
     base_env,
+    git_env,
     storage_env,
 )
 from tests.support.autopilot_fakes import SHA, FakeRunner, make_checkout, make_ship_python, receipt
@@ -46,6 +51,124 @@ def test_the_storage_env_holds_only_storage_keys() -> None:
     assert set(storage_env(_PARENT)) <= set(STORAGE_KEYS)
 
 
+_SECRETS = {
+    "R2_ACCESS_KEY_ID": "fixture-ak-1", "R2_SECRET_ACCESS_KEY": "fixture-sk-1",
+    "BACKUP_R2_ACCESS_KEY_ID": "fixture-ak-2", "BACKUP_R2_SECRET_ACCESS_KEY": "fixture-sk-2",
+}
+_ACCOUNTS = {"R2_ACCOUNT_ID": "acct-primary", "BACKUP_R2_ACCOUNT_ID": "acct-backup"}
+_FULL = {**_SECRETS, **_ACCOUNTS}
+
+
+def test_the_split_tuples_union_to_the_storage_keys() -> None:
+    assert set(STORAGE_SECRET_KEYS) | set(STORAGE_ACCOUNT_KEYS) == set(STORAGE_KEYS)
+    assert not set(STORAGE_SECRET_KEYS) & set(STORAGE_ACCOUNT_KEYS)
+
+
+def test_storage_env_passes_markers_for_secrets_and_accounts_unchanged() -> None:
+    env = storage_env({**_FULL, "PATH": "/usr/bin"})
+    assert not set(env.values()) & set(_SECRETS.values())
+    assert {k: env[k] for k in _SECRETS} == dict.fromkeys(_SECRETS, STORAGE_PRESENT)
+    assert {k: env[k] for k in _ACCOUNTS} == _ACCOUNTS
+    assert set(env) == set(STORAGE_KEYS)
+
+
+def test_an_unset_or_empty_secret_is_absent_from_the_storage_env() -> None:
+    parent = {**_FULL, "R2_SECRET_ACCESS_KEY": "", "BACKUP_R2_ACCESS_KEY_ID": ""}
+    del parent["BACKUP_R2_SECRET_ACCESS_KEY"]
+    env = storage_env(parent)
+    assert set(env) == {"R2_ACCESS_KEY_ID", "R2_ACCOUNT_ID", "BACKUP_R2_ACCOUNT_ID"}
+
+
+def test_the_storage_verdict_is_the_same_with_markers() -> None:
+    from pursue_index.storage.contract import verify_storage_contract
+
+    same_acct = {**_FULL, "BACKUP_R2_ACCOUNT_ID": "acct-primary"}
+    no_primary_secret = {k: v for k, v in _FULL.items() if k != "R2_SECRET_ACCESS_KEY"}
+    no_backup = {k: v for k, v in _FULL.items() if not k.startswith("BACKUP_")}
+    empty = {**_FULL, **dict.fromkeys(_SECRETS, "")}
+    blank = {**_FULL, **dict.fromkeys(_SECRETS, "  \t ")}
+    for parent in (_FULL, no_primary_secret, no_backup, same_acct, empty, blank):
+        real = verify_storage_contract({"PURSUE_DATA_ROOT": "/x", **parent})
+        marked = verify_storage_contract({"PURSUE_DATA_ROOT": "/x", **storage_env(parent)})
+        assert (marked.ok, marked.missing, marked.same_account_backup) == (
+            real.ok, real.missing, real.same_account_backup)
+    assert verify_storage_contract({"PURSUE_DATA_ROOT": "/x", **storage_env(same_acct)}
+                                   ).same_account_backup
+
+
+def test_the_contract_counts_the_presence_marker_as_present() -> None:
+    from pursue_index.storage.contract import verify_storage_contract
+
+    assert STORAGE_PRESENT == "<set:presence-marker>"
+    verdict = verify_storage_contract(
+        {"PURSUE_DATA_ROOT": "/x", **dict.fromkeys(STORAGE_SECRET_KEYS, STORAGE_PRESENT),
+         **_ACCOUNTS})
+    assert verdict.ok and not verdict.missing
+
+
+def test_git_env_drops_storage_and_import_names_and_keeps_path_and_home() -> None:
+    parent = {"PATH": "/usr/bin", "HOME": "/home/op", "LANG": "C",
+              **dict.fromkeys(STORAGE_KEYS, "v"), **dict.fromkeys(IMPORT_VARS, "v")}
+    env = git_env(parent)
+    assert not set(env) & (set(STORAGE_KEYS) | set(IMPORT_VARS))
+    assert env["PATH"] == "/usr/bin" and env["HOME"] == "/home/op" and env["LANG"] == "C"
+
+
+def test_the_subprocess_runner_requires_an_explicit_env(tmp_path: Path) -> None:
+    import pytest
+
+    from pursue_index.tranche_autopilot.runner import SubprocessRunner
+
+    with pytest.raises(TypeError):
+        SubprocessRunner()(["git", "--version"], cwd=tmp_path, timeout=5)  # type: ignore[call-arg]
+
+
+def test_a_full_run_leaks_no_secret_through_any_call_or_record(
+        tmp_path: Path, monkeypatch) -> None:
+    for key, value in _SECRETS.items():
+        monkeypatch.setenv(key, value)
+    repo = make_checkout(tmp_path, receipt())
+    runner = FakeRunner(repo)
+    (tmp_path / "root").mkdir()
+    code = run_autopilot(AutopilotConfig(
+        SHA, tmp_path / "result.json", repo, runner,
+        base_env(_PARENT | _FULL | {"PURSUE_DATA_ROOT": str(tmp_path / "root")}, "/pkg/src"),
+        lambda _r: 0, storage_env=storage_env(_PARENT | _FULL),
+        ship_python=make_ship_python(tmp_path)))
+    assert code == ExitCode.DONE
+    assert runner.calls and all(env is not None for env in runner.envs)
+    secrets = set(_SECRETS.values())
+    for argv, env in zip(runner.calls, runner.envs, strict=True):
+        assert not secrets & set(env.values()), argv
+        assert not any(sec in arg for sec in secrets for arg in argv), argv
+    texts = [tmp_path / "result.json", *(p for p in tmp_path.rglob("*")
+                                         if p.is_file() and ".git" not in p.parts
+                                         and p.suffix in {".json", ".md", ".txt"})]
+    for path in texts:
+        body = path.read_text(errors="ignore")
+        assert not any(sec in body for sec in secrets), path
+
+
+def test_the_storage_verify_call_receives_no_secret_value(tmp_path: Path) -> None:
+    repo = make_checkout(tmp_path, receipt())
+    runner = FakeRunner(repo)
+    (tmp_path / "root").mkdir()
+    code = run_autopilot(AutopilotConfig(
+        SHA, tmp_path / "result.json", repo, runner,
+        base_env(_PARENT | _FULL | {"PURSUE_DATA_ROOT": str(tmp_path / "root")}, "/pkg/src"),
+        lambda _r: 0, storage_env=storage_env(_PARENT | _FULL),
+        ship_python=make_ship_python(tmp_path)))
+    assert code == ExitCode.DONE
+    seen = 0
+    for argv, env in zip(runner.calls, runner.envs, strict=True):
+        assert env is not None
+        assert not set(env.values()) & set(_SECRETS.values()), argv
+        if gate_entry(argv) == "storage-verify":
+            seen += 1
+            assert env["R2_SECRET_ACCESS_KEY"] == STORAGE_PRESENT
+    assert seen == 1
+
+
 def test_only_storage_verify_gets_the_storage_credentials(tmp_path: Path) -> None:
     repo = make_checkout(tmp_path, receipt())
     runner = FakeRunner(repo)
@@ -56,8 +179,7 @@ def test_only_storage_verify_gets_the_storage_credentials(tmp_path: Path) -> Non
         lambda _r: 0, storage_env=storage_env(_PARENT), ship_python=make_ship_python(tmp_path)))
     assert code == ExitCode.DONE
     for argv, env in zip(runner.calls, runner.envs, strict=True):
-        if env is None:
-            continue
+        assert env is not None
         has_storage = "R2_SECRET_ACCESS_KEY" in env
         assert has_storage == (gate_entry(argv) == "storage-verify"), argv
         assert "SSH_AUTH_SOCK" not in env, argv

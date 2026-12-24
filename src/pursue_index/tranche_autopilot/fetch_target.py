@@ -12,6 +12,7 @@ its config is redirecting or reshaping the fetch, so the run stops.
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from pathlib import Path
 
 from pursue_index.tranche_autopilot.child_env import fetch_url
@@ -43,20 +44,21 @@ def valid_slug(slug: str) -> bool:
 
 
 def fetch_target_problem(runner: Runner, repo: Path, expected: str,
-                         origin: str | None) -> str | None:
+                         origin: str | None, *, env: Mapping[str, str]) -> str | None:
     """Why fetching ``expected`` into this checkout must be refused, or ``None``.
 
     ``origin`` is the checkout's ``origin`` URL (``gitops.origin_url``), read
-    by the caller so the same value can drive anything else it reports.
+    by the caller so the same value can drive anything else it reports. ``env``
+    is the git child's environment (``child_env.git_env``).
     """
     found = repo_slug(origin) if origin else None
     if found is not None and found.casefold() != expected.casefold():
         return (f"origin names {found}, not the index {expected}: this checkout is not "
                 "the index (set --expected-repo to promote another one)")
     try:
-        rewrites = local_url_rewrites(runner, repo)
-        http_keys = local_http_keys(runner, repo)
-        credential_keys = local_credential_keys(runner, repo)
+        rewrites = local_url_rewrites(runner, repo, env=env)
+        http_keys = local_http_keys(runner, repo, env=env)
+        credential_keys = local_credential_keys(runner, repo, env=env)
     except GitError as exc:
         return f"cannot read the checkout's fetch config: {_redact(str(exc))}"
     target = fetch_url(expected)

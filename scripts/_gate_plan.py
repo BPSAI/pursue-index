@@ -18,6 +18,11 @@ never imports the ``pursue_index`` package or its third-party dependencies.
 * **Order.** ``after:`` edges between selected rows, then registry order among
   commands that are free to run. An ``after:`` naming a row this run does not
   select is ignored (the surface does not run it).
+* **Phase.** A row marked ``phase: pre-install`` needs no installed
+  dependencies; any other row is post-install. ``phase`` keeps only that
+  phase's rows, so a job can run the first before its installs and the second
+  after; none keeps all. A pre-install row ``after:`` a post-install row on the
+  surface could never run first, so it is a :class:`PlanError`.
 """
 
 from __future__ import annotations
@@ -33,6 +38,7 @@ REPO = Path(__file__).resolve().parents[1]
 REGISTRY = REPO / "gates" / "checks.yaml"
 _LOADER = REPO / "src" / "pursue_index" / "gates" / "registry.py"
 CLASSES = ("block", "warn", "all")
+PHASES = ("pre-install", "post-install")
 
 
 class PlanError(ValueError):
@@ -112,11 +118,28 @@ def _on_surface(registry: Any, surface: str, entry: str | None) -> list[Any]:
     return picked
 
 
+def _check_phases(rows: list[Any], surface: str) -> None:
+    """A pre-install row may not wait for a post-install row of the surface."""
+    late = {r.id for r in rows if r.phase != "pre-install"}
+    for r in rows:
+        bad = [d for d in r.after if r.phase == "pre-install" and d in late]
+        if bad:
+            raise PlanError(
+                f"row {r.id} is pre-install but runs after post-install row(s) {bad} "
+                f"on {surface}: drop its `phase: pre-install` or its `after:` (a "
+                "pre-install row runs before the dependency install)")
+
+
 def plan(registry: Any, surface: str, cls: str, only: str | None = None,
-         entry: str | None = None) -> list[Group]:
+         entry: str | None = None, phase: str | None = None) -> list[Group]:
     """The commands ``surface`` runs for ``cls``, in order; ``only`` picks one row,
-    ``entry`` the rows bound to that one surface entry."""
+    ``entry`` the rows bound to that one surface entry, ``phase`` one install phase."""
+    if phase is not None and phase not in PHASES:
+        raise PlanError(f"--phase {phase!r}: expected one of {list(PHASES)}")
     rows = _on_surface(registry, surface, entry)
+    _check_phases([r for r in registry.rows if surface in r.surfaces], surface)
+    if phase is not None:
+        rows = [r for r in rows if (r.phase == "pre-install") == (phase == "pre-install")]
     groups = _groups(rows)
     if only is not None:
         if only not in {r.id for r in registry.rows}:

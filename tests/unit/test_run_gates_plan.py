@@ -38,11 +38,12 @@ _ROW = """\
 _BLOCK = "    harm: wrong\n    decision: D-100-E7 row 1\n"
 
 
-def _registry(tmp_path: Path, *rows: tuple[str, str, str, str, str]) -> Path:
-    """rows: (id, cmd, class, surfaces, after-yaml-or-empty)."""
+def _registry(tmp_path: Path, *rows: tuple[str, ...]) -> Path:
+    """rows: (id, cmd, class, surfaces, after-yaml-or-empty[, phase])."""
     body = []
-    for rid, cmd, cls, surf, after in rows:
+    for rid, cmd, cls, surf, after, *phase in rows:
         extra = (_BLOCK if cls == "block" else "") + (f"    after: {after}\n" if after else "")
+        extra += f"    phase: {phase[0]}\n" if phase else ""
         body.append(_ROW.format(id=rid, cmd=cmd, cls=cls, extra=extra, surfaces=surf))
     path = tmp_path / "checks.yaml"
     path.write_text("version: 1\nchecks:\n" + "".join(body), encoding="utf-8")
@@ -107,3 +108,51 @@ def test_only_runs_one_row_and_refuses_an_unknown_id(tmp_path: Path) -> None:
         plan_mod.plan(reg, "ship-ready", "all", only="nope")
     with pytest.raises(plan_mod.PlanError, match="not on surface release-gate"):
         plan_mod.plan(reg, "release-gate", "all", only="a")
+
+
+def _phased(tmp_path: Path):
+    return plan_mod.load(_registry(
+        tmp_path,
+        ("early", "python early.py", "block", "{release-gate: e}", "", "pre-install"),
+        ("early-warn", "python early.py", "warn", "{release-gate: e}", "", "pre-install"),
+        ("late", "npm test", "block", "{release-gate: l}", ""),
+        ("later", "pytest later", "block", "{release-gate: l}", "[late]"),
+    ))
+
+
+def test_phase_keeps_only_that_phases_rows(tmp_path: Path) -> None:
+    reg = _phased(tmp_path)
+    pre = plan_mod.plan(reg, "release-gate", "block", phase="pre-install")
+    assert _ids(pre) == [["early", "early-warn"]]
+    post = plan_mod.plan(reg, "release-gate", "block", phase="post-install")
+    assert _ids(post) == [["late"], ["later"]]
+    every = plan_mod.plan(reg, "release-gate", "block", phase=None)
+    assert _ids(every) == [["early", "early-warn"], ["late"], ["later"]]
+    assert _ids(plan_mod.plan(reg, "release-gate", "block")) == _ids(every)
+
+
+def test_a_pre_install_row_after_a_post_install_row_is_refused(tmp_path: Path) -> None:
+    reg = plan_mod.load(_registry(
+        tmp_path,
+        ("late", "npm test", "block", "{release-gate: l}", ""),
+        ("early", "python early.py", "block", "{release-gate: e}", "[late]", "pre-install"),
+    ))
+    for phase in (None, "pre-install", "post-install"):
+        with pytest.raises(plan_mod.PlanError, match="early.*pre-install.*late"):
+            plan_mod.plan(reg, "release-gate", "block", phase=phase)
+
+
+def test_a_pre_install_row_after_a_pre_install_row_is_planned(tmp_path: Path) -> None:
+    reg = plan_mod.load(_registry(
+        tmp_path,
+        ("a", "python a.py", "block", "{release-gate: a}", "", "pre-install"),
+        ("b", "python b.py", "block", "{release-gate: b}", "[a]", "pre-install"),
+    ))
+    got = plan_mod.plan(reg, "release-gate", "block", phase="pre-install")
+    assert _ids(got) == [["a"], ["b"]]
+
+
+def test_an_unknown_phase_value_is_a_registry_error(tmp_path: Path) -> None:
+    path = _registry(tmp_path, ("a", "python a.py", "block", "{release-gate: a}", "", "later"))
+    with pytest.raises(plan_mod.PlanError, match="phase"):
+        plan_mod.load(path)
