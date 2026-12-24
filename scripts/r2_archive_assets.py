@@ -77,6 +77,10 @@ run to those cards, intersected with ``--asset-types``. An unknown card id or a
 missing diff fails the run; neither combines with ``--full-hash``. A scoped
 ``--dry-run`` only lists the scoped cards and makes no request at all.
 
+``--probation FILE`` (the backlog listing's due quarantined cards): such a card's failed fetch
+is still charged by record mode but warned about, not counted as a run failure. ``--failed-out``
+is written even when card processing raises; a host off the approved list is never charged.
+
 ``--pace-seconds`` (default 1.0) spaces every HEAD and GET to the asset host.
 
 ``--asset-types PDF,IMG`` restricts a run to those types (the poll lane uses it
@@ -464,28 +468,29 @@ def _select_cards(cards, args, state: RunState) -> list[Any]:
 
 def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -> None:
     """Process each card in order, stopping when the ``--full-hash`` byte budget is spent."""
-    for i, card in enumerate(eligible):
-        if unlisted_card_hosts(card, approved, args.approved_hosts):
-            state.unlisted_host += 1  # this row fails; nothing is fetched or recorded for it
-            state.counts["fail"] += 1
-            continue
-        if args.full_hash:
-            known = rows_for_asset(registry.get(card.card_id), card.asset_url, card.asset_filename)
-            expected = last_known_size(known) or 0
-            if state.bytes_hashed + expected > args.max_bytes_per_run:
+    try:
+        for i, card in enumerate(eligible):
+            if unlisted_card_hosts(card, approved, args.approved_hosts):
+                state.tally(card.card_id, "unlisted")  # this row fails; nothing is fetched or recorded for it
+                continue
+            if args.full_hash:
+                known = rows_for_asset(registry.get(card.card_id), card.asset_url, card.asset_filename)
+                expected = last_known_size(known) or 0
+                if state.bytes_hashed + expected > args.max_bytes_per_run:
+                    state.over_budget, state.unhashed = True, len(eligible) - i
+                    break
+            result = _process_card(
+                card, registry, client, args.bucket, args.dry_run, args.registry, state
+            )
+            state.tally(card.card_id, result)
+            if args.full_hash and state.budget_hit:  # the budget left, not the asset, was the bound
                 state.over_budget, state.unhashed = True, len(eligible) - i
                 break
-        result = _process_card(
-            card, registry, client, args.bucket, args.dry_run, args.registry, state
-        )
-        state.tally(card.card_id, result)
-        if args.full_hash and state.budget_hit:  # the budget left, not the asset, was the bound
-            state.over_budget, state.unhashed = True, len(eligible) - i
-            break
-        if args.full_hash and state.bytes_hashed > args.max_bytes_per_run:
-            state.over_budget, state.unhashed = True, len(eligible) - i - 1
-            break
-    write_failed_out(args, state)
+            if args.full_hash and state.bytes_hashed > args.max_bytes_per_run:
+                state.over_budget, state.unhashed = True, len(eligible) - i - 1
+                break
+    finally:  # a crash still leaves the cards that failed before it
+        write_failed_out(args, state)
 
 
 def _drift_coverage(args: argparse.Namespace) -> tuple[dict, dict]:
@@ -543,7 +548,7 @@ def main(argv: list[str] | None = None) -> int:
         f"new={c['new']} unchanged={c['unchanged']} "
         f"head-unchanged (unverified)={c['head-unchanged']} "
         f"archive-hit={c['archive-hit']} fail={c['fail']} "
-        f"unlisted_host={state.unlisted_host} "
+        f"unlisted_host={state.unlisted_host} refused={state.refused} probation_failed={state.probation_failed} "
         f"size_alerts={state.size_alerts} "
         f"no-upstream-url={state.no_upstream_url}"
     )

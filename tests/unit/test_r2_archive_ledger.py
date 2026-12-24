@@ -16,6 +16,9 @@ import r2_archive_backlog as backlog  # noqa: E402
 
 from tests.unit.test_r2_archive_backlog import CUR, Repo, _card  # noqa: E402
 
+_CHARGED = "2026-12-01T12:00:00+00:00"
+_NOW = "2026-12-01T13:00:00+00:00"
+
 
 @pytest.fixture
 def repo(tmp_path) -> Repo:
@@ -30,7 +33,8 @@ def _ledger(repo: Repo, data) -> Path:
 
 def _e(n: int, url: str | None = None, card: dict | None = None) -> dict:
     """A ledger entry; ``card`` supplies the current asset URL."""
-    return {"count": n, "asset_url": url if url is not None else card["asset_url"]}
+    return {"count": n, "asset_url": url if url is not None else card["asset_url"],
+            "last_charged": _CHARGED}
 
 
 def _record(repo: Repo, ledger: Path, ids: list[str], failed: list[str] | None = None,
@@ -47,7 +51,7 @@ def _record(repo: Repo, ledger: Path, ids: list[str], failed: list[str] | None =
     return backlog.main([
         "--record", "--worklist", str(wl), "--registry", str(repo.registry),
         "--snapshots-dir", str(repo.snaps), "--last-known-sha", str(repo.last_known),
-        "--ledger", str(ledger), "--failed-in", str(fin),
+        "--ledger", str(ledger), "--failed-in", str(fin), "--now", _CHARGED,
     ])
 
 
@@ -60,7 +64,7 @@ def test_a_card_at_the_cap_is_quarantined_and_warned(repo, capsys):
     a, b = _card(1), _card(2)
     _setup(repo, a, b)
     ledger = _ledger(repo, {a["card_id"]: _e(3, card=a), b["card_id"]: _e(2, card=b)})
-    assert repo.run("--ledger", str(ledger)) == 0
+    assert repo.run("--ledger", str(ledger), "--now", _NOW) == 0
     assert repo.listed() == [b["card_id"]]
     cap = capsys.readouterr()
     out = cap.out
@@ -87,7 +91,7 @@ def test_record_mode_counts_failures_and_clears_recovered(repo, capsys):
 def test_a_missing_ledger_is_empty(repo, capsys):
     a = _card(1)
     _setup(repo, a)
-    assert repo.run("--ledger", str(repo.root / "none.json")) == 0
+    assert repo.run("--ledger", str(repo.root / "none.json"), "--now", _NOW) == 0
     assert repo.listed() == [a["card_id"]]
     ledger = repo.root / "none.json"
     assert _record(repo, ledger, [a["card_id"]]) == 0
@@ -98,13 +102,14 @@ def test_a_missing_ledger_is_empty(repo, capsys):
     "{not json", "[]", '{"x": 2}', '{"x": -1}', '{"x": true}', '{"x": "2"}',
     '{"x": {"count": -1, "asset_url": "u"}}', '{"x": {"count": 1}}',
     '{"x": {"count": 1.5, "asset_url": "u"}}', '{"x": {"count": 1, "asset_url": 3}}',
+    '{"x": {"count": 1, "asset_url": "u"}}',
 ])
 @pytest.mark.parametrize("mode", ["list", "record"])
 def test_a_malformed_ledger_exits_2_cleanly(repo, capsys, bad, mode):
     a = _card(1)
     _setup(repo, a)
     ledger = _ledger(repo, bad)
-    rc = repo.run("--ledger", str(ledger)) if mode == "list" else _record(repo, ledger, [a["card_id"]])
+    rc = repo.run("--ledger", str(ledger), "--now", _NOW) if mode == "list" else _record(repo, ledger, [a["card_id"]])
     assert rc == 2
     err = capsys.readouterr().err
     assert "ERROR" in err and "Traceback" not in err
@@ -119,7 +124,7 @@ def test_a_hostile_card_id_cannot_inject_a_workflow_command(repo, capsys):
     assert len(line.splitlines()) == 1 and line.startswith("::warning::")
     body = line[len("::warning::"):]
     assert not any(ch in body for ch in ":,\r\n")
-    assert repo.run("--ledger", str(ledger)) == 0
+    assert repo.run("--ledger", str(ledger), "--now", _NOW) == 0
     cap = capsys.readouterr()
     assert not [ln for ln in (cap.out + cap.err).splitlines() if "set-env" in ln and ln.startswith("::")]
 
@@ -131,7 +136,7 @@ def test_three_failed_records_then_the_listing_excludes_the_card(repo, capsys):
     for _ in range(3):
         assert _record(repo, ledger, [a["card_id"]]) == 0
     capsys.readouterr()
-    assert repo.run("--ledger", str(ledger)) == 0
+    assert repo.run("--ledger", str(ledger), "--now", _NOW) == 0
     out = capsys.readouterr().out
     assert "count=0" in out and "quarantined=1" in out and repo.listed() == []
 
@@ -177,7 +182,7 @@ def test_the_old_int_shaped_ledger_is_refused(repo, capsys):
     _setup(repo, a)
     ledger = _ledger(repo, {a["card_id"]: 2})
     assert _record(repo, ledger, [a["card_id"]]) == 2
-    assert repo.run("--ledger", str(ledger)) == 2
+    assert repo.run("--ledger", str(ledger), "--now", _NOW) == 2
     assert "ERROR" in capsys.readouterr().err
 
 
@@ -188,7 +193,7 @@ def test_a_refused_host_card_is_never_charged_or_quarantined(repo, capsys):
     for _ in range(4):  # the archive run lists no failed card for a refused host
         assert _record(repo, ledger, [a["card_id"]], failed=[]) == 0
         assert not ledger.is_file() or a["card_id"] not in _saved(ledger)
-        assert repo.run("--ledger", str(ledger)) == 0
+        assert repo.run("--ledger", str(ledger), "--now", _NOW) == 0
         assert repo.listed() == [a["card_id"]]
 
 
@@ -196,7 +201,7 @@ def test_a_count_for_a_replaced_asset_does_not_quarantine(repo, capsys):
     a = _card(1)
     _setup(repo, a)
     ledger = _ledger(repo, {a["card_id"]: _e(3, "https://www.war.gov/medialink/ufo/old.pdf")})
-    assert repo.run("--ledger", str(ledger)) == 0
+    assert repo.run("--ledger", str(ledger), "--now", _NOW) == 0
     assert repo.listed() == [a["card_id"]]
     out = capsys.readouterr().out
     assert "count=1" in out and "quarantined=0" in out

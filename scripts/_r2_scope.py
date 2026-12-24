@@ -18,6 +18,8 @@ from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
 
+from _r2_ledger import add_probation_arg
+
 # The tranche-diff buckets whose rows carry bytes this tranche introduced.
 TRANCHE_ID_BUCKETS = ("new_content", "restored_modified", "restored_unknown", "renames_confirmed")
 _SHA12 = re.compile(r"^[0-9a-f]{12}$")
@@ -33,6 +35,7 @@ def add_scope_args(parser: argparse.ArgumentParser, diffs_dir: Path, snapshots_d
                        help="Archive only these card ids (one per line, # comments allowed).")
     group.add_argument("--tranche", type=str, default=None, metavar="SHA12",
                        help="Archive only the cards tranche-diff-<SHA12>.json names.")
+    add_probation_arg(parser)  # the worklist's due quarantined cards (see _r2_ledger)
     parser.add_argument("--tranche-diffs-dir", type=Path, default=diffs_dir)
     parser.add_argument("--snapshots-dir", type=Path, default=snapshots_dir)
     parser.add_argument(

@@ -16,7 +16,7 @@ from typing import Any
 CURLOPT_RESOLVE = 10203
 CURLOPT_PROXY = 10004
 
-from _address_check import NonPublicAddressError, public_addresses
+from _address_check import NonPublicAddressError, UnresolvedHostError, public_addresses
 
 # Test-only seam (see _r2_local_seam): on only inside ``allow_local_for_tests()``.
 from _r2_local_seam import _ALLOW_LOCAL, allow_local_for_tests  # noqa: F401
@@ -116,7 +116,7 @@ def check_host(url: str | ParsedUrl, allowed_hosts: Collection[str] | AnyHost | 
     host = _parsed(url).host
     if allowed_hosts is ANY_HOST:
         return
-    if allowed_hosts is None or host not in allowed_hosts:
+    if allowed_hosts is None or host not in allowed_hosts:  # the one uncharged refusal
         raise FetchRefusedError(f"host {host or '(none)'!r} is not a manifest or approved asset host")
 
 
@@ -124,13 +124,16 @@ def check_scheme(url: str) -> None:
     """The URL a fetch starts from must be https (plain http only through the test seam)."""
     scheme = _scheme_of(url)
     if scheme != "https" and not (_ALLOW_LOCAL.get() and scheme == "http"):
-        raise FetchRefusedError(f"scheme {scheme or '(none)'!r} is refused: a fetch must start on https")
+        raise FetchLimitError(f"scheme {scheme or '(none)'!r} is refused: a fetch must start on https")
 
 
 def check_resolved(
     url: str | ParsedUrl, allowed_hosts: Collection[str] | AnyHost | None = None
 ) -> list[str]:
     """Refuse a URL whose host resolves to any address that is not globally routable.
+
+    Every refusal here, and a host that does not resolve, is a plain ``FetchLimitError``:
+    charged like any failed fetch. Only ``check_host`` raises ``FetchRefusedError``.
 
     Every address the name resolves to must pass the shared check (``_address_check``:
     multicast, private, loopback, link-local, site-local, unspecified, reserved and the
@@ -145,8 +148,10 @@ def check_resolved(
         return []
     try:
         return public_addresses(parts.host, parts.port, socket.getaddrinfo)
-    except NonPublicAddressError as exc:
-        raise FetchRefusedError(str(exc)) from exc
+    except UnresolvedHostError as exc:  # a dead host is a failed fetch: charged, then retried daily
+        raise FetchLimitError(str(exc)) from exc
+    except NonPublicAddressError as exc:  # charged too: only an unapproved host is left uncharged
+        raise FetchLimitError(str(exc)) from exc
 
 
 def pinned(kw: dict[str, Any], url: str | ParsedUrl, addresses: list[str]) -> dict[str, Any]:
@@ -172,10 +177,10 @@ def check_hop(current: str, target: str) -> None:
     came from, or the default. There is no http to https upgrade: a fetch starts on https."""
     scheme = _scheme_of(target)
     if scheme != "https" and not (_ALLOW_LOCAL.get() and scheme == "http"):
-        raise FetchRefusedError(f"redirect to scheme {scheme or '(none)'!r} is refused: https only")
+        raise FetchLimitError(f"redirect to scheme {scheme or '(none)'!r} is refused: https only")
     new, old = parse_url(target), parse_url(current)
     if new.port not in (_DEFAULT_PORTS[scheme], old.port):
-        raise FetchRefusedError(f"redirect to port {new.port} is refused")
+        raise FetchLimitError(f"redirect to port {new.port} is refused")
 
 
 def type_change_line(card_id: str, prev: dict[str, Any], old: str, new: str, new_url: Any) -> str:

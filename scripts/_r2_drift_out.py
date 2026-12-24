@@ -37,7 +37,8 @@ def add_failed_out_arg(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--failed-out", type=Path, default=None,
         help="Scoped, non-dry runs that reach card processing write {\"failed\": [card_id, ...]} "
-        "here (cards whose fetch failed; a refused host is not listed). No file on an early exit.",
+        "here (cards whose fetch failed; a card whose host is not approved is not listed). Written "
+        "even when card processing raises. No file on an early exit.",
     )
 
 

@@ -561,6 +561,8 @@ jobs:
 
       - name: List tranche cards still without registry rows
         # Local files only (no network): prints count=, manifest= and worklist=.
+        # A quarantined card charged 24 h or more ago is due: it is on the worklist and
+        # named in the --probation-out file (probation=N), which the retry reads back.
         id: r2_backlog
         if: steps.retry_wt.outcome == 'success'
         continue-on-error: true
@@ -571,6 +573,7 @@ jobs:
             --registry data/asset-bytes-registry.jsonl \
             --registry "$WT/data/asset-bytes-registry.jsonl" \
             --ledger "$WT/data/r2-archive-retry-failures.json" \
+            --probation-out "$RUNNER_TEMP/r2-retry-probation.txt" \
             --worklist-out "$RUNNER_TEMP/r2-retry-worklist.txt" >> "$GITHUB_OUTPUT"
 
       - name: Install archive deps for the retry
@@ -596,6 +599,7 @@ jobs:
             --worklist "$WORKLIST" \
             --registry "$WT/data/asset-bytes-registry.jsonl" \
             --failed-out "$RUNNER_TEMP/r2-retry-failed.json" \
+            --probation "$RUNNER_TEMP/r2-retry-probation.txt" \
             --asset-types PDF,IMG \
             --require-credentials --pace-seconds 1
 
@@ -604,8 +608,8 @@ jobs:
         # retries) caps the retry: the listing quarantines a card at 3, so a card
         # that can never succeed stops failing every poll run (it warns instead).
         # Only a worklist card the archive run tried and failed (its --failed-out
-        # list) and that still has no row gains 1; a refused host is never in that
-        # list, and a run that exited before processing cards leaves no file, so
+        # list) and that still has no row gains 1 (and last_charged is stamped); a card
+        # whose host is not approved is never in that list, and a run that exited before processing cards leaves no file, so
         # nothing is charged. Every entry whose card now has a row is removed.
         # Runs whether the retry succeeded or failed.
         id: r2_record

@@ -14,6 +14,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from _r2_ledger import probation_warning_line
 from _r2_pace import Pacer
 from _r2_verdict_bundle import covered_line, print_accepted_summary
 from _wayback_annotations import escape_command
@@ -55,6 +56,9 @@ class RunState:
     )
     failed: list[str] = field(default_factory=list)  # card_ids ``_process_card`` returned "fail" for
     unlisted_host: int = 0  # cards refused because their asset host is not approved
+    refused: int = 0  # unapproved-host refusals: the manifest host and a redirect host
+    probation: frozenset[str] = frozenset()  # quarantined cards retried by this run (``--probation``)
+    probation_failed: int = 0  # probation cards that failed again: charged, warned, not a run failure
     over_budget: bool = False
     unhashed: int = 0
     partial_reason: str = ""  # why a run covered fewer cards than the manifest has
@@ -79,12 +83,23 @@ class RunState:
         budget = args.max_bytes_per_run if args.full_hash else None
         state = cls(full_hash=args.full_hash, started_at=started, byte_budget=budget)
         state.allowed_hosts = approved
+        state.probation = getattr(args, "probation", frozenset())
         state.pacer = Pacer(getattr(args, "pace_seconds", 0))
         return state
 
     def tally(self, card_id: str, result: str) -> None:
         """Count one ``_process_card`` result; a fetch failure also names its card."""
-        # "refused" (a policy refusal) counts as a failure but is never listed for the ledger.
+        # "refused" (an unapproved host) counts as a failure but is never listed for the ledger.
+        if result in ("refused", "unlisted"):  # unlisted: a manifest host that is not approved
+            self.refused += 1
+            self.unlisted_host += result == "unlisted"
+            result = "refused"
+        if result == "fail" and card_id in self.probation:
+            # Still listed (charged again, last_charged refreshed) but not a failure of this run.
+            self.failed.append(card_id)
+            self.probation_failed += 1
+            print(probation_warning_line(card_id))
+            return
         key = "fail" if result == "refused" else result
         self.counts[key] = self.counts.get(key, 0) + 1
         if result == "fail":

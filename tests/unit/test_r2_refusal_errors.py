@@ -1,4 +1,4 @@
-"""Every host, scheme, port and address policy refusal raises ``FetchRefusedError``."""
+"""Only a host off the approved list raises ``FetchRefusedError``; every other refusal is charged."""
 
 from __future__ import annotations
 
@@ -30,10 +30,16 @@ REFUSALS = {
 }
 
 
-@pytest.mark.parametrize("site", REFUSALS)
-def test_policy_refusal_raises_fetch_refused_error(site, monkeypatch):
+def test_an_unapproved_host_raises_fetch_refused_error(monkeypatch):
     with pytest.raises(FetchRefusedError):
+        REFUSALS["host"](monkeypatch)
+
+
+@pytest.mark.parametrize("site", [k for k in REFUSALS if k != "host"])
+def test_every_other_refusal_is_a_plain_fetch_limit_error(site, monkeypatch):
+    with pytest.raises(FetchLimitError) as caught:
         REFUSALS[site](monkeypatch)
+    assert not isinstance(caught.value, FetchRefusedError)
 
 
 def test_refused_is_a_fetch_limit_error():

@@ -20,8 +20,13 @@ consecutive failed retries; see ``_r2_ledger``) caps the retry. A missing card w
 for its current asset URL is at or above ``--quarantine-after`` (default 3) goes on no worklist; it is counted as
 ``quarantined=N`` and gets one ``::warning::`` line on stderr (card_id and count only, escaped), so
 ``count=`` covers non-quarantined cards and a card that can never succeed stops failing
-every poll run. ``--record`` is the other mode: given ``--worklist`` (the retried cards) and
-``--failed-in`` (the archive run's ``--failed-out`` file), it adds 1 to each worklist card
+every poll run. A quarantined card whose ``last_charged`` is 24 h or more before ``--now``
+(default: the real UTC time) is due: it goes back on the worklist, its card_id is written to
+``--probation-out`` and counted as ``probation=N`` (``count=`` includes it; ``quarantined=``
+counts only the cards still held off the worklist). The archive run's ``--probation`` makes a
+due card's failure re-charge it (refreshing ``last_charged``) without failing the run; a due
+card that succeeds gets a row and record mode removes its entry. ``--record`` is the other mode: given ``--worklist`` (the retried cards) and
+``--failed-in`` (the archive run's ``--failed-out`` file), it adds 1 (and stamps ``last_charged`` ``--now``) to each worklist card
 that is in the failed list and still without a row, removes every entry whose card now
 has a row, and prints ``failed=N`` / ``recovered=N`` / ``dropped=N`` (a worklist card
 gone from the manifest). An absent ``--failed-in`` file means the archive run processed
@@ -49,8 +54,10 @@ from _r2_ledger import (
     effective_count,
     load_failed,
     load_ledger,
+    now_arg,
     record_pass,
     save_ledger,
+    split_held,
     warning_line,
 )
 from _r2_registry import load_registry
@@ -135,6 +142,8 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--worklist-out", type=Path)
     parser.add_argument("--ledger", type=Path, default=None, help="Retry-failure ledger JSON.")
     parser.add_argument("--quarantine-after", type=int, default=3)
+    parser.add_argument("--now", type=now_arg, default=None, help="The current UTC time, ISO-8601 (tests).")
+    parser.add_argument("--probation-out", type=Path, default=None, help="Write the due card_ids here.")
     parser.add_argument("--record", action="store_true", help="Record a retry pass in --ledger.")
     parser.add_argument("--worklist", type=Path, help="With --record: the retried card ids.")
     parser.add_argument("--failed-in", type=Path, default=None, help="With --record: the archive run's --failed-out file.")
@@ -145,6 +154,7 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     )
     args = parser.parse_args(argv)
     args.registry = args.registry or [_DATA / "asset-bytes-registry.jsonl"]
+    args.now = args.now or now_arg()
     if args.record and not (args.worklist and args.ledger and args.failed_in):
         parser.error("--record needs --worklist, --ledger and --failed-in")
     if not args.record and not args.worklist_out:
@@ -180,7 +190,8 @@ def _record(args: argparse.Namespace) -> int:
         c.card_id for c in cards
         if rows_for_asset(registry.get(c.card_id), c.asset_url, c.asset_filename)
     }
-    new, failed, recovered, dropped = record_pass(ledger, worklist, set(failed_in), urls, covered)
+    new, failed, recovered, dropped = record_pass(
+        ledger, worklist, set(failed_in), urls, covered, args.now)
     if new != ledger or args.ledger.is_file():
         save_ledger(args.ledger, new)
     print(f"failed={failed}\nrecovered={recovered}\ndropped={dropped}")
@@ -211,17 +222,24 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     ids = sorted({i for v in found.values() for i in v})
     urls = {c.card_id: str(c.asset_url) if c.asset_url else None for c in cards}
-    held = [i for i in ids if effective_count(ledger, i, urls.get(i)) >= args.quarantine_after]
-    ids = [i for i in ids if i not in held]
+    held, due = split_held(ledger, ids, urls, args.quarantine_after, args.now)
     for sha12, tranche in found.items():
         print(f"[r2-backlog] tranche {sha12}: {len(tranche)} card(s) without a registry row",
               file=sys.stderr)
-    args.worklist_out.parent.mkdir(parents=True, exist_ok=True)
-    args.worklist_out.write_text("".join(f"{i}\n" for i in ids))
     for cid in held:
         print(warning_line(cid, effective_count(ledger, cid, urls.get(cid))), file=sys.stderr)  # not stdout: that is $GITHUB_OUTPUT
-    print(f"count={len(ids)}\nquarantined={len(held)}\nmanifest={manifest_path}\nworklist={args.worklist_out}")
+    ids = [i for i in ids if i not in held]  # due cards stay on the worklist
+    _write(args, ids, due)
+    print(f"count={len(ids)}\nquarantined={len(held)}\nprobation={len(due)}\nmanifest={manifest_path}\nworklist={args.worklist_out}")
     return 0
+
+
+def _write(args: argparse.Namespace, ids: list[str], due: list[str]) -> None:
+    """The worklist, and the due card_ids when ``--probation-out`` is given."""
+    for path, cards in ((args.worklist_out, ids), (args.probation_out, due)):
+        if path:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("".join(f"{i}\n" for i in cards))
 
 
 if __name__ == "__main__":

@@ -63,8 +63,8 @@ def _redirecting_fetch(w: World, monkeypatch, exc_for):
     monkeypatch.setattr(r2, "fetch_asset", fetch)
 
 
-def test_a_redirect_policy_refusal_is_not_listed_but_still_fails_the_run(w, tmp_path, monkeypatch, capsys):
-    from _r2_hosts import check_hop
+def test_a_redirect_to_an_unapproved_host_is_not_listed_but_still_fails_the_run(w, tmp_path, monkeypatch, capsys):
+    from _r2_hosts import check_host
 
     ok, redirected = w.add_card(1), w.add_card(2)
 
@@ -72,7 +72,7 @@ def test_a_redirect_policy_refusal_is_not_listed_but_still_fails_the_run(w, tmp_
         if n != 2:
             return None
         try:
-            check_hop(url(2), "http://evil.example.net/c2.pdf")  # a redirect off https
+            check_host("https://evil.example.net/c2.pdf", frozenset({"www.war.gov"}))
         except Exception as exc:
             return exc
 
