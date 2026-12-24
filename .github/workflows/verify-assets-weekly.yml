@@ -103,6 +103,7 @@ jobs:
           MAX_BYTES: ${{ github.event.inputs.max_bytes_per_run || '10000000000' }}
         # No continue-on-error: a failed or over-budget pass fails the run.
         # Later steps use always() so rows already written are still committed.
+        # A refused redirect host now fails the run (intended, R2C1.1).
         run: |
           python scripts/r2_archive_assets.py \
             --registry "$REGISTRY" \

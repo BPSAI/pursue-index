@@ -84,8 +84,15 @@ with ``--full-hash`` (exit 2). ``--failed-out`` is written in a ``finally`` once
 begins, even on a crash; a card whose processing raises is charged as that card's failure (the run
 continues and exits non-zero). A host off the approved list is never charged.
 
-``--pace-seconds`` (default 0, off; the poll retry passes 1) spaces every HEAD, GET and redirect hop
-to the asset host.
+``--pace-seconds`` (default 1.0; 0 turns pacing off; the poll retry passes 1 explicitly) spaces
+every HEAD, GET and redirect hop to the asset host.
+
+A run-wide failure (``is_run_wide``: missing or partial credentials, an unreachable endpoint, or a
+``ClientError`` coded AccessDenied, InvalidAccessKeyId, SignatureDoesNotMatch, NoSuchBucket or
+ExpiredToken) stops the run with exit 1 and charges no card. So does the circuit breaker: 3
+consecutive crashed cards. Why: charging them would quarantine the backlog over one outage. Fix:
+repair the credentials, bucket or endpoint, or the shared bug, and re-run. Bypass: none; a single
+isolated crash is still charged to its own card. A crash also drops that card's pending drift entry.
 
 ``--asset-types PDF,IMG`` restricts a run to those types (the poll lane uses it
 to keep large VID/AUD fetches out of the 30-minute tick; the daily HEAD pass and
@@ -143,9 +150,13 @@ from _r2_registry import append_registry, load_registry
 from _r2_run_state import (
     GATE_MARKER_SCHEMA,
     RUN_RECORD_NAME,
+    CrashStreak,
     RunState,
+    _log_value,
+    done_line,
     drift_outcome,
     full_hash_outcome,
+    is_run_wide,  # noqa: F401  (re-exported)
     now_iso,
     staleness_outcome,
     write_run_record,
@@ -242,7 +253,7 @@ def _process_card(
     try:
         _build_keys(card, "0" * 64)
     except ValueError as exc:
-        print(f"[r2-archive] refused {str(card.card_id)[:40]!r}: {exc}")
+        print(f"[r2-archive] refused {_log_value(str(card.card_id)[:40])}: {_log_value(exc)}")
         return "fail"
 
     # Only this asset's rows: a card's newest row may belong to another asset.
@@ -274,7 +285,8 @@ def _process_card(
             print(f"[r2-archive] over the hard ceiling {card.card_id}: {exc}")
             return "fail"
         except Exception as exc:
-            print(f"[r2-archive] {'refused' if (r := isinstance(exc, FetchRefusedError)) else 'fetch fail'} {card.card_id}: {exc}")
+            kind = "refused" if (r := isinstance(exc, FetchRefusedError)) else "fetch fail"
+            print(f"[r2-archive] {kind} {_log_value(card.card_id)}: {_log_value(exc)}")
             return "refused" if r else "fail"
         state.note_growth(card.card_id, last_known_size(rows), size, byte_cap(rows))
         state.note_hashed(size, encoded=getattr(head, "encoded", False))
@@ -383,8 +395,8 @@ def _core_args(parser: argparse.ArgumentParser) -> None:
         "The poll lane passes PDF,IMG.",
     )
     parser.add_argument(
-        "--pace-seconds", type=float, default=0,
-        help="Gap between requests to the asset host, HEAD pass included (default 0: off; the poll retry passes 1).",
+        "--pace-seconds", type=float, default=1.0,
+        help="Gap between requests to the asset host, HEAD pass included (default 1.0; 0 turns pacing off).",
     )
 
 
@@ -477,8 +489,14 @@ def _select_cards(cards, args, state: RunState) -> list[Any]:
     return selected
 
 
-def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -> None:
-    """Process each card in order, stopping when the ``--full-hash`` byte budget is spent."""
+def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -> bool:
+    """Process each card in order, stopping when the ``--full-hash`` byte budget is spent.
+
+    Returns True when the run was stopped by a run-wide error or the crash breaker; the
+    cards that crashed in the stopping streak are then not charged.
+    """
+    streak = CrashStreak()  # crashed cards not yet charged: a breaker or run-wide stop drops them
+    aborted = False
     try:
         for i, card in enumerate(eligible):
             if unlisted_card_hosts(card, approved, args.approved_hosts):
@@ -490,13 +508,17 @@ def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -
                 if state.bytes_hashed + expected > args.max_bytes_per_run:
                     state.over_budget, state.unhashed = True, len(eligible) - i
                     break
+            drift_len = len(state.drift)
             try:
                 result = _process_card(
                     card, registry, client, args.bucket, args.dry_run, args.registry, state
                 )
             except Exception as exc:  # one card's crash is that card's failure, not the run's
-                print(f"[r2-archive] crash {card.card_id}: {type(exc).__name__}: {exc}")
-                result = "fail"
+                if streak.crashed(card.card_id, exc, state, drift_len):
+                    aborted = True
+                    break
+                continue
+            streak.charge(state)  # an isolated crash is charged to its own card
             state.tally(card.card_id, result)
             if args.full_hash and state.budget_hit:  # the budget left, not the asset, was the bound
                 state.over_budget, state.unhashed = True, len(eligible) - i
@@ -504,8 +526,10 @@ def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -
             if args.full_hash and state.bytes_hashed > args.max_bytes_per_run:
                 state.over_budget, state.unhashed = True, len(eligible) - i - 1
                 break
+        streak.charge(state)
     finally:  # a crash still leaves the cards that failed before it
         write_failed_out(args, state)
+    return aborted
 
 
 def _drift_coverage(args: argparse.Namespace) -> tuple[dict, dict]:
@@ -520,18 +544,6 @@ def scoped_failure_outcome(args: argparse.Namespace, counts: dict) -> int:
     """1 when a scoped, non-dry run failed a fetch, else 0: otherwise a card that
     always fails (a 404, say) stays on the retry backlog while the job reports success."""
     return 1 if is_scoped(args) and not args.dry_run and counts["fail"] > 0 else 0
-
-
-def _done_line(c: dict, state: RunState) -> str:
-    return (
-        f"[r2-archive] done: "
-        f"new={c['new']} unchanged={c['unchanged']} "
-        f"head-unchanged (unverified)={c['head-unchanged']} "
-        f"archive-hit={c['archive-hit']} fail={c['fail']} "
-        f"unlisted_host={state.unlisted_host} refused={state.refused} probation_failed={state.probation_failed} "
-        f"size_alerts={state.size_alerts} "
-        f"no-upstream-url={state.no_upstream_url}"
-    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -568,11 +580,11 @@ def main(argv: list[str] | None = None) -> int:
     state = RunState.for_run(args, manifest, approved, started)
     eligible = _select_cards(cards, args, state)
     state.begin(registry, manifest.cards, eligible)
-    _run_cards(args, eligible, registry, client, state, approved)
+    aborted = _run_cards(args, eligible, registry, client, state, approved)
     print(state.summary_line())
 
     c = state.counts
-    print(_done_line(c, state))
+    print(done_line(state))
     rc = full_hash_outcome(args, state) if args.full_hash else 0
     # The registry itself, not only this run's own findings: the poll lane appends
     # new-sha rows without --fail-on-drift, so the fetched sha can equal the latest row.
@@ -586,7 +598,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     # A refused host fails the run in every mode, the poll lane included.
     unlisted, scoped = 1 if state.refused else 0, scoped_failure_outcome(args, c)
-    return max(rc, drift_rc, staleness_outcome(args), unlisted, scoped)
+    return max(rc, drift_rc, staleness_outcome(args), unlisted, scoped, 1 if aborted else 0)
 
 
 if __name__ == "__main__":

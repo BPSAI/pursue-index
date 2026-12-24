@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 import r2_archive_assets as r2
 from _r2_ledger import split_held
 
-from tests.unit.r2_verify_harness import World, card_id, url
+from tests.unit.r2_verify_harness import OLD_BODY, World, card_id, url
 
 
 @pytest.fixture
@@ -112,8 +112,82 @@ def test_an_unreadable_probation_file_exits_2_with_a_clean_error(w, tmp_path, ca
     assert "ERROR" in err and "nope.txt" in err and "Traceback" not in err
 
 
-def test_pace_seconds_defaults_to_zero(w):
-    w.add_card(1)
-    assert w.run() == 0
+def test_pace_seconds_defaults_to_one(w):
+    assert r2._parse_args(["--manifest", "m"]).pace_seconds == 1.0
 
-    assert r2._parse_args(["--manifest", "m"]).pace_seconds == 0
+
+def _crash_head(w, monkeypatch, exc_for):
+    orig = w._head
+
+    def head(u, *args, **kw):
+        exc = exc_for(str(u))
+        if exc is not None:
+            raise exc
+        return orig(u, *args, **kw)
+
+    monkeypatch.setattr(r2, "head_asset", head)
+
+
+def test_is_run_wide_classifies_by_class_name_and_error_code():
+    def make(name, **attrs):
+        return type(name, (Exception,), attrs)("x")
+
+    for name in ("NoCredentialsError", "PartialCredentialsError", "EndpointConnectionError"):
+        assert r2.is_run_wide(make(name))
+    for code in ("AccessDenied", "InvalidAccessKeyId", "SignatureDoesNotMatch", "NoSuchBucket", "ExpiredToken"):
+        assert r2.is_run_wide(make("ClientError", response={"Error": {"Code": code}}))
+    assert not r2.is_run_wide(make("ClientError", response={"Error": {"Code": "SlowDown"}}))
+    assert not r2.is_run_wide(RuntimeError("boom"))
+
+
+def test_a_run_wide_card_error_stops_the_run_and_charges_no_card(w, tmp_path, monkeypatch, capsys):
+    ids = [w.add_card(n) for n in (1, 2, 3)]
+    err_cls = type("NoCredentialsError", (Exception,), {})
+    _crash_head(w, monkeypatch, lambda u: err_cls("no creds") if u == url(2) else None)
+    out = tmp_path / "failed.json"
+    rc = w.run("--worklist", _worklist(w, *ids), "--failed-out", str(out))
+    assert rc != 0
+    assert json.loads(out.read_text()) == {"failed": []}
+    assert url(3) not in w.fetched
+    assert "NoCredentialsError" in capsys.readouterr().out
+
+
+def test_three_consecutive_crashes_trip_the_breaker_and_charge_none(w, tmp_path, monkeypatch, capsys):
+    ids = [w.add_card(n) for n in (1, 2, 3, 4)]
+    _crash_head(w, monkeypatch, lambda u: RuntimeError("boom") if u != url(4) else None)
+    out = tmp_path / "failed.json"
+    rc = w.run("--worklist", _worklist(w, *ids), "--failed-out", str(out))
+    assert rc != 0
+    assert json.loads(out.read_text()) == {"failed": []}
+    assert url(4) not in w.fetched
+    o = capsys.readouterr().out
+    assert "circuit breaker" in o and "RuntimeError" in o
+
+
+def test_a_success_resets_the_consecutive_crash_count(w, tmp_path, monkeypatch):
+    ids = [w.add_card(n) for n in range(1, 6)]
+    _crash_head(w, monkeypatch, lambda u: RuntimeError("boom") if u in (url(1), url(2), url(4), url(5)) else None)
+    out = tmp_path / "failed.json"
+    w.run("--worklist", _worklist(w, *ids), "--failed-out", str(out))
+    assert json.loads(out.read_text())["failed"] == [ids[0], ids[1], ids[3], ids[4]]
+
+
+def test_a_crash_message_with_a_newline_and_workflow_command_is_escaped(w, monkeypatch, capsys):
+    a = w.add_card(1)
+    _crash_head(w, monkeypatch, lambda u: RuntimeError("bad\n::error::pwned"))
+    w.run("--worklist", _worklist(w, a))
+    lines = capsys.readouterr().out.splitlines()
+    assert any("crash" in ln and "%0A" in ln for ln in lines)
+    assert not any(ln.startswith("::") for ln in lines)
+
+
+def test_a_crash_after_drift_is_appended_leaves_no_drift_entry(w, tmp_path, monkeypatch):
+    a = w.add_card(1, prior=OLD_BODY, head_matches_prior=False)
+
+    def boom(*_a, **_k):
+        raise RuntimeError("registry write failed")
+
+    monkeypatch.setattr(r2, "_record_or_dryrun", boom)
+    drift = tmp_path / "drift.json"
+    w.run("--worklist", _worklist(w, a), "--drift-out", str(drift))
+    assert not drift.exists() or a not in drift.read_text()
