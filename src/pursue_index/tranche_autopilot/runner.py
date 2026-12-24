@@ -36,7 +36,7 @@ class CommandResult:
 class Runner(Protocol):
     def __call__(
         self, argv: Sequence[str], *, cwd: Path, timeout: float,
-        env: Mapping[str, str] | None = None,
+        env: Mapping[str, str],
     ) -> CommandResult: ...
 
 
@@ -57,15 +57,19 @@ class SubprocessRunner:
     writing into the checkout after the step was reported failed. A timeout
     or a missing executable is reported as a failed command (returncode 124 /
     127), never raised, so the engine records it as the step's failure.
+
+    ``env`` is a required keyword with no default: a call without it raises
+    ``TypeError`` at once, so no child ever inherits the parent environment.
+    To fix a call that forgets it, pass an explicit allowlisted mapping.
     """
 
     def __call__(
         self, argv: Sequence[str], *, cwd: Path, timeout: float,
-        env: Mapping[str, str] | None = None,
+        env: Mapping[str, str],
     ) -> CommandResult:
         try:
             proc = subprocess.Popen(  # argv list, no shell
-                pursue_argv(argv), cwd=cwd, env=dict(env) if env is not None else None,
+                pursue_argv(argv), cwd=cwd, env=dict(env),
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                 start_new_session=True,
             )

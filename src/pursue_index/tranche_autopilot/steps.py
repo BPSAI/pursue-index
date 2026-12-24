@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from pursue_index.poll_freshness import PollCheckError
-from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, ship_env, step_env
+from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, git_env, ship_env, step_env
 from pursue_index.tranche_autopilot.eligibility import Eligibility
 from pursue_index.tranche_autopilot.fetch_target import fetch_target_problem
 from pursue_index.tranche_autopilot.gates import run_entry
@@ -212,19 +212,20 @@ def commit(ctx: Context) -> None:
     step = ctx.steps["commit"]
     step.command = "git add --all -- <changed paths> && git commit"
     step.start()
+    genv = git_env(ctx.env)
     try:
-        paths = changed_paths(ctx.runner, ctx.repo_root)
+        paths = changed_paths(ctx.runner, ctx.repo_root, env=genv)
         if not paths:
             raise GitError("promote and ship-ready left no changes to commit")
         stray = [p for p in paths if p.split("/", 1)[0] not in COMMITTABLE_TOP_DIRS]
-        stray += [p for p in untracked_paths(ctx.runner, ctx.repo_root)
+        stray += [p for p in untracked_paths(ctx.runner, ctx.repo_root, env=genv)
                   if not p.startswith(NEW_FILE_PREFIXES) and p not in stray]
         if stray:
             raise GitError(f"refusing to commit paths outside {sorted(COMMITTABLE_TOP_DIRS)}: "
                            f"{', '.join(stray[:10])}")
         message = commit_message(ctx.tranche_sha, ctx.eligibility.summary,
                                  ctx.eligibility.fields_changed)
-        ctx.commits.append(commit_paths(ctx.runner, ctx.repo_root, paths, message))
+        ctx.commits.append(commit_paths(ctx.runner, ctx.repo_root, paths, message, env=genv))
     except GitError as exc:
         step.finish("failed", str(exc))
         raise AutopilotStopError(ExitCode.GATE_FAILED, f"step commit failed: {exc}") from exc
@@ -243,8 +244,10 @@ def freshness_recheck(ctx: Context) -> None:
     # reach either.
     step = ctx.steps["freshness-recheck"]
     step.start()
+    genv = git_env(ctx.env)
     problem = fetch_target_problem(ctx.runner, ctx.repo_root, ctx.fetch_slug,
-                                   origin_url(ctx.runner, ctx.repo_root))
+                                   origin_url(ctx.runner, ctx.repo_root, env=genv),
+                                   env=genv)
     if problem is not None:
         step.finish("failed", problem)
         raise AutopilotStopError(ExitCode.GATE_FAILED, f"step freshness-recheck failed: {problem}")

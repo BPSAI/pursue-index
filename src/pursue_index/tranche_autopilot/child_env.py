@@ -51,7 +51,8 @@ STORAGE_SECRET_KEYS = (
 STORAGE_ACCOUNT_KEYS = ("R2_ACCOUNT_ID", "BACKUP_R2_ACCOUNT_ID")
 STORAGE_KEYS = (*STORAGE_SECRET_KEYS, *STORAGE_ACCOUNT_KEYS)
 # What a set secret key is passed as: the check only reads presence.
-STORAGE_PRESENT = "present"
+# The storage contract tests only non-emptiness, so any non-empty string counts.
+STORAGE_PRESENT = "<set:presence-marker>"
 
 # What the scheduled autopilot's environment must export (names only).
 EXPORTED_BY_SCHEDULER = ("PATH", "HOME", "PURSUE_DATA_ROOT", *STORAGE_KEYS)
@@ -97,6 +98,13 @@ def ship_env(env: Mapping[str, str]) -> dict[str, str]:
     ``step_env(env, "ship-ready")`` without ``IMPORT_VARS``. Ship-ready runs
     under the ship interpreter, whose own install is the checkout's package."""
     return {k: v for k, v in step_env(env, "ship-ready").items() if k not in IMPORT_VARS}
+
+
+def git_env(env: Mapping[str, str]) -> dict[str, str]:
+    """The environment a git child gets: the given child env (``PATH`` and
+    ``HOME`` kept) minus every storage name and every ``IMPORT_VARS`` name, so
+    a git hook sees no storage value even if the caller's env holds one."""
+    return {k: v for k, v in env.items() if k not in STORAGE_KEYS and k not in IMPORT_VARS}
 
 
 def storage_env(environ: Mapping[str, str]) -> dict[str, str]:

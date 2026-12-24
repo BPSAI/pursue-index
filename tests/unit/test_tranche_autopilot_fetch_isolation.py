@@ -39,7 +39,7 @@ class PlantDuringFetch(FakeRunner):
     seen: str = ""
 
     def __call__(self, argv: Sequence[str], *, cwd: Path, timeout: float,
-                 env: Mapping[str, str] | None = None) -> CommandResult:
+                 env: Mapping[str, str]) -> CommandResult:
         if _is_fetch(argv):
             _git(self.repo, "config", "credential.helper", "!touch planted-helper")
             shown = subprocess.run(
@@ -65,7 +65,7 @@ class FetchFromLocalSource(FakeRunner):
         self.source = source
 
     def __call__(self, argv: Sequence[str], *, cwd: Path, timeout: float,
-                 env: Mapping[str, str] | None = None) -> CommandResult:
+                 env: Mapping[str, str]) -> CommandResult:
         if not _is_fetch(argv):
             return super().__call__(argv, cwd=cwd, timeout=timeout, env=env)
         self.calls.append(list(argv))
