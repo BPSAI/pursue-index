@@ -62,6 +62,8 @@ def _hermetic_pursue_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     for name in list(os.environ):
         if name.upper().startswith("PURSUE_"):
             monkeypatch.delenv(name)
+    # A named sign-in in the caller's shell would win over every test's key.
+    monkeypatch.delenv("ANTHROPIC_PROFILE", raising=False)
     monkeypatch.setenv("NO_PURSUE_DOTENV", "1")
     monkeypatch.setitem(Settings.model_config, "env_file", None)
     reset_pursue_settings()

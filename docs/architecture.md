@@ -113,7 +113,8 @@ the first, while the model loads) fails. `pursue clean run` uses the same page
 limit within each card and appends each page to `pages_cleaned.jsonl` as it
 finishes, so readers sort by page.
 
-Both stages need `ANTHROPIC_API_KEY`, in the environment or `.env`. They retry a
+Both stages need an Anthropic credential, in the environment or `.env`: a named
+OAuth profile (`ANTHROPIC_PROFILE`, which wins), else `ANTHROPIC_API_KEY`. They retry a
 throttled request (429, 529) 8 times, and a timeout, dropped connection or other
 server error twice, because that request may already have been billed. A page
 fails if the API asks for a single wait over 5 minutes or its waits add up to

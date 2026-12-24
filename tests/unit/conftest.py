@@ -1,7 +1,8 @@
-"""Fixtures shared by the upstream-fetch tests."""
+"""Fixtures shared by the unit tests: no-network name resolution and an SDK profile on disk."""
 
 from __future__ import annotations
 
+import json
 import socket
 
 import pytest
@@ -21,3 +22,17 @@ def dns(monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
 
     monkeypatch.setattr(socket, "getaddrinfo", fake_getaddrinfo)
     return table
+
+
+@pytest.fixture()
+def profile_on_disk(tmp_path_factory: pytest.TempPathFactory,
+                    monkeypatch: pytest.MonkeyPatch) -> str:
+    """A throwaway SDK config directory holding a config for ``test-profile``,
+    so a client builds with that profile (it has no token; no request is sent)."""
+    config_dir = tmp_path_factory.mktemp("sdk-config")
+    (config_dir / "configs").mkdir()
+    config = config_dir / "configs" / "test-profile.json"
+    config.write_text(json.dumps({"authentication": {"type": "user_oauth"}}))
+    config.chmod(0o600)
+    monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(config_dir))
+    return "test-profile"
