@@ -19,21 +19,23 @@ from typing import Any
 
 from pursue_index.poll_freshness import PollCheckError
 from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, git_env, ship_env, step_env
+from pursue_index.tranche_autopilot.commit_step import (  # noqa: F401
+    COMMITTABLE_TOP_DIRS,
+    NEW_FILE_PREFIXES,
+    commit_changes,
+)
 from pursue_index.tranche_autopilot.eligibility import Eligibility
 from pursue_index.tranche_autopilot.fetch_target import fetch_target_problem
 from pursue_index.tranche_autopilot.gates import run_entry
 from pursue_index.tranche_autopilot.gates import tail as _tail
 from pursue_index.tranche_autopilot.gitops import (
     GitError,
-    changed_paths,
-    commit_paths,
     origin_url,
     path_summary,
-    untracked_paths,
 )
 from pursue_index.tranche_autopilot.isolated_fetch import fetch_main
 from pursue_index.tranche_autopilot.outcome import AutopilotStopError, ExitCode, Outcome
-from pursue_index.tranche_autopilot.result import Step, commit_message
+from pursue_index.tranche_autopilot.result import Step
 from pursue_index.tranche_autopilot.runner import PURSUE, CommandResult, Runner
 from pursue_index.tranche_autopilot.ship_python import run_ship_ready
 from pursue_index.tranche_autopilot.worklists import (
@@ -47,13 +49,6 @@ STEP_NAMES: tuple[str, ...] = (
     "data-root-preflight", "scope-preview", "approve", "dry-run-scope", "storage-verify",
     "ocr-preflight", "promote", "ship-ready", "web-tests", "commit", "freshness-recheck",
 )
-# A promote of a metadata-only tranche rewrites the manifest and its derived
-# payloads. Tracked files may change anywhere under COMMITTABLE_TOP_DIRS; a NEW
-# file must sit under NEW_FILE_PREFIXES (data, published site data, generated
-# site sources), so build or test byproducts are refused, not committed.
-COMMITTABLE_TOP_DIRS = frozenset({"data", "web"})
-NEW_FILE_PREFIXES = ("data/", "web/public/", "web/src/")
-
 
 @dataclass
 class Context:
@@ -212,20 +207,10 @@ def commit(ctx: Context) -> None:
     step = ctx.steps["commit"]
     step.command = "git add --all -- <changed paths> && git commit"
     step.start()
-    genv = git_env(ctx.env)
     try:
-        paths = changed_paths(ctx.runner, ctx.repo_root, env=genv)
-        if not paths:
-            raise GitError("promote and ship-ready left no changes to commit")
-        stray = [p for p in paths if p.split("/", 1)[0] not in COMMITTABLE_TOP_DIRS]
-        stray += [p for p in untracked_paths(ctx.runner, ctx.repo_root, env=genv)
-                  if not p.startswith(NEW_FILE_PREFIXES) and p not in stray]
-        if stray:
-            raise GitError(f"refusing to commit paths outside {sorted(COMMITTABLE_TOP_DIRS)}: "
-                           f"{', '.join(stray[:10])}")
-        message = commit_message(ctx.tranche_sha, ctx.eligibility.summary,
-                                 ctx.eligibility.fields_changed)
-        ctx.commits.append(commit_paths(ctx.runner, ctx.repo_root, paths, message, env=genv))
+        paths, sha = commit_changes(ctx.runner, ctx.repo_root, ctx.env, ctx.tranche_sha,
+                                    ctx.eligibility)
+        ctx.commits.append(sha)
     except GitError as exc:
         step.finish("failed", str(exc))
         raise AutopilotStopError(ExitCode.GATE_FAILED, f"step commit failed: {exc}") from exc
