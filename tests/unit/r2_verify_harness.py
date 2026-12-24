@@ -54,14 +54,18 @@ class World:
         monkeypatch.setattr(r2, "put_archive_and_current", lambda *a, **k: False)
         monkeypatch.setattr("_r2_pace._sleep", lambda _s: None)  # pacing never really sleeps
 
-    def _head(self, u, allowed_hosts=None):
+    def _head(self, u, allowed_hosts=None, *, before_request=None):
         self.headed.append(str(u))
+        if before_request is not None:
+            before_request()  # the real HEAD calls this once per hop (no redirects here)
         got = tuple(self.head.get(str(u), (None, None)))
         return (*got, None)[:3]  # (content_length, etag, last_modified)
 
     def _fetch(self, u, dest, **_limits):
         """The streaming seam: write the body to ``dest``; return ``(sha256, size)``."""
         self.fetched.append(str(u))
+        if (before := _limits.get("before_request")) is not None:
+            before()  # the real fetch calls this once per request (no redirects here)
         body = self.bodies[str(u)]
         Path(dest).write_bytes(body)
         return sha(body), len(body)

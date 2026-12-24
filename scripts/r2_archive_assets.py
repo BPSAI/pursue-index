@@ -77,6 +77,10 @@ run to those cards, intersected with ``--asset-types``. An unknown card id or a
 missing diff fails the run; neither combines with ``--full-hash``. A scoped
 ``--dry-run`` only lists the scoped cards and makes no request at all.
 
+``--probation FILE`` (the backlog listing's due quarantined cards): such a card's failed fetch
+is still charged by record mode but warned about, not counted as a run failure. ``--failed-out``
+is written even when card processing raises; a host off the approved list is never charged.
+
 ``--pace-seconds`` (default 1.0) spaces every HEAD and GET to the asset host.
 
 ``--asset-types PDF,IMG`` restricts a run to those types (the poll lane uses it
@@ -110,7 +114,7 @@ _REPO_ROOT = repo_root()
 
 from _r2_archive_put import put_archive_and_current
 from _r2_creds import make_r2_client, no_credentials
-from _r2_drift_out import add_drift_out_arg, write_drift_out
+from _r2_drift_out import add_drift_out_arg, add_failed_out_arg, write_drift_out, write_failed_out
 from _r2_drift_scan import (
     drift_window_start,
     gate_marker_path,
@@ -120,6 +124,7 @@ from _r2_drift_scan import (
 )
 from _r2_fetch import (
     FetchOverCapError,
+    FetchRefusedError,
     byte_cap,
     fetch_asset,
     for_card,
@@ -214,7 +219,7 @@ def _process_card(
     registry_path: Path,
     state: RunState | None = None,
 ) -> str:
-    """Return 'new' | 'unchanged' | 'archive-hit' | 'head-unchanged' | 'fail'.
+    """Return 'new' | 'unchanged' | 'archive-hit' | 'head-unchanged' | 'fail' | 'refused'.
 
     ``unchanged`` means the bytes were fetched, hashed and equal the latest registry row
     of the same asset URL. ``head-unchanged`` means HEAD matched and nothing was hashed
@@ -232,9 +237,8 @@ def _process_card(
     # Only this asset's rows: a card's newest row may belong to another asset.
     rows = rows_for_asset(registry.get(card.card_id), card.asset_url, card.asset_filename)
     hosts = state.allowed_hosts
-    state.pacer.wait()
     with for_card(card.card_id):
-        head = head_asset(card.asset_url, hosts)
+        head = head_asset(card.asset_url, hosts, before_request=state.pacer.wait)
     cl, etag, last_modified = head
     # A HEAD answer is never proof of unchanged bytes. Only a HEAD that agrees
     # with the last row (size + ETag, or size + Last-Modified when there is no
@@ -249,19 +253,18 @@ def _process_card(
         body = Path(tmp) / "asset"
         ceiling = state.fetch_ceiling(hard_ceiling(rows))
         try:
-            state.pacer.wait()
             with for_card(card.card_id):
                 byte_sha, size = fetch_asset(
                     card.asset_url, body, max_bytes=ceiling, allowed_hosts=hosts,
-                    known_size=last_known_size(rows),
+                    known_size=last_known_size(rows), before_request=state.pacer.wait,
                 )
         except FetchOverCapError as exc:
             state.budget_hit = ceiling < hard_ceiling(rows)
             print(f"[r2-archive] over the hard ceiling {card.card_id}: {exc}")
             return "fail"
         except Exception as exc:
-            print(f"[r2-archive] fetch fail {card.card_id}: {exc}")
-            return "fail"
+            print(f"[r2-archive] {'refused' if (r := isinstance(exc, FetchRefusedError)) else 'fetch fail'} {card.card_id}: {exc}")
+            return "refused" if r else "fail"
         state.note_growth(card.card_id, last_known_size(rows), size, byte_cap(rows))
         state.note_hashed(size, encoded=getattr(head, "encoded", False))
         # Only the LATEST row decides: bytes equal to an older row are a revert.
@@ -407,6 +410,7 @@ def _verify_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--dispositions", type=Path, default=DEFAULT_DISPOSITIONS)
     add_verdict_bundle_arg(parser, DEFAULT_VERDICT_BUNDLE)
     add_drift_out_arg(parser)
+    add_failed_out_arg(parser)
     parser.add_argument(
         "--gate-marker",
         type=Path,
@@ -464,27 +468,29 @@ def _select_cards(cards, args, state: RunState) -> list[Any]:
 
 def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -> None:
     """Process each card in order, stopping when the ``--full-hash`` byte budget is spent."""
-    for i, card in enumerate(eligible):
-        if unlisted_card_hosts(card, approved, args.approved_hosts):
-            state.unlisted_host += 1  # this row fails; nothing is fetched or recorded for it
-            state.counts["fail"] += 1
-            continue
-        if args.full_hash:
-            known = rows_for_asset(registry.get(card.card_id), card.asset_url, card.asset_filename)
-            expected = last_known_size(known) or 0
-            if state.bytes_hashed + expected > args.max_bytes_per_run:
+    try:
+        for i, card in enumerate(eligible):
+            if unlisted_card_hosts(card, approved, args.approved_hosts):
+                state.tally(card.card_id, "unlisted")  # this row fails; nothing is fetched or recorded for it
+                continue
+            if args.full_hash:
+                known = rows_for_asset(registry.get(card.card_id), card.asset_url, card.asset_filename)
+                expected = last_known_size(known) or 0
+                if state.bytes_hashed + expected > args.max_bytes_per_run:
+                    state.over_budget, state.unhashed = True, len(eligible) - i
+                    break
+            result = _process_card(
+                card, registry, client, args.bucket, args.dry_run, args.registry, state
+            )
+            state.tally(card.card_id, result)
+            if args.full_hash and state.budget_hit:  # the budget left, not the asset, was the bound
                 state.over_budget, state.unhashed = True, len(eligible) - i
-                return
-        result = _process_card(
-            card, registry, client, args.bucket, args.dry_run, args.registry, state
-        )
-        state.counts[result] = state.counts.get(result, 0) + 1
-        if args.full_hash and state.budget_hit:  # the budget left, not the asset, was the bound
-            state.over_budget, state.unhashed = True, len(eligible) - i
-            return
-        if args.full_hash and state.bytes_hashed > args.max_bytes_per_run:
-            state.over_budget, state.unhashed = True, len(eligible) - i - 1
-            return
+                break
+            if args.full_hash and state.bytes_hashed > args.max_bytes_per_run:
+                state.over_budget, state.unhashed = True, len(eligible) - i - 1
+                break
+    finally:  # a crash still leaves the cards that failed before it
+        write_failed_out(args, state)
 
 
 def _drift_coverage(args: argparse.Namespace) -> tuple[dict, dict]:
@@ -493,6 +499,12 @@ def _drift_coverage(args: argparse.Namespace) -> tuple[dict, dict]:
     if not args.fail_on_drift:
         return {}, {}
     return load_byte_change_dispositions(args.dispositions), load_verdicts(args.verdict_bundle)
+
+
+def scoped_failure_outcome(args: argparse.Namespace, counts: dict) -> int:
+    """1 when a scoped, non-dry run failed a fetch, else 0: otherwise a card that
+    always fails (a 404, say) stays on the retry backlog while the job reports success."""
+    return 1 if is_scoped(args) and not args.dry_run and counts["fail"] > 0 else 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -514,8 +526,7 @@ def main(argv: list[str] | None = None) -> int:
         f"prior rows across {len(registry)} card_ids"
     )
 
-    started = now_iso()
-    since, gated = drift_window_start(args), gated_row_ids(args)  # read before this run appends
+    started, since, gated = now_iso(), drift_window_start(args), gated_row_ids(args)
 
     client = None if args.dry_run else make_r2_client()
     if client is None and not args.dry_run:
@@ -537,7 +548,7 @@ def main(argv: list[str] | None = None) -> int:
         f"new={c['new']} unchanged={c['unchanged']} "
         f"head-unchanged (unverified)={c['head-unchanged']} "
         f"archive-hit={c['archive-hit']} fail={c['fail']} "
-        f"unlisted_host={state.unlisted_host} "
+        f"unlisted_host={state.unlisted_host} refused={state.refused} probation_failed={state.probation_failed} "
         f"size_alerts={state.size_alerts} "
         f"no-upstream-url={state.no_upstream_url}"
     )
@@ -553,7 +564,8 @@ def main(argv: list[str] | None = None) -> int:
             {"schema": GATE_MARKER_SCHEMA, "completed_at": started, "gated_row_ids": gated_ids},
         )
     # A refused host fails the run in every mode, the poll lane included.
-    return max(rc, drift_rc, staleness_outcome(args), 1 if state.unlisted_host else 0)
+    unlisted, scoped = 1 if state.unlisted_host else 0, scoped_failure_outcome(args, c)
+    return max(rc, drift_rc, staleness_outcome(args), unlisted, scoped)
 
 
 if __name__ == "__main__":

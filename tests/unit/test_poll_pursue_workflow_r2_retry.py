@@ -100,3 +100,38 @@ def test_no_comment_still_promises_a_clean_exit_without_credentials() -> None:
     text = WORKFLOW.read_text()
     assert "exits 0 cleanly" not in text
     assert "warn and skip here (exit 0)" not in text
+
+
+def test_the_retry_failure_ledger_is_wired_listing_record_and_commit() -> None:
+    assert '--ledger "$WT/data/r2-archive-retry-failures.json"' in _by_id("r2_backlog")["run"]
+    rec = _index("r2_record")
+    assert _index("r2_retry") < rec < _index("retry_commit")
+    cond = str(_steps()[rec]["if"])
+    assert "steps.r2_retry.outcome == 'success'" in cond and "steps.r2_retry.outcome == 'failure'" in cond
+    assert "r2-archive-retry-failures.json" in _by_id("retry_commit")["run"]
+
+
+def test_the_retry_and_record_steps_share_the_failed_list_path() -> None:
+    path = '"$RUNNER_TEMP/r2-retry-failed.json"'
+    assert f"--failed-out {path}" in _by_id("r2_retry")["run"]
+    assert f"--failed-in {path}" in _by_id("r2_record")["run"]
+
+
+def test_the_propagate_step_names_the_record_step() -> None:
+    step = next(s for s in _steps() if s.get("name") == "Propagate failure exit code")
+    assert "steps.r2_record.outcome == 'failure'" in str(step["if"])
+
+
+def test_the_retry_pr_body_and_commit_message_mention_the_ledger() -> None:
+    run = _by_id("retry_pr")["run"]
+    assert "retry-failure ledger" in run and "deleting a ledger entry re-enables" in run
+    assert "retry ledger updated" in _by_id("retry_commit")["run"]
+
+
+def test_the_retry_worktree_is_built_from_the_checked_out_sha_not_head() -> None:
+    step = _by_id("retry_wt")
+    base = step["env"]["BASE_SHA"]
+    assert base == "${{ github.sha }}"
+    assert "${{" not in step["run"]  # never interpolated into the script
+    assert 'worktree add --detach "$wt" "$BASE_SHA"' in step["run"]
+    assert 'worktree add --detach "$wt" HEAD' not in step["run"]

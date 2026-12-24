@@ -128,3 +128,17 @@ def test_a_scoped_dry_run_lists_the_scope_and_makes_no_request(w, capsys):
     out = capsys.readouterr().out
     assert w.fetched == [] and w.headed == []
     assert f"DRY-RUN scoped {a}" in out and b not in out.split("scope:")[1]
+
+
+@pytest.mark.parametrize(
+    ("scoped", "dry_run", "fail", "expected"),
+    [(True, False, 2, 1), (True, True, 2, 0), (False, False, 2, 0), (True, False, 0, 0)],
+)
+def test_scoped_failure_outcome(monkeypatch, scoped, dry_run, fail, expected):
+    import argparse
+
+    import r2_archive_assets as mod
+
+    monkeypatch.setattr(mod, "is_scoped", lambda _args: scoped)
+    args = argparse.Namespace(dry_run=dry_run)
+    assert mod.scoped_failure_outcome(args, {"fail": fail}) == expected

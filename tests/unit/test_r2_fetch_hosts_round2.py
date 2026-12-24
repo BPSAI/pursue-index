@@ -116,3 +116,28 @@ def test_head_refuses_a_host_that_resolves_to_loopback(monkeypatch, dns):
     monkeypatch.setattr(_r2_fetch.cffi_requests, "head", lambda u, **k: calls.append(u))
     assert _r2_fetch.head_asset(URL, allowed_hosts=HOSTS) == (None, None, None)
     assert calls == []
+
+
+def test_before_request_runs_before_every_request_including_each_redirect_hop(
+    monkeypatch, tmp_path, dns
+):
+    from tests.unit.test_r2_fetch_bounds import _Resp as Resp
+
+    hops = {
+        URL: _redirect("https://www.war.gov/b.pdf"),
+        "https://www.war.gov/b.pdf": _redirect("https://www.war.gov/c.pdf"),
+        "https://www.war.gov/c.pdf": Resp(chunks=[b"x"]),
+    }
+    events: list[str] = []
+
+    def fake_get(url, **kw):
+        events.append(f"request {url}")
+        return hops[url]
+
+    monkeypatch.setattr(_r2_fetch.cffi_requests, "get", fake_get)
+    _r2_fetch.fetch_asset(
+        URL, tmp_path / "a", max_bytes=10, allowed_hosts=HOSTS,
+        before_request=lambda: events.append("wait"),
+    )
+    assert events.count("wait") == 3
+    assert [e == "wait" for e in events] == [True, False] * 3

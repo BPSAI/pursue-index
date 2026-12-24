@@ -110,7 +110,7 @@ def test_a_run_with_two_encoded_assets_reports_their_fetches_and_bytes(tmp_path,
     w = World(tmp_path, monkeypatch)
     for n in (1, 2):
         w.add_card(n, prior=OLD_BODY, body=NEW_BODY)
-    monkeypatch.setattr(r2, "head_asset", lambda u, allowed_hosts=None: HeadResult((None, None, None), encoded=True))
+    monkeypatch.setattr(r2, "head_asset", lambda u, allowed_hosts=None, **_k: HeadResult((None, None, None), encoded=True))
     assert w.run() == 0
     assert f"encoded-head fetches: 2 (bytes {2 * len(NEW_BODY)})" in capsys.readouterr().out
 

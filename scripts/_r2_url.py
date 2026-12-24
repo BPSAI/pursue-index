@@ -14,6 +14,15 @@ class FetchLimitError(Exception):
     """A fetch broke a bound: too large, too many redirects, or a host off the allowlist."""
 
 
+class FetchRefusedError(FetchLimitError):
+    """A fetch was refused because its host is not on the approved list (the manifest host,
+    or a redirect host). Raised only for that. Such a card is never charged to the retry
+    ledger: it is not listed in ``--failed-out``, and the run still fails (the operator fixes
+    it by approving the host). Every other refusal (scheme, port, a non-public address, a host
+    that does not resolve, an unparseable redirect target, more than N redirects, a size
+    overrun) is a plain ``FetchLimitError``, charged like any failed fetch."""
+
+
 class ParsedUrl(NamedTuple):
     """One URL, parsed once: what every check and the request itself go by."""
 
