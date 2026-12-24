@@ -39,6 +39,15 @@
 # both. The web `test:*` scripts are matched by `npm run test:<name>` in a
 # row's cmd; the autopilot, ship-ready and the release gate run one set.
 #
+# Setup entries: `setup:` lists surface steps that run no check. An entry
+# may carry `cmd`: one command template string, or a list of them, naming
+# every command the step starts (`<name>` stands for one argument; a final
+# `<paths>` for one or more). An entry with no `cmd` starts nothing. An empty
+# string, an empty list or a non-string item is refused at load. The
+# autopilot's `setup:` entries are checked against what each step really
+# starts by tests/unit/test_autopilot_step_binding.py, so a step cannot keep
+# its name and change what it runs unseen.
+#
 # Shared cmd: rows with the same cmd are one command, run once. Its block rows
 # fail on a non-zero exit; its warn rows are the WARN lines the command prints
 # itself, passed through. The registry-backed sub-steps of
@@ -719,11 +728,11 @@ setup:
   - {surface: release-gate, entry: Set up Node, reason: installs Node for the site build and the web and Worker tests}
   - {surface: release-gate, entry: Install web deps, reason: "installs the site's dependencies, scripts off (npm ci --ignore-scripts)"}
   - {surface: release-gate, entry: Install worker deps (npm ci), reason: installs the Worker's dependencies}
-  - {surface: autopilot, entry: approve, reason: records the approval of a metadata-only tranche (a state change)}
+  - {surface: autopilot, entry: approve, reason: records the approval of a metadata-only tranche (a state change), cmd: [pursue ingest check --tranche <sha>, pursue ingest approve --tranche <sha> --note <note>]}
   - {surface: autopilot, entry: ocr-preflight, reason: always skipped; the dry run has already refused any OCR work}
   - {surface: autopilot, entry: web-tests, reason: "always skipped; its web test rows (release-gate 5c/5d) run in the ship-ready call, so they run once"}
-  - {surface: autopilot, entry: promote, reason: runs the promote (a state change)}
-  - {surface: autopilot, entry: commit, reason: commits the promote's changes (a state change)}
+  - {surface: autopilot, entry: promote, reason: runs the promote (a state change), cmd: pursue ingest run --tranche <sha>}
+  - {surface: autopilot, entry: commit, reason: commits the promote's changes (a state change), cmd: [git status --porcelain=v1 -z --untracked-files=all, git add --all -- <paths>, git commit --quiet -m <message>, git rev-parse HEAD]}
 
 # Block rows that read backup state today, recorded as they behave. Each needs
 # its own ruling; the meta-test fails if one stops reading backup state, so
