@@ -23,7 +23,15 @@
 # Fields: id, cmd (the command as the surface runs it), class, harm and
 # decision (block only), reason, reads (declared inputs), surfaces (surface ->
 # the entry or entries that run this row), optional after (row ids), optional
-# exempt ({decision, read}).
+# exempt ({decision, read}), optional phase. `phase: pre-install` marks a row
+# whose command needs neither web/node_modules nor worker/node_modules: no npm,
+# npx or node in its cmd (nor in a make target it runs), no `after:` on a row
+# that is not itself pre-install, and no read of web/dist. A row without it is
+# post-install. `run_gates.py --phase` keeps one phase's rows, so the
+# release-gate job runs the pre-install block rows before its dependency
+# installs and the rest after them; rows that share a cmd carry the same phase.
+# A pre-install row whose `after:` names a post-install row on its surface is a
+# planning error.
 #
 # Running: scripts/run_gates.py --surface S --class C runs the rows of surface
 # S, each distinct cmd once, as written, ordered by `after:` (file order only
@@ -339,6 +347,7 @@ checks:
       and make ship-ready regenerates both files (rebuild-derivatives) before the stamp
     reads: [manifest, llms.txt]
     surfaces: {release-gate: "4b"}
+    phase: pre-install
 
   # The same command's other failure modes (an unreadable manifest, a missing
   # llms file) exit non-zero: the checkout is broken. `--strict` restores the
@@ -351,6 +360,7 @@ checks:
     reads: [manifest, llms.txt]
     decision: D-100-E7 row 16
     surfaces: {release-gate: "4b"}
+    phase: pre-install
 
   # release-gate 4c (T47.11): every derived payload covers the sources it is
   # derived from (specs in tests/support/payload_specs.py). Reads only
@@ -388,6 +398,7 @@ checks:
     reads: [build stamp, published data]
     decision: D-100-E7 row 8
     surfaces: {release-gate: "4d.1"}
+    phase: pre-install
 
   # release-gate 4e (#159/#161): the Worker reads only this payload on
   # /api/retrieve and /api/chat; stale committed rows are drift like 4b/4c.
@@ -399,6 +410,7 @@ checks:
     reads: [embed_index.json, pages.json, retrieve rows]
     decision: D-100-E7 row 19
     surfaces: {release-gate: "4e"}
+    phase: pre-install
 
   # release-gate 4f (#162): the post-deploy-verify job installs nothing, so
   # its script must not import pursue_index through the package path.
@@ -410,6 +422,7 @@ checks:
     reads: [workflow scripts]
     decision: D-100-E7 row 20
     surfaces: {release-gate: "4f"}
+    phase: pre-install
 
   - id: workflow-verify-isolated-import-data-only
     cmd: python scripts/workflow_tests_gate.py tests/unit/test_runbook_verify_deploy_isolated_import.py
@@ -420,6 +433,7 @@ checks:
       A diff touching code or a workflow keeps the blocking row above
     reads: [workflows, workflow scripts]
     surfaces: {release-gate: "4f"}
+    phase: pre-install
 
   # release-gate 4g (#162): any workflow job with no pip install step may not
   # run a script that imports pursue_index at module level.
@@ -431,6 +445,7 @@ checks:
     reads: [workflows, workflow scripts]
     decision: D-100-E7 row 20
     surfaces: {release-gate: "4g"}
+    phase: pre-install
 
   - id: workflow-scripts-dep-free-data-only
     cmd: python scripts/workflow_tests_gate.py tests/unit/test_workflow_scripts_dep_free_when_no_install.py
@@ -441,6 +456,7 @@ checks:
       A diff touching code or a workflow keeps the blocking row above
     reads: [workflows, workflow scripts]
     surfaces: {release-gate: "4g"}
+    phase: pre-install
 
   # release-gate 4h (the one run on that surface; the other surfaces get it
   # through rebuild-derivatives, which already runs this script on the real

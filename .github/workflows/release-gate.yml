@@ -35,10 +35,12 @@ name: Release gate — deploy-side coherence
 #                              text published now
 #
 # Every check is a row of gates/checks.yaml, which says whether it blocks
-# or warns, and why. This job runs them through scripts/run_gates.py in two
-# steps: the block step fails fast with an actionable message, so the
-# operator sees "fix X then re-push" instead of a wall of green except one
-# buried red; the warn step annotates and never fails the job.
+# or warns, and why. This job runs them through scripts/run_gates.py in three
+# steps: two block steps, one before the dependency installs (the rows marked
+# `phase: pre-install`) and one after, then the warn step. A block step fails
+# fast with an actionable message, so the operator sees "fix X then re-push"
+# instead of a wall of green except one buried red; the warn step annotates and never fails the job, and runs every
+# warn row once (it takes no --phase).
 #
 # Paths gating: scoped to files that can cause a sync gap. PRs that
 # only touch worker code or finds entries don't get blocked on
@@ -283,6 +285,13 @@ jobs:
           cache: "npm"
           cache-dependency-path: web/package-lock.json
 
+      # Before any dependency install: the rows marked `phase: pre-install` in
+      # gates/checks.yaml need neither web/node_modules nor worker/node_modules,
+      # so they run (and can fail the job) before an install script has run.
+      # A failure here stops the job: nothing below runs, so npm ci never does.
+      - name: Gates — block (pre-install)
+        run: python scripts/run_gates.py --surface release-gate --class block --phase pre-install
+
       - name: Install web deps
         # `npm ci` is reproducible from the committed lockfile; `npm
         # install` would float minor versions. Scripts stay off here; the
@@ -308,8 +317,9 @@ jobs:
       # step here runs a check.
       # ---------------------------------------------------------------
       - name: Gates — block
-        # Every command with a `block` row. The first failure fails the
-        # step (and stops the run). A `warn` row that shares a block row's
+        # Every command with a `block` row that is not pre-install (those ran
+        # above, before the installs). The first failure fails the step (and
+        # stops the run). A `warn` row that shares a block row's
         # command is reported by that command's own WARN lines and
         # ::warning annotations, passed through.
         # GATE_* feed scripts/workflow_tests_gate.py (row 20): it warns
@@ -319,7 +329,7 @@ jobs:
           GATE_EVENT: ${{ github.event_name }}
           GATE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           GATE_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: python scripts/run_gates.py --surface release-gate --class block
+        run: python scripts/run_gates.py --surface release-gate --class block --phase post-install
 
       - name: Gates — warn
         # Every command whose rows are all `warn`. A failure prints
