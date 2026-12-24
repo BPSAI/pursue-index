@@ -11,9 +11,10 @@ ticks for the tranche cards still without a registry row (``--worklist``, from
   1. HEADs the URL to get current content-length / ETag.
   2. Compares against the most recent registry row for that
      ``card_id``. Only a HEAD whose length AND ETag both equal that row's
-     skips the GET, and the card is then counted ``head-unchanged
-     (unverified)``: a HEAD never certifies bytes. A changed or missing
-     length or ETag, or a HEAD error, fetches and hashes the card.
+     skips the GET; when the HEAD carries no ETag, a length AND Last-Modified
+     that both equal the row's skip it instead. The card is then counted
+     ``head-unchanged (unverified)``: a HEAD never certifies bytes. Any other
+     change or missing value, or a HEAD error, fetches and hashes the card.
   3. Otherwise GETs the bytes via the same curl_cffi Chrome-TLS
      impersonation path the CSV fetcher uses (war.gov sits behind
      Akamai for PDFs too). Every type is STREAMED: chunks feed the sha256
