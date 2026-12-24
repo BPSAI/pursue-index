@@ -9,7 +9,7 @@ for size; imported by ``r2_archive_assets.py`` after its bootstrap.
 
 from __future__ import annotations
 
-from _r2_run_state import RunState, _log_value
+from _r2_run_state import RunState, log_value
 
 # Run-wide error classification and the consecutive-crash circuit breaker (see r2_archive_assets).
 RUN_WIDE_CODES = frozenset(
@@ -70,7 +70,7 @@ class CrashStreak:
     def crashed(self, card_id: str, exc: Exception, state: RunState, drift_len: int) -> bool:
         """Log the crash, drop the card's drift entry, and return True when the run must stop."""
         del state.drift[drift_len:]  # no drift triple without a registry row
-        print(f"[r2-archive] crash {_log_value(card_id)}: {type(exc).__name__}: {_log_value(exc)}")
+        print(f"[r2-archive] crash {log_value(card_id)}: {type(exc).__name__}: {log_value(exc)}")
         self.pending.append(card_id)
         run_wide = is_run_wide(exc)
         if not run_wide and not self.probing:
@@ -81,7 +81,7 @@ class CrashStreak:
         else:
             why = (
                 f"circuit breaker: {CRASH_BREAKER} consecutive crashes, then probe card "
-                f"{_log_value(card_id)} crashed too"
+                f"{log_value(card_id)} crashed too"
             )
         print(
             f"[r2-archive] STOPPED ({why}; last {type(exc).__name__}): no card charged. "
@@ -96,7 +96,7 @@ class CrashStreak:
         """A card finished without crashing: charge the pending crashes (logging a won probe)."""
         if self.probing:
             print(
-                f"[r2-archive] probe {_log_value(card_id)} succeeded: charging "
+                f"[r2-archive] probe {log_value(card_id)} succeeded: charging "
                 f"{len(self.pending)} crashed cards as card-specific failures"
             )
         self.charge(state)

@@ -1,90 +1,4 @@
-"""Content-addressed asset archive to Cloudflare R2.
-
-Triggered by the auto-poll workflow on detected upstream CSV change, and on later
-ticks for the tranche cards still without a registry row (``--worklist``, from
-``r2_archive_backlog.py``). For every card in scope with an ``asset_url``, this script:
-
-  1. HEADs the URL. Only a HEAD whose length AND ETag both equal the card's most
-     recent registry row skips the GET, and the card is then counted
-     ``head-unchanged (unverified)``: a HEAD never certifies bytes. A changed or
-     missing length or ETag, or a HEAD error, fetches and hashes the card.
-  2. GETs the bytes via the curl_cffi Chrome-TLS impersonation path the CSV fetcher
-     uses (war.gov sits behind Akamai for PDFs too), STREAMED into the sha256 and a
-     temporary file: no response body is ever held in memory.
-  3. Computes ``sha256``. Equal to the card's LATEST registry row = unchanged.
-     Anything else is a new row and drift, even when the sha equals an OLDER row
-     (a revert to earlier bytes is a change).
-  4. PUTs the file to ``archive/<sha256>.<ext>`` (append-only, content-addressed)
-     and ``<card_id>.<ext>`` (current-version serving path; worker/pdf.js reads
-     this exact key).
-  5. Appends one row to ``data/asset-bytes-registry.jsonl`` with the full
-     provenance tuple (card_id, asset_url, byte_sha256, byte_size, archive_key,
-     current_key, fetched_at).
-
-What this defeats (operator-stated 2026-05-11): "decent attempt to defeat scrapers
-by keeping the same file name but serving other content." Archiving is by BYTES, not
-URL: a same-URL replacement changes byte_sha256, lands at a new archive/<sha> key,
-and the registry carries two rows for that card_id, queryable without re-fetching.
-
-``--full-hash`` (the weekly verify) skips the HEAD shortcut: every published asset (PDF, IMG,
-VID, AUD) is fetched and hashed. It requires ``--max-bytes-per-run``; exceeding the budget fails
-the run non-zero naming how many cards were left unhashed, never a partial green run. A completed
-run appends one record to ``full-hash-runs.jsonl`` (next to the registry, or ``--run-record``).
-
-``--fail-on-drift`` (the daily and weekly gates) reads the registry itself, not
-only what the run fetched: the poll lane appends new-sha rows without that flag,
-so by the next run the fetched sha equals the latest row. Every row appended
-since the previous complete verify run (the newest ``drift-gate-passes.jsonl``
-marker a passing gate wrote, else the newest complete ``--full-hash`` record in
-``full-hash-runs.jsonl``, else the last 8 days) whose sha differs from the same
-card's previous row fails the run unless a ``resave-content-verified`` disposition
-covers ``(card_id, new sha)``. A card's first row is net-new, never drift.
-
-Fetch bounds: a redirect is followed only to a host of the manifest's own asset URLs or one in
-``data/approved-asset-hosts.json`` (``--approved-hosts``), only over https on the default port;
-each hop is logged by host. An asset past twice its last recorded size is still fetched and
-hashed but raises a ``SIZE ALERT`` (``size_alerts=N``, never a failure); one past the absolute
-ceiling fails that card.
-
-Failure modes:
-
-  * Missing R2 credentials → ``--full-hash`` (the weekly verify), a scoped run
-    (``--worklist`` / ``--tranche``) and ``--require-credentials`` (both poll-lane runs
-    pass it) fail closed, exit 1. An unscoped run without it warns, skips the archive
-    step and exits 0. ``--dry-run`` needs none.
-  * Per-card fetch failures → log the URL + error, continue to the next card; the
-    registry only records successful archives.
-  * Same byte sha already in archive → still upload ``<card_id>.<ext>``, skip the archive PUT.
-
-``--worklist FILE`` (one card_id per line) or ``--tranche SHA12`` (the cards that
-tranche's diff names; its manifest snapshot unless ``--manifest`` is given) scopes a
-run to those cards, intersected with ``--asset-types``. An unknown card id or a
-missing diff fails the run; neither combines with ``--full-hash``. A scoped
-``--dry-run`` only lists the scoped cards and makes no request at all.
-
-``--probation FILE`` (the backlog listing's due quarantined cards): such a card's failed fetch
-is still charged by record mode but warned about, not counted as a run failure. It is read after
-argument parsing (an unreadable file exits 2), needs ``--worklist``/``--tranche`` and is refused
-with ``--full-hash`` (exit 2). ``--failed-out`` is written in a ``finally`` once card processing
-begins, even on a crash; a card whose processing raises is charged as that card's failure (the run
-continues and exits non-zero). A host off the approved list is never charged.
-
-``--pace-seconds`` (default 1.0; 0 turns pacing off; the poll retry passes 1) spaces every HEAD, GET and redirect hop.
-A run-wide failure (``_r2_crash.is_run_wide``: missing or partial credentials, an unreachable endpoint, or a
-``ClientError`` coded AccessDenied, InvalidAccessKeyId, SignatureDoesNotMatch, NoSuchBucket or
-ExpiredToken) stops the run with exit 1 and charges no card. So does the circuit breaker: 3
-consecutive crashed cards, then one probe card; if the probe succeeds the 3 are charged as card-specific
-failures and the run continues, if it crashes too (4 in a row) the run stops. Why: charging them
-would quarantine the backlog over one outage. Fix: repair the credentials, bucket, endpoint or
-shared bug, and re-run. Bypass: none; an isolated crash is charged to its own card, and drops
-that card's pending drift entry.
-
-``--asset-types PDF,IMG`` restricts a run to those types (the poll lane keeps large VID/AUD
-fetches out of its 30-minute tick; the daily HEAD pass and weekly full hash cover all four).
-A filtered ``--full-hash`` is never recorded as complete.
-
-Bandwidth: first run ~5 GB; later runs re-GET only cards whose HEAD differs. Per-card pipeline: ``_r2_card.py``.
-"""
+"""Content-addressed asset archive to Cloudflare R2; ``--help`` text lives in ``_r2_help.py``."""
 
 from __future__ import annotations
 
@@ -98,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import argparse
 
+import _r2_card
 from _r2_args import (
     ASSET_TYPES,
     DEFAULT_MANIFEST,
@@ -106,7 +21,7 @@ from _r2_args import (
     add_core_args,
     add_verify_args,
 )
-from _r2_card import _EXT_CONTENT_TYPES, _process_card  # noqa: F401  (map re-exported)
+from _r2_card import _EXT_CONTENT_TYPES  # noqa: F401  (re-exported for r2_pin_removed)
 from _r2_crash import CrashStreak
 from _r2_creds import make_r2_client, no_credentials
 from _r2_drift_out import write_drift_out, write_failed_out
@@ -118,6 +33,7 @@ from _r2_drift_scan import (
     scan_registry,
 )
 from _r2_fetch import last_known_size, rows_for_asset
+from _r2_help import HELP_DESCRIPTION
 from _r2_hosts import ApprovedHostsError, load_approved_hosts, unlisted_card_hosts
 from _r2_registry import append_registry, load_registry  # noqa: F401  (append_registry re-exported)
 from _r2_run_state import (
@@ -145,7 +61,7 @@ from pursue_index.scrape.manifest import load_manifest
 
 
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=HELP_DESCRIPTION)
     add_core_args(parser)
     add_verify_args(parser)
     add_scope_args(parser, DEFAULT_TRANCHE_DIFFS, DEFAULT_SNAPSHOTS)
@@ -205,7 +121,7 @@ def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -
                     break
             drift_len = len(state.drift)
             try:
-                result = _process_card(
+                result = _r2_card._process_card(
                     card, registry, client, args.bucket, args.dry_run, args.registry, state
                 )
             except Exception as exc:  # one card's crash is that card's failure, not the run's

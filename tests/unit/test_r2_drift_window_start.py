@@ -6,10 +6,14 @@ import json
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
-import _r2_run_state
 import pytest
 
+# The harness puts scripts/ on sys.path, so it must import before the scripts/ modules.
+# isort: off
 from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
+
+import _r2_run_state
+# isort: on
 
 BOOTSTRAP_WINDOW_DAYS = _r2_run_state.BOOTSTRAP_WINDOW_DAYS
 

@@ -180,7 +180,7 @@ class _Local(http.server.BaseHTTPRequestHandler):
     hits: ClassVar[list[str]] = []
     body = b"pursue-real-client-" * 4000
 
-    def do_GET(self) -> None:
+    def do_GET(self) -> None:  # noqa: N802
         type(self).hits.append(self.path)
         if self.path == "/gz":
             data = gzip.compress(type(self).body)
