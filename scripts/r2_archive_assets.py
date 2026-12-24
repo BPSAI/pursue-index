@@ -493,6 +493,12 @@ def _drift_coverage(args: argparse.Namespace) -> tuple[dict, dict]:
     return load_byte_change_dispositions(args.dispositions), load_verdicts(args.verdict_bundle)
 
 
+def scoped_failure_outcome(args: argparse.Namespace, counts: dict) -> int:
+    """1 when a scoped, non-dry run failed a fetch, else 0: otherwise a card that
+    always fails (a 404, say) stays on the retry backlog while the job reports success."""
+    return 1 if is_scoped(args) and not args.dry_run and counts["fail"] > 0 else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
     try:
@@ -512,8 +518,7 @@ def main(argv: list[str] | None = None) -> int:
         f"prior rows across {len(registry)} card_ids"
     )
 
-    started = now_iso()
-    since, gated = drift_window_start(args), gated_row_ids(args)  # read before this run appends
+    started, since, gated = now_iso(), drift_window_start(args), gated_row_ids(args)
 
     client = None if args.dry_run else make_r2_client()
     if client is None and not args.dry_run:
@@ -551,10 +556,8 @@ def main(argv: list[str] | None = None) -> int:
             {"schema": GATE_MARKER_SCHEMA, "completed_at": started, "gated_row_ids": gated_ids},
         )
     # A refused host fails the run in every mode, the poll lane included.
-    # A scoped run that failed a fetch exits 1: otherwise a card that always fails (a 404, say)
-    # stays on the retry backlog forever while the job reports success.
-    scoped_fail = 1 if is_scoped(args) and not args.dry_run and c["fail"] > 0 else 0
-    return max(rc, drift_rc, staleness_outcome(args), 1 if state.unlisted_host else 0, scoped_fail)
+    unlisted, scoped = 1 if state.unlisted_host else 0, scoped_failure_outcome(args, c)
+    return max(rc, drift_rc, staleness_outcome(args), unlisted, scoped)
 
 
 if __name__ == "__main__":
