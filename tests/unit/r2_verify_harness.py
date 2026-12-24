@@ -54,8 +54,10 @@ class World:
         monkeypatch.setattr(r2, "put_archive_and_current", lambda *a, **k: False)
         monkeypatch.setattr("_r2_pace._sleep", lambda _s: None)  # pacing never really sleeps
 
-    def _head(self, u, allowed_hosts=None):
+    def _head(self, u, allowed_hosts=None, *, before_request=None):
         self.headed.append(str(u))
+        if before_request is not None:
+            before_request()  # the real HEAD calls this once per hop (no redirects here)
         got = tuple(self.head.get(str(u), (None, None)))
         return (*got, None)[:3]  # (content_length, etag, last_modified)
 

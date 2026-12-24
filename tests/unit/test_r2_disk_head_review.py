@@ -207,7 +207,7 @@ def test_an_encoded_asset_is_fetched_and_hashed_on_the_daily_poll(tmp_path, monk
     w = World(tmp_path, monkeypatch)
     w.add_card(1, prior=OLD_BODY, body=OLD_BODY, head_matches_prior=False)
     monkeypatch.setattr(
-        r2, "head_asset", lambda u, hosts=None: _r2_fetch.HeadResult((None, '"e1"', None), encoded=True)
+        r2, "head_asset", lambda u, hosts=None, **_k: _r2_fetch.HeadResult((None, '"e1"', None), encoded=True)
     )
     assert w.run() == 0
     assert w.fetched == [w.cards[0]["asset_url"]]

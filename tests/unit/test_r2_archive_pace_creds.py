@@ -102,6 +102,31 @@ def test_a_scoped_run_with_a_failing_fetch_exits_one_but_an_unscoped_run_does_no
     assert w.run() == 0  # unscoped: today's exit behaviour
 
 
+def test_the_head_preflight_paces_each_redirect_hop(w, monkeypatch):
+    w.add_card(1)
+    seen: dict = {}
+
+    def head_two_redirects(u, allowed_hosts=None, *, before_request=None):
+        seen["before_request"] = before_request
+        for _ in range(3):  # the original request plus two redirect hops
+            if before_request is not None:
+                before_request()
+        return (None, None, None)
+
+    waits: list[int] = []
+    monkeypatch.setattr("r2_archive_assets.head_asset", head_two_redirects)
+
+    def wait(self):
+        waits.append(1)
+
+    monkeypatch.setattr("_r2_pace.Pacer.wait", wait)
+    assert w.run() == 0
+    # Three paced HEAD hops (no separate wait before the HEAD) + one paced GET.
+    assert len(waits) == 4
+    assert seen["before_request"].__name__ == "wait"
+    assert seen["before_request"].__self__.__class__.__name__ == "Pacer"
+
+
 def test_the_archive_wires_the_pacer_into_the_fetch(w, monkeypatch):
     w.add_card(1)
     seen: list = []

@@ -232,9 +232,8 @@ def _process_card(
     # Only this asset's rows: a card's newest row may belong to another asset.
     rows = rows_for_asset(registry.get(card.card_id), card.asset_url, card.asset_filename)
     hosts = state.allowed_hosts
-    state.pacer.wait()
     with for_card(card.card_id):
-        head = head_asset(card.asset_url, hosts)
+        head = head_asset(card.asset_url, hosts, before_request=state.pacer.wait)
     cl, etag, last_modified = head
     # A HEAD answer is never proof of unchanged bytes. Only a HEAD that agrees
     # with the last row (size + ETag, or size + Last-Modified when there is no
