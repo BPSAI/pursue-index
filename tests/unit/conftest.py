@@ -4,8 +4,13 @@ from __future__ import annotations
 
 import json
 import socket
+from pathlib import Path
+from typing import Any
 
 import pytest
+from pydantic import SecretStr
+
+from pursue_index.config import settings
 
 PUBLIC_IP = "93.184.216.34"
 
@@ -36,3 +41,27 @@ def profile_on_disk(tmp_path_factory: pytest.TempPathFactory,
     config.chmod(0o600)
     monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(config_dir))
     return "test-profile"
+
+
+@pytest.fixture
+def sdk_home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[Any]:
+    """A throwaway SDK config directory, no other credential, and no sockets.
+
+    Returns the addresses of every connection attempted (expected: none).
+    """
+    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL",
+                 "ANTHROPIC_PROFILE"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(tmp_path))
+    monkeypatch.setattr(settings._real(), "anthropic_profile", "")
+    monkeypatch.setattr(settings._real(), "anthropic_api_key", SecretStr(""))
+
+    attempted: list[Any] = []
+
+    def refuse_connect(self: socket.socket, address: Any) -> None:
+        attempted.append(address)
+        raise OSError("network disabled in this test")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse_connect)
+    monkeypatch.setattr(socket.socket, "connect_ex", refuse_connect)
+    return attempted
