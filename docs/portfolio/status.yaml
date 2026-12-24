@@ -1,0 +1,17 @@
+version: 1
+updated_at: '2026-12-24T14:49:52.429573+00:00'
+last_transition:
+  event: task_done
+  at: '2026-12-24T14:49:52.429573+00:00'
+  task_id: ACE1.1
+transitions:
+- event: dispatch
+  at: '2026-12-24T14:48:19.758647+00:00'
+  task_id: ACE1.1
+- event: task_done
+  at: '2026-12-24T14:49:52.429573+00:00'
+  task_id: ACE1.1
+tasks:
+  ACE1.1:
+    status: done
+    updated_at: '2026-12-24T14:49:52.429573+00:00'
