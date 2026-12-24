@@ -21,11 +21,11 @@ __all__ = ["BACKUP_TOKENS", "EXEMPT_ROWS", "SUBSET_ROW", "backup_read_violations
 # Names a blocking row may not read: backup-archive state (D-100 item 12).
 BACKUP_TOKENS = ("asset-bytes-registry.jsonl", "BACKUP_R2_", "r2-mirror",
                  "PURSUE_STRICT_INVARIANTS")
-# The byte-history subset-of-manifest row: blocking, and its reads are exactly these.
 # Rows allowed to carry an ``exempt:``: their registry read is a byte-sha comparison, not
 # backup state. An explicit list, so a row cannot excuse itself by copying prose.
 EXEMPT_ROWS: frozenset[str] = frozenset({"ocr-input-freshness", "scope-preview",
                                          "dry-run-scope"})
+# The byte-history subset-of-manifest row: blocking, and its reads are exactly these.
 SUBSET_ROW = ("byte-history-in-manifest", ("manifest", "byte-history"))
 _EXEMPT_DECISION = re.compile(r"^D-100-E7 row \d+\b")
 _WHERE = "has no row in gates/checks.yaml"
