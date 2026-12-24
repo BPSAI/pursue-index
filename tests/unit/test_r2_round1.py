@@ -7,12 +7,16 @@ import json
 import re
 from pathlib import Path
 
+# The harness puts scripts/ on sys.path, so it must import before the scripts/ modules.
+# isort: off
+from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
+
 import _r2_card as r2_card
+# isort: on
 import pytest
 import yaml
 
 from tests.support.committed_registry import committed_registry_rows
-from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
 
 ROOT = Path(__file__).resolve().parents[2]
 

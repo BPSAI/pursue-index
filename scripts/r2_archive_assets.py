@@ -98,11 +98,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import argparse
 
-# Make src/ importable when invoked as ``python scripts/r2_archive_assets.py``.
-from pursue_index.paths import repo_root
-
-_REPO_ROOT = repo_root()
-
 from _r2_args import (
     ASSET_TYPES,
     DEFAULT_MANIFEST,

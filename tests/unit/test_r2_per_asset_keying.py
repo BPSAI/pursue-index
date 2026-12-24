@@ -7,12 +7,15 @@ from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 
+# The harness puts scripts/ on sys.path, so it must import before the scripts/ modules.
+# isort: off
+from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
+
 import _r2_card as r2_card
 import _r2_drift_scan
 import _r2_fetch
+# isort: on
 import pytest
-
-from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
 
 _REPO = Path(__file__).resolve().parents[2]
 VIDEO_URL = "https://www.dvidshub.net/video/1006056"
