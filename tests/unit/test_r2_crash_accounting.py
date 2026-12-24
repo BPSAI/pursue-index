@@ -12,6 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 
 import r2_archive_assets as r2
+from _r2_crash import is_run_wide
 from _r2_ledger import split_held
 
 from tests.unit.r2_verify_harness import OLD_BODY, World, card_id, url
@@ -133,11 +134,11 @@ def test_is_run_wide_classifies_by_class_name_and_error_code():
         return type(name, (Exception,), attrs)("x")
 
     for name in ("NoCredentialsError", "PartialCredentialsError", "EndpointConnectionError"):
-        assert r2.is_run_wide(make(name))
+        assert is_run_wide(make(name))
     for code in ("AccessDenied", "InvalidAccessKeyId", "SignatureDoesNotMatch", "NoSuchBucket", "ExpiredToken"):
-        assert r2.is_run_wide(make("ClientError", response={"Error": {"Code": code}}))
-    assert not r2.is_run_wide(make("ClientError", response={"Error": {"Code": "SlowDown"}}))
-    assert not r2.is_run_wide(RuntimeError("boom"))
+        assert is_run_wide(make("ClientError", response={"Error": {"Code": code}}))
+    assert not is_run_wide(make("ClientError", response={"Error": {"Code": "SlowDown"}}))
+    assert not is_run_wide(RuntimeError("boom"))
 
 
 def test_a_run_wide_card_error_stops_the_run_and_charges_no_card(w, tmp_path, monkeypatch, capsys):
@@ -191,3 +192,55 @@ def test_a_crash_after_drift_is_appended_leaves_no_drift_entry(w, tmp_path, monk
     drift = tmp_path / "drift.json"
     w.run("--worklist", _worklist(w, a), "--drift-out", str(drift))
     assert not drift.exists() or a not in drift.read_text()
+
+
+# ---- R2C1.4: an aborted full-hash run is not a complete run -------------------------------
+
+
+def _full(w):
+    return ["--full-hash", "--max-bytes-per-run", "1000000", "--run-record", str(w.record)]
+
+
+def test_a_full_hash_run_stopped_by_the_breaker_writes_no_complete_record(w, monkeypatch, capsys):
+    for n in (1, 2, 3, 4):
+        w.add_card(n)
+    _crash_head(w, monkeypatch, lambda u: RuntimeError("boom") if u != url(4) else None)
+    rc = w.run(*_full(w))
+    assert rc != 0
+    assert not w.record.exists()
+    assert "run stopped early" in capsys.readouterr().err
+
+
+def test_a_full_hash_run_stopped_by_a_run_wide_error_writes_no_complete_record(w, monkeypatch):
+    for n in (1, 2):
+        w.add_card(n)
+    err_cls = type("NoCredentialsError", (Exception,), {})
+    _crash_head(w, monkeypatch, lambda u: err_cls("no creds") if u == url(1) else None)
+    rc = w.run(*_full(w))
+    assert rc != 0
+    assert not w.record.exists()
+
+
+def test_a_complete_full_hash_run_still_appends_its_record(w):
+    w.add_card(1)
+    assert w.run(*_full(w)) == 0
+    lines = w.record.read_text().splitlines()
+    assert len(lines) == 1 and json.loads(lines[0])["cards_hashed"] == 1
+
+
+class _Over(r2.FetchOverCapError):
+    def __str__(self) -> str:
+        return "big\n::error::pwned"
+
+
+def test_the_hard_ceiling_line_escapes_a_workflow_command_and_newline(w, monkeypatch, capsys):
+    w.add_card(1)
+
+    def fetch(u, dest, **limits):
+        raise _Over(observed=1, cap=1, declared=True)
+
+    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    w.run()
+    lines = capsys.readouterr().out.splitlines()
+    assert any("over the hard ceiling" in ln and "%0A" in ln for ln in lines)
+    assert not any(ln.startswith("::") or "\n::" in ln for ln in lines)

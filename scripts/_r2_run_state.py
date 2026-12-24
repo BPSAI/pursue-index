@@ -2,7 +2,10 @@
 
 ``RunState`` carries one run's counts and budget result; ``full_hash_outcome``,
 ``drift_outcome`` and ``staleness_outcome`` turn it into the exit code and the
-complete-run record. Imported by ``r2_archive_assets.py`` after its bootstrap.
+complete-run record. A run that stopped early (``partial_reason``) or failed cards
+writes no complete-run record, so the staleness gate keeps seeing the last real run.
+The run-wide/crash-breaker code lives in ``_r2_crash``. Imported by
+``r2_archive_assets.py`` after its bootstrap.
 """
 
 from __future__ import annotations
@@ -125,9 +128,6 @@ class RunState:
         print(f"[r2-archive] processing {len(eligible)} eligible cards")
         warn_type_changes(registry, cards, eligible)
 
-    def summary_line(self) -> str:
-        return f"[r2-archive] encoded-head fetches: {self.encoded_fetches} (bytes {self.encoded_bytes})"
-
     def note_growth(self, card_id: str, known: int | None, size: int, cap: int) -> None:
         """Alert, without failing the card, when an asset with a known size passed its cap."""
         if isinstance(known, int) and known > 0 and size > cap:
@@ -156,7 +156,9 @@ def full_hash_outcome(args, state: RunState) -> int:
     if fails or state.partial_reason:
         why = f"{fails} card(s) failed to fetch" if fails else state.partial_reason
         print(
-            f"[r2-archive] FULL-HASH INCOMPLETE: {why}. No complete-run record written.",
+            f"[r2-archive] FULL-HASH INCOMPLETE: {why}. No complete-run record written "
+            "(the staleness gate needs a complete run). Fix the cause and re-run the full hash; "
+            "there is no bypass for a stopped run.",
             file=sys.stderr,
         )
         return 1
@@ -227,62 +229,11 @@ def _log_value(value: object) -> str:
     return "\\" + text if text.startswith("::") else text
 
 
-# Run-wide error classification and the consecutive-crash circuit breaker (see r2_archive_assets).
-RUN_WIDE_CODES = frozenset(
-    {"AccessDenied", "InvalidAccessKeyId", "SignatureDoesNotMatch", "NoSuchBucket", "ExpiredToken"}
-)
-RUN_WIDE_CLASSES = frozenset({"NoCredentialsError", "PartialCredentialsError", "EndpointConnectionError"})
-CRASH_BREAKER = 3  # consecutive crashed cards that stop the run
-
-
-def is_run_wide(exc: BaseException) -> bool:
-    """True when ``exc`` is a failure of the whole run, not of one card.
-
-    Matched by class name and error code so this imports without botocore.
-    """
-    name = type(exc).__name__
-    if name in RUN_WIDE_CLASSES:
-        return True
-    if name == "ClientError":
-        response = getattr(exc, "response", None)
-        code = response.get("Error", {}).get("Code") if isinstance(response, dict) else None
-        return code in RUN_WIDE_CODES
-    return False
-
-
-class CrashStreak:
-    """Crashed cards not yet charged; a stop drops them, a later success or the end charges them."""
-
-    def __init__(self) -> None:
-        self.pending: list[str] = []
-
-    def crashed(self, card_id: str, exc: Exception, state: RunState, drift_len: int) -> bool:
-        """Log the crash, drop the card's drift entry, and return True when the run must stop."""
-        del state.drift[drift_len:]  # no drift triple without a registry row
-        print(f"[r2-archive] crash {_log_value(card_id)}: {type(exc).__name__}: {_log_value(exc)}")
-        self.pending.append(card_id)
-        run_wide = is_run_wide(exc)
-        if not run_wide and len(self.pending) < CRASH_BREAKER:
-            return False
-        why = "run-wide error" if run_wide else f"circuit breaker: {CRASH_BREAKER} consecutive crashes"
-        print(
-            f"[r2-archive] STOPPED ({why}; last {type(exc).__name__}): no card charged. "
-            "Fix the credentials, bucket, endpoint or shared bug and re-run."
-        )
-        self.pending.clear()
-        return True
-
-    def charge(self, state: RunState) -> None:
-        """Charge every pending crash as its own card's failure."""
-        for cid in self.pending:
-            state.tally(cid, "fail")
-        self.pending.clear()
-
-
 def done_line(state: RunState) -> str:
-    """The closing ``done:`` summary line of a run."""
+    """The closing summary of a run: the encoded-head line, then the ``done:`` line."""
     c = state.counts
     return (
+        f"[r2-archive] encoded-head fetches: {state.encoded_fetches} (bytes {state.encoded_bytes})\n"
         f"[r2-archive] done: new={c['new']} unchanged={c['unchanged']} "
         f"head-unchanged (unverified)={c['head-unchanged']} archive-hit={c['archive-hit']} fail={c['fail']} "
         f"unlisted_host={state.unlisted_host} refused={state.refused} probation_failed={state.probation_failed} "
