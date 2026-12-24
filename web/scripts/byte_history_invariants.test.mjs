@@ -11,6 +11,7 @@ import assert from "node:assert/strict";
 
 import {
   assertByteHistoryInManifest,
+  escapeWorkflowData,
   findStaleExclusions,
   findUrlInstability,
   warnRegistryInvariant,
@@ -66,6 +67,26 @@ describe("registry invariants are warn-only", () => {
     assert.equal(out.lines.length, 2, out.lines.join("\n"));
     assert.match(out.lines[1], /^::warning title=[^:]*registry[^:]*::/);
     assert.match(out.lines[1], /not a ship blocker/);
+  });
+
+  test("escapeWorkflowData encodes % first, then CR and LF", () => {
+    assert.equal(escapeWorkflowData("a%b\r\nc"), "a%25b%0D%0Ac");
+    assert.equal(escapeWorkflowData("%0A"), "%250A");
+  });
+
+  test("the ::warning message is escaped; the WARN line is unchanged", () => {
+    const out = capture();
+    const label = "bad%label\r\nline";
+    const offenders = [{ card_id: "c%1\r\n::error::x" }];
+    warnRegistryInvariant(label, offenders, { log: out.log, env: { GITHUB_ACTIONS: "true" } });
+    assert.equal(out.lines.length, 2);
+    const plain =
+      `${label}: 1 offender(s) in the asset-bytes registry, which ` +
+      `the backup archive writes; not a ship blocker: ${JSON.stringify(offenders)}`;
+    assert.equal(out.lines[0], `WARN: ${plain}`);
+    assert.doesNotMatch(out.lines[1], /[\r\n]/);
+    assert.match(out.lines[1], /bad%25label%0D%0Aline/);
+    assert.match(out.lines[1], /c%251/);
   });
 
   test("no offenders: silent", () => {
