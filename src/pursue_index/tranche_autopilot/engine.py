@@ -19,7 +19,7 @@ from typing import Any
 from pursue_index.poll_freshness import PollCheckError, commits_behind_on_poll_paths
 from pursue_index.scrape.variants import VariantMismatchError, checkout_digest, variant_path
 from pursue_index.tranche_autopilot import steps as rs
-from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, ship_env
+from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, git_env, ship_env
 from pursue_index.tranche_autopilot.eligibility import Eligibility, ReceiptError, assess
 from pursue_index.tranche_autopilot.fetch_target import fetch_target_problem, valid_slug
 from pursue_index.tranche_autopilot.gitops import (
@@ -114,12 +114,12 @@ def _check_checkout(cfg: AutopilotConfig) -> str:
     if _result_inside_checkout(cfg):
         raise _stop(ExitCode.PRECONDITION, "--result must be outside the checkout")
     try:
-        clean = is_clean(cfg.runner, cfg.repo_root)
+        clean = is_clean(cfg.runner, cfg.repo_root, env=git_env(cfg.env))
     except GitError as exc:
         raise _stop(ExitCode.PRECONDITION, str(exc)) from exc
     if not clean:
         raise _stop(ExitCode.PRECONDITION, "working tree is not clean")
-    branch = current_branch(cfg.runner, cfg.repo_root)
+    branch = current_branch(cfg.runner, cfg.repo_root, env=git_env(cfg.env))
     if branch is None or branch in _PROTECTED_BRANCHES:
         raise _stop(ExitCode.PRECONDITION, "check out a release branch (not main, not detached)")
     return branch
@@ -172,8 +172,9 @@ class _Run:
             raise _stop(ExitCode.PRECONDITION, "--expected-repo must be owner/name")
         self.branch = _check_checkout(cfg)
         # One origin read for the guard and the operator_next lines, so they agree.
-        url = origin_url(cfg.runner, cfg.repo_root)
-        problem = fetch_target_problem(cfg.runner, cfg.repo_root, cfg.expected_slug, url)
+        url = origin_url(cfg.runner, cfg.repo_root, env=git_env(cfg.env))
+        problem = fetch_target_problem(cfg.runner, cfg.repo_root, cfg.expected_slug, url,
+                                    env=git_env(cfg.env))
         if problem is not None:
             raise _stop(ExitCode.PRECONDITION, f"refusing -- {problem}")
         self.slug = repo_slug(url) if url else None
@@ -257,7 +258,7 @@ def _left_modified(cfg: AutopilotConfig) -> list[str]:
     start, so these are this run's; they are reported, never discarded (a
     retry runs in a fresh checkout)."""
     try:
-        return modified_tracked_paths(cfg.runner, cfg.repo_root)
+        return modified_tracked_paths(cfg.runner, cfg.repo_root, env=git_env(cfg.env))
     except GitError as exc:
         return [f"<unknown: {exc}>"]
 

@@ -276,10 +276,10 @@ def test_status_keeps_the_source_of_an_unstaged_rename() -> None:
 
     out = "\0".join([" R new.json", "old.json", "R  a2.json", "a1.json", " M other.json", ""])
 
-    def runner(args, cwd=None, timeout=None):
+    def runner(args, cwd=None, timeout=None, env=None):
         return SimpleNamespace(returncode=0, stdout=out, stderr="")
 
-    rows = gitops._status(runner, Path("."))
+    rows = gitops._status(runner, Path("."), env={})
     paths = sorted(p for _, p in rows)
     assert paths == ["a1.json", "a2.json", "new.json", "old.json", "other.json"]
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 import time
 from pathlib import Path
@@ -24,7 +25,7 @@ def test_timeout_kills_the_process_group(tmp_path: Path) -> None:
     marker = tmp_path / "late"
     script = f"(sleep 2; touch {marker}) & sleep 30"
     started = time.monotonic()
-    result = SubprocessRunner()(["sh", "-c", script], cwd=tmp_path, timeout=0.5)
+    result = SubprocessRunner()(["sh", "-c", script], cwd=tmp_path, timeout=0.5, env=os.environ)
     assert result.returncode == 124
     assert time.monotonic() - started < 10
     time.sleep(2.5)
@@ -32,11 +33,11 @@ def test_timeout_kills_the_process_group(tmp_path: Path) -> None:
 
 
 def test_missing_executable_is_a_failed_command(tmp_path: Path) -> None:
-    result = SubprocessRunner()(["no-such-binary-xyz"], cwd=tmp_path, timeout=5)
+    result = SubprocessRunner()(["no-such-binary-xyz"], cwd=tmp_path, timeout=5, env=os.environ)
     assert result.returncode == 127
 
 
 def test_output_is_captured(tmp_path: Path) -> None:
     result = SubprocessRunner()(["sh", "-c", "echo out; echo err >&2; exit 3"],
-                                cwd=tmp_path, timeout=5)
+                                cwd=tmp_path, timeout=5, env=os.environ)
     assert (result.returncode, result.stdout, result.stderr) == (3, "out\n", "err\n")

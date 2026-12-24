@@ -175,7 +175,7 @@ def test_only_the_fetch_gets_a_fresh_empty_home(tmp_path: Path) -> None:
 
     class Recording(FakeRunner):
         def __call__(self, argv: Sequence[str], *, cwd: Path, timeout: float,
-                     env: Mapping[str, str] | None = None) -> CommandResult:
+                     env: Mapping[str, str]) -> CommandResult:
             if argv[0] == "git" and "fetch" in argv:
                 home = Path(env["HOME"])
                 seen.update(home=home, existed=home.is_dir(), listing=list(home.iterdir()),
@@ -221,7 +221,7 @@ def test_a_netrc_in_the_real_home_is_not_visible_to_the_fetch(tmp_path: Path) ->
 
     class RealFetch(FakeRunner):
         def __call__(self, argv: Sequence[str], *, cwd: Path, timeout: float,
-                     env: Mapping[str, str] | None = None) -> CommandResult:
+                     env: Mapping[str, str]) -> CommandResult:
             if argv[0] == "git" and "fetch" in argv:
                 self.calls.append(list(argv))
                 return SubprocessRunner()(argv, cwd=cwd, timeout=timeout, env=env)
