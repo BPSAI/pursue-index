@@ -29,11 +29,12 @@ from pathlib import Path
 import yaml
 
 __all__ = ["Step", "autopilot_entries", "make_target", "release_gate_steps",
-           "runner_calls", "web_test_scripts"]
+           "runner_calls", "runner_phased_calls", "web_test_scripts"]
 
 _LABEL_SEP = re.compile(r"\s+[\u2014\u2013-]\s+")  # em dash, en dash, hyphen
 _EMPTY_TEST = re.compile(r"^(ifeq|ifneq)\s*\(\$\((\w+)\),\s*\)$")
-_RUNNER = re.compile(r"scripts/run_gates\.py\s+--surface\s+([\w-]+)\s+--class\s+([\w-]+)")
+_RUNNER = re.compile(r"scripts/run_gates\.py\s+--surface\s+([\w-]+)\s+--class\s+([\w-]+)"
+                     r"(?:\s+--phase\s+([\w-]+))?")
 
 
 @dataclass(frozen=True)
@@ -43,6 +44,7 @@ class Step:
     run: str
     uses: str
     continue_on_error: bool
+    has_if: bool = False
 
 
 def _active_lines(lines: list[str], defined: Mapping[str, str]) -> list[str]:
@@ -108,13 +110,19 @@ def release_gate_steps(workflow: Path) -> list[Step]:
                 raise ValueError(f"{workflow}: a step has no name: {str(what)[:60]!r}")
             steps.append(Step(label=_LABEL_SEP.split(name, 1)[0].strip(), name=name,
                               run=str(step.get("run") or ""), uses=str(step.get("uses") or ""),
-                              continue_on_error=step.get("continue-on-error") is True))
+                              continue_on_error=step.get("continue-on-error") is True,
+                              has_if="if" in step))
     return steps
 
 
 def runner_calls(command: str) -> list[tuple[str, str]]:
     """``(surface, class)`` for each ``run_gates.py`` call in ``command``."""
     return [(m.group(1), m.group(2)) for m in _RUNNER.finditer(command)]
+
+
+def runner_phased_calls(command: str) -> list[tuple[str, str, str | None]]:
+    """``(surface, class, phase)`` for each ``run_gates.py`` call; phase is None if absent."""
+    return [(m.group(1), m.group(2), m.group(3)) for m in _RUNNER.finditer(command)]
 
 
 def web_test_scripts(package_json: Path) -> list[str]:

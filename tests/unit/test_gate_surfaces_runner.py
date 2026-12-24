@@ -15,9 +15,11 @@ The first tests feed fixtures to the parsers; the rest run on the repo.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
+import yaml
 
 from pursue_index.gates.registry import Registry, load_registry
 from tests.support import gate_audit as audit
@@ -48,6 +50,8 @@ checks:
 setup:
   - {surface: release-gate, entry: Check out, reason: checkout}
   - {surface: release-gate, entry: Install Python test deps, reason: deps}
+  - {surface: release-gate, entry: Install web deps, reason: deps}
+  - {surface: release-gate, entry: Install worker deps (npm ci), reason: deps}
 """
 
 _WF = """\
@@ -58,8 +62,14 @@ jobs:
         uses: actions/checkout@abc
       - name: Install Python test deps
         run: pip install -e . pytest
+      - name: Gates — block (pre-install)
+        run: python scripts/run_gates.py --surface release-gate --class block --phase pre-install
+      - name: Install web deps
+        run: npm ci --ignore-scripts
+      - name: Install worker deps (npm ci)
+        run: npm ci
       - name: Gates — block
-        run: python scripts/run_gates.py --surface release-gate --class block
+        run: python scripts/run_gates.py --surface release-gate --class block --phase post-install
       - name: Gates — warn
         continue-on-error: true
         run: python scripts/run_gates.py --surface release-gate --class warn
@@ -111,10 +121,33 @@ def test_the_warn_step_alone_continues_on_error(fx: dict[str, Path]) -> None:
     fx["wf"].write_text(_WF.replace("      - name: Gates — warn\n        continue-on-error: true\n",
                                     "      - name: Gates — warn\n"))
     assert _wf_problems(fx) == ["release-gate warn step must set continue-on-error: true"]
-    text = _WF.replace("      - name: Gates — block\n",
-                       "      - name: Gates — block\n        continue-on-error: true\n")
-    fx["wf"].write_text(text)
-    assert _wf_problems(fx) == ["release-gate block step must not continue on error"]
+    for name in ("Gates — block (pre-install)", "Gates — block"):
+        text = _WF.replace(f"      - name: {name}\n",
+                           f"      - name: {name}\n        continue-on-error: true\n")
+        fx["wf"].write_text(text)
+        assert _wf_problems(fx) == ["release-gate block step must not continue on error"]
+
+
+def test_the_pre_install_block_step_comes_before_both_installs(fx: dict[str, Path]) -> None:
+    pre = ("      - name: Gates — block (pre-install)\n"
+           "        run: python scripts/run_gates.py --surface release-gate --class block "
+           "--phase pre-install\n")
+    moved = _WF.replace(pre, "").replace("      - name: Install worker deps", pre +
+                                         "      - name: Install worker deps")
+    fx["wf"].write_text(moved)
+    assert _wf_problems(fx) == [
+        "release-gate pre-install block step must come before every npm ci step"]
+    fx["wf"].write_text(_WF.replace(pre, pre + "        if: always()\n"))
+    assert _wf_problems(fx) == ["release-gate pre-install block step must not have an if:"]
+
+
+def test_two_block_calls_for_one_phase_are_named(fx: dict[str, Path]) -> None:
+    fx["wf"].write_text(_WF.replace("--class block --phase post-install",
+                                    "--class block --phase pre-install"))
+    assert _wf_problems(fx) == [
+        "release-gate must call the runner for block (pre-install), then block "
+        "(post-install), then warn: got [('release-gate', 'block', 'pre-install'), "
+        "('release-gate', 'block', 'pre-install'), ('release-gate', 'warn', None)]"]
 
 
 def test_a_ship_ready_prerequisite_besides_the_guard_is_named(fx: dict[str, Path]) -> None:
@@ -159,11 +192,53 @@ def test_ship_ready_runs_only_the_guard_then_the_runner(registry: Registry) -> N
     assert audit.ship_ready_problems(registry, prereqs, recipe) == []
 
 
-def test_release_gate_is_one_block_step_and_one_warn_step(registry: Registry) -> None:
+def test_release_gate_is_two_block_steps_and_one_warn_step(registry: Registry) -> None:
     steps = surfaces.release_gate_steps(WORKFLOW)
     assert audit.release_gate_problems(registry, steps) == []
-    calls = [c for s in steps for c in surfaces.runner_calls(s.run)]
-    assert calls == [("release-gate", "block"), ("release-gate", "warn")]
+    calls = [c for s in steps for c in surfaces.runner_phased_calls(s.run)]
+    assert calls == [("release-gate", "block", "pre-install"),
+                     ("release-gate", "block", "post-install"), ("release-gate", "warn", None)]
+
+
+def test_the_pre_install_block_step_stops_the_job_before_npm_ci() -> None:
+    steps = surfaces.release_gate_steps(WORKFLOW)
+    pre = [i for i, s in enumerate(steps)
+           if "--class block --phase pre-install" in s.run]
+    installs = [i for i, s in enumerate(steps) if "npm ci" in s.run]
+    assert len(pre) == 1 and len(installs) == 2
+    assert pre[0] < min(installs)
+    assert not steps[pre[0]].continue_on_error
+    raw = yaml.safe_load(WORKFLOW.read_text())["jobs"]["release-gate"]["steps"]
+    assert "if" not in raw[pre[0]]
+    assert "continue-on-error" not in raw[pre[0]]
+
+
+def test_every_block_step_running_a_workflow_tests_row_sets_the_gate_env(
+        registry: Registry) -> None:
+    raw = yaml.safe_load(WORKFLOW.read_text())["jobs"]["release-gate"]["steps"]
+    names = {"GATE_EVENT", "GATE_BASE_SHA", "GATE_HEAD_SHA"}
+    checked = []
+    for step in raw:
+        run = step.get("run", "")
+        if "run_gates.py" not in run or "--class block" not in run:
+            continue
+        # Every row that runs workflow_tests_gate.py is a pre-install row today, but the
+        # env is required of both block steps so a row moved between phases stays covered.
+        assert any("workflow_tests_gate.py" in r.cmd for r in registry.rows)
+        checked.append(step["name"])
+        assert names <= set(step.get("env") or {}), step["name"]
+    assert len(checked) == 2
+
+
+def test_no_pre_install_row_needs_node_modules(registry: Registry) -> None:
+    pre = [r for r in registry.rows if r.phase == "pre-install"]
+    assert pre
+    by_id = {r.id: r for r in registry.rows}
+    for r in pre:
+        assert not re.search(r"\bnpm\b|\bnpx\b|\bnode\b", r.cmd), r.id
+        assert "release-gate" in r.surfaces and r.cls in ("block", "warn"), r.id
+        for dep in r.after:
+            assert dep != "astro-build" and by_id[dep].phase == "pre-install", (r.id, dep)
 
 
 def test_release_gate_job_keeps_its_name() -> None:

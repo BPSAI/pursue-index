@@ -124,6 +124,8 @@ def _args(argv: list[str] | None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     p.add_argument("--surface", required=True, choices=SURFACES)
     p.add_argument("--class", dest="cls", default="all", choices=gp.CLASSES)
+    p.add_argument("--phase", choices=gp.PHASES,
+                   help="run only the rows of this phase, around the dependency install")
     p.add_argument("--entry", help="run only the rows bound to this surface entry")
     p.add_argument("--only", help="run the command of this one row (debugging)")
     p.add_argument("--json", type=Path, help="write the result record here")
@@ -136,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     args = _args(argv)
     try:
         groups = gp.plan(gp.load(args.registry), args.surface, args.cls, args.only,
-                         args.entry)
+                         args.entry, args.phase)
     except gp.PlanError as exc:
         print(f"run_gates: {exc}", file=sys.stderr)
         return 2

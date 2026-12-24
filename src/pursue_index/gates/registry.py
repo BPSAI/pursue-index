@@ -25,13 +25,14 @@ from typing import Any
 import yaml
 
 __all__ = ["CLASSES", "HARMS", "SURFACES", "GateRow", "Registry", "RegistryError",
-           "RuledEntry", "SetupEntry", "UnruledEntry", "load_registry"]
+           "PHASES", "RuledEntry", "SetupEntry", "UnruledEntry", "load_registry"]
 
 CLASSES = ("block", "warn")
 HARMS = ("wrong", "broken", "unsafe", "leak")
 SURFACES = ("ship-ready", "release-gate", "autopilot")
 _REQUIRED = ("id", "cmd", "reason", "reads", "surfaces")
-_OPTIONAL = ("class", "harm", "decision", "after", "exempt")
+_OPTIONAL = ("class", "harm", "decision", "after", "exempt", "phase")
+PHASES = ("pre-install", "post-install")
 
 
 class RegistryError(ValueError):
@@ -50,6 +51,7 @@ class GateRow:
     decision: str | None = None
     after: tuple[str, ...] = ()
     exempt: dict[str, str] | None = None
+    phase: str | None = None  # "pre-install", or None for a row that runs after the installs
 
 
 @dataclass(frozen=True)
@@ -128,6 +130,13 @@ def _exempt(raw: Any, rid: str) -> dict[str, str] | None:
     return dict(raw)
 
 
+def _phase(raw: dict[str, Any], rid: str) -> str | None:
+    phase = raw.get("phase")
+    if phase is not None and phase != "pre-install":
+        raise RegistryError(f"row {rid}: phase must be `pre-install` or absent, got {phase!r}")
+    return phase
+
+
 def _row(raw: Any, index: int) -> GateRow:
     if not isinstance(raw, dict):
         raise RegistryError(f"checks[{index}]: a row must be a mapping")
@@ -145,7 +154,7 @@ def _row(raw: Any, index: int) -> GateRow:
         surfaces=_surfaces(raw["surfaces"], rid),
         harm=raw.get("harm"), decision=raw.get("decision"),
         after=_str_list(raw["after"], f"row {rid}: after") if raw.get("after") else (),
-        exempt=_exempt(raw.get("exempt"), rid),
+        exempt=_exempt(raw.get("exempt"), rid), phase=_phase(raw, rid),
     )
 
 
