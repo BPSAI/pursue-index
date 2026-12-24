@@ -17,12 +17,16 @@ the per-tranche tally goes to stderr. Reads local files only; no network.
 
 Failure ledger: ``--ledger`` (``data/r2-archive-retry-failures.json``, card_id -> count of
 consecutive failed retries; see ``_r2_ledger``) caps the retry. A missing card whose count
-is at or above ``--quarantine-after`` (default 3) goes on no worklist; it is counted as
+for its current asset URL is at or above ``--quarantine-after`` (default 3) goes on no worklist; it is counted as
 ``quarantined=N`` and gets one ``::warning::`` line on stderr (card_id and count only, escaped), so
 ``count=`` covers non-quarantined cards and a card that can never succeed stops failing
-every poll run. ``--record`` is the other mode: given ``--worklist`` (the retried cards),
-it adds 1 to each card still without a row, drops those that now have one, and prints
-``failed=N`` / ``recovered=N``. A malformed ledger is ``ERROR`` on stderr and exit 2.
+every poll run. ``--record`` is the other mode: given ``--worklist`` (the retried cards) and
+``--failed-in`` (the archive run's ``--failed-out`` file), it adds 1 to each worklist card
+that is in the failed list and still without a row, removes every entry whose card now
+has a row, and prints ``failed=N`` / ``recovered=N`` / ``dropped=N`` (a worklist card
+gone from the manifest). An absent ``--failed-in`` file means the archive run processed
+no cards: the ledger is left alone. A malformed ledger or failed-in file is ``ERROR`` on
+stderr and exit 2.
 """
 
 from __future__ import annotations
@@ -40,7 +44,15 @@ import json
 from typing import Any
 
 from _r2_head import rows_for_asset
-from _r2_ledger import LedgerError, load_ledger, record_pass, save_ledger, warning_line
+from _r2_ledger import (
+    LedgerError,
+    effective_count,
+    load_failed,
+    load_ledger,
+    record_pass,
+    save_ledger,
+    warning_line,
+)
 from _r2_registry import load_registry
 from _r2_scope import ScopeError, tranche_card_ids
 
@@ -125,6 +137,7 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--quarantine-after", type=int, default=3)
     parser.add_argument("--record", action="store_true", help="Record a retry pass in --ledger.")
     parser.add_argument("--worklist", type=Path, help="With --record: the retried card ids.")
+    parser.add_argument("--failed-in", type=Path, default=None, help="With --record: the archive run's --failed-out file.")
     parser.add_argument("--manifest", type=Path, default=None, help="With --record: the manifest.")
     parser.add_argument(
         "--asset-types", default=("PDF", "IMG"),
@@ -132,8 +145,8 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     )
     args = parser.parse_args(argv)
     args.registry = args.registry or [_DATA / "asset-bytes-registry.jsonl"]
-    if args.record and not (args.worklist and args.ledger):
-        parser.error("--record needs --worklist and --ledger")
+    if args.record and not (args.worklist and args.ledger and args.failed_in):
+        parser.error("--record needs --worklist, --ledger and --failed-in")
     if not args.record and not args.worklist_out:
         parser.error("--worklist-out is required")
     return args
@@ -146,6 +159,14 @@ def _record(args: argparse.Namespace) -> int:
         print(f"[r2-backlog] ERROR: {exc}", file=sys.stderr)
         return 2
     try:
+        failed_in = load_failed(args.failed_in)
+    except LedgerError as exc:
+        print(f"[r2-backlog] ERROR: {exc}", file=sys.stderr)
+        return 2
+    if failed_in is None:  # the archive run exited before processing any card: charge nothing
+        print("record: skipped (the archive run processed no cards)")
+        return 0
+    try:
         manifest_path = args.manifest or current_manifest(args.last_known_sha, args.snapshots_dir)
         cards = list(load_manifest(manifest_path).cards)
         registry = merged_registry(args.registry)
@@ -154,15 +175,15 @@ def _record(args: argparse.Namespace) -> int:
     except (ScopeError, OSError, ValueError, KeyError, TypeError) as exc:
         print(f"[r2-backlog] ERROR: {exc}", file=sys.stderr)
         return 1
-    still_missing = {
+    urls = {c.card_id: str(c.asset_url) if c.asset_url else None for c in cards}
+    covered = {
         c.card_id for c in cards
-        if c.card_id in worklist and not rows_for_asset(
-            registry.get(c.card_id), c.asset_url, c.asset_filename)
+        if rows_for_asset(registry.get(c.card_id), c.asset_url, c.asset_filename)
     }
-    new, failed, recovered = record_pass(ledger, worklist, still_missing)
+    new, failed, recovered, dropped = record_pass(ledger, worklist, set(failed_in), urls, covered)
     if new != ledger or args.ledger.is_file():
         save_ledger(args.ledger, new)
-    print(f"failed={failed}\nrecovered={recovered}")
+    print(f"failed={failed}\nrecovered={recovered}\ndropped={dropped}")
     return 0
 
 
@@ -189,7 +210,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[r2-backlog] ERROR: {exc}", file=sys.stderr)
         return 1
     ids = sorted({i for v in found.values() for i in v})
-    held = [i for i in ids if ledger.get(i, 0) >= args.quarantine_after]
+    urls = {c.card_id: str(c.asset_url) if c.asset_url else None for c in cards}
+    held = [i for i in ids if effective_count(ledger, i, urls.get(i)) >= args.quarantine_after]
     ids = [i for i in ids if i not in held]
     for sha12, tranche in found.items():
         print(f"[r2-backlog] tranche {sha12}: {len(tranche)} card(s) without a registry row",
@@ -197,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     args.worklist_out.parent.mkdir(parents=True, exist_ok=True)
     args.worklist_out.write_text("".join(f"{i}\n" for i in ids))
     for cid in held:
-        print(warning_line(cid, ledger[cid]), file=sys.stderr)  # not stdout: that is $GITHUB_OUTPUT
+        print(warning_line(cid, effective_count(ledger, cid, urls.get(cid))), file=sys.stderr)  # not stdout: that is $GITHUB_OUTPUT
     print(f"count={len(ids)}\nquarantined={len(held)}\nmanifest={manifest_path}\nworklist={args.worklist_out}")
     return 0
 

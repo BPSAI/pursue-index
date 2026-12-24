@@ -118,6 +118,7 @@ from _r2_drift_scan import (
     registry_drift_since,  # noqa: F401  (re-exported)
     scan_registry,
 )
+from _r2_failed_out import add_failed_out_arg, write_failed_out
 from _r2_fetch import (
     FetchOverCapError,
     byte_cap,
@@ -405,6 +406,7 @@ def _verify_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--dispositions", type=Path, default=DEFAULT_DISPOSITIONS)
     add_verdict_bundle_arg(parser, DEFAULT_VERDICT_BUNDLE)
     add_drift_out_arg(parser)
+    add_failed_out_arg(parser)
     parser.add_argument(
         "--gate-marker",
         type=Path,
@@ -476,7 +478,7 @@ def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -
         result = _process_card(
             card, registry, client, args.bucket, args.dry_run, args.registry, state
         )
-        state.counts[result] = state.counts.get(result, 0) + 1
+        state.tally(card.card_id, result)
         if args.full_hash and state.budget_hit:  # the budget left, not the asset, was the bound
             state.over_budget, state.unhashed = True, len(eligible) - i
             return
@@ -532,6 +534,7 @@ def main(argv: list[str] | None = None) -> int:
     eligible = _select_cards(cards, args, state)
     state.begin(registry, manifest.cards, eligible)
     _run_cards(args, eligible, registry, client, state, approved)
+    write_failed_out(args, state)
     print(state.summary_line())
 
     c = state.counts

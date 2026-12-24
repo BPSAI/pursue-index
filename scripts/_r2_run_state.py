@@ -53,6 +53,7 @@ class RunState:
             "new": 0, "unchanged": 0, "head-unchanged": 0, "archive-hit": 0, "fail": 0,
         }
     )
+    failed: list[str] = field(default_factory=list)  # card_ids ``_process_card`` returned "fail" for
     unlisted_host: int = 0  # cards refused because their asset host is not approved
     over_budget: bool = False
     unhashed: int = 0
@@ -80,6 +81,12 @@ class RunState:
         state.allowed_hosts = approved
         state.pacer = Pacer(getattr(args, "pace_seconds", 0))
         return state
+
+    def tally(self, card_id: str, result: str) -> None:
+        """Count one ``_process_card`` result; a fetch failure also names its card."""
+        self.counts[result] = self.counts.get(result, 0) + 1
+        if result == "fail":
+            self.failed.append(card_id)
 
     def fetch_ceiling(self, ceiling: int) -> int:
         """``ceiling``, cut to what is left of a full-hash run's byte budget."""

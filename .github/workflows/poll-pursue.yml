@@ -592,6 +592,7 @@ jobs:
             --manifest "$MANIFEST" \
             --worklist "$WORKLIST" \
             --registry "$WT/data/asset-bytes-registry.jsonl" \
+            --failed-out "$RUNNER_TEMP/r2-retry-failed.json" \
             --asset-types PDF,IMG \
             --require-credentials --pace-seconds 1
 
@@ -599,8 +600,11 @@ jobs:
         # data/r2-archive-retry-failures.json (card_id -> consecutive failed
         # retries) caps the retry: the listing quarantines a card at 3, so a card
         # that can never succeed stops failing every poll run (it warns instead).
-        # Each worklist card still without a row gains 1; recovered cards are
-        # dropped. Runs whether the retry succeeded or failed.
+        # Only a worklist card the archive run tried and failed (its --failed-out
+        # list) and that still has no row gains 1; a refused host is never in that
+        # list, and a run that exited before processing cards leaves no file, so
+        # nothing is charged. Every entry whose card now has a row is removed.
+        # Runs whether the retry succeeded or failed.
         id: r2_record
         if: >-
           (steps.r2_retry.outcome == 'success' || steps.r2_retry.outcome == 'failure')
@@ -614,6 +618,7 @@ jobs:
             --worklist "$WORKLIST" --manifest "$MANIFEST" \
             --registry data/asset-bytes-registry.jsonl \
             --registry "$WT/data/asset-bytes-registry.jsonl" \
+            --failed-in "$RUNNER_TEMP/r2-retry-failed.json" \
             --ledger "$WT/data/r2-archive-retry-failures.json"
 
       - name: Commit retried registry rows onto verify/registry
@@ -643,7 +648,11 @@ jobs:
           fi
           if ! git -C "$WT" diff --cached --quiet; then
             new_rows=$(git -C "$WT" diff --cached -- data/asset-bytes-registry.jsonl | grep -c '^+{' || true)
-            git -C "$WT" commit -m "chore(poll): r2 archive retry +${new_rows} byte-sha row(s)"
+            note=""
+            if ! git -C "$WT" diff --cached --quiet -- data/r2-archive-retry-failures.json; then
+              note="; retry ledger updated"
+            fi
+            git -C "$WT" commit -m "chore(poll): r2 archive retry +${new_rows} byte-sha row(s)${note}"
             # Push from the main checkout (it holds the checkout credentials;
             # the worktree shares its object store). Fast-forward only.
             git push origin "$(git -C "$WT" rev-parse HEAD):refs/heads/${VERIFY_BRANCH}"
@@ -668,7 +677,7 @@ jobs:
           fi
           gh pr create --base main --head "$VERIFY_BRANCH" --label needs-operator \
             --title "chore(verify): asset-bytes-registry rows (byte-verify and poll archive retry)" \
-            --body "Rolling bot branch for appended asset-bytes-registry rows (with registry-root.txt + registry-root-manifest.txt refreshed in lockstep): the daily and weekly byte-verify, and the poll lane's archive retry for tranche cards that had no row. Later runs add commits on top of this branch; it is never force-pushed. Merge to record the rows on main, then sign a fresh registry-root tag. If main's registry moved while this was open (a promote), update this branch from main before merging. Opened with GITHUB_TOKEN, so no other workflow ran on it."
+            --body "Rolling bot branch for appended asset-bytes-registry rows (with registry-root.txt + registry-root-manifest.txt refreshed in lockstep): the daily and weekly byte-verify, and the poll lane's archive retry for tranche cards that had no row (a card whose retry keeps failing is quarantined after 3 failures in the retry-failure ledger, data/r2-archive-retry-failures.json; deleting a ledger entry re-enables that card's retry). Later runs add commits on top of this branch; it is never force-pushed. Merge to record the rows on main, then sign a fresh registry-root tag. If main's registry moved while this was open (a promote), update this branch from main before merging. Opened with GITHUB_TOKEN, so no other workflow ran on it."
 
       - name: Open tranche-detected issue
         # Skip the issue on bootstrap — there's no actual change to alert on,
@@ -808,7 +817,8 @@ jobs:
           steps.sha_commit.outcome == 'failure' || steps.registry_commit.outcome == 'failure' ||
           steps.csv_artifact.outcome == 'failure' ||
           steps.retry_wt.outcome == 'failure' || steps.r2_backlog.outcome == 'failure' ||
-          steps.r2_retry.outcome == 'failure' || steps.retry_commit.outcome == 'failure' ||
+          steps.r2_retry.outcome == 'failure' || steps.r2_record.outcome == 'failure' ||
+          steps.retry_commit.outcome == 'failure' ||
           steps.retry_pr.outcome == 'failure'
         run: exit 1
 
