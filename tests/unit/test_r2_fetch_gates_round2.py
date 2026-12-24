@@ -19,10 +19,11 @@ _SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _r2_card as r2_card  # noqa: E402
 import _r2_fetch  # noqa: E402
 import _r2_hosts  # noqa: E402
 
-from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha  # noqa: E402
+from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, sha  # noqa: E402
 from tests.unit.test_r2_fetch_bounds import HOSTS, URL, _redirect, _Resp, _serve  # noqa: E402
 
 MIB = 1024**2
@@ -71,7 +72,7 @@ def test_low_disk_is_one_cards_failure_naming_the_disk(tmp_path, monkeypatch, ca
     def fetch(u, dest, **kw):
         raise _r2_fetch.InsufficientDiskError(need=5, free=1)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     w.run()
     out = capsys.readouterr().out
     assert f"fetch fail {cid}" in out and "insufficient disk" in out and "fail=1" in out
@@ -89,7 +90,7 @@ def test_the_run_budget_caps_the_ceiling(tmp_path, monkeypatch):
         Path(dest).write_bytes(body)
         return sha(body), len(body)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     assert w.run("--full-hash", "--max-bytes-per-run", "1000", "--run-record", str(w.record)) == 0
     assert seen == [1000, 1000 - len(OLD_BODY)]
 
@@ -104,7 +105,7 @@ def test_without_a_run_budget_the_ceiling_is_the_assets_own(tmp_path, monkeypatc
         Path(dest).write_bytes(NEW_BODY)
         return sha(NEW_BODY), len(NEW_BODY)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     w.run()
     assert seen == [_r2_fetch.MAX_ASSET_BYTES]
 
@@ -118,7 +119,7 @@ def test_an_asset_that_outgrows_the_budget_left_fails_the_run_as_over_budget(
     def fetch(u, dest, **kw):
         raise _r2_fetch.FetchOverCapError(observed=kw["max_bytes"] + 1, cap=kw["max_bytes"], declared=True)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     assert w.run("--full-hash", "--max-bytes-per-run", "5", "--run-record", str(w.record)) == 1
     assert "byte budget" in capsys.readouterr().err and not w.record.exists()
 

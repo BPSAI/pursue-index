@@ -12,10 +12,11 @@ _SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _r2_card as r2_card  # noqa: E402
 import _r2_fetch  # noqa: E402
 import _r2_hosts  # noqa: E402
 
-from tests.unit.r2_verify_harness import OLD_BODY, World, r2, sha  # noqa: E402
+from tests.unit.r2_verify_harness import OLD_BODY, World, sha  # noqa: E402
 from tests.unit.test_r2_fetch_bounds import HOSTS, URL, _redirect, _Resp, _serve  # noqa: E402
 
 # --- 3. allowlist from the committed file; resolved addresses ---------------------------
@@ -37,7 +38,7 @@ def test_main_allows_only_the_committed_approved_hosts(tmp_path, monkeypatch):
         Path(dest).write_bytes(OLD_BODY)
         return sha(OLD_BODY), len(OLD_BODY)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     path = _approved(tmp_path, ["www.war.gov", "cdn.example.com"])
     assert w.run("--approved-hosts", str(path)) == 0
     assert seen["allowed_hosts"] == frozenset({"www.war.gov", "cdn.example.com"})

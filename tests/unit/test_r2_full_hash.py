@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import json
 
+import _r2_card as r2_card
 import pytest
 
-from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
+from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, sha
 
 
 @pytest.fixture
@@ -94,7 +95,7 @@ def test_a_fetch_failure_means_no_complete_record(w, monkeypatch):
     def boom(u, dest):
         raise OSError("down")
 
-    monkeypatch.setattr(r2, "fetch_asset", boom)
+    monkeypatch.setattr(r2_card, "fetch_asset", boom)
     assert w.run(*_args(w)) != 0
     assert not w.record.exists()
 

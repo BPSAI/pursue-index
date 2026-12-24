@@ -7,6 +7,7 @@ import json
 import re
 from pathlib import Path
 
+import _r2_card as r2_card
 import pytest
 import yaml
 
@@ -83,7 +84,7 @@ def test_fetch_streams_into_the_hash_in_chunks_for_every_type(monkeypatch, tmp_p
 
     monkeypatch.setattr(_r2_fetch.cffi_requests, "get", fake_get)
     dest = tmp_path / f"asset.{ext}"
-    digest, size = r2.fetch_asset(f"https://www.war.gov/x.{ext}", dest, max_bytes=10**6, allowed_hosts=frozenset({"www.war.gov"}))
+    digest, size = r2_card.fetch_asset(f"https://www.war.gov/x.{ext}", dest, max_bytes=10**6, allowed_hosts=frozenset({"www.war.gov"}))
     assert seen.get("stream") is True
     assert resp.chunk_sizes and resp.chunk_sizes[0] > 0
     assert (digest, size) == (hashlib.sha256(b"".join(chunks)).hexdigest(), 20)
@@ -93,7 +94,7 @@ def test_fetch_streams_into_the_hash_in_chunks_for_every_type(monkeypatch, tmp_p
 def test_an_upload_is_made_from_the_file_not_from_a_bytes_body(w, monkeypatch):
     bodies: list[object] = []
     monkeypatch.setattr(
-        r2, "put_archive_and_current", lambda c, b, ak, ck, body, ct: bodies.append(body) or False
+        r2_card, "put_archive_and_current", lambda c, b, ak, ck, body, ct: bodies.append(body) or False
     )
     w.add_card(1, "VID", ext="mp4", body=NEW_BODY)
     assert w.run("--full-hash", "--max-bytes-per-run", "1000", "--run-record", str(w.record)) == 0
@@ -276,7 +277,7 @@ def test_a_large_body_arriving_steadily_does_not_time_out(monkeypatch, tmp_path)
     resp = _TimedResp(clock, [(30.0, b"x" * 4) for _ in range(100)])
     mod = _patch_fetch(monkeypatch, resp)
     monkeypatch.setattr(mod, "_now", clock)
-    digest, size = mod.fetch_asset("https://www.war.gov/v.mp4", tmp_path / "v.mp4", max_bytes=10**6, allowed_hosts=mod.ANY_HOST)
+    digest, size = r2_card.fetch_asset("https://www.war.gov/v.mp4", tmp_path / "v.mp4", max_bytes=10**6, allowed_hosts=mod.ANY_HOST)
     assert size == 400 and digest == hashlib.sha256(b"x" * 400).hexdigest()
 
 
@@ -286,7 +287,7 @@ def test_a_stalled_stream_fails_at_the_idle_timeout(monkeypatch, tmp_path):
     mod = _patch_fetch(monkeypatch, resp)
     monkeypatch.setattr(mod, "_now", clock)
     with pytest.raises(mod.FetchTimeoutError, match="idle"):
-        mod.fetch_asset("https://www.war.gov/v.mp4", tmp_path / "v.mp4", max_bytes=10**6, allowed_hosts=mod.ANY_HOST)
+        r2_card.fetch_asset("https://www.war.gov/v.mp4", tmp_path / "v.mp4", max_bytes=10**6, allowed_hosts=mod.ANY_HOST)
 
 
 def test_the_overall_ceiling_still_applies_to_a_trickling_server(monkeypatch, tmp_path):
@@ -296,13 +297,13 @@ def test_the_overall_ceiling_still_applies_to_a_trickling_server(monkeypatch, tm
     mod = _patch_fetch(monkeypatch, resp)
     monkeypatch.setattr(mod, "_now", clock)
     with pytest.raises(mod.FetchTimeoutError, match="ceiling"):
-        mod.fetch_asset("https://www.war.gov/v.mp4", tmp_path / "v.mp4", max_bytes=10**6, allowed_hosts=mod.ANY_HOST)
+        r2_card.fetch_asset("https://www.war.gov/v.mp4", tmp_path / "v.mp4", max_bytes=10**6, allowed_hosts=mod.ANY_HOST)
 
 
 def test_the_request_enforces_idle_and_ceiling_in_curl_itself(monkeypatch, tmp_path):
     seen: dict = {}
     mod = _patch_fetch(monkeypatch, _StreamResp([b"z"]), seen)
-    mod.fetch_asset("https://www.war.gov/v.mp4", tmp_path / "v.mp4", max_bytes=10**6, allowed_hosts=mod.ANY_HOST)
+    r2_card.fetch_asset("https://www.war.gov/v.mp4", tmp_path / "v.mp4", max_bytes=10**6, allowed_hosts=mod.ANY_HOST)
     assert seen["timeout"] == mod.TOTAL_CEILING_S
     assert mod.TOTAL_CEILING_S > 300 and mod.IDLE_TIMEOUT_S == 60
     assert mod.TOTAL_CEILING_S <= 180 * 60  # inside the weekly job's timeout-minutes

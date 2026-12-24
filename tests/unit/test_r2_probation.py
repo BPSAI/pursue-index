@@ -66,7 +66,7 @@ def _worklist(w: World, *ids: str) -> str:
 
 
 def _raising_fetch(w: World, monkeypatch, exc_for) -> None:
-    import r2_archive_assets as r2
+    import _r2_card as r2_card
 
     def fetch(u, dest, **limits):
         for n in range(1, 10):
@@ -74,7 +74,7 @@ def _raising_fetch(w: World, monkeypatch, exc_for) -> None:
                 raise exc
         return w._fetch(u, dest, **limits)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
 
 
 def _refusal_of(call) -> Exception:
@@ -225,7 +225,7 @@ def test_a_probation_failure_beside_an_ordinary_failure_still_exits_1(w, tmp_pat
 
 
 def test_a_crash_is_charged_and_still_leaves_the_failed_out_file(w, tmp_path, monkeypatch):
-    import r2_archive_assets as r2
+    import _r2_card as r2_card
 
     a, b, c = w.add_card(1), w.add_card(2), w.add_card(3)
     del w.bodies[url(1)]
@@ -236,7 +236,7 @@ def test_a_crash_is_charged_and_still_leaves_the_failed_out_file(w, tmp_path, mo
             raise RuntimeError("boom")
         return orig(u, *args, **kw)
 
-    monkeypatch.setattr(r2, "head_asset", head)
+    monkeypatch.setattr(r2_card, "head_asset", head)
     out = tmp_path / "failed.json"
     assert w.run("--worklist", _worklist(w, a, b, c), "--failed-out", str(out)) != 0
     assert json.loads(out.read_text()) == {"failed": [a, c]}

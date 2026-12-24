@@ -95,7 +95,7 @@ def test_a_scoped_run_with_a_failing_fetch_exits_one_but_an_unscoped_run_does_no
     def boom(u, dest, **_limits):
         raise RuntimeError("404")
 
-    monkeypatch.setattr("r2_archive_assets.fetch_asset", boom)
+    monkeypatch.setattr("_r2_card.fetch_asset", boom)
     wl = w.tmp / "worklist.txt"
     wl.write_text(f"{a}\n")
     assert w.run("--worklist", str(wl)) == 1
@@ -114,7 +114,7 @@ def test_the_head_preflight_paces_each_redirect_hop(w, monkeypatch):
         return (None, None, None)
 
     waits: list[int] = []
-    monkeypatch.setattr("r2_archive_assets.head_asset", head_two_redirects)
+    monkeypatch.setattr("_r2_card.head_asset", head_two_redirects)
 
     def wait(self):
         waits.append(1)
@@ -136,7 +136,7 @@ def test_the_archive_wires_the_pacer_into_the_fetch(w, monkeypatch):
         seen.append(limits.get("before_request"))
         return real(u, dest, **limits)
 
-    monkeypatch.setattr("r2_archive_assets.fetch_asset", spy)
+    monkeypatch.setattr("_r2_card.fetch_asset", spy)
     assert w.run() == 0
     assert len(seen) == 1 and seen[0].__name__ == "wait"
     assert seen[0].__self__.__class__.__name__ == "Pacer"

@@ -6,6 +6,7 @@ import json
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
+import _r2_card as r2_card
 import pytest
 
 from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
@@ -79,7 +80,7 @@ def test_unchanged_is_only_ever_returned_with_a_computed_sha(w):
         card = w.add_card(10 + len(name), prior=OLD_BODY, body=OLD_BODY)
         w.head[w.cards[-1]["asset_url"]] = head
         w.write()
-        result = r2._process_card(
+        result = r2_card._process_card(
             SimpleNamespace(**w.cards[-1]), r2.load_registry(w.registry), object(), "b", True,
             w.registry, r2.RunState(),
         )
