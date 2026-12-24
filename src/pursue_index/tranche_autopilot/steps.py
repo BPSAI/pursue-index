@@ -19,11 +19,7 @@ from typing import Any
 
 from pursue_index.poll_freshness import PollCheckError
 from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, git_env, ship_env, step_env
-from pursue_index.tranche_autopilot.commit_step import (  # noqa: F401
-    COMMITTABLE_TOP_DIRS,
-    NEW_FILE_PREFIXES,
-    commit_changes,
-)
+from pursue_index.tranche_autopilot.commit_step import commit_changes
 from pursue_index.tranche_autopilot.eligibility import Eligibility
 from pursue_index.tranche_autopilot.fetch_target import fetch_target_problem
 from pursue_index.tranche_autopilot.gates import run_entry
