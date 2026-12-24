@@ -8,13 +8,18 @@ set, otherwise the settings (``.env``) value is used.
 An Anthropic client signs in with a named OAuth profile when one is set, else
 with an API key, else it is not built. The profile wins over a key, so a stray
 key cannot bill a run in place of the named sign-in.
+
+A named profile that is not on disk refuses when the client is built. A profile
+whose token is missing or expired builds a client and refuses at its first
+request: send each request through ``refusing_unsigned_profile``. Both refusals are
+``MissingAnthropicCredentialError`` without the SDK's text, which names a path.
 """
 
 from __future__ import annotations
 
 import os
 from collections.abc import Callable, Mapping
-from typing import Any
+from typing import Any, TypeVar
 
 from pursue_index.config.settings import settings
 
@@ -42,10 +47,11 @@ _NO_CREDENTIAL = (
 )
 
 _PROFILE_NOT_SIGNED_IN = (
-    "the Anthropic profile named by ANTHROPIC_PROFILE is not on disk or not "
-    "signed in, so no client was built and no request was sent. Fix: run "
-    "`ant auth login --profile <name>` for that profile, or unset ANTHROPIC_PROFILE "
-    "to fall back to ANTHROPIC_API_KEY. There is no bypass."
+    "the Anthropic profile named by ANTHROPIC_PROFILE is not signed in: a profile "
+    "that is not on disk refuses when the client is built, and one whose token is "
+    "missing or expired refuses at the first request, so no request was sent. "
+    "Fix: run `ant auth login --profile <name>` for that profile, or unset "
+    "ANTHROPIC_PROFILE to fall back to ANTHROPIC_API_KEY. There is no bypass."
 )
 
 
@@ -57,10 +63,14 @@ def _profile_from(value: str | None) -> str | None:
 def anthropic_profile() -> str | None:
     """The named Anthropic profile: process environment first, then settings/.env.
 
-    Returns ``None`` when neither names one, or the name is a shared one.
+    A shared or blank name at either level falls through to the next, so a
+    shared name in the environment does not hide a named one in ``.env``.
+    Returns ``None`` when neither level names one.
     """
-    raw = os.environ.get("ANTHROPIC_PROFILE") or settings.anthropic_profile
-    return _profile_from(raw)
+    return (
+        _profile_from(os.environ.get("ANTHROPIC_PROFILE"))
+        or _profile_from(settings.anthropic_profile)
+    )
 
 
 def anthropic_api_key() -> str | None:
@@ -110,12 +120,28 @@ def build_anthropic_client(factory: Callable[..., Any], **options: Any) -> Any:
     """``factory(**anthropic_client_kwargs(), **options)``.
 
     The SDK raises ``CredentialsError`` at construction when the named profile
-    is missing or not signed in. That becomes ``MissingAnthropicCredentialError``
-    without the SDK's text or cause, which can name a file path.
+    is not on disk. That becomes ``MissingAnthropicCredentialError`` without the
+    SDK's text or cause, which can name a file path. A missing or expired token
+    passes here and fails at the first request; see ``refusing_unsigned_profile``.
     """
     credential = anthropic_client_kwargs()
+    return refusing_unsigned_profile(lambda: factory(**credential, **options))
+
+
+_T = TypeVar("_T")
+
+
+def refusing_unsigned_profile(send: Callable[[], _T]) -> _T:
+    """``send()``, with the SDK's ``CredentialsError`` raised as
+    ``MissingAnthropicCredentialError``.
+
+    Send each request (and build each client) through it. The SDK's text,
+    cause and context are dropped: they can name a token file path, and a
+    caller may write the error into a record. The refusal is raised outside
+    the ``except`` block so that no ``__context__`` is attached.
+    """
     try:
-        return factory(**credential, **options)
+        return send()
     except Exception as exc:
         if not _is_sdk_credentials_error(exc):
             raise

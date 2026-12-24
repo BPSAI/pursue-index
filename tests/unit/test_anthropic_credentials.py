@@ -54,6 +54,30 @@ def test_env_profile_wins_over_settings_profile(monkeypatch: pytest.MonkeyPatch)
     assert anthropic_profile() == _PROFILE
 
 
+@pytest.mark.parametrize("shared", ["default", "admin", "", "  "])
+def test_a_shared_env_profile_does_not_hide_a_named_settings_profile(
+    shared: str, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ANTHROPIC_PROFILE", shared)
+    monkeypatch.setattr(settings._real(), "anthropic_profile", _PROFILE)
+    assert anthropic_profile() == _PROFILE
+    assert anthropic_client_kwargs() == {"profile": _PROFILE}
+
+
+def test_a_shared_profile_at_both_levels_is_no_profile(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ANTHROPIC_PROFILE", "default")
+    monkeypatch.setattr(settings._real(), "anthropic_profile", "admin")
+    assert anthropic_profile() is None
+
+
+def test_a_named_env_profile_beats_a_shared_settings_profile(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ANTHROPIC_PROFILE", _PROFILE)
+    monkeypatch.setattr(settings._real(), "anthropic_profile", "default")
+    assert anthropic_profile() == _PROFILE
+
+
 def test_profile_value_is_stripped(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ANTHROPIC_PROFILE", f"  {_PROFILE}\n")
     assert anthropic_profile() == _PROFILE

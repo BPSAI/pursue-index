@@ -66,8 +66,14 @@ class _Messages:
     def create(self, **request: Any) -> Any:
         import anthropic
 
+        from pursue_index.config.credentials import refusing_unsigned_profile
+
         def send() -> Any:
-            return self._sdk_client.messages.create(**request)
+            # A profile whose token is missing or expired fails here, not when
+            # the client was built; that refusal is not retryable.
+            return refusing_unsigned_profile(
+                lambda: self._sdk_client.messages.create(**request)
+            )
 
         return call_with_retries(
             lambda: self._attempt(send),

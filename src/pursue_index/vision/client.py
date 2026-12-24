@@ -225,6 +225,21 @@ def _usage_dict(usage: Any) -> dict[str, int] | None:
     return {k: int(getattr(usage, k, 0) or 0) for k in keys}
 
 
+def _send(client: Any, request: dict[str, Any]) -> Any:
+    """One request. A profile whose token is missing or expired refuses here,
+    as ``VisionClientError`` without the SDK's text (which names a path)."""
+    from pursue_index.config.credentials import (
+        MissingAPIKeyError,
+        refusing_unsigned_profile,
+    )
+
+    try:
+        return refusing_unsigned_profile(lambda: client.messages.create(**request))
+    except MissingAPIKeyError as exc:
+        message = str(exc)
+    raise VisionClientError(message) from None
+
+
 def examine_image(
     img: Image.Image,
     *,
@@ -244,7 +259,7 @@ def examine_image(
     request = _build_request(_image_to_b64(img), model,
                              max_tokens=max_tokens, effort=effort)
     log.info("vision.call", model=model)
-    response = client.messages.create(**request)
+    response = _send(client, request)
     usage = getattr(response, "usage", None)
     log.info(
         "vision.usage", model=model,
