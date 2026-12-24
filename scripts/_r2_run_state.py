@@ -83,7 +83,7 @@ class RunState:
         budget = args.max_bytes_per_run if args.full_hash else None
         state = cls(full_hash=args.full_hash, started_at=started, byte_budget=budget)
         state.allowed_hosts = approved
-        state.probation = getattr(args, "probation", frozenset())
+        state.probation = getattr(args, "probation", None) or frozenset()
         state.pacer = Pacer(getattr(args, "pace_seconds", 0))
         return state
 

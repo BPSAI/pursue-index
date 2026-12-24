@@ -14,11 +14,12 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
 
-from _r2_ledger import add_probation_arg
+from _r2_ledger import LedgerError, add_probation_arg, load_probation
 
 # The tranche-diff buckets whose rows carry bytes this tranche introduced.
 TRANCHE_ID_BUCKETS = ("new_content", "restored_modified", "restored_unknown", "renames_confirmed")
@@ -48,8 +49,30 @@ def check_scope_args(parser: argparse.ArgumentParser, args: argparse.Namespace) 
     """``parser.error`` on a scope that cannot combine with the other flags."""
     if is_scoped(args) and args.full_hash:
         parser.error("--worklist/--tranche cannot be combined with --full-hash")
+    if args.probation is not None and not is_scoped(args):
+        parser.error(
+            "--probation needs --worklist or --tranche: it marks cards of a scoped retry, "
+            "and an unscoped run has no failed-out file to charge them in; "
+            "fix: pass the scope the listing produced; no bypass flag"
+        )
+    if args.probation is not None and args.full_hash:
+        parser.error(
+            "--probation cannot be combined with --full-hash: a probation failure is kept out "
+            "of the failure count, which could let a complete-run record be written; "
+            "fix: run the full hash without --probation; no bypass flag"
+        )
     if args.tranche is not None and not _SHA12.match(args.tranche):
         parser.error("--tranche takes the 12-hex-digit tranche sha prefix")
+
+
+def read_probation(args: argparse.Namespace) -> bool:
+    """Replace ``args.probation`` (a path or None) with its card ids; False after an ERROR line."""
+    try:
+        args.probation = load_probation(args.probation) if args.probation else frozenset()
+    except LedgerError as exc:
+        print(f"[r2-archive] ERROR: {exc}", file=sys.stderr)
+        return False
+    return True
 
 
 def is_scoped(args: argparse.Namespace) -> bool:

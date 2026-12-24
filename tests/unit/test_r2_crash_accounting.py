@@ -1,0 +1,119 @@
+"""R2C1.1: per-card crash accounting, probation guards, refused-host exit, clock skew, pace default."""
+
+from __future__ import annotations
+
+import json
+import sys
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+
+import r2_archive_assets as r2
+from _r2_ledger import split_held
+
+from tests.unit.r2_verify_harness import World, card_id, url
+
+
+@pytest.fixture
+def w(tmp_path, monkeypatch) -> World:
+    return World(tmp_path, monkeypatch)
+
+
+def _worklist(w: World, *ids: str) -> str:
+    path = w.tmp / "worklist.txt"
+    path.write_text("".join(f"{i}\n" for i in ids))
+    return str(path)
+
+
+def test_a_crashing_card_is_charged_later_cards_run_and_the_exit_is_nonzero(w, tmp_path, monkeypatch):
+    a, b, c = w.add_card(1), w.add_card(2), w.add_card(3)
+    orig = w._head
+
+    def head(u, *args, **kw):
+        if str(u) == url(2):
+            raise RuntimeError("upload boom")
+        return orig(u, *args, **kw)
+
+    monkeypatch.setattr(r2, "head_asset", head)
+    out = tmp_path / "failed.json"
+    rc = w.run("--worklist", _worklist(w, a, b, c), "--failed-out", str(out))
+    assert rc != 0
+    assert json.loads(out.read_text()) == {"failed": [b]}
+    assert url(3) in w.fetched  # the card after the crash was still processed
+
+
+def test_a_run_wide_error_stops_the_run_without_charging_a_card(w, tmp_path, monkeypatch):
+    a = w.add_card(1)
+
+    def boom(*_a, **_k):
+        raise OSError("registry unreadable")
+
+    monkeypatch.setattr(r2, "load_registry", boom)
+    out = tmp_path / "failed.json"
+    with pytest.raises(OSError):
+        w.run("--worklist", _worklist(w, a), "--failed-out", str(out))
+    assert not out.exists()
+
+
+def test_probation_without_a_scope_is_refused(w, tmp_path, capsys):
+    w.add_card(1)
+    prob = tmp_path / "prob.txt"
+    prob.write_text("")
+    with pytest.raises(SystemExit) as exc:
+        w.run("--probation", str(prob))
+    assert exc.value.code == 2
+    err = capsys.readouterr().err
+    assert "--probation" in err and "--worklist" in err and "--tranche" in err
+
+
+def test_probation_with_full_hash_is_refused(w, tmp_path, capsys):
+    w.add_card(1)
+    prob = tmp_path / "prob.txt"
+    prob.write_text("")
+    with pytest.raises(SystemExit) as exc:
+        w.run("--probation", str(prob), "--full-hash", "--max-bytes-per-run", "100")
+    assert exc.value.code == 2
+    err = capsys.readouterr().err
+    assert "--probation" in err and "--full-hash" in err
+
+
+def test_an_unscoped_run_with_a_refused_redirect_host_exits_nonzero(w, monkeypatch):
+    from _r2_hosts import check_host
+
+    w.add_card(1)
+
+    def fetch(u, dest, **limits):
+        check_host("https://evil.example.net/c1.pdf", frozenset({"www.war.gov"}))
+
+    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    assert w.run() != 0
+
+
+T0 = datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
+
+
+def test_a_future_last_charged_is_due_and_warns_naming_the_card(capsys):
+    cid = card_id(1)
+    ledger = {cid: {"count": 3, "asset_url": "u", "last_charged": (T0 + timedelta(days=2)).isoformat()}}
+    held, due = split_held(ledger, [cid], {cid: "u"}, 3, T0)
+    assert held == [] and due == [cid]
+    err = capsys.readouterr().err
+    assert err.count("\n") == 1 and cid in err
+
+
+def test_an_unreadable_probation_file_exits_2_with_a_clean_error(w, tmp_path, capsys):
+    w.add_card(1)
+    rc = w.run("--worklist", _worklist(w, card_id(1)), "--probation", str(tmp_path / "nope.txt"))
+    assert rc == 2
+    err = capsys.readouterr().err
+    assert "ERROR" in err and "nope.txt" in err and "Traceback" not in err
+
+
+def test_pace_seconds_defaults_to_zero(w):
+    w.add_card(1)
+    assert w.run() == 0
+
+    assert r2._parse_args(["--manifest", "m"]).pace_seconds == 0

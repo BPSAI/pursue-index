@@ -78,10 +78,14 @@ missing diff fails the run; neither combines with ``--full-hash``. A scoped
 ``--dry-run`` only lists the scoped cards and makes no request at all.
 
 ``--probation FILE`` (the backlog listing's due quarantined cards): such a card's failed fetch
-is still charged by record mode but warned about, not counted as a run failure. ``--failed-out``
-is written even when card processing raises; a host off the approved list is never charged.
+is still charged by record mode but warned about, not counted as a run failure. It is read after
+argument parsing (an unreadable file exits 2), needs ``--worklist``/``--tranche`` and is refused
+with ``--full-hash`` (exit 2). ``--failed-out`` is written in a ``finally`` once card processing
+begins, even on a crash; a card whose processing raises is charged as that card's failure (the run
+continues and exits non-zero). A host off the approved list is never charged.
 
-``--pace-seconds`` (default 1.0) spaces every HEAD and GET to the asset host.
+``--pace-seconds`` (default 0, off; the poll retry passes 1) spaces every HEAD, GET and redirect hop
+to the asset host.
 
 ``--asset-types PDF,IMG`` restricts a run to those types (the poll lane uses it
 to keep large VID/AUD fetches out of the 30-minute tick; the daily HEAD pass and
@@ -146,7 +150,14 @@ from _r2_run_state import (
     staleness_outcome,
     write_run_record,
 )
-from _r2_scope import ScopeError, add_scope_args, check_scope_args, is_scoped, load_cards
+from _r2_scope import (
+    ScopeError,
+    add_scope_args,
+    check_scope_args,
+    is_scoped,
+    load_cards,
+    read_probation,
+)
 from _r2_verdict_bundle import VerdictBundleError, add_verdict_bundle_arg, load_verdicts
 
 from pursue_index.byte_dispositions import (
@@ -372,8 +383,8 @@ def _core_args(parser: argparse.ArgumentParser) -> None:
         "The poll lane passes PDF,IMG.",
     )
     parser.add_argument(
-        "--pace-seconds", type=float, default=1.0,
-        help="Gap between requests to the asset host, HEAD pass included (0 disables).",
+        "--pace-seconds", type=float, default=0,
+        help="Gap between requests to the asset host, HEAD pass included (default 0: off; the poll retry passes 1).",
     )
 
 
@@ -479,9 +490,13 @@ def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -
                 if state.bytes_hashed + expected > args.max_bytes_per_run:
                     state.over_budget, state.unhashed = True, len(eligible) - i
                     break
-            result = _process_card(
-                card, registry, client, args.bucket, args.dry_run, args.registry, state
-            )
+            try:
+                result = _process_card(
+                    card, registry, client, args.bucket, args.dry_run, args.registry, state
+                )
+            except Exception as exc:  # one card's crash is that card's failure, not the run's
+                print(f"[r2-archive] crash {card.card_id}: {type(exc).__name__}: {exc}")
+                result = "fail"
             state.tally(card.card_id, result)
             if args.full_hash and state.budget_hit:  # the budget left, not the asset, was the bound
                 state.over_budget, state.unhashed = True, len(eligible) - i
@@ -507,8 +522,22 @@ def scoped_failure_outcome(args: argparse.Namespace, counts: dict) -> int:
     return 1 if is_scoped(args) and not args.dry_run and counts["fail"] > 0 else 0
 
 
+def _done_line(c: dict, state: RunState) -> str:
+    return (
+        f"[r2-archive] done: "
+        f"new={c['new']} unchanged={c['unchanged']} "
+        f"head-unchanged (unverified)={c['head-unchanged']} "
+        f"archive-hit={c['archive-hit']} fail={c['fail']} "
+        f"unlisted_host={state.unlisted_host} refused={state.refused} probation_failed={state.probation_failed} "
+        f"size_alerts={state.size_alerts} "
+        f"no-upstream-url={state.no_upstream_url}"
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
+    if not read_probation(args):
+        return 2
     try:
         dispositions, verdicts = _drift_coverage(args)
         approved = load_approved_hosts(args.approved_hosts)
@@ -543,15 +572,7 @@ def main(argv: list[str] | None = None) -> int:
     print(state.summary_line())
 
     c = state.counts
-    print(
-        f"[r2-archive] done: "
-        f"new={c['new']} unchanged={c['unchanged']} "
-        f"head-unchanged (unverified)={c['head-unchanged']} "
-        f"archive-hit={c['archive-hit']} fail={c['fail']} "
-        f"unlisted_host={state.unlisted_host} refused={state.refused} probation_failed={state.probation_failed} "
-        f"size_alerts={state.size_alerts} "
-        f"no-upstream-url={state.no_upstream_url}"
-    )
+    print(_done_line(c, state))
     rc = full_hash_outcome(args, state) if args.full_hash else 0
     # The registry itself, not only this run's own findings: the poll lane appends
     # new-sha rows without --fail-on-drift, so the fetched sha can equal the latest row.
@@ -564,7 +585,7 @@ def main(argv: list[str] | None = None) -> int:
             {"schema": GATE_MARKER_SCHEMA, "completed_at": started, "gated_row_ids": gated_ids},
         )
     # A refused host fails the run in every mode, the poll lane included.
-    unlisted, scoped = 1 if state.unlisted_host else 0, scoped_failure_outcome(args, c)
+    unlisted, scoped = 1 if state.refused else 0, scoped_failure_outcome(args, c)
     return max(rc, drift_rc, staleness_outcome(args), unlisted, scoped)
 
 

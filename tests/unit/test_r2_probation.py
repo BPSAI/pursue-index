@@ -224,7 +224,7 @@ def test_a_probation_failure_beside_an_ordinary_failure_still_exits_1(w, tmp_pat
     assert rc == 1
 
 
-def test_a_crash_still_leaves_the_failed_out_file_and_propagates(w, tmp_path, monkeypatch):
+def test_a_crash_is_charged_and_still_leaves_the_failed_out_file(w, tmp_path, monkeypatch):
     import r2_archive_assets as r2
 
     a, b, c = w.add_card(1), w.add_card(2), w.add_card(3)
@@ -238,9 +238,8 @@ def test_a_crash_still_leaves_the_failed_out_file_and_propagates(w, tmp_path, mo
 
     monkeypatch.setattr(r2, "head_asset", head)
     out = tmp_path / "failed.json"
-    with pytest.raises(RuntimeError):
-        w.run("--worklist", _worklist(w, a, b, c), "--failed-out", str(out))
-    assert json.loads(out.read_text()) == {"failed": [a]}
+    assert w.run("--worklist", _worklist(w, a, b, c), "--failed-out", str(out)) != 0
+    assert json.loads(out.read_text()) == {"failed": [a, c]}
 
 
 @pytest.mark.parametrize("bad", [
@@ -267,9 +266,7 @@ def test_a_ledger_entry_without_a_usable_last_charged_exits_2(repo, capsys, bad,
 
 def test_a_missing_probation_file_exits_2_cleanly(w, tmp_path, capsys):
     w.add_card(1)
-    with pytest.raises(SystemExit) as exc:
-        w.run("--worklist", _worklist(w, card_id(1)), "--probation", str(tmp_path / "nope.txt"))
-    assert exc.value.code == 2
+    assert w.run("--worklist", _worklist(w, card_id(1)), "--probation", str(tmp_path / "nope.txt")) == 2
     assert "Traceback" not in capsys.readouterr().err
 
 
