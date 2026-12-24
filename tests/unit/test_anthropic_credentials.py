@@ -25,8 +25,8 @@ _KEY = "dummy-key"
 def _nothing_configured(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("ANTHROPIC_PROFILE", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    monkeypatch.setattr(settings, "anthropic_profile", "")
-    monkeypatch.setattr(settings, "anthropic_api_key", SecretStr(""))
+    monkeypatch.setattr(settings._real(), "anthropic_profile", "")
+    monkeypatch.setattr(settings._real(), "anthropic_api_key", SecretStr(""))
 
 
 def test_settings_has_a_profile_field_read_from_the_unprefixed_variable() -> None:
@@ -43,14 +43,14 @@ def test_env_profile_wins_over_env_key(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_settings_profile_wins_over_settings_key(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(settings, "anthropic_profile", _PROFILE)
-    monkeypatch.setattr(settings, "anthropic_api_key", SecretStr(_KEY))
+    monkeypatch.setattr(settings._real(), "anthropic_profile", _PROFILE)
+    monkeypatch.setattr(settings._real(), "anthropic_api_key", SecretStr(_KEY))
     assert anthropic_client_kwargs() == {"profile": _PROFILE}
 
 
 def test_env_profile_wins_over_settings_profile(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ANTHROPIC_PROFILE", _PROFILE)
-    monkeypatch.setattr(settings, "anthropic_profile", "other-profile")
+    monkeypatch.setattr(settings._real(), "anthropic_profile", "other-profile")
     assert anthropic_profile() == _PROFILE
 
 
@@ -67,14 +67,14 @@ def test_shared_or_blank_profile_counts_as_unset_and_falls_back_to_a_key(
     if where == "env":
         monkeypatch.setenv("ANTHROPIC_PROFILE", shared)
     else:
-        monkeypatch.setattr(settings, "anthropic_profile", shared)
+        monkeypatch.setattr(settings._real(), "anthropic_profile", shared)
     monkeypatch.setenv("ANTHROPIC_API_KEY", _KEY)
     assert anthropic_profile() is None
     assert anthropic_client_kwargs() == {"api_key": _KEY}
 
 
 def test_key_order_is_env_then_settings(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(settings, "anthropic_api_key", SecretStr("settings-key"))
+    monkeypatch.setattr(settings._real(), "anthropic_api_key", SecretStr("settings-key"))
     assert anthropic_client_kwargs() == {"api_key": "settings-key"}
     monkeypatch.setenv("ANTHROPIC_API_KEY", _KEY)
     assert anthropic_client_kwargs() == {"api_key": _KEY}

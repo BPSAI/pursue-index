@@ -44,8 +44,8 @@ def built(monkeypatch: pytest.MonkeyPatch) -> list[dict[str, Any]]:
     monkeypatch.setattr(qc_judge, "_client", None)
     monkeypatch.delenv("ANTHROPIC_PROFILE", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    monkeypatch.setattr(settings, "anthropic_profile", "")
-    monkeypatch.setattr(settings, "anthropic_api_key", SecretStr(""))
+    monkeypatch.setattr(settings._real(), "anthropic_profile", "")
+    monkeypatch.setattr(settings._real(), "anthropic_api_key", SecretStr(""))
     return seen
 
 

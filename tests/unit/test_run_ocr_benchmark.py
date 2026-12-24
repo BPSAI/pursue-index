@@ -169,7 +169,7 @@ def test_live_run_accepts_key_from_settings_not_environ(
     from pursue_index.config import settings
 
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    monkeypatch.setattr(settings, "anthropic_api_key", SecretStr("dummy-settings-key"))
+    monkeypatch.setattr(settings._real(), "anthropic_api_key", SecretStr("dummy-settings-key"))
     monkeypatch.setattr(rb, "parse_golden", lambda: [])
     monkeypatch.setattr(rb, "missing_engines", lambda: [])
     monkeypatch.setattr(rb.settings, "ocr_llm_model", "claude-haiku-4-5")
@@ -294,7 +294,7 @@ def test_live_run_accepts_a_named_profile_with_no_key(
     from pursue_index.config import settings
 
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    monkeypatch.setattr(settings, "anthropic_api_key", SecretStr(""))
+    monkeypatch.setattr(settings._real(), "anthropic_api_key", SecretStr(""))
     monkeypatch.setenv("ANTHROPIC_PROFILE", "test-profile")
     monkeypatch.setattr(rb, "parse_golden", lambda: [])
     monkeypatch.setattr(rb, "missing_engines", lambda: [])

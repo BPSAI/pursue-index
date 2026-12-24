@@ -52,7 +52,7 @@ def drafter(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Any:
 
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
     monkeypatch.delenv("ANTHROPIC_PROFILE", raising=False)
-    monkeypatch.setattr(settings, "anthropic_profile", "")
+    monkeypatch.setattr(settings._real(), "anthropic_profile", "")
     monkeypatch.setattr(anthropic, "Anthropic", build)
     monkeypatch.setattr("pursue_index.anthropic_retry._FIRST_BACKOFF_S", 0.0)
     cards = [{"card_id": f"c{i}", "title": f"Card {i}"} for i in range(3)]
@@ -105,7 +105,7 @@ def test_drafting_refuses_with_no_credential(
     drafter: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    monkeypatch.setattr(settings, "anthropic_api_key", SecretStr(""))
+    monkeypatch.setattr(settings._real(), "anthropic_api_key", SecretStr(""))
     assert _draft(drafter, tmp_path, "--budget-usd", "5") == 2
     assert drafter.test_built == []
 
