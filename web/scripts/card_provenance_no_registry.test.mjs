@@ -11,8 +11,9 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { createHash } from "node:crypto";
 
-import { writeCardProvenance } from "./build_card_provenance.mjs";
+import { loadSources, writeCardProvenance } from "./build_card_provenance.mjs";
 
 const CSV = "c".repeat(64);
 const SHA_OLD = "1".repeat(64);
@@ -105,5 +106,25 @@ describe("card provenance: registry unavailable", () => {
     assert.equal(shaOf(doc, "kept"), SHA_NEW);
     assert.equal(shaOf(doc, "moved"), null);
     assert.deepEqual(lines.filter((l) => l.startsWith("WARN: ")), []);
+  });
+});
+
+describe("card provenance: chunked committed payload", () => {
+  test("registry missing: committedFiles reads the payload from its chunk manifest and parts", (t) => {
+    const dir = root(t, { registry: undefined });
+    const bytes = Buffer.from(JSON.stringify(COMMITTED));
+    const cut = Math.floor(bytes.length / 2);
+    const name = "card-provenance.json";
+    const parts = [bytes.subarray(0, cut), bytes.subarray(cut)].map((b, i) => ({
+      path: `${name}.part-${String(i).padStart(3, "0")}-${createHash("sha256").update(b).digest("hex").slice(0, 12)}.json`,
+      bytes: b,
+    }));
+    const outDir = dirname(join(dir, OUT));
+    mkdirSync(outDir, { recursive: true });
+    for (const p of parts) writeFileSync(join(outDir, p.path), p.bytes);
+    writeFileSync(join(dir, `${OUT}.chunks.json`), JSON.stringify({
+      name, size: bytes.length, parts: parts.map((p) => ({ path: p.path, size: p.bytes.length })),
+    }));
+    assert.deepEqual(loadSources(dir).committedFiles, COMMITTED.cards);
   });
 });
