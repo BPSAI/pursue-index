@@ -15,14 +15,32 @@ from _r2_run_state import RunState, _log_value
 RUN_WIDE_CODES = frozenset(
     {"AccessDenied", "InvalidAccessKeyId", "SignatureDoesNotMatch", "NoSuchBucket", "ExpiredToken"}
 )
-RUN_WIDE_CLASSES = frozenset({"NoCredentialsError", "PartialCredentialsError", "EndpointConnectionError"})
+RUN_WIDE_CLASSES = frozenset(
+    {"NoCredentialsError", "PartialCredentialsError", "EndpointConnectionError", "PointerUnrecordedError"}
+)
 CRASH_BREAKER = 3  # consecutive ordinary crashes after which one probe card decides
+
+
+class PointerUnrecordedError(Exception):
+    """A crash after a card's current-pointer PUT and before its registry row was appended.
+
+    The archive and the registry now disagree for ``card_id``; it is run-wide so the run stops
+    uncharged and the next run re-fetches the card and records it. The pointer is not rolled back.
+    """
+
+    def __init__(self, card_id: str, cause: BaseException) -> None:
+        super().__init__(
+            f"the current pointer for card {card_id} may be unrecorded after "
+            f"{type(cause).__name__}: {cause}; re-run to re-fetch and record it"
+        )
+        self.card_id = card_id
 
 
 def is_run_wide(exc: BaseException) -> bool:
     """True when ``exc`` is a failure of the whole run, not of one card.
 
-    Matched by class name and error code so this imports without botocore.
+    Matched by class name and error code so this imports without botocore. A
+    ``PointerUnrecordedError`` (a crash after the pointer PUT) counts as run-wide.
     """
     name = type(exc).__name__
     if name in RUN_WIDE_CLASSES:
@@ -41,7 +59,8 @@ class CrashStreak:
     card is a probe. A probe that succeeds shows the crashes were card-specific, so ``succeeded``
     charges them and the run goes on; a probe that crashes too is the 4th in a row and stops the run
     uncharged. A run-wide error stops at once at any length. A streak that ends the card list has no
-    probe card; the end path's ``charge`` charges it.
+    probe card; the end path's ``charge`` charges it. A card skipped as unlisted ends the streak:
+    the run loop calls ``charge``, which charges the pending crashes and resets the count.
     """
 
     def __init__(self) -> None:
