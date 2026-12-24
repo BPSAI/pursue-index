@@ -146,6 +146,7 @@ jobs:
         # proves bytes, so this run also fails when the newest complete weekly
         # record (data/full-hash-runs.jsonl beside the registry) is more than 8
         # days old, or absent: a dropped weekly schedule surfaces here.
+        # A refused redirect host now fails the run (intended, R2C1.1).
         run: |
           python scripts/r2_archive_assets.py \
             --registry "$REGISTRY" \

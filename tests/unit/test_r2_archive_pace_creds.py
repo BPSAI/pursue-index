@@ -36,7 +36,7 @@ def test_the_head_pass_is_paced_too(w):
 def test_the_default_pace_is_one_second(w):
     w.add_card(1)
     assert w.run() == 0
-    assert w.slept == [1.0]
+    assert w.slept and set(w.slept) == {1.0}
 
 
 def test_pace_zero_never_sleeps_and_a_negative_pace_is_refused(w):

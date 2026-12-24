@@ -400,13 +400,20 @@ jobs:
       # log. Two runs, both PDF/IMG only, paced (--pace-seconds) and with
       # --require-credentials:
       #   * the first-tick archive (r2_archive): the first tick that sees a
-      #     changed sha, every card of its manifest, rows onto poll/<sha12>;
+      #     changed sha, archives the cards of the manifest the checkout holds
+      #     (latest.json on main), rows onto poll/<sha12>. A NEW tranche's cards
+      #     are not in latest.json on main until the poll/<sha12> PR merges, so
+      #     they are not archived on this first tick and --tranche is unused
+      #     here; the retry below picks them up once they are listed;
       #   * the retry (r2_backlog + r2_retry): every other tick lists the
       #     tranche cards (tranche-diffs on main, current snapshot) that still
       #     have no registry row and archives exactly those, rows onto the
       #     rolling verify/registry branch. A quiet tick with an empty
       #     backlog makes no request. Added after tranche d003b03368b9 got
       #     no rows from a one-shot tick that had no credentials.
+      #   * A non-public, scheme or port refusal drops to a
+      #     daily probation warning after 3 charges. That is the intended
+      #     behaviour, not a host-policy gap.
       #
       # Required repo secrets (operator action to set up):
       #   R2_ACCESS_KEY_ID
@@ -568,6 +575,9 @@ jobs:
         continue-on-error: true
         env:
           WT: ${{ steps.retry_wt.outputs.dir }}
+        # Recovery from a malformed ledger (the listing fails on it): delete
+        # data/r2-archive-retry-failures.json, or just the bad entry, on the
+        # verify/registry branch; the next tick rebuilds it.
         run: |
           python scripts/r2_archive_backlog.py \
             --registry data/asset-bytes-registry.jsonl \
@@ -578,13 +588,20 @@ jobs:
 
       - name: Install archive deps for the retry
         # Same hash-pinned set as the first-tick archive (SEC-001).
+        # continue-on-error so a package-index hiccup cannot end the job before
+        # the tranche-detected issue step; the retry is gated on this outcome and
+        # "Propagate failure exit code" turns the run red when it failed.
+        id: r2_retry_install
+        continue-on-error: true
         if: steps.r2_backlog.outcome == 'success' && steps.r2_backlog.outputs.count != '0'
         run: |
           python -m pip install --require-hashes -r requirements-archive.txt
 
       - name: Retry the R2 asset archive for cards without rows
         id: r2_retry
-        if: steps.r2_backlog.outcome == 'success' && steps.r2_backlog.outputs.count != '0'
+        if: >-
+          steps.r2_backlog.outcome == 'success' && steps.r2_backlog.outputs.count != '0' &&
+          steps.r2_retry_install.outcome == 'success'
         continue-on-error: true
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
@@ -663,7 +680,11 @@ jobs:
             # Push from the main checkout (it holds the checkout credentials;
             # the worktree shares its object store). Fast-forward only.
             git push origin "$(git -C "$WT" rev-parse HEAD):refs/heads/${VERIFY_BRANCH}"
-            echo "appended=true" >> "$GITHUB_OUTPUT"
+            # A ledger-only commit is pushed but never opens or bumps the
+            # needs-operator PR: it would carry 0 registry rows.
+            if [ "${new_rows:-0}" -gt 0 ]; then
+              echo "appended=true" >> "$GITHUB_OUTPUT"
+            fi
           else
             echo "No new registry rows from the retry."
           fi
@@ -824,6 +845,7 @@ jobs:
           steps.sha_commit.outcome == 'failure' || steps.registry_commit.outcome == 'failure' ||
           steps.csv_artifact.outcome == 'failure' ||
           steps.retry_wt.outcome == 'failure' || steps.r2_backlog.outcome == 'failure' ||
+          steps.r2_retry_install.outcome == 'failure' ||
           steps.r2_retry.outcome == 'failure' || steps.r2_record.outcome == 'failure' ||
           steps.retry_commit.outcome == 'failure' ||
           steps.retry_pr.outcome == 'failure'

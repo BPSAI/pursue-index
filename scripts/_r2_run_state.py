@@ -2,7 +2,10 @@
 
 ``RunState`` carries one run's counts and budget result; ``full_hash_outcome``,
 ``drift_outcome`` and ``staleness_outcome`` turn it into the exit code and the
-complete-run record. Imported by ``r2_archive_assets.py`` after its bootstrap.
+complete-run record. A run that stopped early (``partial_reason``) or failed cards
+writes no complete-run record, so the staleness gate keeps seeing the last real run.
+The run-wide/crash-breaker code lives in ``_r2_crash``. Imported by
+``r2_archive_assets.py`` after its bootstrap.
 """
 
 from __future__ import annotations
@@ -83,7 +86,7 @@ class RunState:
         budget = args.max_bytes_per_run if args.full_hash else None
         state = cls(full_hash=args.full_hash, started_at=started, byte_budget=budget)
         state.allowed_hosts = approved
-        state.probation = getattr(args, "probation", frozenset())
+        state.probation = getattr(args, "probation", None) or frozenset()
         state.pacer = Pacer(getattr(args, "pace_seconds", 0))
         return state
 
@@ -125,9 +128,6 @@ class RunState:
         print(f"[r2-archive] processing {len(eligible)} eligible cards")
         warn_type_changes(registry, cards, eligible)
 
-    def summary_line(self) -> str:
-        return f"[r2-archive] encoded-head fetches: {self.encoded_fetches} (bytes {self.encoded_bytes})"
-
     def note_growth(self, card_id: str, known: int | None, size: int, cap: int) -> None:
         """Alert, without failing the card, when an asset with a known size passed its cap."""
         if isinstance(known, int) and known > 0 and size > cap:
@@ -156,7 +156,9 @@ def full_hash_outcome(args, state: RunState) -> int:
     if fails or state.partial_reason:
         why = f"{fails} card(s) failed to fetch" if fails else state.partial_reason
         print(
-            f"[r2-archive] FULL-HASH INCOMPLETE: {why}. No complete-run record written.",
+            f"[r2-archive] FULL-HASH INCOMPLETE: {why}. No complete-run record written "
+            "(the staleness gate needs a complete run). Fix the cause and re-run the full hash; "
+            "there is no bypass for a stopped run.",
             file=sys.stderr,
         )
         return 1
@@ -225,6 +227,18 @@ def _log_value(value: object) -> str:
     """``value`` for a log line: ``%``, CR and LF escaped, and a leading ``::`` defused."""
     text = escape_command(value)
     return "\\" + text if text.startswith("::") else text
+
+
+def done_line(state: RunState) -> str:
+    """The closing summary of a run: the encoded-head line, then the ``done:`` line."""
+    c = state.counts
+    return (
+        f"[r2-archive] encoded-head fetches: {state.encoded_fetches} (bytes {state.encoded_bytes})\n"
+        f"[r2-archive] done: new={c['new']} unchanged={c['unchanged']} "
+        f"head-unchanged (unverified)={c['head-unchanged']} archive-hit={c['archive-hit']} fail={c['fail']} "
+        f"unlisted_host={state.unlisted_host} refused={state.refused} probation_failed={state.probation_failed} "
+        f"size_alerts={state.size_alerts} no-upstream-url={state.no_upstream_url}"
+    )
 
 
 def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdicts=None) -> int:

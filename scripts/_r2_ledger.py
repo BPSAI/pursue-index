@@ -5,7 +5,8 @@
 failed retries of that card's asset, as of the URL it had when last charged, and when
 record mode last charged it. An entry without a parseable ``last_charged`` is malformed.
 An entry whose ``asset_url`` differs from the card's current one counts as 0 (a replaced
-asset is retried; the next charge resets the entry). Only cards the archive run tried and
+asset is retried; the next charge resets the entry). A ``last_charged`` in the future of
+``--now`` (clock skew, a hand edit) counts as due, with one warning naming the card. Only cards the archive run tried and
 failed are charged: record mode reads the run's ``--failed-out`` file
 (``{"failed": [card_id, ...]}``) as ``--failed-in``; no such file means the run processed
 no cards and the ledger is left alone. A host that is not on the approved list is never
@@ -24,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -150,7 +152,16 @@ def split_held(
     """``(held, due)`` of the missing ``ids``: held cards (count at ``after`` for the current
     asset URL) still off the worklist, and held cards charged 24 h or more before ``now``."""
     held = [i for i in ids if effective_count(ledger, i, urls.get(i)) >= after]
-    due = [i for i in held if now - parse_time(ledger[i]["last_charged"]) >= PROBATION_AFTER]  # type: ignore[operator]
+    due = []
+    for i in held:
+        age = now - parse_time(ledger[i]["last_charged"])  # type: ignore[operator]
+        if age < timedelta(0):  # clock skew or a hand edit: never leave a card quarantined forever
+            print(
+                f"::warning::r2 archive ledger last_charged for card {_escape(i)} is in the future; "
+                "treating it as due", file=sys.stderr,
+            )
+        if age >= PROBATION_AFTER or age < timedelta(0):
+            due.append(i)
     return [i for i in held if i not in due], due
 
 
@@ -165,19 +176,16 @@ def load_probation(path: Path) -> frozenset[str]:
         ) from exc
 
 
-def _probation_type(text: str) -> frozenset[str]:
-    try:
-        return load_probation(Path(text))
-    except LedgerError as exc:
-        raise argparse.ArgumentTypeError(f"ERROR: {exc}") from exc
-
-
 def add_probation_arg(parser: argparse.ArgumentParser) -> None:
-    """``--probation PATH``: the listing's due cards; their failure is charged, not fatal."""
+    """``--probation PATH``: the listing's due cards; their failure is charged, not fatal.
+
+    The file is read after argument parsing (``load_probation``), never in a ``type=`` callback.
+    """
     parser.add_argument(
-        "--probation", type=_probation_type, default=frozenset(), metavar="PATH",
+        "--probation", type=Path, default=None, metavar="PATH",
         help="Cards (one per line, from the listing's --probation-out) retried after "
-        "quarantine: a failure is charged again and warned, and does not fail a scoped run.",
+        "quarantine: a failure is charged again and warned, and does not fail a scoped run. "
+        "Needs --worklist or --tranche; refused with --full-hash.",
     )
 
 
