@@ -431,3 +431,50 @@ def test_draft_display_dates_reports_an_ended_login_without_a_traceback(
     assert str(tmp_path / "credentials") not in out + err
     assert not output.exists() or output.read_text() == ""
     assert sdk.calls == 1, "not retried"
+
+
+def _without_workload_identity_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    import types
+
+    monkeypatch.setitem(
+        sys.modules, "anthropic.lib.credentials", types.ModuleType("anthropic.lib.credentials")
+    )
+    with pytest.raises(ImportError):
+        from anthropic.lib.credentials import WorkloadIdentityError  # noqa: F401
+
+
+def _refused_through_the_gate(exc: Exception) -> BaseException:
+    def send() -> None:
+        raise exc
+
+    with pytest.raises(MissingAnthropicCredentialError) as caught:
+        refusing_unsigned_profile(send)
+    return caught.value
+
+
+def test_an_sdk_credentials_error_refuses_even_when_its_class_cannot_be_imported(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _without_workload_identity_error(monkeypatch)
+    named = type("WorkloadIdentityError", (Exception,), {})
+    in_module = type("Other", (Exception,), {"__module__": "anthropic.lib.credentials._workload"})
+    subclass = type("Refused", (named,), {})
+    for cls in (named, in_module, subclass):
+        refusal = _refused_through_the_gate(cls(_SDK_TEXT))
+        _assert_is_the_refusal(refusal)
+        assert refusal.__cause__ is None
+        assert refusal.__context__ is None
+
+
+def test_an_unrelated_error_is_reraised_unchanged_when_the_class_cannot_be_imported(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _without_workload_identity_error(monkeypatch)
+    boom = RuntimeError("boom")
+
+    def send() -> None:
+        raise boom
+
+    with pytest.raises(RuntimeError) as caught:
+        refusing_unsigned_profile(send)
+    assert caught.value is boom

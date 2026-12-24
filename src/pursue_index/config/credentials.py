@@ -180,6 +180,13 @@ def refusing_unsigned_profile(send: Callable[[], _T]) -> _T:
 
 
 def _is_sdk_credentials_error(exc: Exception) -> bool:
+    """Whether ``exc`` is an SDK sign-in failure.
+
+    When ``WorkloadIdentityError`` cannot be imported, fail closed: an
+    exception is still a sign-in failure if its class or one of its bases is
+    named ``WorkloadIdentityError``, or its class lives in the SDK's
+    ``anthropic.lib.credentials`` package, since its text can name a file path.
+    """
     try:
         import anthropic
     except ImportError:
@@ -188,7 +195,12 @@ def _is_sdk_credentials_error(exc: Exception) -> bool:
     try:
         from anthropic.lib.credentials import WorkloadIdentityError
     except (ImportError, AttributeError):
-        pass
-    else:
-        kinds.append(WorkloadIdentityError)
+        return any(
+            isinstance(kind, type) and isinstance(exc, kind) for kind in kinds
+        ) or any(
+            klass.__name__ == "WorkloadIdentityError"
+            or klass.__module__.startswith("anthropic.lib.credentials")
+            for klass in type(exc).__mro__
+        )
+    kinds.append(WorkloadIdentityError)
     return any(isinstance(kind, type) and isinstance(exc, kind) for kind in kinds)
