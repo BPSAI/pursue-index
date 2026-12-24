@@ -90,7 +90,8 @@ every HEAD, GET and redirect hop to the asset host.
 A run-wide failure (``_r2_crash.is_run_wide``: missing or partial credentials, an unreachable endpoint, or a
 ``ClientError`` coded AccessDenied, InvalidAccessKeyId, SignatureDoesNotMatch, NoSuchBucket or
 ExpiredToken) stops the run with exit 1 and charges no card. So does the circuit breaker: 3
-consecutive crashed cards. Why: charging them would quarantine the backlog over one outage. Fix:
+consecutive crashed cards, then one probe card; if the probe succeeds the 3 are charged as card-specific
+failures and the run continues, if it crashes too (4 in a row) the run stops. Why: charging them would quarantine the backlog over one outage. Fix:
 repair the credentials, bucket or endpoint, or the shared bug, and re-run. Bypass: none; a single
 isolated crash is still charged to its own card. A crash also drops that card's pending drift entry.
 
@@ -490,8 +491,10 @@ def _select_cards(cards, args, state: RunState) -> list:
 def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -> bool:
     """Process each card in order, stopping when the ``--full-hash`` byte budget is spent.
 
-    Returns True when the run was stopped by a run-wide error or the crash breaker; the
-    cards that crashed in the stopping streak are then not charged.
+    Returns True when the run was stopped by a run-wide error or the crash breaker (3 ordinary
+    crashes, then a probe card that crashes too); the cards that crashed in the stopping streak
+    are then not charged. A successful probe charges the streak and the run continues; a streak
+    ending the card list is charged by the end path.
     """
     streak = CrashStreak()  # crashed cards not yet charged: a breaker or run-wide stop drops them
     aborted = False
@@ -516,7 +519,7 @@ def _run_cards(args, eligible, registry, client, state: RunState, approved=()) -
                     aborted = True
                     break
                 continue
-            streak.charge(state)  # an isolated crash is charged to its own card
+            streak.succeeded(card.card_id, state)  # charges earlier crashes; logs a won probe
             state.tally(card.card_id, result)
             if args.full_hash and state.budget_hit:  # the budget left, not the asset, was the bound
                 state.over_budget, state.unhashed = True, len(eligible) - i

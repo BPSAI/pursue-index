@@ -153,16 +153,63 @@ def test_a_run_wide_card_error_stops_the_run_and_charges_no_card(w, tmp_path, mo
     assert "NoCredentialsError" in capsys.readouterr().out
 
 
-def test_three_consecutive_crashes_trip_the_breaker_and_charge_none(w, tmp_path, monkeypatch, capsys):
-    ids = [w.add_card(n) for n in (1, 2, 3, 4)]
-    _crash_head(w, monkeypatch, lambda u: RuntimeError("boom") if u != url(4) else None)
+def test_three_crashes_then_a_successful_probe_charge_the_three_and_the_run_continues(
+    w, tmp_path, monkeypatch, capsys
+):
+    ids = [w.add_card(n) for n in (1, 2, 3, 4, 5)]
+    _crash_head(w, monkeypatch, lambda u: RuntimeError("boom") if u in (url(1), url(2), url(3)) else None)
+    out = tmp_path / "failed.json"
+    rc = w.run("--worklist", _worklist(w, *ids), "--failed-out", str(out))
+    assert rc != 0
+    assert json.loads(out.read_text())["failed"] == ids[:3]
+    assert url(4) in w.fetched and url(5) in w.fetched  # the probe and the card after it
+    assert "probe" in capsys.readouterr().out
+
+
+def test_four_consecutive_crashes_stop_the_run_and_charge_none(w, tmp_path, monkeypatch, capsys):
+    ids = [w.add_card(n) for n in (1, 2, 3, 4, 5)]
+    _crash_head(w, monkeypatch, lambda u: RuntimeError("boom") if u != url(5) else None)
     out = tmp_path / "failed.json"
     rc = w.run("--worklist", _worklist(w, *ids), "--failed-out", str(out))
     assert rc != 0
     assert json.loads(out.read_text()) == {"failed": []}
-    assert url(4) not in w.fetched
+    assert url(5) not in w.fetched
     o = capsys.readouterr().out
-    assert "circuit breaker" in o and "RuntimeError" in o
+    assert "circuit breaker" in o and "probe" in o and "STOPPED" in o
+
+
+def test_a_four_crash_full_hash_run_writes_no_complete_record(w, monkeypatch):
+    for n in (1, 2, 3, 4):
+        w.add_card(n)
+    _crash_head(w, monkeypatch, lambda u: RuntimeError("boom"))
+    assert w.run(*_full(w)) != 0
+    assert not w.record.exists()
+
+
+def test_a_run_wide_error_stops_at_once_at_any_streak_length(w, tmp_path, monkeypatch):
+    err_cls = type("NoCredentialsError", (Exception,), {})
+    for crashed_before in (0, 1, 2, 3):
+        ids = [w.add_card(n) for n in range(1, 6)]
+        run_wide_url = url(crashed_before + 1)
+
+        def exc_for(u, run_wide_url=run_wide_url, crashed_before=crashed_before):
+            if u == run_wide_url:
+                return err_cls("no creds")
+            return RuntimeError("boom") if u in [url(n) for n in range(1, crashed_before + 1)] else None
+
+        _crash_head(w, monkeypatch, exc_for)
+        out = tmp_path / f"failed{crashed_before}.json"
+        assert w.run("--worklist", _worklist(w, *ids), "--failed-out", str(out)) != 0
+        assert json.loads(out.read_text()) == {"failed": []}
+        assert url(crashed_before + 2) not in w.fetched
+
+
+def test_a_streak_of_three_ending_the_card_list_is_charged_at_the_end(w, tmp_path, monkeypatch):
+    ids = [w.add_card(n) for n in (1, 2, 3)]
+    _crash_head(w, monkeypatch, lambda u: RuntimeError("boom"))
+    out = tmp_path / "failed.json"
+    assert w.run("--worklist", _worklist(w, *ids), "--failed-out", str(out)) != 0
+    assert json.loads(out.read_text())["failed"] == ids
 
 
 def test_a_success_resets_the_consecutive_crash_count(w, tmp_path, monkeypatch):
@@ -204,7 +251,7 @@ def _full(w):
 def test_a_full_hash_run_stopped_by_the_breaker_writes_no_complete_record(w, monkeypatch, capsys):
     for n in (1, 2, 3, 4):
         w.add_card(n)
-    _crash_head(w, monkeypatch, lambda u: RuntimeError("boom") if u != url(4) else None)
+    _crash_head(w, monkeypatch, lambda u: RuntimeError("boom"))
     rc = w.run(*_full(w))
     assert rc != 0
     assert not w.record.exists()
