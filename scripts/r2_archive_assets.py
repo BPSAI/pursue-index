@@ -249,11 +249,10 @@ def _process_card(
         body = Path(tmp) / "asset"
         ceiling = state.fetch_ceiling(hard_ceiling(rows))
         try:
-            state.pacer.wait()
             with for_card(card.card_id):
                 byte_sha, size = fetch_asset(
                     card.asset_url, body, max_bytes=ceiling, allowed_hosts=hosts,
-                    known_size=last_known_size(rows),
+                    known_size=last_known_size(rows), before_request=state.pacer.wait,
                 )
         except FetchOverCapError as exc:
             state.budget_hit = ceiling < hard_ceiling(rows)
@@ -553,7 +552,10 @@ def main(argv: list[str] | None = None) -> int:
             {"schema": GATE_MARKER_SCHEMA, "completed_at": started, "gated_row_ids": gated_ids},
         )
     # A refused host fails the run in every mode, the poll lane included.
-    return max(rc, drift_rc, staleness_outcome(args), 1 if state.unlisted_host else 0)
+    # A scoped run that failed a fetch exits 1: otherwise a card that always fails (a 404, say)
+    # stays on the retry backlog forever while the job reports success.
+    scoped_fail = 1 if is_scoped(args) and not args.dry_run and c["fail"] > 0 else 0
+    return max(rc, drift_rc, staleness_outcome(args), 1 if state.unlisted_host else 0, scoped_fail)
 
 
 if __name__ == "__main__":

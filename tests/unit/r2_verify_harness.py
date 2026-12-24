@@ -62,6 +62,8 @@ class World:
     def _fetch(self, u, dest, **_limits):
         """The streaming seam: write the body to ``dest``; return ``(sha256, size)``."""
         self.fetched.append(str(u))
+        if (before := _limits.get("before_request")) is not None:
+            before()  # the real fetch calls this once per request (no redirects here)
         body = self.bodies[str(u)]
         Path(dest).write_bytes(body)
         return sha(body), len(body)

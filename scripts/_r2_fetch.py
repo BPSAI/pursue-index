@@ -110,12 +110,17 @@ def hard_ceiling(rows: list[dict[str, Any]]) -> int:
     return MAX_ASSET_BYTES
 
 
-def _open(method: Callable[..., Any], url: str, allowed_hosts, **kw: Any) -> Any:
+def _open(
+    method: Callable[..., Any], url: str, allowed_hosts,
+    before_request: Callable[[], None] | None = None, **kw: Any,
+) -> Any:
     """Issue a request, following at most ``MAX_REDIRECTS`` redirects by hand.
 
     The host allowlist is checked on the original URL and on every redirect target
     before anything is requested from it, and the initial URL and every hop must be https. The
-    host is resolved first and refused when any address is not public. Returns the final (non-redirect) response.
+    host is resolved first and refused when any address is not public. ``before_request`` (when given)
+    is called before EVERY request, the first and each redirect hop, so a caller can pace hops.
+    Returns the final (non-redirect) response.
     """
     current = url
     for hop in range(MAX_REDIRECTS + 1):
@@ -124,6 +129,8 @@ def _open(method: Callable[..., Any], url: str, allowed_hosts, **kw: Any) -> Any
         parsed = parse_url(current)  # parsed once; every check and the request go by it
         check_host(parsed, allowed_hosts)
         addresses = check_resolved(parsed, allowed_hosts)
+        if before_request is not None:
+            before_request()
         resp = method(parsed.url, allow_redirects=False, **pinned(kw, parsed, addresses))
         location = (getattr(resp, "headers", None) or {}).get("location")
         if getattr(resp, "status_code", 200) not in _REDIRECT_STATUSES or not location:
@@ -162,7 +169,10 @@ class HeadResult(tuple):  # type: ignore[type-arg]
         return self
 
 
-def head_asset(url: Any, allowed_hosts: Collection[str] | AnyHost) -> HeadResult:
+def head_asset(
+    url: Any, allowed_hosts: Collection[str] | AnyHost,
+    before_request: Callable[[], None] | None = None,
+) -> HeadResult:
     """Return (content_length, etag, last_modified); all None on failure.
 
     Used as a cheap pre-flight check. ``url`` may be a pydantic ``HttpUrl`` or a
@@ -171,7 +181,8 @@ def head_asset(url: Any, allowed_hosts: Collection[str] | AnyHost) -> HeadResult
     """
     try:
         resp = _open(
-            cffi_requests.head, str(url), allowed_hosts, impersonate="chrome", timeout=30
+            cffi_requests.head, str(url), allowed_hosts, before_request,
+            impersonate="chrome", timeout=30,
         )
         if resp.status_code >= 400:
             return HeadResult((None, None, None))
@@ -194,6 +205,7 @@ def fetch_asset(
     allowed_hosts: Collection[str] | AnyHost,
     max_bytes: int,
     known_size: int | None = None,
+    before_request: Callable[[], None] | None = None,
 ) -> tuple[str, int]:
     """Stream a GET (curl_cffi Chrome impersonation) into ``dest``; return ``(sha256, size)``.
 
@@ -211,7 +223,8 @@ def fetch_asset(
     when unknown, never above ``max_bytes``) before the request, then the declared Content-Length
     once the response is in, each plus ``DISK_MARGIN_BYTES``. A full disk mid-stream (``ENOSPC``,
     or free space under the margin) raises ``InsufficientDiskError`` and removes the partial
-    file. Each violation raises ``FetchLimitError``.
+    file. Each violation raises ``FetchLimitError``. ``before_request`` is called before every
+    request, each redirect hop included.
     """
     dest = Path(dest)
     planned = expected_bytes(known_size, max_bytes, SIZE_GROWTH_FACTOR)
@@ -225,6 +238,7 @@ def fetch_asset(
             cffi_requests.get,
             str(url),
             allowed_hosts,
+            before_request,
             impersonate="chrome",
             timeout=TOTAL_CEILING_S,
             stream=True,

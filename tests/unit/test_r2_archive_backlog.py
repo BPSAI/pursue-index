@@ -139,3 +139,54 @@ def test_a_row_in_any_given_registry_counts_as_present(repo):
     branch.write_text(json.dumps(_row(b)) + "\n")
     assert repo.run("--registry", str(branch)) == 0
     assert repo.listed() == []
+
+
+# --- malformed input refuses cleanly ------------------------------------------------------
+
+
+@pytest.mark.parametrize("content", ["", "  \n\t\n"])
+def test_an_empty_last_known_file_takes_the_newest_snapshot_fallback(repo, capsys, content):
+    a = _card(1)
+    repo.snapshot(OLD, [a], fetched_at="2026-12-20T00:00:00Z")
+    repo.diff(OLD, [a["card_id"]])
+    (repo.snaps / "index.json").write_text(json.dumps({"snapshots": [
+        {"filename": f"{OLD}.json", "csv_sha256": OLD, "fetched_at": "2026-12-20T00:00:00Z"},
+    ]}))
+    repo.last_known.write_text(content)
+    assert repo.run() == 0
+    assert repo.listed() == [a["card_id"]]
+    assert "using the newest snapshot" in capsys.readouterr().err
+
+
+def _one_error_line(capsys, name: str) -> None:
+    err = capsys.readouterr().err
+    lines = [ln for ln in err.splitlines() if "[r2-backlog] ERROR:" in ln]
+    assert len(lines) == 1 and name in lines[0]
+    assert "Traceback" not in err
+
+
+def test_a_malformed_manifest_snapshot_is_refused_cleanly(repo, capsys):
+    (repo.snaps / f"{CUR}.json").write_text('{"cards": "not-a-list"}')
+    assert repo.run() == 1
+    _one_error_line(capsys, f"{CUR}.json")
+
+
+def test_a_malformed_tranche_diff_is_refused_cleanly(repo, capsys):
+    repo.snapshot(CUR, [_card(1)])
+    (repo.diffs / f"tranche-diff-{CUR[:12]}.json").write_text("{not json")
+    assert repo.run() == 1
+    _one_error_line(capsys, f"tranche-diff-{CUR[:12]}.json")
+
+
+def test_a_tranche_diff_of_the_wrong_shape_is_refused_cleanly(repo, capsys):
+    repo.snapshot(CUR, [_card(1)])
+    (repo.diffs / f"tranche-diff-{CUR[:12]}.json").write_text("[1, 2]")
+    assert repo.run() == 1
+    _one_error_line(capsys, f"tranche-diff-{CUR[:12]}.json")
+
+
+def test_a_malformed_registry_is_refused_cleanly(repo, capsys):
+    repo.snapshot(CUR, [_card(1)])
+    repo.registry.write_text("[1, 2]\n")
+    assert repo.run() == 1
+    _one_error_line(capsys, "registry.jsonl")

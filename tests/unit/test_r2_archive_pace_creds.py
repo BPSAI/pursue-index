@@ -87,3 +87,31 @@ def test_the_missing_credentials_message_names_every_account_alias(monkeypatch, 
     assert make_r2_client() is None
     out = capsys.readouterr().out
     assert all(k in out for k in ("CF_ACCOUNT_ID", "PURSUE_CF_ACCOUNT_ID", "R2_ACCOUNT_ID"))
+
+
+def test_a_scoped_run_with_a_failing_fetch_exits_one_but_an_unscoped_run_does_not(w, monkeypatch):
+    a = w.add_card(1)
+
+    def boom(u, dest, **_limits):
+        raise RuntimeError("404")
+
+    monkeypatch.setattr("r2_archive_assets.fetch_asset", boom)
+    wl = w.tmp / "worklist.txt"
+    wl.write_text(f"{a}\n")
+    assert w.run("--worklist", str(wl)) == 1
+    assert w.run() == 0  # unscoped: today's exit behaviour
+
+
+def test_the_archive_wires_the_pacer_into_the_fetch(w, monkeypatch):
+    w.add_card(1)
+    seen: list = []
+    real = w._fetch
+
+    def spy(u, dest, **limits):
+        seen.append(limits.get("before_request"))
+        return real(u, dest, **limits)
+
+    monkeypatch.setattr("r2_archive_assets.fetch_asset", spy)
+    assert w.run() == 0
+    assert len(seen) == 1 and seen[0].__name__ == "wait"
+    assert seen[0].__self__.__class__.__name__ == "Pacer"

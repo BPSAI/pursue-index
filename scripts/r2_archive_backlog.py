@@ -42,7 +42,8 @@ _DATA = repo_root() / "data"
 
 def current_manifest(last_known: Path, snapshots_dir: Path) -> Path:
     """The snapshot of the last-known sha, else the newest indexed snapshot."""
-    sha = last_known.read_text().split()[0] if last_known.is_file() else ""
+    words = last_known.read_text().split() if last_known.is_file() else []
+    sha = words[0] if words else ""  # an empty file is no sha: the newest-snapshot fallback applies
     path = snapshots_dir / f"{sha}.json"
     if sha and path.is_file():
         return path
@@ -61,8 +62,16 @@ def tranche_ids(diffs_dir: Path) -> dict[str, list[str]]:
     """``{sha12: card ids}`` for every tranche-diff on disk."""
     out: dict[str, list[str]] = {}
     for path in sorted(diffs_dir.glob("tranche-diff-*.json")):
-        out[path.stem.removeprefix("tranche-diff-")] = tranche_card_ids(json.loads(path.read_text()))
+        try:
+            ids = tranche_card_ids(json.loads(path.read_text()))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise ScopeError(f"malformed tranche-diff {path}: {_why(exc)}") from exc
+        out[path.stem.removeprefix("tranche-diff-")] = ids
     return out
+
+
+def _why(exc: Exception) -> str:
+    return f"{type(exc).__name__}: {str(exc).splitlines()[0] if str(exc) else 'invalid content'}"
 
 
 def missing_by_tranche(
@@ -83,7 +92,11 @@ def merged_registry(paths: list[Path]) -> dict[str, list[dict[str, Any]]]:
     """Every row of every registry, by card_id: a row in any of them is present."""
     out: dict[str, list[dict[str, Any]]] = {}
     for path in paths:
-        for cid, rows in load_registry(path).items():
+        try:
+            loaded = load_registry(path)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise ScopeError(f"malformed registry {path}: {_why(exc)}") from exc
+        for cid, rows in loaded.items():
             out.setdefault(cid, []).extend(rows)
     return out
 
@@ -111,13 +124,17 @@ def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
     try:
         manifest_path = current_manifest(args.last_known_sha, args.snapshots_dir)
+        try:
+            cards = list(load_manifest(manifest_path).cards)
+        except (OSError, ValueError, KeyError, TypeError) as exc:  # incl. JSON and schema errors
+            raise ScopeError(f"malformed manifest {manifest_path}: {_why(exc)}") from exc
+        found = missing_by_tranche(
+            cards, merged_registry(args.registry), tranche_ids(args.tranche_diffs_dir),
+            args.asset_types,
+        )
     except (ScopeError, OSError, ValueError) as exc:
         print(f"[r2-backlog] ERROR: {exc}", file=sys.stderr)
         return 1
-    cards = list(load_manifest(manifest_path).cards)
-    found = missing_by_tranche(
-        cards, merged_registry(args.registry), tranche_ids(args.tranche_diffs_dir), args.asset_types
-    )
     ids = sorted({i for v in found.values() for i in v})
     for sha12, tranche in found.items():
         print(f"[r2-backlog] tranche {sha12}: {len(tranche)} card(s) without a registry row",
