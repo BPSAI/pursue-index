@@ -26,7 +26,7 @@ import argparse
 import json
 from itertools import pairwise
 
-from _r2_run_state import _log_value
+from _r2_run_state import log_value
 from _r2_verdict_bundle import load_verdicts
 
 from pursue_index.byte_dispositions import (
@@ -91,10 +91,10 @@ def main(argv: list[str] | None = None) -> int:
         dispositions = load_byte_change_dispositions(args.dispositions)
         pairs = uncovered(history, dispositions, verdicts)
     except Exception as exc:  # noqa: BLE001 - a notice never fails the rebuild
-        print(f"NOTICE byte-history verdict check skipped: {type(exc).__name__}: {_log_value(exc)}")
+        print(f"NOTICE byte-history verdict check skipped: {type(exc).__name__}: {log_value(exc)}")
         return 0
     for card_id, pre, post in pairs:
-        print(f"NOTICE unverdicted byte change: {_log_value(card_id)} {_log_value(pre)} {_log_value(post)}")
+        print(f"NOTICE unverdicted byte change: {log_value(card_id)} {log_value(pre)} {log_value(post)}")
     print(f"byte-history verdict notice: {len(pairs)} uncovered pair(s)")
     return 0
 

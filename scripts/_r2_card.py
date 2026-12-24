@@ -26,7 +26,7 @@ from _r2_fetch import (
     rows_for_asset,
 )
 from _r2_registry import append_registry
-from _r2_run_state import RunState, _log_value, now_iso
+from _r2_run_state import RunState, log_value, now_iso
 
 from pursue_index.card_id import require_card_id
 
@@ -93,7 +93,7 @@ def _process_card(
     try:
         _build_keys(card, "0" * 64)
     except ValueError as exc:
-        print(f"[r2-archive] refused {_log_value(str(card.card_id)[:40])}: {_log_value(exc)}")
+        print(f"[r2-archive] refused {log_value(str(card.card_id)[:40])}: {log_value(exc)}")
         return "fail"
 
     # Only this asset's rows: a card's newest row may belong to another asset.
@@ -122,11 +122,11 @@ def _process_card(
                 )
         except FetchOverCapError as exc:
             state.budget_hit = ceiling < hard_ceiling(rows)
-            print(f"[r2-archive] over the hard ceiling {_log_value(card.card_id)}: {_log_value(exc)}")
+            print(f"[r2-archive] over the hard ceiling {log_value(card.card_id)}: {log_value(exc)}")
             return "fail"
         except Exception as exc:
             kind = "refused" if (r := isinstance(exc, FetchRefusedError)) else "fetch fail"
-            print(f"[r2-archive] {kind} {_log_value(card.card_id)}: {_log_value(exc)}")
+            print(f"[r2-archive] {kind} {log_value(card.card_id)}: {log_value(exc)}")
             return "refused" if r else "fail"
         state.note_growth(card.card_id, last_known_size(rows), size, byte_cap(rows))
         state.note_hashed(size, encoded=getattr(head, "encoded", False))
