@@ -182,11 +182,12 @@ jobs:
         # or updated with it never gets the required `pytest` check and can't
         # land. Minted only when the commit step below will actually run
         # (the commit step exits before any push when the history file is
-        # absent, so the mint is skipped then too; not a bare `always()`), scoped to this repo,
+        # absent, so the mint is skipped then too; `!cancelled()`, not `always()`, so a
+        # cancelled run does not mint), scoped to this repo,
         # contents+PR write only. A failed mint is reported by its own alert
         # step below; the push and PR then fall back to GITHUB_TOKEN.
         # app-id, not client-id: the CI_APP_ID secret holds the App ID.
-        if: always() && hashFiles('data/wayback-history.json') != ''
+        if: ${{ !cancelled() && hashFiles('data/wayback-history.json') != '' }}
         id: app-token
         # continue-on-error: a failed mint must not turn the run red; the push
         # falls back to the workflow token and the alert step below keys on
@@ -204,9 +205,10 @@ jobs:
         # H2: stage the file BEFORE the diff so newly-created (untracked)
         # history files are detected. ``git diff --quiet <path>`` does
         # not catch untracked files; ``git diff --cached --quiet`` does.
-        # H3: the commit-back step's own ``if: always()`` makes it run even
+        # H3: the commit-back step's own ``if: !cancelled()`` makes it run even
         # when the save step produced ``::warning::`` annotations
-        # (per-URL failure should not lose freshness state). The mint step
+        # (per-URL failure should not lose freshness state), but not when
+        # the run was cancelled. The mint step
         # above is continue-on-error, so a failed mint does not stop it:
         # it pushes with the workflow token and the alert step reports it.
         #
@@ -217,7 +219,7 @@ jobs:
         # or rebase onto main: the script writes the history file
         # incrementally, so it is set aside, the tree is moved to the
         # branch tip, and the file is put back before staging.
-        if: always()
+        if: ${{ !cancelled() }}
         id: commit
         env:
           WAYBACK_BRANCH: wayback/history
@@ -278,7 +280,7 @@ jobs:
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
       - name: Keep one open wayback/history PR
-        if: always() && (steps.commit.outputs.on_origin == 'true' || steps.commit.outputs.pushed == 'true')
+        if: ${{ !cancelled() && (steps.commit.outputs.on_origin == 'true' || steps.commit.outputs.pushed == 'true') }}
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           MINT_OUTCOME: ${{ steps.app-token.outcome }}
@@ -310,7 +312,7 @@ jobs:
         # push and PR steps above fall back to GITHUB_TOKEN, so the bot branch
         # still updates, but required checks will not run on that PR until
         # the operator restores the App secrets.
-        if: always() && steps.app-token.outcome == 'failure'
+        if: ${{ !cancelled() && steps.app-token.outcome == 'failure' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

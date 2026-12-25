@@ -497,4 +497,54 @@ def test_tranche_poll_failure_comment_carries_time_and_error_class() -> None:
     comment_line_start = run_block.find("gh issue comment")
     comment_snippet = run_block[comment_line_start:comment_line_start + 300]
     assert "ERROR_CLASS" in comment_snippet
-    assert "now" in comment_snippet or "ERROR_CLASS" in comment_snippet
+    # The body must actually carry the run's timestamp and run URL (not just
+    # name variables that are defined elsewhere).
+    assert "${now}" in comment_snippet, comment_snippet
+    assert "${RUN_URL}" in comment_snippet, comment_snippet
+    assert 'now=$(date -u +%Y-%m-%dT%H:%M:%SZ)' in run_block
+    assert "RUN_URL" in env and "github.run_id" in str(env["RUN_URL"])
+
+
+def _close_step(label: str) -> dict:
+    steps = _load_steps()
+    found = [
+        s for s in steps
+        if "gh issue close" in str(s.get("run", "")) and label in str(s.get("run", ""))
+    ]
+    assert len(found) == 1, f"want exactly one close step for {label}, got {len(found)}"
+    return found[0]
+
+
+def test_outage_issue_closes_when_the_poll_recovers() -> None:
+    """A stale open tranche-poll-failure issue used to absorb later, unrelated
+    outages as comments. A healthy poll run must close every open one."""
+    steps = _load_steps()
+    step = _close_step("tranche-poll-failure")
+    cond = " ".join(str(step.get("if", "")).split())
+    assert "steps.poll.outcome == 'success'" in cond, cond
+    assert "steps.poll.outputs.status != 'failed'" in cond or "status != 'failed'" in cond, cond
+    assert "failure" not in cond, cond
+    run = str(step["run"])
+    assert "--label tranche-poll-failure" in run and "--state open" in run
+    assert "--limit" in run, "gh issue list must bound results"
+    assert "gh issue close" in run and "--comment" in run
+    assert "RUN_URL" in run and "github.run_id" in str(step["env"]["RUN_URL"])
+    assert "secrets.GITHUB_TOKEN" in str(step["env"]["GH_TOKEN"])
+    # Only after the open-issue step, so a failing run never closes its own issue.
+    assert steps.index(step) > _step_index(steps, "Open tranche-poll-failure issue")
+
+
+def test_outage_close_step_spares_the_tranche_ready_issue() -> None:
+    """The label is shared with the snapshot job's "[poll] tranche-ready record
+    refused" issue; only this lane's own "PURSUE poll ..." issues may be closed."""
+    run = str(_close_step("tranche-poll-failure")["run"])
+    assert 'startswith("PURSUE poll")' in run or "startswith('PURSUE poll')" in run
+
+
+def test_pdf_health_issue_closes_when_the_pdf_lane_recovers() -> None:
+    step = _close_step("pdf-health-failure")
+    cond = " ".join(str(step.get("if", "")).split())
+    assert "steps.pdf_health.outcome == 'success'" in cond, cond
+    run = str(step["run"])
+    assert "--label pdf-health-failure" in run and "--state open" in run
+    assert "--comment" in run and "RUN_URL" in run
