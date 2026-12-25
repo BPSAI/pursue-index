@@ -14,9 +14,20 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import ship_preflight_ocr  # type: ignore[import-not-found] # noqa: E402
 
 
+class _OkClient:
+    class models:  # noqa: N801 - mirrors the SDK attribute
+        @staticmethod
+        def list(**_: object) -> list:
+            return []
+
+
+def _ok_factory(**_: object) -> _OkClient:
+    return _OkClient()
+
+
 def test_preflight_passes_with_the_operated_flags_and_a_key() -> None:
     argv = ["--engine", "llm-dots", "--concurrency", "8"]
-    assert ship_preflight_ocr.main(argv, {"ANTHROPIC_API_KEY": "present"}) == 0
+    assert ship_preflight_ocr.main(argv, {"ANTHROPIC_API_KEY": "present"}, _ok_factory) == 0
 
 
 def test_preflight_refuses_without_a_key() -> None:
@@ -33,7 +44,7 @@ def test_preflight_reads_the_effective_config_from_the_env_when_flags_are_omitte
     stale = {"ANTHROPIC_API_KEY": "k", "PURSUE_OCR_ENGINE": "auto", "PURSUE_OCR_LLM_CONCURRENCY": "8"}
     assert ship_preflight_ocr.main([], stale) == 1
     good = {"ANTHROPIC_API_KEY": "k", "PURSUE_OCR_ENGINE": "llm-dots", "PURSUE_OCR_LLM_CONCURRENCY": "8"}
-    assert ship_preflight_ocr.main([], good) == 0
+    assert ship_preflight_ocr.main([], good, _ok_factory) == 0
     assert ship_preflight_ocr.main([], {"ANTHROPIC_API_KEY": "k"}) == 1  # nothing configured
 
 
@@ -70,7 +81,7 @@ def test_runbook_ocr_step_gives_the_operated_in_flight_limits() -> None:
 @pytest.mark.usefixtures("profile_on_disk")
 def test_preflight_passes_with_a_named_profile_and_no_key() -> None:
     argv = ["--engine", "llm-dots", "--concurrency", "8"]
-    assert ship_preflight_ocr.main(argv, {"ANTHROPIC_PROFILE": "test-profile"}) == 0
+    assert ship_preflight_ocr.main(argv, {"ANTHROPIC_PROFILE": "test-profile"}, _ok_factory) == 0
 
 
 def test_preflight_does_not_count_a_shared_profile_name() -> None:
