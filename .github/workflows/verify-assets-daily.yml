@@ -201,8 +201,9 @@ jobs:
         # condition, already OR'd in below) was true, so that half adds no
         # case this OR doesn't already cover. Scoped to this repo,
         # contents+PR write only. app-id, not client-id: the CI_APP_ID
-        # secret holds the App ID. Not a bare `always()`: it is minted only when a
-        # push or PR will happen. A failed mint is continue-on-error: it does
+        # secret holds the App ID. Not a bare guard: it is minted only when a
+        # push or PR will happen, and `!cancelled()` (not `always()`) keeps a
+        # cancelled run from minting. A failed mint is continue-on-error: it does
         # not stop later steps or mark the run red, and its own alert step
         # below reports it.
         id: app-token
@@ -211,7 +212,7 @@ jobs:
         # this step's `outcome` (still `failure`, unlike its `conclusion`).
         continue-on-error: true
         if: >-
-          always() && (((steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
+          !cancelled() && (((steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
           && steps.wt.outcome == 'success')
           || steps.wt.outputs.on_origin == 'true')
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
@@ -236,7 +237,7 @@ jobs:
         # last step.
         id: registry_commit
         if: >-
-          always() && (steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
+          !cancelled() && (steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
           && steps.wt.outcome == 'success'
         continue-on-error: true
         env:
@@ -293,7 +294,7 @@ jobs:
 
       - name: Keep one open verify/registry PR
         id: verify_pr
-        if: always() && (steps.wt.outputs.on_origin == 'true' || steps.registry_commit.outputs.appended == 'true')
+        if: ${{ !cancelled() && (steps.wt.outputs.on_origin == 'true' || steps.registry_commit.outputs.appended == 'true') }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
@@ -326,7 +327,7 @@ jobs:
         # push and PR steps above fall back to GITHUB_TOKEN, so the bot branch
         # still updates, but required checks will not run on that PR until
         # the operator restores the App secrets.
-        if: always() && steps.app-token.outcome == 'failure'
+        if: ${{ !cancelled() && steps.app-token.outcome == 'failure' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -353,7 +354,7 @@ jobs:
         # asset's bytes changed without the CSV changing — exactly the
         # threat we're watching for. Open an issue so the operator
         # sees it on first sign-in. Dedup guard avoids spamming.
-        if: always() && (steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
+        if: ${{ !cancelled() && (steps.verify.outcome == 'success' || steps.verify.outcome == 'failure') }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -420,7 +421,7 @@ jobs:
         # touching upstream. This issue alerts the operator with the
         # exact diff so they can roll the current-pointer back from
         # archive/<sha>.<ext>.
-        if: always() && steps.verify_preserved.outcome != 'success'
+        if: ${{ !cancelled() && steps.verify_preserved.outcome != 'success' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -447,9 +448,9 @@ jobs:
             --body "$(printf 'A /removed preservation copy in R2 no longer matches its pinned byte_sha. This is tampering inside our control plane (not upstream). Roll the current-pointer back from archive/<sha>.<ext>.\n\nReport excerpt:\n```\n%s\n```\n\nRun log: %s' "$report_excerpt" "$RUN_URL")"
 
       - name: Verify latest signed registry-root tag
-        # always(): a failed App-token mint above must not skip this check or
-        # the signing alerts that read its output.
-        if: always()
+        # !cancelled(): a failed App-token mint above must not skip this check or
+        # the signing alerts that read its output, but a cancelled run skips it.
+        if: ${{ !cancelled() }}
         # Sprint 4e Phase 4 + 2nd fix-pass. Tier-2 signature gate:
         # every promote bumps data/registry-root.txt and the operator
         # signs a ``registry-root-YYYY-MM-DD-HHMM`` git tag whose tree
@@ -570,7 +571,7 @@ jobs:
         # to check the OPERATOR_ALLOWED_SIGNERS secret (the trust
         # anchor) for key rotation in progress, then assume tier-2
         # tampering if no rotation is expected.
-        if: always() && steps.signing.outputs.signing_state == 'failed'
+        if: ${{ !cancelled() && steps.signing.outputs.signing_state == 'failed' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FAILED_TAG: ${{ steps.signing.outputs.failed_tag }}
@@ -614,7 +615,7 @@ jobs:
         # HEAD. The next daily cron auto-resolves the issue (matching
         # signed root → no issue creation; existing one stays open
         # until the operator closes it OR a fresh promote happens).
-        if: always() && steps.signing.outputs.signing_state == 'stale'
+        if: ${{ !cancelled() && steps.signing.outputs.signing_state == 'stale' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STALE_TAG: ${{ steps.signing.outputs.failed_tag }}
@@ -644,7 +645,7 @@ jobs:
         # still end red.
         id: propagate
         if: >-
-          always() && (steps.wt.outcome == 'failure' ||
+          !cancelled() && (steps.wt.outcome == 'failure' ||
           steps.verify.outcome == 'failure' ||
           steps.registry_commit.outcome == 'failure' ||
           steps.verify_pr.outcome == 'failure')

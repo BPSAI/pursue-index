@@ -780,6 +780,33 @@ jobs:
             --body  "$ISSUE_BODY" \
             --label "$ISSUE_LABELS"
 
+      - name: Close recovered tranche-poll-failure issues
+        # Recovery closes the outage issue. The step above comments on an
+        # open issue instead of opening another, so without a close step a
+        # stale open issue would absorb every later, unrelated outage as a
+        # comment. On the first healthy poll (the poll step succeeded and
+        # did not report `failed`), close each open outage issue with a short
+        # comment linking the run; the next outage then finds none open and
+        # opens a fresh one. Only this lane's own issues ("PURSUE poll ...")
+        # are closed: the snapshot job's "[poll] tranche-ready record
+        # refused" issue shares the label and is for the operator to close.
+        if: ${{ !cancelled() && steps.poll.outcome == 'success' && steps.poll.outputs.status != 'failed' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          open_issues=$(gh issue list \
+            --label tranche-poll-failure --state open --limit 100 \
+            --json number,title 2>/dev/null \
+            | jq -r '.[] | select(.title | startswith("PURSUE poll")) | .number' \
+            2>/dev/null || echo "")
+          for n in $open_issues; do
+            gh issue close "$n" \
+              --comment "Poll recovered at ${now}; closing. Run: ${RUN_URL}" \
+              || echo "::warning::could not close tranche-poll-failure issue #${n}"
+          done
+
       # PDF surveillance lane is independent of CSV: continue-on-error on both
       # steps means a PDF crash never suppresses CSV issue creation, and vice
       # versa. Ordering after CSV is purely for log-readability — readers
@@ -851,6 +878,25 @@ jobs:
             --title "[health] PDF fetch failed (sentinel ping)" \
             --label "pdf-health-failure" \
             --body "$BODY"
+
+      - name: Close recovered pdf-health-failure issues
+        # Same dedup as above (one open issue per outage, no per-tick
+        # duplicates), so the same recovery rule: when the sentinel fetch
+        # succeeds, close the open issue(s) with a comment linking the run,
+        # so a later outage opens a fresh issue.
+        if: ${{ !cancelled() && steps.pdf_health.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          open_issues=$(gh issue list --label pdf-health-failure --state open --limit 100 \
+            --json number --jq '.[].number' 2>/dev/null || echo "")
+          for n in $open_issues; do
+            gh issue close "$n" \
+              --comment "PDF fetch recovered at ${now}; closing. Run: ${RUN_URL}" \
+              || echo "::warning::could not close pdf-health-failure issue #${n}"
+          done
 
       - name: Propagate failure exit code
         # Workflow goes red on EITHER failure mode (CSV poll OR PDF health).

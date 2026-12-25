@@ -125,12 +125,14 @@ def test_app_token_with_block_has_exactly_the_required_keys(name, job_id, push_i
 
 def _norm_cond(cond) -> str:
     """Whitespace-collapsed ``if:`` expression text for substring checks."""
-    return re.sub(r"\s+", "", str(cond or ""))
+    text = re.sub(r"\s+", "", str(cond or ""))
+    return text[3:-2] if text.startswith("${{") and text.endswith("}}") else text
 
 
 def _strip_leading_always(cond: str) -> str:
-    """Drop one leading ``always() &&`` conjunct (already whitespace-collapsed)."""
-    return re.sub(r"^always\(\)&&", "", cond, count=1)
+    """Drop one leading ``!cancelled() &&`` (or legacy ``always() &&``) conjunct
+    (already whitespace-collapsed)."""
+    return re.sub(r"^(?:!cancelled\(\)|always\(\))&&", "", cond, count=1)
 
 
 @pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
@@ -148,9 +150,9 @@ def test_app_token_if_covers_the_push_steps_condition_and_runs_first(
     app_cond = _norm_cond(app_token.get("if"))
     push_core = _strip_leading_always(_norm_cond(push_step.get("if")))
     assert push_core in app_cond, (name, app_cond, push_core)
-    # always() on the push step must still gate the app-token step.
-    if "always()" in _norm_cond(push_step.get("if")):
-        assert "always()" in app_cond, name
+    # The push step's !cancelled() guard must still gate the app-token step.
+    assert "!cancelled()" in _norm_cond(push_step.get("if")), name
+    assert "!cancelled()" in app_cond, name
 
     app_token_idx = next(i for i, s in enumerate(steps) if s is app_token)
     push_idx = next(i for i, s in enumerate(steps) if s is push_step)
@@ -235,11 +237,11 @@ def test_app_token_if_is_or_of_push_and_pr_conditions(name, job_id, push_id, pr_
         covered = operand in app_cond or push_output_ref in operand
         assert covered, (name, "uncovered PR operand", operand, app_cond)
 
-    # always() appears on the combined condition iff either operand had it.
-    had_always = "always()" in _norm_cond(push_step.get("if")) or "always()" in _norm_cond(
+    # !cancelled() appears on the combined condition iff either operand had it.
+    had_guard = "!cancelled()" in _norm_cond(push_step.get("if")) or "!cancelled()" in _norm_cond(
         pr_step.get("if")
     )
-    assert ("always()" in app_cond) == had_always, name
+    assert ("!cancelled()" in app_cond) == had_guard, name
 
 
 @pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
@@ -462,7 +464,7 @@ def test_git_config_get_all_returns_reset_then_app_header_last(
 # --------------------------------------------------------------------------
 
 FALLBACK_EXPR = "${{ steps.app-token.outputs.token || github.token }}"
-FAILURE_ALERT_COND = "always()&&steps.app-token.outcome=='failure'"
+FAILURE_ALERT_COND = "!cancelled()&&steps.app-token.outcome=='failure'"
 
 
 def _steps_after_token(name: str, job_id: str) -> list[dict]:
@@ -471,26 +473,40 @@ def _steps_after_token(name: str, job_id: str) -> list[dict]:
     return steps[idx + 1 :]
 
 
+def _post_mint_steps(name: str, job_id: str) -> list[dict]:
+    """The mint step itself plus every step after it."""
+    steps = _steps(name, job_id)
+    idx = next(i for i, s in enumerate(steps) if s.get("id") == "app-token")
+    return steps[idx:]
+
+
 @pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
-def test_every_step_after_the_token_step_runs_on_always(name, job_id, push_id, pr_id) -> None:
+def test_every_step_after_the_token_step_runs_on_not_cancelled(
+    name, job_id, push_id, pr_id
+) -> None:
     """A hard-failed mint must not skip any later step (default `success()`),
-    least of all the issue-opening integrity alerts."""
-    after = _steps_after_token(name, job_id)
-    assert after, name
+    least of all the issue-opening integrity alerts; a cancelled run must not
+    run them either, so the guard is `!cancelled()`, never a bare `always()`."""
+    after = _post_mint_steps(name, job_id)
+    assert len(after) > 1, name
     for step in after:
         cond = _norm_cond(step.get("if"))
-        assert cond.startswith("always()"), (name, step.get("name"), step.get("if"))
+        where = (name, step.get("name"), step.get("if"))
+        assert cond.startswith("!cancelled()"), where
+        assert "always()" not in cond, where
 
 
 @pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
-def test_issue_opening_steps_after_the_token_step_run_on_always(
+def test_issue_opening_steps_after_the_token_step_run_on_not_cancelled(
     name, job_id, push_id, pr_id
 ) -> None:
     issue_steps = [s for s in _steps_after_token(name, job_id) if "gh issue" in str(s.get("run"))]
+    assert issue_steps, name
     if name == "verify-assets-daily.yml":
         assert len(issue_steps) >= 5, "overlay, tamper, signing failed, signing stale, token alert"
     for step in issue_steps:
-        assert _norm_cond(step.get("if")).startswith("always()"), (name, step.get("name"))
+        cond = _norm_cond(step.get("if"))
+        assert cond.startswith("!cancelled()") and "always()" not in cond, (name, step.get("name"))
 
 
 def _failure_alert_steps(name: str, job_id: str) -> list[dict]:
@@ -525,7 +541,8 @@ def test_token_step_is_not_bare_always_and_covers_its_consumers(
 ) -> None:
     app_token = _app_token_step(name, job_id)
     app_cond = _norm_cond(app_token.get("if"))
-    assert app_cond and app_cond != "always()", name
+    assert app_cond and app_cond not in ("always()", "!cancelled()"), name
+    assert app_cond.startswith("!cancelled()") and "always()" not in app_cond, name
 
     consumers = [
         s
@@ -535,8 +552,14 @@ def test_token_step_is_not_bare_always_and_covers_its_consumers(
     assert len(consumers) == 2, name
     push_output_ref = f"steps.{push_id}.outputs."
     for consumer in consumers:
-        core = _strip_wrapping_parens(_strip_leading_always(_norm_cond(consumer.get("if"))))
-        for operand in _split_top_level_or(core):
+        full = _norm_cond(consumer.get("if"))
+        # Not vacuous: a consumer with no condition at all must fail, not match trivially.
+        assert full, (name, "token consumer has an empty if:", consumer.get("name"))
+        guard = "!cancelled()"
+        assert full.startswith(guard) and guard in app_cond, (name, full, app_cond)
+        core = _strip_wrapping_parens(_strip_leading_always(full))
+        for operand in _split_top_level_or(core) if core else []:
+            assert operand, (name, "empty operand", full)
             assert operand in app_cond or push_output_ref in operand, (name, operand, app_cond)
 
 
@@ -607,3 +630,17 @@ def test_no_comment_describes_the_token_step_as_if_always(name, job_id, push_id,
         if ln.lstrip().startswith("#"):
             assert "``if: always()`` ensures the commit-back" not in ln, name
             assert "every later step runs on `always()`" not in ln, name
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
+def test_no_comment_claims_always_for_post_mint_steps(name, job_id, push_id, pr_id) -> None:
+    """Post-mint steps run on `!cancelled()` now; comments must not say `always()`
+    describes them (the pdf/poll workflows are out of scope here)."""
+    text = (WORKFLOWS_DIR / name).read_text()
+    for ln in text.splitlines():
+        if ln.lstrip().startswith("#"):
+            assert "already gated on `always()`" not in ln, (name, ln)
+            assert "Later steps use always()" not in ln, (name, ln)
+            assert "always(): a failed" not in ln, (name, ln)
+            assert "own ``if: always()``" not in ln, (name, ln)
+            assert "``if: always()``" not in ln, (name, ln)

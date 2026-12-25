@@ -4,7 +4,7 @@ Locks in the fixes from PR #65 review (H2/H3/H4/L3/L4):
 
 * H2: commit-back step must ``git add`` BEFORE diff-checking so newly
   created (untracked) history files trigger a commit.
-* H3: commit-back step has ``if: always()`` so per-URL failures still
+* H3: commit-back step has ``if: !cancelled()`` so per-URL failures still
   persist freshness state.
 * H4: commit-back step ``git pull --rebase`` before ``git push`` so a
   concurrent registry writer doesn't lose to a non-fast-forward.
@@ -46,8 +46,8 @@ def test_workflow_yaml_parses() -> None:
 def test_commit_step_has_if_always() -> None:
     """H3: commit-back must run even when the prior step emitted warnings."""
     step = _commit_back_step()
-    assert step.get("if") == "always()", (
-        "H3: commit-back step must use `if: always()` so per-URL warnings "
+    assert step.get("if") == "${{ !cancelled() }}", (
+        "H3: commit-back step must use `if: !cancelled()` so per-URL warnings "
         "do not skip the freshness-state persistence"
     )
 
@@ -155,7 +155,7 @@ def test_pr_step_opens_one_pr_only_when_none_is_open() -> None:
     # GITHUB_TOKEN), so its pull_request event actually starts the required
     # check -- see tests/unit/test_bot_pr_app_token.py.
     assert step["env"]["GH_TOKEN"] == "${{ steps.app-token.outputs.token || github.token }}"
-    assert "always()" in step["if"]
+    assert "!cancelled()" in step["if"] and "always()" not in step["if"]
 
 
 def test_permissions_allow_pr_but_not_more() -> None:
