@@ -127,6 +127,90 @@ def anthropic_credential_present(env: Mapping[str, str] | None = None) -> bool:
     return "profile" not in credential or _profile_builds_a_client(credential)
 
 
+_WORKS_TIMEOUT_SECONDS = 10.0
+
+_NOT_SIGNED_IN = (
+    "the Anthropic profile is not signed in: its login is missing, has ended, or "
+    "could not be refreshed, so OCR would fail card by card. Fix: run "
+    "`ant auth login --profile <name>`, or unset ANTHROPIC_PROFILE to use "
+    "ANTHROPIC_API_KEY. There is no bypass."
+)
+_REJECTED = (
+    "Anthropic rejected the credential (401/403): the key or sign-in is invalid, "
+    "revoked or not permitted. Fix: sign in again with "
+    "`ant auth login --profile <name>`, or set a valid ANTHROPIC_API_KEY. "
+    "There is no bypass."
+)
+_UNREACHABLE = (
+    "Anthropic could not be reached to check the credential (connection error or "
+    "timeout), so OCR spend is refused rather than assumed to work. Fix: check "
+    "the network and retry. There is no bypass."
+)
+_UNVERIFIED = (
+    "the Anthropic credential could not be checked (the SDK is missing, or the "
+    "client could not be built or answered unexpectedly). Fix: install the "
+    "anthropic package and confirm the profile or key. There is no bypass."
+)
+
+
+def _failure_cause(exc: BaseException) -> str:
+    """A path-free refusal for ``exc``; the SDK's own text is never used."""
+    names = {klass.__name__ for klass in type(exc).__mro__}
+    if names & {"AuthenticationError", "PermissionDeniedError"}:
+        return _REJECTED
+    if "APIConnectionError" in names:
+        return _UNREACHABLE
+    return _UNVERIFIED
+
+
+def anthropic_credential_works(
+    env: Mapping[str, str] | None = None,
+    *,
+    client_factory: Callable[..., Any] | None = None,
+) -> bool | str:
+    """Whether the credential authenticates: ``True``, else a path-free cause.
+
+    Resolves the credential as ``anthropic_credential_present`` does, then sends
+    ONE free request (``client.models.list(limit=1)``, no retries, 10 s timeout)
+    through ``refusing_unsigned_profile``. The failure string names the cause
+    (not signed in, rejected 401/403, unreachable) and never carries SDK text.
+    ``client_factory`` replaces ``anthropic.Anthropic`` (tests; no network).
+    """
+    try:
+        if env is not None and env is not os.environ:
+            profile = _profile_from(env.get("ANTHROPIC_PROFILE"))
+            key = (env.get("ANTHROPIC_API_KEY") or "").strip()
+            if profile:
+                credential = {"profile": profile}
+            elif key:
+                credential = {"api_key": key}
+            else:
+                raise MissingAnthropicCredentialError(_NO_CREDENTIAL)
+        else:
+            credential = anthropic_client_kwargs()
+        factory = client_factory
+        if factory is None:
+            import anthropic
+
+            factory = anthropic.Anthropic
+        client = refusing_unsigned_profile(
+            lambda: factory(
+                **credential, max_retries=0, timeout=_WORKS_TIMEOUT_SECONDS
+            )
+        )
+        try:
+            refusing_unsigned_profile(lambda: client.models.list(limit=1))
+        finally:
+            close = getattr(client, "close", None)
+            if callable(close):
+                close()
+    except MissingAnthropicCredentialError as exc:
+        return _NO_CREDENTIAL if str(exc) == _NO_CREDENTIAL else _NOT_SIGNED_IN
+    except Exception as exc:  # noqa: BLE001 - every failure refuses, none echoes
+        return _failure_cause(exc)
+    return True
+
+
 def _profile_builds_a_client(credential: dict[str, str]) -> bool:
     try:
         import anthropic

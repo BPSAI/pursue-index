@@ -17,6 +17,16 @@ sys.path.insert(0, str(_SCRIPTS))
 import ship_preflight_ocr  # type: ignore[import-not-found]  # noqa: E402
 
 
+def _ok_factory(**_: object) -> object:
+    class _Client:
+        class models:  # noqa: N801
+            @staticmethod
+            def list(**_: object) -> list:
+                return []
+
+    return _Client()
+
+
 @pytest.mark.usefixtures("pursue_data_root")
 def test_from_diff_spend_accepts_settings_only_key(tmp_path, monkeypatch) -> None:
     diff_dir = tmp_path / "plans"
@@ -41,7 +51,7 @@ def test_ship_preflight_script_accepts_settings_only_key(monkeypatch) -> None:
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.setattr(settings._real(), "anthropic_api_key", SecretStr("dummy-settings-key"))
     argv = ["--engine", "llm-dots", "--concurrency", "8"]
-    assert ship_preflight_ocr.main(argv) == 0
+    assert ship_preflight_ocr.main(argv, None, _ok_factory) == 0
 
 
 def test_ship_preflight_script_refuses_with_no_key_anywhere(monkeypatch) -> None:
@@ -60,7 +70,7 @@ def test_ship_preflight_script_accepts_a_settings_only_profile(monkeypatch) -> N
     monkeypatch.setattr(settings._real(), "anthropic_api_key", SecretStr(""))
     monkeypatch.setattr(settings._real(), "anthropic_profile", "test-profile")
     argv = ["--engine", "llm-dots", "--concurrency", "8"]
-    assert ship_preflight_ocr.main(argv) == 0
+    assert ship_preflight_ocr.main(argv, None, _ok_factory) == 0
 
 
 @pytest.mark.usefixtures("pursue_data_root", "profile_on_disk")
