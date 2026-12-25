@@ -23,6 +23,13 @@ from __future__ import annotations
 
 import sys
 
+# Deliberately different from SKIP_SAFE_PREFIXES in scripts/ci_code_paths_changed.py.
+# That list skips the whole required pytest job; this one only downgrades the
+# dependency-free workflow tests from block to warn. web/public/og/ and
+# web/src/content/finds/ are data roots here but must not be skip-safe there,
+# because the suite validates finds and OG content. Each file is loaded alone
+# from the base commit, so neither may import the other's list.
+# tests/unit/test_data_only_lists_differ.py pins these differences.
 DATA_ROOTS = (
     "data/",
     "web/src/data/",
