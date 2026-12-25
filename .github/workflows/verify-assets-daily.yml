@@ -202,9 +202,14 @@ jobs:
         # case this OR doesn't already cover. Scoped to this repo,
         # contents+PR write only. app-id, not client-id: the CI_APP_ID
         # secret holds the App ID. Not a bare `always()`: it is minted only when a
-        # push or PR will happen, and a failed mint is reported by its own alert
-        # step below while every later step runs on `always()`.
+        # push or PR will happen. A failed mint is continue-on-error: it does
+        # not stop later steps or mark the run red, and its own alert step
+        # below reports it.
         id: app-token
+        # continue-on-error: a failed mint must not turn the run red; the push
+        # falls back to the workflow token and the alert step below keys on
+        # this step's `outcome` (still `failure`, unlike its `conclusion`).
+        continue-on-error: true
         if: >-
           always() && (((steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
           && steps.wt.outcome == 'success')
@@ -271,7 +276,9 @@ jobs:
             if [ "$MINT_OUTCOME" != "success" ]; then
               echo "::warning::App token mint outcome: ${MINT_OUTCOME}. Pushing with the workflow token; required checks will not run on that PR."
             fi
+            # Only the raw token is masked automatically; the next line masks the encoded value.
             basic=$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)
+            echo "::add-mask::${basic}"
             export GIT_CONFIG_COUNT=2
             export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
             export GIT_CONFIG_VALUE_0=""

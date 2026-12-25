@@ -72,6 +72,7 @@ on:
 permissions:
   contents: write        # push wayback/history (never main)
   pull-requests: write   # keep the single wayback/history PR open
+  issues: write         # open the bot-app-token-failed alert issue
 
 # cancel-in-progress: false, so a new run never cancels a run in
 # progress. A run takes hours (Wayback's /save/ is ~60 s per URL), and
@@ -187,6 +188,10 @@ jobs:
         # app-id, not client-id: the CI_APP_ID secret holds the App ID.
         if: always() && hashFiles('data/wayback-history.json') != ''
         id: app-token
+        # continue-on-error: a failed mint must not turn the run red; the push
+        # falls back to the workflow token and the alert step below keys on
+        # this step's `outcome` (still `failure`, unlike its `conclusion`).
+        continue-on-error: true
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ secrets.CI_APP_ID }}
@@ -199,9 +204,11 @@ jobs:
         # H2: stage the file BEFORE the diff so newly-created (untracked)
         # history files are detected. ``git diff --quiet <path>`` does
         # not catch untracked files; ``git diff --cached --quiet`` does.
-        # H3: ``if: always()`` ensures the commit-back step runs even
+        # H3: the commit-back step's own ``if: always()`` makes it run even
         # when the save step produced ``::warning::`` annotations
-        # (per-URL failure should not lose freshness state).
+        # (per-URL failure should not lose freshness state). The mint step
+        # above is continue-on-error, so a failed mint does not stop it:
+        # it pushes with the workflow token and the alert step reports it.
         #
         # SEC-004: main refuses a direct push, so the commit goes on the
         # rolling ``wayback/history`` branch: built on its tip when it
@@ -258,7 +265,9 @@ jobs:
           if [ "$MINT_OUTCOME" != "success" ]; then
             echo "::warning::App token mint outcome: ${MINT_OUTCOME}. Pushing with the workflow token; required checks will not run on that PR."
           fi
+          # Only the raw token is masked automatically; the next line masks the encoded value.
           basic=$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)
+          echo "::add-mask::${basic}"
           export GIT_CONFIG_COUNT=2
           export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
           export GIT_CONFIG_VALUE_0=""

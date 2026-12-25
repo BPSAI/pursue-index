@@ -43,6 +43,7 @@ on:
 permissions:
   contents: write       # push verify/registry (never main)
   pull-requests: write  # keep the single verify/registry PR open
+  issues: write         # open the bot-app-token-failed alert issue
 
 concurrency:
   # Shared with poll-pursue.yml and verify-assets-daily.yml so every
@@ -130,6 +131,10 @@ jobs:
         # contents+PR write only. app-id, not client-id: the CI_APP_ID
         # secret holds the App ID.
         id: app-token
+        # continue-on-error: a failed mint must not turn the run red; the push
+        # falls back to the workflow token and the alert step below keys on
+        # this step's `outcome` (still `failure`, unlike its `conclusion`).
+        continue-on-error: true
         if: >-
           always() && ((steps.wt.outcome == 'success'
           && (steps.hash.outcome == 'success' || steps.hash.outcome == 'failure'))
@@ -186,7 +191,9 @@ jobs:
             if [ "$MINT_OUTCOME" != "success" ]; then
               echo "::warning::App token mint outcome: ${MINT_OUTCOME}. Pushing with the workflow token; required checks will not run on that PR."
             fi
+            # Only the raw token is masked automatically; the next line masks the encoded value.
             basic=$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)
+            echo "::add-mask::${basic}"
             export GIT_CONFIG_COUNT=2
             export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
             export GIT_CONFIG_VALUE_0=""

@@ -330,6 +330,8 @@ def test_no_step_echoes_or_prints_the_token_anywhere_in_the_job(
         for line in run.splitlines():
             if _BASIC_ASSIGNMENT.match(line):
                 continue  # the one sanctioned computation, not a print
+            if line.strip() == 'echo "::add-mask::${basic}"':
+                continue  # the sanctioned mask command, not a print
             if re.search(r"\b(echo|printf|cat)\b", line) and re.search(
                 r"\$(APP_TOKEN|basic)\b|\$\{(APP_TOKEN|basic)\}", line
             ):
@@ -342,8 +344,8 @@ def test_no_step_echoes_or_prints_the_token_anywhere_in_the_job(
 # depend on the ref being fetchable in a shallow CI checkout.
 EXPECTED_PERMISSIONS = {
     "verify-assets-daily.yml": {"contents": "write", "issues": "write", "pull-requests": "write"},
-    "verify-assets-weekly.yml": {"contents": "write", "pull-requests": "write"},
-    "wayback-after-deploy.yml": {"contents": "write", "pull-requests": "write"},
+    "verify-assets-weekly.yml": {"contents": "write", "issues": "write", "pull-requests": "write"},
+    "wayback-after-deploy.yml": {"contents": "write", "issues": "write", "pull-requests": "write"},
 }
 EXPECTED_CHECKOUT_TOKEN = {
     "verify-assets-daily.yml": None,
@@ -553,3 +555,55 @@ def test_push_and_pr_steps_fall_back_to_the_workflow_token(name, job_id, push_id
         for line in run.splitlines():
             if "required checks will not run" in line:
                 assert "$APP_TOKEN" not in line and "GH_TOKEN" not in line, name
+
+
+# --------------------------------------------------------------------------
+# CLS2.5: mask the encoded credential, grant the alert its permission, and
+# keep a failed mint from turning the fallback push's run red.
+# --------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
+def test_encoded_basic_credential_is_masked_on_the_next_line(
+    name, job_id, push_id, pr_id
+) -> None:
+    lines = [ln.strip() for ln in _step_by_id(name, job_id, push_id)["run"].splitlines()]
+    idx = [i for i, ln in enumerate(lines) if ln.startswith("basic=")]
+    assert len(idx) == 1, name
+    assert lines[idx[0] + 1] == 'echo "::add-mask::${basic}"', name
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
+def test_alert_job_has_issues_write_and_nothing_else_changed(
+    name, job_id, push_id, pr_id
+) -> None:
+    doc = _load(name)
+    alert_jobs = [
+        jid
+        for jid, job in doc["jobs"].items()
+        if any(_norm_cond(s.get("if")) == FAILURE_ALERT_COND for s in job["steps"])
+    ]
+    assert alert_jobs == [job_id], name
+    job = doc["jobs"][job_id]
+    effective = job.get("permissions", doc.get("permissions")) or {}
+    assert effective.get("issues") == "write", name
+    assert effective == EXPECTED_PERMISSIONS[name], name
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
+def test_mint_step_is_continue_on_error_and_alert_keys_on_outcome(
+    name, job_id, push_id, pr_id
+) -> None:
+    assert _app_token_step(name, job_id).get("continue-on-error") is True, name
+    alerts = _failure_alert_steps(name, job_id)
+    assert len(alerts) == 1 and "steps.app-token.outcome" in str(alerts[0]["if"]), name
+    assert "steps.app-token.conclusion" not in str(alerts[0]["if"]), name
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
+def test_no_comment_describes_the_token_step_as_if_always(name, job_id, push_id, pr_id) -> None:
+    text = (WORKFLOWS_DIR / name).read_text()
+    for ln in text.splitlines():
+        if ln.lstrip().startswith("#"):
+            assert "``if: always()`` ensures the commit-back" not in ln, name
+            assert "every later step runs on `always()`" not in ln, name
