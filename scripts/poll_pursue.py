@@ -78,6 +78,7 @@ from _poll_results import (
     Stale,
     Unchanged,
 )
+from _poll_retry import fetch_with_one_retry
 from _poll_sha_state import resolve_old_sha, write_state
 from _poll_stale_checks import encoding_only_vs_archive
 
@@ -118,11 +119,15 @@ def _failed(exc_or_msg: BaseException | str, ts: str) -> Failed:
 def _fetch_or_failed(ts: str) -> bytes | Failed:
     """Run the upstream fetch, returning the body or a Failed result.
 
+    A transport timeout or connection error gets one retry, after a
+    short backoff (``_poll_retry.fetch_with_one_retry``) — an HTTP
+    status the source returned does not, since it already answered.
+
     ``KeyboardInterrupt`` and ``SystemExit`` propagate (they are not
     poll failures and shouldn't open a real GitHub issue).
     """
     try:
-        return fetch_raw_csv()
+        return fetch_with_one_retry(fetch_raw_csv)
     except (KeyboardInterrupt, SystemExit):
         raise
     except Exception as exc:  # noqa: BLE001 — surface any transport failure

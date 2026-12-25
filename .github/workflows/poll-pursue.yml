@@ -754,7 +754,27 @@ jobs:
           ISSUE_TITLE: ${{ steps.poll.outputs.issue_title || 'PURSUE poll crashed (no structured output)' }}
           ISSUE_BODY: ${{ steps.poll.outputs.issue_body || 'The poll script exited with a non-zero status before writing $GITHUB_OUTPUT. See the workflow run log for details.' }}
           ISSUE_LABELS: ${{ steps.poll.outputs.issue_labels || 'tranche-poll-failure' }}
+          ERROR_CLASS: ${{ steps.poll.outputs.extra_exception_type || 'unknown' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          # One issue per outage, not one per tick: a multi-hour upstream
+          # failure used to open a fresh issue on every 30-minute run. The
+          # tranche-poll-failure label is also used by the snapshot job's
+          # "tranche-ready record refused" issue (title starts with
+          # "[poll]"), so filter by this step's own title prefix
+          # ("PURSUE poll ...") rather than the label alone.
+          now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          existing=$(gh issue list \
+            --label tranche-poll-failure --state open --limit 100 \
+            --json number,title 2>/dev/null \
+            | jq -r 'map(select(.title | startswith("PURSUE poll"))) | .[0].number // empty' \
+            2>/dev/null || echo "")
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" \
+              --body "Still failing at ${now} (error class: ${ERROR_CLASS}). Run: ${RUN_URL}"
+            echo "Open tranche-poll-failure issue #${existing} already covers this outage; commented instead of opening another."
+            exit 0
+          fi
           gh issue create \
             --title "$ISSUE_TITLE" \
             --body  "$ISSUE_BODY" \
