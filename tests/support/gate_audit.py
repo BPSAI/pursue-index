@@ -12,15 +12,19 @@ import re
 from collections.abc import Iterable
 
 from pursue_index.gates.registry import GateRow, Registry
-from tests.support.gate_surfaces import Step, runner_calls
+from tests.support.gate_surfaces import Step, runner_calls, runner_phased_calls
 
-__all__ = ["BACKUP_TOKENS", "SUBSET_ROW", "backup_read_violations", "release_gate_problems",
+__all__ = ["BACKUP_TOKENS", "EXEMPT_ROWS", "SUBSET_ROW", "backup_read_violations", "release_gate_problems",
            "runs_a_check", "ship_ready_problems", "stale_bindings", "stale_scripts",
            "stale_unruled", "undeclared_entries", "undeclared_scripts"]
 
 # Names a blocking row may not read: backup-archive state (D-100 item 12).
 BACKUP_TOKENS = ("asset-bytes-registry.jsonl", "BACKUP_R2_", "r2-mirror",
                  "PURSUE_STRICT_INVARIANTS")
+# Rows allowed to carry an ``exempt:``: their registry read is a byte-sha comparison, not
+# backup state. An explicit list, so a row cannot excuse itself by copying prose.
+EXEMPT_ROWS: frozenset[str] = frozenset({"ocr-input-freshness", "scope-preview",
+                                         "dry-run-scope"})
 # The byte-history subset-of-manifest row: blocking, and its reads are exactly these.
 SUBSET_ROW = ("byte-history-in-manifest", ("manifest", "byte-history"))
 _EXEMPT_DECISION = re.compile(r"^D-100-E7 row \d+\b")
@@ -96,20 +100,29 @@ def ship_ready_problems(registry: Registry, prereqs: list[str], recipe: list[str
     return out
 
 
+_CALLS = [("release-gate", "block", "pre-install"), ("release-gate", "block", "post-install"),
+          ("release-gate", "warn", None)]
+
+
 def _runner_step_problems(steps: list[Step]) -> list[str]:
-    calls = [(c, s) for s in steps for c in runner_calls(s.run)]
-    if [c for c, _ in calls] != [("release-gate", "block"), ("release-gate", "warn")]:
-        return ["release-gate must call the runner for block, then for warn: "
-                f"got {[c for c, _ in calls]}"]
-    (_, block), (_, warn) = calls
-    out = [] if not block.continue_on_error else [
-        "release-gate block step must not continue on error"]
+    calls = [(c, s) for s in steps for c in runner_phased_calls(s.run)]
+    if [c for c, _ in calls] != _CALLS:
+        return ["release-gate must call the runner for block (pre-install), then block "
+                f"(post-install), then warn: got {[c for c, _ in calls]}"]
+    (_, pre), (_, post), (_, warn) = calls
+    out = ["release-gate block step must not continue on error"
+           for s in (pre, post) if s.continue_on_error]
+    if pre.has_if:
+        out.append("release-gate pre-install block step must not have an if:")
+    installs = [i for i, s in enumerate(steps) if "npm ci" in s.run]
+    if not installs or steps.index(pre) > min(installs):
+        out.append("release-gate pre-install block step must come before every npm ci step")
     return out + ([] if warn.continue_on_error else [
         "release-gate warn step must set continue-on-error: true"])
 
 
 def release_gate_problems(registry: Registry, steps: list[Step]) -> list[str]:
-    """Two runner steps (block, then warn); every other step is setup that checks nothing."""
+    """Three runner steps (block pre-install, block post-install, warn); every other step is setup that checks nothing."""
     out = _runner_step_problems(steps)
     setup = {s.entry for s in registry.setup if s.surface == "release-gate"}
     labels = set()
@@ -134,8 +147,8 @@ def _backup_names(row: GateRow) -> list[str]:
 
 def _valid_exempt(row: GateRow) -> bool:
     ex = row.exempt
-    return bool(ex and _EXEMPT_DECISION.match(ex["decision"])
-                and "byte-sha comparison" in ex["read"] and "not backup state" in ex["read"])
+    return bool(row.id in EXEMPT_ROWS and ex and _EXEMPT_DECISION.match(ex["decision"])
+                and ex["read"].strip())
 
 
 def _excused(row: GateRow, listed: set[str]) -> bool:

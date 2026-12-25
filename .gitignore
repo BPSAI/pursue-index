@@ -164,6 +164,7 @@ data/audit-log.jsonl
 .paircoder/.cli_version
 .paircoder/.previous_cli_version
 .paircoder/cache/**
+.paircoder/config.local.yaml
 .paircoder/engage/runs/*.log
 .paircoder/engage/runs/base_attestations.json
 .paircoder/engage/runs/branch_run_owners.json

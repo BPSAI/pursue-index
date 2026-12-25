@@ -98,7 +98,7 @@ llm = [
     # the v1 implementation; the OpenAI provider is a stub for v2.
     # 0.77.0 is the first SDK release with the output_config request
     # parameter (CHANGELOG 0.77.0, 2026-01-29), which vision/client.py sends.
-    "anthropic>=0.77.0",
+    "anthropic>=1.5.0",
 ]
 embed = [
     # Voyage-3 embeddings for the chat retrieval surface (embed-stage plan).

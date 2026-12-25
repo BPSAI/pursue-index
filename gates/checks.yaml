@@ -23,7 +23,15 @@
 # Fields: id, cmd (the command as the surface runs it), class, harm and
 # decision (block only), reason, reads (declared inputs), surfaces (surface ->
 # the entry or entries that run this row), optional after (row ids), optional
-# exempt ({decision, read}).
+# exempt ({decision, read}), optional phase. `phase: pre-install` marks a row
+# whose command needs neither web/node_modules nor worker/node_modules: no npm,
+# npx or node in its cmd (nor in a make target it runs), no `after:` on a row
+# that is not itself pre-install, and no read of web/dist. A row without it is
+# post-install. `run_gates.py --phase` keeps one phase's rows, so the
+# release-gate job runs the pre-install block rows before its dependency
+# installs and the rest after them; rows that share a cmd carry the same phase.
+# A pre-install row whose `after:` names a post-install row on its surface is a
+# planning error.
 #
 # Running: scripts/run_gates.py --surface S --class C runs the rows of surface
 # S, each distinct cmd once, as written, ordered by `after:` (file order only
@@ -38,6 +46,15 @@
 # has exactly one autopilot entry, so nothing runs twice; the meta-test holds
 # both. The web `test:*` scripts are matched by `npm run test:<name>` in a
 # row's cmd; the autopilot, ship-ready and the release gate run one set.
+#
+# Setup entries: `setup:` lists surface steps that run no check. An entry
+# may carry `cmd`: one command template string, or a list of them, naming
+# every command the step starts (`<name>` stands for one argument; a final
+# `<paths>` for one or more). An entry with no `cmd` starts nothing. An empty
+# string, an empty list or a non-string item is refused at load. The
+# autopilot's `setup:` entries are checked against what each step really
+# starts by tests/unit/test_autopilot_step_binding.py, so a step cannot keep
+# its name and change what it runs unseen.
 #
 # Shared cmd: rows with the same cmd are one command, run once. Its block rows
 # fail on a non-zero exit; its warn rows are the WARN lines the command prints
@@ -339,6 +356,7 @@ checks:
       and make ship-ready regenerates both files (rebuild-derivatives) before the stamp
     reads: [manifest, llms.txt]
     surfaces: {release-gate: "4b"}
+    phase: pre-install
 
   # The same command's other failure modes (an unreadable manifest, a missing
   # llms file) exit non-zero: the checkout is broken. `--strict` restores the
@@ -351,6 +369,7 @@ checks:
     reads: [manifest, llms.txt]
     decision: D-100-E7 row 16
     surfaces: {release-gate: "4b"}
+    phase: pre-install
 
   # release-gate 4c (T47.11): every derived payload covers the sources it is
   # derived from (specs in tests/support/payload_specs.py). Reads only
@@ -388,6 +407,7 @@ checks:
     reads: [build stamp, published data]
     decision: D-100-E7 row 8
     surfaces: {release-gate: "4d.1"}
+    phase: pre-install
 
   # release-gate 4e (#159/#161): the Worker reads only this payload on
   # /api/retrieve and /api/chat; stale committed rows are drift like 4b/4c.
@@ -399,6 +419,7 @@ checks:
     reads: [embed_index.json, pages.json, retrieve rows]
     decision: D-100-E7 row 19
     surfaces: {release-gate: "4e"}
+    phase: pre-install
 
   # release-gate 4f (#162): the post-deploy-verify job installs nothing, so
   # its script must not import pursue_index through the package path.
@@ -410,6 +431,7 @@ checks:
     reads: [workflow scripts]
     decision: D-100-E7 row 20
     surfaces: {release-gate: "4f"}
+    phase: pre-install
 
   - id: workflow-verify-isolated-import-data-only
     cmd: python scripts/workflow_tests_gate.py tests/unit/test_runbook_verify_deploy_isolated_import.py
@@ -420,6 +442,7 @@ checks:
       A diff touching code or a workflow keeps the blocking row above
     reads: [workflows, workflow scripts]
     surfaces: {release-gate: "4f"}
+    phase: pre-install
 
   # release-gate 4g (#162): any workflow job with no pip install step may not
   # run a script that imports pursue_index at module level.
@@ -431,6 +454,7 @@ checks:
     reads: [workflows, workflow scripts]
     decision: D-100-E7 row 20
     surfaces: {release-gate: "4g"}
+    phase: pre-install
 
   - id: workflow-scripts-dep-free-data-only
     cmd: python scripts/workflow_tests_gate.py tests/unit/test_workflow_scripts_dep_free_when_no_install.py
@@ -441,6 +465,7 @@ checks:
       A diff touching code or a workflow keeps the blocking row above
     reads: [workflows, workflow scripts]
     surfaces: {release-gate: "4g"}
+    phase: pre-install
 
   # release-gate 4h (the one run on that surface; the other surfaces get it
   # through rebuild-derivatives, which already runs this script on the real
@@ -719,11 +744,11 @@ setup:
   - {surface: release-gate, entry: Set up Node, reason: installs Node for the site build and the web and Worker tests}
   - {surface: release-gate, entry: Install web deps, reason: "installs the site's dependencies, scripts off (npm ci --ignore-scripts)"}
   - {surface: release-gate, entry: Install worker deps (npm ci), reason: installs the Worker's dependencies}
-  - {surface: autopilot, entry: approve, reason: records the approval of a metadata-only tranche (a state change)}
+  - {surface: autopilot, entry: approve, reason: records the approval of a metadata-only tranche (a state change), cmd: [pursue ingest check --tranche <sha>, pursue ingest approve --tranche <sha> --note <note>]}
   - {surface: autopilot, entry: ocr-preflight, reason: always skipped; the dry run has already refused any OCR work}
   - {surface: autopilot, entry: web-tests, reason: "always skipped; its web test rows (release-gate 5c/5d) run in the ship-ready call, so they run once"}
-  - {surface: autopilot, entry: promote, reason: runs the promote (a state change)}
-  - {surface: autopilot, entry: commit, reason: commits the promote's changes (a state change)}
+  - {surface: autopilot, entry: promote, reason: runs the promote (a state change), cmd: pursue ingest run --tranche <sha>}
+  - {surface: autopilot, entry: commit, reason: commits the promote's changes (a state change), cmd: [git status --porcelain=v1 -z --untracked-files=all, git add --all -- <paths>, git commit --quiet -m <message>, git rev-parse HEAD]}
 
 # Block rows that read backup state today, recorded as they behave. Each needs
 # its own ruling; the meta-test fails if one stops reading backup state, so

@@ -129,7 +129,7 @@ class FakeRunner:
         raise AssertionError(f"unexpected command: {argv}")
 
     def __call__(self, argv: Sequence[str], *, cwd: Path, timeout: float,
-                 env: Mapping[str, str] | None = None) -> CommandResult:
+                 env: Mapping[str, str]) -> CommandResult:
         self.calls.append(list(argv))
         self.envs.append(env)
         if argv[0] == "git" and "fetch" not in argv:

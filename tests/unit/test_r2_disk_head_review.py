@@ -13,9 +13,10 @@ _SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _r2_card as r2_card  # noqa: E402
 import _r2_fetch  # noqa: E402
 
-from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2  # noqa: E402
+from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World  # noqa: E402
 from tests.unit.test_r2_fetch_bounds import HOSTS, URL, _Resp, _serve  # noqa: E402
 
 pytestmark = pytest.mark.usefixtures("dns")
@@ -151,7 +152,7 @@ def test_a_full_disk_fails_that_card_and_the_next_card_still_runs(tmp_path, monk
         Path(dest).write_bytes(NEW_BODY)
         return __import__("hashlib").sha256(NEW_BODY).hexdigest(), len(NEW_BODY)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     w.run()
     out = capsys.readouterr().out
     assert f"fetch fail {bad}" in out and "insufficient disk" in out and "fail=1" in out
@@ -168,7 +169,7 @@ def test_the_archive_passes_each_cards_last_known_size_to_the_fetch(tmp_path, mo
         Path(dest).write_bytes(NEW_BODY)
         return __import__("hashlib").sha256(NEW_BODY).hexdigest(), len(NEW_BODY)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     assert w.run() == 0
     assert seen["known_size"] == len(OLD_BODY)
 
@@ -207,7 +208,7 @@ def test_an_encoded_asset_is_fetched_and_hashed_on_the_daily_poll(tmp_path, monk
     w = World(tmp_path, monkeypatch)
     w.add_card(1, prior=OLD_BODY, body=OLD_BODY, head_matches_prior=False)
     monkeypatch.setattr(
-        r2, "head_asset", lambda u, hosts=None: _r2_fetch.HeadResult((None, '"e1"', None), encoded=True)
+        r2_card, "head_asset", lambda u, hosts=None, **_k: _r2_fetch.HeadResult((None, '"e1"', None), encoded=True)
     )
     assert w.run() == 0
     assert w.fetched == [w.cards[0]["asset_url"]]

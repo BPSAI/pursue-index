@@ -6,6 +6,8 @@ Checked in so the runbook runs a fixed script rather than granting inline
 ``--engine``/``--concurrency`` when given, else the same environment
 variables ``pursue ingest run`` resolves (``PURSUE_OCR_ENGINE``,
 ``PURSUE_OCR_LLM_CONCURRENCY``) -- so a stale environment is refused.
+The credential check sends one free authenticated request, so a signed-out,
+rejected or unreachable credential is refused before spend.
 Exits 0 when the operated methodology is satisfied, 1 otherwise.
 """
 
@@ -21,13 +23,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import argparse
 import os
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from typing import Any
 
-from pursue_index.config.credentials import anthropic_api_key
+from pursue_index.config.credentials import anthropic_credential_works
 from pursue_index.release.ship import preflight_ocr
 
 
-def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None) -> int:
+def main(
+    argv: Sequence[str] | None = None,
+    env: Mapping[str, str] | None = None,
+    client_factory: Callable[..., Any] | None = None,
+) -> int:
     env = os.environ if env is None else env
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", default=None)
@@ -37,7 +44,9 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
     result = preflight_ocr(
         engine=args.engine or env.get("PURSUE_OCR_ENGINE"),
         concurrency=args.concurrency if args.concurrency is not None else (int(raw) if raw.isascii() and raw.isdigit() else None),
-        anthropic_key_present=bool(env.get("ANTHROPIC_API_KEY") or (env is os.environ and anthropic_api_key())),
+        anthropic_credential_present=anthropic_credential_works(
+            env, client_factory=client_factory
+        ),
     )
     print(result)
     return 0 if result.ok else 1

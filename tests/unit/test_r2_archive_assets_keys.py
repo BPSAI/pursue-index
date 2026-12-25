@@ -13,7 +13,7 @@ _SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
-import r2_archive_assets  # noqa: E402
+import _r2_card as r2_card  # noqa: E402
 
 _SHA = "ab" * 32
 _GOOD_ID = "0123456789abcdef"
@@ -42,7 +42,7 @@ def _card(card_id: str = _GOOD_ID, filename: str | None = "doc.pdf") -> SimpleNa
     ],
 )
 def test_content_type_comes_from_the_extension_map(filename, ext, content_type):
-    archive_key, current_key, ctype = r2_archive_assets._build_keys(_card(filename=filename), _SHA)
+    archive_key, current_key, ctype = r2_card._build_keys(_card(filename=filename), _SHA)
     assert archive_key == f"archive/{_SHA}.{ext}"
     assert current_key == f"{_GOOD_ID}.{ext}"
     assert ctype == content_type
@@ -51,7 +51,7 @@ def test_content_type_comes_from_the_extension_map(filename, ext, content_type):
 def test_content_type_ignores_the_rest_of_the_filename():
     # A name whose guessed type differs from its final allowlisted extension
     # must still be stored with the type the allowlist assigns.
-    _, _, ctype = r2_archive_assets._build_keys(_card(filename="page.html.pdf"), _SHA)
+    _, _, ctype = r2_card._build_keys(_card(filename="page.html.pdf"), _SHA)
     assert ctype == "application/pdf"
 
 
@@ -61,7 +61,7 @@ def test_content_type_ignores_the_rest_of_the_filename():
 )
 def test_extensions_outside_the_map_are_refused(filename):
     with pytest.raises(ValueError):
-        r2_archive_assets._build_keys(_card(filename=filename), _SHA)
+        r2_card._build_keys(_card(filename=filename), _SHA)
 
 
 @pytest.mark.parametrize(
@@ -80,7 +80,7 @@ def test_extensions_outside_the_map_are_refused(filename):
 )
 def test_malformed_card_ids_are_refused(card_id):
     with pytest.raises(ValueError):
-        r2_archive_assets._build_keys(_card(card_id=card_id), _SHA)
+        r2_card._build_keys(_card(card_id=card_id), _SHA)
 
 
 class _FakeClient:
@@ -108,12 +108,12 @@ def _no_network(*_args, **_kwargs):
     [_card(card_id="../escape.pdf"), _card(filename="page.html")],
 )
 def test_process_card_refuses_before_any_fetch_or_put(card, monkeypatch, tmp_path, capsys):
-    monkeypatch.setattr(r2_archive_assets, "head_asset", _no_network)
-    monkeypatch.setattr(r2_archive_assets, "fetch_asset", _no_network)
+    monkeypatch.setattr(r2_card, "head_asset", _no_network)
+    monkeypatch.setattr(r2_card, "fetch_asset", _no_network)
     client = _FakeClient()
     registry_path = tmp_path / "registry.jsonl"
 
-    result = r2_archive_assets._process_card(card, {}, client, "b", False, registry_path)
+    result = r2_card._process_card(card, {}, client, "b", False, registry_path)
 
     assert result == "fail"
     assert client.calls == []
@@ -122,12 +122,12 @@ def test_process_card_refuses_before_any_fetch_or_put(card, monkeypatch, tmp_pat
 
 
 def test_process_card_uploads_with_mapped_content_type(monkeypatch, tmp_path):
-    monkeypatch.setattr(r2_archive_assets, "head_asset", lambda _url, *_a: (None, None, None))
-    monkeypatch.setattr(r2_archive_assets, "fetch_asset", _stub_fetch(b"jpeg-bytes"))
+    monkeypatch.setattr(r2_card, "head_asset", lambda _url, *_a, **_k: (None, None, None))
+    monkeypatch.setattr(r2_card, "fetch_asset", _stub_fetch(b"jpeg-bytes"))
     client = _FakeClient()
     registry_path = tmp_path / "registry.jsonl"
 
-    result = r2_archive_assets._process_card(
+    result = r2_card._process_card(
         _card(filename="photo.jpg"), {}, client, "b", False, registry_path
     )
 

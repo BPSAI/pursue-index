@@ -16,11 +16,18 @@ from typing import Any
 CURLOPT_RESOLVE = 10203
 CURLOPT_PROXY = 10004
 
-from _address_check import NonPublicAddressError, public_addresses
+from _address_check import NonPublicAddressError, UnresolvedHostError, public_addresses
 
 # Test-only seam (see _r2_local_seam): on only inside ``allow_local_for_tests()``.
 from _r2_local_seam import _ALLOW_LOCAL, allow_local_for_tests  # noqa: F401
-from _r2_url import _DEFAULT_PORTS, FetchLimitError, ParsedUrl, _scheme_of, parse_url
+from _r2_url import (
+    _DEFAULT_PORTS,
+    FetchLimitError,
+    FetchRefusedError,
+    ParsedUrl,
+    _scheme_of,
+    parse_url,
+)
 
 
 class ApprovedHostsError(Exception):
@@ -109,8 +116,8 @@ def check_host(url: str | ParsedUrl, allowed_hosts: Collection[str] | AnyHost | 
     host = _parsed(url).host
     if allowed_hosts is ANY_HOST:
         return
-    if allowed_hosts is None or host not in allowed_hosts:
-        raise FetchLimitError(f"host {host or '(none)'!r} is not a manifest or approved asset host")
+    if allowed_hosts is None or host not in allowed_hosts:  # the one uncharged refusal
+        raise FetchRefusedError(f"host {host or '(none)'!r} is not a manifest or approved asset host")
 
 
 def check_scheme(url: str) -> None:
@@ -125,6 +132,9 @@ def check_resolved(
 ) -> list[str]:
     """Refuse a URL whose host resolves to any address that is not globally routable.
 
+    Every refusal here, and a host that does not resolve, is a plain ``FetchLimitError``:
+    charged like any failed fetch. Only ``check_host`` raises ``FetchRefusedError``.
+
     Every address the name resolves to must pass the shared check (``_address_check``:
     multicast, private, loopback, link-local, site-local, unspecified, reserved and the
     IPv4-embedding prefixes are refused); a host that does not resolve is refused.
@@ -138,7 +148,9 @@ def check_resolved(
         return []
     try:
         return public_addresses(parts.host, parts.port, socket.getaddrinfo)
-    except NonPublicAddressError as exc:
+    except UnresolvedHostError as exc:  # a dead host is a failed fetch: charged, then retried daily
+        raise FetchLimitError(str(exc)) from exc
+    except NonPublicAddressError as exc:  # charged too: only an unapproved host is left uncharged
         raise FetchLimitError(str(exc)) from exc
 
 

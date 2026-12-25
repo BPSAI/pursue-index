@@ -97,8 +97,8 @@ export const serialize = (doc) => `${JSON.stringify(doc, null, 2)}\n`;
 
 /** Card_id -> committed entry, from the committed payload if there is one. */
 function committedCards(root) {
-  const path = resolve(root, OUT_REL);
-  return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")).cards ?? {}) : {};
+  const doc = readAssetJsonSync(resolve(root, OUT_REL), { existsSync, readFileSync });
+  return doc === null ? {} : (doc.cards ?? {});
 }
 
 /**

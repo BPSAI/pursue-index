@@ -100,3 +100,108 @@ def test_no_comment_still_promises_a_clean_exit_without_credentials() -> None:
     text = WORKFLOW.read_text()
     assert "exits 0 cleanly" not in text
     assert "warn and skip here (exit 0)" not in text
+
+
+def test_the_retry_failure_ledger_is_wired_listing_record_and_commit() -> None:
+    assert '--ledger "$WT/data/r2-archive-retry-failures.json"' in _by_id("r2_backlog")["run"]
+    rec = _index("r2_record")
+    assert _index("r2_retry") < rec < _index("retry_commit")
+    cond = str(_steps()[rec]["if"])
+    assert "steps.r2_retry.outcome == 'success'" in cond and "steps.r2_retry.outcome == 'failure'" in cond
+    assert "r2-archive-retry-failures.json" in _by_id("retry_commit")["run"]
+
+
+def test_the_retry_and_record_steps_share_the_failed_list_path() -> None:
+    path = '"$RUNNER_TEMP/r2-retry-failed.json"'
+    assert f"--failed-out {path}" in _by_id("r2_retry")["run"]
+    assert f"--failed-in {path}" in _by_id("r2_record")["run"]
+
+
+def test_the_propagate_step_names_the_record_step() -> None:
+    step = next(s for s in _steps() if s.get("name") == "Propagate failure exit code")
+    assert "steps.r2_record.outcome == 'failure'" in str(step["if"])
+
+
+def test_the_retry_pr_body_and_commit_message_mention_the_ledger() -> None:
+    run = _by_id("retry_pr")["run"]
+    assert "retry-failure ledger" in run and "deleting a ledger entry re-enables" in run
+    assert "retry ledger updated" in _by_id("retry_commit")["run"]
+
+
+def test_the_retry_worktree_is_built_from_the_checked_out_sha_not_head() -> None:
+    step = _by_id("retry_wt")
+    base = step["env"]["BASE_SHA"]
+    assert base == "${{ github.sha }}"
+    assert "${{" not in step["run"]  # never interpolated into the script
+    assert 'worktree add --detach "$wt" "$BASE_SHA"' in step["run"]
+    assert 'worktree add --detach "$wt" HEAD' not in step["run"]
+
+
+def test_the_retry_install_hiccup_does_not_end_the_job_and_gates_the_retry() -> None:
+    install = next(s for s in _steps() if s.get("name") == "Install archive deps for the retry")
+    assert install.get("continue-on-error") is True
+    assert install.get("id")
+    retry_cond = str(_by_id("r2_retry")["if"])
+    assert f"steps.{install['id']}.outcome == 'success'" in retry_cond
+    propagate = next(s for s in _steps() if s.get("name") == "Propagate failure exit code")
+    assert f"steps.{install['id']}.outcome == 'failure'" in str(propagate["if"])
+
+
+def test_the_poll_retry_passes_the_pace_explicitly() -> None:
+    assert "--pace-seconds 1" in _by_id("r2_retry")["run"]
+
+
+def test_the_comments_do_not_claim_new_tranche_cards_archive_on_the_first_tick() -> None:
+    text = WORKFLOW.read_text()
+    assert "every card of its manifest" not in text
+    assert "not in latest.json on main" in text
+    assert "daily probation warning after 3 charges" in text
+    assert "malformed ledger" in text
+
+
+def _run_retry_commit(tmp_path: Path, *, rows: bool) -> str:
+    import os
+    import shutil
+    import subprocess
+
+    def git(*args: str, cwd: Path = tmp_path / "main") -> str:
+        return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout
+
+    (tmp_path / "main").mkdir()
+    subprocess.run(["git", "init", "-q", "--bare", str(tmp_path / "origin.git")], check=True)
+    git("init", "-q", "-b", "main")
+    git("config", "user.name", "t")
+    git("config", "user.email", "t@example.com")
+    (tmp_path / "main" / "scripts").mkdir()
+    shutil.copy(WORKFLOW.parents[2] / "scripts" / "registry_root.py", tmp_path / "main" / "scripts")
+    (tmp_path / "main" / "README").write_text("x")
+    git("add", "-A")
+    git("commit", "-qm", "base")
+    git("remote", "add", "origin", str(tmp_path / "origin.git"))
+    wt = tmp_path / "wt"
+    git("worktree", "add", "-q", "--detach", str(wt))
+    (wt / "data").mkdir()
+    (wt / "data" / "r2-archive-retry-failures.json").write_text('{"abc": 1}')
+    if rows:
+        row = '{"card_id":"a","byte_sha":"' + "0" * 64 + '"}\n'
+        (wt / "data" / "asset-bytes-registry.jsonl").write_text(row)
+    out = tmp_path / "gh_output"
+    out.touch()
+    env = {**os.environ, "WT": str(wt), "VERIFY_BRANCH": "verify/registry", "GITHUB_OUTPUT": str(out)}
+    subprocess.run(["bash", "-e", "-c", _by_id("retry_commit")["run"]], cwd=tmp_path / "main",
+                   env=env, check=True, capture_output=True, text=True)
+    pushed = subprocess.run(["git", "rev-parse", "--verify", "-q", "refs/heads/verify/registry"],
+                            cwd=tmp_path / "origin.git", capture_output=True, text=True)
+    assert pushed.returncode == 0, "the ledger change is still committed and pushed"
+    return out.read_text()
+
+
+def test_a_ledger_only_change_commits_but_does_not_open_or_bump_the_pr(tmp_path: Path) -> None:
+    out = _run_retry_commit(tmp_path, rows=False)
+    assert "appended=true" not in out
+    assert "steps.retry_commit.outputs.appended == 'true'" in str(_by_id("retry_pr")["if"])
+
+
+def test_a_run_with_registry_rows_still_opens_the_pr(tmp_path: Path) -> None:
+    out = _run_retry_commit(tmp_path, rows=True)
+    assert "appended=true" in out

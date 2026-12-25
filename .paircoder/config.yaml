@@ -1,4 +1,4 @@
-version: 3.0.15
+version: 3.0.19
 project:
   name: pursue-index
   description: Citable interface to U.S. DoW PURSUE Release 01 (UAP documents)
@@ -23,13 +23,13 @@ pack:
   - '*.log'
   - '*.bak'
 models:
-  navigator: claude-opus-4-8
-  driver: claude-opus-4-8
-  nayru: claude-opus-4-8
-  vaivora: claude-opus-4-8
-  bellona: claude-sonnet-5
-  divona: claude-sonnet-5
-  laverna: claude-sonnet-5
+  navigator: claude-opus-5-5
+  driver: claude-opus-5-5
+  nayru: claude-opus-5-5
+  vaivora: claude-opus-5-5
+  bellona: claude-sonnet-5-5
+  divona: claude-sonnet-5-5
+  laverna: claude-sonnet-5-5
   providers:
     anthropic:
       models:

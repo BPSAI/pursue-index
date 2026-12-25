@@ -7,11 +7,16 @@ import json
 import re
 from pathlib import Path
 
+# The harness puts scripts/ on sys.path, so it must import before the scripts/ modules.
+# isort: off
+from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
+
+import _r2_card as r2_card
+# isort: on
 import pytest
 import yaml
 
 from tests.support.committed_registry import committed_registry_rows
-from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -83,7 +88,7 @@ def test_fetch_streams_into_the_hash_in_chunks_for_every_type(monkeypatch, tmp_p
 
     monkeypatch.setattr(_r2_fetch.cffi_requests, "get", fake_get)
     dest = tmp_path / f"asset.{ext}"
-    digest, size = r2.fetch_asset(f"https://www.war.gov/x.{ext}", dest, max_bytes=10**6, allowed_hosts=frozenset({"www.war.gov"}))
+    digest, size = _r2_fetch.fetch_asset(f"https://www.war.gov/x.{ext}", dest, max_bytes=10**6, allowed_hosts=frozenset({"www.war.gov"}))
     assert seen.get("stream") is True
     assert resp.chunk_sizes and resp.chunk_sizes[0] > 0
     assert (digest, size) == (hashlib.sha256(b"".join(chunks)).hexdigest(), 20)
@@ -93,7 +98,7 @@ def test_fetch_streams_into_the_hash_in_chunks_for_every_type(monkeypatch, tmp_p
 def test_an_upload_is_made_from_the_file_not_from_a_bytes_body(w, monkeypatch):
     bodies: list[object] = []
     monkeypatch.setattr(
-        r2, "put_archive_and_current", lambda c, b, ak, ck, body, ct: bodies.append(body) or False
+        r2_card, "put_archive_and_current", lambda c, b, ak, ck, body, ct: bodies.append(body) or False
     )
     w.add_card(1, "VID", ext="mp4", body=NEW_BODY)
     assert w.run("--full-hash", "--max-bytes-per-run", "1000", "--run-record", str(w.record)) == 0

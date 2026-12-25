@@ -200,7 +200,7 @@ def test_the_local_config_readers_are_exported() -> None:
 _OLD_GIT = CommandResult(129, "", "error: unknown option `show-scope'\nusage: git config [<options>]\n")
 
 
-def _old_git(argv, *, cwd, timeout, env=None) -> CommandResult:
+def _old_git(argv, *, cwd, timeout, env) -> CommandResult:
     if argv[:2] == ["git", "config"]:
         return _OLD_GIT
     raise AssertionError(f"unexpected command: {argv}")
@@ -208,17 +208,17 @@ def _old_git(argv, *, cwd, timeout, env=None) -> CommandResult:
 
 def test_git_without_show_scope_names_the_minimum_version(tmp_path: Path) -> None:
     with pytest.raises(GitError, match=r"git 2\.26 or newer"):
-        local_http_keys(_old_git, tmp_path)
-    problem = fetch_target_problem(_old_git, tmp_path, "BPSAI/pursue-index", None)
+        local_http_keys(_old_git, tmp_path, env={})
+    problem = fetch_target_problem(_old_git, tmp_path, "BPSAI/pursue-index", None, env={})
     assert problem is not None and "git 2.26 or newer" in problem
 
 
 def test_another_config_failure_keeps_the_generic_error(tmp_path: Path) -> None:
-    def broken(argv, *, cwd, timeout, env=None) -> CommandResult:
+    def broken(argv, *, cwd, timeout, env) -> CommandResult:
         return CommandResult(128, "", "fatal: bad config line 3")
 
     with pytest.raises(GitError, match="git config failed: fatal: bad config line 3"):
-        local_http_keys(broken, tmp_path)
+        local_http_keys(broken, tmp_path, env={})
 
 
 def test_refusals_never_echo_url_userinfo(tmp_path: Path) -> None:
@@ -258,12 +258,12 @@ def test_a_config_read_error_is_redacted_too(
 ) -> None:
     from pursue_index.tranche_autopilot import fetch_target
 
-    def boom(runner, repo):
+    def boom(runner, repo, *, env):
         raise GitError("bad config key credential.https://someone:s3cr3t@github.com.helper")
 
     repo = make_checkout(tmp_path, receipt())
     monkeypatch.setattr(fetch_target, "local_url_rewrites", boom)
-    problem = fetch_target.fetch_target_problem(FakeRunner(repo), repo, "BPSAI/pursue-index", None)
+    problem = fetch_target.fetch_target_problem(FakeRunner(repo), repo, "BPSAI/pursue-index", None, env={})
     assert problem is not None and "s3cr3t" not in problem
 
 

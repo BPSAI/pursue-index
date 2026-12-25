@@ -14,6 +14,7 @@ _SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _r2_card as r2_card  # noqa: E402
 import r2_archive_assets as r2  # noqa: E402
 
 OLD_BODY = b"old bytes"
@@ -48,20 +49,24 @@ class World:
         self.record = tmp_path / "full-hash-runs.jsonl"
         self.dispositions = tmp_path / "dispositions.jsonl"
         self.creds = True
-        monkeypatch.setattr(r2, "head_asset", self._head)
-        monkeypatch.setattr(r2, "fetch_asset", self._fetch)
+        monkeypatch.setattr(r2_card, "head_asset", self._head)
+        monkeypatch.setattr(r2_card, "fetch_asset", self._fetch)
         monkeypatch.setattr(r2, "make_r2_client", lambda: object() if self.creds else None)
-        monkeypatch.setattr(r2, "put_archive_and_current", lambda *a, **k: False)
+        monkeypatch.setattr(r2_card, "put_archive_and_current", lambda *a, **k: False)
         monkeypatch.setattr("_r2_pace._sleep", lambda _s: None)  # pacing never really sleeps
 
-    def _head(self, u, allowed_hosts=None):
+    def _head(self, u, allowed_hosts=None, *, before_request=None):
         self.headed.append(str(u))
+        if before_request is not None:
+            before_request()  # the real HEAD calls this once per hop (no redirects here)
         got = tuple(self.head.get(str(u), (None, None)))
         return (*got, None)[:3]  # (content_length, etag, last_modified)
 
     def _fetch(self, u, dest, **_limits):
         """The streaming seam: write the body to ``dest``; return ``(sha256, size)``."""
         self.fetched.append(str(u))
+        if (before := _limits.get("before_request")) is not None:
+            before()  # the real fetch calls this once per request (no redirects here)
         body = self.bodies[str(u)]
         Path(dest).write_bytes(body)
         return sha(body), len(body)
