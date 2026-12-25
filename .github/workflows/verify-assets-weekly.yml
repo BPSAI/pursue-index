@@ -103,7 +103,8 @@ jobs:
           REGISTRY: ${{ steps.wt.outputs.registry }}
           MAX_BYTES: ${{ github.event.inputs.max_bytes_per_run || '10000000000' }}
         # No continue-on-error: a failed or over-budget pass fails the run.
-        # Later steps use always() so rows already written are still committed.
+        # Later steps use !cancelled() so rows already written are still committed
+        # after a failure (a cancelled run skips them).
         # A refused redirect host now fails the run (intended, R2C1.1).
         run: |
           python scripts/r2_archive_assets.py \
@@ -117,11 +118,11 @@ jobs:
         # or updated with it never gets the required `pytest` check and can't
         # land. Minted whenever EITHER the commit step below OR the rolling-PR
         # step further down will run -- the `if:` is the OR of those two
-        # steps' own conditions (both already gated on `always()`, kept once
+        # steps' own conditions (both already gated on `!cancelled()`, kept once
         # here), so a skipped/cancelled hash step that still leaves the PR
         # step runnable doesn't strand it with an empty GH_TOKEN. The PR
         # step's own condition is
-        # `always() && (steps.wt.outputs.on_origin == 'true' || steps.registry_commit.outputs.appended == 'true')`;
+        # `!cancelled() && (steps.wt.outputs.on_origin == 'true' || steps.registry_commit.outputs.appended == 'true')`;
         # only the `on_origin` half is repeated here -- `registry_commit`
         # hasn't run yet at this point in the job (actionlint rejects a
         # forward reference to it), and `appended == 'true'` can only be
@@ -136,7 +137,7 @@ jobs:
         # this step's `outcome` (still `failure`, unlike its `conclusion`).
         continue-on-error: true
         if: >-
-          always() && ((steps.wt.outcome == 'success'
+          !cancelled() && ((steps.wt.outcome == 'success'
           && (steps.hash.outcome == 'success' || steps.hash.outcome == 'failure'))
           || steps.wt.outputs.on_origin == 'true')
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
@@ -149,7 +150,7 @@ jobs:
 
       - name: Commit registry rows and the run record
         id: registry_commit
-        if: always() && steps.wt.outcome == 'success' && (steps.hash.outcome == 'success' || steps.hash.outcome == 'failure')
+        if: ${{ !cancelled() && steps.wt.outcome == 'success' && (steps.hash.outcome == 'success' || steps.hash.outcome == 'failure') }}
         env:
           WT: ${{ steps.wt.outputs.dir }}
           VERIFY_BRANCH: verify/registry
@@ -208,7 +209,7 @@ jobs:
 
       - name: Keep one open verify/registry PR
         id: verify_pr
-        if: always() && (steps.wt.outputs.on_origin == 'true' || steps.registry_commit.outputs.appended == 'true')
+        if: ${{ !cancelled() && (steps.wt.outputs.on_origin == 'true' || steps.registry_commit.outputs.appended == 'true') }}
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           MINT_OUTCOME: ${{ steps.app-token.outcome }}
@@ -239,7 +240,7 @@ jobs:
         # push and PR steps above fall back to GITHUB_TOKEN, so the bot branch
         # still updates, but required checks will not run on that PR until
         # the operator restores the App secrets.
-        if: always() && steps.app-token.outcome == 'failure'
+        if: ${{ !cancelled() && steps.app-token.outcome == 'failure' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
