@@ -180,9 +180,12 @@ jobs:
         # Events caused by GITHUB_TOKEN don't start workflows, so a PR opened
         # or updated with it never gets the required `pytest` check and can't
         # land. Minted only when the commit step below will actually run
-        # (same `if:` condition), scoped to this repo, contents+PR write only.
+        # (the commit step exits before any push when the history file is
+        # absent, so the mint is skipped then too; not a bare `always()`), scoped to this repo,
+        # contents+PR write only. A failed mint is reported by its own alert
+        # step below; the push and PR then fall back to GITHUB_TOKEN.
         # app-id, not client-id: the CI_APP_ID secret holds the App ID.
-        if: always()
+        if: always() && hashFiles('data/wayback-history.json') != ''
         id: app-token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
@@ -211,7 +214,8 @@ jobs:
         id: commit
         env:
           WAYBACK_BRANCH: wayback/history
-          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          MINT_OUTCOME: ${{ steps.app-token.outcome }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -251,6 +255,9 @@ jobs:
           # index 0 resets it to empty BEFORE index 1 adds the App token's
           # header, or the push would carry both and still authenticate
           # with GITHUB_TOKEN.
+          if [ "$MINT_OUTCOME" != "success" ]; then
+            echo "::warning::App token mint outcome: ${MINT_OUTCOME}. Pushing with the workflow token; required checks will not run on that PR."
+          fi
           basic=$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)
           export GIT_CONFIG_COUNT=2
           export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
@@ -264,9 +271,15 @@ jobs:
       - name: Keep one open wayback/history PR
         if: always() && (steps.commit.outputs.on_origin == 'true' || steps.commit.outputs.pushed == 'true')
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          MINT_OUTCOME: ${{ steps.app-token.outcome }}
           WAYBACK_BRANCH: wayback/history
         run: |
+          # Fallback: with no App token the step uses the workflow token, so
+          # required checks will not run on the resulting PR.
+          if [ "$MINT_OUTCOME" != "success" ]; then
+            echo "::warning::App token mint outcome: ${MINT_OUTCOME}. Opening the PR with the workflow token; required checks will not run on that PR."
+          fi
           # Fail closed on a lookup error rather than risk a duplicate PR.
           open=$(gh pr list --head "$WAYBACK_BRANCH" --base main --state open --json number --jq '.[0].number // empty')
           if [ -n "$open" ]; then
@@ -280,3 +293,32 @@ jobs:
           gh pr create --base main --head "$WAYBACK_BRANCH" --label needs-operator \
             --title "chore(wayback): save history" \
             --body "Rolling bot branch for data/wayback-history.json, the record of which URLs were saved to the Internet Archive and when. Later runs add commits on top of this branch; it is never force-pushed. Merge to record the history on main. Pushed and opened with a narrowed App token, so this PR's checks run."
+
+      - name: Open issue when the App token mint fails
+        # The mint hard-fails when the App secrets are absent or invalid. That
+        # must never go quiet: this step runs on its own failure and opens ONE
+        # issue (dedup guard) using GITHUB_TOKEN, never the App token. The
+        # push and PR steps above fall back to GITHUB_TOKEN, so the bot branch
+        # still updates, but required checks will not run on that PR until
+        # the operator restores the App secrets.
+        if: always() && steps.app-token.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create bot-app-token-failed \
+            --color "B60205" \
+            --description "The bot-PR GitHub App token could not be minted" \
+            --force 2>/dev/null || true
+          existing=$(gh issue list --label bot-app-token-failed --state open --json number --jq '.[0].number' 2>/dev/null || echo "")
+          if [ -n "$existing" ]; then
+            echo "Open issue #${existing} already tracking; skipping."
+            exit 0
+          fi
+          if ! gh issue create \
+            --title "[ci] App token mint failed in wayback-after-deploy" \
+            --label "bot-app-token-failed" \
+            --body "$(printf 'The App token for the bot-branch push and PR could not be minted in wayback-after-deploy. Check the CI_APP_ID and CI_APP_PRIVATE_KEY secrets. The push and PR fell back to the workflow token, so required checks will not run on that PR.\n\nRun log: %s' "$RUN_URL")"; then
+            echo "::error::could not open the bot-app-token-failed issue (the workflow token may lack issues: write); the mint failure is in the run log: ${RUN_URL}"
+            exit 1
+          fi

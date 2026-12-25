@@ -262,7 +262,7 @@ def test_pr_step_gh_token_is_the_app_token_and_issue_steps_keep_github_token(
     name, job_id, push_id, pr_id
 ) -> None:
     pr_step = _pr_step(name, job_id, push_id, pr_id)
-    assert pr_step["env"]["GH_TOKEN"] == "${{ steps.app-token.outputs.token }}", name
+    assert pr_step["env"]["GH_TOKEN"] == "${{ steps.app-token.outputs.token || github.token }}", name
     for step in _steps(name, job_id):
         if step is pr_step or step.get("id") == "app-token":
             continue
@@ -284,7 +284,7 @@ def test_push_command_uses_app_token_for_that_command_only(name, job_id, push_id
     step = _step_by_id(name, job_id, push_id)
     run = step["run"]
     assert "APP_TOKEN" in (step.get("env") or {}), name
-    assert step["env"]["APP_TOKEN"] == "${{ steps.app-token.outputs.token }}", name
+    assert step["env"]["APP_TOKEN"] == "${{ steps.app-token.outputs.token || github.token }}", name
 
     lines = run.splitlines()
     basic_lines = [ln for ln in lines if _BASIC_ASSIGNMENT.match(ln)]
@@ -451,3 +451,105 @@ def test_git_config_get_all_returns_reset_then_app_header_last(
 
     assert values[0] == checkout_header, (name, values)
     assert values[-2:] == ["", f"AUTHORIZATION: basic {basic}"], (name, values)
+
+
+# --------------------------------------------------------------------------
+# CLS2.4: a failed App-token mint must not mute the integrity alerts; the
+# token is minted only when something will be pushed; and the push/PR steps
+# fall back to GITHUB_TOKEN when the mint did not succeed.
+# --------------------------------------------------------------------------
+
+FALLBACK_EXPR = "${{ steps.app-token.outputs.token || github.token }}"
+FAILURE_ALERT_COND = "always()&&steps.app-token.outcome=='failure'"
+
+
+def _steps_after_token(name: str, job_id: str) -> list[dict]:
+    steps = _steps(name, job_id)
+    idx = next(i for i, s in enumerate(steps) if s.get("id") == "app-token")
+    return steps[idx + 1 :]
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
+def test_every_step_after_the_token_step_runs_on_always(name, job_id, push_id, pr_id) -> None:
+    """A hard-failed mint must not skip any later step (default `success()`),
+    least of all the issue-opening integrity alerts."""
+    after = _steps_after_token(name, job_id)
+    assert after, name
+    for step in after:
+        cond = _norm_cond(step.get("if"))
+        assert cond.startswith("always()"), (name, step.get("name"), step.get("if"))
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
+def test_issue_opening_steps_after_the_token_step_run_on_always(
+    name, job_id, push_id, pr_id
+) -> None:
+    issue_steps = [s for s in _steps_after_token(name, job_id) if "gh issue" in str(s.get("run"))]
+    if name == "verify-assets-daily.yml":
+        assert len(issue_steps) >= 5, "overlay, tamper, signing failed, signing stale, token alert"
+    for step in issue_steps:
+        assert _norm_cond(step.get("if")).startswith("always()"), (name, step.get("name"))
+
+
+def _failure_alert_steps(name: str, job_id: str) -> list[dict]:
+    return [
+        s for s in _steps(name, job_id) if _norm_cond(s.get("if")) == FAILURE_ALERT_COND
+    ]
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
+def test_token_failure_raises_its_own_deduplicated_alert(name, job_id, push_id, pr_id) -> None:
+    alerts = _failure_alert_steps(name, job_id)
+    assert len(alerts) == 1, name
+    alert = alerts[0]
+    steps = _steps(name, job_id)
+    assert steps.index(alert) > steps.index(_app_token_step(name, job_id)), name
+
+    assert alert["env"]["GH_TOKEN"] == "${{ secrets.GITHUB_TOKEN }}", name
+    blob = str(alert)
+    assert "steps.app-token.outputs" not in blob, name
+    assert "github.token" not in blob, name
+
+    run = alert["run"]
+    assert "bot-app-token-failed" in run, name
+    assert "gh issue list" in run and "gh issue create" in run, name  # dedup guard + open
+    assert "RUN_URL" in run and "actions/runs/" in str(alert["env"]["RUN_URL"]), name
+    assert "--title" in run and name.removesuffix(".yml") in run, name
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
+def test_token_step_is_not_bare_always_and_covers_its_consumers(
+    name, job_id, push_id, pr_id
+) -> None:
+    app_token = _app_token_step(name, job_id)
+    app_cond = _norm_cond(app_token.get("if"))
+    assert app_cond and app_cond != "always()", name
+
+    consumers = [
+        s
+        for s in _steps(name, job_id)
+        if "steps.app-token.outputs.token" in (str(s.get("env") or {}) + str(s.get("run") or ""))
+    ]
+    assert len(consumers) == 2, name
+    push_output_ref = f"steps.{push_id}.outputs."
+    for consumer in consumers:
+        core = _strip_wrapping_parens(_strip_leading_always(_norm_cond(consumer.get("if"))))
+        for operand in _split_top_level_or(core):
+            assert operand in app_cond or push_output_ref in operand, (name, operand, app_cond)
+
+
+@pytest.mark.parametrize("name,job_id,push_id,pr_id", WORKFLOWS)
+def test_push_and_pr_steps_fall_back_to_the_workflow_token(name, job_id, push_id, pr_id) -> None:
+    push_step = _step_by_id(name, job_id, push_id)
+    pr_step = _pr_step(name, job_id, push_id, pr_id)
+    assert push_step["env"]["APP_TOKEN"] == FALLBACK_EXPR, name
+    assert pr_step["env"]["GH_TOKEN"] == FALLBACK_EXPR, name
+    for step in (push_step, pr_step):
+        assert step["env"]["MINT_OUTCOME"] == "${{ steps.app-token.outcome }}", name
+        run = step["run"]
+        assert 'MINT_OUTCOME" != "success"' in run, name
+        assert "required checks will not run" in run, name
+        # The note never carries token material.
+        for line in run.splitlines():
+            if "required checks will not run" in line:
+                assert "$APP_TOKEN" not in line and "GH_TOKEN" not in line, name

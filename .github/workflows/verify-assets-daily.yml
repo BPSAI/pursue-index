@@ -201,12 +201,14 @@ jobs:
         # condition, already OR'd in below) was true, so that half adds no
         # case this OR doesn't already cover. Scoped to this repo,
         # contents+PR write only. app-id, not client-id: the CI_APP_ID
-        # secret holds the App ID.
+        # secret holds the App ID. Not a bare `always()`: it is minted only when a
+        # push or PR will happen, and a failed mint is reported by its own alert
+        # step below while every later step runs on `always()`.
         id: app-token
         if: >-
-          ((steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
+          always() && (((steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
           && steps.wt.outcome == 'success')
-          || steps.wt.outputs.on_origin == 'true'
+          || steps.wt.outputs.on_origin == 'true')
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ secrets.CI_APP_ID }}
@@ -229,13 +231,14 @@ jobs:
         # last step.
         id: registry_commit
         if: >-
-          (steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
+          always() && (steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
           && steps.wt.outcome == 'success'
         continue-on-error: true
         env:
           WT: ${{ steps.wt.outputs.dir }}
           VERIFY_BRANCH: verify/registry
-          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          MINT_OUTCOME: ${{ steps.app-token.outcome }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -258,11 +261,16 @@ jobs:
             # the worktree shares its object store). The App token authenticates
             # only this one push: GIT_CONFIG_* env vars set immediately before it
             # and unset immediately after, never written to any git config file,
-            # never printed. actions/checkout already left an AUTHORIZATION
+            # never printed. APP_TOKEN is the App token
+            # when the mint succeeded, else the workflow token (the reset below
+            # drops checkout's credential, so the push needs one or the other). actions/checkout already left an AUTHORIZATION
             # extraheader for GITHUB_TOKEN in this repo's local config;
             # http.extraheader is multi-valued, so index 0 resets it to empty
             # BEFORE index 1 adds the App token's header, or the push would
             # carry both and still authenticate with GITHUB_TOKEN.
+            if [ "$MINT_OUTCOME" != "success" ]; then
+              echo "::warning::App token mint outcome: ${MINT_OUTCOME}. Pushing with the workflow token; required checks will not run on that PR."
+            fi
             basic=$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)
             export GIT_CONFIG_COUNT=2
             export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
@@ -278,12 +286,18 @@ jobs:
 
       - name: Keep one open verify/registry PR
         id: verify_pr
-        if: steps.wt.outputs.on_origin == 'true' || steps.registry_commit.outputs.appended == 'true'
+        if: always() && (steps.wt.outputs.on_origin == 'true' || steps.registry_commit.outputs.appended == 'true')
         continue-on-error: true
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          MINT_OUTCOME: ${{ steps.app-token.outcome }}
           VERIFY_BRANCH: verify/registry
         run: |
+          # Fallback: with no App token the step uses the workflow token, so
+          # required checks will not run on the resulting PR.
+          if [ "$MINT_OUTCOME" != "success" ]; then
+            echo "::warning::App token mint outcome: ${MINT_OUTCOME}. Opening the PR with the workflow token; required checks will not run on that PR."
+          fi
           # Fail closed on a lookup error rather than risk a duplicate PR.
           open=$(gh pr list --head "$VERIFY_BRANCH" --base main --state open --json number --jq '.[0].number // empty')
           if [ -n "$open" ]; then
@@ -298,12 +312,41 @@ jobs:
             --title "chore(verify): daily byte-verify registry rows" \
             --body "Rolling bot branch for the daily byte-verify's appended asset-bytes-registry rows (with registry-root.txt + registry-root-manifest.txt refreshed in lockstep). Later days add commits on top of this branch; it is never force-pushed. Merge to record the rows on main, then sign a fresh registry-root tag. If main's registry moved while this was open (a promote), update this branch from main before merging. Pushed and opened with a narrowed App token, so this PR's checks run."
 
+      - name: Open issue when the App token mint fails
+        # The mint hard-fails when the App secrets are absent or invalid. That
+        # must never go quiet: this step runs on its own failure and opens ONE
+        # issue (dedup guard) using GITHUB_TOKEN, never the App token. The
+        # push and PR steps above fall back to GITHUB_TOKEN, so the bot branch
+        # still updates, but required checks will not run on that PR until
+        # the operator restores the App secrets.
+        if: always() && steps.app-token.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create bot-app-token-failed \
+            --color "B60205" \
+            --description "The bot-PR GitHub App token could not be minted" \
+            --force 2>/dev/null || true
+          existing=$(gh issue list --label bot-app-token-failed --state open --json number --jq '.[0].number' 2>/dev/null || echo "")
+          if [ -n "$existing" ]; then
+            echo "Open issue #${existing} already tracking; skipping."
+            exit 0
+          fi
+          if ! gh issue create \
+            --title "[ci] App token mint failed in verify-assets-daily" \
+            --label "bot-app-token-failed" \
+            --body "$(printf 'The App token for the bot-branch push and PR could not be minted in verify-assets-daily. Check the CI_APP_ID and CI_APP_PRIVATE_KEY secrets. The push and PR fell back to the workflow token, so required checks will not run on that PR.\n\nRun log: %s' "$RUN_URL")"; then
+            echo "::error::could not open the bot-app-token-failed issue (the workflow token may lack issues: write); the mint failure is in the run log: ${RUN_URL}"
+            exit 1
+          fi
+
       - name: Open issue when silent overlay caught
         # If the daily verify added new registry rows, that means an
         # asset's bytes changed without the CSV changing — exactly the
         # threat we're watching for. Open an issue so the operator
         # sees it on first sign-in. Dedup guard avoids spamming.
-        if: steps.verify.outcome == 'success' || steps.verify.outcome == 'failure'
+        if: always() && (steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -370,7 +413,7 @@ jobs:
         # touching upstream. This issue alerts the operator with the
         # exact diff so they can roll the current-pointer back from
         # archive/<sha>.<ext>.
-        if: steps.verify_preserved.outcome != 'success'
+        if: always() && steps.verify_preserved.outcome != 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -397,6 +440,9 @@ jobs:
             --body "$(printf 'A /removed preservation copy in R2 no longer matches its pinned byte_sha. This is tampering inside our control plane (not upstream). Roll the current-pointer back from archive/<sha>.<ext>.\n\nReport excerpt:\n```\n%s\n```\n\nRun log: %s' "$report_excerpt" "$RUN_URL")"
 
       - name: Verify latest signed registry-root tag
+        # always(): a failed App-token mint above must not skip this check or
+        # the signing alerts that read its output.
+        if: always()
         # Sprint 4e Phase 4 + 2nd fix-pass. Tier-2 signature gate:
         # every promote bumps data/registry-root.txt and the operator
         # signs a ``registry-root-YYYY-MM-DD-HHMM`` git tag whose tree
@@ -517,7 +563,7 @@ jobs:
         # to check the OPERATOR_ALLOWED_SIGNERS secret (the trust
         # anchor) for key rotation in progress, then assume tier-2
         # tampering if no rotation is expected.
-        if: steps.signing.outputs.signing_state == 'failed'
+        if: always() && steps.signing.outputs.signing_state == 'failed'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FAILED_TAG: ${{ steps.signing.outputs.failed_tag }}
@@ -561,7 +607,7 @@ jobs:
         # HEAD. The next daily cron auto-resolves the issue (matching
         # signed root → no issue creation; existing one stays open
         # until the operator closes it OR a fresh promote happens).
-        if: steps.signing.outputs.signing_state == 'stale'
+        if: always() && steps.signing.outputs.signing_state == 'stale'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STALE_TAG: ${{ steps.signing.outputs.failed_tag }}

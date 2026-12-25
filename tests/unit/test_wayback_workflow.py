@@ -154,7 +154,7 @@ def test_pr_step_opens_one_pr_only_when_none_is_open() -> None:
     # CLS2.2: the rolling PR is now opened with the narrowed App token (not
     # GITHUB_TOKEN), so its pull_request event actually starts the required
     # check -- see tests/unit/test_bot_pr_app_token.py.
-    assert step["env"]["GH_TOKEN"] == "${{ steps.app-token.outputs.token }}"
+    assert step["env"]["GH_TOKEN"] == "${{ steps.app-token.outputs.token || github.token }}"
     assert "always()" in step["if"]
 
 
