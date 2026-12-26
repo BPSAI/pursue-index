@@ -30,7 +30,9 @@ import sys
 # here: the suite validates finds and OG content. Each file is loaded alone from
 # the base commit, so neither may import the other's list.
 # tests/unit/test_data_only_lists_differ.py pins these differences.
-SKIP_SAFE_PREFIXES = ("data/", "web/public/data/", "web/src/data/", "docs/")
+# Data paths (data/, web/public/data/, web/src/data/) run the suite: committed data
+# feeds checks such as the weekly byte budget's stated corpus total.
+SKIP_SAFE_PREFIXES = ("docs/",)
 
 
 def needs_tests(path: str) -> bool:

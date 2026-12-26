@@ -83,9 +83,16 @@ def test_code_and_test_paths_count_as_changed(path: str) -> None:
 @pytest.mark.parametrize("paths", [
     ["data/manifests/latest.json"],
     ["web/public/data/clean-qc-bundle.json", "web/src/data/manifest.json"],
-    ["README.md", "docs/notes.md"],
 ])
-def test_data_only_changes_do_not(paths: list[str]) -> None:
+def test_data_only_changes_run_the_suite(paths: list[str]) -> None:
+    assert _classify(paths) == "true"
+
+
+@pytest.mark.parametrize("paths", [
+    ["README.md", "docs/notes.md"],
+    ["docs/guide/a.png"],
+])
+def test_docs_only_changes_do_not(paths: list[str]) -> None:
     assert _classify(paths) == "false"
 
 
@@ -111,8 +118,12 @@ def test_nul_separated_input_with_a_non_ascii_code_path_runs_the_suite() -> None
     assert _classify_raw("data/manifests/latest.json\0src/pursue_index/café.py\0") == "true"
 
 
-def test_nul_separated_data_only_input_does_not() -> None:
-    assert _classify_raw("data/manifests/latest.json\0web/src/data/café.json\0") == "false"
+def test_nul_separated_data_only_input_runs_the_suite() -> None:
+    assert _classify_raw("data/manifests/latest.json\0web/src/data/café.json\0") == "true"
+
+
+def test_nul_separated_docs_only_input_does_not() -> None:
+    assert _classify_raw("docs/a.md\0README.md\0") == "false"
 
 
 def test_a_git_quoted_path_is_treated_as_needing_tests() -> None:
@@ -214,6 +225,12 @@ def test_an_unknown_path_runs_the_suite(path: str) -> None:
 
 @pytest.mark.parametrize("path", [
     "data/manifests/latest.json", "web/public/data/x.json", "web/src/data/x.json",
+])
+def test_each_data_path_runs_the_suite(path: str) -> None:
+    assert _classify([path]) == "true"
+
+
+@pytest.mark.parametrize("path", [
     "docs/guide/a.png", "README.md", "CHANGELOG.md",
 ])
 def test_each_skip_safe_path_skips(path: str) -> None:
