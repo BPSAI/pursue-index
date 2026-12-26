@@ -141,18 +141,26 @@ def test_dry_run_touches_only_the_two_worklists(tmp_path: Path) -> None:
 
 
 @pytest.mark.usefixtures("pursue_data_root")
-def test_dry_run_and_real_run_print_the_same_scope(tmp_path: Path) -> None:
+def test_dry_run_and_real_run_print_the_same_scope(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     dry_repo = _build_fixture_repo(tmp_path / "dry")
     real_repo = _build_fixture_repo(tmp_path / "real")
 
     dry_result = runner.invoke(app, _run_args(dry_repo, dry_run=True))
     assert dry_result.exit_code == 0, dry_result.output
 
-    # The real run would try to exercise download/ocr/embed for the
-    # scoped cards; refuse-before-spend (preflight_ocr, no ANTHROPIC key
-    # here) stops it right after the scope is printed, which is exactly
-    # the output being compared.
-    real_result = runner.invoke(app, _run_args(real_repo, dry_run=False))
+    # A real run must be allowed to spend before it promotes or prints its
+    # scope; only download/ocr/embed themselves are stubbed.
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.setattr(
+        "pursue_index.cli.ingest_from_diff.run_scoped_stages", lambda *a, **k: None
+    )
+    real_result = runner.invoke(app, [
+        *_run_args(real_repo, dry_run=False),
+        "--engine", "llm-dots", "--concurrency", "8", "--ocr-budget-usd", "5",
+    ])
+    assert real_result.exit_code == 0, real_result.output
 
     def _scope_lines(output: str) -> list[str]:
         lines = output.splitlines()

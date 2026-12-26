@@ -208,8 +208,19 @@ and `era_row_counts`.
 | (new) | `unkeyed_claim_count` | claim | A count of claims, not of files or rows of the corpus, so its name ends `_claim_count` (the third unit). Not stored in `ntrs-claims.json`; emitted by `era-buckets.json` and by the coverage report, which count the loaded claims that name no row. |
 | (new, per claim, migration only) | `row_key_migrated_from` | claim | Present, with value `"card_id"`, on a claim loaded from a v1 file, which has no `row_key`. The loader applies each such claim to **every** row of its file (same `file_key()`), one labelled copy per row, and only when the file is unambiguous (see below). A claim whose file has no row in the manifest is **unmatched** (next row). |
 | (new) | `ntrs_migration_ambiguous_claim_count` | claim | Old unkeyed claims the migration could not place on one file, so it applied **nothing** for them: the rows of the claim's `card_id` name more than one asset (`asset_url`, else `asset_filename`) and the claim names none, or the claim names an asset no row of the file has. Never guessed, never counted in `unkeyed_claim_count`. Emitted by `era-buckets.json` and by the coverage report, always present (`0` when none). A claim that names an asset (`asset_url` or `asset_filename`) that exactly matches some of the file's rows is applied to those rows only. |
+| (new, per search) | `card_identity` | row | The `title`, `asset` (`asset_url`, else `asset_filename`, else `dvids_video_id`) and `release_date` (ISO, empty when unreadable) the search was made for. With `card_id` it decides whether a result still holds after a manifest change (see *Kept results*). |
+| (new) | `unsearched_row_count` | row | Unresolved NASA rows that have no search record yet. `0` after a networked run. |
 
-`searched_row_count` (searches made, one per row; v1 name `searched_count`) counts rows. In `ntrs-claims.json` `claim_count` counts the claim records **stored** in `claims[]` (the same unit in a v1 and a v2 file). The migration above can apply one
+**Kept results.** When the manifest changes, a search and its claim are kept for every
+row whose `card_id` and `card_identity` are unchanged, and take that row's `row_key` in
+the new manifest; `searched_date` stays the date of the search. Results of changed or
+removed cards are dropped. `pursue_index.ntrs_carry` does this offline on every rebuild;
+`pursue provenance ntrs` searches only the rows left (`--refresh` searches all). `fetch`
+counts the requests of the last networked run, so it can be lower than
+`searched_row_count`. A file without `card_identity`, made for another manifest, is not
+carried: it stays as it is and is not applied.
+
+`searched_row_count` (search records held, one per row; v1 name `searched_count`) counts rows. In `ntrs-claims.json` `claim_count` counts the claim records **stored** in `claims[]` (the same unit in a v1 and a v2 file). The migration above can apply one
 stored claim to several rows, so the number of claims **applied** can be larger. That
 reach is `ntrs_claims_applied_row_count` in the coverage report: the number of
 **distinct rows** of the manifest that have at least one applied (loaded, row-keyed)

@@ -185,7 +185,7 @@ def test_ocr_card_skips_when_pdf_missing(tmp_path: Path) -> None:
 def test_ocr_card_records_partial_failure(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """If a page raises mid-OCR, status is 'failed' and the partial pages.jsonl stays."""
+    """If a page raises mid-OCR, status is 'failed' and no partial pages.jsonl is written."""
 
     def fake_rasterize(path: Path, dpi: int) -> Iterator[object]:
         yield object()
@@ -214,3 +214,4 @@ def test_ocr_card_records_partial_failure(
     assert meta["status"] == "failed"
     assert "tesseract crashed" in meta["error"]
     assert meta["page_count"] == 1  # the one that succeeded
+    assert not (out_dir / "pages.jsonl").exists()

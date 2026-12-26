@@ -7,10 +7,16 @@ import json
 import re
 from pathlib import Path
 
+# The harness puts scripts/ on sys.path, so it must import before the scripts/ modules.
+# isort: off
+from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
+
+import _r2_card as r2_card
+# isort: on
 import pytest
 import yaml
 
-from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha
+from tests.support.committed_registry import committed_registry_rows
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -69,7 +75,7 @@ class _StreamResp:
 
 
 @pytest.mark.parametrize("ext", ["pdf", "jpg", "mp4", "mp3"])
-def test_fetch_streams_into_the_hash_in_chunks_for_every_type(monkeypatch, tmp_path, ext):
+def test_fetch_streams_into_the_hash_in_chunks_for_every_type(monkeypatch, tmp_path, ext, dns):
     import _r2_fetch
 
     chunks = [b"a" * 10, b"b" * 7, b"c" * 3]
@@ -82,7 +88,7 @@ def test_fetch_streams_into_the_hash_in_chunks_for_every_type(monkeypatch, tmp_p
 
     monkeypatch.setattr(_r2_fetch.cffi_requests, "get", fake_get)
     dest = tmp_path / f"asset.{ext}"
-    digest, size = r2.fetch_asset(f"https://www.war.gov/x.{ext}", dest, max_bytes=10**6, allowed_hosts=frozenset({"www.war.gov"}))
+    digest, size = _r2_fetch.fetch_asset(f"https://www.war.gov/x.{ext}", dest, max_bytes=10**6, allowed_hosts=frozenset({"www.war.gov"}))
     assert seen.get("stream") is True
     assert resp.chunk_sizes and resp.chunk_sizes[0] > 0
     assert (digest, size) == (hashlib.sha256(b"".join(chunks)).hexdigest(), 20)
@@ -92,7 +98,7 @@ def test_fetch_streams_into_the_hash_in_chunks_for_every_type(monkeypatch, tmp_p
 def test_an_upload_is_made_from_the_file_not_from_a_bytes_body(w, monkeypatch):
     bodies: list[object] = []
     monkeypatch.setattr(
-        r2, "put_archive_and_current", lambda c, b, ak, ck, body, ct: bodies.append(body) or False
+        r2_card, "put_archive_and_current", lambda c, b, ak, ck, body, ct: bodies.append(body) or False
     )
     w.add_card(1, "VID", ext="mp4", body=NEW_BODY)
     assert w.run("--full-hash", "--max-bytes-per-run", "1000", "--run-record", str(w.record)) == 0
@@ -162,18 +168,20 @@ def test_the_poll_lane_runs_the_archive_without_vid_and_aud():
 
 
 def _corpus_bytes() -> int:
-    reg: dict[str, dict] = {}
-    for line in (ROOT / "data/asset-bytes-registry.jsonl").read_text().splitlines():
-        if line.strip():
-            row = json.loads(line)
-            if row["card_id"] not in reg or row["fetched_at"] >= reg[row["card_id"]]["fetched_at"]:
-                reg[row["card_id"]] = row
+    """Bytes of every published asset at its latest registry row, keyed per asset
+    (card + asset URL), so a card's other asset never stands in for this one."""
+    reg: dict[tuple[str, str], dict] = {}
+    for row in committed_registry_rows():
+        key = (row["card_id"], row["asset_url"])
+        if key not in reg or row["fetched_at"] >= reg[key]["fetched_at"]:
+            reg[key] = row
     cards = json.loads((ROOT / "data/manifests/latest.json").read_text())["cards"]
-    return sum(
-        reg[c["card_id"]]["byte_size"]
+    keys = [
+        (c["card_id"], str(c["asset_url"]))
         for c in cards
-        if c.get("asset_url") and c.get("asset_type") in r2.ASSET_TYPES and c["card_id"] in reg
-    )
+        if c.get("asset_url") and c.get("asset_type") in r2.ASSET_TYPES
+    ]
+    return sum(reg[k]["byte_size"] for k in keys if k in reg)
 
 
 def test_the_weekly_default_budget_exceeds_the_corpus_with_headroom():

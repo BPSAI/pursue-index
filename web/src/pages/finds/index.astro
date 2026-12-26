@@ -1,15 +1,52 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import { manifest } from "../../data/manifest-loader";
+import displayDatesJson from "../../../../data/display_dates.json";
+import { findFacets, releaseNumbers, releaseLabel } from "../../lib/finds-facets";
+import { layoutListing, type ListingItem } from "../../lib/finds-listing";
 
-// Filter out drafts; sort newest first.
+// Filter out drafts; the default order is newest published first.
 const all = await getCollection("finds", ({ data }) => !data.draft);
-const entries = all
-  .slice()
-  .sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+
+const items: ListingItem[] = all.map((entry) => {
+  const facets = findFacets(entry, manifest, displayDatesJson);
+  return {
+    id: entry.id,
+    title: entry.data.title,
+    subtitle: entry.data.subtitle ?? "",
+    summary: entry.data.summary,
+    tags: entry.data.tags,
+    agencies: facets.agencies,
+    releases: facets.releases,
+    earliestDate: facets.earliestDate,
+    published: entry.data.published.toISOString().slice(0, 10),
+  };
+});
+// The default view: one flat list, newest published first (no decade headers).
+const groups = layoutListing(items, "published");
+
+// The newest release in the manifest; entries citing it get a marker.
+const releaseCount = Math.max(0, ...releaseNumbers(manifest).values());
+const latest = releaseCount > 0 ? releaseLabel(releaseCount) : null;
+
+const sortedUnique = (xs: string[]) => [...new Set(xs)].sort();
+const allTags = sortedUnique(items.flatMap((i) => i.tags));
+const allAgencies = sortedUnique(items.flatMap((i) => i.agencies));
+const allReleases = sortedUnique(items.flatMap((i) => i.releases)).sort(
+  (a, b) => parseInt(a.replace(/\D+/g, ""), 10) - parseInt(b.replace(/\D+/g, ""), 10),
+);
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const hasEntries = entries.length > 0;
+const hasEntries = items.length > 0;
+const countText = (n: number) => `${n} ${n === 1 ? "entry" : "entries"}`;
+const chipClass =
+  "finds-chip px-2 py-1 border border-[color:var(--color-border)] bg-[color:var(--color-bg)] text-[color:var(--color-text-dim)] font-mono text-[11px] uppercase tracking-[0.12em] hover:border-[color:var(--color-signal-green)]/50 aria-pressed:border-[color:var(--color-signal-green)] aria-pressed:text-[color:var(--color-signal-green)]";
+const facetGroups = [
+  { key: "tag", label: "Tag", values: allTags },
+  { key: "agency", label: "Agency", values: allAgencies },
+  { key: "release", label: "Release", values: allReleases },
+];
 ---
 
 <Base
@@ -66,32 +103,171 @@ const hasEntries = entries.length > 0;
     )}
 
     {hasEntries && (
-      <ul class="space-y-3">
-        {entries.map((entry) => (
-          <li class="border border-[color:var(--color-border)] bg-[color:var(--color-bg-elevated)] hover:border-[color:var(--color-signal-green)]/50 transition-colors">
-            <a href={`${base}/finds/${entry.id}`} class="block p-4 space-y-2">
-              <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-faint)] flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span class="text-[color:var(--color-signal-cyan)]">
-                  {entry.data.published.toISOString().slice(0, 10)}
-                </span>
-                {entry.data.tags.length > 0 && <span>·</span>}
-                {entry.data.tags.map((tag) => (
-                  <span class="px-1.5 py-0.5 border border-[color:var(--color-border)] bg-[color:var(--color-bg)] text-[color:var(--color-text-dim)]">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <h2 class="font-mono text-lg font-semibold text-[color:var(--color-text-bright)] leading-snug">
-                {entry.data.title}
-              </h2>
-              {entry.data.subtitle && (
-                <p class="text-sm text-[color:var(--color-text-dim)]">{entry.data.subtitle}</p>
-              )}
-              <p class="text-sm text-[color:var(--color-text)]">{entry.data.summary}</p>
-            </a>
-          </li>
+      <section id="finds-controls" hidden class="space-y-3 border border-[color:var(--color-border)] bg-[color:var(--color-bg-elevated)] p-4" aria-label="Filter finds">
+        <div class="flex flex-wrap items-end gap-4">
+          <div class="space-y-1">
+            <label for="finds-q" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-dim)]">Search title, subtitle, summary</label>
+            <input id="finds-q" type="search" autocomplete="off" class="w-64 max-w-full border border-[color:var(--color-border-bright)] bg-[color:var(--color-bg)] px-2 py-1 text-sm text-[color:var(--color-text-bright)]" />
+          </div>
+          <div class="space-y-1">
+            <label for="finds-sort" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-dim)]">Sort</label>
+            <select id="finds-sort" class="border border-[color:var(--color-border-bright)] bg-[color:var(--color-bg)] px-2 py-1 text-sm text-[color:var(--color-text-bright)]">
+              <option value="published">Newest published</option>
+              <option value="document">Document date</option>
+            </select>
+          </div>
+          <button type="button" id="finds-clear" class="px-2 py-1 border border-[color:var(--color-border-bright)] font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--color-signal-cyan)]">Clear filters</button>
+        </div>
+        {facetGroups.map((g) => g.values.length > 0 && (
+          <fieldset class="space-y-1" data-facet={g.key}>
+            <legend class="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-dim)]">{g.label}</legend>
+            <div class="flex flex-wrap gap-1.5">
+              {g.values.map((v) => (
+                <button type="button" class={chipClass} data-facet={g.key} data-value={v} aria-pressed="false">{v}</button>
+              ))}
+            </div>
+          </fieldset>
         ))}
-      </ul>
+      </section>
+      <p id="finds-count" role="status" aria-live="polite" class="font-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-text-dim)]">{countText(items.length)}</p>
+      <p id="finds-empty" hidden class="text-sm text-[color:var(--color-signal-amber)]">No entries match these filters.</p>
+      <div id="finds-list" class="space-y-6">
+        {groups.map((group) => (
+          <section class="finds-group space-y-3" aria-labelledby={group.label ? `decade-${group.label}` : undefined}>
+            {group.label && (
+              <h2 id={`decade-${group.label}`} class="finds-decade font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-signal-green)] border-b border-[color:var(--color-border)] pb-1">{group.label}</h2>
+            )}
+            <ul class="space-y-3">
+              {group.items.map((it) => (
+                  <li data-id={it.id} class="finds-item border border-[color:var(--color-border)] bg-[color:var(--color-bg-elevated)] hover:border-[color:var(--color-signal-green)]/50 transition-colors">
+                    <a href={`${base}/finds/${it.id}`} class="block p-4 space-y-2">
+                      <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-faint)] flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span class="text-[color:var(--color-signal-cyan)]">{it.published}</span>
+                        {latest && it.releases.includes(latest) && (
+                          <span class="px-1.5 py-0.5 border border-[color:var(--color-signal-amber)] text-[color:var(--color-signal-amber)]">New in {latest}</span>
+                        )}
+                        {it.tags.length > 0 && <span>·</span>}
+                        {it.tags.map((tag) => (
+                          <span class="px-1.5 py-0.5 border border-[color:var(--color-border)] bg-[color:var(--color-bg)] text-[color:var(--color-text-dim)]">{tag}</span>
+                        ))}
+                      </div>
+                      <h3 class="font-mono text-lg font-semibold text-[color:var(--color-text-bright)] leading-snug">{it.title}</h3>
+                      {it.subtitle && <p class="text-sm text-[color:var(--color-text-dim)]">{it.subtitle}</p>}
+                      <p class="text-sm text-[color:var(--color-text)]">{it.summary}</p>
+                    </a>
+                  </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <script type="application/json" id="finds-data" set:html={JSON.stringify(items).replace(/</g, "\\u003c")} />
     )}
   </div>
 </Base>
+
+<script>
+  import {
+    parseListingQuery,
+    serializeListingQuery,
+    matchesListing,
+    layoutListing,
+    type ListingItem,
+    type ListingState,
+  } from "../../lib/finds-listing";
+
+  const DECADE_CLASS =
+    "finds-decade font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-signal-green)] border-b border-[color:var(--color-border)] pb-1";
+
+  const dataEl = document.getElementById("finds-data");
+  const controls = document.getElementById("finds-controls");
+  if (dataEl && controls) {
+    const items: ListingItem[] = JSON.parse(dataEl.textContent ?? "[]");
+    const list = document.getElementById("finds-list") as HTMLElement;
+    const count = document.getElementById("finds-count") as HTMLElement;
+    const empty = document.getElementById("finds-empty") as HTMLElement;
+    const q = document.getElementById("finds-q") as HTMLInputElement;
+    const sort = document.getElementById("finds-sort") as HTMLSelectElement;
+    const rows = new Map<string, HTMLElement>();
+    list.querySelectorAll<HTMLElement>("li[data-id]").forEach((li) => rows.set(li.dataset.id!, li));
+    const chips = Array.from(controls.querySelectorAll<HTMLButtonElement>("button.finds-chip"));
+    const listKey = { tag: "tags", agency: "agencies", release: "releases" } as const;
+
+    let state: ListingState = parseListingQuery(location.search);
+
+    const render = () => {
+      const shown = new Set(items.filter((i) => matchesListing(i, state)).map((i) => i.id));
+      // Rebuild the sections for the chosen sort: one flat list for "Newest
+      // published", decade groups only for the document-date view.
+      const sections = layoutListing(items, state.sort).map((group) => {
+        const sec = document.createElement("section");
+        sec.className = "finds-group space-y-3";
+        if (group.label) {
+          const h2 = document.createElement("h2");
+          h2.id = `decade-${group.label}`;
+          h2.className = DECADE_CLASS;
+          h2.textContent = group.label;
+          sec.setAttribute("aria-labelledby", h2.id);
+          sec.appendChild(h2);
+        }
+        const ul = document.createElement("ul");
+        ul.className = "space-y-3";
+        let visible = 0;
+        for (const it of group.items) {
+          const li = rows.get(it.id)!;
+          const on = shown.has(it.id);
+          li.hidden = !on;
+          if (on) visible++;
+          ul.appendChild(li);
+        }
+        sec.appendChild(ul);
+        sec.hidden = visible === 0;
+        return sec;
+      });
+      list.replaceChildren(...sections);
+      const n = shown.size;
+      count.textContent = `${n} ${n === 1 ? "entry" : "entries"}`;
+      empty.hidden = n !== 0;
+      chips.forEach((c) => {
+        const key = listKey[c.dataset.facet as keyof typeof listKey];
+        c.setAttribute("aria-pressed", String(state[key].includes(c.dataset.value!)));
+      });
+      q.value = state.q;
+      sort.value = state.sort;
+    };
+
+    const commit = () => {
+      const qs = serializeListingQuery(state);
+      history.replaceState(null, "", location.pathname + (qs ? `?${qs}` : "") + location.hash);
+      render();
+    };
+
+    chips.forEach((c) =>
+      c.addEventListener("click", () => {
+        const key = listKey[c.dataset.facet as keyof typeof listKey];
+        const v = c.dataset.value!;
+        state = { ...state, [key]: state[key].includes(v) ? state[key].filter((x) => x !== v) : [...state[key], v] };
+        commit();
+      }),
+    );
+    q.addEventListener("input", () => {
+      state = { ...state, q: q.value };
+      commit();
+    });
+    sort.addEventListener("change", () => {
+      state = { ...state, sort: sort.value === "document" ? "document" : "published" };
+      commit();
+    });
+    document.getElementById("finds-clear")?.addEventListener("click", () => {
+      state = parseListingQuery("");
+      commit();
+    });
+    window.addEventListener("popstate", () => {
+      state = parseListingQuery(location.search);
+      render();
+    });
+
+    controls.hidden = false;
+    render();
+  }
+</script>

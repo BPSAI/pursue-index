@@ -1,24 +1,27 @@
 """Fakes for ``pursue tranche autopilot`` tests: a tmp checkout and a runner.
 
 ``FakeRunner`` records every argv. ``git`` runs for real inside the tmp
-checkout (local only, no remote); ``pursue``/``make``/``npm`` are simulated
-by per-command handlers so no release step ever really runs.
+checkout (local only, no remote); ``pursue`` and the gate runner are
+simulated by per-command handlers so no release step ever really runs. A
+gate-runner call (``python scripts/run_gates.py ... --entry E --json P``) is
+answered by ``gates[E]``, which writes the result record to ``P`` the way the
+runner does (``autopilot_gate_fakes``); by default every row passes.
 """
 
 from __future__ import annotations
 
 import json
 import subprocess
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from pursue_index.tranche_autopilot import AutopilotConfig, run_autopilot
 from pursue_index.tranche_autopilot.runner import CommandResult
+from tests.support.autopilot_gate_fakes import Handler, gate_entry, gate_record, gate_row
+from tests.support.autopilot_ship_fakes import is_probe, make_ship_python
 
 SHA = "ab" * 32
 OTHER_SHA = "cd" * 32
-
-Handler = Callable[[Sequence[str], Path], CommandResult]
 
 
 def receipt(sha: str = SHA, **overrides: object) -> dict:
@@ -91,14 +94,15 @@ class FakeRunner:
     def __init__(self, repo: Path, sha: str = SHA) -> None:
         self.repo = repo
         self.sha = sha
+        # Where the ship interpreter's probe says its pursue_index imports from.
+        self.ship_pkg = (repo / "src" / "pursue_index").resolve()
+        self.ship_probe: Handler = lambda a, c: CommandResult(0, f"{self.ship_pkg}\n")
         self.calls: list[list[str]] = []
         self.envs: list[Mapping[str, str] | None] = []
+        self.gates: dict[str, Handler] = {}
         self.handlers: dict[tuple[str, ...], Handler] = {
             ("pursue", "ingest", "check"): lambda a, c: CommandResult(1, "", "NOT approved"),
             ("pursue", "ingest", "approve"): lambda a, c: CommandResult(0, "approved"),
-            ("pursue", "storage", "verify"): lambda a, c: CommandResult(0, "ok"),
-            ("make", "ship-ready"): lambda a, c: CommandResult(0, "ALL GATES PASSED"),
-            ("npm", "run", "test"): lambda a, c: CommandResult(0, "passed"),
             # The freshness recheck fetches origin; tests simulate it.
             ("git", "-c"): lambda a, c: CommandResult(0, ""),
         }
@@ -112,30 +116,49 @@ class FakeRunner:
         return CommandResult(0, "promoted")
 
     def _handler(self, argv: Sequence[str]) -> Handler:
+        if is_probe(argv):
+            return self.ship_probe
         if list(argv[:3]) == ["pursue", "ingest", "run"]:
             return self.dry_run if "--dry-run" in argv else self.promote
+        entry = gate_entry(argv)
+        if entry is not None:
+            return self.gates.get(entry, gate_record(0, [gate_row(entry)]))
         for prefix in sorted(self.handlers, key=len, reverse=True):
             if tuple(argv[: len(prefix)]) == prefix:
                 return self.handlers[prefix]
         raise AssertionError(f"unexpected command: {argv}")
 
     def __call__(self, argv: Sequence[str], *, cwd: Path, timeout: float,
-                 env: Mapping[str, str] | None = None) -> CommandResult:
+                 env: Mapping[str, str]) -> CommandResult:
         self.calls.append(list(argv))
         self.envs.append(env)
         if argv[0] == "git" and "fetch" not in argv:
             done = subprocess.run(list(argv), cwd=cwd, capture_output=True, text=True,
                                   check=False, timeout=timeout)
             return CommandResult(done.returncode, done.stdout, done.stderr)
-        return self._handler(argv)(argv, cwd)
+        result = self._handler(argv)(argv, cwd)
+        if argv[0] == "git" and result.returncode == 0 and env and env.get("GIT_DIR"):
+            self._fetched(Path(env["GIT_DIR"]))
+        return result
+
+    def _fetched(self, git_dir: Path) -> None:
+        """What a real fetch leaves in its git dir: the fetched main (here, the
+        checkout's HEAD, so it exists in the checkout's object store)."""
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.repo, check=True,
+                              capture_output=True, text=True).stdout.strip()
+        ref = git_dir / "refs" / "remotes" / "origin" / "main"
+        ref.parent.mkdir(parents=True, exist_ok=True)
+        ref.write_text(f"{head}\n")
 
     def release_calls(self) -> list[list[str]]:
-        return [c for c in self.calls if c[0] != "git"]
+        return [c for c in self.calls if c[0] != "git" and not is_probe(c)]
 
 
 def run_engine(tmp_path: Path, repo: Path, runner: FakeRunner, *, behind=lambda _r: 0,
          sha: str = SHA, data_root: Path | None = None, expected_slug: str | None = None,
-         env: Mapping[str, str] | None = None) -> tuple[int, dict]:
+         env: Mapping[str, str] | None = None,
+         ship_python: Path | None | bool = True) -> tuple[int, dict]:
+    """``ship_python=True`` makes a stand-in (``make_ship_python``); None passes none."""
     root = data_root if data_root is not None else tmp_path / "data-root"
     root.mkdir(exist_ok=True)
     out = tmp_path / "out" / "result.json"
@@ -143,6 +166,7 @@ def run_engine(tmp_path: Path, repo: Path, runner: FakeRunner, *, behind=lambda 
     code = run_autopilot(AutopilotConfig(
         tranche_sha=sha, result_path=out, repo_root=repo, runner=runner,
         env={"PURSUE_DATA_ROOT": str(root), **(env or {})}, behind=behind, **pinned,
+        ship_python=make_ship_python(tmp_path) if ship_python is True else ship_python,
     ))
     return code, json.loads(out.read_text())
 

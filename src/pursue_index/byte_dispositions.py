@@ -10,8 +10,10 @@ Row fields (all required, no others)::
     card_id, old_sha256 (the bytes the OCR read), new_sha256 (the registry's
     latest), disposition, reviewed_at (ISO date), evidence (short public note),
     evidence_ref (sha256 of the evidence report's UTF-8 bytes, lowercase hex),
-    ocr_from (sha256 of the bytes the OCR read; must equal old_sha256 for
-    ``resave-content-verified``, and ``covers`` checks it again)
+    ocr_from (sha256 of the bytes the OCR read; for ``resave-content-verified``
+    it must equal old_sha256 (the OCR read the bytes before the re-save) or
+    new_sha256 (the OCR already read the re-saved bytes), and ``covers`` checks
+    it again against the card's real OCR sha)
 
 The file is public, so ``evidence`` and ``evidence_ref`` must not name a
 repository, a URL or an issue reference.
@@ -92,8 +94,8 @@ def _parse(row: Any) -> Disposition:
     if _PRIVATE_REFERENCE.search(evidence):
         raise ValueError("evidence names a repository, URL or issue reference")
     ocr_from = _hex(row["ocr_from"], "ocr_from")
-    if kind == RESAVE_CONTENT_VERIFIED and ocr_from != old:
-        raise ValueError("ocr_from must equal old_sha256 for resave-content-verified")
+    if kind == RESAVE_CONTENT_VERIFIED and ocr_from not in (old, new):
+        raise ValueError("ocr_from must equal old_sha256 or new_sha256 for resave-content-verified")
     return Disposition(card_id, old, new, kind, row["reviewed_at"], evidence, ref, ocr_from)
 
 
@@ -122,12 +124,15 @@ def covers(
     """True when a ``resave-content-verified`` row covers exactly this pair of shas.
 
     ``ocr_sha`` is the card's actual OCR ``pdf_sha256``; the row's ``ocr_from`` must
-    equal it (the loader's ``ocr_from == old_sha256`` check compares the row with
-    itself, so this is the check that ties the row to the real OCR input)."""
+    equal it. Two cases are covered: the OCR read the bytes before the re-save
+    (``ocr_from == old_sha256``) or it already read the re-saved bytes
+    (``ocr_from == new_sha256``). The loader only checks the row against itself, so
+    this is the check that ties the row to the real OCR input."""
     disp = dispositions.get((card_id, registry_sha))
     return (
         disp is not None
         and disp.disposition == RESAVE_CONTENT_VERIFIED
-        and disp.old_sha256 == ocr_sha
+        and disp.new_sha256 == registry_sha
+        and disp.ocr_from in (disp.old_sha256, disp.new_sha256)
         and disp.ocr_from == ocr_sha  # the OCR's actual pdf_sha256, not the row's own field
     )

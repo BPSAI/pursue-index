@@ -17,7 +17,7 @@ import pursue_index.cli.tranche_cli as tranche_cli
 import pursue_index.tranche_autopilot as package
 from pursue_index.tranche_autopilot import AutopilotConfig, ExitCode, run_autopilot
 from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, fetch_argv
-from tests.support.autopilot_fakes import SHA, FakeRunner, make_checkout, receipt
+from tests.support.autopilot_fakes import SHA, FakeRunner, make_checkout, make_ship_python, receipt
 
 _FORBIDDEN_TOKENS = {"push", "merge", "pr"}
 _PROCESS_APIS = {"system", "popen", "Popen", "run", "call", "check_call", "check_output",
@@ -74,17 +74,23 @@ def test_a_successful_run_never_publishes(tmp_path: Path) -> None:
     out = tmp_path / "result.json"
     code = run_autopilot(AutopilotConfig(SHA, out, repo, runner,
                                          {"PURSUE_DATA_ROOT": str(tmp_path / "root")},
-                                         lambda _r: 0))
+                                         lambda _r: 0, ship_python=make_ship_python(tmp_path)))
     assert code == ExitCode.DONE
     for argv in runner.calls:
         assert argv[0] != "gh", argv
         assert not _FORBIDDEN_TOKENS & set(argv[:2]), argv
     git_verbs = {next(a for i, a in enumerate(argv[1:], 1) if argv[i - 1] != "-c" and a != "-c")
                  for argv in runner.calls if argv[0] == "git"}
-    # fetch reads the index for the freshness recheck; config only reads the
-    # checkout's url rewrites. Neither publishes anything.
+    # fetch reads the index for the freshness recheck, and update-ref then moves
+    # the local origin/main to what it fetched; config only reads the
+    # checkout's url rewrites. None of them publishes anything.
     assert git_verbs <= {"status", "symbolic-ref", "add", "commit", "rev-parse", "remote",
-                         "fetch", "config"}
+                         "fetch", "config", "update-ref"}
+    updates = [argv for argv in runner.calls if argv[0] == "git" and "update-ref" in argv]
+    assert updates and all(
+        argv[:7] == ["git", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false",
+                     "update-ref", "refs/remotes/origin/main"] and len(argv) == 8
+        for argv in updates)
     configs = [argv for argv in runner.calls if argv[:2] == ["git", "config"]]
     assert configs and all("--get-regexp" in argv for argv in configs)
     fetches = [argv for argv in runner.calls if argv[0] == "git" and "fetch" in argv]

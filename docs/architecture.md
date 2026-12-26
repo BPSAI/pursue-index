@@ -65,7 +65,7 @@ Not every PURSUE entry is a PDF. Of the 158 in PURSUE Release 01 (as of tranche 
 
 - **PDFs**: download → OCR → index. Standard flow.
 - **Images**: download → store → vision. The DOW shipped many of these as raw infrared stills, where OCR has nothing to read, so a vision pass examines the image itself and writes an observation sidecar per card. The same pass covers image-only PDF pages — pages whose OCR text is empty. `pursue vision run` previews eligible-vs-produced coverage by default and examines images only when explicitly asked to; the embed payload carries the observations alongside page text so image content is searchable.
-- **Videos & audio**: fetched via the DVIDS API to resolve a download URL, then archived into our Cloudflare R2 (content-addressed `archive/<sha>.mp4` + a `<card_id>.mp4` current-pointer) and served from there — DVIDS remains only the citable provenance source (the public video page), not the playback path. Download is off by default (`PURSUE_DOWNLOAD_VIDEOS=false`). Audio is transcribed via AssemblyAI.
+- **Videos & audio**: fetched via the DVIDS API to resolve a download URL, then archived into our Cloudflare R2 (content-addressed `archive/<sha>.mp4` + a `<card_id>.mp4` current-pointer) and served from there — DVIDS remains only the citable provenance source (the public video page), not the playback path. Download is off by default (`PURSUE_DOWNLOAD_VIDEOS=false`). Audio is transcribed via AssemblyAI. A video with no text of its own goes through the vision pass as four keyframes at fixed positions (10%, 35%, 60% and 85% of the clip); its sidecar keeps a description per keyframe and one text per clip, and the clip text is what search and embed read. The sidecar (`kind: "video-keyframes"`, `reviewed: false`), the index (`video_card_ids`) and the text's own marker (`, video keyframes]]`) keep videos apart from images, because `data/vision-review-record.json` covers images only.
 
 ## OCR strategy
 
@@ -93,6 +93,65 @@ Under `llm-dots`, Sonnet reads every page and dots.mocr backstops only the
 filter-blocked ones. Engine + confidence are recorded per page in
 `pages.jsonl`.
 
+Two limits apply to `llm` and `llm-dots`. `--concurrency` is how many cards
+are open; `--page-concurrency` (`PURSUE_PAGE_CONCURRENCY`, default 16) is how
+many pages are in flight across all of them, so one long document can use every
+slot. A page is rendered only once it holds a slot, so memory follows the page
+limit and not document length. Peak memory for 40 cards / 841 pages at 300 DPI,
+every page read from the result cache:
+
+| Page concurrency | Peak memory |
+|---|---|
+| 4 | 1.1 GB |
+| 8 | 1.7 GB |
+| 16 | 2.8 GB |
+
+The dots.mocr worker loads only when a page is filter-blocked and is not
+included. Blocked pages queue for it outside the page limit, one at a time, so
+the other pages keep going; a page it does not answer within 10 minutes (15 for
+the first, while the model loads) fails. `pursue clean run` uses the same page
+limit within each card and appends each page to `pages_cleaned.jsonl` as it
+finishes, so readers sort by page.
+
+Both stages need an Anthropic credential, in the environment or `.env`: a named
+OAuth profile (`ANTHROPIC_PROFILE`, which wins), else `ANTHROPIC_API_KEY`. They retry a
+throttled request (429, 529) 8 times, and a timeout, dropped connection or other
+server error twice, because that request may already have been billed. A page
+fails if the API asks for a single wait over 5 minutes or its waits add up to
+more than 15. Identical pages share one OCR request. Ctrl-C starts no more pages
+and lets the ones in flight finish. An interrupted OCR card's `pages.jsonl` is
+left untouched, with its previous rows; its finished page results are kept in the
+OCR cache, so a re-run does not pay for them again.
+
+Both stages stop at a hard cost cap, `--budget-usd`; `pursue ocr run` refuses a
+paid engine without one (`pursue ingest run --from-diff` takes it as
+`--ocr-budget-usd`). Each request in flight reserves the most it could cost, and
+another starts only while spend plus reservations is within the cap, so near the
+cap requests go one at a time and a run passes it by at most one. Both count a
+failed request, including one that is then retried, at that worst case, and so
+a content-filter block, which is treated as billed until a bill shows otherwise.
+A request the API turned away unread costs nothing: throttled, its key or model
+rejected (401, 403, 404), too large (413), invalid (any other 400, such as an
+empty credit balance), or never connected; the run then exits with the API's
+own error. `pursue clean qc run` and `pursue vision run --live` count requests
+the same way; `pursue clean qc run` grades one page at a time and starts a page
+only if its worst case, every attempt it may send included, still fits, so it
+stays within its cap. `pursue embed run` stops once the tokens it was billed for reach
+its cap, and `pursue transcribe run --live-smoke` needs `--budget-usd` and
+prices each file by its audio duration before sending it. At the cap the OCR requests in flight finish and are cached, cards that need more
+are marked failed and keep their previous rows, and the command exits 2.
+
+A page the content filter blocks is cached as refused, for that image, prompt and
+model. Later runs do not send it: `llm-dots` goes straight to dots.mocr.
+`pursue ocr run --retry-refused` sends such pages again, under the cap.
+
+A card is done when every page's vector was built from the page's current text.
+The embed index keeps the hash of the text behind each vector, and
+`pursue ingest run --from-diff` and `pursue embed run --worklist` embed any
+manifest card whose hashes do not match, whether or not it is on the work-list.
+If a run stops between OCR and embed, the next one embeds those cards without
+reading their PDFs again.
+
 ## Search
 
 Search is browser-side: MiniSearch (lexical) over the OCR text plus
@@ -116,7 +175,7 @@ The CSV URL is stable; DOW updates the file in place when new tranches drop.
 ```bash
 pursue scrape run                          # writes data/manifests/latest.json + archives raw CSV
 pursue download run --manifest data/manifests/latest.json
-pursue ocr run --manifest data/manifests/latest.json --engine llm-dots
+pursue ocr run --manifest data/manifests/latest.json --engine llm-dots --budget-usd "$OCR_BUDGET_USD"
 pursue embed run --manifest data/manifests/latest.json
 ```
 

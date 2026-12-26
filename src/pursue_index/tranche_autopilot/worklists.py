@@ -12,16 +12,21 @@ scope comes from the asset registry, not the diff. So after the dry run both
 lists must be empty for this tranche. The PDF/IMG list must exist and carry
 this tranche's header (else the dry run did not do its job); an A/V list
 headed for a different tranche is a leftover, not this tranche's scope.
+
+The autopilot has no embed stage, so a published card whose vectors were not
+built from its current text also counts as content work (``preview_scope``).
 """
 
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from pursue_index.cli.worklist import read_worklist, worklist_header_tranche
+from pursue_index.config import settings
+from pursue_index.embed.pending import cards_to_embed
 from pursue_index.ingest_run import summarize_ingest_work
 from pursue_index.ingest_scope import scope_worklist
 
@@ -31,6 +36,7 @@ __all__ = ["AV_WORKLIST", "PDF_WORKLIST", "WorklistCheck", "WorklistError", "che
 PDF_WORKLIST = Path("data") / "ingest-worklist.txt"
 # Named by ``cli.ingest_from_diff.write_worklist_file(..., suffix="-av")``.
 AV_WORKLIST = Path("data") / "ingest-worklist-av.txt"
+IMAGE_OBSERVATIONS_INDEX = Path("web/src/data/image-observations/index.json")
 _AV_HEADER = re.compile(r"#\s*worklist for tranche\s+([0-9a-f]{12})\b")
 
 
@@ -43,10 +49,11 @@ class WorklistCheck:
     pdf_ids: list[str]
     av_ids: list[str]
     note: str
+    embed_ids: list[str] = field(default_factory=list)
 
     @property
     def empty(self) -> bool:
-        return not self.pdf_ids and not self.av_ids
+        return not (self.pdf_ids or self.av_ids or self.embed_ids)
 
 
 def _av_header_sha12(path: Path) -> str | None:
@@ -95,4 +102,8 @@ def preview_scope(repo_root: Path, receipt: dict[str, Any], tranche_sha: str,
         ocr_dir=data_root / "ocr",
     )
     av_ids = list(summarize_ingest_work(receipt).get("needs_av_fetch") or [])
-    return WorklistCheck([c.card_id for c in scoped], av_ids, "computed in-process")
+    embed_ids = cards_to_embed(
+        data / "manifests" / "latest.json", data_root, settings.embed_model,
+        repo_root / IMAGE_OBSERVATIONS_INDEX,
+    )
+    return WorklistCheck([c.card_id for c in scoped], av_ids, "computed in-process", embed_ids)

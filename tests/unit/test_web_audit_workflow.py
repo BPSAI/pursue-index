@@ -34,14 +34,17 @@ def test_workflow_is_read_only_and_secretless():
     text = WORKFLOW.read_text(encoding="utf-8")
     data = _wf()
     assert data["permissions"] == {"contents": "read"}
-    assert "${{ secrets" not in text
+    # The audit job reads no secret; only the tracking job does (GR3.7), and
+    # it never runs for a pull request (tests/unit/test_web_audit_warn_mode.py).
+    assert "secrets." not in str(data["jobs"]["audit"])
+    assert text.count("${{ secrets.") == 1
     assert "persist-credentials: false" in text
 
 
 def test_workflow_check_name_is_stable():
     data = _wf()
     assert data["name"] == "web-audit"
-    assert list(data["jobs"]) == ["audit"]
+    assert list(data["jobs"]) == ["audit", "track"]
     assert data["jobs"]["audit"]["name"] == "web-audit"
 
 

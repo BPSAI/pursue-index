@@ -41,7 +41,16 @@ def _stage_line(band: rates.CostBand) -> str:
         parts.append(
             f"{_STAGE_NAMES.get(name, name)} ${cost.low:,.2f}-${cost.high:,.2f}{label}"
         )
-    return "* per stage (low-worst case): " + " · ".join(parts)
+    return "* per stage (low-expected high): " + " · ".join(parts)
+
+
+def _retry_line(band: rates.CostBand) -> str:
+    return (
+        f"* retry ceiling: up to +${band.ocr_retry_ceiling:,.2f} if every OCR page is "
+        f"retried (first request plus retry, about ${rates.OCR_PAGE_WITH_RETRY_USD:,.2f}"
+        f"/page for OCR); the most this tranche can bill is "
+        f"${band.high + band.ocr_retry_ceiling:,.2f}"
+    )
 
 
 def _fallback_lines(band: rates.CostBand) -> list[str]:
@@ -71,8 +80,9 @@ def estimate_lines(
         return [f"**Est. cost:** error — {band} (no cap recommended)"]
     title = "Est. cost (partial)" if band.partial else "Est. cost"
     lines = [
-        f"**{title}:** ${band.low:,.2f} low to ${band.high:,.2f} worst case over "
-        f"{band.pages:,} pages · recommended cap {_usd_cap(band.cap)}",
+        f"**{title}:** ${band.low:,.2f} low to ${band.high:,.2f} expected high "
+        f"(first attempt) over {band.pages:,} pages · recommended cap {_usd_cap(band.cap)}",
+        _retry_line(band),
         _stage_line(band),
         f"* judge rate: {band.judge_label}",
     ]
@@ -95,6 +105,8 @@ def estimate_record(
         "counted_pages": band.counted_pages,
         "low_usd": round(band.low, 2),
         "high_usd": round(band.high, 2),
+        "retry_ceiling_usd": round(band.ocr_retry_ceiling, 2),
+        "max_billable_usd": round(band.high + band.ocr_retry_ceiling, 2),
         "cap_usd": band.cap,
         "judge_label": band.judge_label,
         "partial": band.partial,

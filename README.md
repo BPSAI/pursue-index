@@ -37,16 +37,16 @@ from a clean clone (see [Reproducibility](#reproducibility)).
 
 - **Custom domain.** [pursueindex.com](https://pursueindex.com) on Cloudflare
   Workers + Static Assets.
-- **Full-text + semantic search** across **~15,600 pages** spanning
-  **298 PDF cards** (478 cards in all, incl. video/audio/image) from PURSUE
-  Releases 01–07, as of v1.7.2. MiniSearch lexical index +
+- **Full-text + semantic search** across **~16,500 pages** spanning
+  **338 PDF cards** (521 cards in all, incl. video/audio/image) from PURSUE
+  Releases 01–08, as of v1.8.2. MiniSearch lexical index +
   Voyage-3 embeddings, both browser-side; no server. The `/search` route
   adds a faceted filter rail (agency multi-select, incident-date range,
   redacted-only) over the lexical index; filter state round-trips through
   the URL so links are shareable.
 - **OCR pipeline.** The operated engine is `llm-dots`: Claude Sonnet 4.6 vision
   as the per-page primary (chosen via a published bake-off), with local
-  dots.mocr as the content-filter (HTTP 400) backstop for the rare page
+  dots.mocr as the content-filter (HTTP 400) backstop for pages
   Sonnet's output filter blocks. Per-page engine + confidence are recorded in
   `pages.jsonl`. AUD (audio) cards are transcribed by AssemblyAI. (Surya and
   Tesseract are retired.)
@@ -83,12 +83,12 @@ from a clean clone (see [Reproducibility](#reproducibility)).
 - **Pages.** [/about](https://pursueindex.com/about),
   [/methodology](https://pursueindex.com/methodology),
   [/cite](https://pursueindex.com/cite),
-  [/support](https://pursueindex.com/support), and a small set of
-  curated [/finds](https://pursueindex.com/finds) entries — primary-source
+  [/support](https://pursueindex.com/support), and curated
+  [/finds](https://pursueindex.com/finds) entries — primary-source
   reading guides written against specific pages of specific cards.
 - **2D semantic browser.** [/atlas](https://pursueindex.com/atlas) projects
   every OCR'd page from the 1024-dim Voyage-3 embedding space into 2D via
-  UMAP (`random_state=42`). 4,127 dots, color-coded by agency, pan / zoom
+  UMAP (`random_state=42`). one dot per OCR'd page (~16,500), color-coded by agency, pan / zoom
   / lasso via WebGL (`regl-scatterplot`); type to dim non-matches via the
   same MiniSearch index `/search` uses. Sub-400px viewports get a k-means
   cluster-list fallback. The layout is a low-dimensional approximation,
@@ -165,7 +165,7 @@ What a reader can repeat comes in three tiers:
 ```bash
 pursue scrape run                                        # writes manifests/latest.json + archives raw CSV
 pursue download run --manifest data/manifests/latest.json
-pursue ocr run --manifest data/manifests/latest.json --engine llm-dots   # operated engine: Sonnet 4.6 primary + dots.mocr content-filter backstop
+pursue ocr run --manifest data/manifests/latest.json --engine llm-dots --budget-usd "$OCR_BUDGET_USD"   # operated engine: Sonnet 4.6 primary + dots.mocr content-filter backstop; the cost cap is required
 pursue vision run --manifest data/manifests/latest.json                  # verify-before-spend preflight: image-observation coverage (no spend); exits non-zero on shortfall
 pursue transcribe run --manifest data/manifests/latest.json                    # verify-before-spend preflight: AUD transcript coverage (no spend); exits non-zero on shortfall
 pursue embed run --manifest data/manifests/latest.json
@@ -194,9 +194,10 @@ changes are detectable in O(bytes-of-CSV).
 
 The operated corpus OCR pass — `llm-dots` (Claude Sonnet 4.6 vision per page,
 with local dots.mocr backstopping content-filter pages) + Voyage-3 embeddings —
-runs **~$53 for the full corpus** at current API rates (the retired
-Surya-primary + auto-mode-LLM-cleanup pass was cheaper but lower quality on
-degraded scans). See `docs/ocr-benchmark.md` for the breakdown.
+cost **~$53 for a full pass over the May 2026 corpus** at the API rates of
+the time. That is a dated figure, not a recorded spend for the current
+corpus. (The retired Surya-primary + auto-mode-LLM-cleanup pass was cheaper
+but lower quality on degraded scans.) See `docs/ocr-benchmark.md` for the breakdown.
 
 ## Storage split
 
@@ -261,12 +262,12 @@ make install
 
 # Copy and edit config
 cp .env.example .env
-$EDITOR .env   # at minimum: PURSUE_DATA_ROOT, ANTHROPIC_API_KEY, VOYAGE_API_KEY, PURSUE_DOTS_PYTHON
+$EDITOR .env   # at minimum: PURSUE_DATA_ROOT, ANTHROPIC_PROFILE (or ANTHROPIC_API_KEY), VOYAGE_API_KEY, PURSUE_DOTS_PYTHON
 
 # Run the pipeline
 pursue scrape run
 pursue download run --manifest data/manifests/latest.json
-pursue ocr run --manifest data/manifests/latest.json --engine llm-dots   # operated engine: Sonnet 4.6 primary + dots.mocr content-filter backstop
+pursue ocr run --manifest data/manifests/latest.json --engine llm-dots --budget-usd "$OCR_BUDGET_USD"   # operated engine: Sonnet 4.6 primary + dots.mocr content-filter backstop; the cost cap is required
 pursue vision run --manifest data/manifests/latest.json                  # verify-before-spend preflight: image-observation coverage (no spend); exits non-zero on shortfall
 pursue transcribe run --manifest data/manifests/latest.json                    # verify-before-spend preflight: AUD transcript coverage (no spend); exits non-zero on shortfall
 pursue embed run --manifest data/manifests/latest.json
@@ -279,7 +280,7 @@ cd web && npm install && npm run dev
 
 Public. Site is live at [pursueindex.com](https://pursueindex.com),
 the full pipeline (scrape → download → OCR → embed → serve) has run
-end-to-end against PURSUE Releases 01–07 (478 cards across 11 agencies as of v1.7.2),
+end-to-end against PURSUE Releases 01–08 (521 cards across 11 agencies as of v1.8.2),
 and the chat interface is open.
 
 ## License

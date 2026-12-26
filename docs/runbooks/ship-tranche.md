@@ -15,10 +15,10 @@ $ARGUMENTS
 
 ## Preconditions
 - Run from `pursue-index/` on a release branch. Do NOT load credentials yet:
-  the operator's credential file is sourced only after HUMAN GATE #1 (step 3).
+  the operator's credential file is sourced after the approval step (step 3).
   Details of that file live in the private ops runbook.
 - The operated config is non-negotiable: OCR `--engine llm-dots` (Sonnet 4.6, dots
-  content-filter backstop) at `--concurrency 8`. tesseract/surya/auto are retired.
+  content-filter backstop) at `--concurrency 48 --page-concurrency 48`. tesseract/surya/auto are retired.
 - Each spending stage runs in its own memory scope (no budget carryover between stages).
 - **Fresh worktree setup.** A new `git worktree` shares nothing with the checkout
   it came from, and a shared virtualenv's editable install imports the *other*
@@ -27,8 +27,12 @@ $ARGUMENTS
   1. A worktree-local virtualenv, outside the worktree:
      ```
      python3 -m venv /tmp/pursue-venv-<name>
-     /tmp/pursue-venv-<name>/bin/pip install -e '.[dev,llm,embed,r2,og,build-tools]'
+     /tmp/pursue-venv-<name>/bin/pip install --require-hashes --no-deps -r requirements-ship.txt
+     /tmp/pursue-venv-<name>/bin/pip install --no-deps -e .
      ```
+     `requirements-ship.txt` pins every dependency of the ship-ready extras
+     (`[tool.pursue.ship]` in `pyproject.toml`) with hashes; regenerate it with
+     `make ship-lock` when those change.
      Then run every gate with `make ship-ready PYTHON=/tmp/pursue-venv-<name>/bin/python`.
   2. `cd web && npm ci`, once. Without it the astro build fails with `astro: not found`.
   3. **No `PYTHONPATH` at all.** Do not prefix `PYTHONPATH=src` on any command: it
@@ -58,20 +62,21 @@ $ARGUMENTS
    alongside the machine-readable record `data/tranche-ready/"${SHA:0:12}".json`. Inspect the worklist header to confirm CSV SHA and source URL (byte-provenance).
    Summarize: verdict, added/removed/field-only/new-columns, the scoped
    work-list, and the `~$` estimate. Do NOT re-fetch bytes.
-3. **HUMAN GATE #1 — approval.** Present the summary. Get explicit "yes". Then:
-   `pursue ingest approve --tranche "$SHA" --note "<operator note>"` (runs the TOCTOU re-audit).
+3. **Approval (automated).** `pursue ingest approve --tranche "$SHA" --note "automated"` runs the TOCTOU re-audit. A tranche whose diff carries a rename or quarantine that needs a ruling stops here for the operator.
    Only now load the operator's credential file (the private operations checkout
    holds it; see the private ops runbook): `set -a; source "$OPERATOR_ENV_FILE"; set +a`.
 4. **VERIFY-BEFORE-SPEND (the guard).** Before any OCR, confirm the operated
    methodology + the 3-tier storage contract, or REFUSE:
    ```
-   pursue storage verify   # NAS + main R2 (pursue-pdfs) + backup R2 (pursue-pdfs-backup) all configured
+   pursue storage verify   # NAS + main R2 (pursue-pdfs) configured; backup R2 (pursue-pdfs-backup) warn-only
    pursue ingest run --tranche "$SHA" --from-diff --dry-run   # scope + WRITES data/ingest-worklist.txt, no spend
-   python scripts/ship_preflight_ocr.py --engine llm-dots --concurrency 8   # same values as step 6; key present
+   python scripts/ship_preflight_ocr.py --engine llm-dots --concurrency 48   # same values as step 6; key present
    ```
    If the preflight fails (engine not llm-dots/llm, concurrency < 8, or no key), STOP and fix — do not spend.
-   `pursue storage verify` exits non-zero if any tier is unconfigured; read its
-   WARNING lines; backup-tier caveats are documented in the private ops runbook.
+   `pursue storage verify` exits non-zero if the NAS or main R2 tier is
+   unconfigured. A missing backup R2 tier prints a `WARN:` line and exits 0: the
+   backup archive does not gate shipping. Read its WARN/WARNING lines;
+   backup-tier caveats are documented in the private ops runbook.
    The `--from-diff --dry-run` step MATERIALIZES `data/ingest-worklist.txt` for
    the detected tranche (credential-free, no spend) so the OCR step below runs on
    the RIGHT card set — do not skip it (Codex #101 P1).
@@ -124,10 +129,28 @@ $ARGUMENTS
     This is a preflight only: it lists eligible AUD rows against produced transcripts,
     makes no AssemblyAI call, and exits non-zero on a coverage shortfall. The bulk
     transcription pass is operator-attended (see the private ops runbook); use
-    `--live-smoke <card_id>` to smoke-test a single card. Transcript sidecars land
+    `--live-smoke <card_id> --budget-usd <usd>` to smoke-test a single card; the cap
+    is required, and a file whose duration would pass it is not sent. Transcript sidecars land
     under the OCR data root next to each card's other sidecars.
-6. **OCR (the spend):** `pursue ocr run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt --engine llm-dots --concurrency 8 --force`.
+6. **OCR (the spend):** `pursue ocr run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt --engine llm-dots --concurrency 48 --page-concurrency 48 --force --budget-usd "$OCR_BUDGET_USD"`.
+   `--budget-usd` is this stage's hard cost cap, and a paid engine is refused without
+   it. At the cap no more requests are sent, unfinished cards are marked failed and keep
+   their previous rows, and the command prints `BUDGET EXCEEDED` and exits 2. Re-run to
+   resume: finished pages come from the cache and cost nothing.
+   **On a re-run, pass what is left of the allowance, not the same figure again.** The cap
+   covers one run and knows nothing of earlier ones. Every run ends by printing
+   `OCR pass summary — $X`, also when it fails or is interrupted. What is left is the
+   allowance minus the `$X` of every run so far: with $20 allowed and runs of $12.3456 and
+   $3.1000, pass `--budget-usd 4.55`. Count a run that died without printing the line at its
+   full cap. If nothing is left, stop and get a new allowance first.
+   Pages the content filter blocks are charged once; later runs read them with dots.mocr
+   without sending them. `--retry-refused` sends them again, under the cap; leave it off when
+   resuming, or the same pages are paid for again. A new model or prompt also sends them.
    **Read the first log lines and confirm `engine=llm-dots` / `model=claude-sonnet-4-6` — kill immediately on `auto`/`tesseract`.**
+   `--concurrency` is how many cards are open; `--page-concurrency` (default 16, or
+   `PURSUE_PAGE_CONCURRENCY`) is how many pages are in flight across them. The first
+   response logs `anthropic.rate_limits.first`; lower the page limit if the run is
+   throttled constantly. `pursue clean run` takes the same option.
    Note `ocr.start_all` reports `pdf_cards=N` — N counts **PDF cards only**.
    `IMG` cards are not OCR'd here; they are covered by the vision path at embed.
    Each spending stage runs in its own memory scope; do not reuse the same process.
@@ -154,8 +177,8 @@ $ARGUMENTS
    cards (`IMG`/`VID`/`AUD` have no PDF and are excluded by design). Scoping
    fails closed — an unknown card or one with no `asset_type` stays gated. If
    the skipped count is anything other than the tranche's non-PDF cards, STOP.
-8. **Vision preflight (after OCR):** IMG-card assets and genuinely image-only PDF pages (zero base OCR)
-   carry no searchable text until our own vision pass describes them; embed
+8. **Vision preflight (after OCR):** IMG-card assets, genuinely image-only PDF pages (zero base OCR)
+   and videos with no text carry no searchable text until our own vision pass describes them; embed
    reads those descriptions from `web/src/data/image-observations/<card_id>.json`.
    - **Verify-before-spend preflight (no API calls):**
      ```
@@ -165,13 +188,41 @@ $ARGUMENTS
      any shortfall** (eligible items with no sidecar). This is safe in CI and
      for anyone — it never spends. Run it first; the missing list is the exact
      backfill worklist.
-   - **The spend is operator-attended, single-card at a time.** `--live-smoke
-     <card_id>` is the ONLY live path: it examines one card via the pinned
-     vision model (`claude-opus-4-8`, a code constant) and writes its sidecar —
-     the single-image smoke that proves the generator before any bulk run. CI
-     **never** passes `--live-smoke`. The bulk backfill of the uncovered IMG
-     cards + image-only pages is a deliberate operator-attended run, not wired
-     into `ship-tranche`'s automated path.
+     A video with no text counts as four keyframe items. The preflight ends
+     with an itemised cost estimate for whatever is outstanding.
+   - **The spend is operator-attended and never automatic.** `--live-smoke
+     <card_id>` examines one image or document card via the pinned vision model
+     (`claude-opus-4-8`, a code constant) and writes its sidecar: the smoke that
+     proves the generator before any bulk run. `--run` is the attended bulk
+     pass over images and image-only pages. Neither has a cap, so neither
+     describes a video: `--live-smoke` refuses one and `--run` skips them, says
+     so, and exits non-zero while any is undescribed. CI **never** passes
+     either, and none of this is wired into `ship-tranche`'s automated path.
+   - **Videos need the capped path:** `--live --budget-usd <usd> --confirm-live`,
+     which is refused under CI. A failed call is charged against the cap at its
+     worst-case cost, a content-filter block included, except a call the API
+     turned away unread (429, 529, 401, 403, 404, 413, or a 400 that is not a
+     filter block), which is not billed and costs nothing.
+   - **An interrupted run can simply be repeated.** Each description is saved
+     and listed in `index.json` as it is made, so only the rest is paid for. A
+     run refuses to start if the index or one of its cards' sidecars is
+     unreadable, and names the file; restore it from git. If a file cannot be
+     written (a full disk, for example), the run stops before its next call and
+     names the file and the error; fix that, then repeat the run.
+   - **One live run at a time per output folder.** A second one stops before any
+     call and names the lock file (`.vision-run.lock`) and the pid holding it.
+     The lock ends with the process, so a leftover file never needs deleting.
+   - **A replaced clip is described again.** Each keyframe records the sha256 of
+     its clip. If the registry now names another clip, or no sha256 was
+     recorded, the preflight counts the video as undescribed and the capped path
+     pays for its frames again. The old text stays until the first new frame is
+     saved, then moves to the sidecar's `superseded_passes`.
+   - **Videos stay apart from the reviewed images.** A video's sidecar has
+     `kind: "video-keyframes"` and `reviewed: false`, and the card goes in the
+     index's `video_card_ids`, not `card_ids`. The site calls it
+     machine-written, not yet reviewed. Never add a video to
+     `data/vision-review-record.json`; it covers images only, and a test
+     refuses one. A run also refuses to put both kinds in one sidecar.
    - Re-run the preflight after backfilling; it must reach `produced ⊇ eligible`
      (exit 0) before embed, or those image-only pages embed with no text.
 9. **Clean, then QC — two stages, both required.**
@@ -212,6 +263,12 @@ $ARGUMENTS
       This stages the clean-QC bundle to `web/public/data/clean-qc-bundle.json`
       for the release build.
 10. **Embed:** `pursue embed run --manifest data/manifests/latest.json --worklist data/ingest-worklist.txt` (voyage-3, re-embeds changed pages).
+    It also embeds any manifest card whose vectors were not built from its current
+    text, such as one an interrupted run left behind. Step 4's dry run lists those
+    under `embed only`. Run this step even when the work-list is empty.
+    If the embed store has to be restored, restore its `index.json` and `vectors.bin`
+    only together, from the same backup: the embed run and the publish builds refuse a
+    pair whose vectors do not match the index's record.
 11. **GEO discovery refresh (LS1.4):** `python scripts/build_llms_txt.py` — regenerates
     the `## Cards` sections + provenance line of `web/public/llms.txt` and
     `llms-full.txt` from the promoted manifest. Must run BEFORE `make ship-ready`:
@@ -243,22 +300,48 @@ $ARGUMENTS
     regenerates automatically when a card's registry byte sha changed. The
     coverage gate test enforces this in CI; a red there means a payload
     would ship stale — never bypass it.
+    It also re-derives the prior-release claims under `data/provenance/` for the
+    new manifest and builds `web/public/data/card-provenance.json`, the panel on
+    every card page. NASA NTRS results are kept for cards that did not change. If
+    the `ntrs-carry` line reports NASA rows not searched yet, run
+    `pursue provenance ntrs` (network; it searches only new or changed cards,
+    `--refresh` searches all) and rebuild.
 13. **HUMAN GATE #2 — deploy.** Show the diff + build/test results. On "yes":
     commit on the tranche branch, create a PR to `main`, then merge the PR to deploy.
     (Native CF Workers Builds fire on merge; do NOT use `git push origin main`.)
     After merge, auto-fires close-tranche, registry-root, post-deploy-verify, indexnow.
     Then purge/confirm the live card count (edge cache may lag).
-14. **Finds + tag:** fan out finds reviewers over the new cards. Before any entry is
-    drafted, check every candidate against every existing `/finds` entry and against the
-    cross-tranche tables of earlier digests, and record "new entry" or "supplements `<slug>`"
-    for each candidate (the coverage audit pattern: a card- and event-level overlap table with
-    one decision per pair). The finds overlap gate (`finds_validator`, R7C.37) enforces it at
-    build time: two entries sharing a card need a cross-link or a declared `supplements:`.
-    Then publish quote-verified, cross-linked `/finds` (astro build re-validates every `<Cite>`) and
-    `git tag vX.Y.Z && gh release create vX.Y.Z --latest` (both — a tag alone is not the release).
-    Then, with the release commit checked out, `make release-intermediates TAG=vX.Y.Z`
-    attaches the archive packed in step 12 and its `SHA256SUMS`; it refuses unless the
-    stamp at `HEAD` pins that archive. Paste the sha256 line it prints into the release notes.
+14. **Finds + tag:** the identification pass, then drafting, checks and publication. The pass
+    runs on the merged `main` commit right after step 13, not earlier: quotes must verify
+    against the page data the deployed site builds from, and the merged commit is a stable pin.
+    - **14a. Identification pass (automated).** Run the identification pass (see the private
+      operations runbook) pinned to the merged commit. It checks the reassembled page data against
+      its recorded hash, builds the per-release coverage table (cited by a find, named in a digest,
+      or neither), assigns every new card to an event in the carried-forward event index and flags
+      unassigned cards, runs the cross-release text-overlap and duplicate-card-id checks, and lists
+      the existing finds and digest candidates the new cards touch.
+    - **14b. Rank and decide (automated).** Rank the new candidates into tiers A, B and C. Before
+      any entry is drafted, check every candidate against every existing `/finds` entry and against
+      the cross-tranche tables of earlier digests, and record "new entry" or "supplements `<slug>`"
+      for each candidate (the coverage audit pattern: a card- and event-level overlap table with
+      one decision per pair). The finds overlap gate (`finds_validator`, R7C.37) enforces it at
+      build time: two entries sharing a card need a cross-link or a declared `supplements:`.
+    - **14c. Auto-draft (automated).** Draft tier A and B candidates and every enrichment to the
+      written finds standard. Tier C candidates are banked, not drafted, unless asked.
+    - **14d. Validate (automated).** Every draft passes the finds validator, and the private
+      drafting checks. A draft that fails any check is left out of the PR and is listed in the
+      report with the failure.
+    - **14e. Draft PR and review packet (automated).** Open one draft PR per tranche, labelled
+      `editorial-review-required`. The review packet goes in the private report, not in the PR.
+    - **14f. Publish (human).** Publishing is a human step: a reviewer reads the packet and merges
+      the finds PR, or declines entries with a reason. Merging is never automated. Only quote-verified,
+      cross-linked `/finds` are published (astro build re-validates every `<Cite>`).
+
+    After the finds PR is merged: `git tag vX.Y.Z && gh release create vX.Y.Z --latest` (both — a tag
+    alone is not the release). Then, with the release commit checked out,
+    `make release-intermediates TAG=vX.Y.Z` attaches the archive packed in step 12 and its
+    `SHA256SUMS`; it refuses unless the stamp at `HEAD` pins that archive. Paste the sha256 line
+    it prints into the release notes.
 15. **Record:** update the private operations checkout's session record + write the finds digest (see the private ops runbook).
 
 ## Metadata-only tranches (autopilot)
@@ -266,11 +349,27 @@ $ARGUMENTS
 A tranche whose receipt shows nothing but edits to allowlisted metadata fields
 (dates, description, title and other display text, agency, location, pairing
 and accessibility text) on cards that already exist needs no OCR, no A/V
-fetch and no spend. For such a tranche, steps 3-12 may run unattended:
+fetch and no spend. Step 14 runs in delta mode for such a tranche: it only reports field edits
+on cards that existing finds cite, and drafts nothing. For such a tranche, steps 3-12 may run unattended:
 
 ```
-pursue tranche autopilot --tranche "$SHA" --result <path outside the checkout>.json
+pursue tranche autopilot --tranche "$SHA" --result <path outside the checkout>.json \
+  --ship-python <venv outside the checkout>/bin/python
 ```
+
+`--ship-python` names the interpreter that runs ship-ready: a virtualenv
+installed from this checkout (`pip install --require-hashes --no-deps -r requirements-ship.txt`,
+then `pip install --no-deps -e .`)
+and kept outside it, so its `pursue_index` is the checkout's own
+`src/pursue_index` (see 'fresh worktree setup' above). Ship-ready's first row,
+`scripts/check_ship_env.py`, refuses a `PYTHONPATH` and any other
+`pursue_index`, so ship-ready runs under that interpreter with no
+`PYTHONPATH`, `PYTHONHOME`, `PYTHONSTARTUP` or `PYTHONUSERBASE`; every other
+step keeps the autopilot's own interpreter and environment. Before any step
+runs, the autopilot runs the interpreter once (`-c`, no `PYTHONPATH`) to ask
+where its `pursue_index` imports from. No `--ship-python`, a path that is not
+an absolute path to an executable file, or a `pursue_index` from anywhere else
+stops the run with exit `40` and a message naming the fix.
 
 It runs from a clean checkout on a release branch (never `main`) and refuses
 unless every receipt bucket other than `field_only_changes` is zero and every
@@ -279,10 +378,19 @@ It then runs, in order: a `PURSUE_DATA_ROOT` preflight; an in-process preview
 of the work-list scope (so nothing is approved for a tranche that turns out
 to need OCR or A/V work); approve (skipped when `pursue ingest check` already
 passes); the `--from-diff --dry-run` scope check (both work-lists must be
-empty); `pursue storage verify`; the OCR preflight (recorded as skipped: an
-empty work-list has nothing to OCR); promote; `make ship-ready`;
-`cd web && npm run test`; one local commit (only paths under `data/` and
-`web/`); and a poll freshness re-check.
+empty); storage verify; the OCR preflight (recorded as skipped: an
+empty work-list has nothing to OCR); promote; ship-ready; one local commit
+(only paths under `data/` and `web/`); and a poll freshness re-check.
+
+Storage verify and ship-ready each run their rows of `gates/checks.yaml`
+through the gate runner, `scripts/run_gates.py --surface autopilot --class all
+--entry <step> --json <record>`. Ship-ready selects the same rows, in the same
+order, as `make ship-ready`, including the release gate's web test rows (5c,
+5d). So the web-tests step is recorded as skipped: its rows ran once, inside
+ship-ready. Only the storage-verify call is given the storage credentials. A
+failing `warn` row does not stop the run and is listed in the result's
+`warnings`. A failing `block` row stops it with exit `30`, and the message
+names the row.
 
 The re-check fetches `main` from `BPSAI/pursue-index` over anonymous HTTPS,
 with an empty temporary `HOME`. That repo is pinned and is never read from
@@ -297,10 +405,14 @@ or a URL-scoped `http.<url>.<var>` whose URL git matches against
 autopilot. The fetch also forces `http.sslVerify=true` and clears
 `http.extraHeader`. A failed fetch fails the step closed.
 
-Exit codes: `10` promoted and committed locally; `20` the tranche needs the
-full attended release above; `21` ineligible, or superseded by a newer poll
-commit; `30` a gate failed (the result names the step); `40` a precondition is
-missing. The result JSON (`schemas/tranche-autopilot-result.schema.json`)
+Exit codes: `10` promoted and committed locally; `20` the tranche has content
+work (the outcome string `refused-needs-lease` is kept for the result schema):
+the autopilot does not ingest it, and the scheduler hands it to the capped
+ingest lane (steps 3-12 above), which runs with no per-tranche operator
+approval and stops before publish; `21` ineligible, or superseded by a newer
+poll commit; `30` a gate failed (the result names the step); `40` a
+precondition is missing (including the `--ship-python` interpreter); `41` the diff receipt's poll pull request has not
+merged yet (nothing ran; retry once it has). The result JSON (`schemas/tranche-autopilot-result.schema.json`)
 records every step with its status and duration, the commit sha, the changed
 paths, and `operator_next`: the push, pull-request and merge commands, as text.
 
@@ -314,11 +426,12 @@ unchanged and stays a human gate**: a person reviews the commit, pushes the
 branch, opens the PR and merges it. Steps 14-15 also stay attended.
 
 ## Gates (MANDATORY)
-- **Approval** (step 3) and **deploy** (step 13) require explicit human "yes" — these are the spend and the outward-facing, hard-to-reverse actions.
-  For a metadata-only tranche there is no spend, so the autopilot records the
-  approval itself; deploy still requires the human "yes".
+- **Deploy** (step 13) requires explicit human "yes" — it is the outward-facing, hard-to-reverse action.
+  **Approval** (step 3) is automated; it stops for the operator only when a
+  rename or quarantine needs a ruling. Spend is bounded by each stage's cap.
 - **Never** move the OCR/embed spend or CF deploy into CI — the poll workflow's credential isolation is load-bearing.
 - **Never** use `git push origin main` directly — create a PR and merge it (CF Workers Builds fire on merge).
-- If running headless with no human to approve, STOP after step 4 and report.
+- A headless run goes no further than the capped ingest lane (steps 3-12, each stage under its
+  spend cap); it stops before step 13 (deploy) and reports. Spend over the cap stops and asks.
   Exception: a metadata-only tranche may run `pursue tranche autopilot` (see
   above) through a local commit; the deploy gate still waits for a human.

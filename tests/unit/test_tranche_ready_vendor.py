@@ -33,8 +33,10 @@ PINNED_SCHEMA_VERSION = "1.1.0"
 # fallback_cards, changed_objects 200; continuity_signals 50); a231f58e... was
 # 1.0.0 with those caps. The pin below is 1.1.0: card_id patterns on fetch
 # failures and operator verdicts, the status/stop-and-ask invariants as allOf
-# rules, numeric bounds, and per-position gate names.
-_UPSTREAM_SCHEMA_SHA256 = "71a166245c2e1ab6378d457c45032aa141ad0d14a02c66b5429f238165932b38"
+# rules, numeric bounds, and per-position gate names. 71a16624... was 1.1.0
+# before the optional estimate fields retry_ceiling_usd and max_billable_usd
+# (and the recommended cap's one-OCR-page-plus-retry floor) were added.
+_UPSTREAM_SCHEMA_SHA256 = "e3861d2ca931e2e1608e6c715ebe0a1b2ed487c398c5b395d02942208fddde55"
 _UPSTREAM_VECTOR_SHA256 = "65e95bca1ab88fbb3dda81011ae04a8a7a6f34d41ab3374302f8a3fc150e5990"
 
 

@@ -41,7 +41,14 @@ from pursue_index.transcribe.eligibility import (
     link_problem,
 )
 from pursue_index.transcribe.pages import write_transcript_sidecar
+from pursue_index.transcribe.probe import audio_duration_s
 from pursue_index.transcribe.result import TranscriptResult
+from pursue_index.transcribe.spend import (
+    CapReachedError,
+    DurationFn,
+    MeteredSend,
+    TranscribeBudget,
+)
 
 log = get_logger(__name__)
 
@@ -85,6 +92,8 @@ class TranscribeRunReport:
     produced: list[CoverageKey] = field(default_factory=list)
     failed: list[tuple[CoverageKey, str]] = field(default_factory=list)
     empty: list[CoverageKey] = field(default_factory=list)
+    spent_usd: float = 0.0  # metered spend, set only for a budgeted run
+    stopped: str | None = None  # why the cap ended the run early, if it did
 
     @property
     def missing(self) -> list[CoverageKey]:
@@ -140,6 +149,17 @@ def preflight_coverage(items: list[EligibleItem], out_dir: Path) -> TranscribeRu
     )
 
 
+def _probe_and_send(
+    item: EligibleItem, path: Path, probe_fn: ProbeFn, transcribe_fn: TranscribeFn,
+    meter: MeteredSend | None,
+) -> tuple[bool, TranscriptResult]:
+    """Decide ``multichannel``, then transcribe, under ``meter``'s cap if there is one."""
+    multichannel = probe_fn(path)
+    if meter is None:
+        return multichannel, transcribe_fn(path, multichannel=multichannel)
+    return multichannel, meter.send(item, path, multichannel, transcribe_fn)
+
+
 def _transcribe_one(
     item: EligibleItem,
     audio_dir: Path,
@@ -147,13 +167,14 @@ def _transcribe_one(
     *,
     transcribe_fn: TranscribeFn,
     probe_fn: ProbeFn,
+    meter: MeteredSend | None = None,
 ) -> tuple[str | None, bool]:
     """Produce one row's transcript.
 
     Returns ``(error, produced_pages)``: ``error`` is a stated reason on
     failure and ``None`` otherwise, and ``produced_pages`` says whether the
-    transcript carried any content. Never raises — all failure modes are
-    captured so one row never aborts the run.
+    transcript carried any content. Never raises, so one row never aborts the
+    run, except ``CapReachedError`` when ``meter`` has no room for the file.
     """
     path = audio_path_for(item, audio_dir)
     if problem := link_problem(path, audio_dir):
@@ -161,8 +182,9 @@ def _transcribe_one(
     if not path.exists():
         return f"audio file not found: {path}", False
     try:
-        multichannel = probe_fn(path)
-        result = transcribe_fn(path, multichannel=multichannel)
+        multichannel, result = _probe_and_send(item, path, probe_fn, transcribe_fn, meter)
+    except CapReachedError:
+        raise
     except Exception as exc:  # per-item skip-and-count, never abort the run
         log.warning(
             "transcribe.item.failed",
@@ -204,6 +226,8 @@ def run_transcribe(
     *,
     transcribe_fn: TranscribeFn,
     probe_fn: ProbeFn,
+    budget: TranscribeBudget | None = None,
+    duration_fn: DurationFn = audio_duration_s,
 ) -> TranscribeRunReport:
     """Produce transcripts for eligible ``items``, then report coverage.
 
@@ -211,17 +235,30 @@ def run_transcribe(
     call). Failures and empty transcripts are per-row outcomes — neither
     aborts the rest, and both leave their row outstanding in
     ``report.missing``/``report.ok`` for a non-zero CLI exit.
+
+    With a ``budget``, each file is priced by its duration (``duration_fn``)
+    before it is sent. A file of unknown duration is not sent, and the run
+    stops before the first file whose cost would pass the cap, naming it in
+    ``report.stopped``. ``report.spent_usd`` is what the run was charged.
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     produced = produced_rows(out_dir, {i.card_id for i in items})
+    meter = None if budget is None else MeteredSend(budget, duration_fn)
     failed: list[tuple[CoverageKey, str]] = []
     empty: list[CoverageKey] = []
+    stopped: str | None = None
     for item in items:
         if item.coverage_key in produced:
             continue
-        error, has_pages = _transcribe_one(
-            item, audio_dir, out_dir, transcribe_fn=transcribe_fn, probe_fn=probe_fn
-        )
+        try:
+            error, has_pages = _transcribe_one(
+                item, audio_dir, out_dir,
+                transcribe_fn=transcribe_fn, probe_fn=probe_fn, meter=meter,
+            )
+        except CapReachedError as exc:
+            stopped = str(exc)
+            log.warning("transcribe.run.cap_reached", reason=stopped)
+            break
         if error is not None:
             failed.append((item.coverage_key, error))
         elif not has_pages:
@@ -230,4 +267,6 @@ def run_transcribe(
     report = preflight_coverage(items, out_dir)
     report.failed = failed
     report.empty = empty
+    report.stopped = stopped
+    report.spent_usd = 0.0 if budget is None else budget.spent_usd
     return report

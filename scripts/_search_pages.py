@@ -79,7 +79,7 @@ def _resolve_page_text(
     obs_lookup: dict[tuple[str, int], str] | None,
 ) -> str:
     """Base OCR, or — for a genuinely image-only page (empty base OCR) — our own
-    operator-reviewed vision-pass text, kept byte-identical to what the embed
+    vision-pass text, kept byte-identical to what the embed
     run hashed for that page so keyword and vector retrieval stay in parity."""
     base = _clean_text(raw_text)
     if not base.strip() and obs_lookup:

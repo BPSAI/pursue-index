@@ -69,7 +69,7 @@ def test_eligible_set_follows_asset_type(tmp_path: Path, monkeypatch: pytest.Mon
     monkeypatch.setattr(payload_specs, "_vision_ocr_dir", lambda: tmp_path)
     _write_ocr(tmp_path, "pdf_blank", ["text", "  "])
     _write_ocr(tmp_path, "pdf_text", ["text"])
-    # A non-PDF card with an empty OCR page must not be eligible.
+    # A textless video is a vision item, but this spec does not gate on it.
     _write_ocr(tmp_path, "vid_blank", [""])
     manifest = _manifest_dict(
         [
@@ -108,12 +108,12 @@ def test_spec_fails_when_one_eligible_id_is_removed() -> None:
     assert result.missing == [victim]
 
 
-def test_shipped_index_names_only_image_or_pdf_manifest_cards() -> None:
+def test_shipped_index_names_only_cards_the_vision_stage_can_describe() -> None:
     """Extras cannot be judged against OCR output CI does not have, but every
-    listed card must still be an IMG or PDF card in the manifest."""
+    listed card must still be an IMG, PDF or VID card in the manifest."""
     load = json_loader(REPO_ROOT)
     types = {}
     for card in load(MANIFEST)["cards"]:
         types.setdefault(card["card_id"], set()).add(card["asset_type"])
     for card_id in load(IMAGE_OBSERVATIONS)["card_ids"]:
-        assert types.get(card_id, set()) & {"IMG", "PDF"}, card_id
+        assert types.get(card_id, set()) & {"IMG", "PDF", "VID"}, card_id

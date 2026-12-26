@@ -63,6 +63,7 @@ from _bakeoff_scoring import (  # noqa: F401
     text_agreement,
 )
 
+from pursue_index.cli.cost_cap import is_usable_cap
 from pursue_index.paths import repo_root
 
 SPOT_CHECK_N = 10
@@ -156,8 +157,8 @@ def _validate(ap: argparse.ArgumentParser, args: argparse.Namespace
     """Check the arguments; returns the arms and the price table, or exits."""
     if args.live and args.dry_run:
         ap.error("--live and --dry-run are exclusive")
-    if args.hard_cap_usd <= 0:
-        ap.error("--hard-cap-usd must be a positive dollar amount")
+    if not is_usable_cap(args.hard_cap_usd):
+        ap.error("--hard-cap-usd must be a finite amount greater than 0")
     if args.live and os.environ.get("CI"):
         ap.error("--live is refused under CI")
     models = tuple(dict.fromkeys(m.strip() for m in args.models.split(",") if m.strip()))

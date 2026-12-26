@@ -180,6 +180,43 @@ describe("retrievePassages", () => {
   });
 });
 
+describe("the reticle exception", () => {
+  const EXCEPTION =
+    "The Operator reviewed this image but could not confirm the reticle positions, which are the vision model's own readings.";
+  const HEADER = "[[IMAGE-OBSERVATIONS via pursue vision pass, claude-opus-4-7]]";
+  const POSITION = "- Tracked object at reticle position [1, 0]: dark blob";
+  const filler = "- Sandy scrubland.\n".repeat(80);
+  const passageFor = async (text, query, card_id = "a") => {
+    _resetCaches(); // each call publishes its own one-page corpus
+    const pagesArr = [{ card_id, page: 1, title: "FBI Photo A001", text }];
+    const { env, embedFn } = makeMockEnv([[1, 0]], [[card_id, 1]], pagesArr, [1, 0]);
+    const [passage] = await retrievePassages(query, 8, env, embedFn);
+    return passage;
+  };
+
+  test("an excepted card's passage carries it in page_text and snippet", async () => {
+    const p = await passageFor(`${HEADER}\n\n${EXCEPTION}\n\n${POSITION}`, "tracked blob");
+    assert.ok(p.page_text.includes(EXCEPTION));
+    assert.equal(p.snippet.split(EXCEPTION).length, 2, p.snippet);
+  });
+
+  test("a snippet cut from further down the text still carries it", async () => {
+    const text = `${HEADER}\n\n${EXCEPTION}\n\n${filler}${POSITION}\n${filler}`;
+    const p = await passageFor(text, "tracked blob");
+    assert.ok(p.snippet.includes(POSITION), p.snippet);
+    assert.ok(p.snippet.startsWith(EXCEPTION), p.snippet);
+    // The literal card_id lane builds its passages the same way.
+    const byId = await passageFor(text, "0123456789abcdef tracked blob", "0123456789abcdef");
+    assert.equal(byId.score, 1.0);
+    assert.ok(byId.snippet.startsWith(EXCEPTION), byId.snippet);
+  });
+
+  test("a description without the exception gets none", async () => {
+    const p = await passageFor(`${HEADER}\n\n${filler}- A tracked blob.`, "tracked blob");
+    assert.doesNotMatch(p.snippet + p.page_text, /Operator/);
+  });
+});
+
 describe("handleRetrieve", () => {
   test("400 on missing query", async () => {
     // Only the gate matters; ASSETS won't be hit because the validation

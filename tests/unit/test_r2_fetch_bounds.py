@@ -11,8 +11,10 @@ _SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _r2_card as r2_card  # noqa: E402
 import _r2_fetch  # noqa: E402
 
+from tests.support.committed_registry import committed_registry_rows  # noqa: E402
 from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, sha  # noqa: E402
 
 pytestmark = pytest.mark.usefixtures("dns")
@@ -172,9 +174,8 @@ def _limit_failing_world(tmp_path, monkeypatch, exc):
         Path(dest).write_bytes(NEW_BODY)
         return sha(NEW_BODY), len(NEW_BODY)
 
-    from tests.unit.r2_verify_harness import r2
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     return w, cid, ok
 
 
@@ -192,14 +193,13 @@ def test_main_hands_each_card_its_cap_and_the_manifest_hosts(tmp_path, monkeypat
     w.add_card(1, prior=OLD_BODY, body=NEW_BODY, head_matches_prior=False)
     w.add_card(2, body=NEW_BODY)
     seen: dict[str, dict] = {}
-    from tests.unit.r2_verify_harness import r2
 
     def fetch(u, dest, **kw):
         seen[str(u)] = kw
         Path(dest).write_bytes(NEW_BODY)
         return sha(NEW_BODY), len(NEW_BODY)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     w.run()
     first, second = seen["https://www.war.gov/medialink/ufo/c1.pdf"], seen["https://www.war.gov/medialink/ufo/c2.pdf"]
     assert first["max_bytes"] == _r2_fetch.hard_ceiling([{"byte_size": len(OLD_BODY)}])
@@ -230,7 +230,6 @@ def test_a_known_asset_larger_than_the_absolute_ceiling_is_not_refused():
 
 
 def test_every_registered_asset_fits_under_its_own_hard_ceiling():
-    import json
-    rows = [json.loads(line) for line in (Path(__file__).resolve().parents[2] / "data" / "asset-bytes-registry.jsonl").read_text().splitlines() if line.strip()]
+    rows = committed_registry_rows()
     too_big = [r["card_id"] for r in rows if (r.get("byte_size") or 0) > _r2_fetch.hard_ceiling([r])]
     assert too_big == []

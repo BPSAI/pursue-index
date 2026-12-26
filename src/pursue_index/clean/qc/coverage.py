@@ -35,13 +35,22 @@ This module gives every distinct card_id in the manifest exactly one status:
 * ``review``                — the same comparison completed below the
                               threshold: the disagreeing spans need a human
                               pass.
-* ``unverified_vision``     — an IMG card with a vision description: its
-                              image-observations sidecar renders text through
-                              the loader the site uses
-                              (``observation_text_for``). Index membership
-                              alone is not enough.
+* ``operator_reviewed_vision`` — an IMG card, or a card that is only a video,
+                              whose vision description is in the Operator's
+                              review record
+                              (``data/vision-review-record.json``). Described
+                              means its image-observations sidecar renders
+                              text through the loader the site uses
+                              (``observation_text_for``); index membership
+                              alone is not enough. The record covers images
+                              only, so in practice this is an image.
+* ``unverified_vision``     — the same, for a card not in that record: every
+                              described video, and any described image the
+                              record does not list. The status only says the
+                              judge does not cover the card; ``asset_types``
+                              tells an image from a video.
 * ``no_text``               — no text of any kind in pages.json and no vision
-                              description (most VID cards).
+                              description (a video not yet described).
 * ``unverified_other``      — anything else, e.g. a document with OCR text the
                               judge has not covered, or a card listed in the
                               image-observations index whose sidecar is
@@ -62,19 +71,25 @@ description rather than OCR (see ``pursue_index.embed.image_observations``);
 the cleanup pass skipped those pages as empty input, so the judge had no
 cleaned text for them. They are named per card as ``vision_text_pages``.
 
+A card that publishes a description with an exception in the review record
+states it as ``review_exception``.
+
 Pure: callers pass parsed JSON. Output is sorted and carries no wall-clock
 time beyond what the inputs record.
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from typing import Any
 
 from pursue_index.clean.qc.staleness import is_stale
-from pursue_index.embed.image_observations import OBSERVATIONS_HEADER
+from pursue_index.embed.image_observations import OBSERVATIONS_HEADER, observed_card_ids
+from pursue_index.vision_review import exceptions_by_card, reviewed_cards
 
-SCHEMA_VERSION = 1
+# 2: ``operator_reviewed_vision`` split from ``unverified_vision``, which in
+# version 1 covered every described card, reviewed or not.
+SCHEMA_VERSION = 2
 
 STATUSES: tuple[str, ...] = (
     "judged",
@@ -83,6 +98,7 @@ STATUSES: tuple[str, ...] = (
     "unverified_transcript",
     "asr_verified",
     "review",
+    "operator_reviewed_vision",
     "unverified_vision",
     "no_text",
     "unverified_other",
@@ -161,7 +177,7 @@ def _other_reasons(
     observations: Mapping[str, Any],
     observation_text: Mapping[tuple[str, int], str],
 ) -> dict[str, str]:
-    listed = set(observations.get("card_ids", []))
+    listed = set(observed_card_ids(observations))
     described = _described_cards(observation_text)
     return {
         cid: _REASON_NO_SIDECAR_TEXT if cid in listed - described else _REASON_UNCATEGORISED_TEXT
@@ -178,6 +194,7 @@ def classify_cards(
     observation_text: Mapping[tuple[str, int], str],
     page_shas: Mapping[str, Mapping[int, str]] | None = None,
     asr_diff_status: Mapping[str, str] | None = None,
+    reviewed: Collection[str] = (),
 ) -> dict[str, str]:
     """``{card_id: status}`` for every distinct card_id in the manifest.
 
@@ -191,7 +208,8 @@ def classify_cards(
     second-engine comparison (``pursue_index.transcribe.asr_diff``); the
     caller (``build_asr_diff_bundle.as_status_map``) has already re-derived it
     from the agreement evidence, so a tampered bundle cannot mint ``judged``.
-    It only ever overrides an AUD card's classification.
+    It only ever overrides an AUD card's classification. ``reviewed`` is the
+    cards in the Operator's review record.
     """
     pages = list(pages)
     types = _asset_types(manifest)
@@ -201,7 +219,7 @@ def classify_cards(
     asr_diff_status = asr_diff_status or {}
     current_pages = _current_page_counts(pages)
     with_text = _cards_with_text(pages)
-    listed = set(observations.get("card_ids", []))
+    listed = set(observed_card_ids(observations))
     described = _described_cards(observation_text)
     statuses: dict[str, str] = {}
     for card_id, kinds in types.items():
@@ -219,8 +237,8 @@ def classify_cards(
             status = "asr_verified" if asr_diff_status[card_id] == "judged" else "review"
         elif "AUD" in kinds and card_id in with_text:
             status = "unverified_transcript"
-        elif "IMG" in kinds and card_id in described:
-            status = "unverified_vision"
+        elif card_id in described and ("IMG" in kinds or kinds == {"VID"}):
+            status = "operator_reviewed_vision" if card_id in reviewed else "unverified_vision"
         elif card_id not in with_text and card_id not in listed:
             status = "no_text"
         else:
@@ -243,6 +261,7 @@ def _card_entries(
     bundle: Mapping[str, Any],
     pages: list[Mapping[str, Any]],
     vision_pages: Mapping[str, list[int]],
+    exceptions: Mapping[str, str],
 ) -> list[dict[str, Any]]:
     judged_pages = _judged_page_counts(bundle)
     current_pages = _current_page_counts(pages)
@@ -258,6 +277,11 @@ def _card_entries(
             entry["current_pages"] = current_pages.get(card_id, 0)
         if card_id in vision_pages:
             entry["vision_text_pages"] = vision_pages[card_id]
+        publishes_description = (
+            statuses[card_id] == "operator_reviewed_vision" or card_id in vision_pages
+        )
+        if card_id in exceptions and publishes_description:
+            entry["review_exception"] = exceptions[card_id]
         cards.append(entry)
     return cards
 
@@ -283,26 +307,32 @@ def build_coverage(
     observation_text: Mapping[tuple[str, int], str],
     page_shas: Mapping[str, Mapping[int, str]] | None = None,
     asr_diff_status: Mapping[str, str] | None = None,
+    review_record: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """The ``qc-coverage.json`` document.
 
     ``page_shas`` (R7C.15) is ``{card_id: {page: source_page_sha256}}`` from
     ``pages-cleaned.json``; ``asr_diff_status`` (R7C.27) is
     ``{card_id: "judged" | "review"}`` from a completed second-engine
-    comparison -- see ``classify_cards``.
+    comparison -- see ``classify_cards``. ``review_record`` is the parsed
+    ``data/vision-review-record.json``; without it no description counts as
+    reviewed.
     """
+    review_record = review_record or {"reviews": []}
     pages = list(pages)
     types = _asset_types(manifest)
     # A card that left the corpus after the sweep: listed, never counted.
     stray = sorted(_judged_ids(bundle) - types.keys())
     statuses = classify_cards(
         manifest, bundle, pages, observations, observation_text, page_shas,
-        asr_diff_status,
+        asr_diff_status, reviewed_cards(review_record),
     )
     reasons = _other_reasons(statuses, observations, observation_text)
     judged = {cid for cid, s in statuses.items() if s in ("judged", "partially_judged")}
     vision_pages = _vision_text_pages(pages, judged)
-    cards = _card_entries(statuses, types, bundle, pages, vision_pages)
+    cards = _card_entries(
+        statuses, types, bundle, pages, vision_pages, exceptions_by_card(review_record)
+    )
 
     counts = {s: 0 for s in STATUSES}
     for status in statuses.values():

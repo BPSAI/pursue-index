@@ -50,16 +50,33 @@ def test_verify_ok_when_all_three_tiers_configured() -> None:
     assert result.same_account_backup is False
 
 
-def test_verify_flags_missing_backup_tier() -> None:
+def test_verify_missing_backup_tier_warns_and_stays_ok() -> None:
+    """The backup archive does not gate shipping: missing backup keys warn only."""
     env = _full_env()
     del env["BACKUP_R2_ACCESS_KEY_ID"]
     del env["BACKUP_R2_SECRET_ACCESS_KEY"]
     result = verify_storage_contract(env)
-    assert result.ok is False
+    assert result.ok is True
     assert "r2_backup" in result.missing
     assert "BACKUP_R2_ACCESS_KEY_ID" in result.missing["r2_backup"]
-    # A missing backup tier means the third-copy durability guarantee is unmet.
-    assert any("backup" in w.lower() for w in result.warnings)
+    backup_warns = [w for w in result.warnings if w.startswith("WARN:")]
+    assert len(backup_warns) == 1, result.warnings
+    assert "backup" in backup_warns[0].lower()
+    assert "not a ship blocker" in backup_warns[0]
+
+
+def test_verify_missing_primary_r2_tier_still_blocks() -> None:
+    """The serving tier is ship-blocking: the public site reads its bytes."""
+    env = _full_env()
+    del env["R2_SECRET_ACCESS_KEY"]
+    result = verify_storage_contract(env)
+    assert result.ok is False
+    assert result.missing.get("r2_primary") == ["R2_SECRET_ACCESS_KEY"]
+
+
+def test_only_the_backup_tier_is_warn_only() -> None:
+    blocking = {t.name: t.blocks_ship for t in STORAGE_CONTRACT}
+    assert blocking == {"nas": True, "r2_primary": True, "r2_backup": False}
 
 
 def test_verify_flags_missing_nas_root() -> None:

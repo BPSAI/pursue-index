@@ -2,7 +2,8 @@
 
 Split out of ``run_ocr_benchmark.py`` to keep it under the arch limits. Each
 page is priced at its candidate's own rates and, with a ``Budget``, refused
-before its call when its estimate could take the run past the cap.
+before its call when its worst case (first request plus a truncation retry)
+could take the run past the cap.
 """
 
 from __future__ import annotations
@@ -10,10 +11,16 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
-from _ocr_benchmark_candidates import DEFAULT_CANDIDATE, Budget, Candidate, estimate_candidate_cost
+from _ocr_benchmark_candidates import DEFAULT_CANDIDATE, Budget, Candidate
 
 from pursue_index.config import settings
 from pursue_index.ocr import llm as ocr_llm
+from pursue_index.release.rates import (
+    CACHE_WRITE_MULTIPLE,
+    OCR_FIRST_MAX_TOKENS,
+    OCR_RETRY_MAX_TOKENS,
+    WORST_CASE_IMAGE_INPUT_TOKENS,
+)
 
 # Polite pacing between LLM calls — some headroom under any observed 429s on
 # the OAuth token without dragging the wall-clock too long.
@@ -37,16 +44,32 @@ def _llm_cost(captured: dict, candidate: Candidate = DEFAULT_CANDIDATE) -> float
     )
 
 
+def _request_worst_usd(candidate: Candidate, max_tokens: int) -> float:
+    """One OCR request at its worst: input at the cache-write rate, output at ``max_tokens``."""
+    return (WORST_CASE_IMAGE_INPUT_TOKENS / 1_000_000 * candidate.price_input_per_m
+            * CACHE_WRITE_MULTIPLE
+            + max_tokens / 1_000_000 * candidate.price_output_per_m)
+
+
+def page_reserve_usd(candidate: Candidate) -> float:
+    """The most one page can bill at ``candidate``'s rates: its first request
+    and, when that reply is cut off, its retry, both at their worst."""
+    return (_request_worst_usd(candidate, OCR_FIRST_MAX_TOKENS)
+            + _request_worst_usd(candidate, OCR_RETRY_MAX_TOKENS))
+
+
 def _llm_one(img, candidate: Candidate = DEFAULT_CANDIDATE) -> tuple[str, float, float, dict, float]:
-    """Wrap ``ocr_llm.ocr_image`` so we capture per-call token usage."""
+    """Wrap ``ocr_llm.ocr_image`` so we capture the page's token usage, summed
+    over its requests (a reply cut off at its limit is asked for once more)."""
     captured: dict = {}
     original_log = ocr_llm._log_usage
+    fields = {"input_tokens": "input_tokens", "output_tokens": "output_tokens",
+              "cache_read": "cache_read_input_tokens",
+              "cache_creation": "cache_creation_input_tokens"}
 
     def capture(usage, _captured=captured):
-        _captured["input_tokens"] = getattr(usage, "input_tokens", 0)
-        _captured["output_tokens"] = getattr(usage, "output_tokens", 0)
-        _captured["cache_read"] = getattr(usage, "cache_read_input_tokens", 0)
-        _captured["cache_creation"] = getattr(usage, "cache_creation_input_tokens", 0)
+        for key, attr in fields.items():
+            _captured[key] = _captured.get(key, 0) + (getattr(usage, attr, 0) or 0)
         return original_log(usage)
 
     ocr_llm._log_usage = capture
@@ -71,14 +94,15 @@ def run_llm(images, candidate: Candidate = DEFAULT_CANDIDATE, budget: Budget | N
     """OCR each page with ``candidate``'s model, priced at ``candidate``'s rates.
 
     With a ``budget``, each page is refused (``CapReachedError``) before its call
-    when it could take the run past the cap. A call that raises is charged its
-    real cost if its response was billed, else the larger of its estimate and
+    when its worst case, a truncation retry included (``page_reserve_usd``),
+    could take the run past the cap. A call that raises is charged its real
+    cost if its response was billed, else the larger of that worst case and
     the costliest call so far.
     """
     budget = budget if budget is not None else Budget()
     rows = []
     for idx, img in enumerate(images, start=1):
-        estimate = estimate_candidate_cost(candidate, 1)
+        estimate = page_reserve_usd(candidate)
         budget.reserve(estimate)
         if idx > 1:
             time.sleep(LLM_CALL_DELAY_S)

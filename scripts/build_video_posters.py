@@ -34,10 +34,10 @@ Auto-invoked: ``make rebuild-derivatives`` runs this as one of the four
 derived-payload builders, and ``ingest_run.promote_snapshot`` runs it on
 every manifest promote. It is no longer an operator-only manual step.
 
-Exit codes: returns 1 (loud failure) when the R2 mirror root is absent —
-a misconfiguration the caller must fix, not silently tolerate. Per-card
-gaps (no registry row, missing mirror byte, ffmpeg error) are counted and
-logged but do not fail the run; the summary reports every skip.
+Exit codes: an absent R2 mirror root (backup-archive state, not a ship
+gate) prints a ``WARN:`` line, keeps the committed posters and returns 0.
+Per-card gaps (no registry row, missing mirror byte, ffmpeg error) are
+counted and logged but do not fail the run; the summary reports every skip.
 
 The script does NOT mutate the manifest; the gallery reads the sidecar
 JSON. The ``extract_dod_filename`` / ``scrape_dod_filename`` helpers below
@@ -57,16 +57,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import argparse
-import json
 import re
-import subprocess
 import urllib.request
 
 from pursue_index.paths import repo_root
 
 _REPO_ROOT = repo_root()
 
+from _video_poster_index import load_index, load_source_shas, save_index
+
+from pursue_index.release.bytes_registry import registry_problem, warn_unavailable
 from pursue_index.scrape.manifest import load_manifest
+from pursue_index.vision.video_frames import POSTER_FRACTION, extract_frame
+from pursue_index.vision.video_source import load_clip_rows
 
 DEFAULT_MANIFEST = _REPO_ROOT / "data" / "manifests" / "latest.json"
 DEFAULT_REGISTRY = _REPO_ROOT / "data" / "asset-bytes-registry.jsonl"
@@ -113,101 +116,21 @@ def scrape_dod_filename(dvids_video_id: str, timeout: float = 20.0) -> str | Non
     return extract_dod_filename(body)
 
 
-def video_duration_seconds(path: Path) -> float | None:
-    """Best-effort ffprobe duration. Returns None on failure."""
-    try:
-        out = subprocess.check_output(
-            [
-                "ffprobe",
-                "-v",
-                "error",
-                "-show_entries",
-                "format=duration",
-                "-of",
-                "default=noprint_wrappers=1:nokey=1",
-                str(path),
-            ],
-            text=True,
-            timeout=30,
-        )
-        return float(out.strip())
-    except Exception:
-        return None
-
-
-def extract_poster(video: Path, out_jpg: Path, at_fraction: float = 0.1) -> bool:
+def extract_poster(video: Path, out_jpg: Path, at_fraction: float = POSTER_FRACTION) -> bool:
     """Extract a single JPG poster at ``at_fraction * duration``.
 
     Returns True on success. The fraction skips the very first frame
     (often a fade-in or color bar) without committing to a fixed
     timestamp that would land outside short clips.
     """
-    duration = video_duration_seconds(video)
-    if duration is None or duration <= 0:
-        return False
-    seek = max(0.5, duration * at_fraction)
     out_jpg.parent.mkdir(parents=True, exist_ok=True)
     try:
-        # -ss before -i = fast seek (keyframe). -vframes 1 captures
-        # one frame. -q:v 4 = decent quality JPG (~50-150 KB at 1080p).
-        subprocess.check_call(
-            [
-                "ffmpeg",
-                "-y",
-                "-loglevel",
-                "error",
-                "-ss",
-                f"{seek:.3f}",
-                "-i",
-                str(video),
-                "-vframes",
-                "1",
-                "-q:v",
-                "4",
-                "-vf",
-                "scale=640:-1",
-                str(out_jpg),
-            ],
-            timeout=60,
-        )
-        return out_jpg.exists() and out_jpg.stat().st_size > 0
+        # -q:v 4 = decent quality JPG (~50-150 KB at 1080p).
+        extract_frame(video, out_jpg, at_fraction, ("-q:v", "4", "-vf", "scale=640:-1"))
+        return True
     except Exception as exc:
         print(f"[posters] ffmpeg fail {video.name}: {exc}")
         return False
-
-
-def _read_index(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    try:
-        data = json.loads(path.read_text())
-    except json.JSONDecodeError:
-        return {}
-    return data if isinstance(data, dict) else {}
-
-
-def load_index(path: Path) -> dict[str, str]:
-    """The ``card_id → poster filename`` map the gallery reads."""
-    return dict(_read_index(path).get("posters", {}))
-
-
-def load_source_shas(path: Path) -> dict[str, str]:
-    """The ``card_id → byte_sha256`` the poster on disk was extracted from.
-
-    Absent for an index written before posters recorded their source, in
-    which case every card reads as stale and is regenerated once.
-    """
-    return dict(_read_index(path).get("sources", {}))
-
-
-def save_index(path: Path, mapping: dict[str, str], sources: dict[str, str]) -> None:
-    payload = {
-        "posters": mapping,
-        "sources": sources,
-        "count": len(mapping),
-    }
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2))
 
 
 def load_registry_sha_map(registry_path: Path) -> dict[str, str]:
@@ -219,23 +142,9 @@ def load_registry_sha_map(registry_path: Path) -> dict[str, str]:
     site currently serves — which is what makes the poster on disk
     checkable against them.
     """
-    out: dict[str, str] = {}
-    if not registry_path.exists():
-        return out
-    for raw in registry_path.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line:
-            continue
-        try:
-            row = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-        if not (row.get("current_key") or "").endswith(".mp4"):
-            continue
-        cid, sha = row.get("card_id"), row.get("byte_sha256")
-        if cid and sha:
-            out[cid] = sha
-    return out
+    return {
+        cid: str(rows[-1]["byte_sha256"]) for cid, rows in load_clip_rows(registry_path).items()
+    }
 
 
 def _resolve_mirror_mp4(mirror_root: Path, sha: str) -> Path | None:
@@ -400,8 +309,15 @@ def main(argv: list[str] | None = None) -> int:
 
         mirror_root = settings.data_root / "r2-mirror"
     if not mirror_root.exists():
-        print(f"[posters] r2 mirror root not found: {mirror_root}")
-        return 1
+        # Backup-archive state never gates shipping: keep the committed posters.
+        print(f"WARN: no r2-mirror at {mirror_root}: keeping committed posters; not a ship blocker")
+        return 0
+    problem = registry_problem(args.registry)
+    if problem:
+        # The registry is backup state too: without all of it, a card's
+        # current bytes are unknown, so no poster is re-derived or pruned.
+        warn_unavailable(problem, "the video posters keep the committed posters")
+        return 0
 
     return build(
         manifest_path=args.manifest,

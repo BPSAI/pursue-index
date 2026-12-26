@@ -17,7 +17,7 @@ from typer.testing import CliRunner
 from pursue_index.cli.commands import app
 from pursue_index.vision import client, spend
 from pursue_index.vision.eligibility import EligibleItem
-from pursue_index.vision.run import ESTIMATED_COST_PER_CALL_USD, run_vision
+from pursue_index.vision.run import run_vision
 from tests.unit.test_vision_cli import _examination, _img_card, _write_manifest
 from tests.unit.test_vision_redescribe import (  # noqa: F401  (autouse fixture)
     _assets_resolve,
@@ -108,7 +108,7 @@ def test_preflight_needs_no_client(tmp_path, no_sdk, reserves) -> None:
     assert result.exit_code == 0, result.output
 
 
-def test_a_call_that_raises_keeps_its_reservation(tmp_path) -> None:
+def test_a_call_that_raises_is_charged_its_worst_case(tmp_path) -> None:
     def boom(_img: object) -> dict:
         raise RuntimeError("connection reset after the request was sent")
 
@@ -116,7 +116,7 @@ def test_a_call_that_raises_keeps_its_reservation(tmp_path) -> None:
                         image_path=Path("/tmp/x"), title="T", row_key="")
     report = run_vision([item], tmp_path, examine_fn=boom, load_image_fn=lambda i: i,
                         budget_usd=1.0)
-    assert report.spent_usd == pytest.approx(ESTIMATED_COST_PER_CALL_USD)
+    assert report.spent_usd == pytest.approx(spend.worst_case_call_usd(client.VISION_MODEL))
     assert json.dumps(report.failures)
 
 

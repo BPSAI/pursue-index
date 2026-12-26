@@ -25,6 +25,7 @@ from pursue_index.tranche_autopilot.child_env import (
 )
 from pursue_index.tranche_autopilot.runner import CommandResult, SubprocessRunner
 from tests.support.autopilot_fakes import FakeRunner, make_checkout, receipt, run_engine
+from tests.support.autopilot_gate_fakes import as_gate
 
 _PINNED = "https://github.com/BPSAI/pursue-index.git"
 _REFSPEC = "+refs/heads/main:refs/remotes/origin/main"
@@ -141,7 +142,7 @@ def test_an_origin_changed_during_the_run_fails_the_recheck(tmp_path: Path) -> N
         _git(repo, "remote", "set-url", "origin", "https://github.com/acme/widgets.git")
         return CommandResult(0, "passed")
 
-    runner.handlers[("npm", "run", "test")] = retarget
+    runner.gates["ship-ready"] = as_gate(retarget)
     code, doc = run_engine(tmp_path, repo, runner)
     assert code == ExitCode.GATE_FAILED
     assert doc["failed_step"] == "freshness-recheck"
@@ -174,7 +175,7 @@ def test_only_the_fetch_gets_a_fresh_empty_home(tmp_path: Path) -> None:
 
     class Recording(FakeRunner):
         def __call__(self, argv: Sequence[str], *, cwd: Path, timeout: float,
-                     env: Mapping[str, str] | None = None) -> CommandResult:
+                     env: Mapping[str, str]) -> CommandResult:
             if argv[0] == "git" and "fetch" in argv:
                 home = Path(env["HOME"])
                 seen.update(home=home, existed=home.is_dir(), listing=list(home.iterdir()),
@@ -193,7 +194,9 @@ def test_only_the_fetch_gets_a_fresh_empty_home(tmp_path: Path) -> None:
     assert fetch_env_seen["GIT_CONFIG_GLOBAL"] == "/dev/null"
     others = [e for a, e in zip(runner.calls, runner.envs, strict=True)
               if a[0] != "git" and e is not None]
-    assert others and all(e.get("HOME") == str(real_home) for e in others)
+    # A step that gets HOME gets the real one; the steps that don't use it get none.
+    assert others and all(e.get("HOME", str(real_home)) == str(real_home) for e in others)
+    assert any(e.get("HOME") == str(real_home) for e in others)
     assert all("GIT_TERMINAL_PROMPT" not in e for e in others)
 
 
@@ -218,7 +221,7 @@ def test_a_netrc_in_the_real_home_is_not_visible_to_the_fetch(tmp_path: Path) ->
 
     class RealFetch(FakeRunner):
         def __call__(self, argv: Sequence[str], *, cwd: Path, timeout: float,
-                     env: Mapping[str, str] | None = None) -> CommandResult:
+                     env: Mapping[str, str]) -> CommandResult:
             if argv[0] == "git" and "fetch" in argv:
                 self.calls.append(list(argv))
                 return SubprocessRunner()(argv, cwd=cwd, timeout=timeout, env=env)

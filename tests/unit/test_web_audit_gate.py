@@ -130,8 +130,14 @@ def test_runtime_mode_fails_a_critical():
     assert not gate.decide_runtime(_report(_vuln("x", "critical", "GHSA-crit-0000-0000"))).ok
 
 
-def test_runtime_mode_ignores_moderate_and_low():
-    assert gate.decide_runtime(_report(_vuln("x", "moderate"), _vuln("y", "low"))).ok
+def test_runtime_mode_fails_a_moderate():
+    d = gate.decide_runtime(_report(_vuln("x", "moderate")))
+    assert not d.ok
+    assert any("x" in f and "moderate" in f for f in d.failures)
+
+
+def test_runtime_mode_ignores_low():
+    assert gate.decide_runtime(_report(_vuln("y", "low"))).ok
 
 
 def test_runtime_mode_fails_closed_on_unknown_severity():

@@ -19,7 +19,7 @@ from typing import Any
 
 import numpy as np
 
-from pursue_index.embed.publish import select_publish_rows
+from pursue_index.embed.publish import read_store_index, select_publish_rows
 from pursue_index.release.chunked_asset import read_asset_bytes, read_asset_json
 
 
@@ -69,8 +69,10 @@ def _load_native_vectors(in_dir: Path) -> tuple[np.ndarray, dict[str, Any]]:
     embed runs leave orphan rows in ``vectors.bin`` whose ``(card_id,
     page)`` was deduped out of ``index.json``; their bytes must stay
     addressable so kept rows' ``offset`` values still resolve.
+    ``read_store_index`` raises ``EmbedStoreError`` first when ``vectors.bin``
+    is not the file the index recorded.
     """
-    index = json.loads((in_dir / "index.json").read_text())
+    index = read_store_index(in_dir)
     dim = int(index["dim"])
     raw = (in_dir / "vectors.bin").read_bytes()
     if len(raw) % (dim * 4) != 0:

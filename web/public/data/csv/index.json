@@ -1,9 +1,27 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-21T07:17:36.739Z",
+  "generated_at": "2026-12-17T14:42:45.406Z",
   "source_url": "https://www.war.gov/Portals/1/Interactive/2026/UFO/uap-data.csv",
   "source_notes": "Distinct CSV versions are archived locally and exposed here for citation reproducibility. Each row's sha256 is the load-bearing identifier — verify any download with `shasum -a 256 <file>` against the filename or against this index's `sha256` field.",
   "csvs": [
+    {
+      "sha256": "d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52",
+      "bytes": 893238,
+      "archived_at": "2026-12-11T22:06:31.300451Z",
+      "url": "/data/csv/d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52.csv"
+    },
+    {
+      "sha256": "6f4344145f8438cbd155526bc13b99ce6f4ae1daf56751324704555eb3615ef6",
+      "bytes": 893599,
+      "archived_at": "2026-12-11T14:08:03.740130Z",
+      "url": "/data/csv/6f4344145f8438cbd155526bc13b99ce6f4ae1daf56751324704555eb3615ef6.csv"
+    },
+    {
+      "sha256": "38774ae94b329d9d820b007dbbd27154648be479996d0819b13287e924fc92e9",
+      "bytes": 893939,
+      "archived_at": "2026-12-11T13:07:57.497861Z",
+      "url": "/data/csv/38774ae94b329d9d820b007dbbd27154648be479996d0819b13287e924fc92e9.csv"
+    },
     {
       "sha256": "bae7455d6b5dff3ab84beb22607bc119db27cfb45a2746cec3c39e8a7662b247",
       "bytes": 748625,

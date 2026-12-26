@@ -3,8 +3,8 @@
 #
 # Called by the SessionStart hook in .claude/settings.json. CC fires
 # SessionStart on EVERY session (local interactive, local headless via
-# `claude -p`, cloud / Ultra Plan online sessions), so this script gates
-# on CLAUDE_CODE_REMOTE (set automatically by CC in cloud sessions, per
+# `claude -p`, cloud sessions), so this script gates on CLAUDE_CODE_REMOTE
+# (set automatically by CC in cloud sessions, per
 # https://code.claude.com/docs/en/env-vars) to ensure it only runs where
 # bpsai-pair is genuinely missing.
 #
@@ -12,13 +12,30 @@
 # machine -- running an install over a fresh dev venv was the v2.25.6
 # incident pattern. Cloud sessions start from a fresh remote env that
 # does not have bpsai-pair, so installing it there preserves enforcement
-# semantics when the operator hands off from local CC to Ultra Plan.
+# semantics when the operator sends a local session to the cloud
+# (`claude --cloud`).
 #
-# Why --no-deps + explicit deps:
-#   Full `pip install bpsai-pair` fails in containerized environments
-#   because transitive deps (toggl, slumber) can't build wheels due to
-#   setuptools install_layout incompatibility. The CLI only needs a
-#   subset of deps for enforcement, task lifecycle, and telemetry.
+# Where this script does NOT run:
+#   CC does not run a repository's .claude/settings.json hooks in
+#   multi-repo cloud sessions or in project threads, so the SessionStart
+#   entry that calls this script never fires there. In those sessions
+#   bpsai-pair is present only if the cloud environment itself provides
+#   it; provision it in that environment's setup script (configured per
+#   environment at claude.ai/code).
+#
+# What it installs:
+#   install-bpsai-pair.sh, next to this script, installs the bpsai-pair
+#   release named by `version` in .paircoder/config.yaml -- the payload's
+#   own version, so the cloud CLI matches the payload it enforces. It
+#   downloads that release's hashed lock (a release asset, generated after
+#   publish from CORE_DEPS below) and installs it with
+#   `pip install --require-hashes --no-deps`. No version is baked in here.
+#
+#   --no-deps: a full `pip install bpsai-pair` fails in containerized
+#   environments because transitive deps (toggl, slumber) can't build wheels
+#   due to setuptools install_layout incompatibility. The CLI only needs a
+#   subset of deps for enforcement, task lifecycle, and telemetry; the lock
+#   holds that subset's full transitive closure, every entry hashed.
 #
 # Behavior on failure:
 #   - Loud banner on stderr (CC SessionStart shows stderr to the user)
@@ -30,8 +47,8 @@
 set -euo pipefail
 
 # Gate: only run in CC cloud sessions.
-# CC sets CLAUDE_CODE_REMOTE=true automatically in cloud / Ultra Plan
-# sessions but not in local sessions (interactive or headless `claude -p`
+# CC sets CLAUDE_CODE_REMOTE=true automatically in cloud sessions but
+# not in local sessions (interactive or headless `claude -p`
 # for background agents). Canonical signal per the CC env-vars docs.
 # Operators can force the bootstrap manually by setting
 # PAIRCODER_BOOTSTRAP_FORCE=1 (e.g. for diagnostics, or to prime a CI
@@ -41,12 +58,6 @@ if [ "${CLAUDE_CODE_REMOTE:-}" != "true" ] \
     # Local session -- bpsai-pair is the operator's responsibility.
     exit 0
 fi
-
-# Pin to exact version — prevents supply chain attacks from auto-installing
-# compromised future releases. Maintained by the paircoder release/upgrade
-# payload -- do not hand-edit; `bpsai-pair upgrade` overwrites this value
-# from the current payload template.
-PINNED_VERSION="2.49.9"
 
 # Core runtime deps — the minimum set CLI startup needs to import without
 # crashing. `bpsai_pair.commands.__init__` imports every subcommand module
@@ -68,13 +79,25 @@ PINNED_VERSION="2.49.9"
 # CLI's own import graph -- do not hand-edit; kept in sync automatically
 # by `bpsai-pair upgrade`.
 #
-# Exact-pinned (== not a range) -- same supply-chain rationale as
-# PINNED_VERSION above: an unpinned array let every cloud session
-# auto-install the LATEST release of each dep, undermining that
-# rationale for everything BUT the wheel itself. Each pin must also
-# Maintained by the paircoder release/upgrade payload alongside
-# PINNED_VERSION above -- do not hand-edit.
+# CORE_DEPS is the root set the release workflow expands into each release's
+# hashed lock, read from that release's own copy of this script; it is not
+# passed to pip directly.
+#
+# Exact-pinned (== not a range): an unpinned array let every cloud session
+# auto-install the LATEST release of each dep, so a compromised future
+# release of any of them would reach every session. Each pin must also
+# Maintained by the paircoder release/upgrade payload -- do not
+# hand-edit.
+# shellcheck disable=SC2034
 CORE_DEPS=(typer==0.27.1 click==8.4.2 rich==15.0.0 tiktoken==0.13.0 pyyaml==6.0.3 pydantic==2.13.4 httpx==0.28.1 packaging==26.3 platformdirs==4.11.1 tenacity==9.1.4)
+
+# Every package name the CORE_DEPS closure may pin, on any supported platform
+# and Python. The lock generator refuses a closure that reaches past it, and
+# install-bpsai-pair.sh refuses a downloaded lock that pins anything else, so a
+# swapped lock cannot smuggle in an arbitrary package. Extend it in the same
+# change that bumps a CORE_DEPS pin into a new dependency.
+# shellcheck disable=SC2034
+LOCK_PACKAGES=(annotated-doc annotated-types anyio certifi charset-normalizer click colorama h11 httpcore httpx idna markdown-it-py mdurl packaging platformdirs pydantic pydantic-core pygments pyyaml regex requests rich shellingham tenacity tiktoken typer typing-extensions typing-inspection urllib3)
 
 # Resolve the project root from THIS SCRIPT's location, never from the cwd.
 # A cloud session with several repos selected starts with its working
@@ -86,24 +109,70 @@ _SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd -- "${_SCRIPT_DIR}/.." && pwd)"
 
 AUDIT_LOG="${PROJECT_ROOT}/.paircoder/telemetry/bootstrap_audit.jsonl"
+# pip's stderr from the install steps, kept next to the audit log.
+PIP_LOG="${PROJECT_ROOT}/.paircoder/telemetry/bootstrap_pip.log"
+INSTALLER="${_SCRIPT_DIR}/install-bpsai-pair.sh"
 
 # -- Helpers ------------------------------------------------------------------
+
+_json_escape() {
+    # Print "$1" escaped for use inside a JSON string (no surrounding quotes).
+    # Pure bash so it works without python3: backslash and quote first, then
+    # the common control characters; any other control character becomes a
+    # space.
+    local s="$1"
+    s="${s//\\/\\\\}"
+    s="${s//\"/\\\"}"
+    s="${s//$'\n'/\\n}"
+    s="${s//$'\r'/\\r}"
+    s="${s//$'\t'/\\t}"
+    s="${s//[[:cntrl:]]/ }"
+    printf '%s' "${s}"
+}
 
 _audit_entry() {
     # Append a JSONL entry to the audit log without banner/exit.
     # Used for non-fatal events (context prime failure) and reused by
-    # _log_failure for the install-failure path.
+    # _log_failure for the install-failure path. Always valid JSON: values
+    # containing quotes, backslashes or newlines are escaped (python3's json
+    # module when present, the shell escape otherwise).
     local event="$1"
     local reason="$2"
-    local timestamp
+    local timestamp line
     timestamp="$(date -u +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || echo "unknown")"
     mkdir -p "$(dirname "${AUDIT_LOG}")" 2>/dev/null || true
-    printf '{"event":"%s","reason":"%s","timestamp":"%s"}\n' \
-        "${event}" "${reason}" "${timestamp}" >> "${AUDIT_LOG}" 2>/dev/null || true
+    line="$(python3 -c 'import json,sys; print(json.dumps({"event":sys.argv[1],"reason":sys.argv[2],"timestamp":sys.argv[3]},separators=(",",":")))' \
+        "${event}" "${reason}" "${timestamp}" 2>/dev/null)" || line=""
+    if [ -z "${line}" ]; then
+        line="$(printf '{"event":"%s","reason":"%s","timestamp":"%s"}' \
+            "$(_json_escape "${event}")" "$(_json_escape "${reason}")" \
+            "$(_json_escape "${timestamp}")")"
+    fi
+    printf '%s\n' "${line}" >> "${AUDIT_LOG}" 2>/dev/null || true
+}
+
+# Strip URL userinfo (an index token in https://user:token@host) from the
+# pip log in place, before anything reads it into a banner or audit row.
+_redact_pip_log() {
+    [ -s "${PIP_LOG}" ] || return 0
+    # Everything between the scheme and the first '@' is userinfo, '/' in a
+    # token included; over-redacting a path is the safe side.
+    sed -i.bak 's#://[^@[:space:]]*@#://***@#g' "${PIP_LOG}" 2>/dev/null || true
+    chmod 600 "${PIP_LOG}" 2>/dev/null || true
+    rm -f "${PIP_LOG}.bak" 2>/dev/null || true
+}
+
+_pip_tail() {
+    # Last lines of pip's captured stderr (empty when there is none).
+    [ -s "${PIP_LOG}" ] || return 0
+    tail -n 10 "${PIP_LOG}" 2>/dev/null | cut -c1-300 || true
 }
 
 _log_failure() {
     local reason="$1"
+    local pip_tail
+    _redact_pip_log
+    pip_tail="$(_pip_tail)"
 
     # Loud banner on stderr. CC SessionStart hooks cannot block
     # the session (exit 1 is non-blocking), so stderr is the only
@@ -118,44 +187,60 @@ _log_failure() {
         echo "========================================"
         echo "[bootstrap] Session will continue, but bpsai-pair may be"
         echo "[bootstrap] unavailable. See ${AUDIT_LOG} for details."
+        if [ -n "${pip_tail}" ]; then
+            echo "[bootstrap] Last pip output (full log: ${PIP_LOG}):"
+            printf '%s\n' "${pip_tail}" | sed 's/^/[bootstrap]   /'
+        fi
     } >&2
 
+    if [ -n "${pip_tail}" ]; then
+        reason="${reason} -- pip: ${pip_tail}"
+    fi
     _audit_entry "bootstrap_failure" "${reason}"
     exit 1
 }
 
-# -- 1. Check if already available -------------------------------------------
+# -- 1. Install the payload's bpsai-pair release -------------------------------
 
-if command -v bpsai-pair >/dev/null 2>&1; then
-    if bpsai-pair --version >/dev/null 2>&1; then
-        # Already installed and functional — nothing to do
-        exit 0
+mkdir -p "$(dirname "${PIP_LOG}")" 2>/dev/null || true
+: > "${PIP_LOG}" 2>/dev/null || true
+chmod 600 "${PIP_LOG}" 2>/dev/null || true
+
+if [ ! -f "${INSTALLER}" ]; then
+    _log_failure "installer missing: ${INSTALLER}"
+fi
+
+# The installer reads the payload version, skips the install when the CLI on
+# PATH already reports it, and otherwise installs that release from its hashed
+# lock and verifies the result. Its stderr (its own "[install] ..." line and
+# pip's output) goes to the pip log, which the failure banner quotes.
+if ! bash "${INSTALLER}" "${PROJECT_ROOT}" 2>>"${PIP_LOG}"; then
+    _redact_pip_log
+    _reason="$(grep '^\[install\] ' "${PIP_LOG}" 2>/dev/null | tail -n 1 | cut -c1-300)" || _reason=""
+    _reason="${_reason#\[install\] }"
+    # When pip itself failed, lead with its own last error line too.
+    _pip_err="$(grep -v '^\[install\] ' "${PIP_LOG}" 2>/dev/null | grep -iE 'error' | tail -n 1 | cut -c1-200)" || _pip_err=""
+    if [ -n "${_pip_err}" ]; then
+        _reason="${_reason}: ${_pip_err}"
     fi
+    _log_failure "${_reason:-bpsai-pair install failed}"
+fi
+_redact_pip_log
+
+# The install succeeded but the installer warned: no signed lock is published
+# for this version, and the warn period lets it install without the signature.
+# Say so loudly: stderr for the operator, stdout because SessionStart adds it
+# to the session's context, and an audit row.
+_warning="$(grep '^\[install\] WARNING: ' "${PIP_LOG}" 2>/dev/null | tail -n 1 | cut -c1-600)" || _warning=""
+if [ -n "${_warning}" ]; then
+    _warning="${_warning#\[install\] WARNING: }"
+    _banner="$(printf '========================================\n[bootstrap] BOOTSTRAP WARNING: %s\n========================================' "${_warning}")"
+    printf '\n%s\n' "${_banner}" >&2
+    printf '\n%s\n' "${_banner}"
+    _audit_entry "bootstrap_warning" "${_warning}"
 fi
 
-# -- 2. Install bpsai-pair + core deps ---------------------------------------
-
-echo "[bootstrap] Installing bpsai-pair for remote session enforcement..."
-
-# Install the wheel without transitive deps (avoids toggl/slumber build failures)
-pip install "bpsai-pair==${PINNED_VERSION}" --no-deps --quiet 2>/dev/null || {
-    _log_failure "pip install bpsai-pair failed"
-}
-
-# Install the core runtime deps needed for CLI commands
-pip install "${CORE_DEPS[@]}" --quiet 2>/dev/null || {
-    _log_failure "pip install core deps failed"
-}
-
-# -- 3. Verify it works ------------------------------------------------------
-
-if bpsai-pair --version >/dev/null 2>&1; then
-    echo "[bootstrap] bpsai-pair $(bpsai-pair --version 2>&1) ready."
-else
-    _log_failure "bpsai-pair installed but not functional"
-fi
-
-# -- 4. Prime context --------------------------------------------------------
+# -- 2. Prime context --------------------------------------------------------
 
 # Run status to load .paircoder context. A failure here is not fatal --
 # install succeeded, the CLI is functional, this command just primes

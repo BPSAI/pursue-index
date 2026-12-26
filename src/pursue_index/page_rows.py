@@ -19,7 +19,9 @@ __all__ = ["latest_per_page", "read_latest_pages"]
 
 
 def latest_per_page(rows: Iterable[dict[str, Any]], card_id: str = "") -> list[dict[str, Any]]:
-    """One row per page, latest by ``(generated_at, file order)``.
+    """One row per page, latest by ``(generated_at, file order)``, in page order.
+
+    The sort matters: the clean pass appends pages in the order they finish.
 
     A row whose ``page`` is missing or non-numeric is corrupt, not page 0
     (issue #38): it is logged to stderr as a structured warning and skipped,
@@ -45,7 +47,7 @@ def latest_per_page(rows: Iterable[dict[str, Any]], card_id: str = "") -> list[d
         prior = by_page.get(page)
         if prior is None or key >= prior[0]:
             by_page[page] = (key, row)
-    return [row for _, row in by_page.values()]
+    return [by_page[page][1] for page in sorted(by_page)]
 
 
 def read_latest_pages(path: Path, card_id: str = "") -> list[dict[str, Any]]:

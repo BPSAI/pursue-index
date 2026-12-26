@@ -9,6 +9,7 @@ poster/thumb builders. ``run_cmd`` only calls `promote_and_report` when
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 
 import typer
@@ -27,15 +28,70 @@ from pursue_index.poll_freshness import (
 from pursue_index.scrape.variants import VariantMismatchError
 
 
+def split_override_reasons(
+    allow_behind: bool, skip_audit: bool, shared: str | None,
+    behind_reason: str | None, skip_audit_reason: str | None,
+) -> tuple[str | None, str | None]:
+    """The reason recorded for each override flag: ``(behind, skip_audit)``.
+
+    Each flag takes its own option. The shared ``--reason`` is accepted only
+    when exactly one override is set; with both set, each needs its own reason
+    (12+ characters) and a shared one is refused (exit 2).
+    """
+    if allow_behind and skip_audit:
+        if shared is not None:
+            if behind_reason and skip_audit_reason:
+                typer.echo("--reason cannot be combined with --behind-reason and "
+                           "--skip-audit-reason; remove --reason", err=True)
+            else:
+                typer.echo("--reason is ambiguous with both --allow-behind and --skip-audit; "
+                           "pass --behind-reason and --skip-audit-reason", err=True)
+            raise typer.Exit(2)
+        for flag, option, value in (("--allow-behind", "--behind-reason", behind_reason),
+                                    ("--skip-audit", "--skip-audit-reason", skip_audit_reason)):
+            try:
+                require_reason(value, option)
+            except ValueError as exc:
+                typer.echo(f"{flag}: {exc}", err=True)
+                raise typer.Exit(2) from exc
+        return behind_reason, skip_audit_reason
+    return behind_reason or shared, skip_audit_reason or shared
+
+
+def behind_option(shared: str | None, behind_reason: str | None) -> str:
+    """The flag the ``--allow-behind`` reason came from, for error messages."""
+    return "--reason" if shared is not None and not behind_reason else "--behind-reason"
+
+
+def skip_audit_option(shared: str | None, skip_audit_reason: str | None) -> str:
+    """The flag the ``--skip-audit`` reason came from, for error messages."""
+    return "--reason" if shared is not None and not skip_audit_reason else "--skip-audit-reason"
+
+
+def override_reasons(
+    allow_behind: bool, skip_audit: bool, shared: str | None,
+    behind_reason: str | None, skip_audit_reason: str | None,
+) -> tuple[str | None, str | None, str, str]:
+    """``(behind reason, skip-audit reason, behind flag, skip-audit flag)`` for ``approve``:
+    the reason recorded for each override (``split_override_reasons``) and the flag each came
+    from, for error messages."""
+    behind_why, skip_why = split_override_reasons(
+        allow_behind, skip_audit, shared, behind_reason, skip_audit_reason)
+    return (behind_why, skip_why, behind_option(shared, behind_reason),
+            skip_audit_option(shared, skip_audit_reason))
+
+
 def enforce_poll_freshness(
     allow_behind: bool, reason: str | None, tranche_sha: str | None = None,
+    option: str = "--behind-reason",
 ) -> None:
     """Refuse the calling command if this checkout is behind origin/main on
     the paths the poller writes, or if that cannot be determined. See
-    `pursue_index.poll_freshness`."""
+    `pursue_index.poll_freshness`. ``option`` is the flag the reason came
+    from, named if it is too short."""
     if allow_behind:
         try:
-            reason = require_reason(reason)
+            reason = require_reason(reason, option)
         except ValueError as exc:
             typer.echo(str(exc), err=True)
             raise typer.Exit(2) from exc
@@ -50,7 +106,7 @@ def enforce_poll_freshness(
         )
     except BehindPollerError as exc:
         typer.echo(
-            f"refusing — {exc}. Use --allow-behind --reason <text> to override.",
+            f"refusing — {exc}. Use --allow-behind --behind-reason <text> to override.",
             err=True,
         )
         raise typer.Exit(4) from exc
@@ -70,14 +126,17 @@ def _resolve_root_or_exit() -> Path:
 def gate_resolve_and_promote(
     tranche: str, log: Path, snapshots_dir: Path, diff_dir: Path, manifest: Path,
     dry_run: bool, allow_behind: bool, reason: str | None,
-    date_resolutions: Path | None = None,
+    date_resolutions: Path | None = None, option: str = "--behind-reason",
+    before_promote: Callable[[], None] = lambda: None,
 ) -> Path:
     """Poll-freshness + approval gate, snapshot resolution, and -- for a
-    real (non-dry) run -- promotion. Returns the resolved snapshot."""
+    real (non-dry) run -- promotion, unless ``before_promote`` exits first.
+    Returns the resolved snapshot."""
     check_tranche(tranche)
-    enforce_poll_freshness(allow_behind, reason, tranche)
+    enforce_poll_freshness(allow_behind, reason, tranche, option)
     snapshot = resolve_approved_snapshot(tranche, log, snapshots_dir, diff_dir, date_resolutions)
     if not dry_run:
+        before_promote()
         promote_and_report(snapshot, manifest)
     return snapshot
 

@@ -13,7 +13,14 @@ from pursue_index.tranche_autopilot import AutopilotConfig, ExitCode, run_autopi
 from pursue_index.tranche_autopilot.result import schema_path
 from pursue_index.tranche_autopilot.runner import CommandResult
 from pursue_index.tranche_ready.schema import load_schema, validate
-from tests.support.autopilot_fakes import SHA, FakeRunner, make_checkout, receipt, with_bucket
+from tests.support.autopilot_fakes import (
+    SHA,
+    FakeRunner,
+    make_checkout,
+    make_ship_python,
+    receipt,
+    with_bucket,
+)
 
 
 def _schema() -> dict:
@@ -25,12 +32,12 @@ def _doc(tmp_path: Path, repo: Path, runner: FakeRunner, sha: str = SHA) -> tupl
     out = tmp_path / "result.json"
     code = run_autopilot(AutopilotConfig(sha, out, repo, runner,
                                          {"PURSUE_DATA_ROOT": str(tmp_path / "root")},
-                                         lambda _r: 0))
+                                         lambda _r: 0, ship_python=make_ship_python(tmp_path)))
     return code, json.loads(out.read_text())
 
 
 def _gate_fail(runner: FakeRunner) -> FakeRunner:
-    runner.handlers[("make", "ship-ready")] = lambda a, c: CommandResult(2, "", "red")
+    runner.gates["ship-ready"] = lambda a, c: CommandResult(2, "", "red")
     return runner
 
 
@@ -91,3 +98,11 @@ def test_refusal_without_checkout_never_writes_into_a_checkout(tmp_path: Path) -
     repo = make_checkout(tmp_path, receipt())
     assert refuse_without_checkout(SHA, repo / "r.json", "x") == ExitCode.PRECONDITION
     assert not (repo / "r.json").exists()
+
+
+def test_the_schema_version_moved_with_the_required_warnings_field() -> None:
+    # `warnings` became a required field, so the version says so (1.1.0).
+    from pursue_index.tranche_autopilot.result import SCHEMA_VERSION
+    schema = _schema()
+    assert "warnings" in schema["required"]
+    assert schema["properties"]["schema_version"]["const"] == SCHEMA_VERSION == "1.1.0"

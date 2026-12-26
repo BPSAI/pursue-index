@@ -110,6 +110,8 @@ def test_a_live_smoke_without_an_audio_directory_is_refused(tmp_path: Path) -> N
             "--manifest", str(manifest),
             "--out", str(tmp_path / "ocr"),
             "--live-smoke", "aud1",
+            "--budget-usd", "1",
         ],
     )
     assert result.exit_code == 2
+    assert "--audio-dir" in result.stdout

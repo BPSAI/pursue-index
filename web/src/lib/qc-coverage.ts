@@ -24,9 +24,12 @@ export interface QcCoverageCard {
   /** Set on partially_judged cards: pages judged at the sweep, pages now. */
   judged_pages?: number;
   current_pages?: number;
+  /** What the Operator could not confirm in the description this card publishes. */
+  review_exception?: string;
 }
 
 export interface QcCoverage {
+  schema_version: number;
   total_cards: number;
   status_counts: Record<string, number>;
   unverified_other: string[];
@@ -42,10 +45,12 @@ function count(n: number, singular: string, plural: string): string {
 
 const verb = (n: number, singular: string, plural: string) => (n === 1 ? singular : plural);
 
-function joinAnd(parts: string[]): string {
-  if (parts.length <= 1) return parts.join("");
-  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
-}
+/**
+ * Said of `operator_reviewed_vision` cards and of the image-only pages in judged
+ * documents: tests hold both to data/vision-review-record.json.
+ */
+const OPERATOR_REVIEW =
+  "reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings";
 
 export function describeQcCoverage(doc: QcCoverage): string[] {
   const n = (status: string) => doc.status_counts[status] ?? 0;
@@ -69,14 +74,39 @@ export function describeQcCoverage(doc: QcCoverage): string[] {
       (partial > 0 ? `, ${fmt(partial)} of them only partially since a later re-OCR.` : "."),
   );
 
-  const vision = n("unverified_vision");
+  // A described video is unverified_vision in either version; only images are
+  // in the review record. Version 1 gave every described image that status
+  // too, and all of them were reviewed. Version 2 gives a reviewed image
+  // operator_reviewed_vision and keeps unverified_vision for the unrecorded.
+  const videos = doc.cards.filter(
+    (c) => c.status === "unverified_vision" && !c.asset_types.includes("IMG"),
+  ).length;
+  const splitsReviewed = doc.schema_version >= 2;
+  const images = splitsReviewed ? n("operator_reviewed_vision") : n("unverified_vision") - videos;
+  const unrecorded = splitsReviewed ? n("unverified_vision") - videos : 0;
   const transcripts = n("unverified_transcript");
-  const unverified: string[] = [];
-  if (vision > 0) unverified.push(count(vision, "image description", "image descriptions"));
-  if (transcripts > 0) unverified.push(count(transcripts, "audio transcript", "audio transcripts"));
-  if (unverified.length > 0) {
-    const plural = vision + transcripts > 1;
-    lines.push(`${joinAnd(unverified)} ${plural ? "are" : "is"} not yet independently verified.`);
+  if (images > 0) {
+    lines.push(
+      `${count(images, "image description", "image descriptions")} ${verb(images, "was", "were")} ${OPERATOR_REVIEW}.`,
+    );
+  }
+  if (videos > 0) {
+    lines.push(
+      `${count(videos, "video description", "video descriptions")} ${verb(videos, "is", "are")} ` +
+        `machine-written, not yet reviewed.`,
+    );
+  }
+  if (unrecorded > 0) {
+    lines.push(
+      `${count(unrecorded, "vision-model description", "vision-model descriptions")} ` +
+        `${verb(unrecorded, "has", "have")} no Operator review on record.`,
+    );
+  }
+  if (transcripts > 0) {
+    lines.push(
+      `${count(transcripts, "audio transcript", "audio transcripts")} ${verb(transcripts, "is", "are")} ` +
+        `not yet independently verified.`,
+    );
   }
 
   // A transcript whose second-engine cross-check landed below the agreement
@@ -130,8 +160,8 @@ export function describeQcCoverage(doc: QcCoverage): string[] {
     lines.push(
       `Within the judged documents, ${count(vp.pages, "image-only page", "image-only pages")} ` +
         `across ${count(vp.cards, "card", "cards")} ${verb(vp.pages, "carries", "carry")} our vision ` +
-        `description instead of OCR; ${vp.pages === 1 ? "that description is" : "those descriptions are"} ` +
-        `not yet independently verified.`,
+        `description instead of OCR; ${vp.pages === 1 ? "that description was" : "those descriptions were"} ` +
+        `${OPERATOR_REVIEW}.`,
     );
   }
 

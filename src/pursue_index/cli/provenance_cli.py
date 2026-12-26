@@ -136,8 +136,10 @@ def provenance_report_cmd(
 
 
 @provenance_app.command("ntrs")
-def provenance_ntrs_cmd() -> None:
-    """Search NASA NTRS for unresolved NASA cards and write data/provenance/ntrs-claims.json."""
-    code = ntrs_source.main()
+def provenance_ntrs_cmd(
+    refresh: bool = typer.Option(False, "--refresh", help="Search every card again, not only new or changed ones."),
+) -> None:
+    """Search NASA NTRS for new or changed unresolved NASA cards and write data/provenance/ntrs-claims.json."""
+    code = ntrs_source.main(refresh)
     if code:
         raise typer.Exit(code=code)

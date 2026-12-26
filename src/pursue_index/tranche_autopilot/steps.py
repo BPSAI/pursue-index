@@ -12,27 +12,28 @@ then re-proves it.
 from __future__ import annotations
 
 import shlex
-import tempfile
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from pursue_index.poll_freshness import PollCheckError
-from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, fetch_argv, fetch_env
+from pursue_index.tranche_autopilot.child_env import INDEX_SLUG, git_env, ship_env, step_env
+from pursue_index.tranche_autopilot.commit_step import commit_changes
 from pursue_index.tranche_autopilot.eligibility import Eligibility
 from pursue_index.tranche_autopilot.fetch_target import fetch_target_problem
+from pursue_index.tranche_autopilot.gates import run_entry
+from pursue_index.tranche_autopilot.gates import tail as _tail
 from pursue_index.tranche_autopilot.gitops import (
     GitError,
-    changed_paths,
-    commit_paths,
     origin_url,
     path_summary,
-    untracked_paths,
 )
+from pursue_index.tranche_autopilot.isolated_fetch import fetch_main
 from pursue_index.tranche_autopilot.outcome import AutopilotStopError, ExitCode, Outcome
-from pursue_index.tranche_autopilot.result import Step, commit_message, redact
+from pursue_index.tranche_autopilot.result import Step
 from pursue_index.tranche_autopilot.runner import PURSUE, CommandResult, Runner
+from pursue_index.tranche_autopilot.ship_python import run_ship_ready
 from pursue_index.tranche_autopilot.worklists import (
     WorklistCheck,
     WorklistError,
@@ -44,14 +45,6 @@ STEP_NAMES: tuple[str, ...] = (
     "data-root-preflight", "scope-preview", "approve", "dry-run-scope", "storage-verify",
     "ocr-preflight", "promote", "ship-ready", "web-tests", "commit", "freshness-recheck",
 )
-# A promote of a metadata-only tranche rewrites the manifest and its derived
-# payloads. Tracked files may change anywhere under COMMITTABLE_TOP_DIRS; a NEW
-# file must sit under NEW_FILE_PREFIXES (data, published site data, generated
-# site sources), so build or test byproducts are refused, not committed.
-COMMITTABLE_TOP_DIRS = frozenset({"data", "web"})
-NEW_FILE_PREFIXES = ("data/", "web/public/", "web/src/")
-_DETAIL_CHARS = 600
-
 
 @dataclass
 class Context:
@@ -68,16 +61,14 @@ class Context:
     changed: dict[str, Any] | None = None
     storage_env: Mapping[str, str] = field(default_factory=dict, repr=False)
     fetch_slug: str = INDEX_SLUG
-
-
-def _tail(result: CommandResult) -> str:
-    # Redact the whole output first: a cut could split a secret from its prefix.
-    text = redact((result.stderr or result.stdout or "").strip())
-    return text[-_DETAIL_CHARS:]
+    warnings: list[dict[str, str]] = field(default_factory=list)
+    # The checked ship interpreter (ship_python); ship-ready refuses to run without one.
+    ship_python: str = ""
 
 
 def _refuse_content_work(step: Step, lists: WorklistCheck, what: str) -> None:
-    step.detail = (f"{what}: {len(lists.pdf_ids)} PDF/IMG, {len(lists.av_ids)} A/V; "
+    step.detail = (f"{what}: {len(lists.pdf_ids)} PDF/IMG, {len(lists.av_ids)} A/V, "
+                   f"{len(lists.embed_ids)} embed-only; "
                    f"{lists.note}")
     if not lists.empty:
         # The step's command may have exited 0; the refusal is ours, so the
@@ -85,7 +76,7 @@ def _refuse_content_work(step: Step, lists: WorklistCheck, what: str) -> None:
         step.status = "failed"
         step.exit_code = None
         raise AutopilotStopError(ExitCode.NEEDS_LEASE,
-                                 f"{what} scoped content work; run the attended release")
+                                 f"{what} scoped content work; hand it to the ingest lane")
 
 
 def _run(ctx: Context, step: Step, argv: Sequence[str], timeout: float,
@@ -93,7 +84,7 @@ def _run(ctx: Context, step: Step, argv: Sequence[str], timeout: float,
     step.command = shlex.join(argv)
     step.start()
     result = ctx.runner(argv, cwd=cwd or ctx.repo_root, timeout=timeout,
-                        env=ctx.env if env is None else env)
+                        env=step_env(ctx.env, step.name) if env is None else env)
     if result.returncode != 0:
         step.finish("failed", _tail(result), result.returncode)
         raise AutopilotStopError(ExitCode.GATE_FAILED,
@@ -107,7 +98,7 @@ def approve(ctx: Context) -> None:
     check = [PURSUE, "ingest", "check", "--tranche", ctx.tranche_sha]
     step.command = shlex.join(check)
     step.start()
-    probe = ctx.runner(check, cwd=ctx.repo_root, timeout=120, env=ctx.env)
+    probe = ctx.runner(check, cwd=ctx.repo_root, timeout=120, env=step_env(ctx.env, step.name))
     if probe.returncode == 0:
         step.finish("skipped", "already approved", 0)
         return
@@ -135,14 +126,14 @@ def dry_run_scope(ctx: Context) -> None:
     except AutopilotStopError as stop:
         if ctx.steps["approve"].status == "ok":  # this run recorded the approval
             stop.message += ("; note: this run recorded an autopilot approval for the "
-                             "tranche -- the attended release must review it afresh")
+                             "tranche -- the ingest lane treats the tranche as approved")
         raise
 
 
 def storage_verify(ctx: Context) -> None:
-    # The only step that gets the storage credentials.
-    _run(ctx, ctx.steps["storage-verify"], [PURSUE, "storage", "verify"], timeout=300,
-         env={**ctx.env, **ctx.storage_env})
+    # The only runner call that gets the storage credentials (least privilege).
+    run_entry(ctx.runner, ctx.repo_root, ctx.steps["storage-verify"],
+              {**step_env(ctx.env, "storage-verify"), **ctx.storage_env}, 300, ctx.warnings)
 
 
 def ocr_preflight(ctx: Context) -> None:
@@ -191,12 +182,21 @@ def promote(ctx: Context) -> None:
 
 
 def ship_ready(ctx: Context) -> None:
-    _run(ctx, ctx.steps["ship-ready"], ["make", "ship-ready"], timeout=4 * 3600)
+    # The registry rows `make ship-ready` runs (the meta-test holds the two
+    # selections equal), called directly so the record of warnings is read.
+    # Under the ship interpreter with no PYTHONPATH: check_ship_env refuses both
+    # the engine's PYTHONPATH and a pursue_index that is not the checkout's.
+    if not ctx.ship_python:
+        raise AutopilotStopError(ExitCode.PRECONDITION, "no ship interpreter (--ship-python)")
+    run_ship_ready(ctx.runner, ctx.repo_root, ctx.steps["ship-ready"], ship_env(ctx.env),
+                   4 * 3600, ctx.warnings, Path(ctx.ship_python))
 
 
 def web_tests(ctx: Context) -> None:
-    _run(ctx, ctx.steps["web-tests"], ["npm", "run", "test"], timeout=3600,
-         cwd=ctx.repo_root / "web")
+    # One web test set: the release gate's 5c/5d rows, which ship-ready runs
+    # (before its closing stamp-verify), so they never run twice.
+    ctx.steps["web-tests"].finish(
+        "skipped", "the web test rows (release-gate 5c/5d) ran in ship-ready")
 
 
 def commit(ctx: Context) -> None:
@@ -204,18 +204,9 @@ def commit(ctx: Context) -> None:
     step.command = "git add --all -- <changed paths> && git commit"
     step.start()
     try:
-        paths = changed_paths(ctx.runner, ctx.repo_root)
-        if not paths:
-            raise GitError("promote and ship-ready left no changes to commit")
-        stray = [p for p in paths if p.split("/", 1)[0] not in COMMITTABLE_TOP_DIRS]
-        stray += [p for p in untracked_paths(ctx.runner, ctx.repo_root)
-                  if not p.startswith(NEW_FILE_PREFIXES) and p not in stray]
-        if stray:
-            raise GitError(f"refusing to commit paths outside {sorted(COMMITTABLE_TOP_DIRS)}: "
-                           f"{', '.join(stray[:10])}")
-        message = commit_message(ctx.tranche_sha, ctx.eligibility.summary,
-                                 ctx.eligibility.fields_changed)
-        ctx.commits.append(commit_paths(ctx.runner, ctx.repo_root, paths, message))
+        paths, sha = commit_changes(ctx.runner, ctx.repo_root, ctx.env, ctx.tranche_sha,
+                                    ctx.eligibility)
+        ctx.commits.append(sha)
     except GitError as exc:
         step.finish("failed", str(exc))
         raise AutopilotStopError(ExitCode.GATE_FAILED, f"step commit failed: {exc}") from exc
@@ -229,17 +220,19 @@ def freshness_recheck(ctx: Context) -> None:
     # seen even if nothing else fetched; a failed or timed-out fetch fails the
     # step closed rather than comparing against a stale origin/main.
     # The target is re-checked first, in case a step changed the checkout's
-    # config; the fetch gets an empty HOME so no ~/.netrc is in reach.
+    # config, and the fetch itself never reads that config: it runs against a
+    # private git dir (isolated_fetch) with an empty HOME, so no ~/.netrc is in
+    # reach either.
     step = ctx.steps["freshness-recheck"]
     step.start()
+    genv = git_env(ctx.env)
     problem = fetch_target_problem(ctx.runner, ctx.repo_root, ctx.fetch_slug,
-                                   origin_url(ctx.runner, ctx.repo_root))
+                                   origin_url(ctx.runner, ctx.repo_root, env=genv),
+                                   env=genv)
     if problem is not None:
         step.finish("failed", problem)
         raise AutopilotStopError(ExitCode.GATE_FAILED, f"step freshness-recheck failed: {problem}")
-    with tempfile.TemporaryDirectory(prefix="pursue-fetch-home-") as home:
-        fetched = ctx.runner(fetch_argv(ctx.fetch_slug), cwd=ctx.repo_root,
-                             timeout=FETCH_TIMEOUT_S, env=fetch_env(ctx.env, home))
+    fetched = fetch_main(ctx.runner, ctx.repo_root, ctx.fetch_slug, ctx.env, FETCH_TIMEOUT_S)
     if fetched.returncode != 0:
         detail = (f"git fetch of {ctx.fetch_slug} main failed "
                   f"(exit {fetched.returncode}): {_tail(fetched)}")

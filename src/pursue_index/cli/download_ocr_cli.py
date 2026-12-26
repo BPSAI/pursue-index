@@ -13,8 +13,10 @@ from pathlib import Path
 
 import typer
 
+from pursue_index.cli.ocr_spend import ocr_budget_or_exit, run_ocr
 from pursue_index.cli.worklist import WorklistTrancheError, apply_worklist, exit_on_tranche_error
 from pursue_index.config import settings
+from pursue_index.release.rates import OCR_MIN_CAP_USD
 from pursue_index.scrape import load_manifest
 
 _OPT_MANIFEST = typer.Option(..., "--manifest", exists=True, dir_okay=False)
@@ -110,38 +112,78 @@ def download_run(
 ocr_app = typer.Typer(name="ocr", help="OCR downloaded PDFs.")
 
 
+_OPT_ENGINE = typer.Option(
+    None,
+    "--engine",
+    help="OCR engine. Operated: 'llm-dots' (Sonnet 4.6 vision primary + "
+    "per-page local dots.mocr fallback on a content-filter 400 — needs "
+    "PURSUE_DOTS_PYTHON). Also selectable: 'dots' (dots.mocr alone), 'llm' "
+    "(Anthropic vision alone). Retired (do not use): 'tesseract', 'surya', "
+    "'auto'. Defaults to PURSUE_OCR_ENGINE (llm-dots).",
+)
+_OPT_FORCE = typer.Option(
+    False,
+    "--force",
+    help="Re-OCR cards even if meta.json says status=ok. Required to "
+    "re-run a card with a different engine.",
+)
+_OPT_CONCURRENCY = typer.Option(
+    None,
+    "--concurrency",
+    help="How many cards are open at once. Operated: --engine llm-dots --concurrency 48 "
+    "(also PURSUE_OCR_LLM_CONCURRENCY env var); defaults to 48 if unset. Requests in "
+    "flight are bounded by --page-concurrency.",
+)
+_OPT_PAGE_CONCURRENCY = typer.Option(
+    None,
+    "--page-concurrency",
+    min=1,
+    help="How many pages are in flight at once across all open cards, for the 'llm' and "
+    "'llm-dots' engines. Defaults to PURSUE_PAGE_CONCURRENCY. Set 1 to force serial.",
+)
+_OPT_BUDGET = typer.Option(
+    None,
+    "--budget-usd",
+    help="Hard cost cap for the run. Required for the paid engines ('llm', 'llm-dots', "
+    f"'auto'), and at least ${OCR_MIN_CAP_USD:.2f}, one page's first request plus its "
+    "retry; ignored by the local ones. Requests in flight count at their worst case, so "
+    "up to one request's cost may be incurred past the cap. Once it is reached nothing more "
+    "is sent, unfinished cards keep their previous pages, and the command exits 2.",
+)
+_OPT_RETRY_REFUSED = typer.Option(
+    False,
+    "--retry-refused",
+    help="Send pages again that the content filter blocked in an earlier run, under the cap. "
+    "Without it they are not sent: 'llm-dots' reads them with dots.mocr, and the other paid "
+    "engines fail the card. Cards already done also need --force.",
+)
+
+
 @ocr_app.command("run")
 def ocr_run(
     manifest: Path = _OPT_MANIFEST,
-    engine: str = typer.Option(
-        None,
-        "--engine",
-        help="OCR engine. Operated: 'llm-dots' (Sonnet 4.6 vision primary + "
-        "per-page local dots.mocr fallback on a content-filter 400 — needs "
-        "PURSUE_DOTS_PYTHON). Also selectable: 'dots' (dots.mocr alone), 'llm' "
-        "(Anthropic vision alone). Retired (do not use): 'tesseract', 'surya', "
-        "'auto'. Defaults to PURSUE_OCR_ENGINE (llm-dots).",
-    ),
-    force: bool = typer.Option(
-        False,
-        "--force",
-        help="Re-OCR cards even if meta.json says status=ok. Required to "
-        "re-run a card with a different engine.",
-    ),
-    concurrency: int = typer.Option(
-        None,
-        "--concurrency",
-        help="Override card-level concurrency. Operated: --engine llm-dots --concurrency 8 "
-        "(also PURSUE_OCR_LLM_CONCURRENCY env var); defaults to 8 if unset. Set 1 to force serial.",
-    ),
+    engine: str = _OPT_ENGINE,
+    force: bool = _OPT_FORCE,
+    concurrency: int = _OPT_CONCURRENCY,
+    page_concurrency: int = _OPT_PAGE_CONCURRENCY,
     worklist: Path = _OPT_WORKLIST,
+    budget_usd: float = _OPT_BUDGET,
+    retry_refused: bool = _OPT_RETRY_REFUSED,
 ) -> None:
-    """OCR every PDF that hasn't been processed yet."""
-    from pursue_index.ocr.pipeline import ocr_all  # lazy import
+    """OCR every PDF that hasn't been processed yet.
 
+    Exits 1, naming the cards, if any card failed; those keep their previous
+    pages. Also exits 1, before any card is opened, if the engine needs an API
+    key and none is configured. Exits 2 if the cost cap was reached, or if a
+    paid engine was given none.
+    """
     settings.ensure_dirs()
     m = _scoped_manifest(manifest, worklist)
-    asyncio.run(ocr_all(m, engine=engine, force=force, concurrency=concurrency))
+    budget = ocr_budget_or_exit(engine, budget_usd, retry_refused=retry_refused)
+    run_ocr(
+        m, budget, engine=engine, force=force, concurrency=concurrency,
+        page_concurrency=page_concurrency,
+    )
 
 
 @ocr_app.command("staleness")

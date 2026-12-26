@@ -42,7 +42,61 @@ def _load(name: str) -> dict:
 
 
 def _command_lines(run: str) -> list[str]:
-    return [ln.strip() for ln in run.splitlines() if not ln.strip().startswith("#")]
+    """Logical commands of a ``run:`` block, comments dropped.
+
+    A backslash continuation joins its lines, and so does a command whose
+    quotes or ``$(`` / ``(`` / ``{`` groups are still open at the end of a
+    line, so ``git \\<newline>push`` and a quoted multi-line script read as one
+    command. Here-document bodies stay one line per physical line.
+    """
+    joined = re.sub(r"\\[ \t]*\n[ \t]*", " ", run)
+    out: list[str] = []
+    pending: list[str] = []
+    heredoc_end: str | None = None
+    for raw in joined.splitlines():
+        line = raw.strip()
+        if heredoc_end is not None:
+            if line == heredoc_end:
+                heredoc_end = None
+            elif line and not line.startswith("#"):
+                out.append(line)
+            continue
+        if not pending and line.startswith("#"):
+            continue
+        pending.append(line)
+        text = " ".join(pending)
+        if _open_depth(text):
+            continue
+        pending = []
+        if text:
+            out.append(text)
+        tag = re.search(r"<<-?\s*[\"']?(\w+)[\"']?", text)
+        heredoc_end = tag.group(1) if tag else None
+    out.extend(" ".join(pending).split("\n") if pending else [])
+    return out
+
+
+def _open_depth(text: str) -> int:
+    """Nonzero while a quote or a ``(`` / ``{`` group opened in ``text`` is unclosed."""
+    quote, depth, i = "", 0, 0
+    while i < len(text):
+        ch = text[i]
+        if quote == "'":
+            quote = "" if ch == "'" else quote
+        elif ch == "\\":
+            i += 1
+        elif quote == '"':
+            quote = "" if ch == '"' else quote
+        elif ch in "\"'":
+            quote = ch
+        elif ch == "#" and (i == 0 or text[i - 1].isspace()):
+            break
+        elif ch in "({":
+            depth += 1
+        elif ch in ")}" and depth:
+            depth -= 1
+        i += 1
+    return depth + (1 if quote else 0)
 
 
 def _resolve(value: str, workflow: dict, job: str) -> str:
@@ -61,6 +115,25 @@ def _resolve(value: str, workflow: dict, job: str) -> str:
         assert named and 'echo "name=${name}"' in step["run"], f"unresolvable {value}"
         return named.group(1)
     raise AssertionError(f"cannot resolve branch expression {value!r}")
+
+
+# A `gh api` call that writes (an explicit non-GET method, or any -f/-F/--input
+# body, which makes the call a POST) and names a ref/commit/contents/merge
+# endpoint, a ref-moving GraphQL mutation, or an endpoint the guard cannot read
+# (a shell expansion) moves a branch without `git push`.
+_GH_API = re.compile(r"\bgh\s+api\b")
+_GH_WRITE = re.compile(
+    r"""(?:^|\s)(?:-X\s*|--method[\s=]\s*)["']?(?:POST|PUT|PATCH|DELETE)\b"""
+    r"""|\s(?:-[fF]\b|--(?:field|raw-field|input)\b)""", re.I)
+_GH_REF_ENDPOINT = re.compile(
+    r"/git/|/contents/|/merges\b|/merge-upstream\b|\b(?:updateRef|createRef|deleteRef|"
+    r"createCommitOnBranch|mergeBranch)\b|[$`]")
+
+
+def _gh_api_ref_updates(workflow: dict) -> list[str]:
+    return [line for job in workflow["jobs"].values() for step in job.get("steps", [])
+            for line in _command_lines(str(step.get("run", "")))
+            if _GH_API.search(line) and _GH_WRITE.search(line) and _GH_REF_ENDPOINT.search(line)]
 
 
 def _push_targets(workflow: dict) -> list[tuple[str, str]]:
@@ -82,6 +155,8 @@ def _push_targets(workflow: dict) -> list[tuple[str, str]]:
 
 def _check_pushes(workflow: dict) -> list[tuple[str, str]]:
     """Every push resolves to a ``poll/`` or ``verify/`` branch, never main."""
+    updates = _gh_api_ref_updates(workflow)
+    assert not updates, f"gh api ref update outside the PR route:{updates[0]!r}"
     targets = _push_targets(workflow)
     for push, branch in targets:
         assert branch not in _FORBIDDEN, f"{push!r} targets {branch!r}"
@@ -128,6 +203,59 @@ def test_push_guard_rejects_main_and_unresolvable_branches(branch: str) -> None:
 def test_push_guard_rejects_a_branch_variable_missing_from_the_step_env() -> None:
     with pytest.raises(AssertionError, match=r"not set in the step's env"):
         _check_pushes(_one_step(_PUSH_VAR))
+
+
+def test_push_guard_joins_backslash_continuations() -> None:
+    """``git`` and ``push`` on different physical lines are one command."""
+    split_words = 'git \\\n  push origin HEAD:refs/heads/main'
+    with pytest.raises(AssertionError, match="accepted refs/heads"):
+        _check_pushes(_one_step(split_words, {"B": "poll/x"}))
+    split_dest = 'git -C "$wt" push origin \\\n  "HEAD:refs/heads/${B}"'
+    [(line, branch)] = _check_pushes(_one_step(split_dest, {"B": "poll/x"}))
+    assert branch == "poll/x" and "\\" not in line
+
+
+def test_push_guard_joins_a_command_inside_a_multi_line_quote() -> None:
+    wrapped = "bash -c 'git \\\n  push origin HEAD:refs/heads/main'"
+    with pytest.raises(AssertionError, match="accepted refs/heads"):
+        _check_pushes(_one_step(wrapped, {"B": "poll/x"}))
+    block = 'sh -c "\n  set -e\n  git push origin HEAD:refs/heads/main\n"'
+    with pytest.raises(AssertionError, match="accepted refs/heads"):
+        _check_pushes(_one_step(block, {"B": "poll/x"}))
+
+
+def test_push_guard_reads_a_multi_line_run_block_as_separate_commands() -> None:
+    run = 'echo start\n# git push origin HEAD:main\n' + _PUSH_VAR + "\necho \"it's done\"\n"
+    assert _check_pushes(_one_step(run, {"B": "poll/x"})) == [(_PUSH_VAR, "poll/x")]
+
+
+@pytest.mark.parametrize("run", [
+    "gh api -X PATCH repos/o/r/git/refs/heads/main -f sha=$SHA -F force=true",
+    "gh api --method PATCH /repos/o/r/git/refs/heads/main -f sha=abc",
+    "gh api repos/o/r/git/refs -f ref=refs/heads/main -f sha=abc",
+    "gh api -X DELETE repos/o/r/git/refs/heads/main",
+    "gh api -X PUT repos/o/r/contents/data/x.json -f message=m -f content=Zg==",
+    'gh api -X PATCH "repos/${GITHUB_REPOSITORY}/git/${REF}" -f sha="$SHA"',
+    "gh api -X POST repos/o/r/merges -f base=main -f head=poll/x",
+    "gh api graphql -f query='mutation { updateRef(input: {}) { clientMutationId } }'",
+    "gh api graphql -f query='mutation { createCommitOnBranch(input: {}) { commit { oid } } }'",
+    'gh api -X PATCH "$ENDPOINT" -f sha="$SHA"',
+    "gh \\\n  api -X PATCH repos/o/r/git/refs/heads/main -f sha=abc",
+])
+def test_push_guard_rejects_ref_updates_made_through_gh_api(run: str) -> None:
+    with pytest.raises(AssertionError, match="gh api ref update"):
+        _check_pushes(_one_step(run, {"B": "poll/x"}))
+
+
+@pytest.mark.parametrize("run", [
+    "gh api repos/o/r/git/refs/heads/main --jq .object.sha",
+    "gh api -X GET repos/o/r/git/refs/heads/main",
+    "gh api repos/o/r/pulls/1/comments --jq '.[].id'",
+    'gh api -X POST repos/o/r/issues/1/comments -f body="hi"',
+    "gh pr list --head poll/x",
+])
+def test_push_guard_leaves_reads_and_unrelated_gh_calls_alone(run: str) -> None:
+    assert _check_pushes(_one_step(run, {"B": "poll/x"})) == []
 
 
 def _poll_steps() -> list[dict]:

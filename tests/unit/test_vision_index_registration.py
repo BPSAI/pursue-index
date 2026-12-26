@@ -63,17 +63,3 @@ def test_registration_preserves_the_index_and_never_repeats_a_card(
     assert index["card_ids"] == ["existing", "imgA"]
     assert index["card_count"] == 2
     assert index["quarantine_policy"] == "x"
-
-
-def test_a_card_that_could_not_be_committed_is_not_registered(
-    tmp_path: Path,
-) -> None:
-    (tmp_path / "imgA.json").write_text("{ truncated", encoding="utf-8")
-    run_vision([_item("imgA")], tmp_path, examine_fn=_examine, load_image_fn=_load)
-    index_path = tmp_path / "index.json"
-    listed = (
-        json.loads(index_path.read_text(encoding="utf-8")).get("card_ids", [])
-        if index_path.exists()
-        else []
-    )
-    assert "imgA" not in listed

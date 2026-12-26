@@ -98,7 +98,7 @@ def test_main_searches_with_the_utc_date(monkeypatch: pytest.MonkeyPatch, tmp_pa
     got: list[date] = []
     monkeypatch.setattr(ntrs_source, "_resolve_repo_root", lambda: tmp_path)
     monkeypatch.setattr(ntrs_source, "load_ntrs_hosts", lambda root: frozenset({"ntrs.nasa.gov"}))
-    monkeypatch.setattr(ntrs_source, "run", lambda root, fetcher, day: got.append(day) or 0)
+    monkeypatch.setattr(ntrs_source, "run", lambda root, fetcher, day, refresh: got.append(day) or 0)
     monkeypatch.setattr(ntrs_source, "utc_today", lambda: date(2026, 11, 26), raising=False)
     assert ntrs_source.main() == 0
     assert got == [date(2026, 11, 26)]

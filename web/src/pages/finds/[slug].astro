@@ -3,6 +3,8 @@ import Base from "../../layouts/Base.astro";
 import { getCollection, render } from "astro:content";
 import { manifest } from "../../data/manifest-loader";
 import { articleJsonLd, breadcrumbJsonLd } from "../../lib/seo";
+import { releaseNumbers, releaseLabel } from "../../lib/finds-facets";
+import { relatedFinds } from "../../lib/finds-related";
 
 export async function getStaticPaths() {
   const all = await getCollection("finds", ({ data }) => !data.draft);
@@ -25,15 +27,23 @@ const perEntryOgImage = `${base}/og/finds/${entry.id}.png`;
 // Resolve each card_id in the entry's frontmatter against the manifest so
 // the "sources" rail can show agency/title alongside the id. Unknown ids
 // (curator typo) render as amber warnings, mirroring the <Cite> guard.
+const releaseNums = releaseNumbers(manifest);
 const sourceCards = entry.data.cards.map((id) => {
   const card = manifest.cards.find((c) => c.card_id === id);
+  const n = card?.release_date ? releaseNums.get(card.release_date) : undefined;
   return {
+    release: n !== undefined ? releaseLabel(n) : null,
     id,
     title: card?.title ?? null,
     agency: card?.agency ?? null,
     known: card !== undefined,
   };
 });
+
+const related = relatedFinds(
+  entry,
+  await getCollection("finds", ({ data }) => !data.draft),
+);
 
 // Page-specific JSON-LD: Article (with citation array linking primary
 // card URLs) + BreadcrumbList. The Article schema is preferred by AI
@@ -60,7 +70,7 @@ const findsJsonLd = [
 >
   <article class="space-y-6 max-w-3xl">
     <nav aria-label="Breadcrumb" class="font-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-text-faint)] flex items-center gap-2">
-      <a href={`${base}/finds`} class="hover:text-[color:var(--color-signal-green)]">/FINDS</a>
+      <a id="finds-back" href={`${base}/finds`} class="hover:text-[color:var(--color-signal-green)]">/FINDS</a>
       <span aria-hidden="true">/</span>
       <span class="text-[color:var(--color-signal-cyan)]" aria-current="page">{entry.id}</span>
     </nav>
@@ -100,12 +110,14 @@ const findsJsonLd = [
                 <a
                   href={`${base}/card/${c.id}`}
                   class="pi-cite"
-                  title={`${c.agency ?? ""} · ${c.title ?? ""}`.trim()}
+                  title={`${c.agency ?? ""} · ${c.title ?? ""}${c.release ? ` · ${c.release}` : ""}`.trim()}
                   data-card={c.id}
                 >
                   {c.agency && <span class="opacity-70">{c.agency}</span>}
                   {c.agency && <span class="opacity-50 px-1">·</span>}
                   <span>{c.id.slice(0, 8)}</span>
+                  {c.release && <span class="opacity-50 px-1">·</span>}
+                  {c.release && <span class="opacity-70">{c.release}</span>}
                 </a>
               ) : (
                 <span
@@ -125,5 +137,36 @@ const findsJsonLd = [
     <div class="pi-prose max-w-none">
       <Content />
     </div>
+
+    {related.length > 0 && (
+      <aside aria-labelledby="finds-related-heading" class="border border-[color:var(--color-border)] bg-[color:var(--color-bg-elevated)] p-4">
+        <h2 id="finds-related-heading" class="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-text-faint)] mb-2">
+          Related finds · {related.length}
+        </h2>
+        <ul class="space-y-1 text-sm">
+          {related.map((r) => (
+            <li>
+              <a href={`${base}/finds/${r.id}`} class="text-[color:var(--color-signal-cyan)] hover:text-[color:var(--color-text-bright)]">{r.title}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
   </article>
 </Base>
+
+<script>
+  // Progressive enhancement: the plain /finds link works without JS. With JS,
+  // carry the listing's filter query (it lives in the URL query) back to it.
+  import { listingReturnSearch } from "../../lib/finds-related";
+  const KEY = "finds-listing-search";
+  const back = document.getElementById("finds-back") as HTMLAnchorElement | null;
+  if (back) {
+    const base = new URL(back.href).pathname.replace(/\/finds\/?$/, "");
+    let stored: string | null = null;
+    try { stored = sessionStorage.getItem(KEY); } catch { /* storage blocked */ }
+    const search = listingReturnSearch(document.referrer, location.origin, base, stored);
+    if (search) back.href = back.pathname + search;
+    try { sessionStorage.setItem(KEY, search); } catch { /* storage blocked */ }
+  }
+</script>

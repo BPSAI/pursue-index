@@ -97,15 +97,12 @@ def test_cometa_content_previously_published_year_only_no_forged_date() -> None:
     assert claim.date_basis is None
 
 
-def test_odni_accompanying_imagery_previously_released_with_date() -> None:
+def test_odni_accompanying_imagery_is_not_a_claim_about_the_account() -> None:
+    """The imagery was released on May 8; the card is the written account."""
     card = _card_by_title("ODNI-UAP-D001")
-    claim = detect_claim(card)
-    assert claim is not None
-    assert claim.tier is ProvenanceTier.PREVIOUSLY_RELEASED
-    assert claim.stated_date == date(2026, 5, 8)
-    assert claim.date_basis is DateBasis.PUBLISHER_DATE
-    assert "war.gov" in claim.prior_source
-    assert claim.evidence in card["description"]
+    assert card["card_id"] == "fd342b7508668b0e"
+    assert "originally released on war.gov/UFO on May 8, 2026" in card["description"]
+    assert detect_claim(card) is None
 
 
 def test_apollo_photo_previously_released() -> None:

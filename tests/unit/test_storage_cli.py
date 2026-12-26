@@ -38,12 +38,26 @@ def test_verify_exit_zero_when_all_tiers_configured(monkeypatch, tmp_path) -> No
     assert "pursue-pdfs-backup" in res.output
 
 
-def test_verify_exit_nonzero_when_backup_tier_missing(monkeypatch, tmp_path) -> None:
+def test_verify_exit_zero_with_warn_when_backup_tier_missing(monkeypatch, tmp_path) -> None:
     _configure(monkeypatch, tmp_path)
     monkeypatch.delenv("BACKUP_R2_ACCESS_KEY_ID", raising=False)
     res = runner.invoke(app, ["storage", "verify"])
-    assert res.exit_code == 1, res.output
+    assert res.exit_code == 0, res.output
     assert "MISSING" in res.output
+    warn = [ln for ln in res.output.splitlines() if ln.startswith("WARN:")]
+    assert len(warn) == 1, res.output
+    assert "backup" in warn[0].lower() and "not a ship blocker" in warn[0]
+    # The summary must not claim every tier is configured.
+    assert "**All tiers configured:** NO" in res.output
+    assert "**Ship-blocking tiers configured:** yes" in res.output
+
+
+def test_verify_exit_nonzero_when_primary_tier_missing(monkeypatch, tmp_path) -> None:
+    _configure(monkeypatch, tmp_path)
+    monkeypatch.delenv("R2_ACCESS_KEY_ID", raising=False)
+    res = runner.invoke(app, ["storage", "verify"])
+    assert res.exit_code == 1, res.output
+    assert "**Ship-blocking tiers configured:** NO" in res.output
 
 
 def test_verify_warns_on_same_account_backup(monkeypatch, tmp_path) -> None:

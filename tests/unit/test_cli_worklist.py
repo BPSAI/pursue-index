@@ -210,7 +210,8 @@ def test_ocr_run_worklist_scopes_to_listed(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr("pursue_index.ocr.pipeline.ocr_all", fake_ocr_all)
     mpath = _write_manifest(tmp_path, ["a", "b", "c"])
     wpath = _write_worklist(tmp_path, ["b"])
-    res = runner.invoke(app, ["ocr", "run", "--manifest", str(mpath), "--worklist", str(wpath)])
+    res = runner.invoke(app, ["ocr", "run", "--manifest", str(mpath), "--worklist", str(wpath),
+                              "--budget-usd", "5"])
     assert res.exit_code == 0, res.output
     assert seen["ids"] == ["b"]
 

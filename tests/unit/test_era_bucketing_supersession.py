@@ -30,8 +30,9 @@ from pursue_index.source_index import SourceEntry
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 _MANIFEST = _REPO_ROOT / "data" / "manifests" / "latest.json"
 
-#: Two manifest cards whose description states a prior release outright.
+#: A manifest card whose description states its own prior release outright.
 PANTEX_CARD_ID = "7e0b4624ee81788e"
+#: One whose description states only that its accompanying imagery was released.
 ODNI_CARD_ID = "fd342b7508668b0e"
 
 
@@ -140,13 +141,14 @@ def test_build_output_publishes_the_suppressions_and_their_count() -> None:
     assert output["no_prior_release_file_count"] == 1
 
 
-def test_real_manifest_supersedes_the_cards_the_government_describes() -> None:
-    """The two manifest cards whose description states a prior release."""
+def test_real_manifest_supersedes_only_a_card_described_as_released_itself() -> None:
+    """A prior release of accompanying imagery leaves the card's era reading alone."""
     result = bucket(_manifest())
     superseded = {row["card_id"] for row in result.superseded}
     negatives = {claim.card_id for claim in result.claims}
     assert PANTEX_CARD_ID in superseded
-    assert ODNI_CARD_ID in superseded
+    assert ODNI_CARD_ID not in superseded
+    assert ODNI_CARD_ID in negatives
     assert superseded.isdisjoint(negatives)
 
 

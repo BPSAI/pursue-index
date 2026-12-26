@@ -43,7 +43,7 @@ def test_poll_summary_prices_from_the_rates_table(sentinel_rates) -> None:
                         agency="FBI", asset_url="https://www.war.gov/a.pdf")
     diff = SnapshotDiffResult(fetched_at=_FETCHED_AT, added=[card], removed=[], field_changes=[], new_columns=[])
     text = render_verdict_summary(diff, tranche=_SHA, page_counts={card.card_id: 3})
-    assert "$3.00 low to $30.00 worst case over 3 pages" in text
+    assert "$3.00 low to $30.00 expected high (first attempt) over 3 pages" in text
 
 
 def test_ingest_run_prices_from_the_rates_table(
@@ -58,7 +58,7 @@ def test_ingest_run_prices_from_the_rates_table(
     (diff_dir / f"tranche-diff-{_SHA[:12]}.json").write_text(json.dumps({"new_content": [row]}))
     result = CliRunner().invoke(app, ["ingest", "run", "--tranche", _SHA, "--diff-dir", str(diff_dir)])
     assert result.exit_code == 0, result.output
-    assert "$3.00 low to $30.00 worst case over 3 pages" in result.output
+    assert "$3.00 low to $30.00 expected high (first attempt) over 3 pages" in result.output
 
 
 def test_ship_cost_estimate_prices_from_the_rates_table(sentinel_rates) -> None:

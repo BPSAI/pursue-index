@@ -149,6 +149,18 @@ test("readSidecarModelBreakdown: a re-described sidecar counts once, under its l
   }
 });
 
+test("readSidecarModelBreakdown: a video sidecar is not an image-observation sidecar", () => {
+  const dir = mkdtempSync(join(tmpdir(), "sidecars-"));
+  try {
+    const our_pass = { model: "claude-opus-4-8" };
+    writeFileSync(join(dir, "i.json"), JSON.stringify({ card_id: "i", our_pass }));
+    writeFileSync(join(dir, "v.json"), JSON.stringify({ card_id: "v", our_pass, kind: "video-keyframes" }));
+    assert.equal(readSidecarModelBreakdown([dir]).total, 1);
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+});
+
 test("readSidecarModelBreakdown: unreadable directory throws", () => {
   assert.throws(() => readSidecarModelBreakdown(["/nonexistent/image-observations"]), /sidecar/i);
 });

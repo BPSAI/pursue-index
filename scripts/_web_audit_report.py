@@ -29,7 +29,7 @@ class Decision:
 def decide_runtime(report: object) -> Decision:
     """Gate for a package that ships at runtime (the Worker): no exemptions.
 
-    Any high or critical advisory, or a severity outside the known set, fails.
+    Any moderate, high or critical advisory, or a severity outside the known set, fails.
     A transitive-only entry is judged as a vulnerability in its own right.
     """
     d = Decision()
@@ -44,7 +44,7 @@ def decide_runtime(report: object) -> Decision:
         for sev in severities:
             if not isinstance(sev, str) or sev not in KNOWN_SEVERITIES:
                 d.failures.append(f"{name}: unknown severity {sev!r}")
-            elif sev in ("high", "critical"):
+            elif sev in ("moderate", "high", "critical"):
                 d.failures.append(f"{name}: {sev} advisory in a runtime dependency (no exemptions)")
     d.failures = sorted(set(d.failures))
     return d

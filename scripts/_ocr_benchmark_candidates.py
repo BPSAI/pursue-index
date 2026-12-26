@@ -147,11 +147,11 @@ def missing_engines(find_spec: Callable[[str], object] = importlib.util.find_spe
     return problems
 
 
-def engine_lines(truth: Candidate, cap_usd: float | None) -> str:
+def engine_lines(truth: Candidate, cap_usd: float) -> str:
     """The model id and estimated per-page cost of every LLM engine in the run."""
     lines = [f"  llm ({truth.name}): {truth.model}, "
              f"~${estimate_candidate_cost(truth, 1):.4f}/page"]
     lines += [f"  {c.name}: {c.model}, ~${estimate_candidate_cost(c, 1):.4f}/page"
               for c in ADDENDUM_CANDIDATES]
-    lines.append(f"  hard cap: ${cap_usd:.4f}" if cap_usd is not None else "  hard cap: none")
+    lines.append(f"  hard cap: ${cap_usd:.4f}")
     return "\n".join(lines)

@@ -5,7 +5,8 @@ Runs grep patterns against the prose surfaces (README, project.md,
 finds entries, Astro pages) and flags hits. Designed to be:
 
 - Fast (<1 sec)
-- Exit 1 on any hit (pre-commit hook friendly)
+- Exit 1 on a blocking hit (pre-commit hook friendly); a stale hardcoded
+  corpus count only WARNs and exits 0 (D-100-E7 row 12) unless --strict
 - Reports `path:line:excerpt` for each hit so the operator can fix
   with one keystroke
 
@@ -16,6 +17,8 @@ Usage::
     python scripts/runbook_staleness_check.py
     python scripts/runbook_staleness_check.py --fix-suggest   # show
                                                                 fixes
+    python scripts/runbook_staleness_check.py --strict        # a stale
+                                                                count fails
 """
 
 from __future__ import annotations
@@ -78,6 +81,13 @@ def _load_ground_truth() -> dict:
         "csv_url": m.get("source_url", ""),
     }
 
+
+# Labels of the stale-count hits. They are the only hits that warn: a stale
+# count is a stale claim in prose, not a wrong or unsafe publish. Every other
+# label (stale URL or path, a runbook instruction that would push to main or
+# regenerate an append-only receipt, an unchained clean-qc publish, a finds
+# step without its overlap record) guards a wrong/broken harm and blocks.
+_COUNT_LABELS = frozenset({"hardcoded card count", "stale page count", "stale agency count"})
 
 # Patterns to flag. Each pattern is `(regex, why, suggested_fix_template)`.
 # Patterns are ALLOWED if the prose explicitly contextualizes them as
@@ -253,6 +263,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--fix-suggest", action="store_true",
                    help="Also print the current-state value for each "
                         "stale hit so the operator can replace.")
+    p.add_argument("--strict", action="store_true",
+                   help="Fail (exit 1) on a stale hardcoded count too, the "
+                        "behaviour before it became a WARN.")
     args = p.parse_args(argv)
 
     truth = _load_ground_truth()
@@ -279,6 +292,13 @@ def main(argv: list[str] | None = None) -> int:
         for lineno, label, excerpt in hits:
             print(f"  {rel}:{lineno}  [{label}]")
             print(f"    {excerpt[:200]}")
+    blocking = args.strict or any(
+        label not in _COUNT_LABELS for hits in all_hits.values() for _, label, _ in hits
+    )
+    if not blocking:
+        print()
+        print("WARN: stale hardcoded count(s) above; update the prose "
+              "(exit 0, --strict to fail)")
     if args.fix_suggest:
         print()
         print("Current state for replacements:")
@@ -287,7 +307,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  agency_count: {truth['agency_count']}")
         print(f"  agencies: {', '.join(truth['agencies'])}")
         print(f"  csv_url: {truth['csv_url']}")
-    return 1
+    return 1 if blocking else 0
 
 
 if __name__ == "__main__":

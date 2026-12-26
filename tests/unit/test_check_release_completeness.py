@@ -1,8 +1,9 @@
 """Tests for ``scripts/check_release_completeness.py``.
 
-The gate refuses a release whose AUD cards lack an AssemblyAI transcript
-sidecar, whose VID/AUD cards lack a registered A/V byte row, or whose
-transcript has the channel-duplication shape. Every test runs against a
+The gate refuses a release whose AUD cards carry a corrupt AssemblyAI transcript
+sidecar or one with the channel-duplication shape; a missing transcript only warns. A VID/AUD card
+with no registered A/V byte row is a WARN only: the registry stands in for the
+backup archive, which does not gate shipping. Every test runs against a
 fixture manifest, registry and data root under ``tmp_path`` — never the real
 NAS.
 """
@@ -38,13 +39,37 @@ def env(tmp_path: Path) -> Env:
 # --- transcripts ------------------------------------------------------------
 
 
-def test_aud_card_without_sidecar_is_named_and_refused(env, capsys):
+def test_aud_card_without_sidecar_warns_and_passes(env, capsys):
+    # GR3.8 (D-100-E7 row 6): a missing transcript warns; it no longer blocks.
     env.set_cards({AUD: "AUD"})
     env.set_registry([registry_row(AUD)])
     code, out = env.run(capsys)
+    assert code == 0, out
+    warns = [w for w in _warn_lines(out) if "missing transcript" in w]
+    assert len(warns) == 1 and AUD in warns[0], out
+    assert "release completeness: OK" in out
+
+
+def test_unparseable_sidecar_still_blocks(env, capsys):
+    env.set_cards({AUD: "AUD"})
+    env.set_registry([registry_row(AUD)])
+    card_dir = env.ocr_dir / AUD
+    card_dir.mkdir()
+    (card_dir / "pages.jsonl").write_text("{not json\n", encoding="utf-8")
+    code, out = env.run(capsys)
     assert code == 1
-    assert AUD in out
-    assert "missing transcript" in out
+    assert "corrupt transcript" in out and AUD in out
+
+
+def test_unparseable_line_beside_good_rows_still_blocks(env, capsys):
+    env.set_cards({AUD: "AUD"})
+    env.set_registry([registry_row(AUD)])
+    env.sidecar(AUD)
+    with (env.ocr_dir / AUD / "pages.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write("{truncated\n")
+    code, out = env.run(capsys)
+    assert code == 1
+    assert "corrupt transcript" in out
 
 
 def test_aud_card_with_sidecar_passes(env, capsys):
@@ -60,8 +85,8 @@ def test_sidecar_from_another_engine_is_not_a_transcript(env, capsys):
     env.set_registry([registry_row(AUD)])
     env.sidecar(AUD, engine="tesseract")
     code, out = env.run(capsys)
-    assert code == 1
-    assert AUD in out
+    assert code == 0
+    assert any("missing transcript" in w and AUD in w for w in _warn_lines(out)), out
 
 
 def test_waiver_passes_and_is_printed(env, capsys):
@@ -88,8 +113,9 @@ def test_waiver_naming_another_card_does_not_cover_this_one(env, capsys):
     env.set_cards({AUD: "AUD"})
     env.set_registry([registry_row(AUD)])
     write_jsonl(env.waivers, [{"card_id": "f" * 16, "reason": "unrelated"}])
-    code, _ = env.run(capsys)
-    assert code == 1
+    code, out = env.run(capsys)
+    assert code == 0
+    assert any("missing transcript" in w and AUD in w for w in _warn_lines(out)), out
 
 
 def test_vid_card_needs_no_transcript(env, capsys):
@@ -102,12 +128,19 @@ def test_vid_card_needs_no_transcript(env, capsys):
 # --- A/V bytes --------------------------------------------------------------
 
 
-def test_vid_card_without_registry_row_is_named_and_refused(env, capsys):
+def _warn_lines(out: str) -> list[str]:
+    return [line for line in out.splitlines() if line.startswith("WARN:")]
+
+
+def test_vid_card_without_registry_row_warns_and_passes(env, capsys):
     env.set_cards({VID: "VID"})
     code, out = env.run(capsys)
-    assert code == 1
-    assert VID in out
-    assert "missing A/V bytes" in out
+    assert code == 0, out
+    warns = _warn_lines(out)
+    assert len(warns) == 1, out
+    assert VID in warns[0]
+    assert "registry" in warns[0] and "backup" in warns[0]
+    assert "not a ship blocker" in warns[0]
 
 
 def test_vid_card_with_registry_row_passes(env, capsys):
@@ -122,15 +155,24 @@ def test_a_pdf_registry_row_is_not_the_av_bytes(env, capsys):
     env.set_cards({VID: "VID"})
     env.set_registry([registry_row(VID, "pdf")])
     code, out = env.run(capsys)
-    assert code == 1
-    assert VID in out
+    assert code == 0
+    assert any(VID in line for line in _warn_lines(out)), out
 
 
 def test_registry_rows_without_current_key_are_ignored(env, capsys):
     env.set_cards({VID: "VID"})
     env.set_registry([{"card_id": VID, "archive_key": "archive/x.mp4"}])
-    code, _ = env.run(capsys)
-    assert code == 1
+    code, out = env.run(capsys)
+    assert code == 0
+    assert any(VID in line for line in _warn_lines(out)), out
+
+
+def test_a_missing_transcript_and_missing_bytes_both_warn(env, capsys):
+    env.set_cards({AUD: "AUD"})
+    code, out = env.run(capsys)
+    assert code == 0
+    assert any("missing transcript" in w for w in _warn_lines(out)), out
+    assert any("no registered A/V bytes" in w for w in _warn_lines(out)), out
 
 
 def test_pdf_and_img_cards_need_no_av_bytes(env, capsys):
@@ -208,12 +250,15 @@ def test_waiver_does_not_excuse_a_duplicated_sidecar(env, capsys):
 # --- reporting --------------------------------------------------------------
 
 
-def test_failures_in_two_categories_are_both_reported(env, capsys):
-    env.set_cards({AUD: "AUD", VID: "VID"})
+def test_a_corrupt_transcript_blocks_beside_other_warnings(env, capsys):
+    env.set_cards({AUD: "AUD", VID: "VID", "c" * 16: "AUD"})
+    (env.ocr_dir / AUD).mkdir()
+    (env.ocr_dir / AUD / "pages.jsonl").write_text("{bad\n", encoding="utf-8")
     code, out = env.run(capsys)
     assert code == 1
-    assert "missing transcript" in out and AUD in out
-    assert "missing A/V bytes" in out and VID in out
+    assert "corrupt transcript" in out and AUD in out
+    assert any("missing transcript" in w and "c" * 16 in w for w in _warn_lines(out)), out
+    assert any(VID in line for line in _warn_lines(out)), out
 
 
 def test_one_line_per_offending_id_and_a_summary_count(env, capsys):
@@ -221,9 +266,10 @@ def test_one_line_per_offending_id_and_a_summary_count(env, capsys):
     _, out = env.run(capsys)
     lines = out.strip().splitlines()
     assert sum(1 for line in lines if VID in line) == 1
-    # AUD is missing both a transcript and its bytes: two problems, two lines.
+    # AUD is missing both a transcript and its bytes: two WARN lines, no problem.
     assert sum(1 for line in lines if AUD in line) == 2
-    assert "3 problem" in lines[-1]
+    assert "OK" in lines[-1] and "1 missing transcript (warn-only)" in lines[-1]
+    assert "2 A/V card(s) with no registry row (warn-only)" in lines[-1]
 
 
 def test_a_clean_run_says_so(env, capsys):

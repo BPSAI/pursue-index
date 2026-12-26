@@ -97,18 +97,15 @@ def test_run_makes_no_socket_call(env, capsys, monkeypatch):
 _MAKEFILE = _REPO_ROOT / "Makefile"
 
 
-def _ship_ready_prereqs() -> list[str]:
-    for line in _MAKEFILE.read_text(encoding="utf-8").splitlines():
-        if line.startswith("ship-ready:"):
-            return line.split(":", 1)[1].split()
-    raise AssertionError("no ship-ready target in Makefile")
+def test_completeness_check_is_the_first_ship_ready_gate():
+    from tests.support.gate_runner import planned_ids
 
-
-def test_completeness_check_is_the_first_ship_ready_prerequisite():
-    prereqs = _ship_ready_prereqs()
-    # ship-env (the interpreter/label guard) only refuses a bad environment.
-    assert prereqs[:2] == ["ship-env", "release-completeness"]
-    assert len(prereqs) > 2
+    # ship-ready runs its gates through scripts/run_gates.py, in the
+    # registry's `after:` order. ship-env (the interpreter/label guard) only
+    # refuses a bad environment.
+    ids = planned_ids("ship-ready")
+    assert ids[:2] == ["ship-env", "release-completeness"]
+    assert len(ids) > 2
 
 
 def test_release_completeness_target_runs_the_script():

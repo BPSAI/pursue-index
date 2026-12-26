@@ -60,6 +60,11 @@ class Settings(BaseSettings):
     # Whether to fetch DVIDS-hosted videos. Defaults to PDFs and images only.
     download_videos: bool = False
 
+    # ---- Page concurrency (OCR and clean) ----
+    # How many pages may be in flight at once across all cards of a run. An
+    # 841-page OCR run peaked at 2.8 GB with 16 (docs/architecture.md).
+    page_concurrency: int = Field(default=16, ge=1)
+
     # ---- OCR ----
     # ``llm-dots`` is the OPERATED engine: Claude Sonnet 4.6 vision per page,
     # PLUS local dots.mocr (the ``dots`` engine) as the content-filter (HTTP
@@ -81,8 +86,15 @@ class Settings(BaseSettings):
     ocr_llm_model: str = "claude-sonnet-4-6"
     ocr_llm_threshold: float = 70.0
 
-    # Read from ANTHROPIC_API_KEY (no PURSUE_ prefix) in the environment or .env.
-    # Clients resolve it via ``config.credentials.anthropic_api_key`` (env wins).
+    # The paid Anthropic clients sign in with a named OAuth profile when one is
+    # set (ANTHROPIC_PROFILE, created by ``ant auth login --profile <name>``),
+    # else with an API key (ANTHROPIC_API_KEY); neither carries a PURSUE_ prefix
+    # and either may live in the environment or .env. A shared name (``default``,
+    # ``admin``) counts as unset. Clients resolve both through
+    # ``config.credentials.anthropic_client_kwargs`` (environment wins).
+    anthropic_profile: str = Field(
+        default="", validation_alias=AliasChoices("ANTHROPIC_PROFILE")
+    )
     anthropic_api_key: SecretStr = Field(
         default=SecretStr(""), validation_alias=AliasChoices("ANTHROPIC_API_KEY")
     )

@@ -102,6 +102,16 @@ def test_uncommitted_code_is_refused(tmp_path: Path) -> None:
     assert "uncommitted code" in out.stderr
 
 
+def test_an_uncommitted_gate_registry_is_refused(tmp_path: Path) -> None:
+    # ship-ready runs the registry's commands, so the registry is build code.
+    repo = _repo(tmp_path)
+    (repo / "gates").mkdir()
+    (repo / "gates" / "checks.yaml").write_text("version: 1\nchecks: []\n")
+    out = _make(repo, "build-commit")
+    assert out.returncode != 0
+    assert "uncommitted code" in out.stderr
+
+
 def test_a_commit_not_on_the_published_branch_is_refused(tmp_path: Path) -> None:
     repo = _repo(tmp_path)
     _git(repo, "commit", "-q", "--allow-empty", "-m", "local only")

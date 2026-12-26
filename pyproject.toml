@@ -4,7 +4,7 @@ version = "0.2.0"
 description = "Searchable index of DOW PURSUE UAP document releases"
 readme = "README.md"
 requires-python = ">=3.12"
-authors = [{ name = "BPS AI Software", email = "david@bpsaisoftware.com" }]
+authors = [{ name = "BPS AI Software", email = "bpsaisupport@bpsaisoftware.com" }]
 license = "Apache-2.0"
 
 dependencies = [
@@ -98,7 +98,7 @@ llm = [
     # the v1 implementation; the OpenAI provider is a stub for v2.
     # 0.77.0 is the first SDK release with the output_config request
     # parameter (CHANGELOG 0.77.0, 2026-01-29), which vision/client.py sends.
-    "anthropic>=0.77.0",
+    "anthropic>=1.5.0",
 ]
 embed = [
     # Voyage-3 embeddings for the chat retrieval surface (embed-stage plan).
@@ -145,6 +145,12 @@ build-backend = "hatchling.build"
 # The gpu extra pins transformers<5 and asr-b needs >=5.23: never resolve them
 # together (each needs its own environment).
 conflicts = [[{ extra = "gpu" }, { extra = "asr-b" }]]
+
+# The ship-ready install the operator's host builds. requirements-ship.txt pins it with
+# hashes; regenerate that file with `make ship-lock` whenever this list or the
+# dependencies of these extras change.
+[tool.pursue.ship]
+extras = ["dev", "llm", "embed", "r2", "og", "build-tools"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pursue_index"]

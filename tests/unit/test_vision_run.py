@@ -186,7 +186,7 @@ def test_run_vision_with_budget_stops_before_exceeding_it(tmp_path: Path) -> Non
 
     report = run_vision(
         items, tmp_path, examine_fn=counting_examine, load_image_fn=_fake_load,
-        budget_usd=0.05, cost_per_item_usd=0.02, worst_case_item_usd=0.02,
+        budget_usd=0.05, worst_case_item_usd=0.02,
     )
     # Only the items affordable under the cap were examined; the rest are
     # left outstanding rather than risking a call that would exceed it.

@@ -10,7 +10,11 @@ code  outcome                 meaning
                               opens the pull request and merges
 20    refused-needs-lease     the tranche carries content work (new, renamed,
                               quarantined, restored cards, added rows, or a
-                              non-empty worklist); run the attended release
+                              non-empty worklist). This command does not
+                              ingest; the scheduler hands the tranche to the
+                              capped ingest lane, which needs no per-tranche
+                              approval. (The outcome string is kept for the
+                              result-schema contract.)
 21    refused-ineligible      not a metadata-only tranche the autopilot may
                               promote (removed cards, a non-allowlisted
                               field, ...)
@@ -18,7 +22,11 @@ code  outcome                 meaning
 30    gate-failed             a release gate exited non-zero; the result
                               names the step
 40    precondition-missing    an input the run needs is absent or malformed
-                              (bad sha, no receipt, dirty tree, no data root)
+                              (bad sha, unusable receipt, dirty tree, no
+                              data root, no usable --ship-python)
+41    awaiting-poll-pr        the diff receipt is not in the checkout: the
+                              poll pull request that carries it has not
+                              merged. Nothing ran; retry once it has
 ====  ======================  ==============================================
 """
 
@@ -26,7 +34,11 @@ from __future__ import annotations
 
 from enum import IntEnum
 
-__all__ = ["AutopilotStopError", "ExitCode", "Outcome"]
+__all__ = ["INGEST_HANDOFF", "AutopilotStopError", "ExitCode", "Outcome"]
+
+# Exit 20's message prefix: content work goes to the capped ingest lane that the
+# scheduler runs, with no per-tranche operator approval.
+INGEST_HANDOFF = "content work for the ingest lane"
 
 
 class ExitCode(IntEnum):
@@ -35,6 +47,7 @@ class ExitCode(IntEnum):
     INELIGIBLE = 21
     GATE_FAILED = 30
     PRECONDITION = 40
+    AWAITING_POLL_PR = 41
 
 
 class Outcome:
@@ -46,6 +59,7 @@ class Outcome:
     SUPERSEDED = "refused-superseded"
     GATE_FAILED = "gate-failed"
     PRECONDITION = "precondition-missing"
+    AWAITING_POLL_PR = "awaiting-poll-pr"
 
 
 _DEFAULT_OUTCOME = {
@@ -54,6 +68,7 @@ _DEFAULT_OUTCOME = {
     ExitCode.INELIGIBLE: Outcome.INELIGIBLE,
     ExitCode.GATE_FAILED: Outcome.GATE_FAILED,
     ExitCode.PRECONDITION: Outcome.PRECONDITION,
+    ExitCode.AWAITING_POLL_PR: Outcome.AWAITING_POLL_PR,
 }
 
 

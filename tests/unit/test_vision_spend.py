@@ -2,8 +2,8 @@
 
 The vision stage meters each response's reported usage at the model's rates and
 refuses to start a call whose worst case would not fit in what is left. The
-flat per-call estimate survives only as the pre-call reservation, which the
-response's real cost replaces.
+worst case is reserved while a call is in flight, and the response's real cost
+replaces it.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from PIL import Image
 
 from pursue_index.vision import client
 from pursue_index.vision.eligibility import EligibleItem
-from pursue_index.vision.run import ESTIMATED_COST_PER_CALL_USD, run_vision
+from pursue_index.vision.run import run_vision
 from pursue_index.vision.spend import (
     SpendBudget,
     usage_cost_usd,
@@ -54,10 +54,6 @@ def _run(n: int, budget: float, usage: dict[str, int] | None, tmp: Path):
         load_image_fn=lambda _i: object(), budget_usd=budget,
     )
     return report, len(calls)
-
-
-def test_worst_case_call_dwarfs_the_flat_estimate() -> None:
-    assert worst_case_call_usd(_MODEL) > 5 * ESTIMATED_COST_PER_CALL_USD
 
 
 def test_usage_is_priced_at_the_model_rates_including_cache_tokens() -> None:
@@ -103,11 +99,11 @@ def test_usage_never_reaches_the_sidecar(tmp_path: Path) -> None:
     assert "_usage" not in json.loads((tmp_path / "img0.json").read_text())["pages"][0]
 
 
-def test_a_failed_call_keeps_its_reservation_charged() -> None:
+def test_a_call_in_flight_is_held_at_its_worst_case() -> None:
     budget = SpendBudget(cap_usd=1.0, model=_MODEL)
     assert budget.can_start()
     budget.reserve()
-    assert budget.spent_usd == pytest.approx(ESTIMATED_COST_PER_CALL_USD)
+    assert budget.spent_usd == pytest.approx(worst_case_call_usd(_MODEL))
 
 
 def test_the_client_reports_the_response_usage(monkeypatch: pytest.MonkeyPatch) -> None:

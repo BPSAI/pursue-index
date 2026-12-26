@@ -6,15 +6,16 @@ field-level edits on cards that already exist, and every edited field is on
 :data:`ALLOWED_FIELDS`. Anything else refuses:
 
 * content work -- a new, renamed, re-saved, quarantined or restored card, or
-  a row added to an existing card -- needs the attended release
+  a row added to an existing card -- is not promoted here: it goes to the
+  capped ingest lane, which runs with no per-tranche operator approval
   (:attr:`ExitCode.NEEDS_LEASE`, 20);
 * everything else that is not an allowlisted field edit -- a removed card, a
   removed row, a field outside the allowlist, a summary bucket this code does
   not know -- is ineligible (:attr:`ExitCode.INELIGIBLE`, 21).
 
-Precedence: when a receipt has both, 20 wins. Content work always needs the
-attended release, and that release reviews the whole receipt anyway, so it
-is the more useful answer; the 21 reasons are still listed.
+Precedence: when a receipt has both, 20 wins. Content work always goes to the
+ingest lane, which reads the whole receipt anyway, so it is the more useful
+answer; the 21 reasons are still listed.
 
 A receipt that cannot be trusted to answer -- wrong tranche, missing summary
 bucket, counts that disagree with the listed rows -- raises
@@ -105,7 +106,11 @@ _ROW_BUCKET = "row_changes"
 # read as a bucket and must agree with its summary count; an unrecognised
 # key that is not a list is refused outright.
 _RECEIPT_META_KEYS = frozenset({"tranche_sha256", "prior_manifest_sha", "summary",
-                                "auto_approve_metadata_resaves"})
+                                "auto_approve_metadata_resaves", "release_window"})
+# A summary count whose rows sit under a differently named top-level key (the
+# tranche diff writes ``release_window_resolved`` beside ``release_window_rows``).
+_ROWS_KEY = {"release_window_resolved": "release_window_rows"}
+_COUNT_KEY = {rows: count for count, rows in _ROWS_KEY.items()}
 
 
 class ReceiptError(ValueError):
@@ -135,7 +140,7 @@ def _checked_summary(receipt: dict[str, Any], tranche_sha: str) -> dict[str, int
     for name, count in summary.items():
         if not isinstance(count, int) or isinstance(count, bool) or count < 0:
             raise ReceiptError(f"summary bucket {name} is not a non-negative integer")
-        rows = receipt.get(name)
+        rows = receipt.get(_ROWS_KEY.get(name, name))
         listed = len(rows) if isinstance(rows, list) else None
         if (listed is None and count) or (listed is not None and listed != count):
             raise ReceiptError(f"summary bucket {name}={count} disagrees with its rows")
@@ -151,7 +156,7 @@ def _check_top_level(receipt: dict[str, Any], summary: dict[str, Any]) -> None:
             continue
         if not isinstance(value, list):
             raise ReceiptError(f"unrecognised receipt key {name}")
-        if value and name not in summary:
+        if value and _COUNT_KEY.get(name, name) not in summary:
             raise ReceiptError(f"bucket {name} has {len(value)} row(s) but no summary count")
 
 

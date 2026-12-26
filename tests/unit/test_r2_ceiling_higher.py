@@ -11,9 +11,10 @@ _SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _r2_card as r2_card  # noqa: E402
 import _r2_fetch  # noqa: E402
 
-from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, r2, sha  # noqa: E402
+from tests.unit.r2_verify_harness import NEW_BODY, OLD_BODY, World, sha  # noqa: E402
 
 pytestmark = pytest.mark.usefixtures("dns")
 
@@ -35,7 +36,7 @@ def _world(tmp_path, monkeypatch, known, new_size):
         Path(dest).write_bytes(NEW_BODY)
         return sha(NEW_BODY), new_size
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     return w, limits
 
 

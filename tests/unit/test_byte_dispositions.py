@@ -82,7 +82,7 @@ def test_loader_missing_file_is_empty(tmp_path):
         {"evidence_ref": None},
         {"evidence_ref": "3" * 63},
         {"evidence_ref": "A" * 64},
-        {"ocr_from": "c" * 64},  # must equal old_sha256 for resave-content-verified
+        {"ocr_from": "c" * 64},  # must equal old_sha256 or new_sha256 for resave-content-verified
         {"reviewed_at": "yesterday"},
         {"evidence": "see https://example.org/x"},
         {"evidence": "see issue #42"},
@@ -125,10 +125,34 @@ def test_covers_checks_ocr_from_itself():
         assert not covers({(CARD, NEW): broken}, CARD, OLD, NEW)
 
 
-def test_committed_rows_all_carry_ocr_from_equal_to_old_sha():
+def test_committed_rows_carry_ocr_from_equal_to_old_or_new_sha():
     got = load_byte_change_dispositions(REPO_DATA / "byte-change-dispositions.jsonl")
     assert got
-    assert all(d.ocr_from == d.old_sha256 for d in got.values())
+    assert all(d.ocr_from in (d.old_sha256, d.new_sha256) for d in got.values())
+
+
+def test_loader_accepts_ocr_from_equal_to_new_sha(tmp_path):
+    got = load_byte_change_dispositions(_write(tmp_path, _row(ocr_from=NEW)))
+    assert got[(CARD, NEW)].ocr_from == NEW
+
+
+def test_loader_refusal_names_both_allowed_values(tmp_path):
+    with pytest.raises(ByteDispositionError, match="old_sha256 or new_sha256"):
+        load_byte_change_dispositions(_write(tmp_path, _row(ocr_from="c" * 64)))
+
+
+def test_content_changed_ocr_from_is_unconstrained(tmp_path):
+    load_byte_change_dispositions(_write(tmp_path, _row(disposition="content-changed", ocr_from="c" * 64)))
+
+
+def test_covers_ocr_already_on_new_bytes():
+    disp = Disposition(CARD, OLD, NEW, "resave-content-verified", "2026-11-21", "e", REF, NEW)
+    assert covers({(CARD, NEW): disp}, CARD, NEW, NEW)
+    assert not covers({(CARD, NEW): disp}, CARD, OLD, NEW)  # real OCR sha is old
+    old_row = dataclasses.replace(disp, ocr_from=OLD)
+    assert not covers({(CARD, NEW): old_row}, CARD, NEW, NEW)  # row says old, OCR is new
+    assert covers({(CARD, NEW): old_row}, CARD, OLD, NEW)  # unchanged old case
+    assert not covers({(CARD, NEW): dataclasses.replace(disp, ocr_from="c" * 64)}, CARD, "c" * 64, NEW)
 
 
 def test_loader_rejects_duplicate_pair(tmp_path):

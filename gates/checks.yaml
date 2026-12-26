@@ -1,0 +1,767 @@
+# The gate registry: every ship-path check, whether it blocks or warns, and why.
+#
+# Loaded and validated by src/pursue_index/gates/registry.py. The meta-test
+# tests/unit/test_gate_registry_complete.py fails when a surface entry has no
+# row here, or when a `block` row reads backup-archive state without an excuse.
+#
+# Class rule:
+#   block  a failure means the public site is wrong, broken or unsafe, or leaks
+#          something private. The row names its `harm` (wrong | broken |
+#          unsafe | leak) and the `decision` that ratified it.
+#   warn   completeness, provenance, backup or archive state, QC coverage,
+#          freshness. Never changes an exit code.
+#   New rows default to `warn`. A row with no class is refused.
+#   A `block` row may not read backup-archive state: asset-bytes-registry.jsonl,
+#   any BACKUP_R2_* variable, the NAS r2-mirror, or the strict-invariants switch
+#   that turns a missing registry into a failure.
+#
+# Each row is classed as the check behaves on main today. This file declares;
+# it changes no check. "D-100-E7 row N" cites that row of the ruled
+# ship-path classification; where a check is not in that table the decision
+# says so.
+#
+# Fields: id, cmd (the command as the surface runs it), class, harm and
+# decision (block only), reason, reads (declared inputs), surfaces (surface ->
+# the entry or entries that run this row), optional after (row ids), optional
+# exempt ({decision, read}), optional phase. `phase: pre-install` marks a row
+# whose command needs neither web/node_modules nor worker/node_modules: no npm,
+# npx or node in its cmd (nor in a make target it runs), no `after:` on a row
+# that is not itself pre-install, and no read of web/dist. A row without it is
+# post-install. `run_gates.py --phase` keeps one phase's rows, so the
+# release-gate job runs the pre-install block rows before its dependency
+# installs and the rest after them; rows that share a cmd carry the same phase.
+# A pre-install row whose `after:` names a post-install row on its surface is a
+# planning error.
+#
+# Running: scripts/run_gates.py --surface S --class C runs the rows of surface
+# S, each distinct cmd once, as written, ordered by `after:` (file order only
+# breaks ties). `make ship-ready` (after its ship-env guard) and the two
+# release-gate runner steps run nothing else; the meta-test holds them to
+# that. On those two surfaces an entry is a label, printed with the row: the
+# old Make target or release-gate step number. autopilot entries are
+# STEP_NAMES in src/pursue_index/tranche_autopilot/steps.py, and each check
+# step is one runner call, `--surface autopilot --entry <step>`, so only the
+# storage-verify call is given the storage credentials. The autopilot's
+# ship-ready entry is the rows `make ship-ready` runs, and each runnable row
+# has exactly one autopilot entry, so nothing runs twice; the meta-test holds
+# both. The web `test:*` scripts are matched by `npm run test:<name>` in a
+# row's cmd; the autopilot, ship-ready and the release gate run one set.
+#
+# Setup entries: `setup:` lists surface steps that run no check. An entry
+# may carry `cmd`: one command template string, or a list of them, naming
+# every command the step starts (`<name>` stands for one argument; a final
+# `<paths>` for one or more). An entry with no `cmd` starts nothing. An empty
+# string, an empty list or a non-string item is refused at load. The
+# autopilot's `setup:` entries are checked against what each step really
+# starts by tests/unit/test_autopilot_step_binding.py, so a step cannot keep
+# its name and change what it runs unseen.
+#
+# Shared cmd: rows with the same cmd are one command, run once. Its block rows
+# fail on a non-zero exit; its warn rows are the WARN lines the command prints
+# itself, passed through. The registry-backed sub-steps of
+# rebuild-derivatives (byte-history verdicts, video posters, the bytes
+# registry's readers) share its cmd.
+
+version: 1
+
+checks:
+  # ---- ship-ready prerequisites, in Makefile order ----
+  - id: ship-env
+    cmd: make ship-env
+    class: block
+    harm: wrong
+    reason: the build would run another checkout's code, under a set PYTHONPATH, or with a placeholder label
+    reads: [interpreter, PYTHONPATH, INTERMEDIATES_LABEL]
+    decision: D-100-E7 row 4
+    surfaces: {ship-ready: ship-env, autopilot: ship-ready}
+
+  - id: release-completeness
+    cmd: make release-completeness
+    class: block
+    harm: wrong
+    reason: an AUD card would publish with a corrupt transcript (an unparseable sidecar line) or a channel-duplicated one
+    reads: [manifest, transcript sidecars, completeness waivers, asset-bytes-registry.jsonl]
+    decision: D-100-E7 row 6
+    after: [ship-env]
+    surfaces: {ship-ready: release-completeness, autopilot: ship-ready}
+
+  - id: release-completeness-missing-transcript
+    cmd: make release-completeness
+    class: warn
+    reason: completeness. An AUD card with no transcript and no waiver is named in a WARN line; its page shows no transcript rather than an empty or wrong one (a corrupt one stays blocking)
+    reads: [manifest, transcript sidecars, completeness waivers]
+    after: [ship-env]
+    surfaces: {ship-ready: release-completeness, autopilot: ship-ready}
+
+  - id: release-completeness-av-bytes
+    cmd: make release-completeness
+    class: warn
+    reason: backup state. A VID/AUD card with no registry row is a backup-archive gap, not a ship blocker (prints WARN)
+    reads: [manifest, asset-bytes-registry.jsonl]
+    after: [ship-env]
+    surfaces: {ship-ready: release-completeness, autopilot: ship-ready}
+
+  - id: ocr-input-freshness
+    cmd: make ocr-input-freshness
+    class: block
+    harm: wrong
+    reason: a published PDF card's OCR text was read from bytes older than the latest upstream bytes (stale OCR), or too many cards cannot be verified
+    reads: [manifest, asset-bytes-registry.jsonl, OCR sidecars, byte dispositions]
+    decision: D-100-E7 row 7
+    exempt:
+      decision: D-100-E7 row 7
+      read: the registry read is a byte-sha comparison of upstream bytes against the OCR input, not backup state
+    after: [release-completeness]
+    surfaces: {ship-ready: ocr-input-freshness, autopilot: ship-ready}
+
+  - id: ocr-input-freshness-unregistered
+    cmd: make ocr-input-freshness
+    class: warn
+    reason: backup state. Published PDF cards still without a registry row past their release date are counted and warned
+    reads: [manifest, asset-bytes-registry.jsonl]
+    after: [release-completeness]
+    surfaces: {ship-ready: ocr-input-freshness, autopilot: ship-ready}
+
+  - id: build-commit
+    cmd: make build-commit
+    class: block
+    harm: wrong
+    reason: the release would be built from code that is uncommitted or not on the published branch, so its stamp would cite unfetchable code
+    reads: [git working tree, origin/main]
+    decision: D-100-E7 row 8
+    after: [release-completeness, ocr-input-freshness]
+    surfaces: {ship-ready: build-commit, autopilot: ship-ready}
+
+  - id: rebuild-derivatives
+    cmd: make rebuild-derivatives
+    class: block
+    harm: wrong
+    reason: a builder failed or the corpus shrank, so a derived payload would be stale or missing cards
+    reads: [manifest, pages.json, NAS embed root]
+    decision: D-100-E7 row 9
+    after: [build-commit]
+    surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
+
+  - id: byte-history-verdicts
+    cmd: make rebuild-derivatives
+    class: warn
+    reason: a notice on byte-history verdicts; never stops the rebuild
+    reads: [byte-history, verdict bundle]
+    after: [build-commit]
+    surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
+
+  - id: video-posters-mirror
+    cmd: make rebuild-derivatives
+    class: warn
+    reason: backup state. A missing NAS r2-mirror warns and keeps the committed posters
+    reads: [manifest, r2-mirror]
+    after: [build-commit]
+    surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
+
+  - id: rebuild-derivatives-bytes-registry
+    cmd: make rebuild-derivatives
+    class: warn
+    reason: >-
+      backup state. A missing or malformed bytes registry prints WARN; byte-history,
+      the video-card index and the video posters keep their committed payloads, and
+      card provenance keeps the committed fetch record of each unchanged source
+    reads: [asset-bytes-registry.jsonl]
+    after: [build-commit]
+    surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
+
+  - id: registry-root
+    cmd: make registry-root
+    class: block
+    harm: wrong
+    reason: the published registry root would not match the published registry
+    reads: [asset-bytes-registry.jsonl]
+    decision: D-100-E7 row 27
+    after: [rebuild-derivatives]
+    surfaces: {ship-ready: registry-root, autopilot: ship-ready}
+
+  # D-100-E7 row 27, post-merge: runs in registry-root-on-promote.yml after a
+  # push to main, on no ship-path surface, so `surfaces` is empty. A root
+  # that does not match the registry warns with both roots and the job stays
+  # green; a missing root file or registry stays an error. The daily signed
+  # verify (verify-registry-root) is unchanged.
+  - id: registry-root-on-promote
+    cmd: python scripts/verify_registry_root.py --registry data/asset-bytes-registry.jsonl --root data/registry-root.txt --signed-source "" --mismatch-warn
+    class: warn
+    reason: >-
+      backup state, post-merge. The committed registry root not matching the
+      registry is reported as a warning with both roots and the job stays green
+    reads: [asset-bytes-registry.jsonl, registry-root.txt]
+    surfaces: {}
+
+  - id: snapshot-rotate
+    cmd: make snapshot-rotate
+    class: block
+    harm: wrong
+    reason: the manifest snapshot history would not record this release
+    reads: [manifest, manifest snapshots]
+    decision: D-100-E7 row 15
+    after: [rebuild-derivatives]
+    surfaces: {ship-ready: snapshot-rotate, autopilot: ship-ready}
+
+  - id: astro-build
+    cmd: cd web && npm run build
+    class: block
+    harm: broken
+    reason: the site does not build, or a verdict-bundle assertion fails on import
+    reads: [web sources, published payloads]
+    decision: D-100-E7 row 15 (the build every page-coverage check reads; not itself a classification row)
+    # After the data writes, and after every check of committed bytes: the
+    # prebuild rewrites stamped files (csv/index.json gets a fresh
+    # generated_at), so those checks must read the bytes as committed.
+    after: [registry-root, snapshot-rotate, asset-budget-public, snapshot-mirror,
+            llms-txt-fresh, derived-payload-coverage, build-stamp-verify,
+            retrieve-rows-fresh, workflow-verify-isolated-import,
+            workflow-scripts-dep-free, qc-coverage, finds-citations, finds-validator]
+    surfaces:
+      ship-ready: astro-build
+      release-gate: build
+      autopilot: ship-ready
+
+  - id: astro-build-bytes-registry
+    cmd: cd web && npm run build
+    class: warn
+    reason: >-
+      backup state. The prebuild's byte-history and card-provenance builders print WARN
+      on a missing or malformed bytes registry and keep the committed fetch records
+    reads: [asset-bytes-registry.jsonl]
+    after: [registry-root, snapshot-rotate, asset-budget-public, snapshot-mirror,
+            llms-txt-fresh, derived-payload-coverage, build-stamp-verify,
+            retrieve-rows-fresh, workflow-verify-isolated-import,
+            workflow-scripts-dep-free, qc-coverage, finds-citations, finds-validator]
+    surfaces:
+      ship-ready: astro-build
+      release-gate: build
+      autopilot: ship-ready
+
+  - id: stamp
+    cmd: make stamp
+    class: block
+    harm: wrong
+    reason: the build stamp cannot be written for the recorded builder commit (HEAD moved or code changed during the build)
+    reads: [git working tree, published data]
+    decision: D-100-E7 row 8
+    after: [build-commit, rebuild-derivatives, registry-root, snapshot-rotate, astro-build]
+    surfaces: {ship-ready: stamp, autopilot: ship-ready}
+
+  # release-gate 4d: fail-closed. Every file under web/public <= 24 MiB (1 MiB
+  # margin under the host's 25 MiB refusal), and every *.chunks.json manifest
+  # matches its parts. Fix with scripts/chunk_public_assets.py.
+  - id: asset-budget-public
+    cmd: python scripts/check_asset_budget.py web/public
+    class: block
+    harm: broken
+    reason: the host refuses a deploy with any static asset over 25 MiB
+    reads: [web/public]
+    decision: D-100-E7 row 18
+    after: [rebuild-derivatives]
+    surfaces: {ship-ready: asset-budget, release-gate: "4d", autopilot: ship-ready}
+
+  - id: asset-budget-dist
+    cmd: python scripts/check_asset_budget.py web/dist
+    class: block
+    harm: broken
+    reason: the host refuses a deploy with any static asset over 25 MiB, including ones the build generates
+    reads: [web/dist]
+    decision: D-100-E7 row 18
+    after: [astro-build]
+    surfaces: {ship-ready: asset-budget, release-gate: "6c", autopilot: ship-ready}
+
+  - id: python-suite
+    cmd: make test
+    class: block
+    harm: broken
+    reason: the Python suite fails (code and data-reading tests together)
+    reads: [code, committed data, web/dist]
+    decision: D-100-E7 row 13
+    after: [astro-build, stamp]
+    surfaces: {ship-ready: test, autopilot: ship-ready}
+
+  - id: python-suite-bytes-registry
+    cmd: make test
+    class: warn
+    reason: >-
+      backup state. Tests that read the committed bytes registry skip, with a reason
+      starting WARN, when it is missing or malformed (tests/support/committed_registry.py)
+    reads: [asset-bytes-registry.jsonl]
+    after: [astro-build, stamp]
+    surfaces: {ship-ready: test, autopilot: ship-ready}
+
+  - id: arch-check
+    cmd: make arch-check
+    class: warn
+    reason: advisory architecture notices on modified source files
+    reads: [modified source files]
+    after: [ship-env]
+    surfaces: {ship-ready: arch-check, autopilot: ship-ready}
+
+  # D-100-E7 row 12 (computer-pursue#28, GR3.2). One command, two rows: the
+  # script prints WARN for a stale hardcoded count and exits 0 (--strict keeps
+  # the old exit); every other rule still exits 1. An unreadable manifest also
+  # still fails.
+  - id: staleness
+    cmd: make staleness
+    class: block
+    harm: wrong
+    reason: a doc or runbook carries a stale URL or path, a push-to-main or hand-run tranche-diff instruction, an unchained clean-qc publish, or a finds step without its overlap record; or the manifest is unreadable
+    reads: [manifest, docs, pages]
+    decision: D-100-E7 row 12
+    after: [rebuild-derivatives]
+    surfaces: {ship-ready: staleness, autopilot: ship-ready}
+
+  - id: staleness-counts
+    cmd: make staleness
+    class: warn
+    reason: docs or pages carry a hardcoded corpus count (cards, pages, agencies) that no longer matches the manifest. The script prints WARN and exits 0 (D-100-E7 row 12)
+    reads: [manifest, docs, pages]
+    after: [rebuild-derivatives]
+    surfaces: {ship-ready: staleness, autopilot: ship-ready}
+
+  - id: ship-ready-stamp-verify
+    cmd: make stamp-verify
+    class: block
+    harm: wrong
+    reason: published bytes differ from what the build wrote, the stamp is missing, or its commit is not on the published branch
+    reads: [build stamp, published data, origin/main]
+    decision: D-100-E7 row 8
+    after: [stamp, asset-budget-dist, python-suite, card-page-coverage, alias-destinations, web-test-api-page, web-test-lib, byte-history-in-manifest, web-test-card-provenance, web-test-csv-archive, web-test-cards-summary, web-test-deploy-stamp]
+    surfaces: {ship-ready: stamp-verify, autopilot: ship-ready}
+
+  # ---- release-gate steps (ship-ready runs those labelled for it too) ----
+  # release-gate 1+2+3+4: latest.json byte-equal to the build manifest; pipeline
+  # and web snapshot dirs in sync; index.json covers the web side; paired
+  # snapshots byte-equal. All four invariants in one test file.
+  - id: snapshot-mirror
+    cmd: pytest tests/unit/test_snapshot_mirror_coverage.py -v
+    class: block
+    harm: wrong
+    reason: the site manifest, snapshot mirrors or snapshot index disagree with the pipeline's
+    reads: [manifest, manifest snapshots]
+    decision: D-100-E7 row 15
+    after: [snapshot-rotate]
+    surfaces: {release-gate: "1+2+3+4", ship-ready: "1+2+3+4", autopilot: ship-ready}
+
+  # release-gate 4b (LS1.4): the provenance line in llms.txt / llms-full.txt is
+  # compared against the manifest; regenerate with scripts/build_llms_txt.py.
+  # Offline; reads only committed files.
+  - id: llms-txt-fresh
+    cmd: python scripts/build_llms_txt.py --check
+    class: warn
+    reason: >-
+      freshness. llms.txt describes a previous release; the command prints WARN and exits 0,
+      and make ship-ready regenerates both files (rebuild-derivatives) before the stamp
+    reads: [manifest, llms.txt]
+    surfaces: {release-gate: "4b"}
+    phase: pre-install
+
+  # The same command's other failure modes (an unreadable manifest, a missing
+  # llms file) exit non-zero: the checkout is broken. `--strict` restores the
+  # old exit on staleness for anyone who wants it.
+  - id: llms-txt-readable
+    cmd: python scripts/build_llms_txt.py --check
+    class: block
+    harm: broken
+    reason: the manifest or an llms file cannot be read, so the discovery files cannot be checked
+    reads: [manifest, llms.txt]
+    decision: D-100-E7 row 16
+    surfaces: {release-gate: "4b"}
+    phase: pre-install
+
+  # release-gate 4c (T47.11): every derived payload covers the sources it is
+  # derived from (specs in tests/support/payload_specs.py). Reads only
+  # committed files, so it runs before the site build.
+  - id: derived-payload-coverage
+    cmd: pytest tests/integration/test_derived_payload_coverage.py -v
+    class: block
+    harm: wrong
+    reason: a derived payload holds a stale entry, or the QC-coverage or card-provenance payload does not cover every eligible card (a missing provenance entry fails the site build)
+    reads: [manifest, pages.json, derived payloads]
+    decision: D-100-E7 row 17
+    after: [rebuild-derivatives]
+    surfaces: {release-gate: "4c", ship-ready: "4c", autopilot: ship-ready}
+
+  # Row 17, missing-coverage half: a card absent from the embed index, atlas
+  # layout, video posters, thumbnails or image observations is unsearchable, off
+  # the map or unillustrated, and its page still builds. The pytest run prints
+  # the count and card ids as a WARN line and passes.
+  - id: derived-payload-coverage-missing
+    cmd: pytest tests/integration/test_derived_payload_coverage.py -v
+    class: warn
+    reason: a card is missing from the embed index, atlas layout, video posters, thumbnails or image observations (prints WARN with the count and card ids)
+    reads: [manifest, pages.json, derived payloads]
+    after: [rebuild-derivatives]
+    surfaces: {release-gate: "4c", ship-ready: "4c", autopilot: ship-ready}
+
+  # release-gate 4d.1: every bundle file matches data/build-stamp.json; a hand
+  # edit after the build fails. Runs before the site build, whose prebuild
+  # rewrites stamped files. Standard library only.
+  - id: build-stamp-verify
+    cmd: python scripts/build_stamp.py verify --root .
+    class: block
+    harm: wrong
+    reason: a published file differs from the build stamp (a missing stamp passes with a notice)
+    reads: [build stamp, published data]
+    decision: D-100-E7 row 8
+    surfaces: {release-gate: "4d.1"}
+    phase: pre-install
+
+  # release-gate 4e (#159/#161): the Worker reads only this payload on
+  # /api/retrieve and /api/chat; stale committed rows are drift like 4b/4c.
+  - id: retrieve-rows-fresh
+    cmd: python scripts/build_retrieve_rows.py --check
+    class: block
+    harm: wrong
+    reason: the Worker's retrieval rows do not match the embed index and pages
+    reads: [embed_index.json, pages.json, retrieve rows]
+    decision: D-100-E7 row 19
+    surfaces: {release-gate: "4e"}
+    phase: pre-install
+
+  # release-gate 4f (#162): the post-deploy-verify job installs nothing, so
+  # its script must not import pursue_index through the package path.
+  - id: workflow-verify-isolated-import
+    cmd: python scripts/workflow_tests_gate.py tests/unit/test_runbook_verify_deploy_isolated_import.py
+    class: block
+    harm: broken
+    reason: post-deploy verify would import third-party deps the job does not install
+    reads: [workflow scripts]
+    decision: D-100-E7 row 20
+    surfaces: {release-gate: "4f"}
+    phase: pre-install
+
+  - id: workflow-verify-isolated-import-data-only
+    cmd: python scripts/workflow_tests_gate.py tests/unit/test_runbook_verify_deploy_isolated_import.py
+    class: warn
+    reason: >-
+      the same test failed on a pull request whose diff is release or finds
+      data only (D-100-E7 row 20); the command prints the WARN and exits 0.
+      A diff touching code or a workflow keeps the blocking row above
+    reads: [workflows, workflow scripts]
+    surfaces: {release-gate: "4f"}
+    phase: pre-install
+
+  # release-gate 4g (#162): any workflow job with no pip install step may not
+  # run a script that imports pursue_index at module level.
+  - id: workflow-scripts-dep-free
+    cmd: python scripts/workflow_tests_gate.py tests/unit/test_workflow_scripts_dep_free_when_no_install.py
+    class: block
+    harm: broken
+    reason: a workflow job with no install step would import pursue_index
+    reads: [workflows, workflow scripts]
+    decision: D-100-E7 row 20
+    surfaces: {release-gate: "4g"}
+    phase: pre-install
+
+  - id: workflow-scripts-dep-free-data-only
+    cmd: python scripts/workflow_tests_gate.py tests/unit/test_workflow_scripts_dep_free_when_no_install.py
+    class: warn
+    reason: >-
+      the same test failed on a pull request whose diff is release or finds
+      data only (D-100-E7 row 20); the command prints the WARN and exits 0.
+      A diff touching code or a workflow keeps the blocking row above
+    reads: [workflows, workflow scripts]
+    surfaces: {release-gate: "4g"}
+    phase: pre-install
+
+  # release-gate 4h (the one run on that surface; the other surfaces get it
+  # through rebuild-derivatives, which already runs this script on the real
+  # payload): exits 1 when a judged page cannot be tied to the OCR text
+  # published now. A stale judged card is not a failure: the script drops its
+  # verdict, prints a WARN line and exits 0 (qc-stale-card below). Writes its
+  # payload to a temp file, so the checkout is untouched.
+  - id: qc-coverage
+    cmd: python scripts/build_qc_coverage.py --out "$(mktemp -t qc-coverage.XXXXXX.json)"
+    class: block
+    harm: wrong
+    reason: a judged QC page cannot be tied to the OCR text published now
+    reads: [manifest, clean-QC bundle, pages.json, pages-cleaned.json]
+    decision: D-100-E7 row 10 (the digest-verification half; the stale-card half is qc-stale-card)
+    after: [rebuild-derivatives]
+    surfaces:
+      release-gate: "4h"
+
+  # D-100-E7 row 10: a stale judged card (a verdict for bytes the judge did not
+  # read) warns. The script drops the verdict from the payload so the site
+  # shows the card as unjudged, and prints the WARN line this row passes
+  # through. On ship-ready and the autopilot it is the WARN line of
+  # rebuild-derivatives' own run of the script; on the release gate it is the
+  # WARN line of the 4h run (qc-coverage above), which shares its command.
+  - id: qc-stale-card
+    cmd: make rebuild-derivatives
+    class: warn
+    reason: >-
+      QC coverage. A judged card whose pages changed since the sweep has its
+      verdict dropped and shows as unjudged; never a stale verdict
+    reads: [clean-QC bundle, pages-cleaned.json]
+    after: [build-commit]
+    surfaces: {ship-ready: rebuild-derivatives, autopilot: ship-ready}
+
+  # release-gate 5: a finds entry citing a dead card_id is a public 404.
+  - id: finds-citations
+    cmd: pytest tests/unit/test_finds_citations.py -v
+    class: block
+    harm: broken
+    reason: a finds entry cites a card that does not resolve (a public 404)
+    reads: [finds entries, manifest]
+    decision: D-100-E7 row 21
+    after: [rebuild-derivatives]
+    surfaces: {release-gate: "5", ship-ready: "5", autopilot: ship-ready}
+
+  # release-gate 5b: frontmatter, citation density >= 3, methodology block.
+  # D-100-E7 row 21: the density findings (too few <Cite>, no methodology
+  # block, a defaulted field absent) are WARN lines the validator prints; it
+  # exits non-zero only for an entry that would not build (no frontmatter
+  # block, or title/summary/published missing) or for the overlap check.
+  # `--strict` restores the old exit code. Soft word-count warnings print too.
+  - id: finds-validator
+    cmd: python -m pursue_index.finds_validator
+    class: block
+    harm: wrong
+    reason: a finds entry has no frontmatter block or lacks a field the site schema requires, or two entries share a card with no link or declared supplement
+    reads: [finds entries]
+    decision: D-100-E7 row 21
+    after: [rebuild-derivatives]
+    surfaces: {release-gate: "5b", ship-ready: "5b", autopilot: ship-ready}
+
+  - id: finds-validator-structure
+    cmd: python -m pursue_index.finds_validator
+    class: warn
+    reason: a finds entry has fewer than 3 <Cite> tags, no methodology block, or lacks a defaulted frontmatter field (prints WARN)
+    reads: [finds entries]
+    after: [rebuild-derivatives]
+    surfaces: {release-gate: "5b", ship-ready: "5b", autopilot: ship-ready}
+
+  - id: card-page-coverage
+    cmd: pytest tests/integration/test_card_page_coverage.py -v
+    class: block
+    harm: broken
+    reason: a manifest card has no built page
+    reads: [manifest, web/dist]
+    decision: D-100-E7 row 15
+    after: [astro-build]
+    surfaces: {release-gate: "6a", ship-ready: "6a", autopilot: ship-ready}
+
+  - id: alias-destinations
+    cmd: pytest tests/integration/test_alias_destinations.py -v
+    class: block
+    harm: broken
+    reason: an alias terminal has no built page
+    reads: [card aliases, web/dist]
+    decision: D-100-E7 row 15
+    after: [astro-build]
+    surfaces: {release-gate: "6b", ship-ready: "6b", autopilot: ship-ready}
+
+  # release-gate 9: includes the cold /api/retrieve probe that must peak under
+  # 64 MiB, half the 128 MiB isolate limit (#159).
+  - id: worker-tests
+    cmd: cd worker && npm test
+    class: block
+    harm: broken
+    reason: the Worker suite fails, including the 64 MiB cold-retrieval memory budget
+    reads: [worker code, retrieve rows]
+    decision: D-100-E7 row 25
+    surfaces: {release-gate: "9"}
+
+  # ---- web test:* scripts (release-gate 5c/5d; ship-ready and the autopilot run
+  # the same set, the autopilot inside its ship-ready call) ----
+  # release-gate 5d: the check deploy-cf runs before wrangler deploy; needs
+  # web/dist.
+  - id: web-test-api-page
+    cmd: cd web && npm run test:api-page
+    class: block
+    harm: leak
+    reason: the /api page drifts from the Worker constants or shows a private value
+    reads: [web/dist, worker constants]
+    decision: D-100-E7 row 24
+    after: [astro-build]
+    surfaces: {release-gate: "5d", ship-ready: "5d", autopilot: ship-ready}
+
+  - id: web-test-lib
+    cmd: cd web && npm run test:lib
+    class: block
+    harm: broken
+    reason: the site library and component tests fail
+    reads: [web sources]
+    decision: D-100-E7 row 23
+    after: [astro-build]
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
+
+  - id: web-test-cards-summary
+    cmd: cd web && npm run test:cards-summary
+    class: block
+    harm: broken
+    reason: the cards-summary builder tests fail
+    reads: [web scripts]
+    decision: D-100-E7 row 23
+    after: [astro-build]
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
+
+  # release-gate 5c: PURSUE_STRICT_INVARIANTS=1 turns the byte-history tests'
+  # file-missing skip into a failure, so CI cannot pass on stripped data,
+  # for every input but the bytes registry (backup state: WARN and skip). The
+  # spec reporter passes test stdout through at column 0, so the registry
+  # invariants' ::warning lines become annotations. One run serves the three
+  # byte-history rows.
+  - id: byte-history-in-manifest
+    cmd: cd web && PURSUE_STRICT_INVARIANTS=1 NODE_OPTIONS=--test-reporter=spec npm run test:byte-history
+    class: block
+    harm: broken
+    reason: a byte-history card is not in the manifest, so its /altered page would link to a missing card page
+    reads: [manifest, byte-history]
+    decision: D-100-E7 row 22
+    after: [astro-build]
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
+
+  - id: byte-history-registry-invariants
+    cmd: cd web && PURSUE_STRICT_INVARIANTS=1 NODE_OPTIONS=--test-reporter=spec npm run test:byte-history
+    class: warn
+    reason: backup state. The registry invariants (URL-stability, stale exclusions) print WARN and a CI annotation in the same run
+    reads: [asset-bytes-registry.jsonl, byte-history exclusions]
+    after: [astro-build]
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
+
+  - id: byte-history-registry-file
+    cmd: cd web && PURSUE_STRICT_INVARIANTS=1 NODE_OPTIONS=--test-reporter=spec npm run test:byte-history
+    class: warn
+    reason: backup state. A missing or malformed asset-bytes-registry.jsonl prints WARN and skips the registry tests, strict or not; the run still passes
+    reads: [asset-bytes-registry.jsonl]
+    after: [astro-build]
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
+
+  - id: web-test-card-provenance
+    cmd: cd web && npm run test:card-provenance
+    class: block
+    harm: wrong
+    reason: the card-provenance builder or its built pages are wrong
+    reads: [card provenance payload, web/dist]
+    decision: D-100-E7 row 22
+    after: [astro-build]
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
+
+  - id: card-provenance-bytes-registry
+    cmd: cd web && npm run test:card-provenance
+    class: warn
+    reason: backup state. The committed-corpus checks print WARN on a missing or malformed bytes registry and read the committed fetch records instead
+    reads: [asset-bytes-registry.jsonl]
+    after: [astro-build]
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
+
+  - id: web-test-csv-archive
+    cmd: cd web && npm run test:csv-archive
+    class: block
+    harm: broken
+    reason: the CSV archive builder tests fail
+    reads: [web scripts]
+    decision: D-100-E7 row 22
+    after: [astro-build]
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
+
+  - id: web-test-deploy-stamp
+    cmd: cd web && npm run test:deploy-stamp
+    class: block
+    harm: broken
+    reason: the deploy-stamp writer tests fail
+    reads: [web scripts]
+    decision: D-100-E7 row 23
+    after: [astro-build]
+    surfaces: {release-gate: "5c", ship-ready: "5c", autopilot: ship-ready}
+
+  - id: web-test-finds-built
+    cmd: cd web && npm run test:finds-built
+    class: warn
+    reason: run by no ship surface on its own; its test file also runs inside test:lib
+    reads: [web/dist]
+    surfaces: {}
+
+  # ---- autopilot steps that check ----
+  - id: data-root-preflight
+    cmd: (in-process) PURSUE_DATA_ROOT is set and is a directory
+    class: block
+    harm: wrong
+    reason: a silent default data root would stand in for the real one
+    reads: [PURSUE_DATA_ROOT]
+    decision: not in the D-100-E7 classification; recorded as it blocks today
+    surfaces: {autopilot: data-root-preflight}
+
+  - id: scope-preview
+    cmd: (in-process) ingest_scope.scope_worklist + summarize_ingest_work
+    class: block
+    harm: wrong
+    reason: the tranche scopes content work (bytes changed since the OCR read them, A/V or embed work), which the ingest lane must do
+    reads: [ingest receipt, card aliases, asset-bytes-registry.jsonl, OCR sidecars, embed store]
+    decision: D-100-E7 row 2
+    exempt:
+      decision: D-100-E7 row 2
+      read: the registry read is a byte-sha comparison that finds upstream bytes the OCR never read, not backup state
+    surfaces: {autopilot: scope-preview}
+
+  - id: dry-run-scope
+    cmd: pursue ingest run --tranche <sha> --from-diff --dry-run
+    class: block
+    harm: wrong
+    reason: the dry run's work-lists scope content work, or were not written for this tranche
+    reads: [ingest receipt, asset-bytes-registry.jsonl, ingest work-lists]
+    decision: D-100-E7 row 2
+    exempt:
+      decision: D-100-E7 row 2
+      read: the registry read is a byte-sha comparison that finds upstream bytes the OCR never read, not backup state
+    surfaces: {autopilot: dry-run-scope}
+
+  - id: storage-verify
+    cmd: pursue storage verify
+    class: block
+    harm: broken
+    reason: the NAS or serving-R2 tier is not configured, so the release cannot read or serve its bytes
+    reads: [NAS root, serving R2 credentials]
+    decision: D-100-E7 row 1
+    surfaces: {autopilot: storage-verify}
+
+  - id: storage-verify-backup-tier
+    cmd: pursue storage verify
+    class: warn
+    reason: backup state. Missing backup-tier credentials print WARN; the backup archive does not gate shipping
+    reads: [BACKUP_R2_ credentials]
+    surfaces: {autopilot: storage-verify}
+
+  - id: freshness-recheck
+    cmd: (in-process) fetch origin main, then compare poll commits with the run's baseline
+    class: block
+    harm: wrong
+    reason: the poller moved origin/main during the run, so the local commit is stale and must not publish
+    reads: [origin/main]
+    decision: not in the D-100-E7 classification; recorded as it blocks today
+    surfaces: {autopilot: freshness-recheck}
+
+# Surface entries that run no check of their own.
+setup:
+  - {surface: release-gate, entry: Check out, reason: checks out the PR head}
+  - {surface: release-gate, entry: Set up Python, reason: installs the Python interpreter}
+  - {surface: release-gate, entry: Install Python test deps, reason: installs the package and pytest}
+  - {surface: release-gate, entry: Set up Node, reason: installs Node for the site build and the web and Worker tests}
+  - {surface: release-gate, entry: Install web deps, reason: "installs the site's dependencies, scripts off (npm ci --ignore-scripts)"}
+  - {surface: release-gate, entry: Install worker deps (npm ci), reason: installs the Worker's dependencies}
+  - {surface: autopilot, entry: approve, reason: records the approval of a metadata-only tranche (a state change), cmd: [pursue ingest check --tranche <sha>, pursue ingest approve --tranche <sha> --note <note>]}
+  - {surface: autopilot, entry: ocr-preflight, reason: always skipped; the dry run has already refused any OCR work}
+  - {surface: autopilot, entry: web-tests, reason: "always skipped; its web test rows (release-gate 5c/5d) run in the ship-ready call, so they run once"}
+  - {surface: autopilot, entry: promote, reason: runs the promote (a state change), cmd: pursue ingest run --tranche <sha>}
+  - {surface: autopilot, entry: commit, reason: commits the promote's changes (a state change), cmd: [git status --porcelain=v1 -z --untracked-files=all, git add --all -- <paths>, git commit --quiet -m <message>, git rev-parse HEAD]}
+
+# Block rows that read backup state today, recorded as they behave. Each needs
+# its own ruling; the meta-test fails if one stops reading backup state, so
+# this list can only shrink.
+unruled:
+  - {row: registry-root, breaks: the registry root is computed from asset-bytes-registry.jsonl and fails on a missing or empty registry}
+
+# Block rows that read backup state and have a ruling that keeps them
+# blocking. The row keeps its declared reads, so the audit still sees them;
+# the meta-test excuses them as it excuses `unruled`, and fails if one stops
+# reading backup state.
+ruled:
+  - row: release-completeness
+    ruling: >-
+      the operator's ruling (2026-12-19): a missing or unparseable registry
+      file is a broken checkout, not backup state, and stays blocking

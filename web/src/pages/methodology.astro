@@ -16,6 +16,7 @@ import { cleanQcCoverage, describeCleanQcAssessment } from "../lib/clean-qc-cove
 import cleanQcBundleJson from "../../public/data/clean-qc-bundle.json";
 import { describeQcCoverage, type QcCoverage } from "../lib/qc-coverage";
 import qcCoverageJson from "../../public/data/qc-coverage.json";
+import visionReviewRecord from "../../../data/vision-review-record.json";
 
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -154,11 +155,10 @@ const methodologyJsonLd = [
       </p>
     </header>
 
-    {/* Research-preview disclosure — surfaces the calibration-in-progress
-        framing up front so readers know which research-preview numbers to
-        read as provisional. Linked from the site-wide topbar
+    {/* Research-preview disclosure — what the label means and the stated
+        condition under which it comes off. Linked from the site-wide topbar
         [RESEARCH PREVIEW] badge; deeper detail lives in the per-surface
-        sections below (OCR, finds). */}
+        sections below (provenance, OCR, cleaned-text quality review). */}
     <section id="research-preview" class="border border-[color:var(--color-signal-amber)]/50 bg-[color:var(--color-signal-amber)]/5 p-5 space-y-3 scroll-mt-20">
       <h2 class="font-mono text-[12px] uppercase tracking-[0.2em] text-[color:var(--color-signal-amber)]">
         ▸ Research preview ({RELEASE.version})
@@ -166,8 +166,7 @@ const methodologyJsonLd = [
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         This site is a research preview. Raw transcripts, the manifest hash,
         and the content-addressed asset archive are stable across refinements;
-        several derived surfaces are calibrated against limited inputs and
-        will be refined as the project matures:
+        several derived surfaces are still being refined:
       </p>
       <ul class="text-sm leading-relaxed text-[color:var(--color-text)] space-y-2 pl-5 list-disc marker:text-[color:var(--color-text-faint)]">
         <li>
@@ -185,8 +184,37 @@ const methodologyJsonLd = [
         </li>
       </ul>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
-        The "research preview" label will be revised as each surface
-        reaches maturity.
+        <strong class="text-[color:var(--color-text-bright)]">When the label comes off.</strong>{" "}
+        The "research preview" label comes off when all three of these
+        hold:
+      </p>
+      <ol class="text-sm leading-relaxed text-[color:var(--color-text)] space-y-2 pl-5 list-decimal marker:text-[color:var(--color-text-faint)]">
+        <li>
+          <span class="text-[color:var(--color-text-bright)]">Every card shows its provenance:</span>{" "}
+          where it came from (the source address), when it was fetched,
+          the SHA-256 of the fetched bytes, and how its text was produced:
+          the OCR engine and model, or, for an image or video, a vision
+          description labelled as machine-written.
+        </li>
+        <li>
+          <span class="text-[color:var(--color-text-bright)]">Every card has searchable text.</span>
+        </li>
+        <li>
+          <span class="text-[color:var(--color-text-bright)]">The human QC backlog is closed:</span>{" "}
+          every page the quality checks flagged for a human pass has had
+          one.
+        </li>
+      </ol>
+      <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
+        Each condition can be checked without taking our word for it. The
+        first two are on every card page: its Provenance panel lists the
+        source, the fetches, the byte hash and what read the text, and
+        says so when no text has been produced for the card. The third is
+        reported per card in{" "}
+        <a href="/data/qc-coverage.json" class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]"><code>/data/qc-coverage.json</code></a>{" "}
+        and summarized in the{" "}
+        <a href="#clean-qc" class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">cleaned-text quality review</a>{" "}
+        below. Until all three hold, the label stays.
       </p>
     </section>
 
@@ -248,6 +276,28 @@ const methodologyJsonLd = [
         issue on any divergence. The result: if a card is pulled or
         quietly rewritten upstream, you can still read the version we
         cited.
+      </p>
+      <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
+        <strong class="text-[color:var(--color-text-bright)]">A negative finding is bounded.</strong>{" "}
+        Each card's Prior release entry reports whether a source says the
+        record, or its content, was public before this release, and cites
+        that source when one does. The archive never establishes that a
+        record was not released before: no search can. When a card reads
+        "No claim found", the most it records is no prior release found,
+        in the sources checked, as of the date of the check. A later
+        check, or a source we have not consulted, can change that.
+      </p>
+      <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
+        <strong class="text-[color:var(--color-text-bright)]">Dates.</strong>{" "}
+        Dates on a card are established by different means, and the card
+        says which. RELEASE is the date of the publisher's release the
+        record came in. INCIDENT is the event date from the publisher's
+        CSV; where a curated date read from the document replaces it, the
+        card shows the CSV value beneath it. First fetch and Latest
+        recorded fetch are when we fetched the bytes. A prior release's
+        Established date carries a Basis line naming how it was
+        established, for example the first Internet Archive capture, the
+        creation date inside the PDF, or a date stated by the publisher.
       </p>
     </section>
 
@@ -351,7 +401,7 @@ const methodologyJsonLd = [
             <tr class="border-b border-[color:var(--color-border)]">
               <td class="py-2 pr-4 text-[color:var(--color-signal-cyan)]">llm-dots (operated)</td>
               <td class="py-2 pr-4">API + local</td>
-              <td class="py-2 pr-4">The operated engine: Claude Sonnet 4.6 vision reads every page, with local dots.mocr backstopping the rare page Sonnet's output filter blocks</td>
+              <td class="py-2 pr-4">The operated engine: Claude Sonnet 4.6 vision reads every page, with local dots.mocr backstopping the pages Sonnet's output filter blocks</td>
               <td class="py-2 text-[color:var(--color-text-dim)]">~$0.10 / 15pp at Sonnet rates; rate-limited; dots backstop needs an isolated venv</td>
             </tr>
             <tr class="border-b border-[color:var(--color-border)]">
@@ -379,8 +429,8 @@ const methodologyJsonLd = [
         The operated pipeline runs{" "}
         <code class="text-[color:var(--color-signal-cyan)]">engine="llm-dots"</code>:
         Claude Sonnet 4.6 vision reads every page, and local dots.mocr re-OCRs
-        the rare page Sonnet's output content filter blocks (an HTTP 400), so a
-        mixed document keeps Sonnet everywhere except the filter-blocked page.
+        any page Sonnet's output content filter blocks (an HTTP 400), so a
+        mixed document keeps Sonnet everywhere except the filter-blocked pages.
         The retired{" "}
         <code class="text-[color:var(--color-signal-cyan)]">engine="auto"</code>{" "}
         path (Surya-primary + LLM re-OCR of sub-confidence pages) is no longer
@@ -389,7 +439,9 @@ const methodologyJsonLd = [
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         Engine and per-page confidence are recorded in{" "}
         <code class="text-[color:var(--color-signal-cyan)]">pages.jsonl</code>{" "}
-        and surfaced in the OCR transcript on each card page.
+        and surfaced in the OCR transcript on each card page. Text our vision
+        pass wrote is labelled as a machine-written description there instead,
+        with no confidence figure.
       </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         <strong class="text-[color:var(--color-text-bright)]">Current engine mix.</strong>{" "}
@@ -418,8 +470,9 @@ const methodologyJsonLd = [
         Sonnet-direct. The small{" "}
         <code class="text-[color:var(--color-signal-cyan)]">dots</code>{" "}
         count is the local dots.mocr content-filter backstop, used where
-        Sonnet's output filter blocked the page (a CIA overhead-reconnaissance
-        history). Engine and per-page confidence are recorded per page, so the
+        Sonnet's output filter blocked a page. Most of those pages belong to
+        one long CIA overhead-reconnaissance history; the rest are a handful
+        of pages spread across a few other cards. Engine and per-page confidence are recorded per page, so the
         credit follows the data rather than a hand-typed label.
       </p>
 
@@ -440,7 +493,8 @@ const methodologyJsonLd = [
         <strong class="text-[color:var(--color-text-bright)]">Outcome:
         Sonnet 4.6 is the operated answer.</strong>{" "}
         Capped-mean CER 20.1% on the golden set, median CER 1.6%; ~$53
-        to run the full corpus once. Why not the alternatives:
+        to run the full May 2026 corpus once (a historical figure, at that
+        corpus size). Why not the alternatives:
       </p>
       <ul class="text-sm leading-relaxed text-[color:var(--color-text)] space-y-1 pl-5 list-disc marker:text-[color:var(--color-text-faint)]">
         <li><strong class="text-[color:var(--color-text-bright)]">Opus 4.7</strong> — materially worse on the same pages (cm-CER 20.2% vs 16.3% on the head-to-head 20); 7.2× more expensive (~$383); 1/25 content-filter trips.</li>
@@ -486,12 +540,24 @@ const methodologyJsonLd = [
         — some pages carry no machine-readable text at all: a photograph, a
         hand-drawn or composite sketch, a diagram, or a blank archival folder
         cover. OCR returns nothing for them. For these genuinely image-only
-        pages we run our own vision pass — a faithful, literal,
-        operator-reviewed description generated with
+        pages we run our own vision pass — a faithful, literal
+        description generated with
         <strong class="text-[color:var(--color-text-bright)]">Claude Opus</strong>
         — and use that description as the page's searchable text. It is used
         only where base OCR is empty; a page that already has readable OCR
-        keeps its OCR verbatim. We never blend the two.
+        keeps its OCR verbatim. We never blend the two. The descriptions are
+        reviewed by the Operator, except that the reticle positions could
+        not be confirmed and are the vision model's own readings
+        (<a href="#vision-review-record" class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">review record</a>).
+      </p>
+      <p id="video-descriptions" class="text-sm leading-relaxed text-[color:var(--color-text)] scroll-mt-20">
+        <strong class="text-[color:var(--color-text-bright)]">Videos: machine-written, not yet reviewed.</strong>
+        A video with no text of its own can be described by the same model from
+        four sampled frames. No person has checked a video description against
+        its clip, and the review record below covers no videos. One can be
+        wrong, or miss what happens between the frames, so watch the clip before
+        relying on it. Card pages label it as a video description and show no
+        confidence figure for it.
       </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         <strong class="text-[color:var(--color-text-bright)]">What OCR can't read.</strong>
@@ -506,18 +572,69 @@ const methodologyJsonLd = [
         pass over the corpus.
       </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
-        <strong class="text-[color:var(--color-text-bright)]">Operator-reviewed observations.</strong>
+        <strong class="text-[color:var(--color-text-bright)]">Structured observations.</strong>
         A cluster of gun-camera and released-imagery cards (the late-2025
-        helicopter–orb case) additionally carries structured, operator-verified
+        helicopter–orb case) additionally carries structured
         image observations — reticle style, sensor-clock timestamps, tracked-object
         position — where the visual detail is load-bearing for the analysis.
         Those observations are recorded as machine-readable sidecars for
-        provenance and are surfaced in the relevant finds entry.
+        provenance and are surfaced in the relevant finds entry. They are
+        reviewed by the Operator, except that the reticle positions could
+        not be confirmed and are the vision model's own readings.
+      </p>
+      <div id="vision-review-record" class="text-sm leading-relaxed text-[color:var(--color-text)] space-y-2 scroll-mt-20">
+        <p>
+          <strong class="text-[color:var(--color-text-bright)]">Review record.</strong>
+          The descriptions are machine-written.
+        </p>
+        {visionReviewRecord.reviews.map((review) => (
+          <>
+            <p>{review.statement}</p>
+            <details>
+              <summary class="cursor-pointer">
+                {review.reviewer}, confirmed {review.confirmed_on}: {review.card_ids.length} cards
+              </summary>
+              <ul class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-x-4 font-mono text-xs">
+                {review.card_ids.map((id) => (
+                  <li><a href={`/card/${id}`} class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">{id}</a></li>
+                ))}
+              </ul>
+            </details>
+            {review.exceptions.map((exception) => (
+              <>
+                <p>{exception.statement}</p>
+                <details>
+                  <summary class="cursor-pointer">
+                    Could not be confirmed, {exception.subject}: {exception.card_ids.length} cards
+                  </summary>
+                  <ul class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-x-4 font-mono text-xs">
+                    {exception.card_ids.map((id) => (
+                      <li><a href={`/card/${id}`} class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">{id}</a></li>
+                    ))}
+                  </ul>
+                </details>
+              </>
+            ))}
+          </>
+        ))}
+      </div>
+      <p id="reticle-positions" class="text-sm leading-relaxed text-[color:var(--color-text)] scroll-mt-20">
+        <strong class="text-[color:var(--color-text-bright)]">How the reticle positions were produced.</strong>
+        They come from the helicopter-case sidecars, first published on
+        2026-05-26. Each sidecar names the model
+        (<code class="font-mono text-xs">claude-opus-4-7</code>) and the
+        method, an examination of the frames in a Claude Code session dated
+        2026-05-25. The tracked-object positions are given in whole or half
+        reticle units, and the two helicopter positions are marked
+        approximate. We found no measurement code, pixel coordinates, prompt
+        or working notes for them. Whether the model read them by eye from
+        the tick marks or calculated them cannot be determined from the
+        record.
       </p>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         <strong class="text-[color:var(--color-text-bright)]">How provenance is labeled.</strong>
         Each image-observation sidecar records our pass explicitly — model,
-        method, and the operator decision. Across {sidecarModelBreakdown.total} sidecars
+        method, and date. Across {sidecarModelBreakdown.total} sidecars
         in the current corpus, the model split is:{" "}
         {Object.entries(sidecarModelBreakdown.modelCounts)
           .sort((a, b) => b[1] - a[1])
@@ -531,7 +648,9 @@ const methodologyJsonLd = [
         <code class="font-mono text-xs">/api/retrieve</code>, so a reader can
         always tell a passage came from our vision pass rather than from the
         document's own text. Because the marker lives in the searchable text
-        itself, the disambiguation is visible in raw transcripts too. See
+        itself, the disambiguation is visible in raw transcripts too. On a
+        video's description the marker ends in
+        <code class="font-mono text-xs">, video keyframes]]</code>. See
         <a href="/cite" class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">citation guidance</a>
         for how to credit an image-observation passage.
       </p>
@@ -889,7 +1008,7 @@ const methodologyJsonLd = [
         <li>
           <span class="text-[color:var(--color-text-bright)]">No transcription guessing.</span>
           Under the operated <code class="text-[color:var(--color-signal-cyan)]">llm-dots</code>{" "}
-          engine, Sonnet 4.6 reads the page image directly; on the rare page
+          engine, Sonnet 4.6 reads the page image directly; on a page
           its output filter blocks, the local dots.mocr backstop re-OCRs from
           the same image — not a "rewrite" of broken text. Each engine sees the
           source pixels independently.
@@ -998,7 +1117,7 @@ const methodologyJsonLd = [
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         Early on we integrated Alex's vision-language descriptions directly
         into our retrieve index for image-heavy pages. We have since retired
-        that integration and built our own operator-reviewed vision pass in
+        that integration and built our own vision pass in
         its place — see
         <a href="#image-observations" class="text-[color:var(--color-signal-cyan)] underline decoration-[color:var(--color-border-bright)] hover:decoration-[color:var(--color-signal-cyan)]">▸ Image observations</a>
         above. Alex's dataset remains an independent, citable open release;
@@ -1094,7 +1213,7 @@ const methodologyJsonLd = [
       </ol>
       <pre class="bg-[color:var(--color-bg-elevated)] border border-[color:var(--color-border)] p-3 font-mono text-[11px] text-[color:var(--color-text-bright)] overflow-x-auto whitespace-pre"><code>{`pursue scrape run    # writes manifests/latest.json + archives raw CSV
 pursue download run  # fetches PDFs/IMGs idempotently
-pursue ocr run       # paid: writes pages.jsonl per card
+pursue ocr run --budget-usd "$OCR_BUDGET_USD"  # paid, up to your cost cap: writes pages.jsonl per card
 pursue embed run     # paid: writes the page embeddings`}</code></pre>
       <p class="text-sm leading-relaxed text-[color:var(--color-text)]">
         Every stage is rerunnable on the same manifest as a no-op. Every
@@ -1185,7 +1304,12 @@ pursue embed run     # paid: writes the page embeddings`}</code></pre>
         excluded the cleanup pass at scale and the Sonnet OCR rates;
         current full-pipeline cost (llm-dots OCR — Sonnet 4.6 + dots.mocr
         content-filter backstop — plus Haiku text-clean + Voyage-3
-        embeddings) trends to ~$55 / full corpus pass.
+        embeddings) was ~$55 for a full pass over the May 2026 corpus (about
+        4–5k pages). That is a dated figure, not a recorded spend for today's
+        corpus: at the per-page Sonnet rate in the engine table above (~$0.10
+        per 15 pages), a pass over the roughly 13,000 pages now read by
+        Sonnet or the dots backstop would be on the order of $90 (an
+        estimate).
       </p>
       <p class="text-[11px] text-[color:var(--color-text-dim)]">
         Per-page detail and the snapshot timestamps are in

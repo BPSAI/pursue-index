@@ -37,6 +37,10 @@ from pursue_index.source_index import (
     is_ufofiles,
 )
 
+# A redirect target's host is resolved before it is followed; the ``dns`` fixture answers
+# every lookup with a public address, so no test here reaches a real resolver.
+pytestmark = pytest.mark.usefixtures("dns")
+
 # --------------------------------------------------------------------------
 # Exclusion of the UFOFiles/ mirror tree (spec §2a).
 # --------------------------------------------------------------------------

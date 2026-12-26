@@ -20,6 +20,7 @@ from typing import Any
 from PIL import Image
 
 from pursue_index import get_logger
+from pursue_index.api_billing import was_unread
 from pursue_index.vision.sidecar import normalize_observations
 
 log = get_logger(__name__)
@@ -72,7 +73,15 @@ _client: Any = None
 
 
 class VisionClientError(RuntimeError):
-    """The vision client cannot be built: no SDK or no key."""
+    """The vision client cannot be built: no SDK, or no credential that signs in.
+
+    ``never_sent`` is True when a request was refused before it was sent, so it
+    was not billed.
+    """
+
+    def __init__(self, message: str, *, never_sent: bool = False) -> None:
+        super().__init__(message)
+        self.never_sent = never_sent
 
 
 def _get_anthropic_client() -> Any:
@@ -87,16 +96,40 @@ def _get_anthropic_client() -> Any:
             "the anthropic SDK is not installed; no call was made"
         ) from exc
 
-    from pursue_index.config.credentials import anthropic_api_key
+    from pursue_index.config.credentials import (
+        MissingAPIKeyError,
+        anthropic_client_kwargs,
+        build_anthropic_client,
+    )
 
     try:
-        key = anthropic_api_key()
+        anthropic_client_kwargs()
+    except MissingAPIKeyError as exc:
+        raise VisionClientError(f"{exc}; no call was made") from None
     except Exception:  # noqa: BLE001 - never surface a lookup error; it may carry the value
-        key = None
-    if not key:
-        raise VisionClientError("ANTHROPIC_API_KEY is not set; no call was made")
-    _client = anthropic.Anthropic(api_key=key)
+        raise VisionClientError(
+            "the Anthropic credential lookup failed: check ANTHROPIC_PROFILE or "
+            "ANTHROPIC_API_KEY; no call was made"
+        ) from None
+    try:
+        # No SDK retries: each resend can be billed, but the spend meter sees one
+        # call. A failed item stays outstanding and the next run picks it up.
+        _client = build_anthropic_client(anthropic.Anthropic, max_retries=0)
+    except MissingAPIKeyError as exc:
+        raise VisionClientError(f"{exc}; no call was made") from None
     return _client
+
+
+def refused_unbilled(exc: Exception) -> bool:
+    """True when ``exc`` is an API refusal that costs nothing.
+
+    The rule every paid stage uses (``api_billing.was_unread``): throttled, key
+    or model refused, too large, invalid, or never connected. A content-filter
+    block and a call lost after it was sent are not, so they count at the worst
+    case. Read from the error duck-typed, since the SDK is imported only on the
+    live path.
+    """
+    return was_unread(exc)
 
 
 def require_client() -> None:
@@ -200,6 +233,22 @@ def _usage_dict(usage: Any) -> dict[str, int] | None:
     return {k: int(getattr(usage, k, 0) or 0) for k in keys}
 
 
+def _send(client: Any, request: dict[str, Any]) -> Any:
+    """One request. A profile whose login is missing, has ended or cannot be
+    refreshed refuses here, as an unbilled ``VisionClientError`` without the
+    SDK's text (which can name a path)."""
+    from pursue_index.config.credentials import (
+        MissingAPIKeyError,
+        refusing_unsigned_profile,
+    )
+
+    try:
+        return refusing_unsigned_profile(lambda: client.messages.create(**request))
+    except MissingAPIKeyError as exc:
+        message = str(exc)
+    raise VisionClientError(message, never_sent=True) from None
+
+
 def examine_image(
     img: Image.Image,
     *,
@@ -219,7 +268,7 @@ def examine_image(
     request = _build_request(_image_to_b64(img), model,
                              max_tokens=max_tokens, effort=effort)
     log.info("vision.call", model=model)
-    response = client.messages.create(**request)
+    response = _send(client, request)
     usage = getattr(response, "usage", None)
     log.info(
         "vision.usage", model=model,

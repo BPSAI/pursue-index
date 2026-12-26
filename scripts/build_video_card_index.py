@@ -47,6 +47,7 @@ import json
 from datetime import UTC, datetime
 
 from pursue_index.paths import repo_root
+from pursue_index.release.bytes_registry import registry_problem, warn_unavailable
 from pursue_index.release.stable_timestamp import keep_unchanged_timestamp
 
 REPO_ROOT = repo_root()
@@ -67,21 +68,32 @@ def is_playable_video_row(row: dict) -> bool:
     return current_key.endswith(".mp4")
 
 
+def _keep_committed(problem: str, out_path: Path) -> None:
+    """Backup state never blocks shipping: keep the payload, or write it empty."""
+    kept = out_path.exists()
+    warn_unavailable(problem, "the video-card index keeps the committed payload"
+                     if kept else "the video-card index is written empty")
+    if not kept:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {"card_ids": [], "count": 0, "generated_at": datetime.now(UTC).isoformat()}
+        out_path.write_text(json.dumps(payload, indent=2) + "\n")
+
+
 def build(*, registry_path: Path, out_path: Path) -> None:
-    """Read the asset-bytes registry, write the video-card-ids JSON."""
+    """Read the asset-bytes registry, write the video-card-ids JSON.
+
+    A missing registry, or one with a malformed line, warns and keeps the
+    committed payload (an empty one where there is none).
+    """
+    problem = registry_problem(registry_path)
+    if problem:
+        _keep_committed(problem, out_path)
+        return
     card_ids: set[str] = set()
-    if registry_path.exists():
-        with registry_path.open() as fh:
-            for raw in fh:
-                line = raw.strip()
-                if not line:
-                    continue
-                try:
-                    row = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                if is_playable_video_row(row):
-                    card_ids.add(row["card_id"])
+    for raw in registry_path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if line and is_playable_video_row(row := json.loads(line)):
+            card_ids.add(row["card_id"])
 
     ordered = sorted(card_ids)
     out_path.parent.mkdir(parents=True, exist_ok=True)

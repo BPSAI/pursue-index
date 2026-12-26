@@ -25,6 +25,10 @@ from pursue_index.sitemap_fetch import (
     parse_url_entries,
 )
 
+# A redirect target's host is resolved before it is followed; the ``dns`` fixture answers
+# every lookup with a public address, so no test here reaches a real resolver.
+pytestmark = pytest.mark.usefixtures("dns")
+
 
 class _Resp(NamedTuple):
     """A minimal stand-in for an HTTP response (httpx-shaped)."""

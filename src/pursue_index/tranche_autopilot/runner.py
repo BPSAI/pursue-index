@@ -17,11 +17,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
-__all__ = ["PURSUE", "CommandResult", "Runner", "SubprocessRunner", "pursue_argv"]
+__all__ = ["PURSUE", "PYTHON", "CommandResult", "Runner", "SubprocessRunner", "pursue_argv"]
 
-# Logical program name used in step records; resolved to the running
-# interpreter's own CLI so a child never picks up another checkout's install.
+# Logical program names used in step records; resolved to the running
+# interpreter (its own CLI for PURSUE) so a child never picks up another
+# checkout's install.
 PURSUE = "pursue"
+PYTHON = "python"
 
 
 @dataclass(frozen=True)
@@ -34,14 +36,16 @@ class CommandResult:
 class Runner(Protocol):
     def __call__(
         self, argv: Sequence[str], *, cwd: Path, timeout: float,
-        env: Mapping[str, str] | None = None,
+        env: Mapping[str, str],
     ) -> CommandResult: ...
 
 
 def pursue_argv(argv: Sequence[str]) -> list[str]:
-    """``pursue ...`` as the interpreter that is running this code."""
+    """``pursue ...`` / ``python ...`` as the interpreter that is running this code."""
     if argv and argv[0] == PURSUE:
         return [sys.executable, "-m", "pursue_index.cli.commands", *argv[1:]]
+    if argv and argv[0] == PYTHON:
+        return [sys.executable, *argv[1:]]
     return list(argv)
 
 
@@ -53,15 +57,19 @@ class SubprocessRunner:
     writing into the checkout after the step was reported failed. A timeout
     or a missing executable is reported as a failed command (returncode 124 /
     127), never raised, so the engine records it as the step's failure.
+
+    ``env`` is a required keyword with no default: a call without it raises
+    ``TypeError`` at once, so no child ever inherits the parent environment.
+    To fix a call that forgets it, pass an explicit allowlisted mapping.
     """
 
     def __call__(
         self, argv: Sequence[str], *, cwd: Path, timeout: float,
-        env: Mapping[str, str] | None = None,
+        env: Mapping[str, str],
     ) -> CommandResult:
         try:
             proc = subprocess.Popen(  # argv list, no shell
-                pursue_argv(argv), cwd=cwd, env=dict(env) if env is not None else None,
+                pursue_argv(argv), cwd=cwd, env=dict(env),
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                 start_new_session=True,
             )

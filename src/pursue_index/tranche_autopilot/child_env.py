@@ -2,11 +2,15 @@
 whole parent environment.
 
 Every child gets the base allowlist below plus ``NO_PURSUE_DOTENV=1``, so a
-child that loads settings does not read the checkout's ``.env`` either. Only
-``pursue storage verify`` also gets the storage credentials, which it checks
-for by name. The scheduler must export every variable a step needs; see
-``EXPORTED_BY_SCHEDULER``. This module handles names only and never logs or
-transforms a value.
+child that loads settings does not read the checkout's ``.env`` either.
+``PATH`` and ``HOME`` are passed per step (``step_env``), only to the steps
+that use them. Only the storage-verify step's gate-runner call (which runs
+``pursue storage verify``) also gets the storage names, which it checks for
+presence: a set secret is passed as a fixed marker and the account IDs as they
+are, so no secret value reaches any child. ``step_env`` drops the storage names
+from every other step. The scheduler must export every variable a step needs;
+see ``EXPORTED_BY_SCHEDULER``. Apart from that marker, this module never logs
+or transforms a value.
 """
 
 from __future__ import annotations
@@ -31,18 +35,24 @@ PURSUE_ALLOWED = (
     "PURSUE_INGEST_AUTO_APPROVE_METADATA_RESAVES", "PURSUE_LOG_FORMAT", "PURSUE_LOG_LEVEL",
     "PURSUE_MANIFESTS_DIR", "PURSUE_OCR_DPI", "PURSUE_OCR_ENGINE",
     "PURSUE_OCR_LLM_CONCURRENCY", "PURSUE_OCR_LLM_MODEL", "PURSUE_OCR_LLM_PROVIDER",
-    "PURSUE_OCR_LLM_THRESHOLD", "PURSUE_REPO_ROOT", "PURSUE_SCRAPE_USER_AGENT",
-    "PURSUE_STRICT_INVARIANTS", "PURSUE_TESSERACT_BIN",
+    "PURSUE_OCR_LLM_THRESHOLD", "PURSUE_PAGE_CONCURRENCY", "PURSUE_REPO_ROOT",
+    "PURSUE_SCRAPE_USER_AGENT", "PURSUE_STRICT_INVARIANTS", "PURSUE_TESSERACT_BIN",
 )
 # Never passed: a credential, a URL that can carry one, or a dotenv path.
 PURSUE_EXCLUDED = ("PURSUE_CF_API_TOKEN", "PURSUE_DB_URL", "PURSUE_DOTENV")
 
 # Checked by `pursue storage verify` (pursue_index.storage.contract); only that
 # step receives them.
-STORAGE_KEYS = (
-    "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_ACCOUNT_ID",
-    "BACKUP_R2_ACCOUNT_ID", "BACKUP_R2_ACCESS_KEY_ID", "BACKUP_R2_SECRET_ACCESS_KEY",
+STORAGE_SECRET_KEYS = (
+    "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY",
+    "BACKUP_R2_ACCESS_KEY_ID", "BACKUP_R2_SECRET_ACCESS_KEY",
 )
+# Not secret; the same-account warning compares them, so they pass as they are.
+STORAGE_ACCOUNT_KEYS = ("R2_ACCOUNT_ID", "BACKUP_R2_ACCOUNT_ID")
+STORAGE_KEYS = (*STORAGE_SECRET_KEYS, *STORAGE_ACCOUNT_KEYS)
+# What a set secret key is passed as: the check only reads presence.
+# The storage contract tests only non-emptiness, so any non-empty string counts.
+STORAGE_PRESENT = "<set:presence-marker>"
 
 # What the scheduled autopilot's environment must export (names only).
 EXPORTED_BY_SCHEDULER = ("PATH", "HOME", "PURSUE_DATA_ROOT", *STORAGE_KEYS)
@@ -57,9 +67,55 @@ def base_env(environ: Mapping[str, str], pythonpath: str) -> dict[str, str]:
     return env
 
 
+# Which of PATH and HOME each step's command uses. The ingest commands find
+# git (and the media tools the builders call) on PATH and read nothing from
+# HOME; the storage check needs neither (the gate runner puts its own shim
+# directory on PATH); the release build and its web tests run node, make and
+# the like, which need both. web-tests runs no command of its own (its rows
+# run in ship-ready). A step not listed gets neither.
+_PATH_ONLY = ("PATH",)
+STEP_PATH_HOME: dict[str, tuple[str, ...]] = {
+    "approve": _PATH_ONLY, "dry-run-scope": _PATH_ONLY, "promote": _PATH_ONLY,
+    "storage-verify": (), "ship-ready": ("PATH", "HOME"),
+}
+
+
+def step_env(env: Mapping[str, str], step_name: str) -> dict[str, str]:
+    """``env`` without the ``PATH`` / ``HOME`` the named step does not use, and
+    never a storage credential (the storage-verify step adds ``storage_env``)."""
+    keep = STEP_PATH_HOME.get(step_name, ())
+    return {k: v for k, v in env.items()
+            if (k not in ("PATH", "HOME") or k in keep) and k not in STORAGE_KEYS}
+
+
+# Each makes an interpreter import code other than the checkout's own;
+# scripts/check_ship_env.py (ship-ready's first row) refuses every one of them.
+IMPORT_VARS = ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE")
+
+
+def ship_env(env: Mapping[str, str]) -> dict[str, str]:
+    """The ship-ready call's environment (and the ship interpreter's probe):
+    ``step_env(env, "ship-ready")`` without ``IMPORT_VARS``. Ship-ready runs
+    under the ship interpreter, whose own install is the checkout's package."""
+    return {k: v for k, v in step_env(env, "ship-ready").items() if k not in IMPORT_VARS}
+
+
+def git_env(env: Mapping[str, str]) -> dict[str, str]:
+    """The environment a git child gets: the given child env (``PATH`` and
+    ``HOME`` kept) minus every storage name and every ``IMPORT_VARS`` name, so
+    a git hook sees no storage value even if the caller's env holds one."""
+    return {k: v for k, v in env.items() if k not in STORAGE_KEYS and k not in IMPORT_VARS}
+
+
 def storage_env(environ: Mapping[str, str]) -> dict[str, str]:
-    """The storage credentials, for `pursue storage verify` only."""
-    return {k: environ[k] for k in STORAGE_KEYS if k in environ}
+    """What `pursue storage verify` reads, and no secret value.
+
+    Each secret key that is set and non-empty maps to ``STORAGE_PRESENT``; an
+    unset or empty one is left out (the check tests only for presence). The
+    account IDs pass unchanged. No secret value reaches any child."""
+    env = {k: STORAGE_PRESENT for k in STORAGE_SECRET_KEYS if environ.get(k)}
+    env.update({k: environ[k] for k in STORAGE_ACCOUNT_KEYS if k in environ})
+    return env
 
 
 # The repo the freshness recheck fetches: the public index, pinned here and

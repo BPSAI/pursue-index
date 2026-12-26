@@ -11,6 +11,11 @@ row whose base OCR ``text`` is empty/whitespace (see
   card_id can be backed by more than one row — the upstream CSV's real shape —
   so every item carries a ``row_key`` that separates the rows sharing an id.
   One eligible row can therefore never stand in for another's coverage.
+
+A VID card with no text of its own is also eligible, as a fixed set of
+keyframes per clip (the rule is ``video_frames.KEYFRAME_FRACTIONS``). A clip
+paired with a document, image or recording is not: that row carries the card's
+text.
 """
 
 from __future__ import annotations
@@ -24,8 +29,11 @@ from pursue_index.download.downloader import asset_path_for
 from pursue_index.scrape.types import CardMetadata, Manifest
 from pursue_index.tranche_rows import row_identity_key
 from pursue_index.vision.img_source import expected_sha_for, load_registry, resolve_img_path
+from pursue_index.vision.video_frames import KEYFRAME_FRACTIONS
+from pursue_index.vision.video_source import load_clip_rows, resolve_clip
 
 CoverageKey = tuple[str, str, int]
+VIDEO_KEYFRAME = "video_keyframe"
 
 
 @dataclass(frozen=True)
@@ -40,6 +48,11 @@ class EligibleItem:
     case of a card_id backed by exactly one eligible row. ``expected_sha256`` is
     set for a mirror copy: the loader re-hashes the bytes it reads and refuses
     the item if they differ, so a file swapped after planning is never described.
+
+    For ``kind`` ``"video_keyframe"``, ``image_path`` is the archived clip
+    (``None`` when the registry names no usable bytes; the item then fails at
+    load and stays outstanding), ``page`` is the 1-based keyframe number and
+    ``frame_fraction`` its position in the clip.
     """
 
     card_id: str
@@ -49,6 +62,7 @@ class EligibleItem:
     title: str
     row_key: str = ""
     expected_sha256: str | None = None
+    frame_fraction: float | None = None
 
     @property
     def coverage_key(self) -> CoverageKey:
@@ -155,6 +169,44 @@ def _items_for_row(
     return []
 
 
+def _has_text(pages_path: Path) -> bool:
+    """True when any page row of the card carries text (e.g. a transcript)."""
+    if not pages_path.exists():
+        return False
+    with pages_path.open(encoding="utf-8") as fh:
+        rows = [json.loads(line) for line in fh if line.strip()]
+    return any((row.get("text") or "").strip() for row in rows)
+
+
+def _video_items(
+    manifest: Manifest, worklist_ids: set[str] | None, ocr_dir: Path
+) -> list[EligibleItem]:
+    """Keyframe items for every card backed only by VID rows and without text."""
+    groups: OrderedDict[str, list[CardMetadata]] = OrderedDict()
+    for card in manifest.cards:
+        if worklist_ids is None or card.card_id in worklist_ids:
+            groups.setdefault(card.card_id, []).append(card)
+    textless = {
+        card_id: rows for card_id, rows in groups.items()
+        if all(r.asset_type == "VID" for r in rows)
+        and not _has_text(ocr_dir / card_id / "pages.jsonl")
+    }
+    clips = load_clip_rows() if textless else {}
+    items: list[EligibleItem] = []
+    for card_id, rows in textless.items():
+        for card, row_key in zip(rows, _row_keys(rows), strict=True):
+            path, sha = resolve_clip(card, clips.get(card_id, []), shared_id=len(rows) > 1)
+            items.extend(
+                EligibleItem(
+                    card_id=card_id, page=number, kind=VIDEO_KEYFRAME, image_path=path,
+                    title=card.title, row_key=row_key, expected_sha256=sha,
+                    frame_fraction=fraction,
+                )
+                for number, fraction in enumerate(KEYFRAME_FRACTIONS, start=1)
+            )
+    return items
+
+
 def select_eligible(
     manifest: Manifest,
     worklist_ids: set[str] | None,
@@ -165,7 +217,8 @@ def select_eligible(
     ``worklist_ids`` of ``None`` is the full-corpus escape hatch (mirrors the
     other heavy stages). Rows are grouped by card_id in order of first
     appearance so each group's row keys are assigned together; within a PDF row
-    the image-only page rows are kept in ascending page order.
+    the image-only page rows are kept in ascending page order. Video keyframes
+    follow the image and page items.
     """
     groups: OrderedDict[str, list[CardMetadata]] = OrderedDict()
     for card in manifest.cards:
@@ -179,7 +232,7 @@ def select_eligible(
     for rows in groups.values():
         for card, row_key in zip(rows, _row_keys(rows), strict=True):
             items.extend(_items_for_row(card, row_key, ocr_dir, registry))
-    return items
+    return items + _video_items(manifest, worklist_ids, ocr_dir)
 
 
 def keyed_rows(

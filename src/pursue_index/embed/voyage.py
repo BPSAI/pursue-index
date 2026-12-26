@@ -39,7 +39,8 @@ def _make_client(api_key: str) -> Any:
     """Construct the Voyage SDK client. Indirected so tests can stub it."""
     import voyageai  # local import — keeps voyageai an optional runtime dep
 
-    return voyageai.Client(api_key=api_key)
+    # Stated, not left to the SDK default: a hidden resend may be billed.
+    return voyageai.Client(api_key=api_key, max_retries=0)
 
 
 class VoyageAdapter:

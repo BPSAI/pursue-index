@@ -1,7 +1,7 @@
 """``pursue tranche autopilot`` -- unattended local promote of a metadata-only tranche.
 
 Thin glue over ``pursue_index.tranche_autopilot``: resolve the checkout, build
-the child environment, run, exit with the engine's code (10/20/21/30/40; see
+the child environment, run, exit with the engine's code (10/20/21/30/40/41; see
 ``tranche_autopilot.outcome``). Nothing here or in the engine publishes: the
 result JSON lists the commands a human runs to push and merge.
 """
@@ -27,6 +27,11 @@ _OPT_REPO_ROOT = typer.Option(None, "--repo-root", help="The pursue-index checko
 _OPT_EXPECTED_REPO = typer.Option(child_env.INDEX_SLUG, "--expected-repo",
                                   help="owner/name of the GitHub repo the freshness "
                                   "recheck fetches; the checkout's origin must match.")
+_OPT_SHIP_PYTHON = typer.Option(None, "--ship-python",
+                                help="The python that runs ship-ready: a virtualenv "
+                                "installed from the checkout (pip install -e .), outside it, "
+                                "whose pursue_index is the checkout's src/pursue_index. "
+                                "Required; checked before any step runs (exit 40).")
 
 
 def _child_env() -> tuple[dict[str, str], dict[str, str]]:
@@ -43,12 +48,14 @@ def autopilot_cmd(
     result: Path = _OPT_RESULT,
     root: Path | None = _OPT_REPO_ROOT,
     expected_repo: str = _OPT_EXPECTED_REPO,
+    ship_python: Path | None = _OPT_SHIP_PYTHON,
 ) -> None:
     """Approve, gate and promote a metadata-only tranche, then commit locally.
 
-    Exit codes: 10 done (operator pushes/merges), 20 needs the attended
-    release, 21 ineligible or superseded, 30 a gate failed, 40 a precondition
-    is missing. The result JSON is written on every exit.
+    Exit codes: 10 done (operator pushes/merges), 20 content work for the
+    capped ingest lane, 21 ineligible or superseded, 30 a gate failed, 40 a
+    precondition is missing, 41 waiting for the poll PR. The result JSON is
+    written on every exit.
     """
     # Imported here: the engine reads ``cli.worklist``, and ``cli/__init__``
     # loads this module while building the app, so a top-level import cycles.
@@ -69,6 +76,8 @@ def autopilot_cmd(
         tranche_sha=tranche, result_path=result, repo_root=checkout,
         runner=SubprocessRunner(), env=base_env, storage_env=storage_env,
         expected_slug=expected_repo,
+        # absolute, not resolved: a venv's python is a symlink that must stay one
+        ship_python=ship_python.absolute() if ship_python is not None else None,
     ))
     typer.echo(f"autopilot exit {code}; result -> {result}")
     raise typer.Exit(code)

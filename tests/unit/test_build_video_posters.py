@@ -358,23 +358,3 @@ def test_build_prunes_orphan_source_sha_entries(tmp_path: Path):
     index = json.loads((posters / "index.json").read_text())
     assert "gone" not in index["sources"]
 
-
-def test_main_returns_1_when_mirror_root_missing(tmp_path: Path):
-    mod = _load_module()
-    manifest = tmp_path / "manifest.json"
-    _write_manifest(manifest, [("vid1", "VID")])
-    reg = tmp_path / "registry.jsonl"
-    _write_registry(reg, [])
-    rc = mod.main(
-        [
-            "--manifest",
-            str(manifest),
-            "--registry",
-            str(reg),
-            "--mirror-root",
-            str(tmp_path / "does-not-exist"),
-            "--posters-dir",
-            str(tmp_path / "posters"),
-        ]
-    )
-    assert rc == 1

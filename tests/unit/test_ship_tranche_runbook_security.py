@@ -42,7 +42,7 @@ def test_env_is_sourced_only_after_the_approval_gate() -> None:
     text = _text()
     pre = text.split("## Workflow")[0]
     assert "; source " not in pre
-    gate = text.index("HUMAN GATE #1")
+    gate = text.index("3. **Approval (automated).**")
     assert text.index("; source ") > gate
 
 

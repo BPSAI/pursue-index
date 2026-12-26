@@ -18,7 +18,8 @@ from pursue_index.release.estimate_text import estimate_lines, renderable_ids
 # --- operated OCR methodology (single source of truth for the gate) ---
 OCR_ENGINE_OF_RECORD = "llm-dots"  # Sonnet 4.6 per page + local dots on a content-filter 400
 OCR_ENGINES_ACCEPTED = ("llm-dots", "llm")  # tesseract / surya / auto are retired
-OCR_CONCURRENCY_OF_RECORD = 8  # NOT the download concurrency (4)
+OCR_CONCURRENCY_OF_RECORD = 48  # operated: 48 pages in flight (NOT the download concurrency, 4)
+OCR_MIN_CONCURRENCY = 8  # the guard's floor: anything below looks like the download value (4)
 
 # --- the operated stage sequence (the contract an operator follows) ---
 # Every tranche runs these stages, in this order. `vision` sits with the other
@@ -29,7 +30,8 @@ OCR_CONCURRENCY_OF_RECORD = 8  # NOT the download concurrency (4)
 OPERATED_STAGE_SEQUENCE = (
     "approve",
     f"OCR `--engine {OCR_ENGINE_OF_RECORD} "
-    f"--concurrency {OCR_CONCURRENCY_OF_RECORD} --force`",
+    f"--concurrency {OCR_CONCURRENCY_OF_RECORD} "
+    f"--page-concurrency {OCR_CONCURRENCY_OF_RECORD} --force`",
     "vision",
     "curate clean-qc",
     "embed",
@@ -46,7 +48,8 @@ class PreflightResult:
 
 
 def preflight_ocr(
-    *, engine: str | None, concurrency: int | None, anthropic_key_present: bool
+    *, engine: str | None, concurrency: int | None,
+    anthropic_credential_present: bool | str,
 ) -> PreflightResult:
     """Refuse to spend on OCR unless the operated methodology is satisfied.
 
@@ -61,13 +64,21 @@ def preflight_ocr(
             f"(accepted: {', '.join(OCR_ENGINES_ACCEPTED)}). tesseract/surya/auto are "
             f"retired; refusing to spend."
         )
-    if concurrency is None or concurrency < OCR_CONCURRENCY_OF_RECORD:
+    if concurrency is None or concurrency < OCR_MIN_CONCURRENCY:
         errors.append(
             f"OCR concurrency {concurrency!r} < operated {OCR_CONCURRENCY_OF_RECORD}. "
             f"The download concurrency (4) is NOT the OCR value."
         )
-    if not anthropic_key_present:
-        errors.append("ANTHROPIC_API_KEY not resolved — OCR would fail; refusing to spend.")
+    if isinstance(anthropic_credential_present, str):
+        # A cause from ``anthropic_credential_works``: not signed in, rejected,
+        # or unreachable. Already path-free.
+        errors.append(f"{anthropic_credential_present} Refusing to spend.")
+    elif not anthropic_credential_present:
+        errors.append(
+            "neither a named profile nor a key was resolved for Anthropic — OCR would "
+            "fail; refusing to spend. Set ANTHROPIC_PROFILE to a profile signed in with "
+            "`ant auth login --profile <name>`, or set ANTHROPIC_API_KEY."
+        )
     return PreflightResult(ok=not errors, errors=errors)
 
 

@@ -80,6 +80,8 @@ from _reocr_helpers import (
     CostCapExceededError,
     UsageTracker,
     estimate_cost_usd,
+    max_spend_usd,
+    ocr_page,
     resume_from_page,
     select_ocr_targets,
     truncate_jsonl_to_valid_prefix,
@@ -193,8 +195,6 @@ def _build_real_dependencies(cost_cap_usd: float) -> tuple[Any, Callable, Callab
     from pdf2image import convert_from_bytes  # type: ignore[import-not-found]
     from r2_archive_assets import make_r2_client  # type: ignore[import-not-found]
 
-    from pursue_index.ocr import llm as pursue_ocr_llm  # type: ignore[import-not-found]
-
     r2_client = make_r2_client()
     tracker = UsageTracker()
 
@@ -207,7 +207,7 @@ def _build_real_dependencies(cost_cap_usd: float) -> tuple[Any, Callable, Callab
         # numbers — replaces the hardcoded 1500/600 estimate that
         # under-counted by ~21% on the canonical OCR run.
         # Cache hits return zero-usage, so tracker never double-counts.
-        text, confidence, usage = pursue_ocr_llm.ocr_image_with_usage(img)
+        text, confidence, usage = ocr_page(img, cost_cap_usd)
         tracker.add(
             input_tokens=usage["input_tokens"],
             output_tokens=usage["output_tokens"],
@@ -223,9 +223,10 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument(
         "--max-spend-usd",
-        type=float,
+        type=max_spend_usd,
         default=90.0,
-        help="Cost cap; raises CostCapExceededError mid-run if exceeded.",
+        help="Cost cap; raises CostCapExceededError mid-run if exceeded. "
+        "0 uses cached pages only and sends nothing.",
     )
     parser.add_argument(
         "--limit",

@@ -65,17 +65,19 @@ def _load_new_manifest(tranche_sha: str, snapshots_dir: Path,
 
 
 def _refuse(why: str) -> NoReturn:
-    typer.echo(f"refusing to approve — {why}. Pass --skip-audit --reason <why> to approve "
+    typer.echo(f"refusing to approve — {why}. Pass --skip-audit --skip-audit-reason <why> to approve "
                "without the audit; the reason is recorded on the approval row.", err=True)
     raise typer.Exit(3)
 
 
-def _skip_reason(reason: str | None) -> str:
-    """The recorded reason for --skip-audit; too thin a reason is a usage error."""
+def _skip_reason(reason: str | None, option: str = "--skip-audit-reason") -> str:
+    """The recorded reason for --skip-audit; too thin a reason is a usage error.
+
+    ``option`` is the flag the reason came from, named in the error."""
     try:
-        return require_reason(reason)
+        return require_reason(reason, option)
     except ValueError as exc:
-        typer.echo(f"--skip-audit needs --reason: {exc}", err=True)
+        typer.echo(f"--skip-audit needs {option}: {exc}", err=True)
         raise typer.Exit(2) from exc
 
 
@@ -117,6 +119,7 @@ def _run_pre_approval_audit(
     skip_audit: bool,
     reason: str | None = None,
     date_resolutions: Path | None = None,
+    reason_option: str = "--skip-audit-reason",
 ) -> tuple[list[dict], str]:
     """Run the TOCTOU re-verification audit; return ``(results, audit_label)``.
 
@@ -125,11 +128,12 @@ def _run_pre_approval_audit(
     any fetch failing, or a target that should have an ``asset_url`` lacking one.
     Targets with no ``asset_url`` by design pass, labelled "nothing fetchable"
     so the approval row never reads as verified. ``--skip-audit`` bypasses it
-    only with a ``--reason``. The label is printed and recorded on the row.
+    only with a reason (``reason_option`` is the flag it came from, named if too short).
+    The label is printed and recorded on the row.
     """
     check_tranche(tranche)
     if skip_audit:
-        label = f"skipped: {_skip_reason(reason)}"
+        label = f"skipped: {_skip_reason(reason, reason_option)}"
         typer.echo(f"[audit] --skip-audit set; TOCTOU re-verification {label}", err=True)
         return [], label
     new_manifest = _load_new_manifest(tranche, snapshots_dir, date_resolutions)
@@ -146,7 +150,7 @@ def _run_pre_approval_audit(
             "refusing to approve — audit detected upstream sha mismatch. "
             "Bytes changed between tranche-diff and approval. "
             "Review the mismatched cards before re-attempting "
-            "(or use --skip-audit --reason <why> if you have an explicit reason).",
+            "(or use --skip-audit --skip-audit-reason <why> if you have an explicit reason).",
             err=True,
         )
         raise typer.Exit(3)

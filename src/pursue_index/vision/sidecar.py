@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import re
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
@@ -33,6 +34,17 @@ def is_card_id(value: object) -> bool:
     becomes a file name.
     """
     return isinstance(value, str) and _CARD_ID.fullmatch(value) is not None
+
+
+class UnreadableObservationsError(RuntimeError):
+    """A sidecar, or the index of them, is on disk but cannot be read."""
+
+
+class ObservationsWriteError(RuntimeError):
+    """A sidecar, or the index of them, could not be written; the run must stop."""
+
+    def __init__(self, path: Path, cause: Exception) -> None:
+        super().__init__(f"could not write {path}: {type(cause).__name__}: {cause}")
 
 
 class Observation(BaseModel):

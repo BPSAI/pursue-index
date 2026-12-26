@@ -13,10 +13,11 @@ _SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _r2_card as r2_card  # noqa: E402
 import _r2_fetch  # noqa: E402
 import _r2_hosts  # noqa: E402
 
-from tests.unit.r2_verify_harness import OLD_BODY, World, r2, sha  # noqa: E402
+from tests.unit.r2_verify_harness import OLD_BODY, World, sha  # noqa: E402
 
 pytestmark = pytest.mark.usefixtures("dns")
 
@@ -100,7 +101,7 @@ def _hosts_seen_by_fetch(tmp_path, monkeypatch, *extra):
         Path(dest).write_bytes(OLD_BODY)
         return sha(OLD_BODY), len(OLD_BODY)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     w.run(*extra)
     return seen["allowed_hosts"]
 
@@ -196,7 +197,7 @@ def test_growth_past_the_hard_ceiling_still_fails_the_card(tmp_path, monkeypatch
             observed=_r2_fetch.MAX_ASSET_BYTES + 1, cap=_r2_fetch.MAX_ASSET_BYTES, declared=True
         )
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     rc = w.run(*FULL, "--run-record", str(w.record))
     out = capsys.readouterr()
     assert "fail=1" in out.out and "size_alerts=0" in out.out

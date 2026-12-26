@@ -36,6 +36,9 @@ export interface CardMetadata {
   // "Confidential" | "Restricted" | "Unclassified" | null. ~13% of cards
   // have one; the rest say "Declassified" without a level.
   original_classification: string | null;
+  // Claim tier, "no_claim" or "not_processed". Only on cards-summary.json rows,
+  // from card-provenance.json; the manifest does not carry it.
+  prior_release_claim?: string | null;
   // NOTE: the Python `CardMetadata` ships a `raw` dict holding upstream CSV
   // columns the scraper does not map (currently 12 blank `ColumnN` headers,
   // so every value is an empty string). No UI consumer reads it, and the

@@ -24,7 +24,7 @@ from pursue_index.paths import installed_checkout_root
 __all__ = ["SCHEMA_RELPATH", "SCHEMA_VERSION", "Step", "commit_message", "operator_next",
            "redact", "repo_slug", "schema_path", "write_result"]
 
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"
 SCHEMA_RELPATH = Path("schemas") / "tranche-autopilot-result.schema.json"
 # Child output lands in ``steps[].detail``; mask anything shaped like a secret.
 _SECRETS = re.compile(
@@ -101,7 +101,7 @@ def commit_message(tranche_sha: str, summary: dict[str, int], fields: list[str])
         f"Fields edited: {', '.join(fields) or '(none)'}\n\n"
         "Promoted locally by `pursue tranche autopilot`: data-root preflight,\n"
         "scope preview, approve, dry-run scope check (both work-lists empty),\n"
-        "storage verify, promote, make ship-ready, web tests.\n"
+        "storage verify, promote, and the ship-ready gate rows (with the web tests).\n"
     )
 
 

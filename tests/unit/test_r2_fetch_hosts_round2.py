@@ -12,10 +12,11 @@ _SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import _r2_card as r2_card  # noqa: E402
 import _r2_fetch  # noqa: E402
 import _r2_hosts  # noqa: E402
 
-from tests.unit.r2_verify_harness import OLD_BODY, World, r2, sha  # noqa: E402
+from tests.unit.r2_verify_harness import OLD_BODY, World, sha  # noqa: E402
 from tests.unit.test_r2_fetch_bounds import HOSTS, URL, _redirect, _Resp, _serve  # noqa: E402
 
 # --- 3. allowlist from the committed file; resolved addresses ---------------------------
@@ -37,7 +38,7 @@ def test_main_allows_only_the_committed_approved_hosts(tmp_path, monkeypatch):
         Path(dest).write_bytes(OLD_BODY)
         return sha(OLD_BODY), len(OLD_BODY)
 
-    monkeypatch.setattr(r2, "fetch_asset", fetch)
+    monkeypatch.setattr(r2_card, "fetch_asset", fetch)
     path = _approved(tmp_path, ["www.war.gov", "cdn.example.com"])
     assert w.run("--approved-hosts", str(path)) == 0
     assert seen["allowed_hosts"] == frozenset({"www.war.gov", "cdn.example.com"})
@@ -116,3 +117,28 @@ def test_head_refuses_a_host_that_resolves_to_loopback(monkeypatch, dns):
     monkeypatch.setattr(_r2_fetch.cffi_requests, "head", lambda u, **k: calls.append(u))
     assert _r2_fetch.head_asset(URL, allowed_hosts=HOSTS) == (None, None, None)
     assert calls == []
+
+
+def test_before_request_runs_before_every_request_including_each_redirect_hop(
+    monkeypatch, tmp_path, dns
+):
+    from tests.unit.test_r2_fetch_bounds import _Resp as Resp
+
+    hops = {
+        URL: _redirect("https://www.war.gov/b.pdf"),
+        "https://www.war.gov/b.pdf": _redirect("https://www.war.gov/c.pdf"),
+        "https://www.war.gov/c.pdf": Resp(chunks=[b"x"]),
+    }
+    events: list[str] = []
+
+    def fake_get(url, **kw):
+        events.append(f"request {url}")
+        return hops[url]
+
+    monkeypatch.setattr(_r2_fetch.cffi_requests, "get", fake_get)
+    _r2_fetch.fetch_asset(
+        URL, tmp_path / "a", max_bytes=10, allowed_hosts=HOSTS,
+        before_request=lambda: events.append("wait"),
+    )
+    assert events.count("wait") == 3
+    assert [e == "wait" for e in events] == [True, False] * 3

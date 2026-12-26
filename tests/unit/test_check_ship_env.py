@@ -54,7 +54,9 @@ def test_refuses_an_import_from_another_checkout(tmp_path: Path) -> None:
     assert str(other / "pursue_index") in out.stderr
     assert str(ROOT / "src" / "pursue_index") in out.stderr
     assert "python3 -m venv" in out.stderr
-    assert "pip install -e '.[dev,llm,embed,r2,og,build-tools]'" in out.stderr
+    assert "pip install --require-hashes --no-deps -r requirements-ship.txt" in out.stderr
+    assert "pip install --no-deps -e ." in out.stderr
+    assert ".[dev," not in out.stderr  # no unpinned extras install in the fix
     assert "make ship-ready PYTHON=" in out.stderr
 
 

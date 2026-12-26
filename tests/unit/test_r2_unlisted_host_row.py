@@ -108,3 +108,38 @@ def test_a_refused_url_fails_a_run_with_no_credentials(tmp_path, monkeypatch, ca
     err = capsys.readouterr().err
     assert rc == 1
     assert "not listed in" in err and "evil@" not in err
+
+
+def _world_with_unlisted_img(tmp_path, monkeypatch):
+    w = World(tmp_path, monkeypatch)
+    w.add_card(1, "PDF")
+    w.add_card(2, "IMG")
+    w.cards[1]["asset_url"] = "https://evil.example.net/c2.png"
+    w.creds = False
+    return w
+
+
+def test_no_credentials_ignores_an_unlisted_host_outside_the_asset_types(tmp_path, monkeypatch, capsys):
+    w = _world_with_unlisted_img(tmp_path, monkeypatch)
+    rc = w.run("--asset-types", "PDF")
+    err = capsys.readouterr().err
+    assert rc == 0
+    assert "evil.example.net" not in err
+
+
+def test_no_credentials_still_fails_an_unlisted_host_inside_the_asset_types(tmp_path, monkeypatch, capsys):
+    w = _world_with_unlisted_img(tmp_path, monkeypatch)
+    rc = w.run("--asset-types", "IMG")
+    assert rc == 1
+    assert "evil.example.net" in capsys.readouterr().err
+
+
+def test_no_credentials_ignores_an_unlisted_host_past_the_limit(tmp_path, monkeypatch, capsys):
+    w = World(tmp_path, monkeypatch)
+    w.add_card(1)
+    w.add_card(2)
+    w.cards[1]["asset_url"] = "https://evil.example.net/c2.pdf"
+    w.creds = False
+    rc = w.run("--limit", "1")
+    assert rc == 0
+    assert "evil.example.net" not in capsys.readouterr().err

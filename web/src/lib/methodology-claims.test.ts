@@ -68,6 +68,13 @@ test("OCR engine label is derived from engine counts", () => {
   );
 });
 
+test("The published OCR command carries the cost cap it is refused without", () => {
+  const page = readFileSync(new URL("../pages/methodology.astro", import.meta.url), "utf8");
+  const commands = page.match(/^pursue ocr run.*$/gm) ?? [];
+  assert.ok(commands.length > 0, "the page should show the command");
+  for (const command of commands) assert.match(command, /^pursue ocr run [^#]*--budget-usd /);
+});
+
 test("Cleanup figures are template-derived, not hardcoded", () => {
   assert.ok(RELEASE.cleanedPageCount > 0, "cleanedPageCount should be > 0");
   assert.ok(RELEASE.ocrPageCount > 0, "ocrPageCount should be > 0");

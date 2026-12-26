@@ -85,13 +85,50 @@ def test_n_is_configurable(env, capsys):
     assert "unregistered-stale: 1" in out
 
 
-def test_above_the_ceiling_the_gate_fails_and_at_it_passes(env, capsys):
-    env.card(1, days_ago=9)
-    env.card(2, days_ago=9)
+WARN_2 = (
+    "WARN: 2 PDF card(s) have no registry row after more than 3 days (or no release date): "
+    "the backup archive is behind; not a ship blocker (--max-unregistered-stale 1)"
+)
+
+
+def test_above_the_ceiling_the_gate_warns_and_does_not_fail(env, capsys):
+    """The registry is written by the backup archive: lagging it never blocks shipping."""
+    cid1 = env.card(1, days_ago=9)
+    cid2 = env.card(2, days_ago=9)
     code, out = env.run(capsys, "--max-unregistered-stale", "1")
-    assert code == 1 and "exceeds the ceiling 1 (--max-unregistered-stale)" in out
-    code, _ = env.run(capsys, "--max-unregistered-stale", "2")
-    assert code == 0
+    assert code == 0, out
+    assert WARN_2 in out
+    assert f"unregistered-stale: {cid1}" in out and f"unregistered-stale: {cid2}" in out
+    assert "ocr input freshness: OK" in out and "FAILED" not in out
+    code, out = env.run(capsys, "--max-unregistered-stale", "2")
+    assert code == 0 and "WARN:" not in out
+
+
+def test_the_release_record_flags_the_warn_threshold(env, capsys, tmp_path):
+    cid1 = env.card(1, days_ago=9)
+    cid2 = env.card(2, days_ago=None)
+    rec = tmp_path / "rec.json"
+    env.run(capsys, "--record", str(rec), "--max-unregistered-stale", "1")
+    got = json.loads(rec.read_text())
+    assert got["unregistered_over_ceiling"] is True
+    assert got["unregistered_stale_pdf_cards"]["cards"] == [cid1]
+    assert got["unregistered_undated_pdf_cards"]["cards"] == [cid2]
+    env.run(capsys, "--record", str(rec), "--max-unregistered-stale", "2")
+    assert json.loads(rec.read_text())["unregistered_over_ceiling"] is False
+
+
+def test_a_sha_mismatch_still_fails_alongside_many_unregistered_cards(env, capsys):
+    for n in range(1, 79):
+        env.card(n, days_ago=9)
+    cid = env.card(100, days_ago=30)
+    env.registry.write_text(json.dumps({"card_id": cid, "byte_sha256": "b" * 64,
+                                        "current_key": f"{cid}.pdf"}) + "\n")
+    (env.data_root / "ocr" / cid).mkdir()
+    (env.data_root / "ocr" / cid / "meta.json").write_text(json.dumps({"pdf_sha256": "a" * 64}))
+    code, out = env.run(capsys, "--max-unregistered-stale", "2")
+    assert code == 1, out
+    assert f"stale OCR input: {cid}" in out and "ocr input freshness: FAILED" in out
+    assert "WARN: 78 PDF card(s)" in out
 
 
 def test_a_card_with_a_registry_row_is_never_unregistered_stale(env, capsys):
@@ -131,13 +168,13 @@ def test_a_card_without_a_usable_release_date_is_unregistered_undated(env, capsy
     assert f"unregistered-undated: {cid}" in out and "unregistered-undated: 2" in out
 
 
-def test_undated_cards_fail_above_the_same_ceiling_as_stale(env, capsys):
+def test_undated_cards_count_toward_the_same_warn_threshold_as_stale(env, capsys):
     env.card(1, days_ago=None)
     env.card(2, days_ago=9)
     code, out = env.run(capsys, "--max-unregistered-stale", "1")
-    assert code == 1 and "exceeds the ceiling 1 (--max-unregistered-stale)" in out
-    code, _ = env.run(capsys, "--max-unregistered-stale", "2")
-    assert code == 0
+    assert code == 0 and WARN_2 in out
+    code, out = env.run(capsys, "--max-unregistered-stale", "2")
+    assert code == 0 and "WARN:" not in out
 
 
 def test_an_undated_card_with_a_registry_row_is_not_listed(env, capsys):

@@ -35,7 +35,8 @@ from pursue_index.cli.asr_diff_live_cli import asr_diff_live
 from pursue_index.config import settings
 from pursue_index.paths import repo_root
 from pursue_index.scrape import load_manifest
-from pursue_index.transcribe import _wire, client, probe
+from pursue_index.text_control import console_text
+from pursue_index.transcribe import _wire, client, probe, spend
 from pursue_index.transcribe.anchors import citation_anchors
 from pursue_index.transcribe.eligibility import EligibleItem, select_eligible
 from pursue_index.transcribe.repage import repaginate_sidecar
@@ -81,6 +82,14 @@ _OPT_RESUME_JOB_ID = typer.Option(
     "AssemblyAI transcript id, and write the same sidecars. Recovery path for "
     "a submit that timed out after the job was created. --audio-dir must still "
     "hold the card's audio file (its name is recorded as the sidecar source).",
+)
+
+
+_OPT_BUDGET = typer.Option(
+    None, "--budget-usd",
+    help="Required with --live-smoke (unless --resume-job-id): the most this run may "
+    "spend on AssemblyAI, in USD, above zero. Each file is priced by its duration "
+    "before it is sent, and one that would pass the cap is not sent.",
 )
 
 
@@ -130,15 +139,26 @@ def _no_probe(path: Path) -> bool:
     return False
 
 
+def _budget_or_exit(budget_usd: float | None) -> spend.TranscribeBudget:
+    """The cap for a paid run; exits 2 if there is none that can be enforced."""
+    try:
+        return spend.budget_for(budget_usd)
+    except spend.BudgetOptionError as exc:
+        console.print(f"[red]error:[/red] --budget-usd: {exc}")
+        raise typer.Exit(code=2) from exc
+
+
 def _run_live_smoke(
     items: list[EligibleItem],
     audio_dir: Path | None,
     out: Path,
     card_id: str,
     resume_job_id: str | None = None,
+    budget: spend.TranscribeBudget | None = None,
 ) -> None:
     """Transcribe a single card (the smoke target) via the live AAI client, or
-    finish an already-created job when ``resume_job_id`` is given."""
+    finish an already-created job when ``resume_job_id`` is given. A new job is
+    metered against ``budget``; finishing one that exists sends no audio."""
     if audio_dir is None:
         console.print("[red]error:[/red] --live-smoke reads source audio; pass --audio-dir.")
         raise typer.Exit(code=2)
@@ -151,11 +171,20 @@ def _run_live_smoke(
         transcribe_fn=_resumed_transcribe_fn(resume_job_id) if resume_job_id
         else _live_transcribe_fn,
         probe_fn=_no_probe if resume_job_id else probe.is_stereo,
+        budget=budget, duration_fn=probe.audio_duration_s,
     )
     console.print(
         f"[green]✔[/green] live-smoke wrote {len(report.produced)} row(s) for {card_id}"
     )
     _print_report(report)
+    if budget is not None:
+        console.print(
+            f"AssemblyAI spend: ${report.spent_usd:.4f} of the ${budget.cap_usd:.2f} cap "
+            f"(audio duration at ${spend.USD_PER_AUDIO_HOUR:.2f}/h)"
+        )
+    if report.stopped is not None:
+        console.print(f"[red]BUDGET[/red]: {console_text(report.stopped)}")
+        raise typer.Exit(code=2)
     if not report.ok:
         raise typer.Exit(code=1)
 
@@ -168,6 +197,7 @@ def transcribe_run(
     out: Path = _OPT_OUT,
     live_smoke: str = _OPT_LIVE_SMOKE,
     resume_job_id: str = _OPT_RESUME_JOB_ID,
+    budget_usd: float = _OPT_BUDGET,
 ) -> None:
     """Preflight coverage (default) or a single-card live smoke (``--live-smoke``).
 
@@ -187,12 +217,14 @@ def transcribe_run(
     if resume_job_id and not live_smoke:
         console.print("[red]error:[/red] --resume-job-id requires --live-smoke <card_id>.")
         raise typer.Exit(code=2)
+    # Uploading and submitting is paid; polling a job that exists is not.
+    budget = _budget_or_exit(budget_usd) if live_smoke and not resume_job_id else None
     m = load_manifest(manifest)
     items = select_eligible(m, release_date)
     out_dir = out or settings.ocr_dir
 
     if live_smoke:
-        _run_live_smoke(items, audio_dir, out_dir, live_smoke, resume_job_id)
+        _run_live_smoke(items, audio_dir, out_dir, live_smoke, resume_job_id, budget)
         return
 
     report = preflight_coverage(items, out_dir)

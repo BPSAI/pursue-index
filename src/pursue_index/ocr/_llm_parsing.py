@@ -52,6 +52,11 @@ def extract_usage(response_usage: Any) -> dict[str, int]:
     }
 
 
+def add_usage(a: dict[str, int], b: dict[str, int]) -> dict[str, int]:
+    """Two ``extract_usage`` dicts summed; a missing count is zero."""
+    return {key: (a.get(key) or 0) + (b.get(key) or 0) for key in ZERO_USAGE}
+
+
 def find_text_json_object(raw: str) -> dict[str, Any] | None:
     """Scan ``raw`` for the first JSON object that decodes AND has a "text"
     key. Returns the parsed dict, or ``None`` if no such block exists.

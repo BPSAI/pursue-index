@@ -3,7 +3,7 @@
 The external alex-zhang42 augment corpus was retired 2026-07-11. The build now
 emits plain OCR text, except that genuinely image-only pages (zero base OCR)
 whose ``(card_id, page)`` is in the image-observations index receive our own
-operator-reviewed vision-pass description — kept byte-identical to what the
+vision-pass description — kept byte-identical to what the
 embed run hashes for that page so keyword and vector retrieval stay in parity.
 """
 

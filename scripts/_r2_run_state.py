@@ -2,7 +2,10 @@
 
 ``RunState`` carries one run's counts and budget result; ``full_hash_outcome``,
 ``drift_outcome`` and ``staleness_outcome`` turn it into the exit code and the
-complete-run record. Imported by ``r2_archive_assets.py`` after its bootstrap.
+complete-run record. A run that stopped early (``partial_reason``) or failed cards
+writes no complete-run record, so the staleness gate keeps seeing the last real run.
+The run-wide/crash-breaker code lives in ``_r2_crash``. Imported by
+``r2_archive_assets.py`` after its bootstrap.
 """
 
 from __future__ import annotations
@@ -14,7 +17,10 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from _r2_ledger import probation_warning_line
+from _r2_pace import Pacer
 from _r2_verdict_bundle import covered_line, print_accepted_summary
+from _wayback_annotations import escape_command
 
 from pursue_index.byte_dispositions import RESAVE_CONTENT_VERIFIED
 
@@ -51,7 +57,11 @@ class RunState:
             "new": 0, "unchanged": 0, "head-unchanged": 0, "archive-hit": 0, "fail": 0,
         }
     )
+    failed: list[str] = field(default_factory=list)  # card_ids ``_process_card`` returned "fail" for
     unlisted_host: int = 0  # cards refused because their asset host is not approved
+    refused: int = 0  # unapproved-host refusals: the manifest host and a redirect host
+    probation: frozenset[str] = frozenset()  # quarantined cards retried by this run (``--probation``)
+    probation_failed: int = 0  # probation cards that failed again: charged, warned, not a run failure
     over_budget: bool = False
     unhashed: int = 0
     partial_reason: str = ""  # why a run covered fewer cards than the manifest has
@@ -66,6 +76,7 @@ class RunState:
     started_at: str = ""  # when the run began; recorded so a rescan can start before its rows
     byte_budget: int | None = None  # ``--max-bytes-per-run``; caps each fetch's ceiling
     budget_hit: bool = False  # a fetch stopped at the budget left, not at its own ceiling
+    pacer: Pacer = field(default_factory=lambda: Pacer(0))  # gap between HEAD/GET requests
 
     @classmethod
     def for_run(cls, args, manifest, approved: frozenset[str], started: str) -> RunState:
@@ -75,7 +86,27 @@ class RunState:
         budget = args.max_bytes_per_run if args.full_hash else None
         state = cls(full_hash=args.full_hash, started_at=started, byte_budget=budget)
         state.allowed_hosts = approved
+        state.probation = getattr(args, "probation", None) or frozenset()
+        state.pacer = Pacer(getattr(args, "pace_seconds", 0))
         return state
+
+    def tally(self, card_id: str, result: str) -> None:
+        """Count one ``_process_card`` result; a fetch failure also names its card."""
+        # "refused" (an unapproved host) counts as a failure but is never listed for the ledger.
+        if result in ("refused", "unlisted"):  # unlisted: a manifest host that is not approved
+            self.refused += 1
+            self.unlisted_host += result == "unlisted"
+            result = "refused"
+        if result == "fail" and card_id in self.probation:
+            # Still listed (charged again, last_charged refreshed) but not a failure of this run.
+            self.failed.append(card_id)
+            self.probation_failed += 1
+            print(probation_warning_line(card_id))
+            return
+        key = "fail" if result == "refused" else result
+        self.counts[key] = self.counts.get(key, 0) + 1
+        if result == "fail":
+            self.failed.append(card_id)
 
     def fetch_ceiling(self, ceiling: int) -> int:
         """``ceiling``, cut to what is left of a full-hash run's byte budget."""
@@ -97,14 +128,11 @@ class RunState:
         print(f"[r2-archive] processing {len(eligible)} eligible cards")
         warn_type_changes(registry, cards, eligible)
 
-    def summary_line(self) -> str:
-        return f"[r2-archive] encoded-head fetches: {self.encoded_fetches} (bytes {self.encoded_bytes})"
-
     def note_growth(self, card_id: str, known: int | None, size: int, cap: int) -> None:
         """Alert, without failing the card, when an asset with a known size passed its cap."""
         if isinstance(known, int) and known > 0 and size > cap:
             self.size_alerts += 1
-            print(f"[r2-archive] SIZE ALERT: {card_id} {known} -> {size} (over the 2x growth cap)")
+            print(f"[r2-archive] SIZE ALERT: {log_value(card_id)} {known} -> {size} (over the 2x growth cap)")
 
 
 def write_run_record(path: Path, entry: dict[str, Any]) -> None:
@@ -128,7 +156,9 @@ def full_hash_outcome(args, state: RunState) -> int:
     if fails or state.partial_reason:
         why = f"{fails} card(s) failed to fetch" if fails else state.partial_reason
         print(
-            f"[r2-archive] FULL-HASH INCOMPLETE: {why}. No complete-run record written.",
+            f"[r2-archive] FULL-HASH INCOMPLETE: {why}. No complete-run record written "
+            "(the staleness gate needs a complete run). Fix the cause and re-run the full hash; "
+            "there is no bypass for a stopped run.",
             file=sys.stderr,
         )
         return 1
@@ -193,6 +223,24 @@ def staleness_outcome(args) -> int:
     return 0
 
 
+def log_value(value: object) -> str:
+    """``value`` for a log line: ``%``, CR and LF escaped, and a leading ``::`` defused."""
+    text = escape_command(value)
+    return "\\" + text if text.startswith("::") else text
+
+
+def done_line(state: RunState) -> str:
+    """The closing summary of a run: the encoded-head line, then the ``done:`` line."""
+    c = state.counts
+    return (
+        f"[r2-archive] encoded-head fetches: {state.encoded_fetches} (bytes {state.encoded_bytes})\n"
+        f"[r2-archive] done: new={c['new']} unchanged={c['unchanged']} "
+        f"head-unchanged (unverified)={c['head-unchanged']} archive-hit={c['archive-hit']} fail={c['fail']} "
+        f"unlisted_host={state.unlisted_host} refused={state.refused} probation_failed={state.probation_failed} "
+        f"size_alerts={state.size_alerts} no-upstream-url={state.no_upstream_url}"
+    )
+
+
 def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdicts=None) -> int:
     """1 when ``--fail-on-drift`` and a drifted card has no covering disposition.
 
@@ -206,7 +254,7 @@ def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdic
     for card_id, old, new in dict.fromkeys([*state.drift, *registry_drift]):
         disp = dispositions.get((card_id, new))
         if disp is not None and disp.disposition == RESAVE_CONTENT_VERIFIED:
-            print(f"[r2-archive] drift covered by a disposition: {card_id} {old} -> {new}")
+            print(f"[r2-archive] drift covered by a disposition: {log_value(card_id)} {log_value(old)} -> {log_value(new)}")
         elif (verdict := (verdicts or {}).get((card_id, old, new))) is not None:
             print(covered_line(card_id, old, new, verdict))
             accepted.append((card_id, verdict))
@@ -215,7 +263,8 @@ def drift_outcome(args, state: RunState, dispositions, registry_drift=(), verdic
     print_accepted_summary(accepted)
     for card_id, old, new in uncovered:
         print(
-            f"[r2-archive] BYTE DRIFT: {card_id} old sha {old} -> new sha {new} "
+            f"[r2-archive] BYTE DRIFT: {log_value(card_id)} old sha {log_value(old)} "
+            f"-> new sha {log_value(new)} "
             "(no resave-content-verified disposition or /altered verdict covers it)",
             file=sys.stderr,
         )

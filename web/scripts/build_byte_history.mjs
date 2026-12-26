@@ -23,10 +23,16 @@
 // Idempotent. Re-running with the same registry produces byte-stable
 // output (sorted keys + entries) so the prebuild hook doesn't
 // produce spurious dirty diffs.
+//
+// The registry is backup state, which never blocks shipping: when it is
+// missing or has a malformed line, the build prints a WARN line, keeps the
+// committed byte-history.json (or writes `{}` where there is none) and exits 0.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { readBytesRegistry, warnBytesRegistry } from "./_bytes_registry.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const REGISTRY = resolve(here, "../../data/asset-bytes-registry.jsonl");
@@ -180,23 +186,26 @@ export function buildByteHistory(rows, exclusionKeys = new Set()) {
   return out;
 }
 
-function parseJsonl(text) {
-  const rows = [];
-  for (const line of text.split("\n")) {
-    if (!line.trim()) continue;
-    rows.push(JSON.parse(line));
+/** Keep the committed payload when the registry is unusable; write `{}` if none. */
+function keepCommitted(problem, out, log, env) {
+  const kept = existsSync(out);
+  warnBytesRegistry(
+    problem,
+    kept ? "byte-history keeps the committed byte-history.json" : "byte-history is written empty",
+    { log, env },
+  );
+  if (!kept) {
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, "{}\n", "utf-8");
   }
-  return rows;
 }
 
-function main() {
-  const text = readFileSync(REGISTRY, "utf-8");
-  const rows = parseJsonl(text);
+function readExclusionKeys(exclusionsPath) {
   let exclusionKeys = new Set();
-  if (existsSync(EXCLUSIONS)) {
+  if (existsSync(exclusionsPath)) {
     let exclusionDoc;
     try {
-      exclusionDoc = JSON.parse(readFileSync(EXCLUSIONS, "utf-8"));
+      exclusionDoc = JSON.parse(readFileSync(exclusionsPath, "utf-8"));
     } catch (err) {
       // A bare SyntaxError stack from
       // a malformed exclusions file is hard to triage. Surface the
@@ -204,7 +213,7 @@ function main() {
       // the file.
       throw new Error(
         `[build_byte_history] failed to parse exclusions file at ` +
-        `${EXCLUSIONS}: ${err instanceof Error ? err.message : String(err)}`,
+        `${exclusionsPath}: ${err instanceof Error ? err.message : String(err)}`,
       );
     }
     exclusionKeys = loadExclusionKeys(exclusionDoc);
@@ -214,7 +223,7 @@ function main() {
     // cards out of byte-history.json); a silent miss would re-
     // introduce them.
     console.warn(
-      `[build_byte_history] no exclusions file at ${EXCLUSIONS}; ` +
+      `[build_byte_history] no exclusions file at ${exclusionsPath}; ` +
       `processing all registry rows (PURSUE_ALLOW_NO_EXCLUSIONS=1).`,
     );
   } else {
@@ -226,23 +235,36 @@ function main() {
     // PURSUE_ALLOW_NO_EXCLUSIONS=1.
     throw new Error(
       `[build_byte_history] required exclusions file missing at ` +
-      `${EXCLUSIONS}. Restore data/byte-history-exclusions.json or ` +
+      `${exclusionsPath}. Restore data/byte-history-exclusions.json or ` +
       `set PURSUE_ALLOW_NO_EXCLUSIONS=1 to build without exclusions ` +
       `(fresh-clone / intentional removal only — the URL-stability ` +
       `invariant in build_byte_history.test.mjs will still fire).`,
     );
   }
-  const history = buildByteHistory(rows, exclusionKeys);
-  mkdirSync(dirname(OUT), { recursive: true });
+  return exclusionKeys;
+}
+
+/**
+ * Write byte-history.json from the registry. The paths default to the
+ * checkout's; `log` takes the WARN line when the registry is unusable.
+ */
+export function writeByteHistory({
+  registry = REGISTRY, exclusions = EXCLUSIONS, out = OUT,
+  log = console.error, env = process.env,
+} = {}) {
+  const { rows, problem } = readBytesRegistry(registry);
+  if (problem) return keepCommitted(problem, out, log, env);
+  const history = buildByteHistory(rows, readExclusionKeys(exclusions));
+  mkdirSync(dirname(out), { recursive: true });
   // Sorted-key stable encoding for byte-stable output across runs.
   // 2-space indent — same as cards-summary; the file is small (~80
   // cards × ~5 fields × 2 entries) so readability beats compactness.
-  writeFileSync(OUT, JSON.stringify(history, null, 2) + "\n", "utf-8");
+  writeFileSync(out, JSON.stringify(history, null, 2) + "\n", "utf-8");
   const cardCount = Object.keys(history).length;
-  console.log(`build_byte_history: ${cardCount} multi-sha cards → ${OUT}`);
+  console.log(`build_byte_history: ${cardCount} multi-sha cards → ${out}`);
 }
 
-// Only run main() when invoked as a script (not when imported by tests).
+// Only run when invoked as a script (not when imported by tests).
 if (import.meta.url === `file://${process.argv[1]}`) {
-  main();
+  writeByteHistory();
 }

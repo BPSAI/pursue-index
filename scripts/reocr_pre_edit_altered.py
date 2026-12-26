@@ -59,6 +59,8 @@ from _reocr_helpers import (
     UsageTracker,
     append_jsonl,
     estimate_cost_usd,
+    max_spend_usd,
+    ocr_page,
     truncate_jsonl_to_valid_prefix,
 )
 
@@ -171,11 +173,9 @@ def ocr_card(
     )
 
 
-def _build_real_dependencies() -> tuple[Any, Any, UsageTracker]:
+def _build_real_dependencies(cost_cap_usd: float) -> tuple[Any, Any, UsageTracker]:
     """Wire the production rasterizer + OCR callable + tracker."""
     from pdf2image import convert_from_bytes  # type: ignore[import-not-found]
-
-    from pursue_index.ocr import llm as pursue_ocr_llm  # type: ignore[import-not-found]
 
     tracker = UsageTracker()
 
@@ -183,8 +183,7 @@ def _build_real_dependencies() -> tuple[Any, Any, UsageTracker]:
         return convert_from_bytes(pdf_bytes, dpi=200)
 
     def ocr_image(img: Any) -> tuple:
-        text, confidence, usage = pursue_ocr_llm.ocr_image_with_usage(img)
-        return text, confidence, usage
+        return ocr_page(img, cost_cap_usd)
 
     return rasterize, ocr_image, tracker
 
@@ -200,7 +199,10 @@ def _build_args_parser() -> argparse.ArgumentParser:
         help="Local path holding content-addressed archive bytes. "
         "Defaults to ``<PURSUE_DATA_ROOT>/r2-mirror/archive``.",
     )
-    parser.add_argument("--max-spend-usd", type=float, default=60.0)
+    parser.add_argument(
+        "--max-spend-usd", type=max_spend_usd, default=60.0,
+        help="Cost cap. 0 uses cached pages only and sends nothing.",
+    )
     parser.add_argument("--concurrency", type=int, default=8)
     return parser
 
@@ -259,7 +261,7 @@ def main(argv: list[str] | None = None) -> int:
     targets = select_pre_edit_targets(bh, args.r2_mirror)
     print(f"selected {len(targets)} pre-edit PDF targets")
 
-    rasterize, ocr_image, tracker = _build_real_dependencies()
+    rasterize, ocr_image, tracker = _build_real_dependencies(args.max_spend_usd)
     failures = _run_targets(
         targets,
         out_dir=args.out_dir,

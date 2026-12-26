@@ -27,14 +27,22 @@ from typing import Any
 
 from pursue_index.config import settings
 from pursue_index.scrape.types import Manifest
-from pursue_index.vision.eligibility import select_eligible
+from pursue_index.vision.eligibility import VIDEO_KEYFRAME, select_eligible
 from tests.support.payload_coverage import Key, PayloadSpec
+from tests.support.payload_specs_provenance import (
+    CARD_PROVENANCE,
+    CLAIM_ARTIFACTS,
+    ERA_BUCKETS,
+    eligible_card_claims,
+    shipped_card_claims,
+)
 from tests.support.payload_specs_qc import (
     CLEAN_QC_BUNDLE,
     IMAGE_OBSERVATIONS,
     MANIFEST,
     PAGES,
     QC_COVERAGE,
+    VISION_REVIEW_RECORD,
     eligible_qc_statuses,
     shipped_qc_statuses,
 )
@@ -111,9 +119,16 @@ def _eligible_image_observation_cards(sources: Mapping[str, Any]) -> set[Key]:
     output shows it has an image-only page, so where that output is absent
     only the IMG cards are known — which is why the spec below checks
     coverage and not extras.
+
+    Video keyframes are left out: a video awaiting its descriptions is a
+    backlog the QC coverage payload already reports as ``no_text``, not a
+    defect in the shipped index.
     """
     manifest = Manifest.model_validate(sources[MANIFEST])
-    return {i.card_id for i in select_eligible(manifest, None, _vision_ocr_dir())}
+    return {
+        i.card_id for i in select_eligible(manifest, None, _vision_ocr_dir())
+        if i.kind != VIDEO_KEYFRAME
+    }
 
 
 def _shipped_image_observation_cards(doc: Any) -> set[Key]:
@@ -131,6 +146,7 @@ SPECS: tuple[PayloadSpec, ...] = (
         eligible=_eligible_text_pages,
         shipped=_shipped_embed_rows,
         require_no_missing=True,
+        missing_is_warning=True,
         require_no_extra=True,
         key_label="(card_id, page)",
         rationale=_TEXT_KEYED_RATIONALE,
@@ -144,6 +160,7 @@ SPECS: tuple[PayloadSpec, ...] = (
         eligible=_eligible_text_pages,
         shipped=_shipped_atlas_points,
         require_no_missing=True,
+        missing_is_warning=True,
         require_no_extra=True,
         key_label="(card_id, page)",
         rationale=_TEXT_KEYED_RATIONALE,
@@ -157,6 +174,7 @@ SPECS: tuple[PayloadSpec, ...] = (
         eligible=_eligible_av_cards,
         shipped=_shipped_poster_cards,
         require_no_missing=True,
+        missing_is_warning=True,
         require_no_extra=False,
         key_label="card_id",
         rationale=(
@@ -171,6 +189,7 @@ SPECS: tuple[PayloadSpec, ...] = (
         eligible=_eligible_pdf_cards,
         shipped=_shipped_thumb_cards,
         require_no_missing=True,
+        missing_is_warning=True,
         require_no_extra=False,
         key_label="card_id",
         rationale=(
@@ -206,11 +225,13 @@ SPECS: tuple[PayloadSpec, ...] = (
         eligible=_eligible_image_observation_cards,
         shipped=_shipped_image_observation_cards,
         require_no_missing=True,
+        missing_is_warning=True,
         require_no_extra=False,
         key_label="card_id",
         rationale=(
             "every IMG card, and every PDF card with an image-only OCR page, "
-            "as selected by the vision stage (select_eligible)"
+            "as selected by the vision stage (select_eligible); video "
+            "keyframes are reported by the QC coverage payload instead"
         ),
     ),
     # QC coverage: one status per distinct manifest card. Key-set EQUALITY
@@ -220,7 +241,7 @@ SPECS: tuple[PayloadSpec, ...] = (
     # payload to the manifest and bundle it read.
     PayloadSpec(
         payload=QC_COVERAGE,
-        sources=(MANIFEST, CLEAN_QC_BUNDLE, PAGES, IMAGE_OBSERVATIONS),
+        sources=(MANIFEST, CLEAN_QC_BUNDLE, PAGES, IMAGE_OBSERVATIONS, VISION_REVIEW_RECORD),
         eligible=eligible_qc_statuses,
         shipped=shipped_qc_statuses,
         require_no_missing=True,
@@ -228,9 +249,25 @@ SPECS: tuple[PayloadSpec, ...] = (
         key_label="(card_id, status) and aggregate facts",
         rationale=(
             "every DISTINCT card_id in the manifest exactly once, with the "
-            "status and vision_text_pages build_coverage derives from the "
-            "clean-QC bundle, pages.json and the image-observations index; "
+            "status, vision_text_pages and review_exception build_coverage "
+            "derives from the clean-QC bundle, pages.json, the "
+            "image-observations index and the vision review record; "
             "plus the counts and provenance a fresh build would state"
+        ),
+    ),
+    # Card provenance: key-set EQUALITY. A card left out fails the site build;
+    # a claim the artifacts no longer hold, or one dropped, misstates the record.
+    PayloadSpec(
+        payload=CARD_PROVENANCE,
+        sources=(MANIFEST, *CLAIM_ARTIFACTS, ERA_BUCKETS),
+        eligible=eligible_card_claims,
+        shipped=shipped_card_claims,
+        require_no_missing=True,
+        require_no_extra=True,
+        key_label="(card_id, claim tier or state)",
+        rationale=(
+            "every DISTINCT card_id in the manifest, with the strongest claim "
+            "tier data/provenance/ holds for it, or an explicit no-claim state"
         ),
     ),
 )

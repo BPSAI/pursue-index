@@ -206,16 +206,21 @@ def test_non_pdf_cards_are_ignored(env, capsys):
 
 @pytest.mark.skipif(shutil.which("make") is None, reason="make not installed")
 def test_gate_is_in_ship_ready_right_after_release_completeness():
+    # Under `make -n` the gate runner prints each row's command in order
+    # (PYTHON names an interpreter that exists in any checkout).
     proc = subprocess.run(
-        ["make", "-n", "ship-ready"], cwd=_REPO_ROOT, capture_output=True, text=True,
-        check=False, timeout=60,
+        ["make", "-n", "ship-ready", "PYTHON=python3"], cwd=_REPO_ROOT,
+        capture_output=True, text=True, check=False, timeout=60,
     )
-    lines = [ln for ln in proc.stdout.splitlines() if "scripts/check_" in ln]
+    assert proc.returncode == 0, proc.stderr
+    scripts = [ln.split("scripts/", 1)[1].split()[0]
+               for ln in proc.stdout.splitlines() if "scripts/check_" in ln]
     # The environment guard (check_ship_env.py) runs first, then release
-    # completeness, then this gate.
-    assert "check_ship_env.py" in lines[0]
-    assert "check_release_completeness.py" in lines[1]
-    assert "check_ocr_input_freshness.py" in lines[2]
+    # completeness, then this gate. (The guard also re-runs as a prerequisite
+    # of the two gates' own targets.)
+    firsts = list(dict.fromkeys(scripts))
+    assert firsts[:3] == ["check_ship_env.py", "check_release_completeness.py",
+                          "check_ocr_input_freshness.py"]
 
 
 def _run_with_ceiling(env, capsys, ceiling):

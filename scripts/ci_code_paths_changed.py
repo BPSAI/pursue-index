@@ -22,6 +22,14 @@ import sys
 
 # Allowlist: only these paths never need the suite. Everything else, including
 # any new top-level directory, runs it.
+#
+# Deliberately different from DATA_ROOTS in scripts/workflow_tests_mode.py.
+# That list only downgrades the dependency-free workflow tests from block to
+# warn; this list skips the whole suite, so it is the narrower of the two.
+# web/src/content/finds/ and web/public/og/ are in DATA_ROOTS but must not be
+# here: the suite validates finds and OG content. Each file is loaded alone from
+# the base commit, so neither may import the other's list.
+# tests/unit/test_data_only_lists_differ.py pins these differences.
 SKIP_SAFE_PREFIXES = ("data/", "web/public/data/", "web/src/data/", "docs/")
 
 
@@ -30,9 +38,7 @@ def needs_tests(path: str) -> bool:
         return True
     if path.startswith(SKIP_SAFE_PREFIXES):
         return False
-    if path.endswith(".md") and "/" not in path:
-        return False
-    return True
+    return not (path.endswith(".md") and "/" not in path)
 
 
 def main() -> int:
