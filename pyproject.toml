@@ -146,6 +146,12 @@ build-backend = "hatchling.build"
 # together (each needs its own environment).
 conflicts = [[{ extra = "gpu" }, { extra = "asr-b" }]]
 
+# The ship-ready install the operator's host builds. requirements-ship.txt pins it with
+# hashes; regenerate that file with `make ship-lock` whenever this list or the
+# dependencies of these extras change.
+[tool.pursue.ship]
+extras = ["dev", "llm", "embed", "r2", "og", "build-tools"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/pursue_index"]
 
