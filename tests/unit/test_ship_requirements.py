@@ -112,3 +112,17 @@ def test_header_compile_command_names_exactly_the_ship_extras() -> None:
 def test_the_project_itself_is_not_pinned() -> None:
     assert "pursue-index" not in _pinned_names()
     assert not [line for line in _lock_lines() if line.startswith(("pursue-index==", "-e "))]
+
+
+PINNED_INSTALL = "pip install --require-hashes --no-deps -r requirements-ship.txt"
+# Where the ship-ready venv install is prescribed to the operator.
+CONSUMERS = ("docs/runbooks/ship-tranche.md", "scripts/check_ship_env.py")
+
+
+def test_the_ship_install_guidance_uses_the_pinned_lock() -> None:
+    """The runbook and the ship-env guard's fix point at requirements-ship.txt, never an
+    unpinned ``pip install -e '.[extras]'``."""
+    for rel in CONSUMERS:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert PINNED_INSTALL in text, rel
+        assert not re.search(r"pip install -e ['\"]?\.\[", text), rel

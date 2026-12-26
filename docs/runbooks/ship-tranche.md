@@ -27,8 +27,12 @@ $ARGUMENTS
   1. A worktree-local virtualenv, outside the worktree:
      ```
      python3 -m venv /tmp/pursue-venv-<name>
-     /tmp/pursue-venv-<name>/bin/pip install -e '.[dev,llm,embed,r2,og,build-tools]'
+     /tmp/pursue-venv-<name>/bin/pip install --require-hashes --no-deps -r requirements-ship.txt
+     /tmp/pursue-venv-<name>/bin/pip install --no-deps -e .
      ```
+     `requirements-ship.txt` pins every dependency of the ship-ready extras
+     (`[tool.pursue.ship]` in `pyproject.toml`) with hashes; regenerate it with
+     `make ship-lock` when those change.
      Then run every gate with `make ship-ready PYTHON=/tmp/pursue-venv-<name>/bin/python`.
   2. `cd web && npm ci`, once. Without it the astro build fails with `astro: not found`.
   3. **No `PYTHONPATH` at all.** Do not prefix `PYTHONPATH=src` on any command: it
@@ -354,7 +358,8 @@ pursue tranche autopilot --tranche "$SHA" --result <path outside the checkout>.j
 ```
 
 `--ship-python` names the interpreter that runs ship-ready: a virtualenv
-installed from this checkout (`pip install -e '.[dev,llm,embed,r2,og,build-tools]'`)
+installed from this checkout (`pip install --require-hashes --no-deps -r requirements-ship.txt`,
+then `pip install --no-deps -e .`)
 and kept outside it, so its `pursue_index` is the checkout's own
 `src/pursue_index` (see 'fresh worktree setup' above). Ship-ready's first row,
 `scripts/check_ship_env.py`, refuses a `PYTHONPATH` and any other

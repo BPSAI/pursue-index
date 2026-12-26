@@ -34,8 +34,9 @@ _IMPORT_VARS = ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE")
 def _venv_fix() -> list[str]:
     return [
         "  fix: use a virtualenv installed from THIS checkout, outside the worktree:",
-        "    python3 -m venv <dir outside the worktree> && "
-        "<dir>/bin/pip install -e '.[dev,llm,embed,r2,og,build-tools]'",
+        "    python3 -m venv <dir outside the worktree>",
+        "    <dir>/bin/pip install --require-hashes --no-deps -r requirements-ship.txt",
+        "    <dir>/bin/pip install --no-deps -e .",
         "    make ship-ready PYTHON=<dir>/bin/python     (with no PYTHONPATH)",
     ]
 
