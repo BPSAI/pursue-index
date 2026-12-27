@@ -15,15 +15,16 @@ import shutil
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import TypeVar
 
+from pursue_index import get_logger
 from pursue_index.transcribe.anchors import find_citations
 from pursue_index.transcribe.pages import _read_meta
 from pursue_index.transcribe.run import looks_channel_duplicated
 from pursue_index.transcribe.utterances_store import read_utterances
 
 SUPERSEDED_DIR = "superseded"
-T = TypeVar("T")
+RESTORING_MARKER = "RESTORING"
+_log = get_logger(__name__)
 
 # A rendered page block: "<label>: <text>" (``pages._render_block``), blocks
 # separated by a blank line; a one-letter diarization label renders as
@@ -38,6 +39,7 @@ class RedoRefusedError(Exception):
 def redo_refusal(card_id: str, out_dir: Path, repo_root: Path) -> str | None:
     """One line naming the unmet redo condition, or ``None`` when all three hold."""
     card_dir = out_dir / card_id
+    complete_interrupted_restore(card_dir)
     meta = _read_meta(card_dir / "meta.json")
     rows = [r for r in meta.get("rows", []) if isinstance(r, dict)]
     if not rows or not all(r.get("multichannel") is True for r in rows):
@@ -90,21 +92,60 @@ def supersede_sidecar(card_dir: Path, now: datetime | None = None) -> Path:
     return dest
 
 
-def restore_sidecar(card_dir: Path, superseded: Path) -> None:
-    """Undo ``supersede_sidecar``: clear whatever the failed run left, move back."""
+def _clear_failed_run(card_dir: Path, keep: set[str]) -> None:
     for entry in list(card_dir.iterdir()):
-        if entry.name == SUPERSEDED_DIR:
+        if entry.name == SUPERSEDED_DIR or entry.name in keep:
             continue
         shutil.rmtree(entry) if entry.is_dir() else entry.unlink()
-    for entry in sorted(superseded.iterdir()):
-        os.replace(entry, card_dir / entry.name)
-    superseded.rmdir()
-    parent = superseded.parent
-    if not any(parent.iterdir()):
+
+
+def _finish_restore(card_dir: Path, superseded: Path, originals: list[str]) -> None:
+    """Clear the failed run, move the superseded files back, drop the marker last.
+
+    ``originals`` are the names the superseded dir held when the marker was
+    written; those no longer in it were already moved back and are kept.
+    """
+    pending = {e.name for e in superseded.iterdir()} if superseded.is_dir() else set()
+    _clear_failed_run(card_dir, {n for n in originals if n not in pending})
+    for name in sorted(pending):
+        os.replace(superseded / name, card_dir / name)
+    marker = card_dir / SUPERSEDED_DIR / RESTORING_MARKER
+    marker.unlink(missing_ok=True)
+    if superseded.is_dir():
+        superseded.rmdir()
+    parent = card_dir / SUPERSEDED_DIR
+    if parent.is_dir() and not any(parent.iterdir()):
         parent.rmdir()
 
 
-def redo_run(
+def restore_sidecar(card_dir: Path, superseded: Path) -> None:
+    """Undo ``supersede_sidecar``: clear whatever the failed run left, move back.
+
+    Crash-safe: a marker naming ``superseded`` is written before anything is
+    deleted and removed last, so ``complete_interrupted_restore`` can finish it.
+    """
+    originals = sorted(e.name for e in superseded.iterdir())
+    marker = card_dir / SUPERSEDED_DIR / RESTORING_MARKER
+    marker.write_text("\n".join([superseded.name, *originals]) + "\n", encoding="utf-8")
+    _finish_restore(card_dir, superseded, originals)
+
+
+def complete_interrupted_restore(card_dir: Path) -> bool:
+    """Finish a restore a crash interrupted; ``True`` when there was one."""
+    marker = card_dir / SUPERSEDED_DIR / RESTORING_MARKER
+    try:
+        lines = marker.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return False
+    if not lines:
+        return False
+    superseded = card_dir / SUPERSEDED_DIR / lines[0]
+    _finish_restore(card_dir, superseded, lines[1:])
+    _log.info("transcribe.redo.restore_healed", card_id=card_dir.name, superseded=lines[0])
+    return True
+
+
+def redo_run[T](
     card_id: str, out_dir: Path, repo_root: Path,
     run: Callable[[], T], succeeded: Callable[[T], bool],
 ) -> tuple[T, Path, bool]:
