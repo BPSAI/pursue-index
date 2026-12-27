@@ -90,7 +90,8 @@ _OPT_REDO = typer.Option(
     "ran multichannel, the stored transcript fails the channel-duplication check, "
     "and no committed find cites its pages. The old sidecar files are moved to "
     "<card>/superseded/<UTC timestamp>/ and moved back if the new run fails. "
-    "Probe and --budget-usd apply as usual. There is no override.",
+    "The redo always sends mono (no channel probe); --budget-usd applies as usual. "
+    "There is no override.",
 )
 
 
@@ -144,7 +145,11 @@ def _resumed_transcribe_fn(job_id: str) -> TranscribeFn:
 
 
 def _no_probe(path: Path) -> bool:
-    """Resume never probes; the result reports the multichannel the job ran with."""
+    """Resume never probes; the result reports the multichannel the job ran with.
+
+    A redo never probes either: the card's doubled transcript already proves its
+    channels carry one signal, and a level probe can read noise on one channel
+    as a stereo image, so a redo always sends mono."""
     return False
 
 
@@ -182,7 +187,7 @@ def _run_live_smoke(
             scoped, audio_dir, out,
             transcribe_fn=_resumed_transcribe_fn(resume_job_id) if resume_job_id
             else _live_transcribe_fn,
-            probe_fn=_no_probe if resume_job_id else probe.is_stereo,
+            probe_fn=_no_probe if resume_job_id or redo else probe.is_stereo,
             budget=budget, duration_fn=probe.audio_duration_s,
         )
 

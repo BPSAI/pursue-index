@@ -181,7 +181,18 @@ def test_success_moves_old_files_and_writes_new(env) -> None:
     assert len(stamps) == 1
     assert {p.name: p.read_bytes() for p in stamps[0].iterdir()} == before
     assert "fresh" in (out / "aud1" / "pages.jsonl").read_text()
-    assert calls["probe"] == ["aud1.mp4"] and len(calls["transcribe"]) == 1
+    assert calls["probe"] == [] and len(calls["transcribe"]) == 1
+
+
+def test_redo_sends_mono_even_when_the_probe_would_say_stereo(env, monkeypatch) -> None:
+    """The doubled transcript already proves one signal; a level probe can read
+    noise on one channel as a stereo image, so the redo never asks it."""
+    out, _, calls, invoke = env
+    monkeypatch.setattr(probe_mod, "is_stereo", lambda path, **kw: True)
+    _sidecar(out, _echo_utterances())
+    r = invoke("--live-smoke", "aud1", "--redo-channel-duplicated")
+    assert r.exit_code == 0, r.stdout
+    assert [kw.get("multichannel") for kw in calls["transcribe"]] == [False]
 
 
 def test_failed_run_restores_byte_for_byte(env) -> None:
@@ -198,7 +209,7 @@ def test_refused_budget_restores_and_sends_nothing(env, monkeypatch) -> None:
     before = _sidecar(out, _echo_utterances())
     r = invoke("--live-smoke", "aud1", "--redo-channel-duplicated", budget="0.0001")
     assert r.exit_code == 2 and "BUDGET" in r.stdout
-    assert calls["transcribe"] == [] and calls["probe"] == ["aud1.mp4"]
+    assert calls["transcribe"] == [] and calls["probe"] == []
     assert {p.name: p.read_bytes() for p in (out / "aud1").iterdir()} == before
 
 
