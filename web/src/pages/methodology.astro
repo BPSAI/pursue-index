@@ -90,7 +90,10 @@ const cleanQc = cleanQcCoverage(
   withoutStaleCards(
     cleanQcBundle.stats,
     (cleanQcBundle as { cards?: { card_id: string; page_count: number }[] }).cards ?? [],
-    staleCardIds((qcCoverageJson as QcCoverage).cards),
+    staleCardIds(
+      (cleanQcBundle as { cards?: { card_id: string }[] }).cards ?? [],
+      (qcCoverageJson as QcCoverage).cards,
+    ),
   ),
 );
 const cleanQcAssessment = describeCleanQcAssessment(cleanQc);

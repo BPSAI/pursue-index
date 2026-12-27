@@ -34,16 +34,30 @@ export interface CleanQcCoverageStats {
   indeterminate_pages?: number;
 }
 
-/** The ids `qc-coverage` marks `stale` (its verdict is dropped from the payload). */
-export function staleCardIds(cards: readonly { card_id: string; status: string }[]): Set<string> {
-  return new Set(cards.filter((c) => c.status === "stale").map((c) => c.card_id));
+/**
+ * The stale cards: bundle card ids that `qc-coverage` does not list as
+ * `judged` or `partially_judged`. `build_qc_coverage.py` drops a stale card
+ * from the payload it publishes (it shows as unjudged), so the published
+ * coverage never carries a `stale` status; the bundle still has the card's
+ * pages, and that is where the stale set is found. A bundle card that left
+ * the manifest is likewise not counted.
+ */
+export function staleCardIds(
+  bundleCards: readonly { card_id: string }[],
+  coverageCards: readonly { card_id: string; status: string }[],
+): Set<string> {
+  const judged = new Set(
+    coverageCards.filter((c) => c.status === "judged" || c.status === "partially_judged").map((c) => c.card_id),
+  );
+  return new Set(bundleCards.filter((c) => !judged.has(c.card_id)).map((c) => c.card_id));
 }
 
 /**
  * Leave stale cards out of the bundle's aggregate stats. The bundle keeps no
  * per-card verdict split, so a stale card's pages come out of `total_pages`
- * exactly and out of `judge_ok` / `operator_review` pro rata (the unevaluated
- * counts are left as recorded).
+ * exactly and out of `judge_ok` / `operator_review` pro rata. The
+ * unevaluated counts are subsets of `operator_review`, so they shrink with it
+ * (otherwise stale pages could push them past what is left to subtract from).
  */
 export function withoutStaleCards<S extends CleanQcCoverageStats>(
   stats: S,
@@ -55,12 +69,24 @@ export function withoutStaleCards<S extends CleanQcCoverageStats>(
   const drop = Math.min(stalePages, stats.total_pages);
   const reviewDrop = Math.min(stats.operator_review, Math.round((drop * stats.operator_review) / stats.total_pages));
   const okDrop = Math.min(stats.judge_ok, drop - reviewDrop);
-  return {
+  const operatorReview = stats.operator_review - reviewDrop;
+  const keep = stats.operator_review > 0 ? operatorReview / stats.operator_review : 0;
+  let room = operatorReview;
+  const shrink = (n: number | undefined) => {
+    if (n === undefined) return undefined;
+    const v = Math.min(room, Math.round(n * keep));
+    room -= v;
+    return v;
+  };
+  const out: S = {
     ...stats,
     total_pages: stats.total_pages - drop,
     judge_ok: stats.judge_ok - okDrop,
-    operator_review: stats.operator_review - reviewDrop,
+    operator_review: operatorReview,
   };
+  if (stats.runner_errors !== undefined) out.runner_errors = shrink(stats.runner_errors);
+  if (stats.indeterminate_pages !== undefined) out.indeterminate_pages = shrink(stats.indeterminate_pages);
+  return out;
 }
 
 export interface CleanQcCoverage {
@@ -84,7 +110,7 @@ export function cleanQcCoverage(stats: CleanQcCoverageStats): CleanQcCoverage {
   const unevaluatedPages = (stats.runner_errors ?? 0) + (stats.indeterminate_pages ?? 0);
   const assessedPages = Math.max(0, stats.total_pages - unevaluatedPages);
   const operatorReview = Math.max(0, stats.operator_review - unevaluatedPages);
-  const pct = (n: number) => (assessedPages > 0 ? Math.round((n / assessedPages) * 100) : null);
+  const pct = (n: number) => (assessedPages > 0 ? Math.min(100, Math.round((n / assessedPages) * 100)) : null);
   return {
     reportsUnevaluated,
     totalPages: stats.total_pages,
@@ -93,7 +119,9 @@ export function cleanQcCoverage(stats: CleanQcCoverageStats): CleanQcCoverage {
     judgeOk: stats.judge_ok,
     operatorReview,
     judgeOkPct: pct(stats.judge_ok),
-    operatorReviewPct: pct(operatorReview),
+    // The complement, so the two always add up to 100 whatever the rounding
+    // or the clamp above did.
+    operatorReviewPct: assessedPages > 0 ? 100 - (pct(stats.judge_ok) ?? 0) : null,
   };
 }
 

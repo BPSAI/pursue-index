@@ -48,9 +48,13 @@ describe("findFacets", () => {
     const f = findFacets(entry(["aaaa000000000001", "aaaa000000000002"]), manifest, approved({ aaaa000000000001: "1946-03-02" }));
     assert.equal(f.earliestDate, "1946-03-02");
   });
-  test("an abstention row (null display date) is undated, not the manifest date", () => {
+  test("an abstention is undated, not the manifest date", () => {
+    const abstained = { entries: [{ card_id: "aaaa000000000001", display_date: null, display_date_abstention: "no evidence" }] };
+    assert.equal(findFacets(entry(["aaaa000000000001"]), manifest, abstained).earliestDate, null);
+  });
+  test("a null display date with no abstention falls back to the manifest date", () => {
     const f = findFacets(entry(["aaaa000000000001"]), manifest, approved({ aaaa000000000001: null }));
-    assert.equal(f.earliestDate, null);
+    assert.equal(f.earliestDate, "1952-08-14");
   });
   test("full manifest dates normalise to ISO", () => {
     const f = findFacets(entry(["aaaa000000000001"]), manifest, approved({}));
