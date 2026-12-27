@@ -13,13 +13,26 @@ from __future__ import annotations
 
 import json
 import os
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from pathlib import Path
 from typing import Any
 
-__all__ = ["REGISTRY_NAME", "parse_registry", "registry_problem", "warn_unavailable"]
+__all__ = ["REGISTRY_NAME", "parse_registry", "registry_lines", "registry_problem", "warn_unavailable"]
 
 REGISTRY_NAME = "data/asset-bytes-registry.jsonl"
+
+
+def registry_lines(text: str) -> Iterator[tuple[int, str]]:
+    """Yield ``(physical line number, line)`` for each non-blank line, splitting on ``\\n`` only.
+
+    JSON allows U+2028, U+2029, U+0085, a bare carriage return and other
+    separators raw inside a string, so ``str.splitlines()`` and text-mode
+    universal newlines would cut a row in two. The site reader splits the same
+    way. Stdlib only: the scripts load this file by path.
+    """
+    for number, line in enumerate(text.split("\n"), 1):
+        if line.strip():
+            yield number, line
 
 
 def parse_registry(path: Path) -> tuple[list[dict[str, Any]] | None, str | None]:
@@ -31,9 +44,7 @@ def parse_registry(path: Path) -> tuple[list[dict[str, Any]] | None, str | None]
     if not path.is_file():
         return None, "the file is missing"
     rows: list[dict[str, Any]] = []
-    for number, line in enumerate(path.read_bytes().decode("utf-8").split("\n"), 1):
-        if not line.strip():
-            continue
+    for number, line in registry_lines(path.read_bytes().decode("utf-8")):
         try:
             value = json.loads(line)
         except json.JSONDecodeError as exc:

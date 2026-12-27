@@ -16,7 +16,9 @@ __all__ = ["redact"]
 # whole). The assignment and bearer patterns allow only spaces and tabs around
 # their separator, so they never reach across a line end into the next line.
 _SECRETS = re.compile(
-    r"(?i)\b([A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*)[\"']?[ \t]*[=:][ \t]*\S+"
+    # A bare "key:" (any case) is prose, not an assignment; "key=" and compound
+    # names such as API_KEY: still match, and a token-shaped value is caught below.
+    r"(?i)\b(?!key[\"']?[ \t]*:)([A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*)[\"']?[ \t]*[=:][ \t]*\S+"
     r"|\b(?:sk|pk|rk)-[A-Za-z0-9_-]{12,}"
     r"|(?i:\bbearer[ \t]+\S+)"
     r"|\bAKIA[0-9A-Z]{16}\b"

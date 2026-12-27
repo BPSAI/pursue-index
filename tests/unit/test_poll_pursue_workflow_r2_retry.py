@@ -173,7 +173,13 @@ def _run_retry_commit(tmp_path: Path, *, rows: bool) -> str:
     git("config", "user.name", "t")
     git("config", "user.email", "t@example.com")
     (tmp_path / "main" / "scripts").mkdir()
-    shutil.copy(WORKFLOW.parents[2] / "scripts" / "registry_root.py", tmp_path / "main" / "scripts")
+    repo = WORKFLOW.parents[2]
+    # registry_root.py and its local-import closure: the shared line splitter,
+    # which loads the stdlib-only registry leaf from src/ by file path.
+    for rel in ("scripts/registry_root.py", "scripts/_registry_lines.py",
+                "src/pursue_index/release/bytes_registry.py"):
+        (tmp_path / "main" / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(repo / rel, tmp_path / "main" / rel)
     (tmp_path / "main" / "README").write_text("x")
     git("add", "-A")
     git("commit", "-qm", "base")

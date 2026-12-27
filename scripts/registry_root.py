@@ -40,6 +40,8 @@ import json
 import sys
 from pathlib import Path
 
+from _registry_lines import registry_lines
+
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REGISTRY = _REPO_ROOT / "data" / "asset-bytes-registry.jsonl"
 DEFAULT_ROOT = _REPO_ROOT / "data" / "registry-root.txt"
@@ -122,15 +124,12 @@ def read_registry_rows(registry_path: Path) -> list[dict]:
     Public — the verifier module depends on this contract.
     """
     rows: list[dict] = []
-    text = registry_path.read_text(encoding="utf-8")
+    # Bytes, not read_text: text mode would turn a bare \r into \n before the split.
+    text = registry_path.read_bytes().decode("utf-8")
     # ``row_no`` counts only non-blank lines; the error message uses
     # that number so it matches the row position the operator sees in
     # a JSONL-aware viewer.
-    row_no = 0
-    for raw in text.splitlines():
-        if not raw.strip():
-            continue
-        row_no += 1
+    for row_no, (_, raw) in enumerate(registry_lines(text), 1):
         try:
             rows.append(json.loads(raw))
         except json.JSONDecodeError as exc:

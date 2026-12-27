@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from _registry_lines import registry_lines
+
 
 def load_registry(path: Path) -> dict[str, list[dict[str, Any]]]:
     """Return ``{card_id: [row, row, ...]}`` sorted newest-last by fetched_at.
@@ -24,16 +26,13 @@ def load_registry_rows(path: Path) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     if not path.exists():
         return rows
-    with path.open() as fh:
-        for line in fh:
-            if not line.strip():
-                continue
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if row.get("card_id"):
-                rows.append(row)
+    for _, line in registry_lines(path.read_bytes().decode("utf-8")):
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if row.get("card_id"):
+            rows.append(row)
     return rows
 
 

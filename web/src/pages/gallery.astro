@@ -5,6 +5,7 @@ import { manifest } from "../data/manifest-loader";
 import photoCardIds from "../data/photo-card-ids.json";
 import displayDatesJson from "../../../data/display_dates.json";
 import { withDisplayDates } from "../components/gallery-helpers";
+import type { DisplayDateLike } from "../lib/display-date";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -53,7 +54,7 @@ const _filteredCards = manifest.cards.filter((c) => {
 // page reads) win over the manifest's incident_date for the tile year.
 const galleryCards = withDisplayDates(
   _filteredCards,
-  (displayDatesJson as { entries?: { card_id: string; display_date?: string | null }[] }).entries ?? [],
+  (displayDatesJson as { entries?: (DisplayDateLike & { card_id: string })[] }).entries ?? [],
 );
 ---
 
