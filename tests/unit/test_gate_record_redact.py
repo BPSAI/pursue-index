@@ -99,6 +99,32 @@ def test_assignment_forms_are_still_redacted() -> None:
         assert "REDACT-ME-CANARY" not in _redact(line), line
 
 
+def test_hyphenated_header_keys_are_still_redacted() -> None:
+    for line in (
+        "X-Api-Key: REDACT-ME-CANARY",
+        "Api-Key: REDACT-ME-CANARY",
+        "Ocp-Apim-Subscription-Key: REDACT-ME-CANARY",
+        "x-api-key:REDACT-ME-CANARY",
+        "X-Api-Key : REDACT-ME-CANARY",
+    ):
+        assert "REDACT-ME-CANARY" not in _redact(line), line
+
+
+def test_json_quoted_key_names_are_still_redacted() -> None:
+    for line in (
+        '{"x-api-key": "REDACT-ME-CANARY"}',
+        '{"key": "REDACT-ME-CANARY"}',
+        "{'key': 'REDACT-ME-CANARY'}",
+        '{"api_key": "REDACT-ME-CANARY"}',
+    ):
+        assert "REDACT-ME-CANARY" not in _redact(line), line
+
+
+def test_only_the_bare_unquoted_key_colon_form_is_prose() -> None:
+    for line in ("registry key: unavailable", "WARN: registry key: unavailable", "key: unavailable"):
+        assert _redact(line) == line
+
+
 def test_a_bare_key_colon_with_a_token_shaped_value_is_still_redacted() -> None:
     value = "sk-" + "A" * 20
     assert value not in _redact(f"key: {value}")

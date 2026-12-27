@@ -16,9 +16,12 @@ __all__ = ["redact"]
 # whole). The assignment and bearer patterns allow only spaces and tabs around
 # their separator, so they never reach across a line end into the next line.
 _SECRETS = re.compile(
-    # A bare "key:" (any case) is prose, not an assignment; "key=" and compound
-    # names such as API_KEY: still match, and a token-shaped value is caught below.
-    r"(?i)\b(?!key[\"']?[ \t]*:)([A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*)[\"']?[ \t]*[=:][ \t]*\S+"
+    # Only a bare, unquoted "key:" (any case) standing alone as a word is prose,
+    # not an assignment. A hyphenated header name (X-Api-Key:), a quoted JSON
+    # name ("key":, "x-api-key":), "key=" and compound names such as API_KEY:
+    # all still match, and a token-shaped value is caught below either way.
+    r"(?i)\b(?!(?<![-\"'])key[ \t]*:)"
+    r"([A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*)[\"']?[ \t]*[=:][ \t]*\S+"
     r"|\b(?:sk|pk|rk)-[A-Za-z0-9_-]{12,}"
     r"|(?i:\bbearer[ \t]+\S+)"
     r"|\bAKIA[0-9A-Z]{16}\b"
