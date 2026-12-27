@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { resolveCardDate } from "../../lib/display-date";
 import CardOcrIsland from "../../components/CardOcrIsland.tsx";
 import CardTextIntro from "../../components/CardTextIntro.tsx";
 import AgencyStamp from "../../components/AgencyStamp.astro";
@@ -182,8 +183,9 @@ const displayDateEntry: DisplayDateEntry | null = displayDateByCardId[card.card_
 // INCIDENT line; preserve the manifest's raw CSV value as a muted
 // sub-line so the override is auditable. When the curated entry is
 // an abstention, surface the abstention reason instead of a date.
-const curatedIncidentDate = displayDateEntry?.display_date ?? null;
-const curatedAbstention = displayDateEntry?.display_date_abstention ?? null;
+// One rule shared with the /finds facets (lib/display-date.ts).
+const resolvedDate = resolveCardDate(displayDateEntry, card.incident_date);
+const curatedIncidentDate = resolvedDate.kind === "curated" ? resolvedDate.value : null;
 
 const TYPE_COLORS: Record<string, { fg: string; bg: string; border: string }> = {
   PDF: {
@@ -224,11 +226,8 @@ const pairings = [
 // manifest's raw incident_date is preserved as a sub-line in the
 // fact-grid renderer when the two disagree. The curated value is
 // what /timeline plots and what citations should reference.
-const incidentLineValue: string | null = curatedIncidentDate
-  ? curatedIncidentDate
-  : curatedAbstention
-    ? "(undated — see provenance)"
-    : card.incident_date;
+const incidentLineValue: string | null =
+  resolvedDate.kind === "undated" ? "(undated — see provenance)" : resolvedDate.value;
 
 interface Fact {
   label: string;

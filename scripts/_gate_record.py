@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -53,8 +54,10 @@ class RowResult:
 
 
 class Record:
-    def __init__(self, surface: str) -> None:
+    def __init__(self, surface: str, redact: Callable[[str], str] | None = None) -> None:
         self.surface = surface
+        # The scrubber for output tails, applied before a tail is stored.
+        self._redact = redact or (lambda text: text)
         self.rows: list[RowResult] = []
         self.blocked = False
 
@@ -65,6 +68,9 @@ class Record:
               planned: bool = False) -> list[str]:
         """Record ``group``'s rows for exit ``code``; return the lines to print."""
         lines: list[str] = []
+        # Redact the joined text once: a private key spans lines, so a
+        # line-by-line pass never sees its BEGIN..END block whole.
+        tail = self._redact("\n".join(tail)).split("\n") if tail else []
         warned = [ln for ln in tail if "WARN" in ln]
         for r in group.rows:
             res = RowResult(r.id, r.cls, r.cmd, "planned" if planned else "pass", code)

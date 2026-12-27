@@ -24,5 +24,29 @@ def test_every_baselined_script_is_run_by_a_workflow_makefile_or_runbook() -> No
         path = entry["file"]
         assert path.startswith("scripts/") and entry["kind"] == "module", entry
         assert (REPO_ROOT / path).is_file(), path
-        assert any(f"python {path}" in text or f"$(PYTHON) {path}" in text
-                   for text in runners), f"{path} is baselined but nothing runs it"
+        assert any(runs(path, text) for text in runners), f"{path} is baselined but nothing runs it"
+
+
+def runs(path: str, text: str) -> bool:
+    """Whether ``text`` (a workflow, the Makefile or a runbook) runs ``path``.
+
+    The forms in use: ``python <path>``, ``$(PYTHON) <path>``, the isolated
+    ``python3 -I <path>``, and a workflow that runs the base branch's copy
+    (``git show "$BASE_SHA:<path>" > <tmp>`` then ``python3 -I <tmp>``).
+    """
+    if any(f"{cmd} {path}" in text for cmd in ("python", "$(PYTHON)", "python3 -I", "python3")):
+        return True
+    return f'git show "$BASE_SHA:{path}" >' in text and "python3 -I" in text
+
+
+def test_a_script_nothing_runs_is_not_counted_as_run() -> None:
+    assert not runs("scripts/x.py", "echo scripts/x.py\nscripts/x.py --help")
+    assert not runs("scripts/x.py", "python3 -I scripts/other.py")
+    assert not runs("scripts/x.py", 'git show "$BASE_SHA:scripts/x.py" > copy.py')
+
+
+def test_each_run_form_counts() -> None:
+    assert runs("scripts/x.py", "python scripts/x.py --a")
+    assert runs("scripts/x.py", "$(PYTHON) scripts/x.py")
+    assert runs("scripts/x.py", "python3 -I scripts/x.py --repo r")
+    assert runs("scripts/x.py", 'git show "$BASE_SHA:scripts/x.py" > "$c"; python3 -I "$c"')

@@ -47,24 +47,43 @@ class Step:
     has_if: bool = False
 
 
+def _test(word: str, defined: Mapping[str, str]) -> bool | None:
+    """The value of one ``if...`` line under ``defined``; None when unknown."""
+    m = _EMPTY_TEST.match(word)
+    if not m or m.group(2) not in defined:
+        return None
+    return (defined[m.group(2)] == "") == (m.group(1) == "ifeq")
+
+
 def _active_lines(lines: list[str], defined: Mapping[str, str]) -> list[str]:
     """Blank out lines in an ``ifeq``/``ifneq ($(VAR),)`` branch that ``defined``
-    switches off. Any other conditional keeps both branches."""
-    stack: list[bool | None] = []
+    switches off. Any other conditional keeps both branches. A chained
+    ``else ifeq``/``else ifneq`` is a branch of the same conditional: it is on
+    only when no earlier branch is, and unknown when an earlier one is unknown."""
+    # Per open conditional: [this branch (None = unknown), an earlier branch is
+    # on, an earlier branch is unknown].
+    stack: list[list[bool | None]] = []
     out = []
     for line in lines:
         word = "" if line.startswith("\t") else line.strip()
         if word.startswith(("ifeq", "ifneq", "ifdef", "ifndef")):
-            m = _EMPTY_TEST.match(word)
-            on = None if not m or m.group(2) not in defined else (
-                (defined[m.group(2)] == "") == (m.group(1) == "ifeq"))
-            stack.append(on)
-        elif word == "else" and stack:
-            stack[-1] = None if stack[-1] is None else not stack[-1]
+            on = _test(word, defined)
+            stack.append([on, on is True, on is None])
+        elif (word == "else" or re.match(r"else\s+if(eq|neq|def|ndef)\b", word)) and stack:
+            frame = stack[-1]
+            on = True if word == "else" else _test(word.split(None, 1)[1], defined)
+            if frame[1]:
+                frame[0] = False
+            elif frame[2]:
+                frame[0] = None
+            else:
+                frame[0] = on
+            frame[1] = frame[1] or frame[0] is True
+            frame[2] = frame[2] or frame[0] is None
         elif word == "endif" and stack:
             stack.pop()
         else:
-            out.append(line if False not in stack else "")
+            out.append(line if all(f[0] is not False for f in stack) else "")
             continue
         out.append("")
     return out

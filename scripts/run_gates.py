@@ -38,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import argparse
+import importlib.util
 import os
 import re
 import shlex
@@ -45,10 +46,31 @@ import shutil
 import subprocess
 import tempfile
 from collections import deque
+from collections.abc import Callable
 
 import _gate_plan as gp
 import _gate_record as rec
 from _gate_record import annotation, escape_data, escape_property  # noqa: F401
+
+
+def _load_redact() -> Callable[[str], str]:
+    """``redact`` from its stdlib-only module, loaded by path.
+
+    Importing it as ``pursue_index.tranche_autopilot._redact`` would run the
+    package ``__init__`` files (structlog, settings), against ``_gate_plan``'s
+    stdlib-plus-PyYAML rule. Only the stored output tail is redacted (see
+    ``run``); live output passes through unchanged, by design.
+    """
+    path = gp.REPO / "src" / "pursue_index" / "tranche_autopilot" / "_redact.py"
+    spec = importlib.util.spec_from_file_location("_gate_redact", path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod.redact
+
+
+redact = _load_redact()
 
 SURFACES = ("ship-ready", "release-gate", "autopilot")
 _TAIL = 40
@@ -101,7 +123,9 @@ def _dry_run(group: gp.Group, env: dict[str, str]) -> int:
 
 
 def run(groups: list[gp.Group], surface: str, dry_run: bool) -> rec.Record:
-    record = rec.Record(surface)
+    # Only the stored tail is redacted; what the child prints is passed
+    # through live and unchanged (see ``_execute``).
+    record = rec.Record(surface, redact)
     with tempfile.TemporaryDirectory(prefix="run-gates-") as tmp:
         _write_shims(Path(tmp))
         env = _child_env(Path(tmp))

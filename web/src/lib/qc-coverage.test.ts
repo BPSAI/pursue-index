@@ -8,7 +8,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { describeQcCoverage, type QcCoverage, type QcCoverageCard } from "./qc-coverage.ts";
+import { cleanQcCoverage } from "./clean-qc-coverage.ts";
+import { describeQcCoverage, staleCardIds, withoutStaleCards, type QcCoverage, type QcCoverageCard } from "./qc-coverage.ts";
 
 function card(card_id: string, asset_types: string[], status: string, vision?: number[]): QcCoverageCard {
   return vision
@@ -182,15 +183,9 @@ test("describeQcCoverage: a second-engine agreement is reported apart from page-
   );
 });
 
-test("describeQcCoverage: stale cards are called out, not counted as judged", () => {
-  const doc = payload([
-    card("p1", ["PDF"], "judged"),
-    card("p2", ["PDF"], "stale"),
-    card("p3", ["PDF"], "stale"),
-  ]);
-  const lines = describeQcCoverage(doc);
-  assert.match(lines[0], /^Of 3 cards, 1 is QC-judged/);
-  assert.ok(lines.some((l) => /2 cards? .*(changed|stale)/i.test(l)), lines.join("\n"));
+test("describeQcCoverage: no 'changed since' line (stale cards are dropped upstream)", () => {
+  const doc = payload([card("p1", ["PDF"], "judged")]);
+  assert.ok(!describeQcCoverage(doc).some((l) => /changed since/i.test(l)));
 });
 
 test("the published coverage text denies verification only for audio transcripts", () => {
@@ -205,4 +200,23 @@ test("the published coverage text denies verification only for audio transcripts
     assert.doesNotMatch(line, /\bnot\b[^.;]*\b(verified|reviewed)\b|\bun(verified|reviewed)\b/i);
   }
   assert.ok(lines.some((l) => /^\d+ audio transcripts? (is|are) not yet independently verified\.$/.test(l)));
+});
+
+test("staleCardIds: partially_judged cards are not stale", () => {
+  const stale = staleCardIds(
+    [{ card_id: "a" }, { card_id: "b" }, { card_id: "c" }],
+    [{ card_id: "a", status: "judged" }, { card_id: "b", status: "partially_judged" }, { card_id: "c", status: "unverified_other" }],
+  );
+  assert.deepEqual([...stale], ["c"]);
+});
+
+test("withoutStaleCards: percentages still add up to 100 when stale pages exceed the clamp", () => {
+  const stats = { total_pages: 100, judge_ok: 60, operator_review: 40, runner_errors: 30, indeterminate_pages: 0 };
+  const cards = [{ card_id: "a", page_count: 50 }, { card_id: "b", page_count: 50 }];
+  const c = cleanQcCoverage(withoutStaleCards(stats, cards, new Set(["b"])));
+  assert.equal(c.judgeOkPct! + c.operatorReviewPct!, 100);
+  assert.ok(c.judgeOkPct! <= 100);
+  // The clamp itself must not be what balances the books.
+  const clamped = cleanQcCoverage({ total_pages: 50, judge_ok: 30, operator_review: 20, runner_errors: 30 });
+  assert.equal(clamped.judgeOkPct! + clamped.operatorReviewPct!, 100);
 });

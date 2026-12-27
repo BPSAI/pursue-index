@@ -17,7 +17,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 _COPIED = ("Makefile", "scripts/run_gates.py", "scripts/_gate_plan.py",
-           "scripts/_gate_record.py", "src/pursue_index/gates/registry.py")
+           "scripts/_gate_record.py", "src/pursue_index/gates/registry.py",
+           "src/pursue_index/tranche_autopilot/_redact.py")
 # An outer make (ship-ready runs this suite) passes its variables down.
 _LEAKED = ("MAKEFLAGS", "MFLAGS", "MAKEOVERRIDES", "MAKELEVEL", "GNUMAKEFLAGS",
            "INTERMEDIATES_LABEL", "RUN_GATES", "GITHUB_ACTIONS")

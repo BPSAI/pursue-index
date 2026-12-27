@@ -15,12 +15,14 @@ is not exactly ``warn``.
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 RULE = "scripts/workflow_tests_mode.py"
+SHA_RE = re.compile(r"[0-9a-f]{40}")
 REPO = Path.cwd()  # the runner starts every command at the repository root
 
 
@@ -33,6 +35,8 @@ def decide_mode(cwd: Path, event: str | None, base: str | None, head: str | None
     """``warn`` only for a pull request whose diff the base's rule calls data."""
     if event != "pull_request" or not base or not head:
         return "block"
+    if not (SHA_RE.fullmatch(base) and SHA_RE.fullmatch(head)):
+        return "block"  # only full lowercase object ids reach git
     rule = _git(cwd, "show", f"{base}:{RULE}")
     diff = _git(cwd, "diff", "--no-renames", "--name-only", "-z", f"{base}...{head}")
     if rule.returncode != 0 or diff.returncode != 0 or not diff.stdout:

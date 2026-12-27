@@ -167,8 +167,12 @@ def anthropic_credential_works(
     env: Mapping[str, str] | None = None,
     *,
     client_factory: Callable[..., Any] | None = None,
-) -> bool | str:
-    """Whether the credential authenticates: ``True``, else a path-free cause.
+) -> str | None:
+    """Whether the credential authenticates: ``None`` when it does, else a path-free cause.
+
+    ``None`` on success and a non-empty string on failure, so a failure is
+    truthy and success is falsy: ``if anthropic_credential_works(...)`` means
+    "refused".
 
     Resolves the credential as ``anthropic_credential_present`` does, then sends
     ONE free request (``client.models.list(limit=1)``, no retries, 10 s timeout)
@@ -208,7 +212,7 @@ def anthropic_credential_works(
         return _NO_CREDENTIAL if str(exc) == _NO_CREDENTIAL else _NOT_SIGNED_IN
     except Exception as exc:  # noqa: BLE001 - every failure refuses, none echoes
         return _failure_cause(exc)
-    return True
+    return None
 
 
 def _profile_builds_a_client(credential: dict[str, str]) -> bool:

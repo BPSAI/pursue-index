@@ -55,7 +55,7 @@ export function cleanQcCoverage(stats: CleanQcCoverageStats): CleanQcCoverage {
   const unevaluatedPages = (stats.runner_errors ?? 0) + (stats.indeterminate_pages ?? 0);
   const assessedPages = Math.max(0, stats.total_pages - unevaluatedPages);
   const operatorReview = Math.max(0, stats.operator_review - unevaluatedPages);
-  const pct = (n: number) => (assessedPages > 0 ? Math.round((n / assessedPages) * 100) : null);
+  const pct = (n: number) => (assessedPages > 0 ? Math.min(100, Math.round((n / assessedPages) * 100)) : null);
   return {
     reportsUnevaluated,
     totalPages: stats.total_pages,
@@ -64,7 +64,9 @@ export function cleanQcCoverage(stats: CleanQcCoverageStats): CleanQcCoverage {
     judgeOk: stats.judge_ok,
     operatorReview,
     judgeOkPct: pct(stats.judge_ok),
-    operatorReviewPct: pct(operatorReview),
+    // The complement, so the two always add up to 100 whatever the rounding
+    // or the clamp above did.
+    operatorReviewPct: assessedPages > 0 ? 100 - (pct(stats.judge_ok) ?? 0) : null,
   };
 }
 
@@ -82,3 +84,4 @@ export function describeCleanQcAssessment(c: CleanQcCoverage): string {
     `${c.unevaluatedPages.toLocaleString("en-US")} could not be evaluated.`
   );
 }
+

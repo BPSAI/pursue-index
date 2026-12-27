@@ -86,3 +86,20 @@ def pdf_health_cmd(
     # stdout is consumed by a downstream pipe.
     print(pdf_health.format_fail(result), file=sys.stderr, flush=True)
     raise typer.Exit(code=1)
+
+
+@ops_app.command("finds-validate")
+def finds_validate_cmd(
+    paths: list[str] = typer.Argument(
+        None, help="Finds entries to check (default: every entry in web/src/content/finds/)."
+    ),
+    strict: bool = typer.Option(False, "--strict", help="Density findings fail too."),
+) -> None:
+    """Validate finds entries (structure, density and cross-entry overlap).
+
+    The same check the gate registry runs as ``python -m pursue_index.finds_validator``.
+    """
+    from pursue_index import finds_validator
+
+    argv = (["--strict"] if strict else []) + list(paths or [])
+    raise typer.Exit(code=finds_validator.main(argv))

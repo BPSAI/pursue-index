@@ -41,12 +41,11 @@ def main(
     parser.add_argument("--concurrency", type=int, default=None)
     args = parser.parse_args(argv)
     raw = env.get("PURSUE_OCR_LLM_CONCURRENCY", "")
+    credential_problem = anthropic_credential_works(env, client_factory=client_factory)
     result = preflight_ocr(
         engine=args.engine or env.get("PURSUE_OCR_ENGINE"),
         concurrency=args.concurrency if args.concurrency is not None else (int(raw) if raw.isascii() and raw.isdigit() else None),
-        anthropic_credential_present=anthropic_credential_works(
-            env, client_factory=client_factory
-        ),
+        anthropic_credential_present=True if credential_problem is None else credential_problem,
     )
     print(result)
     return 0 if result.ok else 1

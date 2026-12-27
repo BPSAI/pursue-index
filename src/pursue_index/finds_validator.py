@@ -172,13 +172,16 @@ def _has_methodology_block(body: str) -> bool:
     return bool(_METHODOLOGY_HEADING_PATTERN.search(body))
 
 
+MISSING_FRONTMATTER_MESSAGE = "missing frontmatter block (expected `---` delimiters at top)"
+
+
 def blocking_errors(errors: list[str]) -> list[str]:
     """The errors that mean the entry would not build: no frontmatter block, or
     a field the site schema requires is missing. The rest are density findings."""
     return [
         e
         for e in errors
-        if e.startswith("missing frontmatter block")
+        if e == MISSING_FRONTMATTER_MESSAGE
         or any(e == _missing_field_message(f) for f in _SCHEMA_REQUIRED_FIELDS)
     ]
 
@@ -208,7 +211,7 @@ def validate_finds_entry(text: str, *, published: PublishedText | None = None) -
 
     fm_text = _extract_frontmatter(text)
     if fm_text is None:
-        errors.append("missing frontmatter block (expected `---` delimiters at top)")
+        errors.append(MISSING_FRONTMATTER_MESSAGE)
         body = text
     else:
         present = _frontmatter_fields(fm_text)
@@ -276,8 +279,9 @@ def _format_report(path: Path, result: dict[str, Any], strict: bool = True) -> s
     return "\n".join(lines)
 
 
-def main() -> int:
-    """CLI entry: `python -m pursue_index.finds_validator <path...>`.
+def main(argv: list[str] | None = None) -> int:
+    """CLI entry: `python -m pursue_index.finds_validator <path...>`, or
+    `pursue ops finds-validate <path...>` (which passes ``argv``).
 
     Exits 0 unless an entry would break the build (no frontmatter block, or a
     field the site schema requires is missing) or the overlap check fails;
@@ -290,7 +294,7 @@ def main() -> int:
     import sys
 
     corpus = sorted((_resolve_repo_root() / "web" / "src" / "content" / "finds").glob("*.mdx"))
-    args = sys.argv[1:]
+    args = sys.argv[1:] if argv is None else list(argv)
     strict = "--strict" in args
     given = [a for a in args if a != "--strict"]
     paths = [Path(a) for a in given] if given else corpus

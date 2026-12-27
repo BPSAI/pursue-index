@@ -20,7 +20,8 @@ from pursue_index.tranche_autopilot.outcome import AutopilotStopError, ExitCode
 from pursue_index.tranche_autopilot.result import Step
 from pursue_index.tranche_autopilot.runner import Runner
 
-__all__ = ["file_problem", "os_error_problem", "probe_argv", "run_ship_ready",
+__all__ = ["file_problem", "os_error_problem", "probe_argv", "resolved_python",
+           "run_ship_ready",
           "ship_python_problem"]
 
 _PROBE = ("import pathlib, pursue_index; "
@@ -52,11 +53,23 @@ def file_problem(python: Path | None) -> str | None:
         return "no ship interpreter given"
     if not python.is_absolute():
         return f"--ship-python {python} is not an absolute path"
-    if not python.is_file():
-        return _unlaunchable(python, "FileNotFoundError")
-    if not python.stat().st_mode & _EXEC_BITS:
-        return _unlaunchable(python, "PermissionError")
+    try:
+        if not python.is_file():
+            return _unlaunchable(python, "FileNotFoundError")
+        if not python.stat().st_mode & _EXEC_BITS:
+            return _unlaunchable(python, "PermissionError")
+    except OSError as exc:
+        return os_error_problem(python, exc)
     return None
+
+
+def resolved_python(python: Path) -> Path:
+    """``python`` with its directory resolved, resolved once for probe and launch.
+
+    The file name is kept: a virtualenv's ``bin/python`` is a symlink whose own
+    resolution would leave the venv.
+    """
+    return python.parent.resolve() / python.name
 
 
 def os_error_problem(python: Path, exc: OSError) -> str:
@@ -77,6 +90,7 @@ def ship_python_problem(runner: Runner, repo_root: Path, python: Path | None,
     if problem is None:
         assert python is not None
         try:
+            python = resolved_python(python)
             result = runner(probe_argv(python), cwd=repo_root, timeout=_PROBE_TIMEOUT_S, env=env)
         except OSError as exc:
             problem = os_error_problem(python, exc)
@@ -103,6 +117,7 @@ def run_ship_ready(runner: Runner, repo_root: Path, step: Step, env: Mapping[str
     problem = file_problem(python)
     if problem is None:
         try:
+            python = resolved_python(python)
             run_entry(runner, repo_root, step, env, timeout, warnings, python=str(python))
             return
         except OSError as exc:

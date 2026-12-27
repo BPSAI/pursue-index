@@ -16,6 +16,8 @@
  *   - "videos" only when every no-text card is a video-only card.
  */
 
+import type { CleanQcCoverageStats } from "./clean-qc-coverage.ts";
+
 export interface QcCoverageCard {
   card_id: string;
   asset_types: string[];
@@ -130,14 +132,6 @@ export function describeQcCoverage(doc: QcCoverage): string[] {
     );
   }
 
-  const stale = n("stale");
-  if (stale > 0) {
-    lines.push(
-      `${count(stale, "card", "cards")} ${verb(stale, "has", "have")} changed since the QC sweep ` +
-        `and ${verb(stale, "is", "are")} not counted as judged until re-judged.`,
-    );
-  }
-
   const noText = n("no_text");
   if (noText > 0) {
     const allVideo = doc.cards
@@ -167,3 +161,59 @@ export function describeQcCoverage(doc: QcCoverage): string[] {
 
   return lines;
 }
+
+/**
+ * The stale cards: bundle card ids that `qc-coverage` does not list as
+ * `judged` or `partially_judged`. `build_qc_coverage.py` drops a stale card
+ * from the payload it publishes (it shows as unjudged), so the published
+ * coverage never carries a `stale` status; the bundle still has the card's
+ * pages, and that is where the stale set is found. A bundle card that left
+ * the manifest is likewise not counted.
+ */
+export function staleCardIds(
+  bundleCards: readonly { card_id: string }[],
+  coverageCards: readonly { card_id: string; status: string }[],
+): Set<string> {
+  const judged = new Set(
+    coverageCards.filter((c) => c.status === "judged" || c.status === "partially_judged").map((c) => c.card_id),
+  );
+  return new Set(bundleCards.filter((c) => !judged.has(c.card_id)).map((c) => c.card_id));
+}
+
+/**
+ * Leave stale cards out of the bundle's aggregate stats. The bundle keeps no
+ * per-card verdict split, so a stale card's pages come out of `total_pages`
+ * exactly and out of `judge_ok` / `operator_review` pro rata. The
+ * unevaluated counts are subsets of `operator_review`, so they shrink with it
+ * (otherwise stale pages could push them past what is left to subtract from).
+ */
+export function withoutStaleCards<S extends CleanQcCoverageStats>(
+  stats: S,
+  bundleCards: readonly { card_id: string; page_count: number }[],
+  stale: ReadonlySet<string>,
+): S {
+  const stalePages = bundleCards.reduce((n, c) => n + (stale.has(c.card_id) ? c.page_count : 0), 0);
+  if (stalePages <= 0 || stats.total_pages <= 0) return stats;
+  const drop = Math.min(stalePages, stats.total_pages);
+  const reviewDrop = Math.min(stats.operator_review, Math.round((drop * stats.operator_review) / stats.total_pages));
+  const okDrop = Math.min(stats.judge_ok, drop - reviewDrop);
+  const operatorReview = stats.operator_review - reviewDrop;
+  const keep = stats.operator_review > 0 ? operatorReview / stats.operator_review : 0;
+  let room = operatorReview;
+  const shrink = (n: number | undefined) => {
+    if (n === undefined) return undefined;
+    const v = Math.min(room, Math.round(n * keep));
+    room -= v;
+    return v;
+  };
+  const out: S = {
+    ...stats,
+    total_pages: stats.total_pages - drop,
+    judge_ok: stats.judge_ok - okDrop,
+    operator_review: operatorReview,
+  };
+  if (stats.runner_errors !== undefined) out.runner_errors = shrink(stats.runner_errors);
+  if (stats.indeterminate_pages !== undefined) out.indeterminate_pages = shrink(stats.indeterminate_pages);
+  return out;
+}
+

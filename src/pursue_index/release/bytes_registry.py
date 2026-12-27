@@ -15,27 +15,38 @@ import json
 import os
 from collections.abc import Mapping
 from pathlib import Path
+from typing import Any
 
-__all__ = ["REGISTRY_NAME", "registry_problem", "warn_unavailable"]
+__all__ = ["REGISTRY_NAME", "parse_registry", "registry_problem", "warn_unavailable"]
 
 REGISTRY_NAME = "data/asset-bytes-registry.jsonl"
 
 
-def registry_problem(path: Path) -> str | None:
-    """Why the registry at ``path`` cannot be read whole, or ``None`` if it can."""
+def parse_registry(path: Path) -> tuple[list[dict[str, Any]] | None, str | None]:
+    """``(rows, None)``, or ``(None, problem)`` when the registry is unusable whole.
+
+    Lines split on a newline only, as the site reader does, so a bare carriage
+    return gives the same line numbers on both sides.
+    """
     if not path.is_file():
-        return "the file is missing"
-    lines = path.read_text(encoding="utf-8").splitlines()
-    for number, line in enumerate(lines, 1):
+        return None, "the file is missing"
+    rows: list[dict[str, Any]] = []
+    for number, line in enumerate(path.read_bytes().decode("utf-8").split("\n"), 1):
         if not line.strip():
             continue
         try:
             value = json.loads(line)
         except json.JSONDecodeError as exc:
-            return f"line {number} is not valid JSON ({exc.msg})"
+            return None, f"line {number} is not valid JSON ({exc.msg})"
         if not isinstance(value, dict):
-            return f"line {number} is not a JSON object"
-    return None
+            return None, f"line {number} is not a JSON object"
+        rows.append(value)
+    return rows, None
+
+
+def registry_problem(path: Path) -> str | None:
+    """Why the registry at ``path`` cannot be read whole, or ``None`` if it can."""
+    return parse_registry(path)[1]
 
 
 def warn_unavailable(problem: str, skipped: str,
