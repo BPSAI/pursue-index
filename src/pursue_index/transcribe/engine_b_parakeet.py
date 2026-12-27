@@ -21,6 +21,7 @@ built, so the rest of ``pursue`` runs without them. Install them with the
 
 from __future__ import annotations
 
+import os
 import subprocess
 from collections.abc import Callable
 from pathlib import Path
@@ -101,6 +102,11 @@ class ParakeetEngine:
 
 def load_parakeet(device: str = "cuda") -> ChunkFn:
     """Load the pinned model and return a greedy per-chunk transcriber."""
+    # With the ``kernels`` package present, transformers 5.x fetches and runs
+    # layer kernels from the Hub at model load, at a floating version. That
+    # runs newly fetched code on every load, so force it off, overriding any
+    # inherited value, before transformers is imported.
+    os.environ["USE_HUB_KERNELS"] = "NO"
     import torch
     from transformers import AutoModelForTDT, AutoProcessor
 
