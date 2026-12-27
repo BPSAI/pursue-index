@@ -269,3 +269,76 @@ def test_a_pages_only_genuine_transcript_is_still_refused(tmp_path: Path) -> Non
                 for i in range(60)]
     _pages_only_sidecar(tmp_path / "out", dialogue)
     assert "passes the channel-duplication check" in (redo_refusal("aud1", tmp_path / "out", repo) or "")
+
+
+# --- crash-safe restore ------------------------------------------------------
+
+
+def _snapshot(card: Path) -> dict[str, bytes]:
+    return {p.name: p.read_bytes() for p in card.iterdir()}
+
+
+def _superseded_card(tmp_path: Path):
+    from pursue_index.transcribe.redo import supersede_sidecar
+
+    out = tmp_path / "out"
+    before = _sidecar(out, _echo_utterances())
+    card = out / "aud1"
+    superseded = supersede_sidecar(card)
+    # What a failed run leaves behind.
+    (card / "pages.jsonl").write_text("partial")
+    (card / "stray.txt").write_text("junk")
+    return card, superseded, before
+
+
+def test_normal_restore_leaves_no_marker(tmp_path: Path) -> None:
+    from pursue_index.transcribe.redo import restore_sidecar
+
+    card, superseded, before = _superseded_card(tmp_path)
+    restore_sidecar(card, superseded)
+    assert _snapshot(card) == before
+    assert not (card / "superseded").exists()
+
+
+def test_crash_mid_restore_is_healed_byte_for_byte(tmp_path: Path, monkeypatch) -> None:
+    import os
+
+    from pursue_index.transcribe.redo import complete_interrupted_restore, restore_sidecar
+
+    card, superseded, before = _superseded_card(tmp_path)
+    real, moves = os.replace, []
+
+    def flaky(src, dst):
+        if moves:
+            raise OSError("crash")
+        moves.append(src)
+        real(src, dst)
+
+    monkeypatch.setattr(os, "replace", flaky)
+    with pytest.raises(OSError):
+        restore_sidecar(card, superseded)
+    assert (card / "superseded" / "RESTORING").exists()
+    monkeypatch.setattr(os, "replace", real)
+    assert complete_interrupted_restore(card) is True
+    assert _snapshot(card) == before
+    assert not (card / "superseded").exists()
+
+
+def test_no_marker_means_no_change(tmp_path: Path) -> None:
+    from pursue_index.transcribe.redo import complete_interrupted_restore
+
+    out = tmp_path / "out"
+    before = _sidecar(out, _echo_utterances())
+    assert complete_interrupted_restore(out / "aud1") is False
+    assert _snapshot(out / "aud1") == before
+
+
+def test_next_redo_attempt_heals_a_leftover_marker(tmp_path: Path) -> None:
+    from pursue_index.transcribe.redo import redo_refusal
+
+    card, superseded, before = _superseded_card(tmp_path)
+    (card / "superseded" / "RESTORING").write_text(superseded.name + "\n")
+    repo = tmp_path / "repo"
+    (repo / "web/src/content/finds").mkdir(parents=True)
+    assert redo_refusal("aud1", tmp_path / "out", repo) is None
+    assert _snapshot(card) == before
