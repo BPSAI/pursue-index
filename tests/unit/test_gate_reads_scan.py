@@ -194,3 +194,43 @@ def test_the_scan_sees_the_registry_reads_the_warn_rows_declare() -> None:
                      ("web-test-card-provenance", "npm script 'test:card-provenance'")):
         assert f"row {row!r} reaches 'asset-bytes-registry.jsonl' in web/scripts/" in found, row
         assert via in found, via
+
+
+def test_a_chained_else_ifeq_keeps_exactly_the_active_branch(tmp_path: Path) -> None:
+    from tests.support.gate_surfaces import make_target
+
+    mk = tmp_path / "Makefile"
+    mk.write_text(
+        "t:\n"
+        "ifeq ($(A),)\n\t@echo a\n"
+        "else ifneq ($(B),)\n\t@echo b\n"
+        "else ifeq ($(C),)\n\t@echo c\n"
+        "else\n\t@echo d\nendif\n", encoding="utf-8")
+
+    def recipe(**defined: str) -> list[str]:
+        return make_target(mk, "t", defined)[1]
+
+    assert recipe(A="", B="x", C="") == ["@echo a"]
+    assert recipe(A="1", B="x", C="") == ["@echo b"]
+    assert recipe(A="1", B="", C="") == ["@echo c"]
+    assert recipe(A="1", B="", C="x") == ["@echo d"]
+    # An earlier branch left unknown keeps every later one.
+    assert recipe(A="1", C="") == ["@echo b", "@echo c", "@echo d"]
+
+
+def test_make_dash_c_and_dash_f_follow_that_makefile(tmp_path: Path) -> None:
+    _write(tmp_path, "Makefile", "target:\n\t@echo 'root target'\n")
+    _write(tmp_path, "sub/Makefile", "target:\n\t@python scripts/in_sub.py\n")
+    _write(tmp_path, "sub/scripts/in_sub.py", "'BACKUP_R2_KEY'\n")
+    _write(tmp_path, "other.mk", "target:\n\t@python o.py\n")
+    _write(tmp_path, "o.py", "'r2-mirror'\n")
+    reg = _registry(tmp_path,
+                    {"id": "c", "cmd": "make -C sub target", "reads": "[x]"},
+                    {"id": "f", "cmd": "make -f other.mk target", "reads": "[x]"})
+    found = scan.undeclared_reads(reg, tmp_path)
+    assert found == [
+        "row 'c' reaches 'BACKUP_R2_' in sub/scripts/in_sub.py "
+        "(via make target 'target'); no row with its cmd declares it in reads",
+        "row 'f' reaches 'r2-mirror' in o.py "
+        "(via make target 'target'); no row with its cmd declares it in reads",
+    ]
