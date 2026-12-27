@@ -52,3 +52,29 @@ def test_single_line_token_canary_is_still_redacted() -> None:
     stored = _stored_tail(["ok line", "API_TOKEN=FAKE-CANARY-TOKEN"])
     assert stored[0] == "ok line"
     assert "FAKE-CANARY-TOKEN" not in stored[1]
+
+
+def _warn_lines(tail: list[str]) -> list[str]:
+    row = SimpleNamespace(id="w1", cls="warn", cmd="x", reason="why")
+    group = SimpleNamespace(rows=[row], blocks=True)
+    record = _rec.Record("test", _redact)
+    record.judge(group, 0, tail)
+    return record.rows[0].warn_lines
+
+
+def test_an_assignment_secret_does_not_eat_the_next_warn_line() -> None:
+    tail = ["API_TOKEN=FAKE-CANARY-TOKEN", "WARN: registry unavailable, keeping committed payload"]
+    stored = _stored_tail(tail)
+    assert "FAKE-CANARY-TOKEN" not in stored[0]
+    assert stored[1] == "WARN: registry unavailable, keeping committed payload"
+    assert _warn_lines(tail) == ["WARN: registry unavailable, keeping committed payload"]
+
+
+def test_an_empty_assignment_does_not_reach_across_the_newline() -> None:
+    tail = ["API_TOKEN=", "WARN: next line stays whole"]
+    assert _warn_lines(tail) == ["WARN: next line stays whole"]
+
+
+def test_a_bearer_secret_does_not_eat_the_next_warn_line() -> None:
+    tail = ["Authorization: Bearer", "WARN: next line stays whole"]
+    assert _warn_lines(tail) == ["WARN: next line stays whole"]

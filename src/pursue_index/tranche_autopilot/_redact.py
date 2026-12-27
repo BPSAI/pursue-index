@@ -12,10 +12,13 @@ import re
 __all__ = ["redact"]
 
 # Child output lands in ``steps[].detail``; mask anything shaped like a secret.
+# Callers may pass several lines joined by "\n" (so a private key block is seen
+# whole). The assignment and bearer patterns allow only spaces and tabs around
+# their separator, so they never reach across a line end into the next line.
 _SECRETS = re.compile(
-    r"(?i)\b([A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*)[\"']?\s*[=:]\s*\S+"
+    r"(?i)\b([A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*)[\"']?[ \t]*[=:][ \t]*\S+"
     r"|\b(?:sk|pk|rk)-[A-Za-z0-9_-]{12,}"
-    r"|(?i:\bbearer\s+\S+)"
+    r"|(?i:\bbearer[ \t]+\S+)"
     r"|\bAKIA[0-9A-Z]{16}\b"
     r"|(?<=://)[^/\s:@]+:[^@\s]+(?=@)"
     # Prefixed tokens a child can print: GitHub (git, gh), Voyage, Slack. The
