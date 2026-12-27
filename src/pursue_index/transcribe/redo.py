@@ -9,7 +9,6 @@ cites its pages. The old files are moved (never deleted) into
 from __future__ import annotations
 
 import json
-import logging
 import os
 import re
 import shutil
@@ -17,6 +16,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
+from pursue_index import get_logger
 from pursue_index.transcribe.anchors import find_citations
 from pursue_index.transcribe.pages import _read_meta
 from pursue_index.transcribe.run import looks_channel_duplicated
@@ -24,7 +24,7 @@ from pursue_index.transcribe.utterances_store import read_utterances
 
 SUPERSEDED_DIR = "superseded"
 RESTORING_MARKER = "RESTORING"
-_log = logging.getLogger(__name__)
+_log = get_logger(__name__)
 
 # A rendered page block: "<label>: <text>" (``pages._render_block``), blocks
 # separated by a blank line; a one-letter diarization label renders as
@@ -141,7 +141,7 @@ def complete_interrupted_restore(card_dir: Path) -> bool:
         return False
     superseded = card_dir / SUPERSEDED_DIR / lines[0]
     _finish_restore(card_dir, superseded, lines[1:])
-    _log.info("healed interrupted restore of %s from %s", card_dir.name, lines[0])
+    _log.info("transcribe.redo.restore_healed", card_id=card_dir.name, superseded=lines[0])
     return True
 
 
