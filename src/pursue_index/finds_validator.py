@@ -279,8 +279,9 @@ def _format_report(path: Path, result: dict[str, Any], strict: bool = True) -> s
     return "\n".join(lines)
 
 
-def main() -> int:
-    """CLI entry: `python -m pursue_index.finds_validator <path...>`.
+def main(argv: list[str] | None = None) -> int:
+    """CLI entry: `python -m pursue_index.finds_validator <path...>`, or
+    `pursue ops finds-validate <path...>` (which passes ``argv``).
 
     Exits 0 unless an entry would break the build (no frontmatter block, or a
     field the site schema requires is missing) or the overlap check fails;
@@ -293,7 +294,7 @@ def main() -> int:
     import sys
 
     corpus = sorted((_resolve_repo_root() / "web" / "src" / "content" / "finds").glob("*.mdx"))
-    args = sys.argv[1:]
+    args = sys.argv[1:] if argv is None else list(argv)
     strict = "--strict" in args
     given = [a for a in args if a != "--strict"]
     paths = [Path(a) for a in given] if given else corpus
