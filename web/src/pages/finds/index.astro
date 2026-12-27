@@ -103,6 +103,12 @@ const facetGroups = [
     )}
 
     {hasEntries && (
+      <noscript>
+        <p id="finds-nojs" class="text-sm text-[color:var(--color-text-dim)]">Filters need JavaScript.</p>
+      </noscript>
+    )}
+
+    {hasEntries && (
       <section id="finds-controls" hidden class="space-y-3 border border-[color:var(--color-border)] bg-[color:var(--color-bg-elevated)] p-4" aria-label="Filter finds">
         <div class="flex flex-wrap items-end gap-4">
           <div class="space-y-1">
@@ -250,9 +256,14 @@ const facetGroups = [
         commit();
       }),
     );
+    // Debounce typing: each commit re-lays-out the list.
+    let qTimer: ReturnType<typeof setTimeout> | undefined;
     q.addEventListener("input", () => {
-      state = { ...state, q: q.value };
-      commit();
+      clearTimeout(qTimer);
+      qTimer = setTimeout(() => {
+        state = { ...state, q: q.value };
+        commit();
+      }, 150);
     });
     sort.addEventListener("change", () => {
       state = { ...state, sort: sort.value === "document" ? "document" : "published" };

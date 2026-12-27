@@ -10,7 +10,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanQcCoverage, describeCleanQcAssessment } from "./clean-qc-coverage.ts";
+import { cleanQcCoverage, describeCleanQcAssessment, staleCardIds, withoutStaleCards } from "./clean-qc-coverage.ts";
 
 test("cleanQcCoverage: runner errors and indeterminate pages are excluded from the assessed figures", () => {
   const c = cleanQcCoverage({
@@ -88,4 +88,21 @@ test("cleanQcCoverage: a run where the judge reached no page reports no percenta
   assert.equal(c.judgeOkPct, null);
   assert.equal(c.operatorReviewPct, null);
   assert.equal(describeCleanQcAssessment(c), "0 pages assessed; 10 could not be evaluated.");
+});
+
+test("withoutStaleCards: a stale card's pages leave the totals", () => {
+  const stats = { total_pages: 100, judge_ok: 60, operator_review: 40 };
+  const cards = [
+    { card_id: "a", page_count: 70 },
+    { card_id: "b", page_count: 30 },
+  ];
+  const stale = staleCardIds([
+    { card_id: "a", status: "judged" },
+    { card_id: "b", status: "stale" },
+  ]);
+  const out = withoutStaleCards(stats, cards, stale);
+  assert.equal(out.total_pages, 70);
+  assert.equal(out.judge_ok + out.operator_review, 70);
+  assert.equal(cleanQcCoverage(out).totalPages, 70);
+  assert.deepEqual(withoutStaleCards(stats, cards, new Set()), stats);
 });

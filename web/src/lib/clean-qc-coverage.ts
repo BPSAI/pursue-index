@@ -34,6 +34,35 @@ export interface CleanQcCoverageStats {
   indeterminate_pages?: number;
 }
 
+/** The ids `qc-coverage` marks `stale` (its verdict is dropped from the payload). */
+export function staleCardIds(cards: readonly { card_id: string; status: string }[]): Set<string> {
+  return new Set(cards.filter((c) => c.status === "stale").map((c) => c.card_id));
+}
+
+/**
+ * Leave stale cards out of the bundle's aggregate stats. The bundle keeps no
+ * per-card verdict split, so a stale card's pages come out of `total_pages`
+ * exactly and out of `judge_ok` / `operator_review` pro rata (the unevaluated
+ * counts are left as recorded).
+ */
+export function withoutStaleCards<S extends CleanQcCoverageStats>(
+  stats: S,
+  bundleCards: readonly { card_id: string; page_count: number }[],
+  stale: ReadonlySet<string>,
+): S {
+  const stalePages = bundleCards.reduce((n, c) => n + (stale.has(c.card_id) ? c.page_count : 0), 0);
+  if (stalePages <= 0 || stats.total_pages <= 0) return stats;
+  const drop = Math.min(stalePages, stats.total_pages);
+  const reviewDrop = Math.min(stats.operator_review, Math.round((drop * stats.operator_review) / stats.total_pages));
+  const okDrop = Math.min(stats.judge_ok, drop - reviewDrop);
+  return {
+    ...stats,
+    total_pages: stats.total_pages - drop,
+    judge_ok: stats.judge_ok - okDrop,
+    operator_review: stats.operator_review - reviewDrop,
+  };
+}
+
 export interface CleanQcCoverage {
   /** True when the bundle carries the unevaluated-page counts at all. */
   reportsUnevaluated: boolean;

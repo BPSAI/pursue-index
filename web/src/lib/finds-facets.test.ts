@@ -48,9 +48,9 @@ describe("findFacets", () => {
     const f = findFacets(entry(["aaaa000000000001", "aaaa000000000002"]), manifest, approved({ aaaa000000000001: "1946-03-02" }));
     assert.equal(f.earliestDate, "1946-03-02");
   });
-  test("an abstention row (null display date) falls back to the manifest", () => {
+  test("an abstention row (null display date) is undated, not the manifest date", () => {
     const f = findFacets(entry(["aaaa000000000001"]), manifest, approved({ aaaa000000000001: null }));
-    assert.equal(f.earliestDate, "1952-08-14");
+    assert.equal(f.earliestDate, null);
   });
   test("full manifest dates normalise to ISO", () => {
     const f = findFacets(entry(["aaaa000000000001"]), manifest, approved({}));

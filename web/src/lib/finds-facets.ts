@@ -18,7 +18,11 @@ export interface FacetEntry {
 }
 /** The shape of `data/display_dates.json`. Only approved dates are read. */
 export interface FacetDisplayDates {
-  entries?: readonly { card_id: string; display_date?: string | null }[];
+  entries?: readonly {
+    card_id: string;
+    display_date?: string | null;
+    display_date_abstention?: unknown;
+  }[];
 }
 export interface FindFacets {
   /** Release labels ("Release 3"), ordered by release number. */
@@ -86,8 +90,12 @@ export function findFacets(
 ): FindFacets {
   const byId = new Map(manifest.cards.map((c) => [c.card_id, c]));
   const approved = new Map<string, string>();
+  // An abstention is a decision that the card has no date: it stays undated.
+  const abstained = new Set<string>();
   for (const e of displayDates.entries ?? []) {
-    if (e.card_id && e.display_date) approved.set(e.card_id, e.display_date);
+    if (!e.card_id) continue;
+    if (e.display_date) approved.set(e.card_id, e.display_date);
+    else abstained.add(e.card_id);
   }
   const numbers = releaseNumbers(manifest);
 
@@ -100,7 +108,7 @@ export function findFacets(
     const n = card.release_date ? numbers.get(card.release_date) : undefined;
     if (n !== undefined) releaseNums.add(n);
     if (card.agency) agencies.add(card.agency);
-    const date = normalizeDocDate(approved.get(id) ?? card.incident_date);
+    const date = normalizeDocDate(abstained.has(id) ? null : (approved.get(id) ?? card.incident_date));
     if (date !== null && (earliest === null || date < earliest)) earliest = date;
   }
   return {

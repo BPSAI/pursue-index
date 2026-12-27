@@ -182,15 +182,9 @@ test("describeQcCoverage: a second-engine agreement is reported apart from page-
   );
 });
 
-test("describeQcCoverage: stale cards are called out, not counted as judged", () => {
-  const doc = payload([
-    card("p1", ["PDF"], "judged"),
-    card("p2", ["PDF"], "stale"),
-    card("p3", ["PDF"], "stale"),
-  ]);
-  const lines = describeQcCoverage(doc);
-  assert.match(lines[0], /^Of 3 cards, 1 is QC-judged/);
-  assert.ok(lines.some((l) => /2 cards? .*(changed|stale)/i.test(l)), lines.join("\n"));
+test("describeQcCoverage: no 'changed since' line (stale cards are dropped upstream)", () => {
+  const doc = payload([card("p1", ["PDF"], "judged")]);
+  assert.ok(!describeQcCoverage(doc).some((l) => /changed since/i.test(l)));
 });
 
 test("the published coverage text denies verification only for audio transcripts", () => {

@@ -12,7 +12,7 @@ import {
   readOcrCardIds,
   readSidecarModelBreakdown,
 } from "../lib/methodology-data";
-import { cleanQcCoverage, describeCleanQcAssessment } from "../lib/clean-qc-coverage";
+import { cleanQcCoverage, describeCleanQcAssessment, staleCardIds, withoutStaleCards } from "../lib/clean-qc-coverage";
 import cleanQcBundleJson from "../../public/data/clean-qc-bundle.json";
 import { describeQcCoverage, type QcCoverage } from "../lib/qc-coverage";
 import qcCoverageJson from "../../public/data/qc-coverage.json";
@@ -86,7 +86,13 @@ interface CleanQcBundle {
 }
 const cleanQcBundle = cleanQcBundleJson as CleanQcBundle;
 // Percentages are over pages the judge actually assessed (#140).
-const cleanQc = cleanQcCoverage(cleanQcBundle.stats);
+const cleanQc = cleanQcCoverage(
+  withoutStaleCards(
+    cleanQcBundle.stats,
+    (cleanQcBundle as { cards?: { card_id: string; page_count: number }[] }).cards ?? [],
+    staleCardIds((qcCoverageJson as QcCoverage).cards),
+  ),
+);
 const cleanQcAssessment = describeCleanQcAssessment(cleanQc);
 const formatPct = (pct: number | null) => (pct === null ? "n/a" : `${pct}%`);
 const cleanQcGeneratedDate = cleanQcBundle.generated_at.slice(0, 10);
