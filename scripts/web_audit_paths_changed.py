@@ -48,6 +48,11 @@ AUDITED_FILES = {
 HELPER_RE = re.compile(r"scripts/_web_audit_[^/]*\.py")
 
 
+def is_npmrc(path: str) -> bool:
+    """One rule for ``.npmrc``: by basename, at any depth (if in doubt, audit)."""
+    return path.rsplit("/", 1)[-1] == ".npmrc"
+
+
 def is_helper(path: str) -> bool:
     return HELPER_RE.fullmatch(path) is not None
 
@@ -69,7 +74,7 @@ def is_blocking(path: str) -> bool:
         or path in BLOCKING_FILES
         or path in AUDITED_FILES
         or is_helper(path)
-        or path.rsplit("/", 1)[-1] == ".npmrc"
+        or is_npmrc(path)
     )
 
 
@@ -83,7 +88,7 @@ def classify(path: str) -> str:
 def needs_audit(path: str) -> bool:
     if path.startswith('"'):
         return True
-    if is_helper(path):
+    if is_helper(path) or is_npmrc(path):
         return True
     return path.startswith(AUDITED_PREFIXES) or path in AUDITED_FILES
 

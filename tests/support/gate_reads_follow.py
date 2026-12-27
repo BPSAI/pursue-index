@@ -96,9 +96,9 @@ def _segment(walk: _Walk, seg: str, cwd: Path, via: str) -> None:
     if m := _NPM.search(seg):
         _npm(walk, cwd, m.group(1) or m.group(2), via)
     if m := _MAKE.search(seg):
-        for target in m.group(1).split():
-            if not target.startswith("-") and "=" not in target:
-                _make(walk, target, via)
+        mk_dir, mk_file, targets = _make_args(m.group(1).split(), cwd)
+        for target in targets:
+            _make(walk, target, via, mk_dir, mk_file)
     if m := _PYTHON.search(seg):
         module, script, rest = m.groups()
         if module == "pytest":
@@ -115,19 +115,47 @@ def _segment(walk: _Walk, seg: str, cwd: Path, via: str) -> None:
                 _source(walk, cwd / arg, via)
 
 
-def _make(walk: _Walk, target: str, via: str) -> None:
-    if not walk.once("make", target):
+def _make_args(words: list[str], cwd: Path) -> tuple[Path, Path, list[str]]:
+    """The directory make runs in, the Makefile it reads, and its targets.
+
+    ``-C D`` / ``--directory=D`` change directory (each relative to the last);
+    ``-f F`` / ``--file=F`` name the Makefile, read relative to that directory."""
+    here, file, targets = cwd, None, []
+    it = iter(words)
+    for word in it:
+        if word in ("-C", "--directory"):
+            here = here / next(it, "")
+        elif word.startswith(("-C", "--directory=")) and not word.startswith("--"):
+            here = here / word[2:]
+        elif word.startswith("--directory="):
+            here = here / word.split("=", 1)[1]
+        elif word in ("-f", "--file", "--makefile"):
+            file = next(it, None)
+        elif word.startswith("-f") and not word.startswith("--"):
+            file = word[2:]
+        elif word.startswith(("--file=", "--makefile=")):
+            file = word.split("=", 1)[1]
+        elif not word.startswith("-") and "=" not in word:
+            targets.append(word)
+    return here, here / (file or "Makefile"), targets
+
+
+def _make(walk: _Walk, target: str, via: str, mk_dir: Path | None = None,
+          makefile: Path | None = None) -> None:
+    mk_dir = mk_dir or walk.root
+    makefile = makefile or mk_dir / "Makefile"
+    if not walk.once("make", f"{makefile}:{target}"):
         return
     try:
-        prereqs, recipe = make_target(walk.root / "Makefile", target, RUNNER_DEFINES)
+        prereqs, recipe = make_target(makefile, target, RUNNER_DEFINES)
     except (ValueError, OSError):
         return  # a file prerequisite, or no Makefile
     step = _chain(via, f"make target {target!r}")
     for prereq in prereqs:
-        _make(walk, prereq, step)
+        _make(walk, prereq, step, mk_dir, makefile)
     lines = [ln for ln in recipe if not ln.lstrip("@+- ").startswith("#")]
-    walk.hits.append(Hit("Makefile", step, "\n".join(lines)))
-    _command(walk, "\n".join(lines), walk.root, step)
+    walk.hits.append(Hit(walk.rel(makefile), step, "\n".join(lines)))
+    _command(walk, "\n".join(lines), mk_dir, step)
 
 
 def _npm(walk: _Walk, pkg_dir: Path, name: str, via: str) -> None:

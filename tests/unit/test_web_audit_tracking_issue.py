@@ -77,3 +77,12 @@ def test_a_valid_other_repo_is_accepted(monkeypatch):
     monkeypatch.setattr(ti, "_gh", lambda *a: calls.append(a) or "[]")
     assert ti.main(["--repo", "o/private", "--current-repo", "o/pub"]) == 0
     assert any(a[:2] == ("issue", "create") for a in calls)
+
+
+def test_an_unset_run_url_is_a_named_message_not_a_traceback(monkeypatch, capsys):
+    monkeypatch.delenv("RUN_URL", raising=False)
+    monkeypatch.setattr(ti, "_gh", lambda *a: "[]")
+    assert ti.main(["--repo", "o/private", "--current-repo", "o/pub"]) != 0
+    err = capsys.readouterr().err
+    assert "RUN_URL" in err
+    assert len(err.strip().splitlines()) == 1

@@ -121,3 +121,12 @@ def test_a_passing_run_exits_zero_in_either_mode(monkeypatch: pytest.MonkeyPatch
     for mode in ("warn", "block"):
         _fake_env(monkeypatch, mode, 0)
         assert wtg.main(["tests/unit/t.py"], {}) == 0
+
+
+@pytest.mark.parametrize("bad", ["abc123", "g" * 40, "A" * 40, "a" * 39, "a" * 41,
+                                 "--output=x", "HEAD", ""])
+def test_a_base_or_head_that_is_not_40_hex_blocks(repo: Path, bad: str) -> None:
+    base, head = _head(repo, {"data/a.json": '{"x": 2}'})
+    assert wtg.decide_mode(repo, "pull_request", base, head) == "warn"
+    assert wtg.decide_mode(repo, "pull_request", bad, head) == "block"
+    assert wtg.decide_mode(repo, "pull_request", base, bad) == "block"

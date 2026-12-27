@@ -172,13 +172,16 @@ def _has_methodology_block(body: str) -> bool:
     return bool(_METHODOLOGY_HEADING_PATTERN.search(body))
 
 
+MISSING_FRONTMATTER_MESSAGE = "missing frontmatter block (expected `---` delimiters at top)"
+
+
 def blocking_errors(errors: list[str]) -> list[str]:
     """The errors that mean the entry would not build: no frontmatter block, or
     a field the site schema requires is missing. The rest are density findings."""
     return [
         e
         for e in errors
-        if e.startswith("missing frontmatter block")
+        if e == MISSING_FRONTMATTER_MESSAGE
         or any(e == _missing_field_message(f) for f in _SCHEMA_REQUIRED_FIELDS)
     ]
 
@@ -208,7 +211,7 @@ def validate_finds_entry(text: str, *, published: PublishedText | None = None) -
 
     fm_text = _extract_frontmatter(text)
     if fm_text is None:
-        errors.append("missing frontmatter block (expected `---` delimiters at top)")
+        errors.append(MISSING_FRONTMATTER_MESSAGE)
         body = text
     else:
         present = _frontmatter_fields(fm_text)

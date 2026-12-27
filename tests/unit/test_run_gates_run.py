@@ -128,3 +128,14 @@ def test_dry_run_prints_commands_and_expands_make_rows(tmp_path, capsys) -> None
     out = capsys.readouterr().out
     assert out.count(f"touch {marker}") == 2  # make -n's expansion, then the plain cmd
     assert not marker.exists()
+
+
+def test_gate_record_tails_are_redacted_before_they_are_written(tmp_path, capsys) -> None:
+    canary = "API_KEY=REDACT-ME-$(echo CANARY)"  # the cmd text never holds the literal
+    reg = _registry(tmp_path, ("w", f"echo {canary}; echo WARN {canary}; exit 3", "warn"),
+                    ("b", f"echo {canary}; exit 4", "block"))
+    out = tmp_path / "result.json"
+    assert _run(reg, "--json", str(out)) == 1
+    text = out.read_text()
+    assert "REDACT-ME-CANARY" not in text
+    assert "<redacted>" in text

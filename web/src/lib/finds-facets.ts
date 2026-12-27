@@ -4,6 +4,8 @@
  * the tests all see the same answer.
  */
 
+import { resolveCardDate, type DisplayDateLike } from "./display-date.ts";
+
 export interface FacetCard {
   card_id: string;
   agency?: string | null;
@@ -18,7 +20,7 @@ export interface FacetEntry {
 }
 /** The shape of `data/display_dates.json`. Only approved dates are read. */
 export interface FacetDisplayDates {
-  entries?: readonly { card_id: string; display_date?: string | null }[];
+  entries?: readonly (DisplayDateLike & { card_id: string })[];
 }
 export interface FindFacets {
   /** Release labels ("Release 3"), ordered by release number. */
@@ -85,10 +87,10 @@ export function findFacets(
   displayDates: FacetDisplayDates,
 ): FindFacets {
   const byId = new Map(manifest.cards.map((c) => [c.card_id, c]));
-  const approved = new Map<string, string>();
-  for (const e of displayDates.entries ?? []) {
-    if (e.card_id && e.display_date) approved.set(e.card_id, e.display_date);
-  }
+  // The same rule the card page uses (display-date.ts): an abstention is
+  // undated, a range counts from its start, else the manifest date.
+  const entries = new Map<string, DisplayDateLike>();
+  for (const e of displayDates.entries ?? []) if (e.card_id) entries.set(e.card_id, e);
   const numbers = releaseNumbers(manifest);
 
   const releaseNums = new Set<number>();
@@ -100,7 +102,7 @@ export function findFacets(
     const n = card.release_date ? numbers.get(card.release_date) : undefined;
     if (n !== undefined) releaseNums.add(n);
     if (card.agency) agencies.add(card.agency);
-    const date = normalizeDocDate(approved.get(id) ?? card.incident_date);
+    const date = normalizeDocDate(resolveCardDate(entries.get(id), card.incident_date).value);
     if (date !== null && (earliest === null || date < earliest)) earliest = date;
   }
   return {

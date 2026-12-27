@@ -83,7 +83,7 @@ def _clean(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 def test_ok_sends_exactly_one_models_list_with_no_retries_and_short_timeout() -> None:
     rec = _Recorder()
-    assert anthropic_credential_works({"ANTHROPIC_API_KEY": "k"}, client_factory=rec.factory) is True
+    assert anthropic_credential_works({"ANTHROPIC_API_KEY": "k"}, client_factory=rec.factory) is None
     assert rec.requests == [("models.list", {"limit": 1})]
     assert rec.built == [{"api_key": "k", "max_retries": 0, "timeout": 10.0}]
     assert rec.closed
@@ -91,7 +91,7 @@ def test_ok_sends_exactly_one_models_list_with_no_retries_and_short_timeout() ->
 
 def test_a_profile_is_passed_to_the_factory() -> None:
     rec = _Recorder()
-    assert anthropic_credential_works({"ANTHROPIC_PROFILE": "p"}, client_factory=rec.factory) is True
+    assert anthropic_credential_works({"ANTHROPIC_PROFILE": "p"}, client_factory=rec.factory) is None
     assert rec.built[0]["profile"] == "p"
 
 

@@ -258,3 +258,10 @@ def test_cli_data_only_diff_warns_and_lockfile_blocks():
 def test_cli_stays_compatible_with_the_old_boolean_contract():
     """Old workflow + new classifier: anything audited is not "false"."""
     assert _run(b"web/src/data/x.json\0") != "false"
+
+
+@pytest.mark.parametrize("path", [".npmrc", "web/.npmrc", "docs/.npmrc", "a/b/.npmrc"])
+def test_is_blocking_and_needs_audit_share_one_npmrc_rule(path):
+    assert pc.is_blocking(path)
+    assert pc.needs_audit(path)
+    assert pc.classify(path) == "block"

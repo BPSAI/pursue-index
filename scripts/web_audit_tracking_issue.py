@@ -67,7 +67,11 @@ def main(argv: list[str] | None = None) -> int:
     if problem:
         print(f"refusing to file: {problem}", file=sys.stderr)
         return 2
-    body = build_issue_body(os.environ.get("ADVISORIES", ""), os.environ["RUN_URL"])
+    run_url = os.environ.get("RUN_URL")
+    if not run_url:
+        print("refusing to file: RUN_URL is not set", file=sys.stderr)
+        return 2
+    body = build_issue_body(os.environ.get("ADVISORIES", ""), run_url)
     listing = _gh(
         "issue", "list", "--repo", args.repo, "--state", "open",
         "--search", f'"{TITLE}" in:title', "--json", "number,title",

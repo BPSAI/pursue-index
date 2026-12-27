@@ -14,9 +14,6 @@ const web = join(here, "..");
 const page = join(web, "dist", "finds", "index.html");
 const built = existsSync(page);
 
-const manifest = JSON.parse(readFileSync(join(web, "src/data/manifest.json"), "utf8"));
-const displayDates = JSON.parse(readFileSync(join(web, "..", "data/display_dates.json"), "utf8"));
-
 function frontmatter(text) {
   const fm = text.split(/^---\s*$/m)[1] ?? "";
   const list = (key) => {
@@ -30,18 +27,24 @@ function frontmatter(text) {
   return { slug, cards: list("cards"), tags: list("tags"), draft: /^draft:\s*true\s*$/m.test(fm) };
 }
 
-const dir = join(web, "src/content/finds");
-// Recursive, like the content collection's `**/*.{md,mdx}` glob loader.
-const published = readdirSync(dir, { recursive: true })
-  .map(String)
-  .filter((f) => /\.mdx?$/.test(f))
-  .map((f) => {
-    const fm = frontmatter(readFileSync(join(dir, f), "utf8"));
-    return { ...fm, id: fm.slug ?? f.replace(/\.mdx?$/, "") };
-  })
-  .filter((e) => !e.draft);
+function readPublished() {
+  const dir = join(web, "src/content/finds");
+  // Recursive, like the content collection's `**/*.{md,mdx}` glob loader.
+  return readdirSync(dir, { recursive: true })
+    .map(String)
+    .filter((f) => /\.mdx?$/.test(f))
+    .map((f) => {
+      const fm = frontmatter(readFileSync(join(dir, f), "utf8"));
+      return { ...fm, id: fm.slug ?? f.replace(/\.mdx?$/, "") };
+    })
+    .filter((e) => !e.draft);
+}
 
 describe("built /finds/ page", { skip: !built && "dist/ not built" }, () => {
+  // Inputs are read only when the build exists; otherwise the suite is skipped.
+  const manifest = built ? JSON.parse(readFileSync(join(web, "src/data/manifest.json"), "utf8")) : null;
+  const displayDates = built ? JSON.parse(readFileSync(join(web, "..", "data/display_dates.json"), "utf8")) : null;
+  const published = built ? readPublished() : [];
   const html = built ? readFileSync(page, "utf8") : "";
   const rendered = [...html.matchAll(/<li\b[^>]*\bdata-id="?([^"\s>]+)/g)].map((m) => m[1]);
   const data = built
