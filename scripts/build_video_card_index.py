@@ -47,7 +47,7 @@ import json
 from datetime import UTC, datetime
 
 from pursue_index.paths import repo_root
-from pursue_index.release.bytes_registry import registry_problem, warn_unavailable
+from pursue_index.release.bytes_registry import parse_registry, warn_unavailable
 from pursue_index.release.stable_timestamp import keep_unchanged_timestamp
 
 REPO_ROOT = repo_root()
@@ -85,14 +85,13 @@ def build(*, registry_path: Path, out_path: Path) -> None:
     A missing registry, or one with a malformed line, warns and keeps the
     committed payload (an empty one where there is none).
     """
-    problem = registry_problem(registry_path)
-    if problem:
-        _keep_committed(problem, out_path)
+    rows, problem = parse_registry(registry_path)
+    if problem or rows is None:
+        _keep_committed(problem or "unreadable", out_path)
         return
     card_ids: set[str] = set()
-    for raw in registry_path.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if line and is_playable_video_row(row := json.loads(line)):
+    for row in rows:
+        if is_playable_video_row(row):
             card_ids.add(row["card_id"])
 
     ordered = sorted(card_ids)
