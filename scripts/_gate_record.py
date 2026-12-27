@@ -68,7 +68,9 @@ class Record:
               planned: bool = False) -> list[str]:
         """Record ``group``'s rows for exit ``code``; return the lines to print."""
         lines: list[str] = []
-        tail = [self._redact(ln) for ln in tail]
+        # Redact the joined text once: a private key spans lines, so a
+        # line-by-line pass never sees its BEGIN..END block whole.
+        tail = self._redact("\n".join(tail)).split("\n") if tail else []
         warned = [ln for ln in tail if "WARN" in ln]
         for r in group.rows:
             res = RowResult(r.id, r.cls, r.cmd, "planned" if planned else "pass", code)
