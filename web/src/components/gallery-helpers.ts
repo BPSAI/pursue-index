@@ -5,6 +5,7 @@
  */
 
 import type { CardMetadata } from "../data/types";
+import { resolveCardDate, type DisplayDateLike } from "../lib/display-date.ts";
 
 /** A full 19xx/20xx year, not part of a longer digit run. */
 const FULL_YEAR_RE = /(?<!\d)(?:19|20)\d{2}(?!\d)/;
@@ -55,21 +56,32 @@ export function tileYear(
 }
 
 /**
- * Attach each card's curated `display_date` from the display-date
- * overlay (the same `data/display_dates.json` the card page reads).
- * Cards without an overlay row, or whose row is an abstention, pass
- * through unchanged.
+ * Date the gallery tiles through the shared rule in `resolveCardDate`
+ * (lib/display-date.ts), the same one the card page and /finds use.
+ *
+ * - A curated date (approved `display_date`, else the start of
+ *   `display_date_range`) becomes the card's `display_date`, so it sets
+ *   the tile year.
+ * - An abstained card is undated: its `incident_date` is blanked so it
+ *   takes no year from it. Choice: `release_date` may still place such a
+ *   tile, since the shared rule only governs the incident date and the
+ *   release year is the stamp's own last-resort bucket (pinned by a test).
+ * - A card with no overlay entry passes through unchanged.
  */
-export function withDisplayDates<T extends { card_id: string }>(
+export function withDisplayDates<T extends { card_id: string; incident_date?: string | null }>(
   cards: readonly T[],
-  entries: readonly { card_id: string; display_date?: string | null }[],
+  entries: readonly (DisplayDateLike & { card_id: string })[],
 ): (T & { display_date?: string | null })[] {
-  const byId = new Map<string, string>();
+  const byId = new Map<string, DisplayDateLike & { card_id: string }>();
   for (const e of entries) {
-    if (e.card_id && e.display_date) byId.set(e.card_id, e.display_date);
+    if (e.card_id) byId.set(e.card_id, e);
   }
   return cards.map((c) => {
-    const d = byId.get(c.card_id);
-    return d ? { ...c, display_date: d } : c;
+    const entry = byId.get(c.card_id);
+    if (!entry) return c;
+    const r = resolveCardDate(entry, c.incident_date);
+    if (r.kind === "curated") return { ...c, display_date: r.value };
+    if (r.kind === "undated") return { ...c, incident_date: null };
+    return c;
   });
 }

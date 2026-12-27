@@ -78,3 +78,53 @@ def test_an_empty_assignment_does_not_reach_across_the_newline() -> None:
 def test_a_bearer_secret_does_not_eat_the_next_warn_line() -> None:
     tail = ["Authorization: Bearer", "WARN: next line stays whole"]
     assert _warn_lines(tail) == ["WARN: next line stays whole"]
+
+
+def test_a_bare_key_colon_prose_line_passes_through_unchanged() -> None:
+    for line in ("WARN: registry key: unavailable", "WARN: KEY: unavailable"):
+        assert _redact(line) == line
+
+
+def test_assignment_forms_are_still_redacted() -> None:
+    for line in (
+        "KEY=REDACT-ME-CANARY",
+        "key=REDACT-ME-CANARY",
+        "API_KEY: REDACT-ME-CANARY",
+        "api_key: REDACT-ME-CANARY",
+        "apiKey: REDACT-ME-CANARY",
+        "password: REDACT-ME-CANARY",
+        "secret: REDACT-ME-CANARY",
+        "token: REDACT-ME-CANARY",
+    ):
+        assert "REDACT-ME-CANARY" not in _redact(line), line
+
+
+def test_hyphenated_header_keys_are_still_redacted() -> None:
+    for line in (
+        "X-Api-Key: REDACT-ME-CANARY",
+        "Api-Key: REDACT-ME-CANARY",
+        "Ocp-Apim-Subscription-Key: REDACT-ME-CANARY",
+        "x-api-key:REDACT-ME-CANARY",
+        "X-Api-Key : REDACT-ME-CANARY",
+    ):
+        assert "REDACT-ME-CANARY" not in _redact(line), line
+
+
+def test_json_quoted_key_names_are_still_redacted() -> None:
+    for line in (
+        '{"x-api-key": "REDACT-ME-CANARY"}',
+        '{"key": "REDACT-ME-CANARY"}',
+        "{'key': 'REDACT-ME-CANARY'}",
+        '{"api_key": "REDACT-ME-CANARY"}',
+    ):
+        assert "REDACT-ME-CANARY" not in _redact(line), line
+
+
+def test_only_the_bare_unquoted_key_colon_form_is_prose() -> None:
+    for line in ("registry key: unavailable", "WARN: registry key: unavailable", "key: unavailable"):
+        assert _redact(line) == line
+
+
+def test_a_bare_key_colon_with_a_token_shaped_value_is_still_redacted() -> None:
+    value = "sk-" + "A" * 20
+    assert value not in _redact(f"key: {value}")
