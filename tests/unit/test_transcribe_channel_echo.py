@@ -71,6 +71,45 @@ def test_genuine_dialogue_is_not_flagged() -> None:
     assert not looks_channel_duplicated(_dialogue())
 
 
+def _jaccard_of(utts: list[dict]) -> float:
+    from pursue_index.transcribe.channel_echo import channel_word_sequences, echo_jaccard
+
+    seqs = channel_word_sequences(utts)
+    return echo_jaccard(seqs["1"], seqs["2"])
+
+
+def test_threshold_separates_echo_from_dialogue_with_margin(capsys) -> None:
+    from pursue_index.transcribe.channel_echo import CHANNEL_ECHO_JACCARD
+
+    echo = min(_jaccard_of(_echo_utterances(m)) for m in (0.15, 0.5))
+    dialogue = _jaccard_of(_dialogue())
+    with capsys.disabled():
+        print(f"\necho jaccard (min of 15%/50% merged)={echo:.3f} "
+              f"dialogue jaccard={dialogue:.3f} threshold={CHANNEL_ECHO_JACCARD}")
+    assert echo - CHANNEL_ECHO_JACCARD >= 0.15
+    assert CHANNEL_ECHO_JACCARD - dialogue >= 0.15
+
+
+def test_echo_comparison_is_linear_and_capped() -> None:
+    """Two 5,000-word random-vocabulary channels finish well under a second.
+
+    For reference, the earlier ``SequenceMatcher(autojunk=False).ratio()`` on
+    similar input is quadratic in the worst case and took seconds; not asserted.
+    """
+    import time
+
+    from pursue_index.transcribe.channel_echo import channel_word_sequences, channels_echo
+
+    rng = random.Random(11)
+    vocab = [f"v{i}" for i in range(50)]
+    utts = [{"speaker": f"{ch}A", "text": " ".join(rng.choices(vocab, k=5))}
+            for _ in range(1000) for ch in (1, 2)]
+    assert all(len(v) == 5000 for v in channel_word_sequences(utts).values())
+    start = time.perf_counter()
+    channels_echo(utts)
+    assert time.perf_counter() - start < 0.5
+
+
 def test_single_channel_is_unaffected() -> None:
     utts = [{"speaker": "A", "text": f"word {i} here"} for i in range(50)]
     assert not looks_channel_duplicated(utts)

@@ -11,15 +11,29 @@ Multichannel speaker labels start with the channel number (``1A``, ``2A``).
 from __future__ import annotations
 
 import re
-from difflib import SequenceMatcher
 
-CHANNEL_ECHO_RATIO = 0.6
+# Jaccard similarity of word 3-gram shingles at or above which the two lowest
+# channels count as echoes. Calibrated on synthetic fixtures: merged-utterance
+# echoes (15% and 50% merged) measure 1.0, genuine two-person dialogue 0.0.
+CHANNEL_ECHO_JACCARD = 0.5
+_SHINGLE = 3
 _MAX_WORDS_PER_CHANNEL = 5000
 _CHANNEL_LABEL = re.compile(r"^(\d+)")
 
 
 def _words(text: object) -> list[str]:
     return [w for w in str(text or "").casefold().split() if w.strip(".,?!;:\"'-")]
+
+
+def _shingles(words: list[str]) -> set[tuple[str, ...]]:
+    return {tuple(words[i : i + _SHINGLE]) for i in range(len(words) - _SHINGLE + 1)}
+
+
+def echo_jaccard(a: list[str], b: list[str]) -> float:
+    """Jaccard similarity of the two word lists' 3-gram shingle sets (linear)."""
+    sa, sb = _shingles(a), _shingles(b)
+    union = len(sa | sb)
+    return len(sa & sb) / union if union else 0.0
 
 
 def channel_word_sequences(utterances: list[dict[str, object]]) -> dict[str, list[str]]:
@@ -44,4 +58,4 @@ def channels_echo(utterances: list[dict[str, object]]) -> bool:
     a, b = seqs[first], seqs[second]
     if not a or not b:
         return False
-    return SequenceMatcher(None, a, b, autojunk=False).ratio() >= CHANNEL_ECHO_RATIO
+    return echo_jaccard(a, b) >= CHANNEL_ECHO_JACCARD
