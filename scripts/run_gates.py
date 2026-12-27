@@ -50,6 +50,8 @@ import _gate_plan as gp
 import _gate_record as rec
 from _gate_record import annotation, escape_data, escape_property  # noqa: F401
 
+from pursue_index.tranche_autopilot.result import redact
+
 SURFACES = ("ship-ready", "release-gate", "autopilot")
 _TAIL = 40
 _PLACEHOLDER = re.compile(r"<[\w-]+>")
@@ -101,7 +103,7 @@ def _dry_run(group: gp.Group, env: dict[str, str]) -> int:
 
 
 def run(groups: list[gp.Group], surface: str, dry_run: bool) -> rec.Record:
-    record = rec.Record(surface)
+    record = rec.Record(surface, redact)
     with tempfile.TemporaryDirectory(prefix="run-gates-") as tmp:
         _write_shims(Path(tmp))
         env = _child_env(Path(tmp))
