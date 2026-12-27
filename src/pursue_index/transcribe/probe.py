@@ -7,9 +7,16 @@ split that would just duplicate the same signal onto two "channels" and return
 every word once per channel. Probing avoids guessing from the card genre.
 
 Two steps: ``ffprobe`` gives the channel count, then, for >=2 channels,
-``ffmpeg`` measures the RMS level of the difference channel (``c0 - c1``) via
-``astats``. Identical channels cancel to silence, so a difference RMS below
-``DUAL_MONO_RMS_DB`` is dual-mono. Nothing is decoded into Python.
+``ffmpeg`` measures via ``astats`` the RMS level of the difference
+(``c0 - c1``) and of the sum (``0.5*c0 + 0.5*c1``). The decision is RELATIVE:
+the file is one signal when ``diff_db - sum_db <= DUAL_MONO_RELATIVE_DB``. A
+bit-identical dual-mono file cancels to silence, but the same feed captured
+through two microphones does not; its difference still sits far below the sum
+(measured -17.7 and -8.1 dB), while channels carrying different speakers sit
+near 0 dB. An absolute floor (``DUAL_MONO_RMS_DB``) on the difference is kept
+for near-silent audio. Anything unknown or unparseable fails toward mono: a
+wrong mono costs only diarization, a wrong multichannel doubles every word
+and the bill. Nothing is decoded into Python.
 
 ``run`` is an injected seam (``subprocess.run``-shaped) so no test shells out
 to a real ``ffprobe``/``ffmpeg`` binary.
@@ -30,10 +37,14 @@ log = get_logger(__name__)
 FFPROBE_BIN = "ffprobe"
 FFMPEG_BIN = "ffmpeg"
 
-# Difference-channel (L - R) RMS level below which two channels count as one
-# signal. Identical channels cancel to -inf dB; -60 dB leaves room for
+# Absolute difference-channel (L - R) RMS level below which two channels count
+# as one signal. Identical channels cancel to -inf dB; -60 dB leaves room for
 # codec noise on a dual-mono file while staying far under any real stereo image.
 DUAL_MONO_RMS_DB = -60.0
+
+# The file is one signal when the difference sits at most this far (dB) below
+# the sum. Inclusive.
+DUAL_MONO_RELATIVE_DB = -6.0
 
 _PROBE_TIMEOUT_S = 30
 # Decoding the whole file to measure the difference channel scales with its
@@ -90,17 +101,17 @@ def audio_duration_s(path: Path, *, run: RunFn = _default_run) -> float | None:
     return duration if duration > 0 and duration != float("inf") else None
 
 
-def difference_rms_db(path: Path, *, run: RunFn = _default_run) -> float | None:
-    """RMS level (dB) of the first two channels' difference, or ``None`` if
-    ffmpeg fails or its ``astats`` summary can't be read.
+def _mix_rms_db(path: Path, expr: str, *, run: RunFn = _default_run) -> float | None:
+    """RMS level (dB) of the mono mix ``expr`` of the first two channels, or
+    ``None`` if ffmpeg fails or its ``astats`` summary can't be read.
 
-    ``-inf`` means the channels cancel exactly (dual-mono). ``astats`` prints a
-    per-channel block and then ``Overall``; with the single mixed-down
-    difference channel the last ``RMS level dB`` line is the overall figure.
+    ``-inf`` means the mix is digital silence. ``astats`` prints a per-channel
+    block and then ``Overall``; with a single mono mix the last ``RMS level dB``
+    line is the overall figure.
     """
     cmd = [
         FFMPEG_BIN, "-hide_banner", "-nostats", "-i", str(path),
-        "-af", "pan=mono|c0=c0-c1,astats=metadata=1:reset=0", "-f", "null", "-",
+        "-af", f"pan=mono|c0={expr},astats=metadata=1:reset=0", "-f", "null", "-",
     ]
     try:
         result = run(cmd)
@@ -121,28 +132,47 @@ def difference_rms_db(path: Path, *, run: RunFn = _default_run) -> float | None:
     return float(matches[-1])
 
 
+def difference_rms_db(path: Path, *, run: RunFn = _default_run) -> float | None:
+    """RMS level (dB) of the first two channels' difference (``c0-c1``)."""
+    return _mix_rms_db(path, "c0-c1", run=run)
+
+
+def sum_rms_db(path: Path, *, run: RunFn = _default_run) -> float | None:
+    """RMS level (dB) of the first two channels' mean (``0.5*c0+0.5*c1``)."""
+    return _mix_rms_db(path, "0.5*c0+0.5*c1", run=run)
+
+
 def is_stereo(path: Path, *, run: RunFn = _default_run) -> bool:
     """True iff the file has >=2 channels that carry different signals.
 
-    Dual-mono (two channels, one signal) is NOT stereo: requesting
-    ``multichannel`` for it returns every word once per channel. An unknown
-    channel count (ffprobe failure/malformed output) is treated as mono — fail
-    closed on the cheaper diarization path. If only the difference check fails
-    (ffmpeg error/timeout), the channel-count answer stands and the reason is
-    logged; the CLI's coverage gate is downstream.
+    Dual-mono and near-dual-mono (two channels, one signal) are NOT stereo:
+    requesting ``multichannel`` for them returns every word once per channel.
+    The file is one signal when the difference level is at most
+    ``DUAL_MONO_RELATIVE_DB`` below the sum level, or the difference is below
+    the absolute ``DUAL_MONO_RMS_DB`` floor. Any unknown (channel count, either
+    level) is treated as mono: fail closed on the cheaper diarization path.
     """
     channels = probe_channel_count(path, run=run)
     if channels is None or channels < 2:
         return False
     diff_db = difference_rms_db(path, run=run)
-    if diff_db is None:
+    if diff_db is not None and diff_db < DUAL_MONO_RMS_DB:
+        log.info(
+            "transcribe.probe.dual_mono", path=str(path), difference_rms_db=diff_db
+        )
+        return False
+    sum_db = sum_rms_db(path, run=run) if diff_db is not None else None
+    if diff_db is None or sum_db is None:
         log.warning(
             "transcribe.probe.dual_mono_check_skipped", path=str(path), channels=channels
         )
-        return True
-    if diff_db < DUAL_MONO_RMS_DB:
+        return False
+    if diff_db - sum_db <= DUAL_MONO_RELATIVE_DB:
         log.info(
-            "transcribe.probe.dual_mono", path=str(path), difference_rms_db=diff_db
+            "transcribe.probe.dual_mono",
+            path=str(path),
+            difference_rms_db=diff_db,
+            sum_rms_db=sum_db,
         )
         return False
     return True

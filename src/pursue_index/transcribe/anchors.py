@@ -25,6 +25,12 @@ def citation_anchors(card_id: str, repo_root: Path) -> list[str]:
         count = sum(1 for row in rows if row.get("card_id") == card_id)
         if count:
             found.append(f"{PAGES_JSON} ({count} pages)")
+    return found + find_citations(card_id, repo_root)
+
+
+def find_citations(card_id: str, repo_root: Path) -> list[str]:
+    """Committed finds that cite ``card_id``'s pages (the find part of the check)."""
+    found: list[str] = []
     cite = re.compile(r"<Cite\b[^>]*\bcard=[\"']" + re.escape(card_id) + r"[\"']")
     for mdx in sorted((repo_root / FINDS_DIR).glob("*.mdx")):
         count = len(cite.findall(mdx.read_text(encoding="utf-8")))

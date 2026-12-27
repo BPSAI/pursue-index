@@ -39,6 +39,7 @@ from pursue_index.text_control import console_text
 from pursue_index.transcribe import _wire, client, probe, spend
 from pursue_index.transcribe.anchors import citation_anchors
 from pursue_index.transcribe.eligibility import EligibleItem, select_eligible
+from pursue_index.transcribe.redo import RedoRefusedError, redo_run
 from pursue_index.transcribe.repage import repaginate_sidecar
 from pursue_index.transcribe.result import TranscriptResult
 from pursue_index.transcribe.run import (
@@ -82,6 +83,14 @@ _OPT_RESUME_JOB_ID = typer.Option(
     "AssemblyAI transcript id, and write the same sidecars. Recovery path for "
     "a submit that timed out after the job was created. --audio-dir must still "
     "hold the card's audio file (its name is recorded as the sidecar source).",
+)
+_OPT_REDO = typer.Option(
+    False, "--redo-channel-duplicated",
+    help="With --live-smoke: replace a card's existing transcript, only if its job "
+    "ran multichannel, the stored transcript fails the channel-duplication check, "
+    "and no committed find cites its pages. The old sidecar files are moved to "
+    "<card>/superseded/<UTC timestamp>/ and moved back if the new run fails. "
+    "Probe and --budget-usd apply as usual. There is no override.",
 )
 
 
@@ -155,6 +164,7 @@ def _run_live_smoke(
     card_id: str,
     resume_job_id: str | None = None,
     budget: spend.TranscribeBudget | None = None,
+    redo: bool = False,
 ) -> None:
     """Transcribe a single card (the smoke target) via the live AAI client, or
     finish an already-created job when ``resume_job_id`` is given. A new job is
@@ -166,13 +176,28 @@ def _run_live_smoke(
     if not scoped:
         console.print(f"[red]error:[/red] {card_id!r} is not an eligible AUD row.")
         raise typer.Exit(code=2)
-    report = run_transcribe(
-        scoped, audio_dir, out,
-        transcribe_fn=_resumed_transcribe_fn(resume_job_id) if resume_job_id
-        else _live_transcribe_fn,
-        probe_fn=_no_probe if resume_job_id else probe.is_stereo,
-        budget=budget, duration_fn=probe.audio_duration_s,
-    )
+
+    def run() -> TranscribeRunReport:
+        return run_transcribe(
+            scoped, audio_dir, out,
+            transcribe_fn=_resumed_transcribe_fn(resume_job_id) if resume_job_id
+            else _live_transcribe_fn,
+            probe_fn=_no_probe if resume_job_id else probe.is_stereo,
+            budget=budget, duration_fn=probe.audio_duration_s,
+        )
+
+    if not redo:
+        report = run()
+    else:
+        try:
+            report, old, restored = redo_run(
+                card_id, out, repo_root(), run, lambda r: r.stopped is None and r.ok,
+            )
+        except RedoRefusedError as exc:
+            console.print(f"[red]refusing to redo {card_id}:[/red] {console_text(str(exc))}")
+            raise typer.Exit(code=2) from exc
+        verb = "restored" if restored else "moved"
+        console.print(f"superseded {card_id}: old sidecar files {verb} via {old}")
     console.print(
         f"[green]✔[/green] live-smoke wrote {len(report.produced)} row(s) for {card_id}"
     )
@@ -189,25 +214,9 @@ def _run_live_smoke(
         raise typer.Exit(code=1)
 
 
-@transcribe_app.command("run")
-def transcribe_run(
-    manifest: Path = _OPT_MANIFEST,
-    release_date: str = _OPT_RELEASE_DATE,
-    audio_dir: Path = _OPT_AUDIO_DIR,
-    out: Path = _OPT_OUT,
-    live_smoke: str = _OPT_LIVE_SMOKE,
-    resume_job_id: str = _OPT_RESUME_JOB_ID,
-    budget_usd: float = _OPT_BUDGET,
-) -> None:
-    """Preflight coverage (default) or a single-card live smoke (``--live-smoke``).
-
-    Default: no spend — reports eligible-vs-produced and exits non-zero on a
-    shortfall so a release gate can block on uncovered AUD content.
-
-    ``--resume-job-id <id>`` (only with ``--live-smoke``) recovers a job whose
-    submit timed out: it polls that existing transcript instead of uploading
-    and submitting again, then writes the same sidecars.
-    """
+def _check_flags(redo: bool, live_smoke: str | None, resume_job_id: str | None) -> None:
+    """Flag combinations that are usage errors; exits 2. ``--redo-channel-duplicated``
+    needs ``--live-smoke`` and a fresh (paid) run."""
     if resume_job_id is not None and not _wire.is_valid_job_id(resume_job_id):
         console.print(
             "[red]error:[/red] --resume-job-id must be an opaque id matching "
@@ -217,6 +226,38 @@ def transcribe_run(
     if resume_job_id and not live_smoke:
         console.print("[red]error:[/red] --resume-job-id requires --live-smoke <card_id>.")
         raise typer.Exit(code=2)
+    if redo and not live_smoke:
+        console.print("[red]error:[/red] --redo-channel-duplicated requires --live-smoke <card_id>.")
+        raise typer.Exit(code=2)
+    if redo and resume_job_id:
+        console.print("[red]error:[/red] --redo-channel-duplicated cannot be combined with --resume-job-id.")
+        raise typer.Exit(code=2)
+
+
+@transcribe_app.command("run")
+def transcribe_run(
+    manifest: Path = _OPT_MANIFEST,
+    release_date: str = _OPT_RELEASE_DATE,
+    audio_dir: Path = _OPT_AUDIO_DIR,
+    out: Path = _OPT_OUT,
+    live_smoke: str = _OPT_LIVE_SMOKE,
+    resume_job_id: str = _OPT_RESUME_JOB_ID,
+    budget_usd: float = _OPT_BUDGET,
+    redo_channel_duplicated: bool = _OPT_REDO,
+) -> None:
+    """Preflight coverage (default) or a single-card live smoke (``--live-smoke``).
+
+    Default: no spend — reports eligible-vs-produced and exits non-zero on a
+    shortfall so a release gate can block on uncovered AUD content.
+
+    ``--resume-job-id <id>`` (only with ``--live-smoke``) recovers a job whose
+    submit timed out: it polls that existing transcript instead of uploading
+    and submitting again, then writes the same sidecars.
+
+    ``--redo-channel-duplicated`` (only with ``--live-smoke``) replaces a card's
+    channel-duplicated transcript when the narrow conditions hold; see its help.
+    """
+    _check_flags(redo_channel_duplicated, live_smoke, resume_job_id)
     # Uploading and submitting is paid; polling a job that exists is not.
     budget = _budget_or_exit(budget_usd) if live_smoke and not resume_job_id else None
     m = load_manifest(manifest)
@@ -224,7 +265,8 @@ def transcribe_run(
     out_dir = out or settings.ocr_dir
 
     if live_smoke:
-        _run_live_smoke(items, audio_dir, out_dir, live_smoke, resume_job_id, budget)
+        _run_live_smoke(items, audio_dir, out_dir, live_smoke, resume_job_id, budget,
+                        redo_channel_duplicated)
         return
 
     report = preflight_coverage(items, out_dir)

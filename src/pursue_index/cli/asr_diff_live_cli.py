@@ -97,7 +97,16 @@ def asr_diff_live(
     device: str = typer.Option("cuda", "--device", help="Torch device for the second engine."),
     confirm: bool = typer.Option(False, "--confirm", help="Actually run the second engine. Without it: dry run only."),
 ) -> None:
-    """Dry-run, or with --confirm run, the local second engine over pending AUD rows."""
+    """Dry-run, or with --confirm run, the local second engine over pending AUD rows.
+
+    Setup: the second engine needs its own environment, because the asr-b
+    extra's transformers 5.x conflicts with the gpu extra's transformers<5.
+    Create a separate virtualenv and install this package there with the
+    [asr-b] extra. Install a CUDA build of torch matching the host GPU. Put
+    ffmpeg on PATH. The engine itself sets USE_HUB_KERNELS=NO before loading
+    the model (overriding any inherited value), so no Hub kernels are fetched
+    or run.
+    """
     out_dir = out or settings.ocr_dir
     audio_root = audio_dir or (settings.data_root / "av-fetch")
     try:

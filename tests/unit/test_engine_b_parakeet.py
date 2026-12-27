@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import types
@@ -126,3 +127,21 @@ def test_decode_audio_reads_a_local_file_through_the_file_protocol_only(tmp_path
                    check=True)
     samples = eb.decode_audio(wav)
     assert isinstance(samples, np.ndarray) and abs(len(samples) - 16000) < 400
+
+
+def test_loader_forces_hub_kernels_off_even_if_inherited_yes(monkeypatch) -> None:
+    seen = []
+
+    def _load(repo, revision, **kw):
+        seen.append(os.environ.get("USE_HUB_KERNELS"))
+        return types.SimpleNamespace(eval=lambda: types.SimpleNamespace())
+
+    fake_tf = types.SimpleNamespace(
+        AutoProcessor=types.SimpleNamespace(from_pretrained=_load),
+        AutoModelForTDT=types.SimpleNamespace(from_pretrained=_load),
+    )
+    monkeypatch.setitem(sys.modules, "transformers", fake_tf)
+    monkeypatch.setitem(sys.modules, "torch", types.SimpleNamespace(bfloat16="bf16"))
+    monkeypatch.setenv("USE_HUB_KERNELS", "YES")
+    eb.load_parakeet("cpu")
+    assert seen == ["NO", "NO"]

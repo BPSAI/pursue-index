@@ -34,6 +34,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from pursue_index import get_logger
+from pursue_index.transcribe.channel_echo import channels_echo
 from pursue_index.transcribe.eligibility import (
     CoverageKey,
     EligibleItem,
@@ -73,8 +74,12 @@ def looks_channel_duplicated(utterances: list[dict[str, object]]) -> bool:
 
     A file with two identical channels sent as ``multichannel`` comes back with
     each word once per channel. Real speech is not shaped like that, so this is
-    a safe fail-closed check on a finished transcript.
+    a safe fail-closed check on a finished transcript. A second test compares
+    the channels' word sequences (``channel_echo``) and catches the same fault
+    when words were merged into longer utterances; either firing is a duplicate.
     """
+    if channels_echo(utterances):
+        return True
     n = len(utterances)
     if n < _DUP_MIN_UTTERANCES:
         return False
