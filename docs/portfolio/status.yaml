@@ -1,11 +1,11 @@
 version: 1
-updated_at: '2026-12-27T06:08:09.082756+00:00'
+updated_at: '2026-12-27T06:09:38.006152+00:00'
 last_transition:
   event: task_blocked
-  at: '2026-12-27T06:08:09.082756+00:00'
-  task_id: IXH1.3
+  at: '2026-12-27T06:09:38.006152+00:00'
+  task_id: IXH1.4
   category: ac_gate_unmet
-  detail_ref: transition_details.jsonl#72a8a82d95e04942
+  detail_ref: transition_details.jsonl#d2e161ad77f74cae
   reason: ac_gate_unmet
 transitions:
 - event: dispatch
@@ -35,6 +35,15 @@ transitions:
   category: ac_gate_unmet
   detail_ref: transition_details.jsonl#72a8a82d95e04942
   reason: ac_gate_unmet
+- event: dispatch
+  at: '2026-12-27T06:08:09.258124+00:00'
+  task_id: IXH1.4
+- event: task_blocked
+  at: '2026-12-27T06:09:38.006152+00:00'
+  task_id: IXH1.4
+  category: ac_gate_unmet
+  detail_ref: transition_details.jsonl#d2e161ad77f74cae
+  reason: ac_gate_unmet
 tasks:
   IXH1.1:
     status: blocked
@@ -53,4 +62,10 @@ tasks:
     updated_at: '2026-12-27T06:08:09.082756+00:00'
     category: ac_gate_unmet
     detail_ref: transition_details.jsonl#72a8a82d95e04942
+    reason: ac_gate_unmet
+  IXH1.4:
+    status: blocked
+    updated_at: '2026-12-27T06:09:38.006152+00:00'
+    category: ac_gate_unmet
+    detail_ref: transition_details.jsonl#d2e161ad77f74cae
     reason: ac_gate_unmet
