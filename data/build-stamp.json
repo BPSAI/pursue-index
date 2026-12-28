@@ -1,5 +1,5 @@
 {
- "builder_commit": "6f004b6703b575de3bfa7c0abfa373e63b26b832",
+ "builder_commit": "6ce1bc027bb6696ed31b62e193fdb498f57589ff",
  "files": {
   "data/card-aliases.json": "18153141ca83ef08080eef66acf46e6545694da74ec047d1059685ec318a54a8",
   "data/display_dates.json": "30371c73f8895e1e82df58bea6f4d3c8dc53d1b52d19be7e2682023b9abc1af1",
@@ -48,6 +48,7 @@
   "data/manifests/sprint4q-surya-recovery.json": "d8a69a2795a9c7137a3eaa7bf039427412e99907cc35053a080406b1a2b04124",
   "data/manifests/sprint4q-worst15.json": "ad3f901a4ac61b8116513311fb6930554b79fb8f7aa77f1abc5a9ae97a358970",
   "data/manifests/tranche-6be2c64e-odni-only.json": "24b8419dfa9ebbc2006ea49570ead1d954b75d66054a0648601c288078686620",
+  "web/public/data/asr-diff-bundle.json": "81bb3d980d674f94237139a43dca04959e91491b96374740390abb6562325025",
   "web/public/data/atlas-layout.json": "f5600ecc7d7b0948eb46fcd75a1a9ed8c0fe3b9031b3c260f58a8448108053f0",
   "web/public/data/card-aliases.json": "18153141ca83ef08080eef66acf46e6545694da74ec047d1059685ec318a54a8",
   "web/public/data/card-provenance.json": "eae12ded09537ba7f03603a82baddb57d3443d91828295d2a89e6bfcc05c8b58",
@@ -91,7 +92,7 @@
   "web/public/data/pages.json.chunks.json": "a3c9bb7ea2edb1a2571c1ef4d578dd775c52968a4c37709b1e92855b8ec45b59",
   "web/public/data/pages.json.part-000-be719e04be50.json": "be719e04be505ae07e431370d1ab5d16dc404033e6d355beaf1d77b47cb057a0",
   "web/public/data/pages.json.part-001-a6ff1a5aba32.json": "a6ff1a5aba3216d8124dddc5cb49fd835d4b0b8d7db02d55030bc41125e27fed",
-  "web/public/data/qc-coverage.json": "3faa8a13399e13dd3c9ee077b96c2d74fd97f5e481e2674cac9d39b56270d0a4",
+  "web/public/data/qc-coverage.json": "f2bcfd75719bc4a40ebdf46d38ea20f8ec8b4ce755a6e73c16cdf91639eed878",
   "web/public/data/removed-cards.json": "97c827b798a75adafd08d04f026e2721272fb5a11cd3dcc571caeb08b6cd9487",
   "web/public/data/retrieve/rows-0-65ed0d827570.json": "65ed0d827570d2cf08ce55388ee612fb3bfc039e14a2d90bc0190bc8522f844d",
   "web/public/data/retrieve/rows-10376-b9381a8f9764.json": "b9381a8f976418b6ac9be288d46b0c68f14b0c9ec951822f673ae9ac8c1259e0",
