@@ -15,6 +15,7 @@ from typer.testing import CliRunner
 from pursue_index.cli.commands import app
 
 runner = CliRunner()
+APPROVAL = "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1"
 
 
 def _stub_manifest(tmp_path: Path) -> Path:
@@ -44,6 +45,7 @@ class _Summary:
     skipped = 0
     total_tokens = 0
     cards_seen = 0
+    spent_usd = 0.0
 
 
 def _capturing_embed_run(captured: dict[str, Any]) -> Any:
@@ -77,7 +79,7 @@ def test_pursue_embed_run_invokes_pipeline(
         app,
         ["embed", "run", "--manifest", str(manifest),
          "--image-observations-index", str(tmp_path / "none.json"),
-         "--limit", "5", "--cost-cap-usd", "2.0"],
+         "--limit", "5", "--cost-cap-usd", "2.0", "--approval", APPROVAL],
     )
     assert result.exit_code == 0, result.stdout
     assert captured["limit"] == 5
@@ -90,7 +92,8 @@ def test_pursue_embed_run_errors_without_api_key(
 ) -> None:
     monkeypatch.delenv("VOYAGE_API_KEY", raising=False)
     manifest = _stub_manifest(tmp_path)
-    result = runner.invoke(app, ["embed", "run", "--manifest", str(manifest)])
+    result = runner.invoke(app, ["embed", "run", "--manifest", str(manifest),
+                                 "--approval", APPROVAL, "--cost-cap-usd", "1"])
     assert result.exit_code != 0
     assert "VOYAGE_API_KEY" in result.stdout or "api_key" in result.stdout.lower()
 
@@ -128,7 +131,8 @@ def test_pursue_embed_run_passes_obs_lookup_to_pipeline(
     result = runner.invoke(
         app,
         ["embed", "run", "--manifest", str(manifest),
-         "--image-observations-index", str(obs_index)],
+         "--image-observations-index", str(obs_index),
+         "--approval", APPROVAL, "--cost-cap-usd", "1"],
     )
     assert result.exit_code == 0, result.stdout
     assert captured["obs_lookup"] is not None
@@ -147,7 +151,8 @@ def test_pursue_embed_run_no_obs_index_means_none(
     result = runner.invoke(
         app,
         ["embed", "run", "--manifest", str(manifest),
-         "--image-observations-index", str(tmp_path / "none.json")],
+         "--image-observations-index", str(tmp_path / "none.json"),
+         "--approval", APPROVAL, "--cost-cap-usd", "1"],
     )
     assert result.exit_code == 0, result.stdout
     assert captured.get("obs_lookup") is None

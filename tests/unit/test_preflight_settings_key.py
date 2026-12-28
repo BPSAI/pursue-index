@@ -17,6 +17,13 @@ sys.path.insert(0, str(_SCRIPTS))
 import ship_preflight_ocr  # type: ignore[import-not-found]  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def _voyage_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The --from-diff embed preflight reads the embed key's source before promotion;
+    these tests are about the Anthropic key, so the embed key is a test value."""
+    monkeypatch.setenv("VOYAGE_API_KEY", "test-key")
+
+
 def _ok_factory(**_: object) -> object:
     class _Client:
         class models:  # noqa: N801
@@ -42,6 +49,7 @@ def test_from_diff_spend_accepts_settings_only_key(tmp_path, monkeypatch) -> Non
         base.ingest_app,
         [*base._common_args(diff_dir, manifest, snapshot), "--from-diff",
          "--engine", "llm-dots", "--concurrency", "8", "--ocr-budget-usd", "5",
+         "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1",
          "--worklist", str(tmp_path / "w.txt")],
     )
     assert res.exit_code == 0, res.output
@@ -89,6 +97,7 @@ def test_from_diff_spend_accepts_a_profile_with_no_key(tmp_path, monkeypatch) ->
         base.ingest_app,
         [*base._common_args(diff_dir, manifest, snapshot), "--from-diff",
          "--engine", "llm-dots", "--concurrency", "8", "--ocr-budget-usd", "5",
+         "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1",
          "--worklist", str(tmp_path / "w.txt")],
     )
     assert res.exit_code == 0, res.output

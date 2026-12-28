@@ -19,6 +19,7 @@ dependencies = [
     "python-dotenv>=1.0",
     "pyyaml>=6.0",  # finds frontmatter (finds_overlap); also pulled in by uvicorn[standard]
     "tenacity>=8.4",
+    "keyring>=25",  # paid-run keys (config/paid_run.py)
     # OCR
     "pytesseract>=0.3.10",
     "pdf2image>=1.17",

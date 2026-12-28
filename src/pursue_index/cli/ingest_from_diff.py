@@ -191,6 +191,7 @@ def _write_and_run(
     concurrency: int | None,
     cost_cap_usd: float | None,
     ocr_budget_usd: float | None,
+    approval: str | None = None,
 ) -> None:
     """The ways ``execute_from_diff`` can end: dry-run (write only), no OCR work
     (write, then embed any card an earlier run left without current vectors), or
@@ -208,7 +209,7 @@ def _write_and_run(
         typer.echo("")
         if embed_only:
             typer.echo("0 PDF/IMG cards to download or OCR; running embed only")
-            run_embed_stage(manifest, worklist, cost_cap_usd)
+            run_embed_stage(manifest, worklist, cost_cap_usd, approval)
         else:
             typer.echo("0 PDF/IMG cards — PDF stages skipped")
         return
@@ -219,7 +220,7 @@ def _write_and_run(
         run_scoped_stages(
             manifest, worklist,
             engine=engine, force=force, concurrency=concurrency, cost_cap_usd=cost_cap_usd,
-            ocr_budget_usd=ocr_budget_usd,
+            ocr_budget_usd=ocr_budget_usd, approval=approval,
         )
     except WorklistTrancheError as exc:
         exit_on_tranche_error(exc)
@@ -241,6 +242,7 @@ def execute_from_diff(
     concurrency: int | None = None,
     cost_cap_usd: float | None = None,
     ocr_budget_usd: float | None = None,
+    approval: str | None = None,
 ) -> None:
     """Print the work-list (always) and, unless ``dry_run``, run scoped stages.
 
@@ -250,6 +252,7 @@ def execute_from_diff(
     files (credential-free, no spend, no promotion) so a separately-invoked
     OCR step gets the right card set — the ``/ship-tranche`` flow relies on
     this. The caller runs ``require_ocr_ready`` before a run that is not dry.
+    ``approval`` is the ``--approval`` comment URL the embed stage's paid run needs;
     ``cost_cap_usd`` overrides the embed cost cap; ``ocr_budget_usd`` is the OCR
     cost cap, required to run a paid engine.
 
@@ -284,7 +287,7 @@ def execute_from_diff(
         scoped, av_card_ids, embed_only,
         manifest=manifest, worklist=worklist, tranche_sha=tranche_sha, dry_run=dry_run,
         engine=engine, force=force, concurrency=concurrency, cost_cap_usd=cost_cap_usd,
-        ocr_budget_usd=ocr_budget_usd,
+        ocr_budget_usd=ocr_budget_usd, approval=approval,
     )
 
     av_steps = render_av_next_steps(summary)

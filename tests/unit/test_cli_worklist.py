@@ -224,7 +224,7 @@ def _stub_embed_cli(monkeypatch, seen: dict) -> None:
 
     def fake_embed_run(**kwargs):
         seen["only_cards"] = kwargs.get("only_cards")
-        return SimpleNamespace(embedded=0, skipped=0, total_tokens=0, cards_seen=0)
+        return SimpleNamespace(embedded=0, skipped=0, total_tokens=0, cards_seen=0, spent_usd=0.0)
 
     monkeypatch.setattr("pursue_index.embed.pipeline.embed_run", fake_embed_run)
 
@@ -234,7 +234,8 @@ def test_embed_run_worklist_passes_only_cards(tmp_path, monkeypatch) -> None:
     _stub_embed_cli(monkeypatch, seen)
     mpath = _write_manifest(tmp_path, ["a", "b", "c"])
     wpath = _write_worklist(tmp_path, ["a", "c"])
-    res = runner.invoke(app, ["embed", "run", "--manifest", str(mpath), "--worklist", str(wpath)])
+    res = runner.invoke(app, ["embed", "run", "--manifest", str(mpath), "--worklist", str(wpath),
+                                 "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1", "--cost-cap-usd", "1"])
     assert res.exit_code == 0, res.output
     assert seen["only_cards"] == {"a", "c"}
 
@@ -243,7 +244,8 @@ def test_embed_run_without_worklist_only_cards_none(tmp_path, monkeypatch) -> No
     seen: dict = {}
     _stub_embed_cli(monkeypatch, seen)
     mpath = _write_manifest(tmp_path, ["a", "b", "c"])
-    res = runner.invoke(app, ["embed", "run", "--manifest", str(mpath)])
+    res = runner.invoke(app, ["embed", "run", "--manifest", str(mpath), "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1",
+                                 "--cost-cap-usd", "1"])
     assert res.exit_code == 0, res.output
     assert seen["only_cards"] is None
 

@@ -71,6 +71,43 @@ def _hermetic_pursue_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     reset_pursue_settings()
 
 
+class MemoryKeyring:
+    """An in-memory keyring backend, built lazily so ``keyring`` loads only here."""
+
+    @staticmethod
+    def make(entries: dict[tuple[str, str], str] | None = None) -> object:
+        from keyring.backend import KeyringBackend
+
+        class _Memory(KeyringBackend):
+            priority = 1  # type: ignore[assignment]
+
+            def __init__(self) -> None:
+                super().__init__()
+                self.entries = dict(entries or {})
+
+            def get_password(self, service: str, username: str) -> str | None:
+                return self.entries.get((service, username))
+
+            def set_password(self, service: str, username: str, password: str) -> None:
+                self.entries[(service, username)] = password
+
+            def delete_password(self, service: str, username: str) -> None:
+                self.entries.pop((service, username), None)
+
+        return _Memory()
+
+
+@pytest.fixture(autouse=True)
+def _empty_keyring() -> Iterator[None]:
+    """No test reads the operator's real OS keyring: each starts with an empty one."""
+    import keyring
+
+    previous = keyring.get_keyring()
+    keyring.set_keyring(MemoryKeyring.make())  # type: ignore[arg-type]
+    yield
+    keyring.set_keyring(previous)
+
+
 @pytest.fixture
 def pursue_data_root(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> Path:
     """An existing, empty data root exported as ``PURSUE_DATA_ROOT``, for

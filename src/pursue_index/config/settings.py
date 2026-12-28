@@ -110,6 +110,11 @@ class Settings(BaseSettings):
     api_host: str = "0.0.0.0"
     api_port: int = 8080
 
+    # ---- Spend ledger ----
+    # One JSONL row per paid run. Unset means {data_root}/logs/spend-ledger.jsonl;
+    # read it through ``cli.spend_record.ledger_path``.
+    spend_ledger_path: Path | None = None
+
     # ---- Logging ----
     log_level: str = "INFO"
     log_format: Literal["console", "json"] = "console"

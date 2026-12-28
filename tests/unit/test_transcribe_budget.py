@@ -124,6 +124,7 @@ def cli_aai(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> _Aai:
     import pursue_index.transcribe.probe as probe_mod
 
     aai = _Aai()
+    monkeypatch.setenv("ASSEMBLYAI_API_KEY", "test-key")
     monkeypatch.setattr(client_mod, "transcribe_file", aai)
     monkeypatch.setattr(probe_mod, "is_stereo", lambda _path, **_kw: False)
     monkeypatch.setattr(probe_mod, "audio_duration_s", lambda _path, **_kw: HALF_HOUR_S)
@@ -136,7 +137,7 @@ def _invoke(tmp_path: Path, *extra: str) -> Any:
     return CliRunner().invoke(app, [
         "transcribe", "run", "--manifest", str(_manifest(tmp_path)),
         "--audio-dir", str(tmp_path / "audio"), "--out", str(tmp_path / "out"),
-        "--live-smoke", "aud0", *extra,
+        "--live-smoke", "aud0", "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1", *extra,
     ])
 
 

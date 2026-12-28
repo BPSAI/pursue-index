@@ -19,6 +19,12 @@ from pursue_index.transcribe.anchors import citation_anchors, find_citations
 from pursue_index.transcribe.run import looks_channel_duplicated
 
 runner = CliRunner()
+
+
+@pytest.fixture(autouse=True)
+def _paid_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A paid run resolves its key before anything is sent; give it an env one."""
+    monkeypatch.setenv("ASSEMBLYAI_API_KEY", "test-key")
 VOCAB = [f"w{i}" for i in range(300)]
 
 
@@ -171,7 +177,8 @@ def env(tmp_path: Path, monkeypatch):
     def invoke(*extra: str, budget: str = "1"):
         return runner.invoke(app, [
             "transcribe", "run", "--manifest", str(manifest), "--audio-dir", str(audio),
-            "--out", str(tmp_path / "ocr"), "--budget-usd", budget, *extra,
+            "--out", str(tmp_path / "ocr"), "--budget-usd", budget,
+            "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1", *extra,
         ])
 
     return tmp_path / "ocr", repo, calls, invoke

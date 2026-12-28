@@ -83,12 +83,13 @@ def _invoke_embed(tmp_path: Path, monkeypatch, worklist: Path):
     monkeypatch.setattr("pursue_index.cli.embed_cli._make_embedder", lambda *a, **k: object())
     monkeypatch.setattr(
         "pursue_index.embed.pipeline.embed_run",
-        lambda **kwargs: SimpleNamespace(embedded=0, skipped=0, total_tokens=0, cards_seen=0),
+        lambda **kwargs: SimpleNamespace(embedded=0, skipped=0, total_tokens=0, cards_seen=0, spent_usd=0.0),
     )
     manifest = tmp_path / "manifest.json"
     _write_manifest(manifest, ["c1"])
     return runner.invoke(
-        app, ["embed", "run", "--manifest", str(manifest), "--worklist", str(worklist)]
+        app, ["embed", "run", "--manifest", str(manifest), "--worklist", str(worklist),
+              "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1", "--cost-cap-usd", "1"]
     )
 
 

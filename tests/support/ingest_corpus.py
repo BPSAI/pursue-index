@@ -47,6 +47,9 @@ class FakeEmbedder:
         return EmbedResult(vectors=[[0.0, 1.0] for _ in texts], total_tokens=0)
 
 
+APPROVAL = "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1"
+
+
 class Corpus:
     """A and B, OCR'd and embedded from old bytes that upstream has replaced."""
 
@@ -98,11 +101,15 @@ class Corpus:
             raise RuntimeError("page broke")
         return f"new {card_id}", 90.0
 
-    def run(self, *extra: str, ocr_budget_usd: float | None = 5.0):  # type: ignore[no-untyped-def]
+    def run(  # type: ignore[no-untyped-def]
+        self, *extra: str, ocr_budget_usd: float | None = 5.0, approval: str | None = APPROVAL,
+    ):
         self.embedder.texts.clear()
         self.ocr_calls.clear()
         if ocr_budget_usd is not None:
             extra = (*extra, "--ocr-budget-usd", str(ocr_budget_usd))
+        if approval is not None:
+            extra = (*extra, "--approval", approval)
         return CliRunner().invoke(ingest_app, [
             "run", "--tranche", TRANCHE, "--from-diff", "--force",
             "--engine", "llm-dots", "--concurrency", "8",
@@ -125,6 +132,7 @@ def staged_corpus(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Corpus:
     monkeypatch.setenv("PURSUE_DATA_ROOT", str(tmp_path))
     monkeypatch.setattr(settings, "data_root", tmp_path)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.setenv("VOYAGE_API_KEY", "test-key")  # the embed preflight reads its source
     made = Corpus(tmp_path)
     made.stage()
 
