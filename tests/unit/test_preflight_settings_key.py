@@ -42,6 +42,7 @@ def test_from_diff_spend_accepts_settings_only_key(tmp_path, monkeypatch) -> Non
         base.ingest_app,
         [*base._common_args(diff_dir, manifest, snapshot), "--from-diff",
          "--engine", "llm-dots", "--concurrency", "8", "--ocr-budget-usd", "5",
+         "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1",
          "--worklist", str(tmp_path / "w.txt")],
     )
     assert res.exit_code == 0, res.output
@@ -89,6 +90,7 @@ def test_from_diff_spend_accepts_a_profile_with_no_key(tmp_path, monkeypatch) ->
         base.ingest_app,
         [*base._common_args(diff_dir, manifest, snapshot), "--from-diff",
          "--engine", "llm-dots", "--concurrency", "8", "--ocr-budget-usd", "5",
+         "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1",
          "--worklist", str(tmp_path / "w.txt")],
     )
     assert res.exit_code == 0, res.output

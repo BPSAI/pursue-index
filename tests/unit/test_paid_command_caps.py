@@ -94,6 +94,9 @@ def _clean_qc(tmp_path: Path, monkeypatch) -> Paid:
     return lambda cap: (CliRunner().invoke(app, [*args, cap]), calls)
 
 
+APPROVAL = "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1"
+
+
 def _embed_args(tmp_path: Path) -> list[str]:
     return ["embed", "run", "--manifest", str(test_embed_cli._stub_manifest(tmp_path)),
             "--image-observations-index", str(tmp_path / "none.json")]
@@ -102,7 +105,10 @@ def _embed_args(tmp_path: Path) -> list[str]:
 def _embed(tmp_path: Path, monkeypatch, option: str = "--cost-cap-usd") -> Paid:
     captured: dict = {}
     test_embed_cli._patch_pipeline_and_adapter(monkeypatch, captured)
-    args = [*_embed_args(tmp_path), option]
+    args = [*_embed_args(tmp_path), "--approval", APPROVAL]
+    if option != "--cost-cap-usd":
+        args += ["--cost-cap-usd", "1"]
+    args.append(option)
     return lambda cap: (CliRunner().invoke(app, [*args, cap]), list(captured))
 
 
@@ -150,8 +156,9 @@ def _ocr(tmp_path: Path, monkeypatch) -> Paid:
     return lambda cap: (CliRunner().invoke(app, [*args, cap]), sdk.pages)
 
 
-def _transcribe(tmp_path: Path, monkeypatch) -> Paid:
+def _transcribe(tmp_path: Path, monkeypatch, flag: str = "--cost-cap-usd") -> Paid:
     aai = test_transcribe_budget._Aai()
+    monkeypatch.setenv("ASSEMBLYAI_API_KEY", "test-key")
     monkeypatch.setattr(transcribe_client, "transcribe_file", aai)
     monkeypatch.setattr(transcribe_probe, "is_stereo", lambda _path, **_kw: False)
     monkeypatch.setattr(transcribe_probe, "audio_duration_s",
@@ -161,8 +168,13 @@ def _transcribe(tmp_path: Path, monkeypatch) -> Paid:
     (audio / "aud0.mp4").write_bytes(b"audio")
     args = ["transcribe", "run", "--manifest", str(test_transcribe_budget._manifest(tmp_path)),
             "--audio-dir", str(audio), "--out", str(tmp_path / "out"),
-            "--live-smoke", "aud0", "--budget-usd"]
+            "--live-smoke", "aud0", "--approval", APPROVAL, flag]
     return lambda cap: (CliRunner().invoke(app, [*args, cap]), aai.sent)
+
+
+def _transcribe_alias(tmp_path: Path, monkeypatch) -> Paid:
+    """``--budget-usd``, the older spelling of the same option."""
+    return _transcribe(tmp_path, monkeypatch, "--budget-usd")
 
 
 PAID = {
@@ -174,7 +186,8 @@ PAID = {
     "ingest run --cost-cap-usd": _ingest,
     "ingest run --ocr-budget-usd": _ingest_ocr,
     "ocr run --budget-usd": _ocr,
-    "transcribe run --budget-usd": _transcribe,
+    "transcribe run --cost-cap-usd": _transcribe,
+    "transcribe run --budget-usd": _transcribe_alias,
 }
 
 # Set the data root themselves: a second patch of one ``settings`` attribute
@@ -211,7 +224,8 @@ def test_embed_without_a_rate_keeps_the_adapters(tmp_path: Path, monkeypatch) ->
     captured: dict = {}
     test_embed_cli._patch_pipeline_and_adapter(monkeypatch, captured)
     monkeypatch.setattr(settings, "data_root", tmp_path)
-    result = CliRunner().invoke(app, _embed_args(tmp_path))
+    result = CliRunner().invoke(
+        app, [*_embed_args(tmp_path), "--approval", APPROVAL, "--cost-cap-usd", "1"])
     assert result.exit_code == 0, result.output
     assert captured["usd_per_million_tokens"] is None
 

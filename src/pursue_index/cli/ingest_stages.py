@@ -27,17 +27,25 @@ def _run_ocr_stage(**ocr_args: Any) -> tuple[int, list[str]]:
     return 0, []
 
 
-def run_embed_stage(manifest: Path, worklist: Path, cost_cap_usd: float | None) -> None:
-    """Embed the work-list's cards and any other card without current vectors."""
+EMBED_DEFAULT_CAP_USD = 1.0  # the embed stage's cap when ``--cost-cap-usd`` is omitted
+
+
+def run_embed_stage(
+    manifest: Path, worklist: Path, cost_cap_usd: float | None, approval: str | None = None
+) -> None:
+    """Embed the work-list's cards and any other card without current vectors.
+
+    A paid run: ``approval`` is the ``--approval`` comment URL ``embed run`` requires."""
     from pursue_index.cli import embed_cli
 
-    cap = cost_cap_usd if cost_cap_usd is not None else embed_cli._OPT_COST_CAP.default
+    cap = cost_cap_usd if cost_cap_usd is not None else EMBED_DEFAULT_CAP_USD
     embed_cli.embed_run_cmd(
         manifest=manifest,
         provider=None,
         model=None,
         limit=None,
         cost_cap_usd=cap,
+        approval=approval,
         usd_per_million_tokens=None,
         batch_size=embed_cli._OPT_BATCH.default,
         image_observations_index=embed_cli._OPT_IMAGE_OBS_INDEX.default,
@@ -54,6 +62,7 @@ def run_scoped_stages(
     concurrency: int | None = None,
     cost_cap_usd: float | None = None,
     ocr_budget_usd: float | None = None,
+    approval: str | None = None,
 ) -> None:
     """Drive download -> ocr -> embed scoped to ``worklist``.
 
@@ -66,7 +75,7 @@ def run_scoped_stages(
     ``embed_cli``'s own ``typer.Option`` defaults (single source of truth — they
     can't silently diverge from a manual ``pursue embed run``). ``cost_cap_usd``
     is the operator escape hatch for a large tranche; ``None`` uses the embed
-    default. ``engine``/``force``/``concurrency`` pass through to the OCR stage so
+    stage default (``EMBED_DEFAULT_CAP_USD``). ``engine``/``force``/``concurrency`` pass through to the OCR stage so
     the one-command path can run the operated forced all-Sonnet config
     (``--engine llm-dots --force --concurrency 48``); defaults keep the prior
     contract.
@@ -84,7 +93,7 @@ def run_scoped_stages(
         budget_usd=ocr_budget_usd,
         retry_refused=False,
     )
-    run_embed_stage(manifest, worklist, cost_cap_usd)
+    run_embed_stage(manifest, worklist, cost_cap_usd, approval)
     if failed:
         names = ", ".join(failed)
         typer.echo(f"not embedded, OCR failed; run again to retry: {names}", err=True)

@@ -91,7 +91,7 @@ def _patch_stage_executors(monkeypatch, seen: dict) -> None:
     def fake_embed_run(**kwargs):
         seen.setdefault("embed", []).append(kwargs.get("only_cards"))
         seen.setdefault("embed_cost_cap", []).append(kwargs.get("cost_cap_usd"))
-        return SimpleNamespace(embedded=0, skipped=0, total_tokens=0, cards_seen=0)
+        return SimpleNamespace(embedded=0, skipped=0, total_tokens=0, cards_seen=0, spent_usd=0.0)
 
     monkeypatch.setattr(
         "pursue_index.download.downloader.download_all", fake_download_all
@@ -147,7 +147,8 @@ def _operated(monkeypatch) -> list[str]:
     present the operated config, a cost cap and an ANTHROPIC_API_KEY.
     """
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
-    return ["--engine", "llm-dots", "--concurrency", "8", "--ocr-budget-usd", "5"]
+    return ["--engine", "llm-dots", "--concurrency", "8", "--ocr-budget-usd", "5",
+            "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1"]
 
 
 def test_dry_run_writes_worklist_and_runs_no_stage(tmp_path, monkeypatch) -> None:
@@ -289,7 +290,7 @@ def test_metadata_only_tranche_clears_a_prior_tranches_stale_worklist(tmp_path, 
 def test_cost_cap_defaults_to_embed_default(tmp_path, monkeypatch) -> None:
     """Without --cost-cap-usd, the embed stage gets embed_cli's own default
     (sourced from _OPT_COST_CAP, not a divergent hardcode)."""
-    from pursue_index.cli import embed_cli
+    from pursue_index.cli import ingest_stages
 
     diff_dir = tmp_path / "plans"
     _write_diff(diff_dir, _TRANCHE, _new_content_two_cards())
@@ -306,7 +307,7 @@ def test_cost_cap_defaults_to_embed_default(tmp_path, monkeypatch) -> None:
          *_operated(monkeypatch), "--worklist", str(tmp_path / "wl.txt")],
     )
     assert res.exit_code == 0, res.output
-    assert seen["embed_cost_cap"] == [embed_cli._OPT_COST_CAP.default]
+    assert seen["embed_cost_cap"] == [ingest_stages.EMBED_DEFAULT_CAP_USD]
 
 
 @pytest.mark.usefixtures("pursue_data_root")

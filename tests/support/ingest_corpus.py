@@ -105,6 +105,7 @@ class Corpus:
             extra = (*extra, "--ocr-budget-usd", str(ocr_budget_usd))
         return CliRunner().invoke(ingest_app, [
             "run", "--tranche", TRANCHE, "--from-diff", "--force",
+            "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1",
             "--engine", "llm-dots", "--concurrency", "8",
             "--diff-dir", str(self.root), "--manifest", str(self.root / "latest.json"),
             "--aliases", str(self.root / "aliases.json"),
