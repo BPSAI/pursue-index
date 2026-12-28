@@ -248,7 +248,7 @@ def run_cmd(
     from_diff: bool = opt._OPT_FROM_DIFF,
     dry_run: bool = opt._OPT_DRY_RUN,
     worklist: Path = opt._OPT_WORKLIST_OUT,
-    cost_cap_usd: float = opt._OPT_FROM_DIFF_COST_CAP,
+    cost_cap_usd: float = opt._OPT_FROM_DIFF_COST_CAP, approval: str = opt._OPT_FROM_DIFF_APPROVAL,
     ocr_budget_usd: float = opt._OPT_FROM_DIFF_OCR_BUDGET,
     engine: str = opt._OPT_RUN_ENGINE,
     force: bool = opt._OPT_RUN_FORCE,
@@ -282,7 +282,7 @@ def run_cmd(
                              behind_why, date_resolutions, promote.behind_option(reason, behind_reason),
                              before_promote=lambda: _check_ocr(*source, **ocr))
     _report_or_drive(*source, manifest=manifest, worklist=worklist, dry_run=dry_run, force=force,
-                     cost_cap_usd=cost_cap_usd, **ocr)
+                     cost_cap_usd=cost_cap_usd, approval=approval, **ocr)
 
 
 def main() -> None:

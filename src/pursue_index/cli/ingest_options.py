@@ -34,7 +34,15 @@ _OPT_FROM_DIFF_COST_CAP = typer.Option(
     "--cost-cap-usd",
     callback=require_usable_cap,
     help="With --from-diff: override the embed stage cost cap (USD) so a large "
-    "tranche isn't blocked at the default cap. Omit to use the embed default.",
+    "tranche isn't blocked at the default cap. Omit to use the embed stage default. "
+    "A key from the keyring allows at most $5 per run.",
+)
+_OPT_FROM_DIFF_APPROVAL = typer.Option(
+    None,
+    "--approval",
+    help="With --from-diff: URL of the BPSAI issue or pull-request comment that "
+    "approves the embed stage's paid run (the same flag as `embed run`). Required "
+    "for any run that embeds.",
 )
 _OPT_FROM_DIFF_OCR_BUDGET = typer.Option(
     None,

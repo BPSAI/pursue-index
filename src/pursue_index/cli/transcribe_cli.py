@@ -33,12 +33,14 @@ from rich.console import Console
 from pursue_index.cli.asr_diff_cli import asr_diff_app
 from pursue_index.cli.asr_diff_live_cli import asr_diff_live
 from pursue_index.config import settings
+from pursue_index.config.paid_run import PaidRunRefusedError, check_paid_run
 from pursue_index.paths import repo_root
 from pursue_index.scrape import load_manifest
 from pursue_index.text_control import console_text
 from pursue_index.transcribe import _wire, client, probe, spend
 from pursue_index.transcribe.anchors import citation_anchors
 from pursue_index.transcribe.eligibility import EligibleItem, select_eligible
+from pursue_index.transcribe.errors import ApiKeyMissingError
 from pursue_index.transcribe.redo import RedoRefusedError, redo_run
 from pursue_index.transcribe.repage import repaginate_sidecar
 from pursue_index.transcribe.result import TranscriptResult
@@ -90,16 +92,24 @@ _OPT_REDO = typer.Option(
     "ran multichannel, the stored transcript fails the channel-duplication check, "
     "and no committed find cites its pages. The old sidecar files are moved to "
     "<card>/superseded/<UTC timestamp>/ and moved back if the new run fails. "
-    "The redo always sends mono (no channel probe); --budget-usd applies as usual. "
+    "The redo always sends mono (no channel probe); --cost-cap-usd applies as usual. "
     "There is no override.",
 )
 
 
 _OPT_BUDGET = typer.Option(
-    None, "--budget-usd",
+    None, "--cost-cap-usd", "--budget-usd",
     help="Required with --live-smoke (unless --resume-job-id): the most this run may "
-    "spend on AssemblyAI, in USD, above zero. Each file is priced by its duration "
-    "before it is sent, and one that would pass the cap is not sent.",
+    "spend on AssemblyAI, in USD, above zero (--budget-usd is the same option). Each "
+    "file is priced by its duration before it is sent, and one that would pass the cap "
+    "is not sent. A key from the keyring allows at most $5 per run; a larger run is "
+    "the operator's, from their own shell.",
+)
+_OPT_APPROVAL = typer.Option(
+    None, "--approval",
+    help="Required with --live-smoke (unless --resume-job-id): URL of the BPSAI issue "
+    "or pull-request comment that approves this paid run "
+    "(https://github.com/BPSAI/<repo>/issues/<n>#issuecomment-<id>).",
 )
 
 
@@ -158,7 +168,21 @@ def _budget_or_exit(budget_usd: float | None) -> spend.TranscribeBudget:
     try:
         return spend.budget_for(budget_usd)
     except spend.BudgetOptionError as exc:
-        console.print(f"[red]error:[/red] --budget-usd: {exc}")
+        console.print(f"[red]error:[/red] --cost-cap-usd (--budget-usd): {exc}")
+        raise typer.Exit(code=2) from exc
+
+
+def _gate_paid_run(approval: str | None, cap_usd: float | None) -> None:
+    """Refuse (exit 2) a new paid job without a valid approval, a usable cap, and
+    a key whose source allows that cap. Runs before any upload or submit."""
+    try:
+        check_paid_run(approval, cap_usd, "env")  # approval and cap, before any key read
+        check_paid_run(approval, cap_usd, _wire.api_key_with_source()[1])
+    except PaidRunRefusedError as exc:
+        console.print(f"[red]error:[/red] {console_text(str(exc))}")
+        raise typer.Exit(code=2) from exc
+    except ApiKeyMissingError as exc:
+        console.print(f"[red]error:[/red] {console_text(str(exc))}")
         raise typer.Exit(code=2) from exc
 
 
@@ -248,6 +272,7 @@ def transcribe_run(
     live_smoke: str = _OPT_LIVE_SMOKE,
     resume_job_id: str = _OPT_RESUME_JOB_ID,
     budget_usd: float = _OPT_BUDGET,
+    approval: str = _OPT_APPROVAL,
     redo_channel_duplicated: bool = _OPT_REDO,
 ) -> None:
     """Preflight coverage (default) or a single-card live smoke (``--live-smoke``).
@@ -259,12 +284,19 @@ def transcribe_run(
     submit timed out: it polls that existing transcript instead of uploading
     and submitting again, then writes the same sidecars.
 
+    A new paid job (``--live-smoke`` without ``--resume-job-id``) needs
+    ``--approval`` and ``--cost-cap-usd`` (alias ``--budget-usd``); the key comes
+    from the keyring, then ``ASSEMBLYAI_API_KEY``. A refusal exits 2 before any
+    upload or submit. The preflight and ``--resume-job-id`` need neither flag.
+
     ``--redo-channel-duplicated`` (only with ``--live-smoke``) replaces a card's
     channel-duplicated transcript when the narrow conditions hold; see its help.
     """
     _check_flags(redo_channel_duplicated, live_smoke, resume_job_id)
     # Uploading and submitting is paid; polling a job that exists is not.
     budget = _budget_or_exit(budget_usd) if live_smoke and not resume_job_id else None
+    if budget is not None:
+        _gate_paid_run(approval, budget_usd)
     m = load_manifest(manifest)
     items = select_eligible(m, release_date)
     out_dir = out or settings.ocr_dir

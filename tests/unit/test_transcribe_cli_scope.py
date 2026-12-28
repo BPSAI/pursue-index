@@ -15,6 +15,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
 from typer.testing import CliRunner
 
 from pursue_index.cli.commands import app
@@ -22,6 +23,12 @@ from pursue_index.ingest_run import summarize_ingest_work
 from pursue_index.scrape.types import CardMetadata, Manifest
 
 runner = CliRunner()
+
+
+@pytest.fixture(autouse=True)
+def _paid_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A paid run resolves its key before anything is sent; give it an env one."""
+    monkeypatch.setenv("ASSEMBLYAI_API_KEY", "test-key")
 
 _RELEASE = "2026-08-01"
 
@@ -111,6 +118,7 @@ def test_a_live_smoke_without_an_audio_directory_is_refused(tmp_path: Path) -> N
             "--out", str(tmp_path / "ocr"),
             "--live-smoke", "aud1",
             "--budget-usd", "1",
+            "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1",
         ],
     )
     assert result.exit_code == 2

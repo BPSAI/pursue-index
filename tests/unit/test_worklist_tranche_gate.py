@@ -88,7 +88,8 @@ def _invoke_embed(tmp_path: Path, monkeypatch, worklist: Path):
     manifest = tmp_path / "manifest.json"
     _write_manifest(manifest, ["c1"])
     return runner.invoke(
-        app, ["embed", "run", "--manifest", str(manifest), "--worklist", str(worklist)]
+        app, ["embed", "run", "--manifest", str(manifest), "--worklist", str(worklist),
+              "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1", "--cost-cap-usd", "1"]
     )
 
 

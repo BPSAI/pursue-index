@@ -26,40 +26,66 @@ from pursue_index.cli.worklist import (
     worklist_card_ids,
 )
 from pursue_index.config import settings
+from pursue_index.config.paid_run import (
+    PaidRunKeyMissingError,
+    PaidRunRefusedError,
+    check_paid_run,
+    resolve_key,
+)
 from pursue_index.scrape import load_manifest
+from pursue_index.text_control import console_text
 
 embed_app = typer.Typer(name="embed", help="Embed OCR pages into a vector index.")
 console = Console()
 
 
-def _make_embedder(provider: str, model: str) -> Any:
-    """Resolve provider name -> embedder instance. Lazy-imports adapters."""
-    import os
+def _refuse_or_exit(approval: str | None, cap_usd: float | None, key_source: str) -> None:
+    """Exit 2 with the refusal text unless the paid run may go ahead."""
+    try:
+        check_paid_run(approval, cap_usd, key_source)
+    except PaidRunRefusedError as exc:
+        console.print(f"[red]error:[/red] {console_text(str(exc))}")
+        raise typer.Exit(code=2) from exc
 
+
+def _make_embedder(
+    provider: str, model: str, approval: str | None = None, cap_usd: float | None = None
+) -> Any:
+    """Resolve provider name -> embedder instance. Lazy-imports adapters.
+
+    The key comes from the keyring, then the environment (``resolve_key``). The
+    approval and cap gate runs once the key's source is known and before any
+    adapter exists, so a refusal sends nothing.
+    """
+    if provider not in ("voyage", "openai"):
+        console.print(f"[red]error:[/red] unknown provider: {provider!r}")
+        raise typer.Exit(code=2)
+    user, env_name = ("voyage", "VOYAGE_API_KEY") if provider == "voyage" else (
+        "openai", "OPENAI_API_KEY")
+    try:
+        api_key, source = resolve_key(user, env_name)
+    except PaidRunKeyMissingError as exc:
+        console.print(f"[red]error:[/red] {console_text(str(exc))}")
+        raise typer.Exit(code=2) from exc
+    _refuse_or_exit(approval, cap_usd, source)
     if provider == "voyage":
-        api_key = os.environ.get("VOYAGE_API_KEY", "")
-        if not api_key:
-            console.print(
-                "[red]error:[/red] VOYAGE_API_KEY is not set; "
-                "export it or pass --provider openai once that adapter ships."
-            )
-            raise typer.Exit(code=2)
         from pursue_index.embed import voyage as voyage_mod
 
         return voyage_mod.VoyageAdapter(api_key=api_key, model=model)
-    if provider == "openai":
-        from pursue_index.embed.openai import OpenAIAdapter
+    from pursue_index.embed.openai import OpenAIAdapter
 
-        api_key = os.environ.get("OPENAI_API_KEY", "")
-        if not api_key:
-            console.print(
-                "[red]error:[/red] OPENAI_API_KEY is not set; "
-                "export it or pass --provider voyage."
-            )
-            raise typer.Exit(code=2)
-        return OpenAIAdapter(api_key=api_key, model=model)
-    console.print(f"[red]error:[/red] unknown provider: {provider!r}")
-    raise typer.Exit(code=2)
+    return OpenAIAdapter(api_key=api_key, model=model)
+
+
+def _gated_embedder(
+    provider: str | None, model: str | None, approval: str | None, cap_usd: float | None
+) -> Any:
+    """The approval and cap are checked before any key is read, then again once its
+    source is known; either refusal exits 2 with nothing sent."""
+    _refuse_or_exit(approval, cap_usd, "env")
+    return _make_embedder(
+        provider or settings.embed_provider, model or settings.embed_model, approval, cap_usd
+    )
 
 
 # Typer Options declared at module scope so the command function stays short.
@@ -78,7 +104,14 @@ _OPT_WORKLIST = typer.Option(
     "embed the whole OCR dir (the escape hatch). Written by `ingest run --from-diff`.",
 )
 _OPT_COST_CAP = typer.Option(
-    1.0, "--cost-cap-usd", callback=require_usable_cap, help="Abort if est cost > cap"
+    None, "--cost-cap-usd", callback=require_usable_cap,
+    help="Required: abort if est cost > cap, in USD above 0. A key from the keyring "
+    "allows at most $5 per run; a larger run is the operator's, from their own shell.",
+)
+_OPT_APPROVAL = typer.Option(
+    None, "--approval",
+    help="Required: URL of the BPSAI issue or pull-request comment that approves this "
+    "paid run (https://github.com/BPSAI/<repo>/issues/<n>#issuecomment-<id>).",
 )
 # The estimate held against the cap is made with this rate, so it is checked too.
 _OPT_RATE = typer.Option(
@@ -172,12 +205,18 @@ def embed_run_cmd(
     model: str = _OPT_MODEL,
     limit: int = _OPT_LIMIT,
     cost_cap_usd: float = _OPT_COST_CAP,
+    approval: str = _OPT_APPROVAL,
     usd_per_million_tokens: float = _OPT_RATE,
     batch_size: int = _OPT_BATCH,
     image_observations_index: Path = _OPT_IMAGE_OBS_INDEX,
     worklist: Path = _OPT_WORKLIST,
 ) -> None:
     """Embed every OCR'd page that doesn't already have a current vector.
+
+    A paid run: it needs ``--approval`` and ``--cost-cap-usd``, and takes its
+    key from the keyring (service ``pursue``, user ``voyage``/``openai``) or,
+    failing that, ``VOYAGE_API_KEY``/``OPENAI_API_KEY``. A refusal exits 2
+    before anything is sent.
 
     ``--manifest`` is accepted for pipeline compatibility and, when
     ``--worklist`` is also given, read for its ``csv_sha256`` to validate the
@@ -188,9 +227,7 @@ def embed_run_cmd(
 
     settings.ensure_dirs()
     only_cards = _resolve_only_cards(manifest, worklist, model, image_observations_index)
-    embedder = _make_embedder(
-        provider or settings.embed_provider, model or settings.embed_model
-    )
+    embedder = _gated_embedder(provider, model, approval, cost_cap_usd)
     obs_lookup = _load_observation_lookup(image_observations_index)
     _run_and_report(lambda: embed_pipeline.embed_run(
         ocr_dir=settings.ocr_dir,

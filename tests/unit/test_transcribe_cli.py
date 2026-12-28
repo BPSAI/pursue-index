@@ -23,6 +23,12 @@ from pursue_index.scrape.types import CardMetadata, Manifest
 runner = CliRunner()
 
 
+@pytest.fixture(autouse=True)
+def _paid_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A paid run resolves its key before anything is sent; give it an env one."""
+    monkeypatch.setenv("ASSEMBLYAI_API_KEY", "test-key")
+
+
 def _write_manifest(path: Path, cards: list[CardMetadata]) -> None:
     m = Manifest(
         source_url="https://www.war.gov/uap-csv.csv",
@@ -117,6 +123,7 @@ def test_live_smoke_produces_single_sidecar(tmp_path: Path, monkeypatch) -> None
             "--out", str(out),
             "--live-smoke", "aud1",
             "--budget-usd", "1",
+            "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1",
         ],
     )
     assert result.exit_code == 0, result.stdout
@@ -138,6 +145,7 @@ def test_live_smoke_unknown_card_errors(tmp_path: Path) -> None:
             "--out", str(tmp_path / "ocr"),
             "--live-smoke", "ghost",
             "--budget-usd", "1",
+            "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1",
         ],
     )
     assert result.exit_code != 0
@@ -157,6 +165,7 @@ def test_live_smoke_vid_card_is_not_eligible(tmp_path: Path) -> None:
             "--out", str(tmp_path / "ocr"),
             "--live-smoke", "vid1",
             "--budget-usd", "1",
+            "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1",
         ],
     )
     assert result.exit_code != 0

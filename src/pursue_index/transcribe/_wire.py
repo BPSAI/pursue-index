@@ -4,9 +4,9 @@ use them without importing each other."""
 
 from __future__ import annotations
 
-import os
 import re
 
+from pursue_index.config.paid_run import PaidRunKeyMissingError, resolve_key
 from pursue_index.transcribe.errors import ApiKeyMissingError, InvalidJobIdError
 
 BASE_URL = "https://api.assemblyai.com/v2"
@@ -29,11 +29,18 @@ def require_job_id(job_id: str) -> str:
     return job_id
 
 
+def api_key_with_source() -> tuple[str, str]:
+    """The AssemblyAI key and where it came from (``"keyring"`` or ``"env"``)."""
+    try:
+        return resolve_key("assemblyai", "ASSEMBLYAI_API_KEY")
+    except PaidRunKeyMissingError as exc:
+        raise ApiKeyMissingError(str(exc)) from exc
+
+
 def api_key() -> str:
-    key = os.environ.get("ASSEMBLYAI_API_KEY")
-    if not key:
-        raise ApiKeyMissingError("ASSEMBLYAI_API_KEY not set")
-    return key
+    """The key: the keyring (service ``pursue``, user ``assemblyai``) first,
+    then ``ASSEMBLYAI_API_KEY``."""
+    return api_key_with_source()[0]
 
 
 def headers(key: str) -> dict[str, str]:
