@@ -1,6 +1,6 @@
 {
  "schema": "pursue-retrieve-rows/1",
- "n": 17990,
+ "n": 14969,
  "shards": [
   {
    "start": 0,
@@ -130,51 +130,45 @@
   },
   {
    "start": 11125,
-   "count": 3026,
-   "path": "rows-11125-9612ff7f1726.json",
-   "size": 1048440
+   "count": 578,
+   "path": "rows-11125-eebdd1102e79.json",
+   "size": 1046900
   },
   {
-   "start": 14151,
-   "count": 734,
-   "path": "rows-14151-96e568277071.json",
-   "size": 1047596
+   "start": 11703,
+   "count": 457,
+   "path": "rows-11703-231262042aec.json",
+   "size": 1047204
   },
   {
-   "start": 14885,
-   "count": 532,
-   "path": "rows-14885-a496b40a66b7.json",
-   "size": 1044033
+   "start": 12160,
+   "count": 601,
+   "path": "rows-12160-e2090b4b60bb.json",
+   "size": 1046310
   },
   {
-   "start": 15417,
-   "count": 613,
-   "path": "rows-15417-a144c3d15963.json",
-   "size": 1045816
+   "start": 12761,
+   "count": 556,
+   "path": "rows-12761-c7d1bb2e5af1.json",
+   "size": 1048032
   },
   {
-   "start": 16030,
-   "count": 519,
-   "path": "rows-16030-b85a4f6b9852.json",
-   "size": 1046922
+   "start": 13317,
+   "count": 502,
+   "path": "rows-13317-d77a8cc3a1c6.json",
+   "size": 1048045
   },
   {
-   "start": 16549,
-   "count": 526,
-   "path": "rows-16549-e2415d87e178.json",
-   "size": 1045844
+   "start": 13819,
+   "count": 552,
+   "path": "rows-13819-9124e1f829eb.json",
+   "size": 1048465
   },
   {
-   "start": 17075,
-   "count": 629,
-   "path": "rows-17075-a31517dff5df.json",
-   "size": 1046285
-  },
-  {
-   "start": 17704,
-   "count": 286,
-   "path": "rows-17704-74064e11d282.json",
-   "size": 595595
+   "start": 14371,
+   "count": 598,
+   "path": "rows-14371-c9b7fb05d1ef.json",
+   "size": 1027270
   }
  ],
  "titles": {

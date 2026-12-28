@@ -15,8 +15,8 @@
     "judged": 338,
     "partially_judged": 0,
     "stale": 0,
-    "unverified_transcript": 2,
-    "asr_verified": 4,
+    "unverified_transcript": 0,
+    "asr_verified": 6,
     "review": 13,
     "operator_reviewed_vision": 30,
     "unverified_vision": 0,
@@ -1636,7 +1636,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "asr_verified"
     },
     {
       "card_id": "5f526642200e3985",
@@ -2875,7 +2875,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "asr_verified"
     },
     {
       "card_id": "a7ec8e0ae80d9061",
