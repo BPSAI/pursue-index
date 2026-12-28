@@ -1,0 +1,26 @@
+version: 1
+updated_at: '2026-12-28T19:48:18.107467+00:00'
+last_transition:
+  event: task_blocked
+  at: '2026-12-28T19:48:18.107467+00:00'
+  task_id: PKR1.1
+  category: ac_gate_unmet
+  detail_ref: transition_details.jsonl#d4d8baa59d494b12
+  reason: ac_gate_unmet
+transitions:
+- event: dispatch
+  at: '2026-12-28T19:36:03.736145+00:00'
+  task_id: PKR1.1
+- event: task_blocked
+  at: '2026-12-28T19:48:18.107467+00:00'
+  task_id: PKR1.1
+  category: ac_gate_unmet
+  detail_ref: transition_details.jsonl#d4d8baa59d494b12
+  reason: ac_gate_unmet
+tasks:
+  PKR1.1:
+    status: blocked
+    updated_at: '2026-12-28T19:48:18.107467+00:00'
+    category: ac_gate_unmet
+    detail_ref: transition_details.jsonl#d4d8baa59d494b12
+    reason: ac_gate_unmet
