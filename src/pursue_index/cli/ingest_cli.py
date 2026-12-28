@@ -31,7 +31,8 @@ from pursue_index.cli.ingest_audit import _run_pre_approval_audit, check_tranche
 
 # Re-exports the DEFAULT_* data paths (resolved on access) for importers.
 from pursue_index.cli.ingest_defaults import __getattr__  # noqa: F401
-from pursue_index.cli.ingest_from_diff import execute_from_diff, require_ocr_ready
+from pursue_index.cli.ingest_embed_preflight import require_paid_stages_ready
+from pursue_index.cli.ingest_from_diff import execute_from_diff
 
 # Named here, and called by these names, so callers can replace them on this module.
 from pursue_index.cli.ingest_promote import enforce_poll_freshness, gate_resolve_and_promote
@@ -214,12 +215,14 @@ def approve_cmd(
                            estimate.ingest_estimate_text(diff, work))
 
 
-def _check_ocr(tranche: str, diff_dir: Path, snapshots_dir: Path,
-               date_resolutions: Path | None, from_diff: bool, **ocr_kwargs) -> None:
-    """With ``--from-diff``, exit if the tranche's OCR could not run."""
+def _check_ocr(tranche: str, diff_dir: Path, snapshots_dir: Path, date_resolutions: Path | None,
+               from_diff: bool, *, manifest: Path, approval: str | None,
+               cost_cap_usd: float | None, **ocr_kwargs) -> None:
+    """With ``--from-diff``, before promotion: exit unless its OCR and any embed can run."""
     if from_diff:
         diff = _load_diff_or_exit(tranche, diff_dir, snapshots_dir, date_resolutions)
-        require_ocr_ready(diff, tranche, ocr_dir=settings.ocr_dir, **ocr_kwargs)
+        require_paid_stages_ready(diff, tranche, ocr_kwargs, ocr_dir=settings.ocr_dir,
+                                  manifest=manifest, approval=approval, cost_cap_usd=cost_cap_usd)
 
 
 def _report_or_drive(tranche: str, diff_dir: Path, snapshots_dir: Path,
@@ -272,17 +275,17 @@ def run_cmd(
 
     By default it prints copy-paste-ready next-step commands. With
     ``--from-diff`` it exports the scoped work-list and drives the scoped
-    stages itself, promoting only if any OCR has its engine, key and cost cap.
+    stages itself, promoting only if its OCR and any embed have their key, approval and cap.
     """
     behind_why, _ = promote.split_override_reasons(allow_behind, False, reason, behind_reason, None)
     ocr: dict = {"aliases_path": aliases, "registry_path": asset_registry, "engine": engine,
                  "concurrency": concurrency, "ocr_budget_usd": ocr_budget_usd}
     source = (tranche, diff_dir, snapshots_dir, date_resolutions, from_diff)
+    paid = {"manifest": manifest, "approval": approval, "cost_cap_usd": cost_cap_usd}
     gate_resolve_and_promote(tranche, log, snapshots_dir, diff_dir, manifest, dry_run, allow_behind,
                              behind_why, date_resolutions, promote.behind_option(reason, behind_reason),
-                             before_promote=lambda: _check_ocr(*source, **ocr))
-    _report_or_drive(*source, manifest=manifest, worklist=worklist, dry_run=dry_run, force=force,
-                     cost_cap_usd=cost_cap_usd, approval=approval, **ocr)
+                             before_promote=lambda: _check_ocr(*source, **paid, **ocr))
+    _report_or_drive(*source, worklist=worklist, dry_run=dry_run, force=force, **paid, **ocr)
 
 
 def main() -> None:

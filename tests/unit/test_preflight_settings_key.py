@@ -17,6 +17,13 @@ sys.path.insert(0, str(_SCRIPTS))
 import ship_preflight_ocr  # type: ignore[import-not-found]  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def _voyage_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The --from-diff embed preflight reads the embed key's source before promotion;
+    these tests are about the Anthropic key, so the embed key is a test value."""
+    monkeypatch.setenv("VOYAGE_API_KEY", "test-key")
+
+
 def _ok_factory(**_: object) -> object:
     class _Client:
         class models:  # noqa: N801

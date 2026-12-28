@@ -49,6 +49,30 @@ def _refuse_or_exit(approval: str | None, cap_usd: float | None, key_source: str
         raise typer.Exit(code=2) from exc
 
 
+def _key_or_exit(provider: str) -> tuple[str, str]:
+    """``(key, source)`` for ``provider``; exit 2 for an unknown provider or no key."""
+    if provider not in ("voyage", "openai"):
+        console.print(f"[red]error:[/red] unknown provider: {provider!r}")
+        raise typer.Exit(code=2)
+    user, env_name = ("voyage", "VOYAGE_API_KEY") if provider == "voyage" else (
+        "openai", "OPENAI_API_KEY")
+    try:
+        return resolve_key(user, env_name)
+    except PaidRunKeyMissingError as exc:
+        console.print(f"[red]error:[/red] {console_text(str(exc))}")
+        raise typer.Exit(code=2) from exc
+
+
+def preflight_paid_embed(approval: str | None, cap_usd: float | None) -> None:
+    """The embed gate, run early by a command whose embed step comes after other
+    paid or irreversible steps (``ingest run --from-diff``): exit 2 unless the
+    approval, the cap and the key's source would let the embed run go ahead.
+    Reads where the key comes from; sends nothing and builds no adapter."""
+    _refuse_or_exit(approval, cap_usd, "env")
+    _, source = _key_or_exit(settings.embed_provider)
+    _refuse_or_exit(approval, cap_usd, source)
+
+
 def _make_embedder(
     provider: str, model: str, approval: str | None = None, cap_usd: float | None = None
 ) -> Any:
@@ -58,16 +82,7 @@ def _make_embedder(
     approval and cap gate runs once the key's source is known and before any
     adapter exists, so a refusal sends nothing.
     """
-    if provider not in ("voyage", "openai"):
-        console.print(f"[red]error:[/red] unknown provider: {provider!r}")
-        raise typer.Exit(code=2)
-    user, env_name = ("voyage", "VOYAGE_API_KEY") if provider == "voyage" else (
-        "openai", "OPENAI_API_KEY")
-    try:
-        api_key, source = resolve_key(user, env_name)
-    except PaidRunKeyMissingError as exc:
-        console.print(f"[red]error:[/red] {console_text(str(exc))}")
-        raise typer.Exit(code=2) from exc
+    api_key, source = _key_or_exit(provider)
     _refuse_or_exit(approval, cap_usd, source)
     if provider == "voyage":
         from pursue_index.embed import voyage as voyage_mod

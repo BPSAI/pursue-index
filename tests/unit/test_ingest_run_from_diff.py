@@ -147,6 +147,7 @@ def _operated(monkeypatch) -> list[str]:
     present the operated config, a cost cap and an ANTHROPIC_API_KEY.
     """
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    monkeypatch.setenv("VOYAGE_API_KEY", "test-key")  # the embed preflight reads its source
     return ["--engine", "llm-dots", "--concurrency", "8", "--ocr-budget-usd", "5",
             "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1"]
 

@@ -27,7 +27,7 @@ from pathlib import Path
 
 import keyring
 
-from pursue_index.cli.cost_cap import is_usable_cap
+from pursue_index.cost_cap import is_usable_cap
 
 KEYRING_SERVICE = "pursue"
 PAID_RUN_MAX_CAP_USD = 5.0

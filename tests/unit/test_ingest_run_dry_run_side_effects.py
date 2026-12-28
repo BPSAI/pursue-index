@@ -153,12 +153,14 @@ def test_dry_run_and_real_run_print_the_same_scope(
     # A real run must be allowed to spend before it promotes or prints its
     # scope; only download/ocr/embed themselves are stubbed.
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.setenv("VOYAGE_API_KEY", "test-key")  # the embed preflight reads its source
     monkeypatch.setattr(
         "pursue_index.cli.ingest_from_diff.run_scoped_stages", lambda *a, **k: None
     )
     real_result = runner.invoke(app, [
         *_run_args(real_repo, dry_run=False),
         "--engine", "llm-dots", "--concurrency", "8", "--ocr-budget-usd", "5",
+        "--approval", "https://github.com/BPSAI/pursue-index/issues/1#issuecomment-1",
     ])
     assert real_result.exit_code == 0, real_result.output
 
