@@ -199,7 +199,9 @@ test("the published coverage text denies verification only for audio transcripts
     assert.match(line, /reviewed by the Operator, except that the reticle positions could not be confirmed and are the vision model's own readings\.$/);
     assert.doesNotMatch(line, /\bnot\b[^.;]*\b(verified|reviewed)\b|\bun(verified|reviewed)\b/i);
   }
-  assert.ok(lines.some((l) => /^\d+ audio transcripts? (is|are) not yet independently verified\.$/.test(l)));
+  // The sentence follows the payload's own count; no corpus figure is assumed.
+  const unverifiedAudio = lines.some((l) => /^\d+ audio transcripts? (is|are) not yet independently verified\.$/.test(l));
+  assert.equal(unverifiedAudio, (doc.status_counts.unverified_transcript ?? 0) > 0, lines.join("\n"));
 });
 
 test("staleCardIds: partially_judged cards are not stale", () => {

@@ -1,13 +1,13 @@
 {
   "schema": "pursue-chunked-asset/1",
   "name": "embed_index.json",
-  "size": 475495,
-  "sha256": "45b4c7500f5f7c6d6a41ca590158bd1885e3c7ee5247ccb2b0ec2495356a0183",
+  "size": 392953,
+  "sha256": "1b3d3cea366b7a43eebe33125c4aed14b825214a00815a359f3a60b7b9e87ebc",
   "parts": [
     {
       "path": "embed_index.json",
-      "size": 475495,
-      "sha256": "45b4c7500f5f7c6d6a41ca590158bd1885e3c7ee5247ccb2b0ec2495356a0183"
+      "size": 392953,
+      "sha256": "1b3d3cea366b7a43eebe33125c4aed14b825214a00815a359f3a60b7b9e87ebc"
     }
   ]
 }
