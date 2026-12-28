@@ -7,6 +7,7 @@ here because both modules need them and this one is imported first.
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -15,12 +16,18 @@ from pursue_index.clean.qc.coverage import build_coverage
 from pursue_index.embed.image_observations import observation_text_for, observed_card_ids
 from tests.support.payload_coverage import Key
 
+# The production rule for honoring an asr-diff verdict lives in the builder
+# script; the predicate imports it rather than re-deriving it.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from build_qc_coverage import asr_diff_status_from  # type: ignore[import-not-found]
+
 MANIFEST = "data/manifests/latest.json"
 PAGES = "web/public/data/pages.json"
 IMAGE_OBSERVATIONS = "web/src/data/image-observations/index.json"
 VISION_REVIEW_RECORD = "data/vision-review-record.json"
 CLEAN_QC_BUNDLE = "web/public/data/clean-qc-bundle.json"
 QC_COVERAGE = "web/public/data/qc-coverage.json"
+ASR_DIFF_BUNDLE = "web/public/data/asr-diff-bundle.json"
 
 #: Where the sidecars named by IMAGE_OBSERVATIONS live. They are read through
 #: the site's own renderer rather than as declared sources, because the set of
@@ -84,6 +91,7 @@ def eligible_qc_statuses(sources: Mapping[str, Any]) -> set[Key]:
             index,
             observation_text_for(observed_card_ids(index), OBSERVATIONS_DIR),
             review_record=sources[VISION_REVIEW_RECORD],
+            asr_diff_status=asr_diff_status_from(sources[ASR_DIFF_BUNDLE], sources[PAGES]),
         )
     )
 

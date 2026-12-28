@@ -1,0 +1,156 @@
+{
+  "cards": [
+    {
+      "card_id": "002eaa383e76a277",
+      "status": "review",
+      "agreement": 0.8353808353808354,
+      "threshold": 0.9,
+      "min_words": 397,
+      "pages_digest": "a6518d4fe26e9f04f464a5f4756c7f57241a71c4bccd2ce8c9cbdbe2c757c104"
+    },
+    {
+      "card_id": "01765a63bbd3f02f",
+      "status": "review",
+      "agreement": 0.448,
+      "threshold": 0.9,
+      "min_words": 61,
+      "pages_digest": "a42be3e7a62e205a9898ffc6a83eb32d6d777d5c59509b93637ae06634fde7a9"
+    },
+    {
+      "card_id": "167f6a21c7238d0c",
+      "status": "review",
+      "agreement": 0.7814854682454252,
+      "threshold": 0.9,
+      "min_words": 458,
+      "pages_digest": "841b739f66340ec33524ab9cc3ad801916e8317a28700313e388bb4e4b9ff083"
+    },
+    {
+      "card_id": "1bc28d0e03b79e35",
+      "status": "review",
+      "agreement": 0.8432055749128919,
+      "threshold": 0.9,
+      "min_words": 130,
+      "pages_digest": "a16aa342776e0cc85b16b9bddb9363892a22ed8bbcafc396dea3cf01bbecfbb3"
+    },
+    {
+      "card_id": "208d494dece9b545",
+      "status": "judged",
+      "agreement": 0.9159831711359483,
+      "threshold": 0.9,
+      "min_words": 11473,
+      "pages_digest": "a6826c321d8c12d231bb9ebe599be15e60c01a8cdc78ea6482389168b17c3c45"
+    },
+    {
+      "card_id": "35e0a7cff95a3e93",
+      "status": "review",
+      "agreement": 0.8647619047619047,
+      "threshold": 0.9,
+      "min_words": 253,
+      "pages_digest": "4266135af4c273002fbd95fd238933f7002fba4b4fcab72a457f9911f942c325"
+    },
+    {
+      "card_id": "5ef405481cb69a03",
+      "status": "judged",
+      "agreement": 0.9309283750163677,
+      "threshold": 0.9,
+      "min_words": 15220,
+      "pages_digest": "e0af222a799db9de2d777bcc853f0b296acde169602a58c523afe440d7eba503"
+    },
+    {
+      "card_id": "69f1874d972fb44c",
+      "status": "review",
+      "agreement": 0.7894533513617925,
+      "threshold": 0.9,
+      "min_words": 4634,
+      "pages_digest": "0d1ed9c61a9c5725032df04fe95eddea20f987402918ff9d655cdb993e5d81e5"
+    },
+    {
+      "card_id": "6b12c3ddc6a96008",
+      "status": "review",
+      "agreement": 0.8888888888888888,
+      "threshold": 0.9,
+      "min_words": 120,
+      "pages_digest": "f6a4f371855f7f9654f68d044489d6981d5340752ce719652c9b9aa116c05909"
+    },
+    {
+      "card_id": "79efc12f4c2ebae9",
+      "status": "judged",
+      "agreement": 0.9361702127659575,
+      "threshold": 0.9,
+      "min_words": 271,
+      "pages_digest": "0ad036335d23aba4a565d8765b22be2fdcae829ef9c5a5cbcd87996ddfe755b0"
+    },
+    {
+      "card_id": "7a3e7b2ddf6ec315",
+      "status": "review",
+      "agreement": 0.8978402812656956,
+      "threshold": 0.9,
+      "min_words": 4957,
+      "pages_digest": "752e2a6c0d891d985754d784f2cbc0eeacf8338a35022a2ba3c2d6ecaf0748da"
+    },
+    {
+      "card_id": "9c4d434f127e470b",
+      "status": "judged",
+      "agreement": 0.9063410573053975,
+      "threshold": 0.9,
+      "min_words": 3557,
+      "pages_digest": "df31426bc95316b9850d5fe1c6e076291d3d0739b5249939986b71d99b62244b"
+    },
+    {
+      "card_id": "9ed140b9186c20c5",
+      "status": "review",
+      "agreement": 0.7622350674373796,
+      "threshold": 0.9,
+      "min_words": 1294,
+      "pages_digest": "50eb9597e424ddbef2b61f9d7e6112953a1da23cb745cb55dae958d3d6fa7657"
+    },
+    {
+      "card_id": "a7455a1d0c406174",
+      "status": "judged",
+      "agreement": 0.9108312342569269,
+      "threshold": 0.9,
+      "min_words": 7927,
+      "pages_digest": "baea38d9f08189b56e3d11d802512a46fe1e028b2d35087fa4abc8b171a76fd4"
+    },
+    {
+      "card_id": "aa2e4d84861d5006",
+      "status": "review",
+      "agreement": 0.8862495817999331,
+      "threshold": 0.9,
+      "min_words": 5663,
+      "pages_digest": "98c9cc148b5a5b02af665b704ba3a63c465a5d75b93d0447139fbef7cadc81a2"
+    },
+    {
+      "card_id": "ccf0dc3288839eed",
+      "status": "judged",
+      "agreement": 0.9068457538994801,
+      "threshold": 0.9,
+      "min_words": 2308,
+      "pages_digest": "59587108e15c3f87c5adf8582c6425b5fbc90bc743bb3039758099f3b9ec7277"
+    },
+    {
+      "card_id": "ed534f618f0c3501",
+      "status": "review",
+      "agreement": 0.8536795471326606,
+      "threshold": 0.9,
+      "min_words": 7696,
+      "pages_digest": "030c6405c3b90427b38ab8341668bf2ef8cb385a937c689ad789f173aa8ca70e"
+    },
+    {
+      "card_id": "ef779c3f0f7ba4d3",
+      "status": "review",
+      "agreement": 0.7075471698113207,
+      "threshold": 0.9,
+      "min_words": 399,
+      "pages_digest": "99fce7e8764fab1ad5646ec59a93e392b6ac29b46da777b35548695f30750099"
+    },
+    {
+      "card_id": "ffd9dfd4bceb163f",
+      "status": "review",
+      "agreement": 0.7821519103319794,
+      "threshold": 0.9,
+      "min_words": 14869,
+      "pages_digest": "d4180d717d5e0cf9f537acdc9f35f2bc256ed811f702f86591423423b501a33e"
+    }
+  ]
+}

@@ -15,9 +15,9 @@
     "judged": 338,
     "partially_judged": 0,
     "stale": 0,
-    "unverified_transcript": 19,
-    "asr_verified": 0,
-    "review": 0,
+    "unverified_transcript": 2,
+    "asr_verified": 4,
+    "review": 13,
     "operator_reviewed_vision": 30,
     "unverified_vision": 0,
     "no_text": 125,
@@ -195,7 +195,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "01462c0ae7ae11fa",
@@ -209,7 +209,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "022308e774bc2f25",
@@ -585,7 +585,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "1692a5ac126b1882",
@@ -700,7 +700,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "1c2287cdf770e344",
@@ -763,7 +763,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "asr_verified"
     },
     {
       "card_id": "213ab63a7aefa8fd",
@@ -1081,7 +1081,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "36bcfe2cfb5f3f54",
@@ -1833,7 +1833,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "6a56d9ca33e0d86e",
@@ -1854,7 +1854,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "6b849de67514db5c",
@@ -2050,7 +2050,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "asr_verified"
     },
     {
       "card_id": "79fc255ea64dc7be",
@@ -2064,7 +2064,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "7a47542be1be6d1f",
@@ -2721,7 +2721,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "asr_verified"
     },
     {
       "card_id": "9c56a31448466b18",
@@ -2756,7 +2756,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "9fdc75d250206f65",
@@ -2945,7 +2945,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "aa5c76b65d29b476",
@@ -3649,7 +3649,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "asr_verified"
     },
     {
       "card_id": "cd8858cf829e6ef7",
@@ -4113,7 +4113,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "ed585fe68e3c4e7e",
@@ -4152,7 +4152,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "efe4ded91d76c0a4",
@@ -4421,7 +4421,7 @@
       "asset_types": [
         "AUD"
       ],
-      "status": "unverified_transcript"
+      "status": "review"
     },
     {
       "card_id": "ffea128d68063d60",
