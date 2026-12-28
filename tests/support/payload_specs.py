@@ -37,6 +37,7 @@ from tests.support.payload_specs_provenance import (
     shipped_card_claims,
 )
 from tests.support.payload_specs_qc import (
+    ASR_DIFF_BUNDLE,
     CLEAN_QC_BUNDLE,
     IMAGE_OBSERVATIONS,
     MANIFEST,
@@ -241,7 +242,10 @@ SPECS: tuple[PayloadSpec, ...] = (
     # payload to the manifest and bundle it read.
     PayloadSpec(
         payload=QC_COVERAGE,
-        sources=(MANIFEST, CLEAN_QC_BUNDLE, PAGES, IMAGE_OBSERVATIONS, VISION_REVIEW_RECORD),
+        sources=(
+            MANIFEST, CLEAN_QC_BUNDLE, PAGES, IMAGE_OBSERVATIONS, VISION_REVIEW_RECORD,
+            ASR_DIFF_BUNDLE,
+        ),
         eligible=eligible_qc_statuses,
         shipped=shipped_qc_statuses,
         require_no_missing=True,
@@ -251,7 +255,8 @@ SPECS: tuple[PayloadSpec, ...] = (
             "every DISTINCT card_id in the manifest exactly once, with the "
             "status, vision_text_pages and review_exception build_coverage "
             "derives from the clean-QC bundle, pages.json, the "
-            "image-observations index and the vision review record; "
+            "image-observations index, the vision review record and the "
+            "asr-diff bundle; "
             "plus the counts and provenance a fresh build would state"
         ),
     ),

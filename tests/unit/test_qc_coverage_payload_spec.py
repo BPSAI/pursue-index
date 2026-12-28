@@ -18,6 +18,7 @@ from pursue_index import page_text, vision_review
 from pursue_index.clean.qc.coverage import build_coverage
 from pursue_index.embed import image_observations
 from pursue_index.embed.image_observations import OBSERVATIONS_HEADER, observation_text_for
+from pursue_index.transcribe import asr_diff_sidecar as sidecar
 from tests.support import payload_specs_qc
 from tests.support.payload_coverage import evaluate
 from tests.support.payload_specs import (
@@ -28,7 +29,12 @@ from tests.support.payload_specs import (
     QC_COVERAGE,
     spec_for,
 )
-from tests.support.payload_specs_qc import VISION_REVIEW_RECORD, shipped_qc_statuses
+from tests.support.payload_specs_qc import (
+    ASR_DIFF_BUNDLE,
+    VISION_REVIEW_RECORD,
+    asr_diff_status_from,
+    shipped_qc_statuses,
+)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 # The header is defined in the leaf; image_observations writes the vision text.
@@ -60,6 +66,7 @@ _SOURCES: dict[str, Any] = {
     ],
     IMAGE_OBSERVATIONS: {"card_ids": ["img1"]},
     VISION_REVIEW_RECORD: {"reviews": []},
+    ASR_DIFF_BUNDLE: {"cards": []},
 }
 
 
@@ -78,7 +85,10 @@ def _fresh() -> dict[str, Any]:
     s = _SOURCES
     index = s[IMAGE_OBSERVATIONS]
     text = observation_text_for(index["card_ids"], payload_specs_qc.OBSERVATIONS_DIR)
-    return build_coverage(s[MANIFEST], s[CLEAN_QC_BUNDLE], s[PAGES], index, text)
+    return build_coverage(
+        s[MANIFEST], s[CLEAN_QC_BUNDLE], s[PAGES], index, text,
+        asr_diff_status=asr_diff_status_from(s[ASR_DIFF_BUNDLE], s[PAGES]),
+    )
 
 
 def _run(payload: Any, sources: dict[str, Any] = _SOURCES):
@@ -210,3 +220,33 @@ def test_release_gate_fires_on_every_file_that_presents_qc_coverage() -> None:
     workflow = (REPO_ROOT / ".github/workflows/release-gate.yml").read_text()
     missing = [p for p in presenters if f'- "{p}"' not in workflow]
     assert not missing, f"missing from release-gate paths: {missing}"
+
+
+def _judged_aud1(text: str = "transcript") -> dict[str, Any]:
+    """A bundle whose aud1 verdict is judged against ``text`` on page 1."""
+    return {"cards": [{
+        "card_id": "aud1", "status": "judged", "agreement": 0.95, "threshold": 0.9,
+        "min_words": 500, "pages_digest": sidecar.pages_digest([(1, text)]),
+    }]}
+
+
+def test_a_published_asr_diff_verdict_is_part_of_the_predicate() -> None:
+    """The gate rebuilds with the asr-diff bundle, as build_qc_coverage.py does:
+    a payload that shows the judged card as asr_verified passes."""
+    sources = {**copy.deepcopy(_SOURCES), ASR_DIFF_BUNDLE: _judged_aud1()}
+    s = sources
+    index = s[IMAGE_OBSERVATIONS]
+    text = observation_text_for(index["card_ids"], payload_specs_qc.OBSERVATIONS_DIR)
+    doc = build_coverage(
+        s[MANIFEST], s[CLEAN_QC_BUNDLE], s[PAGES], index, text,
+        asr_diff_status=asr_diff_status_from(s[ASR_DIFF_BUNDLE], s[PAGES]),
+    )
+    assert {"card_id": "aud1", "asset_types": ["AUD"], "status": "asr_verified"} in doc["cards"]
+    assert _run(doc, sources).ok
+    assert not _run(_fresh(), sources).ok
+
+
+def test_a_verdict_for_text_the_pages_no_longer_publish_is_not_honored() -> None:
+    sources = {**copy.deepcopy(_SOURCES), ASR_DIFF_BUNDLE: _judged_aud1("older text")}
+    assert asr_diff_status_from(sources[ASR_DIFF_BUNDLE], sources[PAGES]) == {}
+    assert _run(_fresh(), sources).ok

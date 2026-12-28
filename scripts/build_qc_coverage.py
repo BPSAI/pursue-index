@@ -110,15 +110,22 @@ def _asr_diff_status(asr_diff_bundle_path: Path, pages: list[dict]) -> dict[str,
     if not asset_exists(asr_diff_bundle_path):
         return {}
     try:
-        bundle = read_asset_json(asr_diff_bundle_path)
-        statuses = build_asr_diff_bundle.as_status_map(bundle)
-        digests = {c["card_id"]: c.get("pages_digest") for c in bundle["cards"]
-                   if isinstance(c, dict) and "card_id" in c}
+        return asr_diff_status_from(read_asset_json(asr_diff_bundle_path), pages)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         # Fails safe (cards revert to unverified_transcript) but never silently.
         log.warning("asr_diff.bundle.unreadable", path=str(asr_diff_bundle_path.name),
                     error=type(exc).__name__)
         return {}
+
+
+def asr_diff_status_from(bundle: dict, pages: list[dict]) -> dict[str, str]:
+    """``{card_id: status}`` for an already-loaded asr-diff ``bundle``: the
+    rule ``_asr_diff_status`` applies, shared with the release gate's
+    qc-coverage predicate so the two cannot drift. Raises on a malformed
+    bundle; ``_asr_diff_status`` turns that into ``{}``."""
+    statuses = build_asr_diff_bundle.as_status_map(bundle)
+    digests = {c["card_id"]: c.get("pages_digest") for c in bundle["cards"]
+               if isinstance(c, dict) and "card_id" in c}
     published = _published_digests(pages)
     out = {}
     for card_id, status in statuses.items():
