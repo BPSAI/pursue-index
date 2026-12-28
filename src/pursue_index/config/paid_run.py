@@ -75,7 +75,7 @@ def resolve_key(user: str, env_name: str) -> tuple[str, str]:
 
 def check_paid_run(approval: str | None, cap_usd: float | None, key_source: str) -> None:
     """Raise ``PaidRunRefusedError`` unless the run may go ahead."""
-    if not approval or not APPROVAL_URL.match(approval):
+    if not approval or not APPROVAL_URL.fullmatch(approval):
         raise PaidRunRefusedError(
             "refused: a paid run needs --approval, the URL of a BPSAI issue or pull-request "
             "comment recording the go-ahead (https://github.com/BPSAI/<repo>/issues/<n>"

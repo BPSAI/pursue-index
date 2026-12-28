@@ -106,6 +106,7 @@ def test_comment_urls_are_accepted(url: str) -> None:
     "http://github.com/BPSAI/pursue-index/issues/12#issuecomment-345",
     OK_URL + "x",
     OK_URL + "\nextra",
+    OK_URL + "\n",  # `$` alone matches before a final newline
     "",
 ])
 def test_other_shapes_are_refused(url: str) -> None:
