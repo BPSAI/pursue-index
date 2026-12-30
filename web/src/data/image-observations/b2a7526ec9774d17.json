@@ -1,0 +1,196 @@
+{
+  "card_id": "b2a7526ec9774d17",
+  "title": "DOW-UAP-PR089, \"31 AUG [CALLSIGN] [CALLSIGN] Observes UAP part2\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:36:15.386737+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale surveillance/sensor video frame with overlay graphics",
+      "description": "A grainy grayscale image resembling a targeting or sensor camera feed showing a mottled gray field with lighter and darker cloud-like patches. A blue crosshair/reticle is centered in the frame, with blue corner brackets positioned around the edges forming a tracking box. Several solid black rectangles of varying sizes have been placed over the image, apparently as redactions or overlays: a large one at the top center, a tall one on the left side, a small square in the lower left, one in the upper right corner, and a large one in the lower right. Faint small bright spots appear near the center-lower portion of the frame. A small blue symbol appears to the left of center.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale with a grainy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue crosshair reticle is located near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue corner brackets are positioned around the frame forming a box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular shapes overlay different areas of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large black rectangle is present at the top center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint bright spot appears below the center of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "96fb7961fca1b806a51e81ac7148442ea0aa780835790256d087796b03bd4979"
+    },
+    {
+      "image_type": "digital composite / simulated surveillance display with redaction blocks",
+      "description": "A grayscale textured background resembling a concrete or mottled gray surface divided by faint vertical gridlines. Overlaid on the image are blue targeting-style graphics: a central crosshair reticle, four blue corner brackets forming a rectangular tracking box, and a small blue character resembling 'N' at the left edge of that box. Several solid black rectangles of varying sizes are placed over portions of the image, appearing as redaction or masking blocks\u2014one at the top center, one upper right, one lower right, a large one along the left side, and a small one at the lower left. The entire image has a thin gray border frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A blue crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four blue L-shaped corner brackets form a tracking box in the central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks overlay parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray texture with faint vertical lines",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue character resembling the letter 'N' appears on the left side of the tracking box",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A thin gray border frames the entire image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "96fb7961fca1b806a51e81ac7148442ea0aa780835790256d087796b03bd4979"
+    },
+    {
+      "image_type": "grayscale surveillance/targeting-style video still with graphic overlays",
+      "description": "A grayscale image resembling a targeting or surveillance display showing a mottled gray textured surface with faint vertical lines. Blue graphic overlays are present: a central crosshair reticle, four blue corner brackets forming a framing box, and a small blue mark near the bottom center. Several solid black rectangular shapes of varying sizes are superimposed over the image, appearing to redact or block portions along the left edge, top center, and right side. A few small bright white spots appear in the upper-middle and lower-left areas. The image has rounded corners and a dark border frame.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A blue crosshair reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four blue L-shaped corner brackets form a rectangular frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles overlay parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray textured surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small bright white spots are visible in the upper-middle and lower-left areas",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "96fb7961fca1b806a51e81ac7148442ea0aa780835790256d087796b03bd4979"
+    },
+    {
+      "image_type": "digital composite / simulated targeting or surveillance display",
+      "description": "A grainy grayscale image with a noisy, textured background resembling a sensor or thermal display. Several solid black rectangular blocks are overlaid at the top center, upper right, left side (large vertical block), lower left (small block), and lower right. In the center of the frame is a blue crosshair reticle formed by a small plus sign surrounded by four blue corner brackets, with an additional small blue square mark below the center. No people, text, or other identifiable objects are visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A blue crosshair plus-sign is located at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four blue L-shaped corner brackets frame the central crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small blue square mark appears below the central crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks are overlaid at the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy grayscale texture suggesting a sensor image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "96fb7961fca1b806a51e81ac7148442ea0aa780835790256d087796b03bd4979"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy grayscale image resembling a targeting or sensor camera feed showing a mottled gray field with lighter and darker cloud-like patches. A blue crosshair/reticle is centered in the frame, with blue corner brackets positioned around the edges forming a tracking box. Several solid black rectangles of varying sizes have been placed over the image, apparently as redactions or overlays: a large one at the top center, a tall one on the left side, a small square in the lower left, one in the upper right corner, and a large one in the lower right. Faint small bright spots appear near the center-lower portion of the frame. A small blue symbol appears to the left of center.\n\n35% into the clip: A grayscale textured background resembling a concrete or mottled gray surface divided by faint vertical gridlines. Overlaid on the image are blue targeting-style graphics: a central crosshair reticle, four blue corner brackets forming a rectangular tracking box, and a small blue character resembling 'N' at the left edge of that box. Several solid black rectangles of varying sizes are placed over portions of the image, appearing as redaction or masking blocks\u2014one at the top center, one upper right, one lower right, a large one along the left side, and a small one at the lower left. The entire image has a thin gray border frame.\n\n60% into the clip: A grayscale image resembling a targeting or surveillance display showing a mottled gray textured surface with faint vertical lines. Blue graphic overlays are present: a central crosshair reticle, four blue corner brackets forming a framing box, and a small blue mark near the bottom center. Several solid black rectangular shapes of varying sizes are superimposed over the image, appearing to redact or block portions along the left edge, top center, and right side. A few small bright white spots appear in the upper-middle and lower-left areas. The image has rounded corners and a dark border frame.\n\n85% into the clip: A grainy grayscale image with a noisy, textured background resembling a sensor or thermal display. Several solid black rectangular blocks are overlaid at the top center, upper right, left side (large vertical block), lower left (small block), and lower right. In the center of the frame is a blue crosshair reticle formed by a small plus sign surrounded by four blue corner brackets, with an additional small blue square mark below the center. No people, text, or other identifiable objects are visible.\n\nVisible text:\nN"
+    }
+  ]
+}

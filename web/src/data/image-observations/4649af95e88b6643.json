@@ -1,0 +1,186 @@
+{
+  "card_id": "4649af95e88b6643",
+  "title": "DOW-UAP-PR088, \"31 AUG [CALLSIGN] [CALLSIGN] Observes UAP\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:35:40.520249+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale image with overlaid graphic elements and black masking blocks",
+      "description": "A grayscale frame showing a gradient from lighter gray at the top to darker gray and black toward the bottom, suggestive of a sensor or targeting display. Several solid black rectangular blocks obscure portions of the image: a horizontal bar near the top center, a tall vertical block at the left edge, a square block at the upper right, and another square block at the lower right. Overlaid in blue are reticle-style graphics: a central crosshair with a small gap, four L-shaped corner brackets forming a framing box, and a small blue symbol near the top center that may be a character or digit.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A blue crosshair reticle is located at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four blue L-shaped corner brackets form a rectangular frame around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks mask areas at top center, left edge, upper right, and lower right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grayscale gradient, lighter at top and darker at bottom",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small blue symbol appears near the top center of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "554520a794029f1c53e44644ed8ffaffad34ea0f57fbc642c42b3de272a4811d"
+    },
+    {
+      "image_type": "grayscale infrared/thermal sensor video still with redaction overlays",
+      "description": "A grayscale image resembling a thermal or targeting sensor display, showing a mostly uniform medium-gray field with a diffuse darker smudge or plume near the center. Blue tracking brackets form a frame at the corners of the central viewing area, and a blue crosshair/reticle with small tick marks sits at the center over the dark feature. A small blue symbol appears near the top center. Several solid black rectangles of varying sizes overlay portions of the image, obscuring content at the top center, upper-right, left edge, and lower-right corner, consistent with redaction. The outer borders of the frame are lighter gray.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue corner brackets form a rectangular tracking frame around the central area.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue crosshair reticle is located at the center of the image.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A diffuse darker smudge or plume appears near the center of the frame.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles overlay parts of the image, including top center and lower-right.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small blue symbol is positioned near the top center of the frame.",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "554520a794029f1c53e44644ed8ffaffad34ea0f57fbc642c42b3de272a4811d"
+    },
+    {
+      "image_type": "grayscale targeting/surveillance display still with redactions",
+      "description": "A grayscale image resembling an infrared or electro-optical sensor feed, showing a mottled gray textured field that could be cloud or terrain. In the center is a blue cross-hair reticle with two small bright white elongated spots near it, one just above-left of center and another lower-right of center. Blue corner bracket markers frame a central tracking box, and a small blue numeric overlay appears near the top center. Several black rectangular blocks obscure portions of the image at the top center, upper right, lower right, and along the left side, apparently redactions. The entire frame is bordered by a thin gray margin.",
+      "visible_text": "00",
+      "observations": [
+        {
+          "claim": "A blue cross-hair reticle is located at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles cover parts of the image, consistent with redactions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small bright white spots appear near the center against a gray background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue corner bracket markers frame a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small blue numeric overlay reading '00' appears near the top center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The background is a mottled gray texture suggestive of clouds or terrain",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "554520a794029f1c53e44644ed8ffaffad34ea0f57fbc642c42b3de272a4811d"
+    },
+    {
+      "image_type": "grayscale targeting/sensor display with overlay graphics and black redaction blocks",
+      "description": "A grayscale image resembling a thermal or infrared sensor display showing a mottled gray field with cloudy, textured variations in brightness. Blue graphic overlays are visible: a central crosshair reticle near the middle of the frame, small blue corner brackets at upper-left, upper-right, lower-left, and lower-right positions forming a framing box, and a small blue numeric or symbol readout in the upper-left-center area. A small bright white point of light appears on the right-center portion of the image, and a faint darker spot is visible just above and left of the central crosshair. Several solid black rectangular blocks obscure portions of the image at the top-center, upper-right, left edge, and lower-right corner.",
+      "visible_text": "00",
+      "observations": [
+        {
+          "claim": "A blue crosshair reticle is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue corner bracket marks appear at four positions framing the field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white point of light is present on the right-center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks obscure parts of the image at top, left, upper-right, and lower-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled grayscale texture consistent with a thermal/IR display",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small blue readout reading '00' appears in the upper-left-center area",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "554520a794029f1c53e44644ed8ffaffad34ea0f57fbc642c42b3de272a4811d"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale frame showing a gradient from lighter gray at the top to darker gray and black toward the bottom, suggestive of a sensor or targeting display. Several solid black rectangular blocks obscure portions of the image: a horizontal bar near the top center, a tall vertical block at the left edge, a square block at the upper right, and another square block at the lower right. Overlaid in blue are reticle-style graphics: a central crosshair with a small gap, four L-shaped corner brackets forming a framing box, and a small blue symbol near the top center that may be a character or digit.\n\n35% into the clip: A grayscale image resembling a thermal or targeting sensor display, showing a mostly uniform medium-gray field with a diffuse darker smudge or plume near the center. Blue tracking brackets form a frame at the corners of the central viewing area, and a blue crosshair/reticle with small tick marks sits at the center over the dark feature. A small blue symbol appears near the top center. Several solid black rectangles of varying sizes overlay portions of the image, obscuring content at the top center, upper-right, left edge, and lower-right corner, consistent with redaction. The outer borders of the frame are lighter gray.\n\n60% into the clip: A grayscale image resembling an infrared or electro-optical sensor feed, showing a mottled gray textured field that could be cloud or terrain. In the center is a blue cross-hair reticle with two small bright white elongated spots near it, one just above-left of center and another lower-right of center. Blue corner bracket markers frame a central tracking box, and a small blue numeric overlay appears near the top center. Several black rectangular blocks obscure portions of the image at the top center, upper right, lower right, and along the left side, apparently redactions. The entire frame is bordered by a thin gray margin.\n\n85% into the clip: A grayscale image resembling a thermal or infrared sensor display showing a mottled gray field with cloudy, textured variations in brightness. Blue graphic overlays are visible: a central crosshair reticle near the middle of the frame, small blue corner brackets at upper-left, upper-right, lower-left, and lower-right positions forming a framing box, and a small blue numeric or symbol readout in the upper-left-center area. A small bright white point of light appears on the right-center portion of the image, and a faint darker spot is visible just above and left of the central crosshair. Several solid black rectangular blocks obscure portions of the image at the top-center, upper-right, left edge, and lower-right corner.\n\nVisible text:\n00"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "card_id": "22f4d050e1dad88c",
+  "title": "DOW-UAP-PR077, \"2 November 2020 [CALLSIGN] [CALLSIGN] Observes and tracks UAP 1 of 2\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:29:39.860314+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white surveillance/sensor video still with overlay graphics and redaction blocks",
+      "description": "A grayscale image resembling a thermal or low-light sensor feed showing an irregular, mottled surface that appears to be water or terrain with varying tones of gray. Blue graphic overlays are present: L-shaped corner brackets framing a central region, a crosshair/reticle near the center, and a blue letter 'N' in the lower-left-center area. Several solid black rectangular redaction blocks obscure portions of the image along the top edge, upper-left corner, left side, lower-left corner, upper-right corner, and lower-right corner. A small dark dot is visible near the center-right of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/black-and-white tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue L-shaped corner brackets form a frame around a central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue crosshair/reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue letter 'N' appears in the lower-left-center portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction blocks cover parts of the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a mottled gray surface resembling water or terrain",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small dark spot is visible near the center-right of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "1fa307761f56f0a85f01af2d1cd6737c7eaa091aade4f7414da769afcbe0cf14"
+    },
+    {
+      "image_type": "grayscale infrared or electro-optical sensor screenshot with redactions",
+      "description": "A grayscale image resembling a sensor or camera feed showing cloudy, mottled gray textures across the frame. Blue crosshair-style targeting brackets frame the central area, with corner brackets at upper-left, upper-right, lower-left, and lower-right positions and a central reticle (crosshair) near the middle. A small blue letter 'N' marker appears left of center. A small bright spot is visible near the center-left, and a small dark spot sits slightly right of center. Several solid black rectangular blocks overlay the image, obscuring content at the top center, upper-left, left side, lower-left, and right side, consistent with redactions or display borders.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale with cloud-like mottled textures",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue targeting brackets form a frame with corner markers and a central crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue letter 'N' is visible left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks overlay portions of the edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark spot appears slightly right of the image center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small bright spot appears near the center-left of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "1fa307761f56f0a85f01af2d1cd6737c7eaa091aade4f7414da769afcbe0cf14"
+    },
+    {
+      "image_type": "grayscale infrared/thermal surveillance video still with redactions",
+      "description": "A grayscale image resembling an infrared or thermal camera frame showing a cloudy or hazy gray field with varying tones, lighter at the edges and darker toward the center. In the middle of the frame is a blue crosshair/reticle with a small bright white spot at its center. Blue L-shaped corner brackets mark a tracking region around the center. A blue letter 'N' appears near the top center. Several solid black rectangular blocks (redaction boxes) cover portions of the top center, top left, top right, left side, lower left, and lower right of the image. A small black square is visible right of center. The imagery has a noisy, atmospheric or smoke-like texture.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white spot sits at the center of the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue L-shaped corner brackets frame a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue letter 'N' appears near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction boxes cover edges of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small black square is located right of the center reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The background has a cloudy or smoke-like hazy texture",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "1fa307761f56f0a85f01af2d1cd6737c7eaa091aade4f7414da769afcbe0cf14"
+    },
+    {
+      "image_type": "grayscale targeting/sensor video still with overlays",
+      "description": "A grayscale image resembling a sensor or targeting camera feed, dominated by grainy gray tones suggesting clouds or atmospheric texture arranged in diagonal streaks. Blue overlay graphics are present: four blue corner brackets framing the central area, a blue crosshair/reticle in the center, and a small blue letter 'N' near the top center. A small bright spot appears just above the crosshair, and a small dark square sits to the lower right of center. Several solid black rectangles of varying sizes are overlaid across the image, appearing to redact or mask portions, including a large one near the top center, others at the corners and left and bottom edges.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A blue crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four blue right-angle corner brackets frame the central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue letter 'N' appears near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy grayscale texture resembling clouds",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small dark square is visible to the lower right of the crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "1fa307761f56f0a85f01af2d1cd6737c7eaa091aade4f7414da769afcbe0cf14"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling a thermal or low-light sensor feed showing an irregular, mottled surface that appears to be water or terrain with varying tones of gray. Blue graphic overlays are present: L-shaped corner brackets framing a central region, a crosshair/reticle near the center, and a blue letter 'N' in the lower-left-center area. Several solid black rectangular redaction blocks obscure portions of the image along the top edge, upper-left corner, left side, lower-left corner, upper-right corner, and lower-right corner. A small dark dot is visible near the center-right of the frame.\n\n35% into the clip: A grayscale image resembling a sensor or camera feed showing cloudy, mottled gray textures across the frame. Blue crosshair-style targeting brackets frame the central area, with corner brackets at upper-left, upper-right, lower-left, and lower-right positions and a central reticle (crosshair) near the middle. A small blue letter 'N' marker appears left of center. A small bright spot is visible near the center-left, and a small dark spot sits slightly right of center. Several solid black rectangular blocks overlay the image, obscuring content at the top center, upper-left, left side, lower-left, and right side, consistent with redactions or display borders.\n\n60% into the clip: A grayscale image resembling an infrared or thermal camera frame showing a cloudy or hazy gray field with varying tones, lighter at the edges and darker toward the center. In the middle of the frame is a blue crosshair/reticle with a small bright white spot at its center. Blue L-shaped corner brackets mark a tracking region around the center. A blue letter 'N' appears near the top center. Several solid black rectangular blocks (redaction boxes) cover portions of the top center, top left, top right, left side, lower left, and lower right of the image. A small black square is visible right of center. The imagery has a noisy, atmospheric or smoke-like texture.\n\n85% into the clip: A grayscale image resembling a sensor or targeting camera feed, dominated by grainy gray tones suggesting clouds or atmospheric texture arranged in diagonal streaks. Blue overlay graphics are present: four blue corner brackets framing the central area, a blue crosshair/reticle in the center, and a small blue letter 'N' near the top center. A small bright spot appears just above the crosshair, and a small dark square sits to the lower right of center. Several solid black rectangles of varying sizes are overlaid across the image, appearing to redact or mask portions, including a large one near the top center, others at the corners and left and bottom edges.\n\nVisible text:\nN"
+    }
+  ]
+}

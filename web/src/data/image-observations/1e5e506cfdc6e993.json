@@ -1,0 +1,166 @@
+{
+  "card_id": "1e5e506cfdc6e993",
+  "title": "DOW-UAP-PR127, Unresolved UAP Report, Pacific Ocean, 2019",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:57:07.419271+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "dark, grainy color photograph (likely low-light or night footage frame)",
+      "description": "A very dark, noisy image with heavy grain and mottled green, red, and blue speckling throughout the central area, bordered by solid black vertical bands on the left and right sides. Near the lower-left portion of the frame there is a single small bright reddish-orange point of light with a faint halo. No distinct shapes, figures, or structures are clearly discernible against the noise.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has black vertical bars on the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single small red/orange bright point of light appears in the lower-left region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central area is dominated by heavy multicolored noise and grain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No clearly identifiable objects or figures are visible",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "e067e118b1028e91404030df0370353ae2d8b04556d32a661bc2a91062839ca7"
+    },
+    {
+      "image_type": "underexposed/noisy digital color image",
+      "description": "A very dark, grainy image dominated by low-light sensor noise in muted green, red, and purple speckles across a central rectangular area. The central region is flanked by solid black vertical bars on the left and right sides, giving a pillarboxed appearance. No discernible subjects, shapes, or text are visible within the noise.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has solid black vertical bars on both the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central area shows multicolored digital noise/grain with no clear subject",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall image is extremely dark and underexposed",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "e067e118b1028e91404030df0370353ae2d8b04556d32a661bc2a91062839ca7"
+    },
+    {
+      "image_type": "dark, grainy color video still",
+      "description": "A very dark, noisy image with heavy digital grain in mottled shades of green, blue, and dark red filling a central rectangular frame that is bordered by solid black bars on the left and right sides. Near the center of the frame are two small, bright yellowish spots or points of light close together. The rest of the image is low-contrast visual noise with no clearly distinguishable objects or shapes.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has solid black vertical bars on the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small bright yellow points of light appear near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central area is dominated by green, blue, and red color noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is heavily grainy and low in resolution",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "e067e118b1028e91404030df0370353ae2d8b04556d32a661bc2a91062839ca7"
+    },
+    {
+      "image_type": "dark, grainy color video still with black side bars",
+      "description": "A very dark, low-light and heavily grainy image dominated by mottled dark green, blue, and reddish noise filling the central frame, flanked by solid black vertical bars on the left and right sides. Near the upper-center of the frame there is a small bright white-grayish blob with a faint reddish streak beside it, standing out as the only distinct feature against the surrounding visual noise. No clear objects, figures, or scenery are discernible due to the heavy graininess and darkness.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has solid black vertical bars on the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central area is filled with grainy green, blue, and red noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright whitish blob appears near the upper-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint reddish streak is visible next to the bright blob",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "e067e118b1028e91404030df0370353ae2d8b04556d32a661bc2a91062839ca7"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A very dark, noisy image with heavy grain and mottled green, red, and blue speckling throughout the central area, bordered by solid black vertical bands on the left and right sides. Near the lower-left portion of the frame there is a single small bright reddish-orange point of light with a faint halo. No distinct shapes, figures, or structures are clearly discernible against the noise.\n\n35% into the clip: A very dark, grainy image dominated by low-light sensor noise in muted green, red, and purple speckles across a central rectangular area. The central region is flanked by solid black vertical bars on the left and right sides, giving a pillarboxed appearance. No discernible subjects, shapes, or text are visible within the noise.\n\n60% into the clip: A very dark, noisy image with heavy digital grain in mottled shades of green, blue, and dark red filling a central rectangular frame that is bordered by solid black bars on the left and right sides. Near the center of the frame are two small, bright yellowish spots or points of light close together. The rest of the image is low-contrast visual noise with no clearly distinguishable objects or shapes.\n\n85% into the clip: A very dark, low-light and heavily grainy image dominated by mottled dark green, blue, and reddish noise filling the central frame, flanked by solid black vertical bars on the left and right sides. Near the upper-center of the frame there is a small bright white-grayish blob with a faint reddish streak beside it, standing out as the only distinct feature against the surrounding visual noise. No clear objects, figures, or scenery are discernible due to the heavy graininess and darkness."
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "card_id": "03b017d5b76f3a7e",
+  "title": "DOW-UAP-PR055, \"Spherical UAP over AFG in and out of clouds 23 Nov 2020\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:17:40.820464+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white photograph (low-resolution/grainy)",
+      "description": "A grainy, low-contrast monochrome image dominated by soft grey and white cloud-like or smoke-like textures. The brightest, lightest areas fill the left and center of the frame, while darker, denser masses appear along the upper center and in the lower-right and right edge, where near-black blotches cluster. The overall appearance is blurry and out of focus, with no sharp edges or clearly identifiable solid objects. A few small bright specks are scattered across the frame. The image resembles an aerial or atmospheric view of clouds or billowing smoke.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is in black and white (grayscale).",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is blurry and low in resolution.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cloud-like or smoke-like textures fill the frame.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Dark, near-black masses appear in the lower-right and right edge.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small bright specks are scattered across the image.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "6b236c7ba53736939909ac86cebd602d9a67212740141154abe7767f9fa77788"
+    },
+    {
+      "image_type": "blurry grayscale photograph with digital artifacts",
+      "description": "A hazy, low-resolution grayscale image dominated by diffuse cloud-like or smoky gray and white textures across the entire frame. Near the upper center there is a solid black circular spot with slight purple and green color fringing along its upper edge. Black rectangular bars or masked areas appear at the top-left corner and across the top-center/right of the frame. In the upper-right area there are small bright white dots and darker clustered blotches. The overall image is soft, out of focus, and shows compression or scanning artifacts.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A solid black circular spot is present in the upper-central portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Purple and green color fringing appears along the top edge of the black circle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Black rectangular masked areas appear at the top-left and top-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is predominantly blurry gray and white cloud-like textures",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small bright white dots are visible in the upper-right region",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "6b236c7ba53736939909ac86cebd602d9a67212740141154abe7767f9fa77788"
+    },
+    {
+      "image_type": "grainy black-and-white photograph",
+      "description": "A low-resolution, high-contrast monochrome image dominated by mottled cloud-like or smoke-like textures in varying shades of gray, with a large dark irregular region occupying the upper-center and right portions. Several small bright white dots or specks are scattered across the frame, including one prominent point near the center set against the dark area, and smaller bright marks in the left-center and lower-left regions. The overall appearance is blurry, noisy, and indistinct, with no clear defined objects or horizon.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is in black and white (grayscale)",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large dark irregular area occupies the upper-center and right of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple small bright white dots are visible against the darker regions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, low-resolution, cloud-like texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "6b236c7ba53736939909ac86cebd602d9a67212740141154abe7767f9fa77788"
+    },
+    {
+      "image_type": "black-and-white infrared or thermal sensor still frame",
+      "description": "A grayscale, grainy image resembling an electro-optical or infrared sensor view, framed by irregular black borders and rectangular black blocks along the edges (suggesting redaction or masking). The central imagery shows a textured, cloud-like or terrain-like surface with varying light and dark patches, including a notably dark region in the upper right corner. A small round dark spot appears near the upper center. A green crosshair or reticle is positioned slightly left of center, consisting of two vertical and two horizontal tick marks forming an open cross. No legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A green crosshair reticle is located near the center-left of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale and grainy, consistent with a thermal or infrared sensor feed",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small round dark spot appears in the upper central portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large dark area is present in the upper right corner",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks border and partially cover the edges of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "6b236c7ba53736939909ac86cebd602d9a67212740141154abe7767f9fa77788"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy, low-contrast monochrome image dominated by soft grey and white cloud-like or smoke-like textures. The brightest, lightest areas fill the left and center of the frame, while darker, denser masses appear along the upper center and in the lower-right and right edge, where near-black blotches cluster. The overall appearance is blurry and out of focus, with no sharp edges or clearly identifiable solid objects. A few small bright specks are scattered across the frame. The image resembles an aerial or atmospheric view of clouds or billowing smoke.\n\n35% into the clip: A hazy, low-resolution grayscale image dominated by diffuse cloud-like or smoky gray and white textures across the entire frame. Near the upper center there is a solid black circular spot with slight purple and green color fringing along its upper edge. Black rectangular bars or masked areas appear at the top-left corner and across the top-center/right of the frame. In the upper-right area there are small bright white dots and darker clustered blotches. The overall image is soft, out of focus, and shows compression or scanning artifacts.\n\n60% into the clip: A low-resolution, high-contrast monochrome image dominated by mottled cloud-like or smoke-like textures in varying shades of gray, with a large dark irregular region occupying the upper-center and right portions. Several small bright white dots or specks are scattered across the frame, including one prominent point near the center set against the dark area, and smaller bright marks in the left-center and lower-left regions. The overall appearance is blurry, noisy, and indistinct, with no clear defined objects or horizon.\n\n85% into the clip: A grayscale, grainy image resembling an electro-optical or infrared sensor view, framed by irregular black borders and rectangular black blocks along the edges (suggesting redaction or masking). The central imagery shows a textured, cloud-like or terrain-like surface with varying light and dark patches, including a notably dark region in the upper right corner. A small round dark spot appears near the upper center. A green crosshair or reticle is positioned slightly left of center, consisting of two vertical and two horizontal tick marks forming an open cross. No legible text is present."
+    }
+  ]
+}

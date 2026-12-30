@@ -1,0 +1,216 @@
+{
+  "card_id": "bbed279533fca922",
+  "title": "DOW-UAP-PR135, Unresolved UAP Report, Middle East, 2025",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:58:43.746173+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white thermal/infrared surveillance video still",
+      "description": "A grainy monochrome infrared or thermal image showing a tall lattice tower or framework structure rising from a small oval-shaped landmass or platform surrounded by darker terrain or water. The scene is viewed from an elevated or aerial angle. The central area is brightly illuminated, consistent with a heat signature. A targeting reticle (crosshair) appears near the center-right, and L-shaped corner brackets frame the field of view. The letter 'N' appears to the upper right, likely indicating a compass direction. Black rectangular borders frame the edges of the image, typical of a cropped video feed overlay. The surface shows speckled noise and dark blotches near the tower base.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A tall lattice/framework tower structure stands near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair/targeting reticle is visible right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "L-shaped corner brackets frame the central field of view",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in the upper-right region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with grainy, speckled texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular borders surround the image edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The tower sits on an oval landmass or platform surrounded by darker surroundings",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "f42e0c1d717dad9bacd1d5584a1eee0c5911aee28ca0cb2ef1d4729a0c792aca"
+    },
+    {
+      "image_type": "grayscale infrared/thermal-style video still with overlay markers",
+      "description": "A monochrome, grainy image resembling a thermal or low-light sensor display. The frame has irregular black rectangular borders cropping the corners and edges, leaving a lighter central field of view. The center shows a diffuse bright blob with a cross-shaped crosshair reticle overlaid. Corner bracket markers frame an inner rectangular area. Near the upper-middle-left there is a small cluster of bright specks forming an elongated horizontal shape. A letter 'N' appears in the upper-middle-right region. The overall surface is noisy with mottled gray texture and vertical banding.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cross-shaped crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is visible in the upper right portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner L-shaped bracket markers frame an inner rectangle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright diffuse blob appears at the center of the field of view",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small cluster of bright specks is located in the upper-middle-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with grainy noise and vertical banding",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks crop the corners and edges of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "f42e0c1d717dad9bacd1d5584a1eee0c5911aee28ca0cb2ef1d4729a0c792aca"
+    },
+    {
+      "image_type": "black-and-white infrared/thermal-style video still",
+      "description": "A grainy grayscale image resembling a thermal or night-vision camera display, with irregular black masking around the edges and corners. The center shows a bright, diffuse glowing region against a mottled gray background. Overlaid graphics include a cross-hair reticle at the center composed of two horizontal brackets and two short vertical tick marks, and L-shaped corner brackets framing the central area. The letter 'N' appears in the upper-central portion. In the lower-central area, a horizontal row of several small bright spots or blobs is visible. The image is heavily textured with noise and faint vertical banding.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cross-hair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is displayed in the upper portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black masking blocks appear along the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "L-shaped corner brackets frame the central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A row of small bright spots appears in the lower-central region",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A bright diffuse glow is present at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image shows heavy grain/noise texture",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "f42e0c1d717dad9bacd1d5584a1eee0c5911aee28ca0cb2ef1d4729a0c792aca"
+    },
+    {
+      "image_type": "grayscale infrared/thermal-style video still",
+      "description": "A grainy monochrome image resembling a thermal or night-vision camera frame. The background is a cloudy gray gradient that brightens toward the lower-left corner into a diffuse white glow and darkens toward the upper and right edges. Black rectangular blocks or masks occupy portions of the top, left, and bottom edges, partially framing the view. Centered in the image is a crosshair reticle formed by four short line segments, surrounded by four L-shaped corner brackets marking a tracking box. The letter 'N' appears as an overlay in the upper-central-right area. The overall texture is noisy and speckled with scattered dark specks.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four L-shaped corner brackets form a tracking box around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears as an overlay in the upper portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular masks border the top, left, and bottom edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright diffuse glow appears in the lower-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, noisy texture with scattered specks",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "f42e0c1d717dad9bacd1d5584a1eee0c5911aee28ca0cb2ef1d4729a0c792aca"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy monochrome infrared or thermal image showing a tall lattice tower or framework structure rising from a small oval-shaped landmass or platform surrounded by darker terrain or water. The scene is viewed from an elevated or aerial angle. The central area is brightly illuminated, consistent with a heat signature. A targeting reticle (crosshair) appears near the center-right, and L-shaped corner brackets frame the field of view. The letter 'N' appears to the upper right, likely indicating a compass direction. Black rectangular borders frame the edges of the image, typical of a cropped video feed overlay. The surface shows speckled noise and dark blotches near the tower base.\n\n35% into the clip: A monochrome, grainy image resembling a thermal or low-light sensor display. The frame has irregular black rectangular borders cropping the corners and edges, leaving a lighter central field of view. The center shows a diffuse bright blob with a cross-shaped crosshair reticle overlaid. Corner bracket markers frame an inner rectangular area. Near the upper-middle-left there is a small cluster of bright specks forming an elongated horizontal shape. A letter 'N' appears in the upper-middle-right region. The overall surface is noisy with mottled gray texture and vertical banding.\n\n60% into the clip: A grainy grayscale image resembling a thermal or night-vision camera display, with irregular black masking around the edges and corners. The center shows a bright, diffuse glowing region against a mottled gray background. Overlaid graphics include a cross-hair reticle at the center composed of two horizontal brackets and two short vertical tick marks, and L-shaped corner brackets framing the central area. The letter 'N' appears in the upper-central portion. In the lower-central area, a horizontal row of several small bright spots or blobs is visible. The image is heavily textured with noise and faint vertical banding.\n\n85% into the clip: A grainy monochrome image resembling a thermal or night-vision camera frame. The background is a cloudy gray gradient that brightens toward the lower-left corner into a diffuse white glow and darkens toward the upper and right edges. Black rectangular blocks or masks occupy portions of the top, left, and bottom edges, partially framing the view. Centered in the image is a crosshair reticle formed by four short line segments, surrounded by four L-shaped corner brackets marking a tracking box. The letter 'N' appears as an overlay in the upper-central-right area. The overall texture is noisy and speckled with scattered dark specks.\n\nVisible text:\nN"
+    }
+  ]
+}

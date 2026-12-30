@@ -1,0 +1,206 @@
+{
+  "card_id": "c4da38582fc64334",
+  "title": "DOW-UAP-PR042, Unresolved UAP Report, Middle East, 2020",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:10:25.404506+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale targeting/surveillance display screenshot",
+      "description": "A grayscale screen capture showing a mottled gray field in the central area, resembling a sensor or thermal/optical camera view. Overlaid in blue are targeting elements: a central crosshair reticle with corner brackets forming a box around the center, and the letter 'N' positioned in the upper-middle region. The display is surrounded by darker gray borders on the left and right edges, which contain several solid black rectangular shapes of varying sizes (redactions or interface masking). A small bright dot appears left of the crosshair in the lower-center area.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A blue crosshair reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four blue corner brackets form a box around the central crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' in blue appears in the upper-middle portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central field is a mottled gray texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks appear along the left and right side borders",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright dot is visible left of the crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "049ce64e1dcd06c0b054e74c196d339b8fd2778091d82ff9d230e5c83253c0d6"
+    },
+    {
+      "image_type": "simulated surveillance/targeting display screenshot",
+      "description": "A grainy grayscale central display panel with a noisy, gradient background that is lighter at the top and darker toward the bottom, resembling a video sensor or targeting feed. Overlaid in blue are heads-up-display elements: a central cross-shaped reticle/crosshair, four L-shaped corner brackets forming a tracking box, and the letter 'N' near the top center. A black T-shaped or inverted-T graphic occupies the top center of the panel. The central panel is flanked by gray borders on the left and right, each containing several solid black rectangular blocks of varying sizes, including a notched shape at upper right resembling an icon or masked region.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A blue cross-shaped crosshair is centered in the main panel",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four blue L-shaped corner brackets are arranged around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in blue near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central image has a grainy gradient from light top to dark bottom",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A black T-shaped graphic is at the top center of the panel",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Gray side borders contain multiple solid black rectangles",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "049ce64e1dcd06c0b054e74c196d339b8fd2778091d82ff9d230e5c83253c0d6"
+    },
+    {
+      "image_type": "grayscale sensor/video screen capture with overlay graphics",
+      "description": "A noisy, grainy black-and-white image resembling an infrared or night-vision sensor display, grading from lighter gray at the top to dark at the bottom. Overlaid in blue are HUD-style targeting graphics: four L-shaped corner brackets forming a rectangular frame, a central cross-shaped crosshair/reticle, and the letter 'N' at upper right (likely a compass/north indicator). Several solid black rectangular blocks obscure parts of the image, including a large T-shaped redaction at the top center and various rectangular bars along the left and right margins, which are lighter gray borders framing the central sensor imagery.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image has a grainy, noisy texture typical of infrared or low-light video",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue L-shaped corner brackets frame a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue cross-shaped crosshair/reticle appears near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in blue in the upper right area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large black T-shaped block redacts the top center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks appear on the left and right gray margins",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image brightness grades from light gray at top to dark at bottom",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "049ce64e1dcd06c0b054e74c196d339b8fd2778091d82ff9d230e5c83253c0d6"
+    },
+    {
+      "image_type": "grayscale targeting/sensor display screenshot with redacted overlays",
+      "description": "A grainy grayscale image resembling an infrared or electro-optical sensor feed, showing a smooth gradient background that is lighter at the top and darker toward the bottom. In the center is a blue crosshair/reticle, with four blue L-shaped corner brackets framing a rectangular tracking region. A blue letter 'N' appears in the lower-left portion of the framed area. Several small dark marks and a faint elongated streak are visible in the upper-middle region of the frame. Large solid black rectangular blocks (appearing to be redactions or missing display data) obscure the top center of the image and the left and right margins, with additional black rectangular shapes along the left and right side panels outside the main display area.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A blue crosshair reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four blue L-shaped corner brackets frame a rectangular region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue letter 'N' appears in the lower-left area of the framed region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a grayscale gradient, lighter at top and darker at bottom",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large black rectangular block covers the top center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks appear along the left and right side margins",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a visible grainy/noisy texture typical of infrared sensor imagery",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A faint elongated light streak is visible in the upper-middle region",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "049ce64e1dcd06c0b054e74c196d339b8fd2778091d82ff9d230e5c83253c0d6"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale screen capture showing a mottled gray field in the central area, resembling a sensor or thermal/optical camera view. Overlaid in blue are targeting elements: a central crosshair reticle with corner brackets forming a box around the center, and the letter 'N' positioned in the upper-middle region. The display is surrounded by darker gray borders on the left and right edges, which contain several solid black rectangular shapes of varying sizes (redactions or interface masking). A small bright dot appears left of the crosshair in the lower-center area.\n\n35% into the clip: A grainy grayscale central display panel with a noisy, gradient background that is lighter at the top and darker toward the bottom, resembling a video sensor or targeting feed. Overlaid in blue are heads-up-display elements: a central cross-shaped reticle/crosshair, four L-shaped corner brackets forming a tracking box, and the letter 'N' near the top center. A black T-shaped or inverted-T graphic occupies the top center of the panel. The central panel is flanked by gray borders on the left and right, each containing several solid black rectangular blocks of varying sizes, including a notched shape at upper right resembling an icon or masked region.\n\n60% into the clip: A noisy, grainy black-and-white image resembling an infrared or night-vision sensor display, grading from lighter gray at the top to dark at the bottom. Overlaid in blue are HUD-style targeting graphics: four L-shaped corner brackets forming a rectangular frame, a central cross-shaped crosshair/reticle, and the letter 'N' at upper right (likely a compass/north indicator). Several solid black rectangular blocks obscure parts of the image, including a large T-shaped redaction at the top center and various rectangular bars along the left and right margins, which are lighter gray borders framing the central sensor imagery.\n\n85% into the clip: A grainy grayscale image resembling an infrared or electro-optical sensor feed, showing a smooth gradient background that is lighter at the top and darker toward the bottom. In the center is a blue crosshair/reticle, with four blue L-shaped corner brackets framing a rectangular tracking region. A blue letter 'N' appears in the lower-left portion of the framed area. Several small dark marks and a faint elongated streak are visible in the upper-middle region of the frame. Large solid black rectangular blocks (appearing to be redactions or missing display data) obscure the top center of the image and the left and right margins, with additional black rectangular shapes along the left and right side panels outside the main display area.\n\nVisible text:\nN"
+    }
+  ]
+}

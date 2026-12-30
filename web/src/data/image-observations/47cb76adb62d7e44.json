@@ -1,0 +1,196 @@
+{
+  "card_id": "47cb76adb62d7e44",
+  "title": "DOW-UAP-PR058, \"[CALLSIGN] (Mission) UAP\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:19:47.388680+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grainy black-and-white video still with graphic overlay",
+      "description": "A grainy, low-resolution grayscale frame showing a mostly featureless gray field with faint horizontal banding. Near the center is a small dark, roughly oval or rounded object with lighter mottled areas, blurred and indistinct. Below the object are several bright rectangular reticle-like graphic markers: one vertical bar near the center, and two horizontal bars positioned lower and to the lower-left and lower-right, resembling targeting or tracking indicators. The overall image is soft and noisy, consistent with a surveillance or sensor camera feed.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The background is a uniform gray with subtle horizontal banding",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark blurred object is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A vertical bright rectangular bar appears below the central object",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two horizontal bright rectangular bars appear near the bottom of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grainy and low-resolution",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "610d6dc9da3c72c6a273e2458962fbef10f7caacf2107f7eb9c567d9b289a2e0"
+    },
+    {
+      "image_type": "low-resolution color surveillance/targeting video still",
+      "description": "A grainy, pixelated image showing a mottled gray and white textured surface, possibly water or terrain, filling the entire frame. A targeting reticle composed of four separated bars (top, bottom, left, right) forms a cross/crosshair near the center, with the bars showing colored chromatic fringing (magenta and cyan edges). Just to the right of center is a small irregular rounded object with a bright white upper portion and dark lower edges. The overall image is blurry with heavy compression artifacts.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A crosshair reticle with four separated bars is present near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The reticle bars display magenta and cyan color fringing",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small rounded object with a white top and dark edges appears right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray and white textured surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is low-resolution and heavily pixelated",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "610d6dc9da3c72c6a273e2458962fbef10f7caacf2107f7eb9c567d9b289a2e0"
+    },
+    {
+      "image_type": "grayscale infrared/thermal-style surveillance frame with redacted overlays",
+      "description": "A black-and-white image showing a hazy, horizontally streaked field resembling clouds or sky with a diffuse bright area in the lower-center. Magenta/pink targeting graphics are overlaid: a central crosshair reticle near the middle of the frame, four L-shaped corner brackets forming a bounding box, and the letter 'N' in the upper-center area. A small light-colored irregular shape appears near the top-center just left of the 'N'. Several black rectangular redaction blocks cover portions of the top edge, left edge, bottom edge, and lower-right corner, obscuring presumed text or data readouts.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale with horizontal streaking resembling clouds or sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta crosshair reticle is located near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four L-shaped magenta corner brackets form a rectangular boundary",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta letter 'N' appears in the upper-center portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction blocks cover the top, left, bottom edges and lower-right corner",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small light-colored irregular shape is visible near the top-center beside the 'N'",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A diffuse bright region is present in the lower-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "610d6dc9da3c72c6a273e2458962fbef10f7caacf2107f7eb9c567d9b289a2e0"
+    },
+    {
+      "image_type": "grainy black-and-white video still (likely infrared/thermal or low-light sensor imagery)",
+      "description": "A low-resolution, grainy grayscale image showing a mottled, textured surface that resembles water or terrain with wave-like or cloud-like patterns. The center of the frame has a darker, diffuse region surrounded by lighter gray areas. Several solid black rectangular blocks appear along the top, left, right, and bottom edges, consistent with redaction or display overlay artifacts. A small magenta/purple letter 'N' appears near the top center, with faint magenta tick marks to the left and right at the same height, suggesting a compass or orientation indicator. A small dark pointer or cursor-like shape is visible in the lower-center portion of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grainy, low-resolution grayscale imagery",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta letter 'N' is present near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint magenta tick marks appear to the left and right at the same vertical level as the 'N'",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks border the top, left, right, and bottom edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central region is darker than the surrounding lighter gray areas",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark pointer or cursor shape is visible in the lower-center of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "610d6dc9da3c72c6a273e2458962fbef10f7caacf2107f7eb9c567d9b289a2e0"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy, low-resolution grayscale frame showing a mostly featureless gray field with faint horizontal banding. Near the center is a small dark, roughly oval or rounded object with lighter mottled areas, blurred and indistinct. Below the object are several bright rectangular reticle-like graphic markers: one vertical bar near the center, and two horizontal bars positioned lower and to the lower-left and lower-right, resembling targeting or tracking indicators. The overall image is soft and noisy, consistent with a surveillance or sensor camera feed.\n\n35% into the clip: A grainy, pixelated image showing a mottled gray and white textured surface, possibly water or terrain, filling the entire frame. A targeting reticle composed of four separated bars (top, bottom, left, right) forms a cross/crosshair near the center, with the bars showing colored chromatic fringing (magenta and cyan edges). Just to the right of center is a small irregular rounded object with a bright white upper portion and dark lower edges. The overall image is blurry with heavy compression artifacts.\n\n60% into the clip: A black-and-white image showing a hazy, horizontally streaked field resembling clouds or sky with a diffuse bright area in the lower-center. Magenta/pink targeting graphics are overlaid: a central crosshair reticle near the middle of the frame, four L-shaped corner brackets forming a bounding box, and the letter 'N' in the upper-center area. A small light-colored irregular shape appears near the top-center just left of the 'N'. Several black rectangular redaction blocks cover portions of the top edge, left edge, bottom edge, and lower-right corner, obscuring presumed text or data readouts.\n\n85% into the clip: A low-resolution, grainy grayscale image showing a mottled, textured surface that resembles water or terrain with wave-like or cloud-like patterns. The center of the frame has a darker, diffuse region surrounded by lighter gray areas. Several solid black rectangular blocks appear along the top, left, right, and bottom edges, consistent with redaction or display overlay artifacts. A small magenta/purple letter 'N' appears near the top center, with faint magenta tick marks to the left and right at the same height, suggesting a compass or orientation indicator. A small dark pointer or cursor-like shape is visible in the lower-center portion of the image.\n\nVisible text:\nN"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "card_id": "2163031bf38f0a63",
+  "title": "DOW-UAP-PR081, \"18 Oct 2020 [CALLSIGN] observes UAP\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:31:49.522199+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white aerial or surveillance image with redaction bars",
+      "description": "A grainy grayscale overhead image, likely an aerial or satellite surveillance frame, showing terrain with scattered mottled textures resembling vegetation, dirt, and tracks or paths crossing diagonally. Several bright white rectangular shapes are visible, appearing to be building roofs or structures, with a cluster of them aligned along a curving path in the lower-right portion of the frame. The image has thick black letterbox borders on the left and right sides, and multiple solid black redaction rectangles overlaid at the top, upper right, left edge, and lower left, obscuring portions of the scene. No legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a grainy, low-resolution appearance",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction bars are overlaid on the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several bright white rectangular shapes resembling building roofs are visible",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A curving path or track runs diagonally through the lower portion of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The scene appears to be an overhead aerial or satellite view of terrain",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "090869cdb5ca460144fa4a330e9c8b6e285caef088f5ccabe4a6b0a8c85efe2d"
+    },
+    {
+      "image_type": "black-and-white aerial/overhead surveillance image with black redaction boxes",
+      "description": "A grayscale overhead (aerial or satellite) view of a terrain showing scrubby or desert-like ground with scattered dark patches, faint tracks or trails, and crater-like circular features. A bright white rectangular structure, likely a building with a roof, appears in the upper right portion. Several solid black rectangular redaction boxes of varying sizes obscure areas along the top, left, and right edges of the frame. Thin crosshair-style markings and small letter markers appear near the center, including what looks like a compass indicator. The image is bordered by black on the left and partially framed by black blocks.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is a grayscale overhead view of terrain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction boxes cover portions of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white rectangular structure is visible in the upper right area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small 'N' marker appears near the upper center of the terrain",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Crosshair-like markings appear near the center of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Circular crater-like features are scattered across the ground",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "090869cdb5ca460144fa4a330e9c8b6e285caef088f5ccabe4a6b0a8c85efe2d"
+    },
+    {
+      "image_type": "black-and-white aerial or overhead reconnaissance photograph",
+      "description": "A grainy overhead black-and-white image showing a terrain area with scattered bright rectangular structures (appearing as buildings or tents) distributed across a dark, mottled landscape. Several light-toned paths or tracks crisscross the ground, and clusters of darker vegetation or bushes are visible throughout. Bright white rectangular buildings appear along the right edge and lower portion of the frame, with one prominent white structure in the upper-left area. Multiple solid black rectangular redaction/censor boxes are overlaid across the image, including large ones at the top-center, upper-left, left side, and lower-left corners. The entire image is framed by a thick black border.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is a grayscale overhead view of terrain with structures",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction boxes are overlaid on the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several bright white rectangular structures are visible, particularly along the right side and lower area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Light-colored paths or tracks cross the dark ground",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a thick black border on all sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "090869cdb5ca460144fa4a330e9c8b6e285caef088f5ccabe4a6b0a8c85efe2d"
+    },
+    {
+      "image_type": "black-and-white aerial or overhead surveillance image with redaction boxes",
+      "description": "A grayscale overhead/aerial view of a terrain area showing scattered vegetation, dirt paths or roads crossing the ground, and several bright rectangular structures resembling buildings with light-colored roofs located toward the right and lower portions of the frame. A crosshair or targeting reticle is visible near the center. Multiple solid black rectangular boxes obscure portions of the image along the top, left side, bottom, and right edges, consistent with redaction. The surrounding border of the frame is black. Small faint markings and characters appear scattered across the terrain.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is in grayscale/black and white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular boxes obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair/reticle marker appears near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several bright rectangular structures resembling buildings are visible on the right side",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The terrain shows dirt paths or roads crossing the ground",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The letter 'N' appears as a label on the terrain in the central-left area",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "090869cdb5ca460144fa4a330e9c8b6e285caef088f5ccabe4a6b0a8c85efe2d"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy grayscale overhead image, likely an aerial or satellite surveillance frame, showing terrain with scattered mottled textures resembling vegetation, dirt, and tracks or paths crossing diagonally. Several bright white rectangular shapes are visible, appearing to be building roofs or structures, with a cluster of them aligned along a curving path in the lower-right portion of the frame. The image has thick black letterbox borders on the left and right sides, and multiple solid black redaction rectangles overlaid at the top, upper right, left edge, and lower left, obscuring portions of the scene. No legible text is present.\n\n35% into the clip: A grayscale overhead (aerial or satellite) view of a terrain showing scrubby or desert-like ground with scattered dark patches, faint tracks or trails, and crater-like circular features. A bright white rectangular structure, likely a building with a roof, appears in the upper right portion. Several solid black rectangular redaction boxes of varying sizes obscure areas along the top, left, and right edges of the frame. Thin crosshair-style markings and small letter markers appear near the center, including what looks like a compass indicator. The image is bordered by black on the left and partially framed by black blocks.\n\n60% into the clip: A grainy overhead black-and-white image showing a terrain area with scattered bright rectangular structures (appearing as buildings or tents) distributed across a dark, mottled landscape. Several light-toned paths or tracks crisscross the ground, and clusters of darker vegetation or bushes are visible throughout. Bright white rectangular buildings appear along the right edge and lower portion of the frame, with one prominent white structure in the upper-left area. Multiple solid black rectangular redaction/censor boxes are overlaid across the image, including large ones at the top-center, upper-left, left side, and lower-left corners. The entire image is framed by a thick black border.\n\n85% into the clip: A grayscale overhead/aerial view of a terrain area showing scattered vegetation, dirt paths or roads crossing the ground, and several bright rectangular structures resembling buildings with light-colored roofs located toward the right and lower portions of the frame. A crosshair or targeting reticle is visible near the center. Multiple solid black rectangular boxes obscure portions of the image along the top, left side, bottom, and right edges, consistent with redaction. The surrounding border of the frame is black. Small faint markings and characters appear scattered across the terrain.\n\nVisible text:\nN"
+    }
+  ]
+}

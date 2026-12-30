@@ -1,0 +1,171 @@
+{
+  "card_id": "f55d5c010b11b301",
+  "title": "LLE-UAP-PR003, Unresolved UAP Report, Colorado, October 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:11:58.199895+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "color night photograph",
+      "description": "A very dark, nearly black nighttime scene dominated by an unlit sky. Several thin, roughly horizontal lines, likely overhead wires or cables, cross the frame at varying heights, appearing faintly illuminated against the dark background. Near the center of the image there is a single small bright point of light with a slight bluish-white glow and a faint halo, standing out against the surrounding darkness. No landscape, buildings, or other distinct features are clearly visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The overall image is extremely dark, near black",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single small bright point of light appears near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several thin horizontal lines resembling wires cross the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The bright point has a faint bluish-white halo",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "11eb759486a41bfe9c25c6f76620b2c406cb53f74f7fdaa8c48850e735667829"
+    },
+    {
+      "image_type": "color night photograph",
+      "description": "A very dark, nearly black nighttime image with a single small bright point of light in the upper-left-center area, surrounded by a faint bluish glow. Several faint thin horizontal lines (likely wires or cables) stretch across the frame at various heights, slightly darker or lighter than the surrounding darkness. The lower portion of the image is marginally lighter than the top, suggesting a dark sky above and indistinct foreground or structures below.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A single bright point of light appears in the upper-left-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall image is extremely dark, dominated by near-black tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple faint horizontal lines cross the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The bright point has a faint bluish halo around it",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is in vertical (portrait) orientation",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "11eb759486a41bfe9c25c6f76620b2c406cb53f74f7fdaa8c48850e735667829"
+    },
+    {
+      "image_type": "color night photograph",
+      "description": "A very dark, nearly black nighttime image dominated by deep blue-black tones. Several thin, faint horizontal lines cross the frame, appearing lighter than the background, suggesting wires or cables silhouetted against the dark sky. Near the upper-center of the image there is a single small bright point of light with a faint bluish-white glow, resembling a star or distant light source. The lower portion of the frame is slightly lighter in tone than the upper portion.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The overall image is extremely dark with a dark blue-black color cast",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple thin horizontal lines span the width of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single small bright point of light appears in the upper-central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The bright point has a faint bluish-white halo around it",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "11eb759486a41bfe9c25c6f76620b2c406cb53f74f7fdaa8c48850e735667829"
+    },
+    {
+      "image_type": "color night photograph",
+      "description": "A dark, nearly black nighttime image in vertical orientation, dominated by a very dark navy-blue sky. Several faint horizontal lines, likely wires or cables, stretch across the frame at various heights. Near the upper-center of the image there is a single small bright white point of light with a slight bluish glow, appearing as a star or distant light source. The lower portion of the image is darker and nearly featureless.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A single bright point of light appears in the upper-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple faint horizontal lines resembling wires cross the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall scene is very dark, consistent with a nighttime setting",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is in vertical (portrait) orientation",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "11eb759486a41bfe9c25c6f76620b2c406cb53f74f7fdaa8c48850e735667829"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A very dark, nearly black nighttime scene dominated by an unlit sky. Several thin, roughly horizontal lines, likely overhead wires or cables, cross the frame at varying heights, appearing faintly illuminated against the dark background. Near the center of the image there is a single small bright point of light with a slight bluish-white glow and a faint halo, standing out against the surrounding darkness. No landscape, buildings, or other distinct features are clearly visible.\n\n35% into the clip: A very dark, nearly black nighttime image with a single small bright point of light in the upper-left-center area, surrounded by a faint bluish glow. Several faint thin horizontal lines (likely wires or cables) stretch across the frame at various heights, slightly darker or lighter than the surrounding darkness. The lower portion of the image is marginally lighter than the top, suggesting a dark sky above and indistinct foreground or structures below.\n\n60% into the clip: A very dark, nearly black nighttime image dominated by deep blue-black tones. Several thin, faint horizontal lines cross the frame, appearing lighter than the background, suggesting wires or cables silhouetted against the dark sky. Near the upper-center of the image there is a single small bright point of light with a faint bluish-white glow, resembling a star or distant light source. The lower portion of the frame is slightly lighter in tone than the upper portion.\n\n85% into the clip: A dark, nearly black nighttime image in vertical orientation, dominated by a very dark navy-blue sky. Several faint horizontal lines, likely wires or cables, stretch across the frame at various heights. Near the upper-center of the image there is a single small bright white point of light with a slight bluish glow, appearing as a star or distant light source. The lower portion of the image is darker and nearly featureless."
+    }
+  ]
+}

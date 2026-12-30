@@ -1,0 +1,196 @@
+{
+  "card_id": "b771e5a588793b5d",
+  "title": "FBI-UAP-PR005, Digital Recreation, Narrative Statement 3-1, Western United States Event, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:09:35.849526+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "color night landscape photograph",
+      "description": "A nighttime desert landscape under a dark blue, gradient sky scattered with faint white stars. On the left and center, a rocky hill or ridge rises, its slopes partially illuminated showing reddish-brown rock faces and darker vegetation along the lower contours. Tall slender cactus silhouettes (saguaro-like) stand along the ridge and in the darker foreground. The lower portion of the image is very dark, with rocks and brush barely visible. In the upper-right-center sky there is a cluster of small faint white dots and a single distinct orange-yellow point of light that appears brighter than the surrounding stars.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The sky is dark blue and contains numerous small faint star-like points of light",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A rocky hill or ridge occupies the left and center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Tall columnar cactus silhouettes are visible along the ridge",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A single orange-yellow point of light appears in the upper right portion of the sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small cluster of faint white dots appears near the orange light",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The foreground at the bottom of the image is very dark with minimal detail",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The rock faces on the hill show reddish-brown coloring",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "af1aa57de0904b0517be0c13e574b5414ceffc1d8ed3537100af33229fd0a789"
+    },
+    {
+      "image_type": "color nighttime photograph",
+      "description": "A twilight or nighttime landscape showing a rocky hillside or mountain on the left side silhouetted against a deep blue sky scattered with small white points of light resembling stars. The slope is covered with rugged rock faces and vegetation including tall columnar cacti silhouettes visible along the ridge line and lower right, suggesting a desert environment. Dark rocks and foreground terrain occupy the bottom of the frame. Near the center-right of the sky is a small orange-red circular outline, like a thin ring or marker, hovering above the horizon.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The sky is a deep blue gradient with numerous small white dots resembling stars",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A rocky hill or mountain with cliff faces appears on the left side",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Tall columnar cactus silhouettes are visible along the ridge and lower right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small orange-red circular ring shape is present in the center-right sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The foreground at the bottom is very dark with rock shapes",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "af1aa57de0904b0517be0c13e574b5414ceffc1d8ed3537100af33229fd0a789"
+    },
+    {
+      "image_type": "color nighttime photograph (possibly digitally composited)",
+      "description": "A nighttime desert landscape under a deep blue, star-speckled sky. A dark silhouetted rocky hill or mountain occupies the left and center-left, with scattered vegetation and tall cactus-like plants (saguaro silhouettes) along its slope and the lower ridge. The foreground is very dark with indistinct rocks and brush. In the sky right of center, a bright glowing orange-yellow spherical light hovers, accompanied by two smaller red-orange dots to its right. Above and slightly left of the orange sphere is a small faint cluster of bluish-white dots. Faint stars are scattered across the upper sky.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A large glowing orange sphere appears in the sky right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two smaller red-orange dots are positioned to the right of the orange sphere",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark silhouetted hill or mountain spans the left and center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Tall cactus-like silhouettes are visible along the lower ridge",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The sky is deep blue with scattered faint white stars",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small cluster of faint bluish-white dots appears above and left of the orange sphere",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The foreground is very dark with indistinct terrain",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "af1aa57de0904b0517be0c13e574b5414ceffc1d8ed3537100af33229fd0a789"
+    },
+    {
+      "image_type": "color nighttime photograph",
+      "description": "A nighttime desert landscape under a dark blue starry sky. On the left side a rocky hill or ridge rises, its slopes dotted with vegetation and tall saguaro-like cacti silhouetted along the horizon. The foreground at the bottom is very dark with rock shapes barely visible. The sky is deep blue fading toward a lighter horizon, scattered with small white points of light (stars). In the right portion of the sky, three small round red-orange dots are aligned nearly horizontally in a row.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "Three red-orange dots appear in a horizontal row in the right portion of the sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A rocky hill or ridge occupies the left side of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Tall cactus silhouettes are visible along the horizon",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The sky is dark blue with scattered white star points",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The foreground is very dark with barely visible rock shapes",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "af1aa57de0904b0517be0c13e574b5414ceffc1d8ed3537100af33229fd0a789"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A nighttime desert landscape under a dark blue, gradient sky scattered with faint white stars. On the left and center, a rocky hill or ridge rises, its slopes partially illuminated showing reddish-brown rock faces and darker vegetation along the lower contours. Tall slender cactus silhouettes (saguaro-like) stand along the ridge and in the darker foreground. The lower portion of the image is very dark, with rocks and brush barely visible. In the upper-right-center sky there is a cluster of small faint white dots and a single distinct orange-yellow point of light that appears brighter than the surrounding stars.\n\n35% into the clip: A twilight or nighttime landscape showing a rocky hillside or mountain on the left side silhouetted against a deep blue sky scattered with small white points of light resembling stars. The slope is covered with rugged rock faces and vegetation including tall columnar cacti silhouettes visible along the ridge line and lower right, suggesting a desert environment. Dark rocks and foreground terrain occupy the bottom of the frame. Near the center-right of the sky is a small orange-red circular outline, like a thin ring or marker, hovering above the horizon.\n\n60% into the clip: A nighttime desert landscape under a deep blue, star-speckled sky. A dark silhouetted rocky hill or mountain occupies the left and center-left, with scattered vegetation and tall cactus-like plants (saguaro silhouettes) along its slope and the lower ridge. The foreground is very dark with indistinct rocks and brush. In the sky right of center, a bright glowing orange-yellow spherical light hovers, accompanied by two smaller red-orange dots to its right. Above and slightly left of the orange sphere is a small faint cluster of bluish-white dots. Faint stars are scattered across the upper sky.\n\n85% into the clip: A nighttime desert landscape under a dark blue starry sky. On the left side a rocky hill or ridge rises, its slopes dotted with vegetation and tall saguaro-like cacti silhouetted along the horizon. The foreground at the bottom is very dark with rock shapes barely visible. The sky is deep blue fading toward a lighter horizon, scattered with small white points of light (stars). In the right portion of the sky, three small round red-orange dots are aligned nearly horizontally in a row."
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "card_id": "d6efb186cd925560",
+  "title": "DOW-UAP-PR051, \"Syrian UAP instant acceleration\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:15:32.280544+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "digital title card with text on black background",
+      "description": "A plain black background displays several lines of pale yellow/gold text. Near the top center is a bold heading reading 'UAP 2021', with a slightly lighter gray rectangular patch to its left. Below in two centered lines is the text 'white edge threshold enhancement in attempt to highlight UAP shape'. Further down is a single centered line reading 'original clip excerpt at 100% speed'. No images or photographs are present, only text.",
+      "visible_text": "UAP 2021\nwhite edge threshold enhancement\nin attempt to highlight UAP shape\noriginal clip excerpt at 100% speed",
+      "observations": [
+        {
+          "claim": "The background is solid black",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The text is rendered in a pale yellow/gold color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The heading 'UAP 2021' appears in bold at the top",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint gray rectangular patch appears to the left of the heading",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No photographic imagery is visible in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "b35f5e5472fcef03a7e662d09a1964dfd81a4559d2595c1d416d0ea35463ffb1"
+    },
+    {
+      "image_type": "grainy black-and-white aerial or surveillance still frame",
+      "description": "A low-resolution, high-grain grayscale image resembling an aerial or infrared surveillance frame over a mottled light-and-dark textured surface, possibly terrain or ground. Near the center is a small dark object with a cross-like or vehicle-shaped silhouette, flanked by lighter rectangular shapes on its left and right sides. A tiny dark speck appears near the top center. Several solid black rectangular blocks, likely masking or redaction overlays, occupy the corners and edges of the frame (top center, upper right, left middle, and lower right). The overall image is heavily pixelated and blurry.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with heavy grain and low resolution",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark object is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks appear in multiple corners and edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled light-and-dark textured surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A tiny dark speck is visible near the top center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "b35f5e5472fcef03a7e662d09a1964dfd81a4559d2595c1d416d0ea35463ffb1"
+    },
+    {
+      "image_type": "grainy black-and-white video still (infrared/surveillance-style imagery)",
+      "description": "A low-resolution, grainy grayscale image resembling a thermal or infrared sensor display. The center contains a square tracking reticle with a crosshair in the middle, framing a small bright and dark point target. Corner bracket markers appear at the upper left and upper right of the frame. The letter 'N' appears near the top center, and the text '42H' appears to the right of the central reticle. Several solid black rectangular blocks of varying sizes overlay portions of the image at the top, upper right, left side, lower left, and lower right, obscuring parts of the scene. The background shows mottled gray textures suggestive of a surface or horizon.",
+      "visible_text": "N 42H",
+      "observations": [
+        {
+          "claim": "A square tracking box with a central crosshair is present in the middle of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The text '42H' appears to the right of the central reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears near the top center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles overlay and obscure portions of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket markers appear at upper left and upper right",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is grainy and grayscale, consistent with infrared or thermal video",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "b35f5e5472fcef03a7e662d09a1964dfd81a4559d2595c1d416d0ea35463ffb1"
+    },
+    {
+      "image_type": "grainy black-and-white video still with redaction blocks",
+      "description": "A noisy, low-resolution grayscale image resembling an infrared or targeting camera display. The background is a mottled gray field with heavy film grain. Several solid black rectangular blocks obscure portions of the frame: one large block spans the top center, another is at the upper right, a tall block covers the left side, a small block sits at the lower left, and a large block occupies the lower right. Near the center is a crosshair-style reticle with tick marks and bracket corners, and alphanumeric overlay characters are visible, including the letter 'N' near the top center and what appears to be '7H' near the center. The image shows interlacing and video static typical of a degraded analog recording.",
+      "visible_text": "N 7H",
+      "observations": [
+        {
+          "claim": "The image is grayscale with heavy grain or static noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Five solid black rectangular redaction blocks are present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle with bracket markers is near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears near the top center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The characters '7H' appear near the center reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "b35f5e5472fcef03a7e662d09a1964dfd81a4559d2595c1d416d0ea35463ffb1"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A plain black background displays several lines of pale yellow/gold text. Near the top center is a bold heading reading 'UAP 2021', with a slightly lighter gray rectangular patch to its left. Below in two centered lines is the text 'white edge threshold enhancement in attempt to highlight UAP shape'. Further down is a single centered line reading 'original clip excerpt at 100% speed'. No images or photographs are present, only text.\n\n35% into the clip: A low-resolution, high-grain grayscale image resembling an aerial or infrared surveillance frame over a mottled light-and-dark textured surface, possibly terrain or ground. Near the center is a small dark object with a cross-like or vehicle-shaped silhouette, flanked by lighter rectangular shapes on its left and right sides. A tiny dark speck appears near the top center. Several solid black rectangular blocks, likely masking or redaction overlays, occupy the corners and edges of the frame (top center, upper right, left middle, and lower right). The overall image is heavily pixelated and blurry.\n\n60% into the clip: A low-resolution, grainy grayscale image resembling a thermal or infrared sensor display. The center contains a square tracking reticle with a crosshair in the middle, framing a small bright and dark point target. Corner bracket markers appear at the upper left and upper right of the frame. The letter 'N' appears near the top center, and the text '42H' appears to the right of the central reticle. Several solid black rectangular blocks of varying sizes overlay portions of the image at the top, upper right, left side, lower left, and lower right, obscuring parts of the scene. The background shows mottled gray textures suggestive of a surface or horizon.\n\n85% into the clip: A noisy, low-resolution grayscale image resembling an infrared or targeting camera display. The background is a mottled gray field with heavy film grain. Several solid black rectangular blocks obscure portions of the frame: one large block spans the top center, another is at the upper right, a tall block covers the left side, a small block sits at the lower left, and a large block occupies the lower right. Near the center is a crosshair-style reticle with tick marks and bracket corners, and alphanumeric overlay characters are visible, including the letter 'N' near the top center and what appears to be '7H' near the center. The image shows interlacing and video static typical of a degraded analog recording.\n\nVisible text:\nUAP 2021\nwhite edge threshold enhancement\nin attempt to highlight UAP shape\noriginal clip excerpt at 100% speed\nN 42H\nN 7H"
+    }
+  ]
+}

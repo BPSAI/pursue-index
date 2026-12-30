@@ -1,0 +1,171 @@
+{
+  "card_id": "ff28c2957fe10ad3",
+  "title": "DOW-UAP-PR125, Unresolved UAP Report, Pacific Ocean, 2019",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:56:09.684324+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grainy black-and-white video frame / surveillance still",
+      "description": "A horizontal, wide rectangular frame set against a solid black background. The frame shows a noisy, speckled gray-and-white texture resembling thermal, infrared, or low-resolution surveillance imagery. Near the center of the frame, white targeting reticle markings form a crosshair pattern: a vertical bracket above, horizontal bracket segments to the left and right, and a thin vertical line descending below. At the intersection of the reticle is a small dark object outlined by a white box, standing out against the mottled background.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has a wide rectangular field of grainy gray texture centered on a black background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A white crosshair/reticle pattern is present near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark object is enclosed in a white box at the center of the reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The texture resembles thermal or infrared surveillance imagery",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "7839c97afcfa195447734a9b9a7e1f44cacf98f4ec7b7c52037461ad54143eae"
+    },
+    {
+      "image_type": "black-and-white video or sensor still frame with reticle overlay",
+      "description": "A horizontal grayscale image set against a solid black background, resembling a frame from a targeting or surveillance sensor display. The central image area shows a grainy, mottled gray texture with no clearly identifiable objects, possibly water, terrain, or static noise. Overlaid on the image is a white targeting reticle composed of four bracket-style marks (crosshair segments) arranged around a central point: a vertical tick at top, horizontal ticks with end caps at left and right, and a vertical tick with end cap at the bottom. A small bright marker appears near the center-left of the reticle.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has a wide horizontal format with large black borders above and below the grayscale content",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A white crosshair/reticle overlay with bracketed ticks is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central content area is grainy gray with mottled texture and no distinct objects",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright spot or marker appears near the center-left of the reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "7839c97afcfa195447734a9b9a7e1f44cacf98f4ec7b7c52037461ad54143eae"
+    },
+    {
+      "image_type": "grainy color video still (targeting/reticle display)",
+      "description": "A horizontal rectangular frame set against a solid black background. The frame shows a grainy, noisy bluish-gray field resembling a sky or out-of-focus surface captured through a camera or sensor. In the center is a crosshair reticle composed of four bracket-style marks (top, bottom, left, right) forming an open square targeting box. To the upper right of the reticle there is a small dark blurry rounded spot or object against the lighter background. The image is low-resolution with heavy noise and no sharp detail.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image contains a central crosshair/reticle made of four separate bracket marks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark blurred spot appears in the upper-right area of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The main image area has a grainy bluish-gray texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is surrounded by a solid black border",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "7839c97afcfa195447734a9b9a7e1f44cacf98f4ec7b7c52037461ad54143eae"
+    },
+    {
+      "image_type": "grainy black-and-white (bluish-gray) video still with tracking reticle",
+      "description": "A low-resolution, grainy image set against a large black border, showing a mottled gray and bluish field that resembles noisy sensor footage or a textured surface. In the center is a small dark, roughly rounded object with a lighter lower edge. Surrounding the object are four white bracket-style reticle marks (top, bottom, left, and right) forming a targeting or tracking crosshair pattern typical of surveillance or targeting system video. No scale, labels, or readable text are present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The central object is dark and appears centered within a white tracking reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four separate white bracket marks surround the object at top, bottom, left, and right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is heavily grainy with a mottled gray-blue texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The imaged area occupies a horizontal rectangle surrounded by black",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text or numeric overlays are visible",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "7839c97afcfa195447734a9b9a7e1f44cacf98f4ec7b7c52037461ad54143eae"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A horizontal, wide rectangular frame set against a solid black background. The frame shows a noisy, speckled gray-and-white texture resembling thermal, infrared, or low-resolution surveillance imagery. Near the center of the frame, white targeting reticle markings form a crosshair pattern: a vertical bracket above, horizontal bracket segments to the left and right, and a thin vertical line descending below. At the intersection of the reticle is a small dark object outlined by a white box, standing out against the mottled background.\n\n35% into the clip: A horizontal grayscale image set against a solid black background, resembling a frame from a targeting or surveillance sensor display. The central image area shows a grainy, mottled gray texture with no clearly identifiable objects, possibly water, terrain, or static noise. Overlaid on the image is a white targeting reticle composed of four bracket-style marks (crosshair segments) arranged around a central point: a vertical tick at top, horizontal ticks with end caps at left and right, and a vertical tick with end cap at the bottom. A small bright marker appears near the center-left of the reticle.\n\n60% into the clip: A horizontal rectangular frame set against a solid black background. The frame shows a grainy, noisy bluish-gray field resembling a sky or out-of-focus surface captured through a camera or sensor. In the center is a crosshair reticle composed of four bracket-style marks (top, bottom, left, right) forming an open square targeting box. To the upper right of the reticle there is a small dark blurry rounded spot or object against the lighter background. The image is low-resolution with heavy noise and no sharp detail.\n\n85% into the clip: A low-resolution, grainy image set against a large black border, showing a mottled gray and bluish field that resembles noisy sensor footage or a textured surface. In the center is a small dark, roughly rounded object with a lighter lower edge. Surrounding the object are four white bracket-style reticle marks (top, bottom, left, and right) forming a targeting or tracking crosshair pattern typical of surveillance or targeting system video. No scale, labels, or readable text are present."
+    }
+  ]
+}

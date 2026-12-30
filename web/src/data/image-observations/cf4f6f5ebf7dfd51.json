@@ -1,0 +1,221 @@
+{
+  "card_id": "cf4f6f5ebf7dfd51",
+  "title": "DOW-UAP-PR053, \"Cigar Shaped or Fast Spherical UAP clip 15 OCT 22\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:16:38.738526+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white aerial surveillance/thermal imagery still",
+      "description": "A grayscale overhead aerial view, likely from an airborne thermal or infrared camera, showing an urban or built area with buildings, rooftops, open lots, and roadways. Several black rectangular boxes (redactions or overlay masks) appear along the top edge, left side, and bottom-right corner. A targeting reticle (crosshair) is centered in the image over a bright white object that appears to be a vehicle. Additional vehicles are visible along what appears to be a street in the center and lower portion of the frame. White corner bracket markers frame a central region. The letter 'N' (likely a compass north indicator) appears near the top center. Small green dots/markers are scattered across the frame. The overall scene is dark with varying shades of gray indicating different heat or reflectivity levels.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is a grayscale overhead/aerial view",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair/targeting reticle is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white object resembling a vehicle is centered under the reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears near the top center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular boxes appear along the edges, possibly redactions or overlays",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White corner bracket markers frame a central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several small green dots are visible across the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Buildings, rooftops, and roadways are visible in the scene",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "5ad85e9116a4949a66301474e42e60f92080afe48a6ee6c7ed2696e07fd1cfdc"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance/thermal imagery still",
+      "description": "A grayscale overhead aerial view, apparently from a drone or aircraft sensor, showing an urban or compound area with rectangular buildings, open paved spaces, and several vehicles. Near the center is a crosshair reticle aimed at a bright white vehicle, with other darker vehicles and shapes arranged nearby. Corner bracket markers frame the central tracking area, and the letter 'N' appears near the top center indicating a compass direction. Several solid black rectangular redaction or overlay boxes obscure portions along the top edge and corners of the frame. Small green dots/artifacts are scattered across the image. The lower portion shows additional vehicles and building structures, while a bright irregular shape (possibly vegetation or a thermal feature) appears at the right edge.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A crosshair reticle is centered on a bright white vehicle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is displayed near the top center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular boxes obscure parts of the top edge and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket markers frame a central area of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several vehicles are visible on paved surfaces",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Small green dot artifacts appear scattered across the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is a grayscale overhead aerial view",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "5ad85e9116a4949a66301474e42e60f92080afe48a6ee6c7ed2696e07fd1cfdc"
+    },
+    {
+      "image_type": "black-and-white aerial/overhead surveillance video still (infrared or low-light)",
+      "description": "An overhead grayscale image showing a built-up area as seen from above, likely from an aircraft or drone sensor. The scene includes rooftops of buildings, open paved areas, and several vehicles, one of which appears bright (hot) near the center of the frame. A crosshair/reticle is centered over the bright vehicle, with corner bracket markers framing the center of the view. The letter 'N' appears near the top center, likely indicating north. Several small green dots are scattered across the frame. Multiple solid black rectangular blocks are overlaid along the top edge, lower-left, and lower-right corners, appearing to redact or mask portions of the image. A thin green border outlines the edges of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is a grayscale overhead view of an urban or built-up area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair/reticle is positioned near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white vehicle appears at the center under the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is displayed near the top center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several small green dots are visible across the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Solid black rectangular blocks overlay the top edge and lower corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin green border frames the edges of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple vehicles and building rooftops are visible in the scene",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "5ad85e9116a4949a66301474e42e60f92080afe48a6ee6c7ed2696e07fd1cfdc"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance/thermal imagery still",
+      "description": "A grayscale overhead aerial view, likely infrared or low-light sensor footage, showing an urban area with buildings, rooftops, roadways, and several vehicles. A crosshair/reticle is centered on a bright vehicle near the middle of the frame, with corner bracket markings framing the central field of view. A letter 'N' appears near the top center indicating north. Several black rectangular redaction boxes obscure portions along the top edge, left side, and bottom-right corner. A few small green marker dots are scattered across the lower and right portions of the image. The right side shows irregular bright and dark patches resembling vegetation or terrain.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is a grayscale aerial/overhead view",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is centered on a bright vehicle in the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes appear along the top, left, and bottom-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small green dot markers are visible in the lower and right areas",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several vehicles and building rooftops are visible",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Corner bracket framing marks surround the central area",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "5ad85e9116a4949a66301474e42e60f92080afe48a6ee6c7ed2696e07fd1cfdc"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale overhead aerial view, likely from an airborne thermal or infrared camera, showing an urban or built area with buildings, rooftops, open lots, and roadways. Several black rectangular boxes (redactions or overlay masks) appear along the top edge, left side, and bottom-right corner. A targeting reticle (crosshair) is centered in the image over a bright white object that appears to be a vehicle. Additional vehicles are visible along what appears to be a street in the center and lower portion of the frame. White corner bracket markers frame a central region. The letter 'N' (likely a compass north indicator) appears near the top center. Small green dots/markers are scattered across the frame. The overall scene is dark with varying shades of gray indicating different heat or reflectivity levels.\n\n35% into the clip: A grayscale overhead aerial view, apparently from a drone or aircraft sensor, showing an urban or compound area with rectangular buildings, open paved spaces, and several vehicles. Near the center is a crosshair reticle aimed at a bright white vehicle, with other darker vehicles and shapes arranged nearby. Corner bracket markers frame the central tracking area, and the letter 'N' appears near the top center indicating a compass direction. Several solid black rectangular redaction or overlay boxes obscure portions along the top edge and corners of the frame. Small green dots/artifacts are scattered across the image. The lower portion shows additional vehicles and building structures, while a bright irregular shape (possibly vegetation or a thermal feature) appears at the right edge.\n\n60% into the clip: An overhead grayscale image showing a built-up area as seen from above, likely from an aircraft or drone sensor. The scene includes rooftops of buildings, open paved areas, and several vehicles, one of which appears bright (hot) near the center of the frame. A crosshair/reticle is centered over the bright vehicle, with corner bracket markers framing the center of the view. The letter 'N' appears near the top center, likely indicating north. Several small green dots are scattered across the frame. Multiple solid black rectangular blocks are overlaid along the top edge, lower-left, and lower-right corners, appearing to redact or mask portions of the image. A thin green border outlines the edges of the frame.\n\n85% into the clip: A grayscale overhead aerial view, likely infrared or low-light sensor footage, showing an urban area with buildings, rooftops, roadways, and several vehicles. A crosshair/reticle is centered on a bright vehicle near the middle of the frame, with corner bracket markings framing the central field of view. A letter 'N' appears near the top center indicating north. Several black rectangular redaction boxes obscure portions along the top edge, left side, and bottom-right corner. A few small green marker dots are scattered across the lower and right portions of the image. The right side shows irregular bright and dark patches resembling vegetation or terrain.\n\nVisible text:\nN"
+    }
+  ]
+}

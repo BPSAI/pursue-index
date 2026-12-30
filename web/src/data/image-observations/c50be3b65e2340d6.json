@@ -1,0 +1,211 @@
+{
+  "card_id": "c50be3b65e2340d6",
+  "title": "DOW-UAP-PR142, Unresolved UAP Report, Middle East, 2025",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:00:57.412654+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale infrared/thermal surveillance video still with overlay graphics",
+      "description": "A grainy grayscale thermal or night-vision image showing a wide body of water in the foreground and midground with a low landmass or shoreline across the center. A small watercraft or object appears as a dark silhouette on the water in the upper-middle portion of the frame. Several faint vertical shapes rise along the shoreline. A cyan crosshair reticle is centered in the middle of the frame, with cyan corner brackets marking a rectangular field of view at the four corners of the central area. A cyan letter 'N' appears near the bottom center. Multiple solid black rectangular blocks are overlaid around the edges and at the center (just below the crosshair), appearing to mask or redact portions of the image. The overall tone is dark gray with visible image noise and grain.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with heavy grain consistent with thermal or night-vision imaging",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is positioned at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' is displayed near the bottom center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets mark the four corners of a central rectangular region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark silhouette resembling a small boat is visible on the water in the upper portion",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A horizontal landmass or shoreline crosses the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several black rectangular blocks are overlaid around the edges and center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "fa2df73e27efdd8fed2807856b03659b67574ea156ef8f538cea831db8faec0e"
+    },
+    {
+      "image_type": "grayscale infrared/thermal surveillance video still with overlay graphics",
+      "description": "A grainy black-and-white thermal or low-light imaging frame showing a wide horizontal view of water in the foreground and a low landmass or shoreline across the middle of the frame, with a lighter gray sky above. Near the center of the horizon there appears to be a small elongated object resembling a vessel or craft. A cyan crosshair reticle is positioned at the center of the frame, with black rectangular boxes (apparent redactions or data masks) scattered along the top edge, at the sides, in the lower corners, and one just below the center crosshair. Cyan L-shaped corner brackets mark a rectangular region of interest, and a cyan letter 'N' appears in the lower center area, likely indicating a compass direction.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan in the lower center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular shapes are present along the top edge and in the corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale and grainy, consistent with thermal or low-light imaging",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A low landmass or shoreline spans the middle horizontal portion of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small elongated object resembling a vessel appears near the horizon above center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Cyan L-shaped brackets mark the corners of a region of interest",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "fa2df73e27efdd8fed2807856b03659b67574ea156ef8f538cea831db8faec0e"
+    },
+    {
+      "image_type": "grayscale infrared/thermal surveillance video still with overlay graphics",
+      "description": "A grainy, low-contrast grayscale thermal or night-vision image showing an open body of water in the foreground with a low landmass or coastline running horizontally across the middle. Above the horizon the sky appears as a uniform gray with heavy noise. In the central area there is a small dark elongated object on the water that could be a vessel, with a faint light streak trailing to its upper right. Cyan-colored overlay graphics are present: corner reticle brackets near the four corners of the frame, a crosshair/targeting reticle in the center, and a letter 'N' near the bottom center. Several solid black rectangular blocks are superimposed over portions of the image, including along the top edge, lower left, lower right, and over a small central area beneath the crosshair, appearing to mask or redact content.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a grainy, noisy texture typical of thermal or night-vision imagery",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair/targeting reticle is located near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner bracket markers appear near the corners of the central viewing area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' is displayed near the bottom center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks overlay portions of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark elongated object appears on the water in the central portion of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A horizontal landmass or coastline runs across the middle of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "fa2df73e27efdd8fed2807856b03659b67574ea156ef8f538cea831db8faec0e"
+    },
+    {
+      "image_type": "grayscale thermal/infrared surveillance video still with overlay graphics",
+      "description": "A grainy monochrome image resembling a thermal or low-light camera feed showing a wide horizontal view over what appears to be water or a flat terrain in the lower half, with a lighter diffuse sky-like region in the upper half. A horizontal band across the middle shows irregular lighter shapes that could be a shoreline, cliffs, or ridges. Near the upper-center is a small dark elongated oval shape against the lighter background. Cyan overlay graphics are present: four L-shaped corner brackets framing the central region, a crosshair/reticle near the center, and the letter 'N' near the bottom-center. Several solid black rectangular blocks appear along the top, left, and bottom-right edges, partially occluding the image. A black rectangle is also positioned just below the central crosshair. The image has heavy noise/grain typical of a sensor feed.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with heavy grain consistent with a thermal or night-vision sensor",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped bracket markers frame the four corners of a central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair/reticle is positioned near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan near the bottom-center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark elongated oval shape is visible in the upper-center against the lighter background",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks occlude portions of the top, left, and bottom-right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A lighter irregular band suggesting a shoreline or ridge spans the middle of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "fa2df73e27efdd8fed2807856b03659b67574ea156ef8f538cea831db8faec0e"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy grayscale thermal or night-vision image showing a wide body of water in the foreground and midground with a low landmass or shoreline across the center. A small watercraft or object appears as a dark silhouette on the water in the upper-middle portion of the frame. Several faint vertical shapes rise along the shoreline. A cyan crosshair reticle is centered in the middle of the frame, with cyan corner brackets marking a rectangular field of view at the four corners of the central area. A cyan letter 'N' appears near the bottom center. Multiple solid black rectangular blocks are overlaid around the edges and at the center (just below the crosshair), appearing to mask or redact portions of the image. The overall tone is dark gray with visible image noise and grain.\n\n35% into the clip: A grainy black-and-white thermal or low-light imaging frame showing a wide horizontal view of water in the foreground and a low landmass or shoreline across the middle of the frame, with a lighter gray sky above. Near the center of the horizon there appears to be a small elongated object resembling a vessel or craft. A cyan crosshair reticle is positioned at the center of the frame, with black rectangular boxes (apparent redactions or data masks) scattered along the top edge, at the sides, in the lower corners, and one just below the center crosshair. Cyan L-shaped corner brackets mark a rectangular region of interest, and a cyan letter 'N' appears in the lower center area, likely indicating a compass direction.\n\n60% into the clip: A grainy, low-contrast grayscale thermal or night-vision image showing an open body of water in the foreground with a low landmass or coastline running horizontally across the middle. Above the horizon the sky appears as a uniform gray with heavy noise. In the central area there is a small dark elongated object on the water that could be a vessel, with a faint light streak trailing to its upper right. Cyan-colored overlay graphics are present: corner reticle brackets near the four corners of the frame, a crosshair/targeting reticle in the center, and a letter 'N' near the bottom center. Several solid black rectangular blocks are superimposed over portions of the image, including along the top edge, lower left, lower right, and over a small central area beneath the crosshair, appearing to mask or redact content.\n\n85% into the clip: A grainy monochrome image resembling a thermal or low-light camera feed showing a wide horizontal view over what appears to be water or a flat terrain in the lower half, with a lighter diffuse sky-like region in the upper half. A horizontal band across the middle shows irregular lighter shapes that could be a shoreline, cliffs, or ridges. Near the upper-center is a small dark elongated oval shape against the lighter background. Cyan overlay graphics are present: four L-shaped corner brackets framing the central region, a crosshair/reticle near the center, and the letter 'N' near the bottom-center. Several solid black rectangular blocks appear along the top, left, and bottom-right edges, partially occluding the image. A black rectangle is also positioned just below the central crosshair. The image has heavy noise/grain typical of a sensor feed.\n\nVisible text:\nN"
+    }
+  ]
+}

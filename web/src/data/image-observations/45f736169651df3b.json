@@ -1,0 +1,196 @@
+{
+  "card_id": "45f736169651df3b",
+  "title": "DOW-UAP-PR141, Unresolved UAP Report, Middle East, 2022",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:00:22.543197+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "side-by-side composite of two color video/sensor frames",
+      "description": "A composite image split into two panels. The left panel shows a grainy, gray-toned surface with a mottled, noisy texture resembling a magnified or low-light view. The right panel shows a mottled pink, tan, and brown surface with uneven lighting, appearing textured and organic. Each panel has a small cyan-colored crosshair or reticle marker near its center. Both panels are bordered and interrupted by several solid black rectangular blocks of varying sizes along the edges and corners, which appear to be masked or redacted regions.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is divided into two vertical panels placed side by side",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The left panel has a grayish, grainy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The right panel has a pink and brown mottled texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Each panel contains a cyan crosshair marker near its center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear along the edges of both panels",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "04fdf723f358a3760a04739d488c0e45ac142ecb5edede5c77b1e99e4c6e5b39"
+    },
+    {
+      "image_type": "grayscale video surveillance/sensor still frame",
+      "description": "A low-contrast, grainy grayscale image resembling an infrared or electro-optical sensor feed. The frame shows a mostly uniform gray field with cloud-like or hazy textures, darker in the upper-left corner. Cyan-colored overlay graphics are present: L-shaped corner brackets near the four corners of a central region, and a small crosshair/reticle marker near the center. A single cyan character, possibly 'N', appears to the right of center. Several solid black rectangular blocks of varying sizes are scattered across the image, including along the top edge, left edge, lower-right corner, and near the center, appearing as redactions or masking blocks.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a grainy, low-contrast texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets appear framing a central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair/reticle marker is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks are present across the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single cyan character resembling 'N' is right of center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The upper-left corner is darker than the rest of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "04fdf723f358a3760a04739d488c0e45ac142ecb5edede5c77b1e99e4c6e5b39"
+    },
+    {
+      "image_type": "grayscale infrared/thermal sensor video still",
+      "description": "A grainy, low-contrast grayscale image resembling a thermal or electro-optical sensor display. The scene is hazy and indistinct, with lighter gray tones in the upper right and darker gray gradients toward the left and lower portions. A faint diagonal line or ridge is visible in the lower right quadrant. Cyan-colored overlay graphics appear as corner brackets framing the view at four points and a crosshair/reticle marker near the center. A small cyan letter 'N' appears near the lower center. Several solid black rectangular blocks of varying sizes are scattered across the frame, overlapping the edges and interior, appearing to be redaction or masking marks.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale with a grainy, hazy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets frame the field of view at multiple points",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears near the lower center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles overlay the image interior and edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint diagonal line resembling a ridge is visible in the lower right",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The upper right region is lighter gray than the darker left side",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "04fdf723f358a3760a04739d488c0e45ac142ecb5edede5c77b1e99e4c6e5b39"
+    },
+    {
+      "image_type": "grayscale video or sensor still frame with overlay graphics",
+      "description": "A grainy monochrome image showing a largely uniform gray field with cloudy or hazy texture and some darker patches toward the left and lower edges. Overlaid in cyan/teal are targeting-style graphics: an open crosshair reticle near the center, L-shaped corner brackets marking a rectangular frame, and the letter 'N' near the bottom center. Several solid black rectangular blocks of varying sizes are positioned around the edges and interior of the image, appearing as masking or redaction over portions of the frame. A couple of small dark specks are visible in the upper right and middle-left areas.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets appear at four positions forming a rectangular frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is displayed in cyan near the bottom center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks are present around the edges and interior",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy gray field with hazy or cloudy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark speck is visible in the upper right portion of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "04fdf723f358a3760a04739d488c0e45ac142ecb5edede5c77b1e99e4c6e5b39"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A composite image split into two panels. The left panel shows a grainy, gray-toned surface with a mottled, noisy texture resembling a magnified or low-light view. The right panel shows a mottled pink, tan, and brown surface with uneven lighting, appearing textured and organic. Each panel has a small cyan-colored crosshair or reticle marker near its center. Both panels are bordered and interrupted by several solid black rectangular blocks of varying sizes along the edges and corners, which appear to be masked or redacted regions.\n\n35% into the clip: A low-contrast, grainy grayscale image resembling an infrared or electro-optical sensor feed. The frame shows a mostly uniform gray field with cloud-like or hazy textures, darker in the upper-left corner. Cyan-colored overlay graphics are present: L-shaped corner brackets near the four corners of a central region, and a small crosshair/reticle marker near the center. A single cyan character, possibly 'N', appears to the right of center. Several solid black rectangular blocks of varying sizes are scattered across the image, including along the top edge, left edge, lower-right corner, and near the center, appearing as redactions or masking blocks.\n\n60% into the clip: A grainy, low-contrast grayscale image resembling a thermal or electro-optical sensor display. The scene is hazy and indistinct, with lighter gray tones in the upper right and darker gray gradients toward the left and lower portions. A faint diagonal line or ridge is visible in the lower right quadrant. Cyan-colored overlay graphics appear as corner brackets framing the view at four points and a crosshair/reticle marker near the center. A small cyan letter 'N' appears near the lower center. Several solid black rectangular blocks of varying sizes are scattered across the frame, overlapping the edges and interior, appearing to be redaction or masking marks.\n\n85% into the clip: A grainy monochrome image showing a largely uniform gray field with cloudy or hazy texture and some darker patches toward the left and lower edges. Overlaid in cyan/teal are targeting-style graphics: an open crosshair reticle near the center, L-shaped corner brackets marking a rectangular frame, and the letter 'N' near the bottom center. Several solid black rectangular blocks of varying sizes are positioned around the edges and interior of the image, appearing as masking or redaction over portions of the frame. A couple of small dark specks are visible in the upper right and middle-left areas.\n\nVisible text:\nN"
+    }
+  ]
+}

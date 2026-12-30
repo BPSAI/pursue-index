@@ -1,0 +1,196 @@
+{
+  "card_id": "414f485a5a580d74",
+  "title": "DOW-UAP-PR059, \"NAG UAP 1 Jun 20\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:20:20.241515+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale infrared or thermal targeting/surveillance screen capture",
+      "description": "A black-and-white infrared-style aerial or targeting image showing a mottled gray terrain with darker patches that resemble terrain features or vegetation. In the center is a teal/cyan square targeting reticle with a crosshair in its middle. Teal tick marks and brackets frame the edges of the view, with the letter 'N' near the upper center and the text '36M' to the right of the central reticle. A small bright white spot appears in the lower-left-center area. Several solid black rectangular blocks (appearing as redactions or overlay occlusions) are placed around the edges and corners of the frame, including along the top, upper-left, left side, lower-left, and right side.",
+      "visible_text": "N 36M",
+      "observations": [
+        {
+          "claim": "A teal/cyan square reticle with a central crosshair is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The text '36M' appears to the right of the central reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in teal in the upper center area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is rendered in grayscale resembling thermal or infrared imagery",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks are placed around the edges of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white spot is visible in the lower-left-center region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Teal tick marks and corner brackets frame the edges of the view",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "275de5d62eb1ede5fc27af26a9ec2abf268eed1e3a95308064e1953bc8782210"
+    },
+    {
+      "image_type": "grayscale infrared/thermal video frame with overlay graphics and black redaction blocks",
+      "description": "A grayscale, grainy image resembling a thermal or infrared camera feed showing a hazy, cloudy or foggy background in shades of gray with no clear terrain or objects. Cyan/teal targeting overlays are present: corner brackets forming a rectangular tracking box, a crosshair reticle near the center, and a small bright spot to the right of center with adjacent faint alphanumeric symbols. Several solid black rectangular blocks obscure portions of the frame along the top, left side, and right side, appearing as redaction or masking. The overall scene is indistinct and low-contrast.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a grainy, hazy texture suggesting thermal or infrared imaging",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner bracket markers frame a rectangular tracking region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is present near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright spot appears to the right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure areas along the top, left, and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible machine-readable text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "275de5d62eb1ede5fc27af26a9ec2abf268eed1e3a95308064e1953bc8782210"
+    },
+    {
+      "image_type": "grayscale infrared/thermal targeting video frame",
+      "description": "A grainy grayscale image resembling a thermal or infrared targeting display with a mottled gray background. Near the center is a bright white irregular blob that appears as a hot spot against the darker gray field. Surrounding the frame are blue-green overlay graphics characteristic of a targeting system: corner bracket reticle marks at four positions, a crosshair-style marker to the lower left of the bright blob, small digital alphanumeric characters near the blob, and the letter 'M' in the lower right-center area. Several solid black rectangular boxes are overlaid across the image, apparently redactions or masks, located at the top center, left edges, and right side.",
+      "visible_text": "M",
+      "observations": [
+        {
+          "claim": "A bright white blob appears near the center of a gray field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue-green targeting reticle brackets appear in the corners of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair marker is located to the lower left of the bright blob",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'M' appears in blue-green near the lower right-center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Multiple solid black rectangles are overlaid on the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, low-resolution thermal/infrared appearance",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "275de5d62eb1ede5fc27af26a9ec2abf268eed1e3a95308064e1953bc8782210"
+    },
+    {
+      "image_type": "grayscale infrared/thermal sensor video still",
+      "description": "A grainy black-and-white thermal or infrared video frame showing a mottled gray background. Near the upper-center-right is a bright white blob with a trailing plume below it, surrounded by cyan targeting brackets. A crosshair reticle made of cyan L-shaped corner marks and a small cross is positioned center-right. A separate purple-and-cyan crosshair marker sits in the lower-center-left area. Small cyan alphanumeric characters appear to the right of the bright blob and near the bottom center. Several solid black rectangular blocks overlay portions of the image at the top center, left edge, and right edge, appearing to redact or mask display content.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is a grayscale/monochrome frame with a mottled texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white blob with a trailing plume is visible in the upper-center-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan targeting bracket corner marks surround the bright blob",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is near the center-right of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles overlay the top, left, and right portions of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small cyan text characters appear near the bright blob and lower center",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "275de5d62eb1ede5fc27af26a9ec2abf268eed1e3a95308064e1953bc8782210"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A black-and-white infrared-style aerial or targeting image showing a mottled gray terrain with darker patches that resemble terrain features or vegetation. In the center is a teal/cyan square targeting reticle with a crosshair in its middle. Teal tick marks and brackets frame the edges of the view, with the letter 'N' near the upper center and the text '36M' to the right of the central reticle. A small bright white spot appears in the lower-left-center area. Several solid black rectangular blocks (appearing as redactions or overlay occlusions) are placed around the edges and corners of the frame, including along the top, upper-left, left side, lower-left, and right side.\n\n35% into the clip: A grayscale, grainy image resembling a thermal or infrared camera feed showing a hazy, cloudy or foggy background in shades of gray with no clear terrain or objects. Cyan/teal targeting overlays are present: corner brackets forming a rectangular tracking box, a crosshair reticle near the center, and a small bright spot to the right of center with adjacent faint alphanumeric symbols. Several solid black rectangular blocks obscure portions of the frame along the top, left side, and right side, appearing as redaction or masking. The overall scene is indistinct and low-contrast.\n\n60% into the clip: A grainy grayscale image resembling a thermal or infrared targeting display with a mottled gray background. Near the center is a bright white irregular blob that appears as a hot spot against the darker gray field. Surrounding the frame are blue-green overlay graphics characteristic of a targeting system: corner bracket reticle marks at four positions, a crosshair-style marker to the lower left of the bright blob, small digital alphanumeric characters near the blob, and the letter 'M' in the lower right-center area. Several solid black rectangular boxes are overlaid across the image, apparently redactions or masks, located at the top center, left edges, and right side.\n\n85% into the clip: A grainy black-and-white thermal or infrared video frame showing a mottled gray background. Near the upper-center-right is a bright white blob with a trailing plume below it, surrounded by cyan targeting brackets. A crosshair reticle made of cyan L-shaped corner marks and a small cross is positioned center-right. A separate purple-and-cyan crosshair marker sits in the lower-center-left area. Small cyan alphanumeric characters appear to the right of the bright blob and near the bottom center. Several solid black rectangular blocks overlay portions of the image at the top center, left edge, and right edge, appearing to redact or mask display content.\n\nVisible text:\nN 36M\nM\nN"
+    }
+  ]
+}

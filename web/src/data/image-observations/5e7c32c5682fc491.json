@@ -1,0 +1,196 @@
+{
+  "card_id": "5e7c32c5682fc491",
+  "title": "DOW-UAP-PR114, Unresolved UAP Report, Atlantic Ocean, 2016",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:50:13.827913+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white targeting/sensor display imagery",
+      "description": "A grayscale image resembling a targeting or surveillance sensor display set against a black background. The central region shows a gray irregularly shaped area with blocky stepped edges on the left side. A crosshair reticle with a small square box at its center is positioned near the middle of the frame. Two bright white diagonal streaks appear in the upper portion, angling inward toward the center. Below the main gray area is a separate horizontal strip containing blocky light and dark rectangular segments with several bright vertical bars. The surfaces have a grainy, noisy texture typical of thermal or low-resolution video imagery. No legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A crosshair reticle with a central square box is near the middle of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two bright white diagonal streaks appear in the upper half of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale on a black background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A separate horizontal strip at the bottom contains blocky segments and bright vertical bars",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The gray areas have a grainy, noisy texture",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "dea2449718a10263ee38f7cd6958d6d42a4d734818f8dd93f78a190765412eaa"
+    },
+    {
+      "image_type": "black-and-white targeting/sensor display screenshot",
+      "description": "A low-resolution grayscale image resembling a targeting or surveillance sensor display set against a black background. The central area shows a gray scene with a crosshair reticle composed of intersecting horizontal and vertical line segments. To the right of the crosshair is a small white outlined square (a tracking box). Several bright white diagonal line segments appear in the upper portion of the frame. Along the bottom is a horizontal strip of blocky light and dark rectangular segments, possibly a status or data bar. The overall image is pixelated and heavily degraded, with irregular black masking around the edges.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is predominantly black-and-white/grayscale",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle with horizontal and vertical segments is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small white outlined square appears to the right of the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Bright white diagonal line segments appear in the upper area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A row of blocky light and dark rectangles runs along the bottom",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is low-resolution and pixelated",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "dea2449718a10263ee38f7cd6958d6d42a4d734818f8dd93f78a190765412eaa"
+    },
+    {
+      "image_type": "black-and-white targeting/sensor display screenshot",
+      "description": "A grainy grayscale image on a black background showing what appears to be a targeting or weapon sight display. A central crosshair with horizontal and vertical lines intersects at a small square reticle box in the middle of a gray rectangular field. Several bright white diagonal streaks or lines appear in the upper portion of the gray area, angling toward the center. The gray field is irregularly shaped with blocky stepped edges on the left side and at the top. Below the main display is a separate horizontal strip containing blocky rectangular segments of varying brightness, some with bright vertical marks, resembling a status bar or data readout. The overall image is low resolution and noisy.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A central crosshair with a small square reticle is present in the middle of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several bright diagonal white streaks appear in the upper half of the gray field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale and low resolution with visible noise/grain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A horizontal strip with blocky segments appears at the bottom of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The main display area has irregular stepped blocky edges",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "dea2449718a10263ee38f7cd6958d6d42a4d734818f8dd93f78a190765412eaa"
+    },
+    {
+      "image_type": "black-and-white video still / targeting display frame",
+      "description": "A grayscale image on a black background showing a roughly rectangular gray field with irregular stepped/blocky edges along its left, top, and lower borders. In the center is a dark crosshair or reticle formed by a vertical and horizontal line meeting at a central point with a small gap. Diagonal bright white streaks appear in the upper-left and upper-right areas of the gray field, and a shorter faint streak sits at mid-left. Below the main image is a separate horizontal strip divided into alternating light and dark blocks, with several small bright vertical bars along its lower edge. The overall appearance resembles a degraded or pixel-blocked surveillance or targeting camera frame.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A crosshair/reticle is visible near the center of the gray field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Bright diagonal white streaks appear in the upper-left and upper-right of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale on a black background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The gray field has blocky, stepped irregular edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A separate horizontal strip of alternating light and dark blocks is below the main image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "dea2449718a10263ee38f7cd6958d6d42a4d734818f8dd93f78a190765412eaa"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling a targeting or surveillance sensor display set against a black background. The central region shows a gray irregularly shaped area with blocky stepped edges on the left side. A crosshair reticle with a small square box at its center is positioned near the middle of the frame. Two bright white diagonal streaks appear in the upper portion, angling inward toward the center. Below the main gray area is a separate horizontal strip containing blocky light and dark rectangular segments with several bright vertical bars. The surfaces have a grainy, noisy texture typical of thermal or low-resolution video imagery. No legible text is present.\n\n35% into the clip: A low-resolution grayscale image resembling a targeting or surveillance sensor display set against a black background. The central area shows a gray scene with a crosshair reticle composed of intersecting horizontal and vertical line segments. To the right of the crosshair is a small white outlined square (a tracking box). Several bright white diagonal line segments appear in the upper portion of the frame. Along the bottom is a horizontal strip of blocky light and dark rectangular segments, possibly a status or data bar. The overall image is pixelated and heavily degraded, with irregular black masking around the edges.\n\n60% into the clip: A grainy grayscale image on a black background showing what appears to be a targeting or weapon sight display. A central crosshair with horizontal and vertical lines intersects at a small square reticle box in the middle of a gray rectangular field. Several bright white diagonal streaks or lines appear in the upper portion of the gray area, angling toward the center. The gray field is irregularly shaped with blocky stepped edges on the left side and at the top. Below the main display is a separate horizontal strip containing blocky rectangular segments of varying brightness, some with bright vertical marks, resembling a status bar or data readout. The overall image is low resolution and noisy.\n\n85% into the clip: A grayscale image on a black background showing a roughly rectangular gray field with irregular stepped/blocky edges along its left, top, and lower borders. In the center is a dark crosshair or reticle formed by a vertical and horizontal line meeting at a central point with a small gap. Diagonal bright white streaks appear in the upper-left and upper-right areas of the gray field, and a shorter faint streak sits at mid-left. Below the main image is a separate horizontal strip divided into alternating light and dark blocks, with several small bright vertical bars along its lower edge. The overall appearance resembles a degraded or pixel-blocked surveillance or targeting camera frame."
+    }
+  ]
+}

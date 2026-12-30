@@ -1,0 +1,221 @@
+{
+  "card_id": "5193addba248e2e6",
+  "title": "DOW-UAP-PR101, Unresolved UAP Report, South China Sea, 2024",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:43:03.550917+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white sensor/targeting display still",
+      "description": "A grayscale, grainy image resembling a surveillance or targeting camera feed aimed at a cloudy sky. The frame shows diffuse bright areas near the top center (suggesting a light source or sun glare) and scattered white clouds against a darker gray background, with noticeable image noise. Overlaid graphics include a central crosshair reticle made of teal/cyan brackets, four corner-style frame markers (L-shaped brackets) around the center, and a teal letter 'N' near the upper-left-center. Several solid black rectangles of varying sizes are placed over different parts of the image, appearing to redact or mask portions, at the top edge, upper corners, left side, and lower-right corner.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A central crosshair reticle is present near the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal letter 'N' appears left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles overlay parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image shows a cloudy sky with scattered white clouds",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale and has visible grain/noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "L-shaped corner bracket markers surround the central area",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "88055ddd440cdb5d55a7cae65962b9e09d72856e781120183811c4d92d77c988"
+    },
+    {
+      "image_type": "grayscale infrared/thermal-style video still with overlay graphics",
+      "description": "A grayscale image resembling a thermal or infrared camera feed with a hazy, grainy appearance and a bright glowing region toward the center-right. A central crosshair reticle is displayed in cyan/teal, flanked by L-shaped corner brackets forming a tracking box. The letter 'N' appears in cyan on the left-center. Diffuse cloud-like or wispy structures are visible in the upper portion and left side of the frame, with a brighter streak running diagonally through the upper left. Several black rectangular blocks (redactions or overlay masks) are placed at the top edge, upper right corner, left edge, lower right corner, and lower left corner of the image. The overall tone is dark gray at the edges with a vignette effect.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair/reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is shown in cyan in the left-center area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets form a bounding box around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a grainy, hazy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks are present at edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright glowing region appears in the center-right of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A diagonal bright streak runs through the upper-left portion",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image has a darker vignette toward the edges",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "88055ddd440cdb5d55a7cae65962b9e09d72856e781120183811c4d92d77c988"
+    },
+    {
+      "image_type": "black-and-white video or sensor still frame with overlay graphics",
+      "description": "A grayscale image resembling a targeting or surveillance camera feed showing a sky with scattered clouds. The frame is dominated by hazy, grainy cloud cover with brighter cumulus clouds in the upper right and lower right corners. A faint curved or elongated light-colored streak or arc appears near the center of the frame, slightly below the center crosshair. Cyan/green overlay graphics are present: a central crosshair reticle, corner bracket markers at four points framing a central region, and a letter 'N' label near the center-left. Several solid black rectangular boxes (apparent redactions or masked overlay areas) are placed around the edges and corners of the frame. The overall image has a soft, low-contrast, grainy quality.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale (black and white)",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central crosshair reticle in cyan/green is present near the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket markers are overlaid at four positions framing a central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A letter 'N' appears as a cyan overlay label near the center-left",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Clouds are visible across the frame, brighter in the upper and lower right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint curved light-colored streak appears near the center of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Multiple solid black rectangular boxes are placed around the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, low-contrast appearance",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "88055ddd440cdb5d55a7cae65962b9e09d72856e781120183811c4d92d77c988"
+    },
+    {
+      "image_type": "simulated grayscale targeting/surveillance display",
+      "description": "A grayscale image resembling a thermal or night-vision camera view with a dark vignetted border. The center of the frame shows a bright, diffuse glowing area against a mottled gray background. Green overlay graphics are present: a crosshair reticle in the center, four green corner brackets forming a bounding box, and a green letter 'N' in the upper-left quadrant. Several small dots or specks appear scattered across the frame. A faint horizontal streak of lighter gray is visible below center. Multiple solid black rectangular blocks are positioned at the top edge, left edge, upper-right corner, lower-right corner, and lower-left corner, appearing to redact or obscure portions of the display.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A green crosshair reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four green corner brackets form a rectangular bounding box around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A green letter 'N' appears in the upper-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a dark vignetted border",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright diffuse glow occupies the central portion of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks are placed along edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small scattered dots or specks are visible across the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A faint horizontal lighter streak appears below the center",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "88055ddd440cdb5d55a7cae65962b9e09d72856e781120183811c4d92d77c988"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale, grainy image resembling a surveillance or targeting camera feed aimed at a cloudy sky. The frame shows diffuse bright areas near the top center (suggesting a light source or sun glare) and scattered white clouds against a darker gray background, with noticeable image noise. Overlaid graphics include a central crosshair reticle made of teal/cyan brackets, four corner-style frame markers (L-shaped brackets) around the center, and a teal letter 'N' near the upper-left-center. Several solid black rectangles of varying sizes are placed over different parts of the image, appearing to redact or mask portions, at the top edge, upper corners, left side, and lower-right corner.\n\n35% into the clip: A grayscale image resembling a thermal or infrared camera feed with a hazy, grainy appearance and a bright glowing region toward the center-right. A central crosshair reticle is displayed in cyan/teal, flanked by L-shaped corner brackets forming a tracking box. The letter 'N' appears in cyan on the left-center. Diffuse cloud-like or wispy structures are visible in the upper portion and left side of the frame, with a brighter streak running diagonally through the upper left. Several black rectangular blocks (redactions or overlay masks) are placed at the top edge, upper right corner, left edge, lower right corner, and lower left corner of the image. The overall tone is dark gray at the edges with a vignette effect.\n\n60% into the clip: A grayscale image resembling a targeting or surveillance camera feed showing a sky with scattered clouds. The frame is dominated by hazy, grainy cloud cover with brighter cumulus clouds in the upper right and lower right corners. A faint curved or elongated light-colored streak or arc appears near the center of the frame, slightly below the center crosshair. Cyan/green overlay graphics are present: a central crosshair reticle, corner bracket markers at four points framing a central region, and a letter 'N' label near the center-left. Several solid black rectangular boxes (apparent redactions or masked overlay areas) are placed around the edges and corners of the frame. The overall image has a soft, low-contrast, grainy quality.\n\n85% into the clip: A grayscale image resembling a thermal or night-vision camera view with a dark vignetted border. The center of the frame shows a bright, diffuse glowing area against a mottled gray background. Green overlay graphics are present: a crosshair reticle in the center, four green corner brackets forming a bounding box, and a green letter 'N' in the upper-left quadrant. Several small dots or specks appear scattered across the frame. A faint horizontal streak of lighter gray is visible below center. Multiple solid black rectangular blocks are positioned at the top edge, left edge, upper-right corner, lower-right corner, and lower-left corner, appearing to redact or obscure portions of the display.\n\nVisible text:\nN"
+    }
+  ]
+}

@@ -217,7 +217,15 @@
           "latest_fetched_at": "2026-05-22T13:46:06.745503+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -267,7 +275,15 @@
           "latest_fetched_at": "2026-05-22T13:46:09.887218+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -317,7 +333,15 @@
           "latest_fetched_at": "2026-07-11T17:15:27.556131+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -335,7 +359,15 @@
           "latest_fetched_at": "2026-11-21T04:38:19.557758+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -482,7 +514,15 @@
           "latest_fetched_at": "2026-05-22T13:46:12.341392+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -584,7 +624,15 @@
           "latest_fetched_at": "2026-09-19T13:53:23.424999+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -666,7 +714,15 @@
           "latest_fetched_at": "2026-09-19T13:53:27.434752+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -780,7 +836,15 @@
           "latest_fetched_at": "2026-07-10T13:59:18.128096+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -798,7 +862,15 @@
           "latest_fetched_at": "2026-08-08T03:00:19.137339+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -816,7 +888,15 @@
           "latest_fetched_at": "2026-05-22T13:46:16.773752+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -956,7 +1036,15 @@
           "latest_fetched_at": "2026-08-08T03:00:24.692494+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -974,7 +1062,15 @@
           "latest_fetched_at": "2026-05-22T13:46:21.834796+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -1257,7 +1353,15 @@
           "latest_fetched_at": "2026-05-22T13:46:27.051698+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -1339,7 +1443,15 @@
           "latest_fetched_at": "2026-08-08T03:00:29.255618+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -1389,7 +1501,15 @@
           "latest_fetched_at": "2026-07-10T13:59:19.506484+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -1692,7 +1812,15 @@
           "latest_fetched_at": "2026-09-19T13:53:31.448265+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -1928,7 +2056,15 @@
           "latest_fetched_at": "2026-09-19T13:53:33.579638+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -2164,7 +2300,15 @@
           "latest_fetched_at": "2026-08-08T03:00:34.929454+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -2343,7 +2487,15 @@
           "latest_fetched_at": "2026-05-22T13:46:38.598793+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -2560,7 +2712,15 @@
           "latest_fetched_at": "2026-05-22T13:46:41.984403+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -2610,7 +2770,15 @@
           "latest_fetched_at": "2026-05-22T13:46:46.215208+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -2968,7 +3136,15 @@
           "latest_fetched_at": "2026-05-22T13:46:47.350827+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -2986,7 +3162,15 @@
           "latest_fetched_at": "2026-07-11T17:15:32.013305+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -3004,7 +3188,15 @@
           "latest_fetched_at": "2026-06-12T15:19:31.093824+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -3182,7 +3374,15 @@
           "latest_fetched_at": "2026-07-10T13:59:22.703877+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -3200,7 +3400,15 @@
           "latest_fetched_at": "2026-09-19T13:53:58.504568+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -4237,7 +4445,15 @@
           "latest_fetched_at": "2026-05-22T13:46:50.467264+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -4319,7 +4535,15 @@
           "latest_fetched_at": "2026-05-22T13:46:55.192993+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -4408,7 +4632,15 @@
           "latest_fetched_at": "2026-06-12T15:19:34.035161+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -4426,7 +4658,15 @@
           "latest_fetched_at": "2026-07-11T17:15:42.204967+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -4581,7 +4821,15 @@
           "latest_fetched_at": "2026-05-22T13:46:57.717157+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -4666,7 +4914,15 @@
           "latest_fetched_at": "2026-09-19T13:54:04.292934+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -4684,7 +4940,15 @@
           "latest_fetched_at": "2026-05-22T13:47:00.590202+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -4824,7 +5088,15 @@
           "latest_fetched_at": "2026-07-11T17:15:46.143123+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -4874,7 +5146,15 @@
           "latest_fetched_at": "2026-05-22T13:47:07.939520+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -5068,7 +5348,15 @@
           "latest_fetched_at": "2026-05-22T13:47:13.432428+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -5118,7 +5406,15 @@
           "latest_fetched_at": "2026-05-22T13:47:16.452186+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -5331,7 +5627,15 @@
           "latest_fetched_at": "2026-07-10T13:59:26.939887+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -5516,7 +5820,15 @@
           "latest_fetched_at": "2026-06-12T15:19:39.498977+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -5598,7 +5910,15 @@
           "latest_fetched_at": "2026-05-22T13:47:21.178461+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -5648,7 +5968,15 @@
           "latest_fetched_at": "2026-09-19T13:54:07.536027+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -5756,7 +6084,15 @@
           "latest_fetched_at": "2026-07-10T13:59:29.525848+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -5848,7 +6184,15 @@
           "latest_fetched_at": "2026-05-22T13:47:23.713370+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -5866,7 +6210,15 @@
           "latest_fetched_at": "2026-08-08T03:00:40.828207+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -5884,7 +6236,15 @@
           "latest_fetched_at": "2026-05-22T13:47:27.000665+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -5966,7 +6326,15 @@
           "latest_fetched_at": "2026-07-11T17:15:47.546589+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -6132,7 +6500,15 @@
           "latest_fetched_at": "2026-05-22T13:47:30.128296+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -6182,7 +6558,15 @@
           "latest_fetched_at": "2026-07-10T13:59:39.355249+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -6367,7 +6751,15 @@
           "latest_fetched_at": "2026-08-08T03:00:44.035328+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -6805,7 +7197,15 @@
           "latest_fetched_at": "2026-11-21T04:38:22.555580+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -6919,7 +7319,15 @@
           "latest_fetched_at": "2026-08-08T03:00:45.750999+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -7193,7 +7601,15 @@
           "latest_fetched_at": "2026-05-22T13:47:42.072314+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -7307,7 +7723,15 @@
           "latest_fetched_at": "2026-09-19T13:54:14.052534+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -7627,7 +8051,15 @@
           "latest_fetched_at": "2026-09-19T13:54:17.859108+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -7677,7 +8109,15 @@
           "latest_fetched_at": "2026-07-11T17:15:49.073189+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -7849,7 +8289,15 @@
           "latest_fetched_at": "2026-05-22T13:47:48.325310+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -7867,7 +8315,15 @@
           "latest_fetched_at": "2026-08-08T03:00:48.827099+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -7965,7 +8421,15 @@
           "latest_fetched_at": "2026-05-22T13:47:51.597077+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -8120,7 +8584,15 @@
           "latest_fetched_at": "2026-05-22T13:47:58.084362+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -8202,7 +8674,15 @@
           "latest_fetched_at": "2026-05-22T13:48:01.037532+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -8438,7 +8918,15 @@
           "latest_fetched_at": "2026-07-10T13:59:53.982453+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -8520,7 +9008,15 @@
           "latest_fetched_at": "2026-08-08T03:00:54.805484+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -8698,7 +9194,15 @@
           "latest_fetched_at": "2026-07-11T17:15:50.771815+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -9189,7 +9693,15 @@
           "latest_fetched_at": "2026-07-10T13:59:57.518410+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -9239,7 +9751,15 @@
           "latest_fetched_at": "2026-07-11T17:15:55.879289+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -9417,7 +9937,15 @@
           "latest_fetched_at": "2026-05-22T13:48:07.306602+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -9807,7 +10335,15 @@
           "latest_fetched_at": "2026-07-11T17:15:57.817197+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -10253,7 +10789,15 @@
           "latest_fetched_at": "2026-07-10T13:59:59.352463+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -10425,7 +10969,15 @@
           "latest_fetched_at": "2026-05-22T13:48:11.178162+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -10533,7 +11085,15 @@
           "latest_fetched_at": "2026-07-11T17:15:59.248929+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -10551,7 +11111,15 @@
           "latest_fetched_at": "2026-05-22T13:48:17.402081+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -10569,7 +11137,15 @@
           "latest_fetched_at": "2026-05-22T13:48:20.791167+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -10651,7 +11227,15 @@
           "latest_fetched_at": "2026-07-10T14:00:01.088400+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -11009,7 +11593,15 @@
           "latest_fetched_at": "2026-05-22T13:48:26.044920+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -11091,7 +11683,15 @@
           "latest_fetched_at": "2026-09-19T13:54:22.612841+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -11135,7 +11735,15 @@
           "latest_fetched_at": "2026-07-10T14:00:04.975742+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -11307,7 +11915,15 @@
           "latest_fetched_at": "2026-07-11T17:16:00.896328+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -11630,7 +12246,15 @@
           "latest_fetched_at": "2026-07-10T14:00:15.229316+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -11680,7 +12304,15 @@
           "latest_fetched_at": "2026-05-22T13:48:29.130220+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -12027,7 +12659,15 @@
           "latest_fetched_at": "2026-05-22T13:48:30.095583+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -12118,7 +12758,15 @@
           "latest_fetched_at": "2026-07-10T14:00:19.224742+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -12136,7 +12784,15 @@
           "latest_fetched_at": "2026-05-22T13:48:34.378915+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -12250,7 +12906,15 @@
           "latest_fetched_at": "2026-08-08T03:00:59.593680+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -12268,7 +12932,15 @@
           "latest_fetched_at": "2026-05-22T13:48:39.446016+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -12350,7 +13022,15 @@
           "latest_fetched_at": "2026-05-22T13:48:40.958597+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -12400,7 +13080,15 @@
           "latest_fetched_at": "2026-06-12T15:21:44.617925+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -12668,7 +13356,15 @@
           "latest_fetched_at": "2026-05-22T13:48:43.918131+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -12750,7 +13446,15 @@
           "latest_fetched_at": "2026-06-12T15:21:52.005876+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -12768,7 +13472,15 @@
           "latest_fetched_at": "2026-09-19T13:54:26.527509+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -12866,7 +13578,15 @@
           "latest_fetched_at": "2026-07-10T14:00:22.275608+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -13070,7 +13790,15 @@
           "latest_fetched_at": "2026-07-10T14:00:27.214696+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -13120,7 +13848,15 @@
           "latest_fetched_at": "2026-05-22T13:48:46.595792+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -13260,7 +13996,15 @@
           "latest_fetched_at": "2026-11-21T04:38:23.914303+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -13447,7 +14191,15 @@
           "latest_fetched_at": "2026-07-11T17:16:06.250153+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -13465,7 +14217,15 @@
           "latest_fetched_at": "2026-08-08T03:01:03.330524+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -13547,7 +14307,15 @@
           "latest_fetched_at": "2026-07-11T17:16:08.697294+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -13638,7 +14406,15 @@
           "latest_fetched_at": "2026-07-10T14:00:28.689306+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -13752,7 +14528,15 @@
           "latest_fetched_at": "2026-08-08T03:01:08.441667+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -13834,7 +14618,15 @@
           "latest_fetched_at": "2026-07-10T14:00:30.972583+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -13916,7 +14708,15 @@
           "latest_fetched_at": "2026-09-29T21:00:29.852116+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -13966,7 +14766,15 @@
           "latest_fetched_at": "2026-05-22T13:48:49.915413+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -14106,7 +14914,15 @@
           "latest_fetched_at": "2026-05-22T13:48:52.788248+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -14214,7 +15030,15 @@
           "latest_fetched_at": "2026-07-11T17:17:43.260447+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -14232,7 +15056,15 @@
           "latest_fetched_at": "2026-07-11T17:16:12.039785+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -14250,7 +15082,15 @@
           "latest_fetched_at": "2026-05-22T13:48:56.356296+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -14390,7 +15230,15 @@
           "latest_fetched_at": "2026-05-22T13:48:59.643365+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -14536,7 +15384,15 @@
           "latest_fetched_at": "2026-05-22T13:49:05.041335+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -14586,7 +15442,15 @@
           "latest_fetched_at": "2026-05-22T13:49:05.971284+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -14700,7 +15564,15 @@
           "latest_fetched_at": "2026-05-22T13:49:08.552445+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -14896,7 +15768,15 @@
           "latest_fetched_at": "2026-08-08T03:01:14.354279+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -15196,7 +16076,15 @@
           "latest_fetched_at": "2026-05-22T13:49:09.853823+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -15214,7 +16102,15 @@
           "latest_fetched_at": "2026-05-22T13:49:11.180137+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -15232,7 +16128,15 @@
           "latest_fetched_at": "2026-07-10T14:00:32.280502+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -15724,7 +16628,15 @@
           "latest_fetched_at": "2026-07-11T17:16:18.220448+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -15929,7 +16841,15 @@
           "latest_fetched_at": "2026-05-22T13:49:13.288853+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -16198,7 +17118,15 @@
           "latest_fetched_at": "2026-07-10T14:00:43.481784+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -16280,7 +17208,15 @@
           "latest_fetched_at": "2026-09-19T13:54:29.660589+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -16330,7 +17266,15 @@
           "latest_fetched_at": "2026-05-22T13:49:20.620565+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -16485,7 +17429,15 @@
           "latest_fetched_at": "2026-09-19T13:54:32.558456+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -16503,7 +17455,15 @@
           "latest_fetched_at": "2026-08-08T03:01:15.845727+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -16585,7 +17545,15 @@
           "latest_fetched_at": "2026-09-19T13:54:35.871546+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -16644,7 +17612,15 @@
           "latest_fetched_at": "2026-05-22T13:49:27.052170+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -16694,7 +17670,15 @@
           "latest_fetched_at": "2026-08-08T03:01:20.548950+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -16939,7 +17923,15 @@
           "latest_fetched_at": "2026-06-12T15:21:58.269353+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },
@@ -17156,7 +18148,15 @@
           "latest_fetched_at": "2026-08-08T03:01:26.214730+00:00"
         }
       ],
-      "text_sources": [],
+      "text_sources": [
+        {
+          "method": "vision",
+          "engine": "vision-observations",
+          "model": "claude-opus-4-8",
+          "model_basis": "recorded",
+          "pages": 1
+        }
+      ],
       "cleaned_text": [],
       "altered": false
     },

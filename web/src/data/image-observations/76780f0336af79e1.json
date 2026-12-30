@@ -1,0 +1,176 @@
+{
+  "card_id": "76780f0336af79e1",
+  "title": "DOW-UAP-PR052, \"UAP USO Formation [CALLSIGN] (Mission)\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:16:07.943992+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grainy black-and-white surveillance/aerial video still",
+      "description": "A low-resolution, noisy grayscale image showing a mottled gray textured surface that appears to be open water or a wide expanse seen from above. Two small bright white objects stand out against the darker background near the center-left: one elongated shape in the upper middle and a smaller rounded shape below and to its left. Overlaid text reading '92M' in white letters with a magenta/purple highlight sits near the center, with the letter 'N' below it. A small white horizontal marker or scale bar is visible at the far left edge. The image has visible scan lines and digital compression artifacts, with faint purple color fringing on the right side.",
+      "visible_text": "92M N",
+      "observations": [
+        {
+          "claim": "The image is a grainy grayscale frame with visible noise and scan lines",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small bright white objects appear near the center-left of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Overlaid text '92M' appears with a magenta highlight near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears below the '92M' text",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small horizontal white marker is at the far left edge",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The background texture resembles an open expanse such as water viewed from above",
+          "kind": "observation",
+          "confidence": "low"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "16f265b140df62023c262f8157a8e3f496b422b6138aa267ee0a28019588b178"
+    },
+    {
+      "image_type": "grayscale textured image with faint color artifacts",
+      "description": "A highly magnified, grainy grayscale image dominated by a diagonal streaked texture resembling woven fabric, rough stone, or digital noise running from lower-left to upper-right. The surface shows alternating light and dark elongated ridges. Near the upper-center portion of the frame are small clusters of colored pixel artifacts in magenta, purple, green, and pink hues, suggesting compression distortion or color fringing. No clearly identifiable objects, figures, or text are present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has a diagonal striped or woven texture oriented from lower-left to upper-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall palette is grayscale with light and dark banding",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small clusters of colored pixels (magenta, green, purple) appear near the upper-center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image appears highly magnified and grainy, resembling compression artifacts",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "16f265b140df62023c262f8157a8e3f496b422b6138aa267ee0a28019588b178"
+    },
+    {
+      "image_type": "black-and-white photograph",
+      "description": "A grainy, low-contrast grayscale image showing a textured surface resembling rippled water or a windswept expanse, with faint diagonal streaks and lighter speckles distributed across the frame. On the left edge there is a solid black shape forming an irregular stepped or L-like outline, appearing as a masked or blacked-out region extending from the image border. No distinct objects, people, or legible markings are visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The surface texture shows fine diagonal streaks suggestive of water ripples or static noise",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A solid black stepped shape occupies the left edge of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image appears pixelated or grainy with low resolution",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "16f265b140df62023c262f8157a8e3f496b422b6138aa267ee0a28019588b178"
+    },
+    {
+      "image_type": "black-and-white grainy/noise image",
+      "description": "The image is a highly grainy, high-contrast black-and-white field consisting of densely packed small light and dark speckles with no discernible subject, object, or scene. The left edge appears slightly darker overall, while the central and right areas are brighter, but there are no clear shapes, figures, or structures. The texture resembles heavy image noise, static, or severe compression/degradation artifacts.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is monochrome (grayscale).",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is dominated by fine-grained noise or speckle texture.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No identifiable objects, people, or scenes are visible.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The left side is somewhat darker than the right side.",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "16f265b140df62023c262f8157a8e3f496b422b6138aa267ee0a28019588b178"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A low-resolution, noisy grayscale image showing a mottled gray textured surface that appears to be open water or a wide expanse seen from above. Two small bright white objects stand out against the darker background near the center-left: one elongated shape in the upper middle and a smaller rounded shape below and to its left. Overlaid text reading '92M' in white letters with a magenta/purple highlight sits near the center, with the letter 'N' below it. A small white horizontal marker or scale bar is visible at the far left edge. The image has visible scan lines and digital compression artifacts, with faint purple color fringing on the right side.\n\n35% into the clip: A highly magnified, grainy grayscale image dominated by a diagonal streaked texture resembling woven fabric, rough stone, or digital noise running from lower-left to upper-right. The surface shows alternating light and dark elongated ridges. Near the upper-center portion of the frame are small clusters of colored pixel artifacts in magenta, purple, green, and pink hues, suggesting compression distortion or color fringing. No clearly identifiable objects, figures, or text are present.\n\n60% into the clip: A grainy, low-contrast grayscale image showing a textured surface resembling rippled water or a windswept expanse, with faint diagonal streaks and lighter speckles distributed across the frame. On the left edge there is a solid black shape forming an irregular stepped or L-like outline, appearing as a masked or blacked-out region extending from the image border. No distinct objects, people, or legible markings are visible.\n\n85% into the clip: The image is a highly grainy, high-contrast black-and-white field consisting of densely packed small light and dark speckles with no discernible subject, object, or scene. The left edge appears slightly darker overall, while the central and right areas are brighter, but there are no clear shapes, figures, or structures. The texture resembles heavy image noise, static, or severe compression/degradation artifacts.\n\nVisible text:\n92M N"
+    }
+  ]
+}

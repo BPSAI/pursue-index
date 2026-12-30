@@ -1,0 +1,191 @@
+{
+  "card_id": "83710a4764f1d256",
+  "title": "DOW-UAP-PR105, Unresolved UAP Report, East China Sea, 2025",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:45:24.363170+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white sensor/surveillance video still with overlay graphics",
+      "description": "A grayscale image resembling a targeting or infrared camera feed showing a layered expanse of clouds filling the entire frame, with lighter and darker gray tones. In the center is a cyan crosshair reticle, and cyan corner brackets mark a rectangular tracking box around the frame. A cyan letter 'N' appears near the lower-center. Several solid black rectangular blocks are overlaid along the edges and corners, appearing to redact or mask portions of the image. A small bright spot is visible on the right side of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets form a rectangular tracking frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears in the lower-center area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale and shows cloud formations",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles overlay the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright spot is present on the right side of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "1c0150f7c9a248488ffa9fa2d2f5d16b53d787faab68adb0fc0c33d773fffd3d"
+    },
+    {
+      "image_type": "grayscale aerial/surveillance-style video still with HUD overlay",
+      "description": "A grayscale image dominated by cloud formations in varying shades of gray, with lighter wispy clouds and a darker band stretching across the lower-middle portion. Overlaid in cyan are heads-up-display elements: a central crosshair reticle made of four separate tick marks forming a cross near the image center, four L-shaped corner brackets framing a wide rectangular region, and a small letter 'N' in the lower portion. Several solid black rectangular boxes of various sizes are placed over the corners and edges, appearing to redact or mask parts of the frame. A small bright spot is visible on the right edge of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale showing cloud textures",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle of four tick marks is near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan L-shaped corner brackets frame a rectangular region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears in the lower-center area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles cover corners and edges of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright spot is present on the right edge",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "1c0150f7c9a248488ffa9fa2d2f5d16b53d787faab68adb0fc0c33d773fffd3d"
+    },
+    {
+      "image_type": "black-and-white surveillance/sensor video still with overlay graphics",
+      "description": "A grayscale image showing a textured, mottled surface that resembles a choppy or ice-strewn body of water or a rough terrain viewed from an oblique angle, with lighter and darker patches scattered across the frame. A horizon-like band runs across the upper middle portion. Cyan-colored overlay graphics are present: a central crosshair reticle near the middle of the frame, four L-shaped corner brackets forming a tracking box, and the letter 'N' near the lower center. Several solid black rectangular blocks of varying sizes are placed around the edges and corners of the image, apparently redacting or masking portions of the overlay (likely text or data readouts).",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is in black and white (grayscale)",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan L-shaped corner brackets form a rectangular tracking box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan in the lower central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles mask areas along the top and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The surface shows a mottled texture resembling rough water or ice",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "1c0150f7c9a248488ffa9fa2d2f5d16b53d787faab68adb0fc0c33d773fffd3d"
+    },
+    {
+      "image_type": "black-and-white infrared/thermal surveillance still frame",
+      "description": "A grayscale image resembling a thermal or infrared sensor view of a textured surface that appears to be a broad expanse of clouds or rough terrain seen from above or at an oblique angle, with mottled light and dark patches throughout. Overlaid cyan targeting graphics include a crosshair reticle near the center with tick marks, four right-angle corner brackets forming a tracking box, and a small letter 'N' in the lower central portion. Several solid black rectangular blocks of varying sizes are positioned around the edges of the frame, apparently redacting or obscuring portions of the image, including the top corners, top center, left side, and bottom corners.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is in black and white / grayscale",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan right-angle corner brackets form a bounding box around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' is visible in the lower central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure areas near the frame edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a mottled textured surface consistent with clouds or terrain",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "1c0150f7c9a248488ffa9fa2d2f5d16b53d787faab68adb0fc0c33d773fffd3d"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling a targeting or infrared camera feed showing a layered expanse of clouds filling the entire frame, with lighter and darker gray tones. In the center is a cyan crosshair reticle, and cyan corner brackets mark a rectangular tracking box around the frame. A cyan letter 'N' appears near the lower-center. Several solid black rectangular blocks are overlaid along the edges and corners, appearing to redact or mask portions of the image. A small bright spot is visible on the right side of the frame.\n\n35% into the clip: A grayscale image dominated by cloud formations in varying shades of gray, with lighter wispy clouds and a darker band stretching across the lower-middle portion. Overlaid in cyan are heads-up-display elements: a central crosshair reticle made of four separate tick marks forming a cross near the image center, four L-shaped corner brackets framing a wide rectangular region, and a small letter 'N' in the lower portion. Several solid black rectangular boxes of various sizes are placed over the corners and edges, appearing to redact or mask parts of the frame. A small bright spot is visible on the right edge of the image.\n\n60% into the clip: A grayscale image showing a textured, mottled surface that resembles a choppy or ice-strewn body of water or a rough terrain viewed from an oblique angle, with lighter and darker patches scattered across the frame. A horizon-like band runs across the upper middle portion. Cyan-colored overlay graphics are present: a central crosshair reticle near the middle of the frame, four L-shaped corner brackets forming a tracking box, and the letter 'N' near the lower center. Several solid black rectangular blocks of varying sizes are placed around the edges and corners of the image, apparently redacting or masking portions of the overlay (likely text or data readouts).\n\n85% into the clip: A grayscale image resembling a thermal or infrared sensor view of a textured surface that appears to be a broad expanse of clouds or rough terrain seen from above or at an oblique angle, with mottled light and dark patches throughout. Overlaid cyan targeting graphics include a crosshair reticle near the center with tick marks, four right-angle corner brackets forming a tracking box, and a small letter 'N' in the lower central portion. Several solid black rectangular blocks of varying sizes are positioned around the edges of the frame, apparently redacting or obscuring portions of the image, including the top corners, top center, left side, and bottom corners.\n\nVisible text:\nN"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "card_id": "cf5c53c84485c70d",
+  "title": "DOW-UAP-PR041, Unresolved UAP Report, Middle East, 2020",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:09:51.421704+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale infrared/thermal imaging screen capture with overlay graphics",
+      "description": "A central grayscale image, resembling a thermal or infrared sensor display, shows a cloudy or hazy field with varying shades of gray, darker in the upper-center and lighter patches toward the lower-right. Cyan colored overlay graphics are present: a crosshair/reticle marker near the center, four L-shaped corner brackets forming a rectangular tracking box, and the letter 'N' to the right of center. The central image is framed by gray borders on the left and right sides. Several solid black rectangular blocks obscure areas, including a large one at the top center, and multiple blocks along the left and right margins, appearing to be redactions or masked regions.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair/reticle marker is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan L-shaped corner brackets form a rectangular tracking box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan to the right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central image is grayscale and appears to be a thermal or infrared view",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A large solid black rectangle masks the top-center portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks appear along the left and right margins",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower-right region of the image is brighter than the upper-center region",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "ea6b86de5ec070a789e515456fb7ed2ef0bfbe536b30025117ef47cefa59c503"
+    },
+    {
+      "image_type": "grayscale infrared/thermal sensor video still with overlays",
+      "description": "A grayscale sensor display showing a mottled gray field with darker cloud-like regions and a brighter patch toward the lower right. A small bright white point appears in the lower-central area. Cyan overlay graphics include a central crosshair reticle, four corner bracket markers framing a central region, and a cyan letter 'N' at mid-right. Black redaction rectangles cover portions of the frame: a large one across the top center, and several along the left and right gray border margins. The surrounding borders are flat gray.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears on the right side of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan corner brackets frame a central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white dot is in the lower-central portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular redaction blocks cover parts of the top and side margins",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with noisy, grainy texture",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "ea6b86de5ec070a789e515456fb7ed2ef0bfbe536b30025117ef47cefa59c503"
+    },
+    {
+      "image_type": "grayscale infrared/thermal video display frame with overlay graphics",
+      "description": "A grayscale image resembling a thermal or infrared targeting/sensor display. The central area shows a grainy gray field with lighter and darker regions, with a small bright point near the center. A cyan crosshair reticle is centered on this bright spot, and four cyan corner brackets form a tracking box around the central region. A cyan letter 'N' appears to the upper right of center. Several black rectangular boxes obscure portions of the frame, including a large redaction-like block across the top center and additional black rectangles arranged along the left and right margins against a gray border background.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is positioned at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan L-shaped corner brackets frame the central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' is displayed right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright point is located at the center near the crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A large black rectangular block covers the upper center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangles appear along the left and right side margins",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy grayscale texture consistent with thermal imagery",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "ea6b86de5ec070a789e515456fb7ed2ef0bfbe536b30025117ef47cefa59c503"
+    },
+    {
+      "image_type": "grayscale infrared/electro-optical sensor video still with redaction bars",
+      "description": "A grayscale image resembling a thermal or night-vision sensor display showing a grainy, featureless field of gray tones with a brighter area toward the lower right and darker tones toward the upper center. Overlaid in cyan are targeting-style graphics: a central crosshair reticle, four corner brackets framing the center region, and a letter 'N' marking in the upper right area (likely a cardinal direction indicator). A small bright blurry spot appears in the lower-right portion of the frame. Multiple solid black rectangular bars cover portions of the image along the top edge, left side, and right side, apparently redacting overlay text or data readouts. The surrounding border areas are medium gray.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan corner brackets frame a central rectangular region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears in the upper right portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several solid black rectangular bars obscure areas along the top and sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is rendered in grayscale with a grainy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright blurry spot is present in the lower-right area",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "ea6b86de5ec070a789e515456fb7ed2ef0bfbe536b30025117ef47cefa59c503"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A central grayscale image, resembling a thermal or infrared sensor display, shows a cloudy or hazy field with varying shades of gray, darker in the upper-center and lighter patches toward the lower-right. Cyan colored overlay graphics are present: a crosshair/reticle marker near the center, four L-shaped corner brackets forming a rectangular tracking box, and the letter 'N' to the right of center. The central image is framed by gray borders on the left and right sides. Several solid black rectangular blocks obscure areas, including a large one at the top center, and multiple blocks along the left and right margins, appearing to be redactions or masked regions.\n\n35% into the clip: A grayscale sensor display showing a mottled gray field with darker cloud-like regions and a brighter patch toward the lower right. A small bright white point appears in the lower-central area. Cyan overlay graphics include a central crosshair reticle, four corner bracket markers framing a central region, and a cyan letter 'N' at mid-right. Black redaction rectangles cover portions of the frame: a large one across the top center, and several along the left and right gray border margins. The surrounding borders are flat gray.\n\n60% into the clip: A grayscale image resembling a thermal or infrared targeting/sensor display. The central area shows a grainy gray field with lighter and darker regions, with a small bright point near the center. A cyan crosshair reticle is centered on this bright spot, and four cyan corner brackets form a tracking box around the central region. A cyan letter 'N' appears to the upper right of center. Several black rectangular boxes obscure portions of the frame, including a large redaction-like block across the top center and additional black rectangles arranged along the left and right margins against a gray border background.\n\n85% into the clip: A grayscale image resembling a thermal or night-vision sensor display showing a grainy, featureless field of gray tones with a brighter area toward the lower right and darker tones toward the upper center. Overlaid in cyan are targeting-style graphics: a central crosshair reticle, four corner brackets framing the center region, and a letter 'N' marking in the upper right area (likely a cardinal direction indicator). A small bright blurry spot appears in the lower-right portion of the frame. Multiple solid black rectangular bars cover portions of the image along the top edge, left side, and right side, apparently redacting overlay text or data readouts. The surrounding border areas are medium gray.\n\nVisible text:\nN"
+    }
+  ]
+}

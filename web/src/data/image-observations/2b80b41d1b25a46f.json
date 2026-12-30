@@ -1,0 +1,171 @@
+{
+  "card_id": "2b80b41d1b25a46f",
+  "title": "FBI-UAP-PR002, \u201cRed Orb Rotation,\u201d Northeastern United States, 2022",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:07:58.834754+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "color nighttime photograph",
+      "description": "A nearly all-black image showing a dark scene with visible digital noise or grain throughout. Near the center of the frame there are two small, blurred, elongated reddish-orange glowing shapes positioned close together, one slightly above and the other below. No other objects, horizon, or background details are discernible in the surrounding darkness.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The majority of the image is black with faint grainy noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small reddish-orange glowing shapes appear near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The glowing shapes are blurred and out of focus",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No horizon line or background features are visible",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "26dff3974b8e84fd15586c94f52602ea2d66648107e8c39fd3a6c168c0720565"
+    },
+    {
+      "image_type": "color night photograph",
+      "description": "A nearly all-black frame showing a very dark scene with visible digital noise or grain across the surface. Near the center of the image there is a small cluster of faint glowing light, appearing as two adjacent points or blobs with warm orange and pale white/pink coloration. No landscape, horizon, people, or other distinguishable objects are visible in the surrounding darkness.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is predominantly black with no visible background detail",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small faint glowing light source is located near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central light has warm orange and pale pink/white tones",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The central light appears as two adjacent blurred points",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Digital noise or grain is present across the dark areas",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No text is legible anywhere in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "26dff3974b8e84fd15586c94f52602ea2d66648107e8c39fd3a6c168c0720565"
+    },
+    {
+      "image_type": "color nighttime photograph",
+      "description": "A nearly entirely black frame showing a dark scene with faint digital noise/grain throughout. Near the center of the image are two small, out-of-focus reddish-orange glowing points of light positioned close together horizontally, with the left glow slightly dimmer and the right one appearing rounder and brighter. No surrounding objects, horizon, or background detail is discernible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The overall frame is predominantly black with low-light grain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small reddish-orange glowing points appear near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The glowing points are blurred and out of focus",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No text, horizon, or identifiable objects are visible",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "26dff3974b8e84fd15586c94f52602ea2d66648107e8c39fd3a6c168c0720565"
+    },
+    {
+      "image_type": "color nighttime photograph",
+      "description": "An almost entirely black frame showing a dark night scene with heavy digital noise/grain. Near the center-left of the image are two small, blurry, glowing orange-red points of light positioned close together. A much fainter reddish speck appears to the right of them. No landscape features, horizon, or other details are discernible in the darkness.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is predominantly black/very dark",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small orange-red glowing light points appear near the center-left",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A fainter reddish speck is visible to the right of the two main lights",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image exhibits heavy grain or digital noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No horizon, landscape, or text is visible",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "26dff3974b8e84fd15586c94f52602ea2d66648107e8c39fd3a6c168c0720565"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A nearly all-black image showing a dark scene with visible digital noise or grain throughout. Near the center of the frame there are two small, blurred, elongated reddish-orange glowing shapes positioned close together, one slightly above and the other below. No other objects, horizon, or background details are discernible in the surrounding darkness.\n\n35% into the clip: A nearly all-black frame showing a very dark scene with visible digital noise or grain across the surface. Near the center of the image there is a small cluster of faint glowing light, appearing as two adjacent points or blobs with warm orange and pale white/pink coloration. No landscape, horizon, people, or other distinguishable objects are visible in the surrounding darkness.\n\n60% into the clip: A nearly entirely black frame showing a dark scene with faint digital noise/grain throughout. Near the center of the image are two small, out-of-focus reddish-orange glowing points of light positioned close together horizontally, with the left glow slightly dimmer and the right one appearing rounder and brighter. No surrounding objects, horizon, or background detail is discernible.\n\n85% into the clip: An almost entirely black frame showing a dark night scene with heavy digital noise/grain. Near the center-left of the image are two small, blurry, glowing orange-red points of light positioned close together. A much fainter reddish speck appears to the right of them. No landscape features, horizon, or other details are discernible in the darkness."
+    }
+  ]
+}

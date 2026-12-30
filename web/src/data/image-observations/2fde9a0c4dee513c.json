@@ -1,0 +1,186 @@
+{
+  "card_id": "2fde9a0c4dee513c",
+  "title": "DOW-UAP-PR159, Historical Film of Reported UFOs, Utah, 1952",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:05:29.221772+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "scanned blank or overexposed film frame",
+      "description": "A predominantly blank, off-white or cream-colored field bordered on the left and right by solid black vertical bands. The central area shows numerous fine vertical scratches, hairline streaks, and scattered dark specks or dust spots typical of aged film or a degraded scan. Near the lower portion of the central field there is a diffuse brownish horizontal stain or discoloration band that fades toward the bottom edge. No clear subject, figures, or legible text are present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has solid black vertical bands on the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central field is a blank off-white/cream color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Numerous fine vertical scratches run through the central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A brownish horizontal stain appears near the bottom of the central field",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Scattered dark specks and dust spots are visible",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "eb01892cf7f9338617e3bb875af742ad71f894823206cbcd448ae2980677def1"
+    },
+    {
+      "image_type": "color film frame / scanned image",
+      "description": "A nearly featureless blue-toned image bordered by solid black bands on the left and right sides. The central area shows a textured blue surface with subtle vertical streaks and grain, suggesting an underexposed or out-of-focus film frame. A darker vertical band runs down the left-center, creating a shadowed vertical stripe. Faint vertical scratches and small specks are scattered across the blue field. No distinct objects, figures, or legible text are visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has solid black vertical borders on both the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central field is a textured blue color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A darker vertical shadow band runs through the left-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint vertical scratches and specks appear across the blue area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text or distinct objects are present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "eb01892cf7f9338617e3bb875af742ad71f894823206cbcd448ae2980677def1"
+    },
+    {
+      "image_type": "underexposed dark photograph",
+      "description": "A nearly black, severely underexposed image dominated by very dark blue-black tones. Thick solid black bands frame the left and right edges. A faint vertical seam or darker line runs down the middle, suggesting a gutter between two panels or pages. A few extremely faint light specks are scattered across the central area, but no distinct subject, object, or text is discernible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is almost entirely black or very dark blue-black.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black vertical bands border the left and right sides.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint vertical line or seam runs down the center of the frame.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A few tiny faint light specks appear in the central region.",
+          "kind": "observation",
+          "confidence": "low"
+        },
+        {
+          "claim": "No legible text is present.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "eb01892cf7f9338617e3bb875af742ad71f894823206cbcd448ae2980677def1"
+    },
+    {
+      "image_type": "color photographic film still",
+      "description": "A close-up, slightly blurry color image shows an ornate black sewing machine with decorative scrollwork on its upper body, viewed from the front. The needle and presser foot mechanism descends toward a dark flat bed. A spool of bluish-gray thread sits on a vertical spindle at the left, and an orange/rust-colored spool stands at the upper right. A person's hand enters from the right side holding a pointed yellow object (resembling a pencil) that touches the metal bed plate near the lower center. Threads and loose string are visible across the machine's base. The surrounding surface is brown wood, and the image is framed by black bars on the left and right edges.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "An ornate black sewing machine occupies the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A spool of bluish-gray thread is on a spindle at the left",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange/rust-colored spool stands at the upper right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A human hand holds a yellow pointed object touching the machine bed",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has black vertical bars on its left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The surrounding surface appears to be brown wood",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "eb01892cf7f9338617e3bb875af742ad71f894823206cbcd448ae2980677def1"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A predominantly blank, off-white or cream-colored field bordered on the left and right by solid black vertical bands. The central area shows numerous fine vertical scratches, hairline streaks, and scattered dark specks or dust spots typical of aged film or a degraded scan. Near the lower portion of the central field there is a diffuse brownish horizontal stain or discoloration band that fades toward the bottom edge. No clear subject, figures, or legible text are present.\n\n35% into the clip: A nearly featureless blue-toned image bordered by solid black bands on the left and right sides. The central area shows a textured blue surface with subtle vertical streaks and grain, suggesting an underexposed or out-of-focus film frame. A darker vertical band runs down the left-center, creating a shadowed vertical stripe. Faint vertical scratches and small specks are scattered across the blue field. No distinct objects, figures, or legible text are visible.\n\n60% into the clip: A nearly black, severely underexposed image dominated by very dark blue-black tones. Thick solid black bands frame the left and right edges. A faint vertical seam or darker line runs down the middle, suggesting a gutter between two panels or pages. A few extremely faint light specks are scattered across the central area, but no distinct subject, object, or text is discernible.\n\n85% into the clip: A close-up, slightly blurry color image shows an ornate black sewing machine with decorative scrollwork on its upper body, viewed from the front. The needle and presser foot mechanism descends toward a dark flat bed. A spool of bluish-gray thread sits on a vertical spindle at the left, and an orange/rust-colored spool stands at the upper right. A person's hand enters from the right side holding a pointed yellow object (resembling a pencil) that touches the metal bed plate near the lower center. Threads and loose string are visible across the machine's base. The surrounding surface is brown wood, and the image is framed by black bars on the left and right edges."
+    }
+  ]
+}

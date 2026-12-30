@@ -1,0 +1,176 @@
+{
+  "card_id": "b242f32347c819a5",
+  "title": "DOW-UAP-PR071, \"USAF ANG F-16C (callsign [CALLSIGN]) Shoots Down UAP over Lake Huron with [Weapon System], 12 Feb 2023\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:26:39.271040+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "digital graphic with solid black rectangle",
+      "description": "A large solid black rectangle occupies most of the center of the image, set against a white background. A horizontal green bar runs along the bottom edge of the black rectangle. No discernible text, figures, or other graphic elements are visible within the black area.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A large black rectangle fills most of the image center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A green horizontal bar is present along the bottom of the rectangle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background surrounding the rectangle is white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is visible",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "9a445ec9adc1717811e3a77f5a62c28d2dca00f2c07d04e3b6edd33ff00137f1"
+    },
+    {
+      "image_type": "black-and-white video still with targeting reticle",
+      "description": "A grayscale video frame set within a dark gray border, with a thin green horizontal line along the bottom edge. The central image shows a blocky, pixelated scene with a large light gray area in the middle surrounded by irregular black rectangular blocks along the top and left edges, resembling a thermal or infrared sensor display. In the center is a white crosshair/reticle consisting of horizontal and vertical lines meeting at a small white square box. Within the box is a small dark blurry object with a faint dark trail or smudge extending below it. The bottom portion of the central image is solid black.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A white crosshair targeting reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark object is positioned inside the central white box of the reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale except for a green horizontal line at the bottom",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks appear along the top and left of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central scene has a pixelated, low-resolution appearance",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "9a445ec9adc1717811e3a77f5a62c28d2dca00f2c07d04e3b6edd33ff00137f1"
+    },
+    {
+      "image_type": "monochrome targeting/display screen capture",
+      "description": "A grayscale image resembling a targeting or sensor display set against a dark background with a bright green horizontal line along the bottom edge. The central area shows a large gray region broken up by several blocky black rectangular shapes of varying sizes positioned around the edges and interior. A dashed-line crosshair reticle is centered in the middle of the gray area, formed by vertical and horizontal segmented lines. To the right of the crosshair center is a small white square outline, suggesting a tracked target box. The lower portion of the frame is solid black.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A dashed crosshair reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small white square outline appears to the right of the crosshair center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is predominantly grayscale with blocky black rectangular shapes",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright green horizontal line runs across the bottom of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "9a445ec9adc1717811e3a77f5a62c28d2dca00f2c07d04e3b6edd33ff00137f1"
+    },
+    {
+      "image_type": "grayscale targeting/sensor display screenshot with colored border",
+      "description": "A low-resolution grayscale image framed by dark borders with a bright green horizontal bar along the bottom edge. The central area shows a mottled light gray field interrupted by several solid black rectangular and square blocks of varying sizes arranged along the top and left sides, giving a blocky, pixelated appearance. In the center is a white crosshair reticle consisting of horizontal and vertical lines with a small open square at their intersection. To the right of the reticle is a small bright rounded white dot. The lower portion of the frame is solid black.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A white crosshair with a central open square is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white dot appears to the right of the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks are distributed across the upper and left portions of a gray field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright green horizontal bar runs along the bottom edge of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale except for the green border element",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "9a445ec9adc1717811e3a77f5a62c28d2dca00f2c07d04e3b6edd33ff00137f1"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A large solid black rectangle occupies most of the center of the image, set against a white background. A horizontal green bar runs along the bottom edge of the black rectangle. No discernible text, figures, or other graphic elements are visible within the black area.\n\n35% into the clip: A grayscale video frame set within a dark gray border, with a thin green horizontal line along the bottom edge. The central image shows a blocky, pixelated scene with a large light gray area in the middle surrounded by irregular black rectangular blocks along the top and left edges, resembling a thermal or infrared sensor display. In the center is a white crosshair/reticle consisting of horizontal and vertical lines meeting at a small white square box. Within the box is a small dark blurry object with a faint dark trail or smudge extending below it. The bottom portion of the central image is solid black.\n\n60% into the clip: A grayscale image resembling a targeting or sensor display set against a dark background with a bright green horizontal line along the bottom edge. The central area shows a large gray region broken up by several blocky black rectangular shapes of varying sizes positioned around the edges and interior. A dashed-line crosshair reticle is centered in the middle of the gray area, formed by vertical and horizontal segmented lines. To the right of the crosshair center is a small white square outline, suggesting a tracked target box. The lower portion of the frame is solid black.\n\n85% into the clip: A low-resolution grayscale image framed by dark borders with a bright green horizontal bar along the bottom edge. The central area shows a mottled light gray field interrupted by several solid black rectangular and square blocks of varying sizes arranged along the top and left sides, giving a blocky, pixelated appearance. In the center is a white crosshair reticle consisting of horizontal and vertical lines with a small open square at their intersection. To the right of the reticle is a small bright rounded white dot. The lower portion of the frame is solid black."
+    }
+  ]
+}

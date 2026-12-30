@@ -1,0 +1,171 @@
+{
+  "card_id": "bbd205a2256b39c9",
+  "title": "FBI-UAP-PR003, \u201cOrbs Over the Pond,\u201d 2024",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:08:25.802812+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "color photograph (dark, low-light, vertical frame with black bars)",
+      "description": "A dark, blurry vertical photograph flanked by wide black bars on the left and right. The scene is dominated by murky gray and dark blue-green tones suggesting a cloudy or hazy sky or dim landscape. Near the center of the frame is a small, bright white glowing point of light. The lower portion of the image shows lighter greenish-gray diffuse areas and indistinct darker patches, with no clearly defined objects. The image is grainy and out of focus.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A single small bright white point of light appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is heavily blurred and low in contrast",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black vertical bars border the left and right sides of the central image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall color palette is dark gray, blue-green, and muted green tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "975119e9fa08e69b130b2a2213c4b3300ed220e886ac03d82d7cb5c91ccee6df"
+    },
+    {
+      "image_type": "dark color photograph (vertical frame with black side bars)",
+      "description": "A dark, low-light vertical photograph centered within a wider black frame. The background is a murky gradient of dark grey, teal, and greenish tones, possibly an overcast sky or hazy atmosphere, with no clear landscape features. Near the center of the frame is a single small, bright white round point of light with a faint glow around it. The image is grainy and lacks sharp detail.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A single bright white round light appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is framed by solid black bars on the left and right sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is dark with grey, teal, and greenish tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grainy and low in detail",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "975119e9fa08e69b130b2a2213c4b3300ed220e886ac03d82d7cb5c91ccee6df"
+    },
+    {
+      "image_type": "dark color photograph (vertical frame with black side bars)",
+      "description": "A very dark, low-light photograph oriented vertically with wide black borders on the left and right. The central image area shows a murky, grainy field that is slightly lighter grayish-blue toward the top and darkens toward the center and bottom, suggesting a night sky over an indistinct dark landscape. A single small round white point of light appears in the lower-left portion of the frame. The rest of the scene is heavily underexposed with no clearly defined objects or horizon.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has solid black vertical bars on both left and right sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single small white dot of light is present in the lower-left area of the central image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall scene is very dark and grainy with low exposure",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The upper region of the central area is slightly lighter grayish-blue than the lower region",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible anywhere in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "975119e9fa08e69b130b2a2213c4b3300ed220e886ac03d82d7cb5c91ccee6df"
+    },
+    {
+      "image_type": "color photograph (low-light, vertical frame with black borders)",
+      "description": "A dark, grainy vertical photograph set against wide black borders on both sides. The central frame shows a murky, low-contrast field in shades of dark blue-green and gray, suggestive of a night sky or dim atmospheric background. Near the center of the frame is a single small, bright white rounded point of light that stands out sharply against the dark surroundings. The lower portion of the image appears slightly lighter and more mottled, while the upper area is darker. The image is noisy and out of focus with no visible structures or text.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A single bright white point of light appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is dark and grainy with blue-green and gray tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has solid black borders on the left and right sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is out of focus and noisy",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "975119e9fa08e69b130b2a2213c4b3300ed220e886ac03d82d7cb5c91ccee6df"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A dark, blurry vertical photograph flanked by wide black bars on the left and right. The scene is dominated by murky gray and dark blue-green tones suggesting a cloudy or hazy sky or dim landscape. Near the center of the frame is a small, bright white glowing point of light. The lower portion of the image shows lighter greenish-gray diffuse areas and indistinct darker patches, with no clearly defined objects. The image is grainy and out of focus.\n\n35% into the clip: A dark, low-light vertical photograph centered within a wider black frame. The background is a murky gradient of dark grey, teal, and greenish tones, possibly an overcast sky or hazy atmosphere, with no clear landscape features. Near the center of the frame is a single small, bright white round point of light with a faint glow around it. The image is grainy and lacks sharp detail.\n\n60% into the clip: A very dark, low-light photograph oriented vertically with wide black borders on the left and right. The central image area shows a murky, grainy field that is slightly lighter grayish-blue toward the top and darkens toward the center and bottom, suggesting a night sky over an indistinct dark landscape. A single small round white point of light appears in the lower-left portion of the frame. The rest of the scene is heavily underexposed with no clearly defined objects or horizon.\n\n85% into the clip: A dark, grainy vertical photograph set against wide black borders on both sides. The central frame shows a murky, low-contrast field in shades of dark blue-green and gray, suggestive of a night sky or dim atmospheric background. Near the center of the frame is a single small, bright white rounded point of light that stands out sharply against the dark surroundings. The lower portion of the image appears slightly lighter and more mottled, while the upper area is darker. The image is noisy and out of focus with no visible structures or text."
+    }
+  ]
+}

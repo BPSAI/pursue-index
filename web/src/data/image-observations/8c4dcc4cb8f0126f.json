@@ -1,0 +1,191 @@
+{
+  "card_id": "8c4dcc4cb8f0126f",
+  "title": "DOW-UAP-PR108, Unresolved UAP Report, Western United States, 2020",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:47:04.328590+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white video or sensor still frame",
+      "description": "A grainy grayscale image with a mostly uniform medium-gray, noisy background, bordered on the left and right by solid black vertical bars. Overlaid on the gray field are several bright white reticle or targeting markers: a short horizontal dash near the top center, a vertical bar on the mid-left, a vertical bar on the mid-right, a central cross-like crosshair formed by short segments in the middle, and a short horizontal dash near the bottom center. The overall appearance suggests a targeting or surveillance display with crosshair aiming marks framing an empty central area.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has solid black vertical bars on the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central portion shows a noisy, grainy gray field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White reticle markers form a frame: top dash, bottom dash, left and right vertical bars",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small cross-shaped crosshair is positioned at the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "6a448b65e112b276b7fd96988eb23fee206247e1d5082152be00befaae75c1bb"
+    },
+    {
+      "image_type": "grainy black-and-white video still / sensor imagery frame",
+      "description": "A grainy grayscale image bordered by solid black bars on the left and right sides, leaving a roughly square central frame. The background is a mottled, noisy gray field with slight variations in tone, including a darker smudge in the lower-left area. Overlaid near the center are white targeting reticle marks: short horizontal dashes and vertical dashes forming a crosshair-like arrangement. There are also white bracket-like line segments, a horizontal bar near the top center, a longer horizontal bar near the bottom center, a vertical bar on the left-center, and a vertical bar on the right-center, together framing the central area. A small bright spot appears near the top center edge. No clear object or subject is distinctly visible against the noisy background.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has thick black vertical borders on both left and right sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White reticle/crosshair marks appear near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy, noisy gray field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A darker smudge is present in the lower-left region",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small bright spot appears at the top center edge",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "6a448b65e112b276b7fd96988eb23fee206247e1d5082152be00befaae75c1bb"
+    },
+    {
+      "image_type": "grainy black-and-white image, possibly a video or sensor still frame",
+      "description": "A grainy, low-contrast grayscale image bordered by solid black bars on the left and right. The central frame shows a mottled gray field with darker gray areas in the upper-right and lower-left corners. In the center of the frame is a small, bright white H-shaped or I-beam-like reticle or marker. Near the top edge is a small bright white rectangular shape. A faint small white mark appears in the lower-left area. The overall texture is noisy and uniform, consistent with a thermal or night-vision style image.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has thick black vertical bars on both left and right sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white H-shaped or I-beam marker is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white rectangle is located near the top edge of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grainy and low-contrast grayscale",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Darker gray regions appear in the upper-right and lower-left corners",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "6a448b65e112b276b7fd96988eb23fee206247e1d5082152be00befaae75c1bb"
+    },
+    {
+      "image_type": "grainy black-and-white video/sensor still frame",
+      "description": "A square, grainy grayscale image bordered by solid black bars on the left and right. The frame shows a noisy, low-resolution scene with a diagonal lighter band running from the lower left toward the upper right, suggesting a horizon or terrain edge against a darker upper area. Overlaid on the center are white reticle-style targeting brackets: a horizontal bar near the top, a horizontal bar near the bottom, vertical bars on the left and right sides, and a small central crosshair formed by short dashes. A small bright white square marker appears in the upper-left portion of the frame. The overall texture is heavily speckled and granular, consistent with a thermal or night-vision style sensor image.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The central portion of the image is framed by solid black vertical bars on both sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White reticle brackets form a rectangular targeting frame around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small crosshair of short white dashes is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white square marker is in the upper-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A diagonal lighter band crosses the upper portion of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is grainy and low-resolution, consistent with a sensor or night-vision feed",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "6a448b65e112b276b7fd96988eb23fee206247e1d5082152be00befaae75c1bb"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy grayscale image with a mostly uniform medium-gray, noisy background, bordered on the left and right by solid black vertical bars. Overlaid on the gray field are several bright white reticle or targeting markers: a short horizontal dash near the top center, a vertical bar on the mid-left, a vertical bar on the mid-right, a central cross-like crosshair formed by short segments in the middle, and a short horizontal dash near the bottom center. The overall appearance suggests a targeting or surveillance display with crosshair aiming marks framing an empty central area.\n\n35% into the clip: A grainy grayscale image bordered by solid black bars on the left and right sides, leaving a roughly square central frame. The background is a mottled, noisy gray field with slight variations in tone, including a darker smudge in the lower-left area. Overlaid near the center are white targeting reticle marks: short horizontal dashes and vertical dashes forming a crosshair-like arrangement. There are also white bracket-like line segments, a horizontal bar near the top center, a longer horizontal bar near the bottom center, a vertical bar on the left-center, and a vertical bar on the right-center, together framing the central area. A small bright spot appears near the top center edge. No clear object or subject is distinctly visible against the noisy background.\n\n60% into the clip: A grainy, low-contrast grayscale image bordered by solid black bars on the left and right. The central frame shows a mottled gray field with darker gray areas in the upper-right and lower-left corners. In the center of the frame is a small, bright white H-shaped or I-beam-like reticle or marker. Near the top edge is a small bright white rectangular shape. A faint small white mark appears in the lower-left area. The overall texture is noisy and uniform, consistent with a thermal or night-vision style image.\n\n85% into the clip: A square, grainy grayscale image bordered by solid black bars on the left and right. The frame shows a noisy, low-resolution scene with a diagonal lighter band running from the lower left toward the upper right, suggesting a horizon or terrain edge against a darker upper area. Overlaid on the center are white reticle-style targeting brackets: a horizontal bar near the top, a horizontal bar near the bottom, vertical bars on the left and right sides, and a small central crosshair formed by short dashes. A small bright white square marker appears in the upper-left portion of the frame. The overall texture is heavily speckled and granular, consistent with a thermal or night-vision style sensor image."
+    }
+  ]
+}

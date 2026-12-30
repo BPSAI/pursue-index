@@ -1,0 +1,191 @@
+{
+  "card_id": "f70c87daafb7daa0",
+  "title": "DOW-UAP-PR143, Unresolved UAP Report, Yellow Sea, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:01:36.639389+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white surveillance/sensor still image with overlay graphics",
+      "description": "A grainy grayscale image resembling an infrared or electro-optical sensor feed showing a mottled gray field with lighter and darker cloud-like or textured regions and scattered small bright and dark speckles. Near the center is a small round dark spot centered within bracket-style targeting reticle marks and a horizontal crosshair line. Four L-shaped corner brackets frame a region of the image. The letter 'N' appears as a white overlay character in the upper middle-right area. Several black rectangular redaction-style blocks cover portions of the top and left/right edges and corners. A line of white caption text runs along the bottom.",
+      "visible_text": "N\nPublic disclosure of this information is postponed in accordance with 44 U.S.C. \u00a7 2107 Section 1843, UAP Postponement Code E.O. 13526",
+      "observations": [
+        {
+          "claim": "A small dark circular object is centered within targeting crosshair/reticle marks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall image is grayscale with a grainy, mottled texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks obscure areas near the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A white letter 'N' overlay is visible in the upper right area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four L-shaped corner brackets form a frame around a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White caption text runs along the bottom of the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "4e578f41be4fa8179126123dfe46b047a680f0ae6ddff43dfb11756bcf7e7036"
+    },
+    {
+      "image_type": "grayscale infrared/thermal video surveillance still frame",
+      "description": "A grayscale image resembling an infrared or thermal camera feed showing a mottled gray field with cloud-like textures and scattered small bright and dark specks. Near the center is a small dark, irregularly-shaped object bracketed by a targeting reticle made of white corner marks and cross-hair tick lines. Additional white L-shaped corner brackets appear at roughly the four corners of the central frame area, indicating a tracking box. A single letter 'N' appears in the right-central portion. Several rectangular black blocks (apparent redactions or overlay bars) border the top edge, left edge, and bottom-right corner of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark object is centered within a white targeting reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in the right-central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White L-shaped corner brackets frame a tracking box around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks appear at the top, left, and bottom-right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background has a cloudy, mottled texture with scattered bright and dark specks",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "4e578f41be4fa8179126123dfe46b047a680f0ae6ddff43dfb11756bcf7e7036"
+    },
+    {
+      "image_type": "grayscale infrared/thermal sensor video still frame",
+      "description": "A low-contrast grayscale image resembling a thermal or infrared targeting display. The background is a mottled gray field suggesting clouds or a textured surface. Near the center is a small dark circular object with a tracking bracket/reticle (corner marks and a short crosshair line) surrounding it. Additional L-shaped corner brackets appear at the upper-left, upper-right, lower-left, and lower-right positions, framing a central region. A single letter marking is visible to the right of center. Several small bright and dark specks are scattered across the frame. Solid black rectangular blocks, appearing to be redaction or masking overlays, occupy portions of the top edge, upper-right corner, left side, lower-left corner, and lower-right corner.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A small dark circular object is near the center with a tracking reticle around it",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears to the right of the center object",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "L-shaped corner brackets frame a central region of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks mask several edges and corners of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a mottled, cloud-like background texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small bright and dark specks are scattered across the lower portion of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "4e578f41be4fa8179126123dfe46b047a680f0ae6ddff43dfb11756bcf7e7036"
+    },
+    {
+      "image_type": "black-and-white infrared/thermal sensor still frame",
+      "description": "A grainy grayscale image resembling a thermal or infrared sensor feed showing a mottled gray field with cloud-like or textured patterns. Near the center is a small dark compact object bracketed by a set of corner tracking markers (a targeting reticle) with a vertical line beneath it. Four L-shaped corner brackets frame a central region of interest. A capital letter 'N' appears at upper-center-right, likely a directional or orientation indicator. Several solid black rectangular blocks (redaction-style bars) are overlaid along the top edge, left edge, lower-left, and lower-right corners, obscuring portions of the frame. Numerous small bright specks are scattered across the lower portion of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A small dark object is centered within a box-style targeting reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in the upper right-center area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four L-shaped corner brackets frame a central area of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the top, left, and corner regions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, low-contrast grayscale texture consistent with a thermal or IR sensor",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Numerous small bright dots are scattered across the lower half of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "4e578f41be4fa8179126123dfe46b047a680f0ae6ddff43dfb11756bcf7e7036"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy grayscale image resembling an infrared or electro-optical sensor feed showing a mottled gray field with lighter and darker cloud-like or textured regions and scattered small bright and dark speckles. Near the center is a small round dark spot centered within bracket-style targeting reticle marks and a horizontal crosshair line. Four L-shaped corner brackets frame a region of the image. The letter 'N' appears as a white overlay character in the upper middle-right area. Several black rectangular redaction-style blocks cover portions of the top and left/right edges and corners. A line of white caption text runs along the bottom.\n\n35% into the clip: A grayscale image resembling an infrared or thermal camera feed showing a mottled gray field with cloud-like textures and scattered small bright and dark specks. Near the center is a small dark, irregularly-shaped object bracketed by a targeting reticle made of white corner marks and cross-hair tick lines. Additional white L-shaped corner brackets appear at roughly the four corners of the central frame area, indicating a tracking box. A single letter 'N' appears in the right-central portion. Several rectangular black blocks (apparent redactions or overlay bars) border the top edge, left edge, and bottom-right corner of the frame.\n\n60% into the clip: A low-contrast grayscale image resembling a thermal or infrared targeting display. The background is a mottled gray field suggesting clouds or a textured surface. Near the center is a small dark circular object with a tracking bracket/reticle (corner marks and a short crosshair line) surrounding it. Additional L-shaped corner brackets appear at the upper-left, upper-right, lower-left, and lower-right positions, framing a central region. A single letter marking is visible to the right of center. Several small bright and dark specks are scattered across the frame. Solid black rectangular blocks, appearing to be redaction or masking overlays, occupy portions of the top edge, upper-right corner, left side, lower-left corner, and lower-right corner.\n\n85% into the clip: A grainy grayscale image resembling a thermal or infrared sensor feed showing a mottled gray field with cloud-like or textured patterns. Near the center is a small dark compact object bracketed by a set of corner tracking markers (a targeting reticle) with a vertical line beneath it. Four L-shaped corner brackets frame a central region of interest. A capital letter 'N' appears at upper-center-right, likely a directional or orientation indicator. Several solid black rectangular blocks (redaction-style bars) are overlaid along the top edge, left edge, lower-left, and lower-right corners, obscuring portions of the frame. Numerous small bright specks are scattered across the lower portion of the image.\n\nVisible text:\nN\nPublic disclosure of this information is postponed in accordance with 44 U.S.C. \u00a7 2107 Section 1843, UAP Postponement Code E.O. 13526"
+    }
+  ]
+}

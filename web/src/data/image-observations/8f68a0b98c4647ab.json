@@ -1,0 +1,186 @@
+{
+  "card_id": "8f68a0b98c4647ab",
+  "title": "DOW-UAP-PR063, \"Spherical UAP [CALLSIGN] 2021/04/12 vid 2\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:22:34.586384+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "aerial/overhead surveillance video still with redactions",
+      "description": "A grayscale overhead surveillance image showing a textured expanse of terrain, likely ground seen from above, with mottled light and dark patches, scattered circular features, and faint linear tracks crossing the lower-right area. Teal-colored targeting graphics are overlaid, including a crosshair reticle near the center, four L-shaped corner brackets forming a bounding frame, and the letter 'N' with a small vertical line indicating a compass or orientation marker in the upper-center. Several solid black rectangular redaction boxes cover portions of the image along the top, left edge, lower-left corner, and lower-right corner.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale except for teal overlay graphics",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in the upper-center area in teal",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four teal L-shaped corner brackets frame a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The terrain shows mottled texture with faint linear track marks",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "4ab431378bcbf4c034e5c28154f07d5f9f0210126389434fad946838f00fdfa7"
+    },
+    {
+      "image_type": "aerial/overhead surveillance video still (infrared or electro-optical sensor)",
+      "description": "A grayscale aerial sensor image showing rugged terrain with ridgelines, slopes, and textured surfaces resembling eroded hills or mountainous ground. The terrain has streaked, fingerlike patterns on the left and center, with a smoother lighter rounded formation on the right side. A central crosshair/reticle marks a target point in the middle of the frame, with small corner bracket markers positioned at several points around the image. A letter 'N' (likely a compass indicator) appears near the center-right. Multiple black rectangular redaction boxes obscure portions of the image along the top, left side, bottom-left, and bottom-right corners, covering where overlay text or data would normally appear.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A targeting crosshair/reticle is centered in the middle of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes cover parts of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears near the center-right of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image shows rugged, eroded terrain with ridgelines",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is in grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small bracket-shaped corner markers appear at several points in the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "4ab431378bcbf4c034e5c28154f07d5f9f0210126389434fad946838f00fdfa7"
+    },
+    {
+      "image_type": "digital surveillance/sensor video frame with overlay graphics",
+      "description": "A bluish-gray aerial or sensor image showing a textured terrain-like surface with rippling, wavy striations suggestive of water currents, clouds, or rough ground. A central crosshair/reticle marks the middle of the frame, with small corner bracket markers at four points framing a target area. A cyan letter 'N' overlay appears right of center. Several black rectangular redaction or masking boxes of varying sizes are placed along the top, left side, and bottom-right corners, obscuring portions of the image and any accompanying text or data overlays.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair/reticle is located near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' overlay appears to the right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes cover parts of the image edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The surface shows wavy, rippling striated texture in bluish-gray tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four small cyan corner bracket markers frame a region around the center",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "4ab431378bcbf4c034e5c28154f07d5f9f0210126389434fad946838f00fdfa7"
+    },
+    {
+      "image_type": "aerial/overhead surveillance still with redaction bars",
+      "description": "A grayscale overhead surveillance image showing terrain marked with numerous curving track-like lines or ridges across a rough, mottled landscape. A targeting reticle (crosshair) is centered in the frame, with small bracket-corner markers at several positions and the letter 'N' near the center-bottom. Multiple solid black rectangular redaction bars obscure portions along the top, left edge, and right edge of the image. The surface appears dusty and uneven with lighter and darker patches suggesting disturbed ground or vehicle tracks.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair/reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black redaction rectangles cover parts of the top, left, and right areas",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan near the lower center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale/monochrome aside from colored overlay markers",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The terrain shows numerous curving linear track-like features",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Small L-shaped bracket corner markers appear at several points in the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "4ab431378bcbf4c034e5c28154f07d5f9f0210126389434fad946838f00fdfa7"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale overhead surveillance image showing a textured expanse of terrain, likely ground seen from above, with mottled light and dark patches, scattered circular features, and faint linear tracks crossing the lower-right area. Teal-colored targeting graphics are overlaid, including a crosshair reticle near the center, four L-shaped corner brackets forming a bounding frame, and the letter 'N' with a small vertical line indicating a compass or orientation marker in the upper-center. Several solid black rectangular redaction boxes cover portions of the image along the top, left edge, lower-left corner, and lower-right corner.\n\n35% into the clip: A grayscale aerial sensor image showing rugged terrain with ridgelines, slopes, and textured surfaces resembling eroded hills or mountainous ground. The terrain has streaked, fingerlike patterns on the left and center, with a smoother lighter rounded formation on the right side. A central crosshair/reticle marks a target point in the middle of the frame, with small corner bracket markers positioned at several points around the image. A letter 'N' (likely a compass indicator) appears near the center-right. Multiple black rectangular redaction boxes obscure portions of the image along the top, left side, bottom-left, and bottom-right corners, covering where overlay text or data would normally appear.\n\n60% into the clip: A bluish-gray aerial or sensor image showing a textured terrain-like surface with rippling, wavy striations suggestive of water currents, clouds, or rough ground. A central crosshair/reticle marks the middle of the frame, with small corner bracket markers at four points framing a target area. A cyan letter 'N' overlay appears right of center. Several black rectangular redaction or masking boxes of varying sizes are placed along the top, left side, and bottom-right corners, obscuring portions of the image and any accompanying text or data overlays.\n\n85% into the clip: A grayscale overhead surveillance image showing terrain marked with numerous curving track-like lines or ridges across a rough, mottled landscape. A targeting reticle (crosshair) is centered in the frame, with small bracket-corner markers at several positions and the letter 'N' near the center-bottom. Multiple solid black rectangular redaction bars obscure portions along the top, left edge, and right edge of the image. The surface appears dusty and uneven with lighter and darker patches suggesting disturbed ground or vehicle tracks.\n\nVisible text:\nN"
+    }
+  ]
+}

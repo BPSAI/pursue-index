@@ -1,0 +1,176 @@
+{
+  "card_id": "cd8858cf829e6ef7",
+  "title": "DOW-UAP-PR066, \"USCG C-144 Tyndall UAP 1 TIC TAC IR hot 24 April 2024\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:24:00.608775+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale targeting/sensor display screenshot with green overlay elements",
+      "description": "A dark, grainy grayscale image resembling a targeting or surveillance camera display, showing diffuse cloudy or smoky gray tones with no clearly identifiable objects. A green crosshair reticle with tick marks is centered in the frame, and green L-shaped corner brackets appear at four positions forming a bounding box. Multiple solid black rectangular shapes of varying sizes overlay the image along the top edge, left side, and bottom, resembling redaction or masking blocks. No text is legible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A green crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Green L-shaped corner brackets appear in four locations",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several solid black rectangular blocks overlay portions of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy, low-contrast grayscale field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "bb75f2138d908b2708e93fecd4f77cec79d9efea2377df05ebb3f382d525cee0"
+    },
+    {
+      "image_type": "black-and-white surveillance or targeting video still with redactions",
+      "description": "A grayscale image resembling an infrared or electro-optical sensor feed showing clouds or atmospheric haze in varying shades of gray and white. Green targeting-style overlay markings are visible, including a central crosshair or reticle made of bracket shapes and tick marks, plus several green corner brackets scattered across the frame. A small dark elongated shape appears in the upper-left area near the clouds. Multiple solid black rectangular redaction boxes cover portions of the image along the top, left, and bottom edges, obscuring underlying content and any text that may have been present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Green overlay markings including a central reticle are present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction boxes cover parts of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cloud-like or hazy textures fill most of the background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark elongated shape appears in the upper-left area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "bb75f2138d908b2708e93fecd4f77cec79d9efea2377df05ebb3f382d525cee0"
+    },
+    {
+      "image_type": "grayscale thermal/infrared-style imagery with graphic overlay and redaction boxes",
+      "description": "A blurry, low-contrast grayscale image resembling a thermal or infrared sensor view, with indistinct dark and light cloud-like or terrain-like shapes in the upper and central portions and a lighter smooth gray field in the lower half. A green targeting reticle made of bracket corners and crosshair tick marks is centered in the middle of the frame. Several solid black rectangular blocks, appearing to be redactions or masked-out regions, are placed at the upper left, mid-left, lower left (two stacked), bottom center, and lower right edges of the image. No legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A green crosshair/targeting reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure areas along the edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale and blurry, resembling thermal or infrared imagery",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Dark cloud-like or terrain-like shapes appear across the upper and central areas",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "bb75f2138d908b2708e93fecd4f77cec79d9efea2377df05ebb3f382d525cee0"
+    },
+    {
+      "image_type": "black-and-white aerial/sensor still image with redaction boxes",
+      "description": "A grayscale image showing layered clouds against a sky, appearing to be captured by a targeting or surveillance sensor. A green targeting reticle with corner brackets and crosshair marks is positioned near the center of the frame. Multiple solid black rectangular boxes of varying sizes overlay the image at the top edge, upper-left, left side, and bottom portions, appearing to redact or obscure portions of the view, including likely data overlays or text. The cloud cover fills the frame with brighter tones toward the bottom and darker clouds in the upper regions.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A green crosshair/reticle with corner brackets is near the image center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale except for the green reticle markings",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction boxes are present along the top and bottom edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Layered cloud formations fill the background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "bb75f2138d908b2708e93fecd4f77cec79d9efea2377df05ebb3f382d525cee0"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A dark, grainy grayscale image resembling a targeting or surveillance camera display, showing diffuse cloudy or smoky gray tones with no clearly identifiable objects. A green crosshair reticle with tick marks is centered in the frame, and green L-shaped corner brackets appear at four positions forming a bounding box. Multiple solid black rectangular shapes of varying sizes overlay the image along the top edge, left side, and bottom, resembling redaction or masking blocks. No text is legible.\n\n35% into the clip: A grayscale image resembling an infrared or electro-optical sensor feed showing clouds or atmospheric haze in varying shades of gray and white. Green targeting-style overlay markings are visible, including a central crosshair or reticle made of bracket shapes and tick marks, plus several green corner brackets scattered across the frame. A small dark elongated shape appears in the upper-left area near the clouds. Multiple solid black rectangular redaction boxes cover portions of the image along the top, left, and bottom edges, obscuring underlying content and any text that may have been present.\n\n60% into the clip: A blurry, low-contrast grayscale image resembling a thermal or infrared sensor view, with indistinct dark and light cloud-like or terrain-like shapes in the upper and central portions and a lighter smooth gray field in the lower half. A green targeting reticle made of bracket corners and crosshair tick marks is centered in the middle of the frame. Several solid black rectangular blocks, appearing to be redactions or masked-out regions, are placed at the upper left, mid-left, lower left (two stacked), bottom center, and lower right edges of the image. No legible text is present.\n\n85% into the clip: A grayscale image showing layered clouds against a sky, appearing to be captured by a targeting or surveillance sensor. A green targeting reticle with corner brackets and crosshair marks is positioned near the center of the frame. Multiple solid black rectangular boxes of varying sizes overlay the image at the top edge, upper-left, left side, and bottom portions, appearing to redact or obscure portions of the view, including likely data overlays or text. The cloud cover fills the frame with brighter tones toward the bottom and darker clouds in the upper regions."
+    }
+  ]
+}

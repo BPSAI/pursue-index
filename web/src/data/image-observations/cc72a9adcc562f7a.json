@@ -1,0 +1,196 @@
+{
+  "card_id": "cc72a9adcc562f7a",
+  "title": "DOW-UAP-PR074, \"[CALLSIGN] (Mission)HD_20220613\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:27:58.983849+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale infrared or thermal camera still frame",
+      "description": "A grayscale image resembling a thermal or infrared sensor display showing a cloudy or hazy field with varying gray tones, lighter toward the upper portion and darker toward the lower portion. Overlaid in cyan are a central crosshair reticle with corner brackets forming a targeting box, and the letter 'N' in the lower-central-right area, likely a compass or directional indicator. Several solid black rectangular blocks appear along the top edge and in the corners, obscuring portions of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets form a targeting box around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The cyan letter 'N' appears in the lower-central-right portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles obscure parts of the top edge and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a hazy, cloud-like texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The upper portion of the image is lighter than the lower portion",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "962dc675d3974fe405aaabfcfadfc2a072ee2f92fd73d13784b3f21c080667e8"
+    },
+    {
+      "image_type": "grayscale surveillance/targeting display screenshot",
+      "description": "A grayscale image resembling a sensor or targeting camera display with a gradient background that transitions from lighter gray at the top to near-black at the bottom, suggesting a hazy horizon or sky-to-ground view. Several solid black rectangular blocks (appearing to be redactions or overlay masks) are placed across the frame: large blocks in the upper-left, upper-center, upper-right corners, and a block in the lower-right. Cyan user-interface elements are overlaid, including a crosshair reticle in the center, L-shaped corner brackets positioned in a rectangular arrangement around the frame, and the letter 'N' in cyan near the lower-center. The overall image is grainy/noisy consistent with low-light or thermal-style imagery.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is located at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' in cyan appears near the lower-center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear along the top edge and lower-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grayscale gradient from light gray at top to dark at bottom",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets are placed around the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, noisy texture",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "962dc675d3974fe405aaabfcfadfc2a072ee2f92fd73d13784b3f21c080667e8"
+    },
+    {
+      "image_type": "grayscale targeting/sensor display screenshot",
+      "description": "A grayscale image resembling a targeting or surveillance sensor feed, with a gradient from lighter gray at the top to darker gray/black at the bottom suggesting a sky-to-ground or horizon view. A cyan crosshair reticle is centered in the frame, with cyan corner brackets marking a rectangular tracking box. A cyan letter 'N' appears to the right of center. Several solid black rectangular blocks are scattered across the frame, likely redaction or overlay masks, located at the top edge, upper right, left side, lower left, and lower right corners.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is positioned at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a gradient from light gray top to dark bottom",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears right of the center crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets form a rectangular tracking box around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles are present at the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large black rectangle occupies the lower right corner",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "962dc675d3974fe405aaabfcfadfc2a072ee2f92fd73d13784b3f21c080667e8"
+    },
+    {
+      "image_type": "black-and-white thermal/infrared surveillance still image",
+      "description": "A grayscale thermal or infrared image showing an overhead or oblique aerial view of terrain with a large rectangular structure or vehicle in the center-left. The scene is grainy with scattered bright specks. In the lower-left portion are several dark silhouetted shapes, including what appear to be two figures or objects with rounded tops and a dark boxy form. A targeting crosshair or reticle is centered in the image, drawn in cyan/teal color. Teal corner brackets mark the corners of a tracking box, and a teal 'N' symbol appears near the upper center indicating a cardinal direction. Black rectangular blocks of varying sizes border the frame along the edges, likely masking or redaction artifacts.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale consistent with thermal/infrared imaging",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is positioned near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal letter 'N' appears in the upper central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Teal corner brackets form a tracking box around a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Dark silhouetted shapes are visible in the lower-left area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Black rectangular blocks border multiple edges of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large rectangular structure or vehicle occupies the center-left of the scene",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "962dc675d3974fe405aaabfcfadfc2a072ee2f92fd73d13784b3f21c080667e8"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling a thermal or infrared sensor display showing a cloudy or hazy field with varying gray tones, lighter toward the upper portion and darker toward the lower portion. Overlaid in cyan are a central crosshair reticle with corner brackets forming a targeting box, and the letter 'N' in the lower-central-right area, likely a compass or directional indicator. Several solid black rectangular blocks appear along the top edge and in the corners, obscuring portions of the image.\n\n35% into the clip: A grayscale image resembling a sensor or targeting camera display with a gradient background that transitions from lighter gray at the top to near-black at the bottom, suggesting a hazy horizon or sky-to-ground view. Several solid black rectangular blocks (appearing to be redactions or overlay masks) are placed across the frame: large blocks in the upper-left, upper-center, upper-right corners, and a block in the lower-right. Cyan user-interface elements are overlaid, including a crosshair reticle in the center, L-shaped corner brackets positioned in a rectangular arrangement around the frame, and the letter 'N' in cyan near the lower-center. The overall image is grainy/noisy consistent with low-light or thermal-style imagery.\n\n60% into the clip: A grayscale image resembling a targeting or surveillance sensor feed, with a gradient from lighter gray at the top to darker gray/black at the bottom suggesting a sky-to-ground or horizon view. A cyan crosshair reticle is centered in the frame, with cyan corner brackets marking a rectangular tracking box. A cyan letter 'N' appears to the right of center. Several solid black rectangular blocks are scattered across the frame, likely redaction or overlay masks, located at the top edge, upper right, left side, lower left, and lower right corners.\n\n85% into the clip: A grayscale thermal or infrared image showing an overhead or oblique aerial view of terrain with a large rectangular structure or vehicle in the center-left. The scene is grainy with scattered bright specks. In the lower-left portion are several dark silhouetted shapes, including what appear to be two figures or objects with rounded tops and a dark boxy form. A targeting crosshair or reticle is centered in the image, drawn in cyan/teal color. Teal corner brackets mark the corners of a tracking box, and a teal 'N' symbol appears near the upper center indicating a cardinal direction. Black rectangular blocks of varying sizes border the frame along the edges, likely masking or redaction artifacts.\n\nVisible text:\nN"
+    }
+  ]
+}

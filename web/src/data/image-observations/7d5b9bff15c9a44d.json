@@ -1,0 +1,216 @@
+{
+  "card_id": "7d5b9bff15c9a44d",
+  "title": "DOW-UAP-PR099, \"Hi-Res: [CALLSIGN] Observes UAP on 25SEP19 at 1715Z\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:41:52.876544+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white aerial/surveillance photograph with overlay markers",
+      "description": "A grainy black-and-white aerial surveillance image shows a coastal or harbor area with a curved shoreline, a narrow spit or breakwater extending across the lower portion, and expanses of water in the foreground and midground. A ship or vessel is visible near the center-right, with orange crosshair/targeting markers overlaid on it. Additional small orange symbols and markers, including an 'N' indicator and bracket-shaped corner markers, are scattered across the frame. Land with buildings, piers, and structures occupies the upper and right portions. The image is partially obscured by black rectangular redaction boxes, including a large one across the top center, and gray and black borders frame the edges.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in black-and-white/grayscale",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Orange crosshair targeting markers are overlaid near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A black rectangular redaction box covers the top center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A ship or vessel is visible in the water near the center-right",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "An orange letter 'N' appears as an overlay marker",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A narrow strip of land or breakwater extends across the lower portion of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image shows a coastal or harbor area with water and shoreline",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Gray and black borders surround the central photographic content",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "b167edf12eef1062de171d39c1acc929ef399a7240f7c444b1d3c8e6bc6b7af9"
+    },
+    {
+      "image_type": "grayscale video-still-style image with digital overlay markers and redaction bars",
+      "description": "A grainy black-and-white image resembling a targeting or sensor camera display, showing a mottled gray field with a brighter, cloudy light-colored area toward the upper-left center. Orange graphical overlays include four corner brackets framing a central region, a small crosshair reticle at the center, and a small symbol near the upper-middle area. A large solid black rectangular bar covers the upper portion of the frame, consistent with a redaction. The borders around the central image are gray, and several additional black rectangular blocks appear along the left and right edges, also consistent with redactions or masking. No subjects or objects are clearly distinguishable within the hazy field.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The central area shows a grainy grayscale field with a lighter cloudy region in the upper-left center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange crosshair reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four orange corner brackets frame a rectangular region in the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large black rectangular bar covers the upper portion of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Additional black rectangular blocks appear along the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is surrounded by a gray border",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "b167edf12eef1062de171d39c1acc929ef399a7240f7c444b1d3c8e6bc6b7af9"
+    },
+    {
+      "image_type": "black-and-white surveillance/targeting video still",
+      "description": "A grayscale image resembling a targeting or sensor display showing a cloudy or hazy expanse of sky or ocean surface with soft tonal gradations from light gray near the upper center to darker gray at the edges. Orange-colored targeting reticle brackets appear at the corners of a central framing area, and an orange crosshair marker sits near the center of the frame. A small dark dot is visible just left of the central crosshair. Several black rectangular overlay boxes (apparent redactions or occlusions) are placed along the top center, left side, right side, and corners of the image. The surrounding border is a uniform gray.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Orange targeting corner brackets appear framing a central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange crosshair marker is positioned near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark dot is visible just left of the central crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular overlay boxes are present along the top and sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a hazy textured surface resembling clouds or water",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "b167edf12eef1062de171d39c1acc929ef399a7240f7c444b1d3c8e6bc6b7af9"
+    },
+    {
+      "image_type": "grayscale infrared/sensor video still with overlay graphics",
+      "description": "A grayscale image resembling a targeting or infrared sensor display showing a hazy, cloud-like field of light and dark gray tones. Orange overlay graphics appear: corner bracket markers near the four corners of a framed area, a central crosshair reticle, and a letter 'N' near the upper right. A small dark round object is visible just right of the center crosshair. Several areas are obscured by solid black rectangular redaction boxes, including a large one across the top center and smaller ones along the left and right edges of the frame. The surrounding border is a flat medium-gray.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Orange corner bracket markers appear near the frame corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange letter 'N' appears in the upper right area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark round object is visible right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large black redaction box spans the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Additional black rectangular boxes appear along the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "b167edf12eef1062de171d39c1acc929ef399a7240f7c444b1d3c8e6bc6b7af9"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy black-and-white aerial surveillance image shows a coastal or harbor area with a curved shoreline, a narrow spit or breakwater extending across the lower portion, and expanses of water in the foreground and midground. A ship or vessel is visible near the center-right, with orange crosshair/targeting markers overlaid on it. Additional small orange symbols and markers, including an 'N' indicator and bracket-shaped corner markers, are scattered across the frame. Land with buildings, piers, and structures occupies the upper and right portions. The image is partially obscured by black rectangular redaction boxes, including a large one across the top center, and gray and black borders frame the edges.\n\n35% into the clip: A grainy black-and-white image resembling a targeting or sensor camera display, showing a mottled gray field with a brighter, cloudy light-colored area toward the upper-left center. Orange graphical overlays include four corner brackets framing a central region, a small crosshair reticle at the center, and a small symbol near the upper-middle area. A large solid black rectangular bar covers the upper portion of the frame, consistent with a redaction. The borders around the central image are gray, and several additional black rectangular blocks appear along the left and right edges, also consistent with redactions or masking. No subjects or objects are clearly distinguishable within the hazy field.\n\n60% into the clip: A grayscale image resembling a targeting or sensor display showing a cloudy or hazy expanse of sky or ocean surface with soft tonal gradations from light gray near the upper center to darker gray at the edges. Orange-colored targeting reticle brackets appear at the corners of a central framing area, and an orange crosshair marker sits near the center of the frame. A small dark dot is visible just left of the central crosshair. Several black rectangular overlay boxes (apparent redactions or occlusions) are placed along the top center, left side, right side, and corners of the image. The surrounding border is a uniform gray.\n\n85% into the clip: A grayscale image resembling a targeting or infrared sensor display showing a hazy, cloud-like field of light and dark gray tones. Orange overlay graphics appear: corner bracket markers near the four corners of a framed area, a central crosshair reticle, and a letter 'N' near the upper right. A small dark round object is visible just right of the center crosshair. Several areas are obscured by solid black rectangular redaction boxes, including a large one across the top center and smaller ones along the left and right edges of the frame. The surrounding border is a flat medium-gray.\n\nVisible text:\nN"
+    }
+  ]
+}

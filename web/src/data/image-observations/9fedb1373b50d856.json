@@ -1,0 +1,211 @@
+{
+  "card_id": "9fedb1373b50d856",
+  "title": "DOW-UAP-PR067, \"Multiple Spherical UAP USO near Sub. [CALLSIGN] 2022/03/25 in and out of water\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:24:33.102052+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white aerial/surveillance video still",
+      "description": "A grayscale overhead surveillance image of open water showing a long, low-profile vessel resembling a surfaced submarine or semi-submersible craft near the center, oriented diagonally. The vessel has a narrow elongated hull with a raised conning tower/mast structure and appears to leave a faint wake. Magenta targeting reticle marks and corner brackets are overlaid on the frame, with a crosshair positioned near the vessel. A letter 'N' appears as a compass indicator in the upper-center area. Several solid black rectangular redaction or masking blocks appear along the top, left, and bottom edges of the image. The water surface shows textured ripples throughout.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A single elongated vessel is visible near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is in grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Magenta-colored reticle brackets and a crosshair overlay the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is displayed in the upper-center portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks obscure areas along the edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The vessel appears to produce a faint wake in the water",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The surrounding area is open water with visible ripple texture",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "0cfca38facd4dbef80a33f72933d8af759303fcf966530ca23fc00fe39e6fd63"
+    },
+    {
+      "image_type": "grayscale aerial/surveillance video still with overlay graphics",
+      "description": "A grayscale image resembling a targeting or surveillance feed showing a largely featureless gray surface, likely water seen from above. In the center is a magenta crosshair reticle with corner brackets forming a box around it. Above the reticle is a magenta letter 'N'. To the right of the reticle, a small elongated light-colored object with a faint wake is visible on the surface. Several black rectangular boxes (redactions or overlay placeholders) appear along the top edge, upper corners, left side, lower-left, and lower-right of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A magenta crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Magenta corner brackets form a box around the central reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta letter 'N' appears above the reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small elongated object with a faint wake is visible to the right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular boxes appear near the edges and corners of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a largely featureless gray surface consistent with water",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is in grayscale except for the magenta overlay elements",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "0cfca38facd4dbef80a33f72933d8af759303fcf966530ca23fc00fe39e6fd63"
+    },
+    {
+      "image_type": "grayscale surveillance/targeting video still with overlay graphics",
+      "description": "A grainy, monochrome image showing a textured gray surface resembling open water or a flat terrain, likely from a thermal or low-light camera feed. In the center is a magenta crosshair reticle with tick marks. Four magenta corner brackets form a larger tracking box around the center. A magenta letter 'N' appears in the upper-middle area, possibly a compass or north indicator. Several black rectangular blocks (appearing to be redactions or blanked data fields) are placed along the edges: three along the top, one on the left side, one at the bottom-left, and one in the bottom-right corner. A dark vignette surrounds the image border.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome depicting a textured surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four magenta corner brackets form a tracking box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta letter 'N' is displayed in the upper portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks appear along the edges, consistent with redactions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The surface texture resembles water or open terrain",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A dark vignette frames the edges of the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "0cfca38facd4dbef80a33f72933d8af759303fcf966530ca23fc00fe39e6fd63"
+    },
+    {
+      "image_type": "black-and-white aerial/surveillance video still",
+      "description": "A grayscale overhead surveillance image of open water with a textured, rippled sea surface. Near the center is a small, low-profile vessel appearing as a long narrow dark shape with a slender wake trailing behind it. A targeting reticle (crosshair with tick marks) is positioned to the right of the vessel near the center of the frame. Purple corner-bracket markers frame a central region, and a purple letter 'N' appears in the upper center-right, likely indicating a compass direction. Several solid black rectangular boxes of varying sizes are overlaid at the edges and corners of the image, appearing to redact or mask portions of the frame. The image has darkened, vignetted edges.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A small narrow vessel is visible near the center of the image on the water",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A targeting crosshair/reticle is located just right of the vessel",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A purple letter 'N' appears in the upper center-right area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles overlay the image edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Purple corner-bracket markers frame a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The vessel produces a faint wake trailing behind it",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The water surface shows a rippled, textured pattern",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "0cfca38facd4dbef80a33f72933d8af759303fcf966530ca23fc00fe39e6fd63"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale overhead surveillance image of open water showing a long, low-profile vessel resembling a surfaced submarine or semi-submersible craft near the center, oriented diagonally. The vessel has a narrow elongated hull with a raised conning tower/mast structure and appears to leave a faint wake. Magenta targeting reticle marks and corner brackets are overlaid on the frame, with a crosshair positioned near the vessel. A letter 'N' appears as a compass indicator in the upper-center area. Several solid black rectangular redaction or masking blocks appear along the top, left, and bottom edges of the image. The water surface shows textured ripples throughout.\n\n35% into the clip: A grayscale image resembling a targeting or surveillance feed showing a largely featureless gray surface, likely water seen from above. In the center is a magenta crosshair reticle with corner brackets forming a box around it. Above the reticle is a magenta letter 'N'. To the right of the reticle, a small elongated light-colored object with a faint wake is visible on the surface. Several black rectangular boxes (redactions or overlay placeholders) appear along the top edge, upper corners, left side, lower-left, and lower-right of the frame.\n\n60% into the clip: A grainy, monochrome image showing a textured gray surface resembling open water or a flat terrain, likely from a thermal or low-light camera feed. In the center is a magenta crosshair reticle with tick marks. Four magenta corner brackets form a larger tracking box around the center. A magenta letter 'N' appears in the upper-middle area, possibly a compass or north indicator. Several black rectangular blocks (appearing to be redactions or blanked data fields) are placed along the edges: three along the top, one on the left side, one at the bottom-left, and one in the bottom-right corner. A dark vignette surrounds the image border.\n\n85% into the clip: A grayscale overhead surveillance image of open water with a textured, rippled sea surface. Near the center is a small, low-profile vessel appearing as a long narrow dark shape with a slender wake trailing behind it. A targeting reticle (crosshair with tick marks) is positioned to the right of the vessel near the center of the frame. Purple corner-bracket markers frame a central region, and a purple letter 'N' appears in the upper center-right, likely indicating a compass direction. Several solid black rectangular boxes of varying sizes are overlaid at the edges and corners of the image, appearing to redact or mask portions of the frame. The image has darkened, vignetted edges.\n\nVisible text:\nN"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "card_id": "12ae49ccbb59bb04",
+  "title": "DOW-UAP-PR110, Unresolved UAP Report, Eastern United States, 2020",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:48:12.052827+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white video or sensor display frame",
+      "description": "A grainy grayscale image displayed within a rectangular frame surrounded by a black border. The scene shows a uniform, noisy gray field with a slight brightness gradient. Overlaid reticle-style markings appear: a central cross/crosshair made of short line segments near the middle, two horizontal dashes above and below the center, and two vertical bars positioned to the left and right. A small bright dot appears near the top center of the frame. No distinct objects or terrain features are clearly visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale and grainy, consistent with a sensor or video feed.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair or reticle marking is present near the center of the frame.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two vertical bars appear to the left and right of center.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Horizontal dash marks appear above and below the central reticle.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright dot is visible near the top center.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The displayed frame is bordered by a thick black margin.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "a861adeee927f8d22f8b4cf1d9bb9d4fb6bdefcda46e8901ff85ead45d8ef651"
+    },
+    {
+      "image_type": "black-and-white video/sensor still frame with targeting reticle",
+      "description": "A grainy, grayscale image framed by a thick black border, resembling a targeting or surveillance display. The central field shows a gradient gray background with visual noise. White reticle markings form a crosshair pattern: a short horizontal dash near the top center, two short vertical line segments at left and right flanking the center, and a short horizontal dash near the bottom center, plus small tick marks forming an open box around the center. A small dark spot or object is visible left of center in the gray field. No other identifiable objects or terrain features are clearly resolved.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a surrounding black border",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White reticle or crosshair markings are centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark spot appears left of the center crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small white dash is near the top center edge of the gray field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image shows visible grain or noise consistent with a video/sensor capture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "a861adeee927f8d22f8b4cf1d9bb9d4fb6bdefcda46e8901ff85ead45d8ef651"
+    },
+    {
+      "image_type": "black-and-white video or sensor frame",
+      "description": "A grainy monochrome image bordered by a thick black frame, showing a largely featureless gray field with subtle gradient variations in brightness. At the center is a small reticle or targeting bracket consisting of two short vertical marks flanking a small dark square. Near the top center there is a single small bright white dot or marker. The overall image is noisy and low-contrast, resembling an infrared or night-vision camera feed.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has a thick solid black border surrounding a lighter gray rectangular field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small crosshair or bracket-style reticle is positioned at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white dot appears near the top center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The gray field shows a visible grainy noise texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "a861adeee927f8d22f8b4cf1d9bb9d4fb6bdefcda46e8901ff85ead45d8ef651"
+    },
+    {
+      "image_type": "black-and-white video or sensor still frame",
+      "description": "A grainy grayscale image displayed within a rectangular frame surrounded by a thick black border. The background is a mottled gray field with visible noise, slightly darker toward the center. In the middle of the frame there is a small bright rectangular bracket or reticle outline enclosing a dark irregular blob. Near the top center of the frame is a small bright white mark. The overall appearance resembles a low-resolution thermal or infrared tracking display.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has a thick black border framing a lighter gray central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark blob is centered within a bright rectangular bracket outline",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white mark appears near the top center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The gray background shows heavy grain or noise texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "a861adeee927f8d22f8b4cf1d9bb9d4fb6bdefcda46e8901ff85ead45d8ef651"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy grayscale image displayed within a rectangular frame surrounded by a black border. The scene shows a uniform, noisy gray field with a slight brightness gradient. Overlaid reticle-style markings appear: a central cross/crosshair made of short line segments near the middle, two horizontal dashes above and below the center, and two vertical bars positioned to the left and right. A small bright dot appears near the top center of the frame. No distinct objects or terrain features are clearly visible.\n\n35% into the clip: A grainy, grayscale image framed by a thick black border, resembling a targeting or surveillance display. The central field shows a gradient gray background with visual noise. White reticle markings form a crosshair pattern: a short horizontal dash near the top center, two short vertical line segments at left and right flanking the center, and a short horizontal dash near the bottom center, plus small tick marks forming an open box around the center. A small dark spot or object is visible left of center in the gray field. No other identifiable objects or terrain features are clearly resolved.\n\n60% into the clip: A grainy monochrome image bordered by a thick black frame, showing a largely featureless gray field with subtle gradient variations in brightness. At the center is a small reticle or targeting bracket consisting of two short vertical marks flanking a small dark square. Near the top center there is a single small bright white dot or marker. The overall image is noisy and low-contrast, resembling an infrared or night-vision camera feed.\n\n85% into the clip: A grainy grayscale image displayed within a rectangular frame surrounded by a thick black border. The background is a mottled gray field with visible noise, slightly darker toward the center. In the middle of the frame there is a small bright rectangular bracket or reticle outline enclosing a dark irregular blob. Near the top center of the frame is a small bright white mark. The overall appearance resembles a low-resolution thermal or infrared tracking display."
+    }
+  ]
+}

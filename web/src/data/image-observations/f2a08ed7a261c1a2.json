@@ -1,0 +1,201 @@
+{
+  "card_id": "f2a08ed7a261c1a2",
+  "title": "DOW-UAP-PR152, Unresolved UAP Report, Yellow Sea, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:04:58.068894+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white video still with overlay graphics (apparent infrared/surveillance camera frame)",
+      "description": "A grayscale image showing a cloudy sky with billowing cloud formations occupying the upper, left, and lower portions of the frame, with a darker open area in the center. Overlaid in cyan are targeting/HUD-style graphics: a square reticle with a crosshair near the center of the image, four L-shaped corner brackets framing the central area, and the letter 'N' in the upper-left-center region. A small white smudge or point of light appears to the right of center. Several solid black rectangular blocks of varying sizes are positioned around the edges and corners of the frame, appearing to redact or mask portions of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is in grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan square reticle with a crosshair is located near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan in the upper-center-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan L-shaped corner brackets frame the central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cloud formations fill much of the upper, left, and lower portions of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear along the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small white point or smudge is visible right of center",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "6d657bfe51e9a2c9539ebff44889311c4cd3e34cdbb0d4716c444895c80394e7"
+    },
+    {
+      "image_type": "black-and-white aerial/surveillance video still",
+      "description": "A grayscale image showing a dense cloudscape with billowing cumulus-like clouds in the upper and lower portions and a darker, hazier band across the middle. Overlaid on the image are cyan-colored targeting graphics typical of a camera or sensor display, including an L-shaped bracket in each of the four corners of a framed region, a crosshair reticle near the center, and the letter 'N' in the upper-left area. A small indistinct dark speck appears just below and left of the central crosshair. The edges of the frame contain several solid black rectangular blocks of varying sizes, as if portions have been masked or cropped.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale showing cloud formations",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets mark a rectangular frame region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan in the upper-left portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark speck is visible just below and left of the central crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Solid black rectangular blocks border several edges of the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "6d657bfe51e9a2c9539ebff44889311c4cd3e34cdbb0d4716c444895c80394e7"
+    },
+    {
+      "image_type": "black-and-white sensor/video still image",
+      "description": "A grayscale image showing a dense expanse of billowing clouds filling most of the frame, resembling an aerial or targeting-sensor view above or through cloud cover. Overlaid in cyan are targeting-style graphics: a central crosshair/reticle, four corner bracket markers forming a rectangular frame, and the letter 'N' in the upper-left-center area. The clouds vary from bright white highlights to dark shadowed areas. Several solid black rectangular blocks appear along the edges and corners of the image, obscuring portions of the content.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene depicts a thick layer of clouds",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is centered in the lower-middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan corner bracket markers frame a rectangular region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan in the upper portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear around the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "6d657bfe51e9a2c9539ebff44889311c4cd3e34cdbb0d4716c444895c80394e7"
+    },
+    {
+      "image_type": "black-and-white video frame / infrared or electro-optical sensor still",
+      "description": "A grayscale sensor image showing a dense field of billowing clouds filling most of the frame, with varying tones from dark gray to bright white. Overlaid in cyan are targeting graphics: four L-shaped corner brackets forming a rectangular reticle, a central cross-hair aiming marker, and the letter 'N' near the upper-center. A small bright dot appears just right of center near the cross-hair. Black rectangular blocks of varying sizes occlude portions of the edges and corners of the frame, consistent with redaction or missing data tiles.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with no color except cyan overlay graphics",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan cross-hair targeting reticle is located near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan L-shaped corner brackets are positioned around a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears near the upper-center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Clouds fill the majority of the visible field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright dot is visible just right of the central cross-hair",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Black rectangular blocks occlude portions of the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "6d657bfe51e9a2c9539ebff44889311c4cd3e34cdbb0d4716c444895c80394e7"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image showing a cloudy sky with billowing cloud formations occupying the upper, left, and lower portions of the frame, with a darker open area in the center. Overlaid in cyan are targeting/HUD-style graphics: a square reticle with a crosshair near the center of the image, four L-shaped corner brackets framing the central area, and the letter 'N' in the upper-left-center region. A small white smudge or point of light appears to the right of center. Several solid black rectangular blocks of varying sizes are positioned around the edges and corners of the frame, appearing to redact or mask portions of the image.\n\n35% into the clip: A grayscale image showing a dense cloudscape with billowing cumulus-like clouds in the upper and lower portions and a darker, hazier band across the middle. Overlaid on the image are cyan-colored targeting graphics typical of a camera or sensor display, including an L-shaped bracket in each of the four corners of a framed region, a crosshair reticle near the center, and the letter 'N' in the upper-left area. A small indistinct dark speck appears just below and left of the central crosshair. The edges of the frame contain several solid black rectangular blocks of varying sizes, as if portions have been masked or cropped.\n\n60% into the clip: A grayscale image showing a dense expanse of billowing clouds filling most of the frame, resembling an aerial or targeting-sensor view above or through cloud cover. Overlaid in cyan are targeting-style graphics: a central crosshair/reticle, four corner bracket markers forming a rectangular frame, and the letter 'N' in the upper-left-center area. The clouds vary from bright white highlights to dark shadowed areas. Several solid black rectangular blocks appear along the edges and corners of the image, obscuring portions of the content.\n\n85% into the clip: A grayscale sensor image showing a dense field of billowing clouds filling most of the frame, with varying tones from dark gray to bright white. Overlaid in cyan are targeting graphics: four L-shaped corner brackets forming a rectangular reticle, a central cross-hair aiming marker, and the letter 'N' near the upper-center. A small bright dot appears just right of center near the cross-hair. Black rectangular blocks of varying sizes occlude portions of the edges and corners of the frame, consistent with redaction or missing data tiles.\n\nVisible text:\nN"
+    }
+  ]
+}

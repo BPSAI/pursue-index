@@ -1,0 +1,211 @@
+{
+  "card_id": "5f526642200e3985",
+  "title": "DOW-UAP-PR094, \"[CALLSIGN] (Mission) - HD 2020-02-13\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:39:02.771229+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "digital screen capture / simulated targeting display",
+      "description": "A composite screen image showing a central blue-tinted display panel surrounded by gray and black rectangular blocks on the left, right, and bottom edges, with a thin green border at the very bottom. The central blue field has a gradient from lighter blue at top to darker blue at the bottom corners. At the top center is a solid black horizontal rectangle. In the middle of the blue field is a green crosshair reticle, surrounded by four red corner brackets forming a square targeting box. In the lower-left area is a faint pale blob with a small orange square marker containing an indistinct character near its upper edge.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A green crosshair is positioned at the center of the blue display",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four red corner brackets form a square around the central crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A solid black rectangle appears at the top center of the blue field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small orange square marker is present in the lower-left area over a faint pale blob",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The central panel has a blue gradient darkening toward the bottom",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Gray and black rectangular blocks frame the left, right, and bottom edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin green strip runs along the bottom edge of the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "752f3bf0c4d76d83ccd67ad1a32fef6cabc154dd9e93077d56a11c0240efc839"
+    },
+    {
+      "image_type": "simulated targeting/sensor display screenshot",
+      "description": "A composite graphic showing a central grayscale video feed resembling a targeting or surveillance camera view, surrounded by a gray border and black redaction-style rectangles. The central feed is a gradient of dark to lighter gray with a faint vignette and some small bright specks. In the middle is an orange cross-hair reticle made of short dashed segments. Four orange corner brackets frame a central region, and an orange letter 'N' appears near the lower-left bracket. The top of the feed has a large black rectangular bar. The left and right outer margins contain several solid black rectangular blocks of varying sizes. A thin green horizontal line runs along the very bottom edge of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "An orange cross-hair reticle is centered in the grayscale video area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four orange corner bracket markers frame the central feed",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange letter 'N' appears in the lower-left portion of the feed",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large black rectangular bar covers the upper center of the video feed",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles are placed in the left and right gray margins",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin green horizontal line spans the bottom edge of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central feed is a gradient of gray tones with a vignette effect",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "752f3bf0c4d76d83ccd67ad1a32fef6cabc154dd9e93077d56a11c0240efc839"
+    },
+    {
+      "image_type": "color targeting/surveillance display screenshot with redacted overlays",
+      "description": "A bluish, grainy image resembling a sensor or camera display against a mostly uniform blue-toned background that darkens toward the corners. In the center is a crosshair/reticle made of orange and green tick marks forming a cross. Four orange L-shaped corner brackets surround a central region, suggesting a tracking box. An orange letter 'N' appears near the top center. In the lower right-center of the frame there is a small bright white point of light with a faint vertical streak below it. Several solid black rectangles of varying sizes cover portions of the image: a large one along the left edge, a horizontal bar at the top center, a square in the lower right, and smaller blocks at the upper right and lower left, appearing to be redaction boxes. A thin green horizontal line runs along the bottom edge.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A central crosshair reticle with orange and green marks is present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four orange L-shaped corner brackets form a bounding box around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange letter 'N' appears near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white spot of light is located in the lower right-center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks cover parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is predominantly blue and grainy, darkening at the corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin green line runs along the bottom edge of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "752f3bf0c4d76d83ccd67ad1a32fef6cabc154dd9e93077d56a11c0240efc839"
+    },
+    {
+      "image_type": "digital surveillance/sensor display screenshot with overlay graphics",
+      "description": "A dark teal-blue field dominates the frame, resembling a low-light or infrared sensor feed. At the center is an orange crosshair reticle with small bracket marks and tick marks. Just above and right of the reticle is a small, faint whitish-gray blurry blob, the primary object of focus. Orange corner brackets appear symmetrically near the four quadrants, framing a central region. An orange letter 'N' sits near the top center, possibly a compass or label marker. Several solid black rectangular boxes of varying sizes are overlaid at the edges: a large one at top center, one at top right, two stacked at left (one large, one small), and a large one at bottom right, appearing to redact or mask portions of the display. A thin green bar runs along the bottom edge of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "An orange crosshair/reticle is located at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small faint whitish-gray blurry blob appears near the center-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange letter 'N' is visible near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular boxes overlay the edges of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a dark teal-blue color consistent with a low-light sensor feed",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Orange corner brackets are positioned in the four quadrants around center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin green horizontal bar runs along the bottom edge",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "752f3bf0c4d76d83ccd67ad1a32fef6cabc154dd9e93077d56a11c0240efc839"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A composite screen image showing a central blue-tinted display panel surrounded by gray and black rectangular blocks on the left, right, and bottom edges, with a thin green border at the very bottom. The central blue field has a gradient from lighter blue at top to darker blue at the bottom corners. At the top center is a solid black horizontal rectangle. In the middle of the blue field is a green crosshair reticle, surrounded by four red corner brackets forming a square targeting box. In the lower-left area is a faint pale blob with a small orange square marker containing an indistinct character near its upper edge.\n\n35% into the clip: A composite graphic showing a central grayscale video feed resembling a targeting or surveillance camera view, surrounded by a gray border and black redaction-style rectangles. The central feed is a gradient of dark to lighter gray with a faint vignette and some small bright specks. In the middle is an orange cross-hair reticle made of short dashed segments. Four orange corner brackets frame a central region, and an orange letter 'N' appears near the lower-left bracket. The top of the feed has a large black rectangular bar. The left and right outer margins contain several solid black rectangular blocks of varying sizes. A thin green horizontal line runs along the very bottom edge of the image.\n\n60% into the clip: A bluish, grainy image resembling a sensor or camera display against a mostly uniform blue-toned background that darkens toward the corners. In the center is a crosshair/reticle made of orange and green tick marks forming a cross. Four orange L-shaped corner brackets surround a central region, suggesting a tracking box. An orange letter 'N' appears near the top center. In the lower right-center of the frame there is a small bright white point of light with a faint vertical streak below it. Several solid black rectangles of varying sizes cover portions of the image: a large one along the left edge, a horizontal bar at the top center, a square in the lower right, and smaller blocks at the upper right and lower left, appearing to be redaction boxes. A thin green horizontal line runs along the bottom edge.\n\n85% into the clip: A dark teal-blue field dominates the frame, resembling a low-light or infrared sensor feed. At the center is an orange crosshair reticle with small bracket marks and tick marks. Just above and right of the reticle is a small, faint whitish-gray blurry blob, the primary object of focus. Orange corner brackets appear symmetrically near the four quadrants, framing a central region. An orange letter 'N' sits near the top center, possibly a compass or label marker. Several solid black rectangular boxes of varying sizes are overlaid at the edges: a large one at top center, one at top right, two stacked at left (one large, one small), and a large one at bottom right, appearing to redact or mask portions of the display. A thin green bar runs along the bottom edge of the image.\n\nVisible text:\nN"
+    }
+  ]
+}

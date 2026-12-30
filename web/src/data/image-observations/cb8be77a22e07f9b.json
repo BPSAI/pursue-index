@@ -1,0 +1,171 @@
+{
+  "card_id": "cb8be77a22e07f9b",
+  "title": "LLE-UAP-PR004, Unresolved UAP Report, Colorado, January 2024",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:12:21.106868+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "color night photograph",
+      "description": "A predominantly black vertical image showing a very dark night sky. Near the center is a single small point of blue-white light. The lower portion of the frame contains faint, barely visible lighter grayish shapes that may be clouds or haze. No landscape features, text, or identifiable objects are clearly visible due to the extreme darkness.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is almost entirely black",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single small blue-white point of light appears near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint lighter gray areas are visible near the bottom edge",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image orientation is vertical (portrait)",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "9e552721b947e80b3ff9b5609bc0a7eb520b34ef6faa74ff55a13b9a7cec3228"
+    },
+    {
+      "image_type": "very dark, low-light color photograph (vertical orientation)",
+      "description": "The image is almost entirely black with extremely low exposure. A small bright point of light with a bluish-white tint appears slightly below the center-left area. Faint, barely perceptible dark gray and bluish shapes are visible toward the lower-right portion of the frame, possibly indistinct objects, but they are too dark to identify. No other clear details are discernible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The vast majority of the frame is solid black with no detail",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single small bright bluish-white point of light is present below center-left",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint dark bluish-gray shapes are faintly visible in the lower-right area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is in vertical (portrait) orientation",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "9e552721b947e80b3ff9b5609bc0a7eb520b34ef6faa74ff55a13b9a7cec3228"
+    },
+    {
+      "image_type": "color nighttime photograph",
+      "description": "A very dark, low-light vertical photograph dominated by near-black sky. A single small, pale yellowish point of light appears near the center of the frame. Toward the lower portion of the image there are diffuse grayish and bluish cloud-like or hazy shapes. In the bottom-left corner there is a small reddish-orange glowing spot. The image is grainy with significant digital noise due to the low light conditions.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The majority of the frame is near-black dark sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single small pale yellow point of light is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Diffuse gray and blue haze or cloud shapes appear in the lower portion",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small reddish-orange glow is visible in the bottom-left corner",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image shows heavy grain and noise from low-light conditions",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "9e552721b947e80b3ff9b5609bc0a7eb520b34ef6faa74ff55a13b9a7cec3228"
+    },
+    {
+      "image_type": "near-black digital photograph (vertical orientation)",
+      "description": "An almost entirely black frame with no discernible subject. A single small cyan/teal point of light appears near the center of the image. Toward the lower portion there are extremely faint, barely perceptible lighter grayish smudges, but no clear shapes, edges, or text are visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is overwhelmingly black with very little detail",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small teal/cyan point of light is visible near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is in portrait (vertical) orientation",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint lighter smudges appear in the lower portion of the frame",
+          "kind": "observation",
+          "confidence": "low"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "9e552721b947e80b3ff9b5609bc0a7eb520b34ef6faa74ff55a13b9a7cec3228"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A predominantly black vertical image showing a very dark night sky. Near the center is a single small point of blue-white light. The lower portion of the frame contains faint, barely visible lighter grayish shapes that may be clouds or haze. No landscape features, text, or identifiable objects are clearly visible due to the extreme darkness.\n\n35% into the clip: The image is almost entirely black with extremely low exposure. A small bright point of light with a bluish-white tint appears slightly below the center-left area. Faint, barely perceptible dark gray and bluish shapes are visible toward the lower-right portion of the frame, possibly indistinct objects, but they are too dark to identify. No other clear details are discernible.\n\n60% into the clip: A very dark, low-light vertical photograph dominated by near-black sky. A single small, pale yellowish point of light appears near the center of the frame. Toward the lower portion of the image there are diffuse grayish and bluish cloud-like or hazy shapes. In the bottom-left corner there is a small reddish-orange glowing spot. The image is grainy with significant digital noise due to the low light conditions.\n\n85% into the clip: An almost entirely black frame with no discernible subject. A single small cyan/teal point of light appears near the center of the image. Toward the lower portion there are extremely faint, barely perceptible lighter grayish smudges, but no clear shapes, edges, or text are visible."
+    }
+  ]
+}

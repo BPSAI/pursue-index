@@ -1,0 +1,151 @@
+{
+  "card_id": "fcbd7e953ec292de",
+  "title": "FBI-UAP-PR001, \u201cTriangle Orbs,\u201d Northeastern United States, 2021",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:07:36.057498+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "near-black digital image",
+      "description": "The image is almost entirely black with no discernible subject matter. Faint variations and scattered noise speckles are barely visible in the darkness, with a few very subtle bluish tints in some areas. No objects, figures, or text are identifiable.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is predominantly black with no clear subject",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint digital noise and speckling are present across the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a landscape (wider than tall) aspect ratio",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "de1c5acc0b6a3c93eb5625ee1239e169461240d9e3b10306391eb740485c54ef"
+    },
+    {
+      "image_type": "underexposed/near-black digital image",
+      "description": "The image is almost entirely black with no discernible subject, objects, or figures. Faint digital noise and extremely subtle variations in dark tone are visible across the frame, but no shapes, text, or identifiable features can be made out.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is overwhelmingly black with no clear subject.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint digital noise/grain is present across the frame.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image appears to be in a wide landscape aspect ratio.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "de1c5acc0b6a3c93eb5625ee1239e169461240d9e3b10306391eb740485c54ef"
+    },
+    {
+      "image_type": "nearly black photograph with small central light",
+      "description": "The frame is almost entirely black, suggesting a very dark or underexposed scene. At the center is a tiny cluster of small bright white dots or specks, appearing as point-like light sources against the darkness. Faint uneven dark noise or grain is visible across the otherwise featureless black background.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is overwhelmingly black across the entire frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small cluster of bright white point-like dots is near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint grain or noise is present in the dark areas",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "de1c5acc0b6a3c93eb5625ee1239e169461240d9e3b10306391eb740485c54ef"
+    },
+    {
+      "image_type": "solid black image",
+      "description": "The image is entirely black with no visible subjects, text, shapes, or discernible detail. It appears to be a uniformly dark frame with no variation in tone across the surface.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The entire image is black with no visible content",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No text or lettering is visible anywhere in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No people, objects, or structures are discernible",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a wider-than-tall rectangular aspect ratio",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "de1c5acc0b6a3c93eb5625ee1239e169461240d9e3b10306391eb740485c54ef"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: The image is almost entirely black with no discernible subject matter. Faint variations and scattered noise speckles are barely visible in the darkness, with a few very subtle bluish tints in some areas. No objects, figures, or text are identifiable.\n\n35% into the clip: The image is almost entirely black with no discernible subject, objects, or figures. Faint digital noise and extremely subtle variations in dark tone are visible across the frame, but no shapes, text, or identifiable features can be made out.\n\n60% into the clip: The frame is almost entirely black, suggesting a very dark or underexposed scene. At the center is a tiny cluster of small bright white dots or specks, appearing as point-like light sources against the darkness. Faint uneven dark noise or grain is visible across the otherwise featureless black background.\n\n85% into the clip: The image is entirely black with no visible subjects, text, shapes, or discernible detail. It appears to be a uniformly dark frame with no variation in tone across the surface."
+    }
+  ]
+}

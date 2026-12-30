@@ -1,0 +1,196 @@
+{
+  "card_id": "e07c4debd3995e21",
+  "title": "DOW-UAP-PR106, Unresolved UAP Report, Eastern United States, 2020",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:45:59.325778+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white video or sensor frame with reticle overlay",
+      "description": "A grainy grayscale image bordered by black bands on the left and right, showing a mottled gray field with visible noise and texture. Overlaid on the image are white reticle markings typical of a targeting or tracking display: a horizontal bar near the top center, a horizontal bar near the bottom center, short vertical bars on the left-center and right-center edges, and a central crosshair composed of four short tick marks (top, bottom, left, right) framing an empty center. A small bright white square appears near the top center edge. A small dark blur or spot is visible just below the upper horizontal bar near the center.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has solid black vertical bands on the left and right sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A white horizontal bar is present near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A white horizontal bar is present near the bottom center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central crosshair of four separate tick marks frames an empty center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Short vertical white bars appear on the left-center and right-center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white square appears near the top center edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark blur is visible below the upper horizontal bar",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The background field is grainy and mottled gray",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "2c0622f5d051dd0e80fff1eba20a837a1b4b47bb6f15ce65c494bddf8f5a4d27"
+    },
+    {
+      "image_type": "grainy black-and-white video still with targeting/reticle overlay",
+      "description": "A low-resolution, grainy grayscale frame bordered by black bands on the left and right sides. The central image area is a mottled gray field with heavy pixelation and noise. Overlaid on the frame are white reticle or bracket markings: a horizontal bar near the top center, a cross-hair-like cluster of short lines at the center, two vertical bars positioned left and right of center, and a horizontal bar near the bottom center. A small bright spot appears above and slightly left of the central crosshair, and a faint bright dot appears near the lower right. A small white marker is visible at the top edge of the frame. No clearly legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has solid black vertical bands on the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cross-hair or reticle marking appears at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Horizontal white bars are present near the top and bottom center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two vertical white bars are positioned to the left and right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright spot is visible above the center crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is heavily pixelated and grainy in grayscale",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "2c0622f5d051dd0e80fff1eba20a837a1b4b47bb6f15ce65c494bddf8f5a4d27"
+    },
+    {
+      "image_type": "grainy black-and-white imagery resembling an infrared or sensor display frame",
+      "description": "A low-resolution, grainy grayscale image with black bars on the left and right sides framing a roughly square central field of mottled gray tones. In the central area there is a small white hollow square outline, resembling a tracking or targeting reticle, slightly left and below center. Near the top center are two small bright spots, one above the other, the lower appearing somewhat irregular or clustered. The overall texture is pixelated with varying shades of gray, giving the appearance of a thermal or night-vision sensor view with no clear identifiable objects.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has solid black vertical bars on the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small white hollow square outline appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small bright spots are located in the upper center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central field is composed of mottled, pixelated gray tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image resembles thermal or night-vision sensor imagery",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "2c0622f5d051dd0e80fff1eba20a837a1b4b47bb6f15ce65c494bddf8f5a4d27"
+    },
+    {
+      "image_type": "black-and-white grayscale image, possibly a thermal or infrared sensor frame",
+      "description": "A grainy grayscale frame with wide black vertical borders on the left and right sides. The central area shows a mottled gray field with no clearly defined objects, exhibiting noise and pixelation typical of low-resolution sensor imagery. A white rectangular outline (resembling a targeting or tracking box) is centered slightly left and below the middle of the frame. A small bright white dot or blob appears near the top center of the image.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A white rectangular outline is positioned near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white spot appears near the top center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has black vertical borders on both left and right sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central field is a mottled, grainy gray with no distinct objects",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "2c0622f5d051dd0e80fff1eba20a837a1b4b47bb6f15ce65c494bddf8f5a4d27"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy grayscale image bordered by black bands on the left and right, showing a mottled gray field with visible noise and texture. Overlaid on the image are white reticle markings typical of a targeting or tracking display: a horizontal bar near the top center, a horizontal bar near the bottom center, short vertical bars on the left-center and right-center edges, and a central crosshair composed of four short tick marks (top, bottom, left, right) framing an empty center. A small bright white square appears near the top center edge. A small dark blur or spot is visible just below the upper horizontal bar near the center.\n\n35% into the clip: A low-resolution, grainy grayscale frame bordered by black bands on the left and right sides. The central image area is a mottled gray field with heavy pixelation and noise. Overlaid on the frame are white reticle or bracket markings: a horizontal bar near the top center, a cross-hair-like cluster of short lines at the center, two vertical bars positioned left and right of center, and a horizontal bar near the bottom center. A small bright spot appears above and slightly left of the central crosshair, and a faint bright dot appears near the lower right. A small white marker is visible at the top edge of the frame. No clearly legible text is present.\n\n60% into the clip: A low-resolution, grainy grayscale image with black bars on the left and right sides framing a roughly square central field of mottled gray tones. In the central area there is a small white hollow square outline, resembling a tracking or targeting reticle, slightly left and below center. Near the top center are two small bright spots, one above the other, the lower appearing somewhat irregular or clustered. The overall texture is pixelated with varying shades of gray, giving the appearance of a thermal or night-vision sensor view with no clear identifiable objects.\n\n85% into the clip: A grainy grayscale frame with wide black vertical borders on the left and right sides. The central area shows a mottled gray field with no clearly defined objects, exhibiting noise and pixelation typical of low-resolution sensor imagery. A white rectangular outline (resembling a targeting or tracking box) is centered slightly left and below the middle of the frame. A small bright white dot or blob appears near the top center of the image."
+    }
+  ]
+}

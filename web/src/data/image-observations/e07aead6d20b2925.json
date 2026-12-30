@@ -1,0 +1,186 @@
+{
+  "card_id": "e07aead6d20b2925",
+  "title": "DOW-UAP-PR073, IIR 1 655 S0053 23/Several Unidentified Aerial Phenomenon Encountered In The Vicinity of Columbus OH\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:27:31.538684+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "digital grayscale graphic / viewfinder overlay",
+      "description": "A mostly black frame with a central gray rectangular area that has an irregular, blocky outline containing several darker square and rectangular cutouts along its edges and interior. In the center of the gray region is a white reticle-style overlay consisting of four right-angle corner brackets forming a square, with crosshair lines converging on a small central square, resembling a camera viewfinder or targeting marker. The gray area shows subtle tonal gradients from lighter to darker.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image background is predominantly black",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A gray rectangular shape with blocky irregular edges occupies the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A white viewfinder-style reticle with four corner brackets is in the middle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The reticle includes crosshair lines meeting at a small central square",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several dark square and rectangular cutouts appear within and along the gray region",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "ad38592fafa99eb368505c9b9c5331460ef70f1dcead239c3e5a096cd1b9fa1a"
+    },
+    {
+      "image_type": "black-and-white surveillance or targeting-style image",
+      "description": "A mostly black frame with a central gray region composed of irregular blocky shapes, resembling a pixelated or low-resolution overhead or targeting view. In the center is a crosshair reticle made of thin white lines forming a cross with a small boxed target marker and a short diagonal line extending to the right. The gray area has several rectangular black cutouts of varying sizes scattered around its edges and interior, creating a geometric, map-like or aerial appearance. The surrounding borders of the image are solid black.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A white crosshair reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central area is gray with multiple black rectangular shapes",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a wide black border on all sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small boxed target marker appears at the crosshair center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The gray region resembles a low-resolution or pixelated layout",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "ad38592fafa99eb368505c9b9c5331460ef70f1dcead239c3e5a096cd1b9fa1a"
+    },
+    {
+      "image_type": "black-and-white surveillance or targeting display image",
+      "description": "A high-contrast grayscale image set against a large black border, showing an irregular gray region with blocky black patches resembling a thresholded aerial or sensor view. Near the center is a crosshair reticle with tick marks, and within the crosshair is a rectangular box containing the small shape of an aircraft seen from above. To the lower right of the center there is a small white dot. The overall appearance suggests a tracking or targeting video frame with pixelated or blocky shadow areas.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A crosshair reticle is centered in the gray area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small aircraft silhouette is framed within a rectangular box at the crosshair center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image has a thick black border on all sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several blocky black patches appear within the gray region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small white dot is visible to the lower right of the center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "ad38592fafa99eb368505c9b9c5331460ef70f1dcead239c3e5a096cd1b9fa1a"
+    },
+    {
+      "image_type": "black-and-white surveillance or targeting display frame",
+      "description": "A mostly black frame with a gray, irregularly shaped region occupying the central horizontal band. The gray area is interrupted by several solid black rectangular patches of varying sizes along its edges and interior, giving a blocky, pixelated appearance. In the center is a targeting reticle made of thin white crosshair marks (dashed lines forming a plus shape) surrounding a small rectangular box. Inside the box is a tiny dark blurred shape resembling a small object or vehicle. The overall look suggests a low-resolution aerial or thermal targeting view.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has a large black background surrounding a central gray region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A white crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small rectangular box outlines a dark shape at the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear within and around the gray area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "ad38592fafa99eb368505c9b9c5331460ef70f1dcead239c3e5a096cd1b9fa1a"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A mostly black frame with a central gray rectangular area that has an irregular, blocky outline containing several darker square and rectangular cutouts along its edges and interior. In the center of the gray region is a white reticle-style overlay consisting of four right-angle corner brackets forming a square, with crosshair lines converging on a small central square, resembling a camera viewfinder or targeting marker. The gray area shows subtle tonal gradients from lighter to darker.\n\n35% into the clip: A mostly black frame with a central gray region composed of irregular blocky shapes, resembling a pixelated or low-resolution overhead or targeting view. In the center is a crosshair reticle made of thin white lines forming a cross with a small boxed target marker and a short diagonal line extending to the right. The gray area has several rectangular black cutouts of varying sizes scattered around its edges and interior, creating a geometric, map-like or aerial appearance. The surrounding borders of the image are solid black.\n\n60% into the clip: A high-contrast grayscale image set against a large black border, showing an irregular gray region with blocky black patches resembling a thresholded aerial or sensor view. Near the center is a crosshair reticle with tick marks, and within the crosshair is a rectangular box containing the small shape of an aircraft seen from above. To the lower right of the center there is a small white dot. The overall appearance suggests a tracking or targeting video frame with pixelated or blocky shadow areas.\n\n85% into the clip: A mostly black frame with a gray, irregularly shaped region occupying the central horizontal band. The gray area is interrupted by several solid black rectangular patches of varying sizes along its edges and interior, giving a blocky, pixelated appearance. In the center is a targeting reticle made of thin white crosshair marks (dashed lines forming a plus shape) surrounding a small rectangular box. Inside the box is a tiny dark blurred shape resembling a small object or vehicle. The overall look suggests a low-resolution aerial or thermal targeting view."
+    }
+  ]
+}

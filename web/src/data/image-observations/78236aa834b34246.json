@@ -1,0 +1,206 @@
+{
+  "card_id": "78236aa834b34246",
+  "title": "LLE-UAP-PR002, Unresolved UAP Report, Colorado, October 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:11:30.500810+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "color nighttime photograph (out of focus)",
+      "description": "A dark, vertically oriented nighttime photograph. The upper two-thirds is a nearly black sky with a few faint point-like specks that could be stars. A thin, bright, roughly horizontal line crosses the frame about one-third down from the top, resembling a taut wire or cable; a small, brighter teardrop-shaped point of light sits on this line slightly left of center. The lower portion of the image is heavily blurred and out of focus, showing indistinct pale and dark shapes that suggest buildings, foliage, or terrain, with a few warm-toned yellowish lights near the bottom. Overall the image is low contrast and lacks sharp detail.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The top portion of the image is a very dark, near-black sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin bright horizontal line crosses the frame about one-third from the top",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright point of light sits on the line left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower portion is blurred and out of focus",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A few faint specks appear in the upper sky area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Some warm yellowish lights appear near the bottom of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is in vertical (portrait) orientation",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "e7e6c2421efc864955b78b90c0060ac8ddce8144756599b8556c73d00f89006f"
+    },
+    {
+      "image_type": "color nighttime photograph",
+      "description": "A vertical nighttime photograph dominated by a dark sky in the upper two-thirds. A few small bright points of light are visible against the black sky, including one larger blurred dot slightly left of center and smaller faint specks. Several thin horizontal lines, resembling overhead wires or cables, stretch across the middle of the frame. The lower portion of the image is heavily out of focus, showing indistinct blurry light and dark masses that suggest buildings, foliage, and scattered warm-toned lights, with faint blue and orange glows near the bottom edge.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The upper portion of the image is a dark, nearly black sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple small bright points of light appear against the dark sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "One brighter blurred light source is located slightly left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Thin horizontal lines resembling wires cross the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower third of the image is heavily blurred and out of focus",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint warm-toned and blue lights appear near the bottom of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "e7e6c2421efc864955b78b90c0060ac8ddce8144756599b8556c73d00f89006f"
+    },
+    {
+      "image_type": "color nighttime photograph (vertical/portrait orientation)",
+      "description": "A dark nighttime scene dominated by a black sky in the upper two-thirds of the frame. A small bright point of light with a faint reddish-orange tint appears near the center, with a few other tiny faint specks of light scattered in the upper area. A thin horizontal line, possibly a wire or cable, stretches across the frame roughly at the one-third mark from the top. The lower third of the image is heavily out of focus and blurred, showing indistinct light and dark shapes in grey, white, and brownish tones that could be foreground objects or terrain, with a few small warm-colored blurred light sources near the bottom.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The upper portion of the image is a solid dark/black sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single small bright point of light appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central bright point has a faint reddish-orange tint",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A thin horizontal line crosses the frame about one-third down from the top",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The lower third of the image is blurred and out of focus",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small warm-colored blurred light sources are visible near the bottom",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "e7e6c2421efc864955b78b90c0060ac8ddce8144756599b8556c73d00f89006f"
+    },
+    {
+      "image_type": "color nighttime photograph (vertical orientation)",
+      "description": "A dark, vertically-oriented nighttime photograph dominated by a black sky in the upper two-thirds. A small reddish-orange point of light is visible in the upper-center area of the sky, with a faint smaller light speck higher up. A thin diagonal line, possibly a wire or cable, crosses the frame roughly at the midpoint. The lower third of the image is heavily blurred and out of focus, showing indistinct pale and dark shapes that may be foliage, structures, or landscape, with some warmer orange-toned glows near the bottom center suggesting artificial lighting.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A small reddish-orange light is present in the upper-center portion of the dark sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The upper two-thirds of the image is a near-black sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin diagonal line crosses the frame near the vertical midpoint",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The lower third of the image is out of focus and blurred",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Warmer orange-toned light appears near the bottom center of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "e7e6c2421efc864955b78b90c0060ac8ddce8144756599b8556c73d00f89006f"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A dark, vertically oriented nighttime photograph. The upper two-thirds is a nearly black sky with a few faint point-like specks that could be stars. A thin, bright, roughly horizontal line crosses the frame about one-third down from the top, resembling a taut wire or cable; a small, brighter teardrop-shaped point of light sits on this line slightly left of center. The lower portion of the image is heavily blurred and out of focus, showing indistinct pale and dark shapes that suggest buildings, foliage, or terrain, with a few warm-toned yellowish lights near the bottom. Overall the image is low contrast and lacks sharp detail.\n\n35% into the clip: A vertical nighttime photograph dominated by a dark sky in the upper two-thirds. A few small bright points of light are visible against the black sky, including one larger blurred dot slightly left of center and smaller faint specks. Several thin horizontal lines, resembling overhead wires or cables, stretch across the middle of the frame. The lower portion of the image is heavily out of focus, showing indistinct blurry light and dark masses that suggest buildings, foliage, and scattered warm-toned lights, with faint blue and orange glows near the bottom edge.\n\n60% into the clip: A dark nighttime scene dominated by a black sky in the upper two-thirds of the frame. A small bright point of light with a faint reddish-orange tint appears near the center, with a few other tiny faint specks of light scattered in the upper area. A thin horizontal line, possibly a wire or cable, stretches across the frame roughly at the one-third mark from the top. The lower third of the image is heavily out of focus and blurred, showing indistinct light and dark shapes in grey, white, and brownish tones that could be foreground objects or terrain, with a few small warm-colored blurred light sources near the bottom.\n\n85% into the clip: A dark, vertically-oriented nighttime photograph dominated by a black sky in the upper two-thirds. A small reddish-orange point of light is visible in the upper-center area of the sky, with a faint smaller light speck higher up. A thin diagonal line, possibly a wire or cable, crosses the frame roughly at the midpoint. The lower third of the image is heavily blurred and out of focus, showing indistinct pale and dark shapes that may be foliage, structures, or landscape, with some warmer orange-toned glows near the bottom center suggesting artificial lighting."
+    }
+  ]
+}

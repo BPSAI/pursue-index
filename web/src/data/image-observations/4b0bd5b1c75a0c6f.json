@@ -1,0 +1,186 @@
+{
+  "card_id": "4b0bd5b1c75a0c6f",
+  "title": "DOW-UAP-PR086, \"UAP from Dec 2019 (East Coast)\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:34:35.506512+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale infrared/thermal surveillance video still",
+      "description": "A grayscale thermal or infrared imaging frame showing a mottled gray textured surface resembling open water with wave patterns. In the center is a thin crosshair reticle. To the right of center is a small bright white object standing out against the gray background. Several black rectangular blocks of varying sizes are positioned around the borders of the frame, apparently obscuring overlay text or display elements. In the upper left there is a small arrow-shaped cursor or pointer symbol with a tiny marking beneath it.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is positioned near the center of the frame.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white object appears to the right of the crosshair.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks border the frame, obscuring portions of the display.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background texture resembles rippled water or clouds.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "An arrow-shaped cursor is visible in the upper left area.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "19c94c70f081bcda4f682a143e6997bbc6073e3c6cc3129e964d09bc4ecc2efe"
+    },
+    {
+      "image_type": "grayscale thermal/infrared surveillance still image",
+      "description": "A grayscale thermal or infrared image showing a textured surface resembling water or clouds with mottled light and dark patches. A crosshair reticle is centered in the middle of the frame. On the right side, there is a small bright white blob. Several black rectangular blocks (likely redaction or overlay boxes) are positioned around the edges, particularly along the top, bottom, and left side. In the upper-left area there are faint outlined marks, possibly annotation symbols. No legible text is visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A crosshair/reticle marker is positioned at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is in grayscale with a mottled, textured surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white spot appears on the right side of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks are present along the image edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint outlined annotation marks appear in the upper-left area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "19c94c70f081bcda4f682a143e6997bbc6073e3c6cc3129e964d09bc4ecc2efe"
+    },
+    {
+      "image_type": "grayscale thermal/infrared surveillance still",
+      "description": "A grayscale image showing a textured surface resembling open water or ocean waves filling the frame. A crosshair/reticle marker is positioned near the center of the image. To the right of center is a small bright white blob standing out against the gray background, consistent with a heat signature. Several solid black rectangular blocks of varying sizes appear along the edges and corners, apparently masking out overlaid text or data fields. A small arrow or cursor-like symbol appears in the upper-left area.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A crosshair reticle is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white blob appears right of center against a gray background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background has a wavy texture consistent with water",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Multiple black rectangular blocks mask areas along the image edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with no legible text",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "19c94c70f081bcda4f682a143e6997bbc6073e3c6cc3129e964d09bc4ecc2efe"
+    },
+    {
+      "image_type": "grayscale video/sensor display frame with redaction blocks",
+      "description": "A grainy black-and-white image resembling a sensor or camera display showing a largely uniform, mottled gray field suggestive of clouds or a textured surface. A small crosshair reticle made of four short lines around a central gap is located near the center of the frame. Several opaque black rectangular blocks of varying sizes obscure portions along the top edge, left edge, and bottom edge, consistent with redaction overlays. In the upper-left area there are small faint icons or symbols, including what appears to be an arrow or cursor shape and a couple of tiny marks. No legible text is visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A crosshair reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks overlay portions of the top, left, and bottom edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray texture resembling clouds",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Small arrow or cursor-like icons appear in the upper-left area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "19c94c70f081bcda4f682a143e6997bbc6073e3c6cc3129e964d09bc4ecc2efe"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale thermal or infrared imaging frame showing a mottled gray textured surface resembling open water with wave patterns. In the center is a thin crosshair reticle. To the right of center is a small bright white object standing out against the gray background. Several black rectangular blocks of varying sizes are positioned around the borders of the frame, apparently obscuring overlay text or display elements. In the upper left there is a small arrow-shaped cursor or pointer symbol with a tiny marking beneath it.\n\n35% into the clip: A grayscale thermal or infrared image showing a textured surface resembling water or clouds with mottled light and dark patches. A crosshair reticle is centered in the middle of the frame. On the right side, there is a small bright white blob. Several black rectangular blocks (likely redaction or overlay boxes) are positioned around the edges, particularly along the top, bottom, and left side. In the upper-left area there are faint outlined marks, possibly annotation symbols. No legible text is visible.\n\n60% into the clip: A grayscale image showing a textured surface resembling open water or ocean waves filling the frame. A crosshair/reticle marker is positioned near the center of the image. To the right of center is a small bright white blob standing out against the gray background, consistent with a heat signature. Several solid black rectangular blocks of varying sizes appear along the edges and corners, apparently masking out overlaid text or data fields. A small arrow or cursor-like symbol appears in the upper-left area.\n\n85% into the clip: A grainy black-and-white image resembling a sensor or camera display showing a largely uniform, mottled gray field suggestive of clouds or a textured surface. A small crosshair reticle made of four short lines around a central gap is located near the center of the frame. Several opaque black rectangular blocks of varying sizes obscure portions along the top edge, left edge, and bottom edge, consistent with redaction overlays. In the upper-left area there are small faint icons or symbols, including what appears to be an arrow or cursor shape and a couple of tiny marks. No legible text is visible."
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "card_id": "e04b05b132f03e28",
+  "title": "DOW-UAP-PR057a, \"Spherical UAP in clouds\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:18:42.484156+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "digital targeting/sensor display screenshot",
+      "description": "A dark gray gradient background simulating a video feed or sensor display, darker toward the right and lighter toward the left. Overlaid in orange are targeting-reticle graphics: a central crosshair formed by four short dashes around a center point, four L-shaped corner brackets forming a box around the center, and the orange letter 'N' positioned to the lower left. Several solid black rectangular blocks appear along the edges\u2014top-left corner, top-center, top-right corner, left-middle, bottom-left corner, and bottom-right corner.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "An orange crosshair with four dashes surrounds a central point",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four orange L-shaped corner brackets form a rectangle around the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange letter 'N' is positioned to the lower left of the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a gray gradient, darker on the right side",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear along the image edges",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "902e1a4d044dc03ef349caea2f716ba9f811b8185fe76764f8266ecb7cd5d3b1"
+    },
+    {
+      "image_type": "grayscale targeting-system video still with overlay graphics",
+      "description": "A monochrome image showing a sky filled with billowing cumulus clouds in the center and lower portions, brightest on the right side where tall cloud formations rise. The upper portion is a smooth gray gradient representing open sky. Overlaid on the scene are orange-red targeting graphics: a central crosshair reticle with tick marks near the middle of the frame, four L-shaped corner brackets forming a rectangular tracking box, and an orange letter 'N' to the left of center. Several solid black rectangular blocks obscure areas along the top edge, left edge, and bottom-right corner, consistent with redaction or display masking.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is in grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange crosshair reticle is positioned near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four orange L-shaped corner brackets appear around the scene",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange letter 'N' is visible left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Large cumulus clouds dominate the center and right portions of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks appear along the top edge and corners",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "902e1a4d044dc03ef349caea2f716ba9f811b8185fe76764f8266ecb7cd5d3b1"
+    },
+    {
+      "image_type": "grayscale targeting/sensor display screenshot",
+      "description": "A monochrome image resembling a sensor or targeting camera feed showing a cloudy sky with varying shades of gray. Bright cumulus clouds appear in the upper right and central portions, with darker overcast areas filling the lower left. Orange-red display overlays are superimposed, including a bracketed tracking box in the center with corner marks, a crosshair reticle inside it, and the letter 'N' near the lower left. A small white dot appears in the lower central area beneath the crosshair. Several solid black rectangular blocks are positioned along the edges and corners of the frame, appearing to redact or mask portions of the display.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome showing a sky with clouds",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange-red bracketed tracking box with corner marks is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange-red crosshair reticle is present within the tracking box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' in orange appears in the lower left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small white dot is visible below the crosshair in the lower central portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks mask the edges and corners of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Bright cumulus clouds are concentrated in the upper right of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "902e1a4d044dc03ef349caea2f716ba9f811b8185fe76764f8266ecb7cd5d3b1"
+    },
+    {
+      "image_type": "grayscale thermal/infrared surveillance video still",
+      "description": "A grayscale infrared or thermal imaging frame showing a diffuse scene with a bright cloud-like or smoke-like plume occupying the right half and upper-center, fading into darker gray toward the left and bottom. Orange-red overlay markers are superimposed: a central cross-hair reticle made of four short dashes near the middle, four orange L-shaped corner brackets forming a tracking box, and a small 'N' character in the lower-center area. Several solid black rectangular blocks obscure portions of the frame along the top edge, left edge, upper-right corner, and lower-right corner, appearing to be redactions or letterbox masking. The imagery has a grainy, low-contrast texture typical of thermal sensor footage.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale with a grainy thermal/infrared appearance",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange cross-hair reticle appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four orange L-shaped corner brackets form a bounding box across the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in orange in the lower-center region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright plume or cloud-like mass occupies the right and upper-center portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks obscure parts of the top, left, and corners",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "902e1a4d044dc03ef349caea2f716ba9f811b8185fe76764f8266ecb7cd5d3b1"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A dark gray gradient background simulating a video feed or sensor display, darker toward the right and lighter toward the left. Overlaid in orange are targeting-reticle graphics: a central crosshair formed by four short dashes around a center point, four L-shaped corner brackets forming a box around the center, and the orange letter 'N' positioned to the lower left. Several solid black rectangular blocks appear along the edges\u2014top-left corner, top-center, top-right corner, left-middle, bottom-left corner, and bottom-right corner.\n\n35% into the clip: A monochrome image showing a sky filled with billowing cumulus clouds in the center and lower portions, brightest on the right side where tall cloud formations rise. The upper portion is a smooth gray gradient representing open sky. Overlaid on the scene are orange-red targeting graphics: a central crosshair reticle with tick marks near the middle of the frame, four L-shaped corner brackets forming a rectangular tracking box, and an orange letter 'N' to the left of center. Several solid black rectangular blocks obscure areas along the top edge, left edge, and bottom-right corner, consistent with redaction or display masking.\n\n60% into the clip: A monochrome image resembling a sensor or targeting camera feed showing a cloudy sky with varying shades of gray. Bright cumulus clouds appear in the upper right and central portions, with darker overcast areas filling the lower left. Orange-red display overlays are superimposed, including a bracketed tracking box in the center with corner marks, a crosshair reticle inside it, and the letter 'N' near the lower left. A small white dot appears in the lower central area beneath the crosshair. Several solid black rectangular blocks are positioned along the edges and corners of the frame, appearing to redact or mask portions of the display.\n\n85% into the clip: A grayscale infrared or thermal imaging frame showing a diffuse scene with a bright cloud-like or smoke-like plume occupying the right half and upper-center, fading into darker gray toward the left and bottom. Orange-red overlay markers are superimposed: a central cross-hair reticle made of four short dashes near the middle, four orange L-shaped corner brackets forming a tracking box, and a small 'N' character in the lower-center area. Several solid black rectangular blocks obscure portions of the frame along the top edge, left edge, upper-right corner, and lower-right corner, appearing to be redactions or letterbox masking. The imagery has a grainy, low-contrast texture typical of thermal sensor footage.\n\nVisible text:\nN"
+    }
+  ]
+}

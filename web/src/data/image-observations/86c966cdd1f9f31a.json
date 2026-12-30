@@ -1,0 +1,196 @@
+{
+  "card_id": "86c966cdd1f9f31a",
+  "title": "DOW-UAP-PR047, Unresolved UAP Report, INDOPACOM, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:13:24.468185+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "digital surveillance/targeting screen capture (simulated aerial or sensor view)",
+      "description": "A grayscale rectangular image set against black borders, resembling a targeting or sensor display. The central area shows a mottled gray surface with various solid black rectangular and irregular shapes distributed around the edges and corners, suggesting buildings or structures seen from above. In the center is a crosshair reticle composed of thin teal/dark cyan horizontal and vertical lines intersecting at a red circle. Above the circle, two small white blurry shapes are visible. A green horizontal line runs along the bottom of the frame. No clear human figures or identifiable objects are discernible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A red circle reticle is positioned at the center of crosshairs",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Teal/cyan crosshair lines intersect at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular shapes appear around the edges of the gray area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The main image area is grayscale with a mottled texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A green horizontal line runs across the bottom of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small white blurry shapes appear above the central reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "5d4d87441b6ed4527bfd563900b1534817a751d7897e03e1c61b51b46b95a610"
+    },
+    {
+      "image_type": "digital composite / targeting or surveillance display still",
+      "description": "A grainy grayscale image occupying the center and right of the frame, surrounded by black borders. Overlaid near the center is a targeting reticle consisting of thin teal crosshairs (horizontal and vertical lines) with a red circle at their intersection. Scattered across the gray field are several solid black rectangular and irregular shapes of varying sizes, resembling blocks or openings. Near the top center are two small bright white blob-like marks. A short vertical black mark sits just below the reticle center. A thin horizontal green line runs across the bottom of the frame. No clearly legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A red circle is centered at the intersection of teal crosshairs forming a reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy gray textured field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular shapes are distributed around the gray area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small bright white marks appear in the upper central portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin horizontal green line runs along the bottom edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black borders frame the left and lower portions of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "5d4d87441b6ed4527bfd563900b1534817a751d7897e03e1c61b51b46b95a610"
+    },
+    {
+      "image_type": "simulated targeting/surveillance screen capture",
+      "description": "A grayscale aerial-style view showing a gray surface with numerous black rectangular and rounded shapes scattered across it, resembling buildings or structures seen from above. A green-and-red crosshair overlay is centered in the image, with a red circle reticle at its intersection. Thin teal lines form the vertical and horizontal crosshair axes, with a red horizontal line segment near the center. Above the center crosshair are a few small white blurred marks. The image is bordered by black letterbox bands on the left, right, and top, with a thin green horizontal line near the bottom edge. No clearly legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A red circular reticle is at the center of a crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The crosshair lines are teal/blue with a red horizontal segment",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a gray field with multiple black rectangular shapes",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin green horizontal line runs near the bottom of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black letterbox bands border the image on left, right, and top",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small white blurred marks appear above the central reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "5d4d87441b6ed4527bfd563900b1534817a751d7897e03e1c61b51b46b95a610"
+    },
+    {
+      "image_type": "digital surveillance or targeting display screenshot",
+      "description": "A grayscale image resembling a targeting or sensor display. The central area is a mottled gray field surrounded by irregular black rectangular shapes along the top, left, and right edges. A teal/cyan crosshair with horizontal and vertical lines is positioned near the center, with a red circle reticle at their intersection. Small white blob-like shapes appear to the left of the reticle. The entire display is bordered by black bands at top and bottom, with a thin green horizontal line running across the lower portion of the image.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A red circular reticle is at the center of a teal crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular shapes border the gray central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small white irregular shapes appear to the left of the reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin green horizontal line crosses the lower part of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has black bands along the top and bottom edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central field has a mottled gray texture",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "5d4d87441b6ed4527bfd563900b1534817a751d7897e03e1c61b51b46b95a610"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale rectangular image set against black borders, resembling a targeting or sensor display. The central area shows a mottled gray surface with various solid black rectangular and irregular shapes distributed around the edges and corners, suggesting buildings or structures seen from above. In the center is a crosshair reticle composed of thin teal/dark cyan horizontal and vertical lines intersecting at a red circle. Above the circle, two small white blurry shapes are visible. A green horizontal line runs along the bottom of the frame. No clear human figures or identifiable objects are discernible.\n\n35% into the clip: A grainy grayscale image occupying the center and right of the frame, surrounded by black borders. Overlaid near the center is a targeting reticle consisting of thin teal crosshairs (horizontal and vertical lines) with a red circle at their intersection. Scattered across the gray field are several solid black rectangular and irregular shapes of varying sizes, resembling blocks or openings. Near the top center are two small bright white blob-like marks. A short vertical black mark sits just below the reticle center. A thin horizontal green line runs across the bottom of the frame. No clearly legible text is present.\n\n60% into the clip: A grayscale aerial-style view showing a gray surface with numerous black rectangular and rounded shapes scattered across it, resembling buildings or structures seen from above. A green-and-red crosshair overlay is centered in the image, with a red circle reticle at its intersection. Thin teal lines form the vertical and horizontal crosshair axes, with a red horizontal line segment near the center. Above the center crosshair are a few small white blurred marks. The image is bordered by black letterbox bands on the left, right, and top, with a thin green horizontal line near the bottom edge. No clearly legible text is present.\n\n85% into the clip: A grayscale image resembling a targeting or sensor display. The central area is a mottled gray field surrounded by irregular black rectangular shapes along the top, left, and right edges. A teal/cyan crosshair with horizontal and vertical lines is positioned near the center, with a red circle reticle at their intersection. Small white blob-like shapes appear to the left of the reticle. The entire display is bordered by black bands at top and bottom, with a thin green horizontal line running across the lower portion of the image."
+    }
+  ]
+}

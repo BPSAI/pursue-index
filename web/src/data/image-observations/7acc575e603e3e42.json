@@ -1,0 +1,196 @@
+{
+  "card_id": "7acc575e603e3e42",
+  "title": "DOW-UAP-PR151, Unresolved UAP Report, Yellow Sea, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:04:24.942505+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white surveillance/sensor video still frame",
+      "description": "A grayscale image resembling an infrared or low-light sensor feed showing a textured surface, likely a body of water with small ripples or waves filling the entire frame. The brightness is uneven, with lighter diffuse patches toward the center-left and darker areas near the top and corners. Overlaid graphics include four L-shaped corner bracket markers forming a rectangular tracking box, a central crosshair/reticle symbol with small tick marks near the middle of the frame, and the letter 'N' displayed to the right of center. Several solid black rectangular blocks appear around the edges of the image, possibly masking or cropping artifacts. The frame is surrounded by a black border.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The surface fills the frame with a rippled, textured pattern consistent with water",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Four L-shaped corner bracket markers are overlaid forming a rectangular box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is located near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear along the image edges",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "8e1be3e2558b9da8be5734903148cff37dfc6871f22b835f6d99fcdb42bdafe5"
+    },
+    {
+      "image_type": "black-and-white infrared/thermal surveillance video still",
+      "description": "A grainy grayscale image resembling a thermal or infrared sensor frame showing a textured, mottled surface that appears to be open water or terrain with a horizontal ripple pattern. The frame is surrounded by a black border with several solid black rectangular blocks or redaction-like patches at the edges. In the center is a targeting reticle made of crosshairs with a small diamond-shaped object at its intersection. Four L-shaped corner brackets form a rectangular bounding box around the central area. A single character 'N' appears to the upper right of the reticle, likely indicating a compass direction. No other distinct objects or vehicles are clearly visible.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A targeting crosshair/reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears to the right of the central reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four L-shaped corner brackets frame a rectangular region in the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a grainy, thermal/infrared appearance",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background surface shows a mottled, rippled texture suggesting water",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Solid black rectangular blocks appear along the edges of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small diamond-shaped object sits at the center of the crosshairs",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "8e1be3e2558b9da8be5734903148cff37dfc6871f22b835f6d99fcdb42bdafe5"
+    },
+    {
+      "image_type": "black-and-white infrared/thermal surveillance video still",
+      "description": "A grayscale image appearing to be a frame from thermal or night-vision surveillance footage showing an expansive textured surface resembling open water with rippling waves. The frame has a dark border with black rectangular blocks partially obscuring the corners and top edge, likely redaction or overlay elements. In the center is a crosshair/reticle targeting marker, and the letter 'N' appears to the upper right of center. Bracket-style corner markers frame the central viewing area. A lighter, brighter region spreads across the middle of the scene, possibly a reflection or heat signature on the water.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair targeting reticle is present near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is visible to the upper right of the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a textured rippled surface resembling water",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Black rectangular blocks obscure portions of the corners and top edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Bracket-shaped corner markers frame the central viewing region",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "8e1be3e2558b9da8be5734903148cff37dfc6871f22b835f6d99fcdb42bdafe5"
+    },
+    {
+      "image_type": "black-and-white infrared/sensor video still",
+      "description": "A grayscale image showing a textured expanse of rippled water as viewed from an aerial or targeting sensor. The surface displays wave patterns with lighter and darker tonal variations, with a brighter reflective region toward the center. A crosshair/reticle marker is positioned near the center of the frame, and small L-shaped corner brackets frame an interior region. The letter 'N' appears to the upper right of the crosshair, likely a cardinal direction indicator. The image is bordered by black, and several solid black rectangular blocks (redactions or overlay masks) appear around the edges, including the top center, top right, lower right, and left side.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image depicts a rippled water surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair/reticle targeting marker is near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is displayed near the center-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks obscure parts of the edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small L-shaped corner brackets frame an interior region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is rendered in grayscale/black and white",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "8e1be3e2558b9da8be5734903148cff37dfc6871f22b835f6d99fcdb42bdafe5"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling an infrared or low-light sensor feed showing a textured surface, likely a body of water with small ripples or waves filling the entire frame. The brightness is uneven, with lighter diffuse patches toward the center-left and darker areas near the top and corners. Overlaid graphics include four L-shaped corner bracket markers forming a rectangular tracking box, a central crosshair/reticle symbol with small tick marks near the middle of the frame, and the letter 'N' displayed to the right of center. Several solid black rectangular blocks appear around the edges of the image, possibly masking or cropping artifacts. The frame is surrounded by a black border.\n\n35% into the clip: A grainy grayscale image resembling a thermal or infrared sensor frame showing a textured, mottled surface that appears to be open water or terrain with a horizontal ripple pattern. The frame is surrounded by a black border with several solid black rectangular blocks or redaction-like patches at the edges. In the center is a targeting reticle made of crosshairs with a small diamond-shaped object at its intersection. Four L-shaped corner brackets form a rectangular bounding box around the central area. A single character 'N' appears to the upper right of the reticle, likely indicating a compass direction. No other distinct objects or vehicles are clearly visible.\n\n60% into the clip: A grayscale image appearing to be a frame from thermal or night-vision surveillance footage showing an expansive textured surface resembling open water with rippling waves. The frame has a dark border with black rectangular blocks partially obscuring the corners and top edge, likely redaction or overlay elements. In the center is a crosshair/reticle targeting marker, and the letter 'N' appears to the upper right of center. Bracket-style corner markers frame the central viewing area. A lighter, brighter region spreads across the middle of the scene, possibly a reflection or heat signature on the water.\n\n85% into the clip: A grayscale image showing a textured expanse of rippled water as viewed from an aerial or targeting sensor. The surface displays wave patterns with lighter and darker tonal variations, with a brighter reflective region toward the center. A crosshair/reticle marker is positioned near the center of the frame, and small L-shaped corner brackets frame an interior region. The letter 'N' appears to the upper right of the crosshair, likely a cardinal direction indicator. The image is bordered by black, and several solid black rectangular blocks (redactions or overlay masks) appear around the edges, including the top center, top right, lower right, and left side.\n\nVisible text:\nN"
+    }
+  ]
+}

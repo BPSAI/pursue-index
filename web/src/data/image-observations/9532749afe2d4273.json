@@ -1,0 +1,216 @@
+{
+  "card_id": "9532749afe2d4273",
+  "title": "DOW-UAP-PR038, Unresolved UAP Report, Middle East, 2013",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:08:02.403039+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white video still / sensor display frame with redactions",
+      "description": "A grayscale image resembling a targeting or surveillance sensor display. The frame shows a lighter sky area in the upper portion and a slightly darker lower portion separated by a bright diagonal streak resembling a horizon or contrail. Centered in the frame are crosshair-style reticle markings, including a central cross symbol and corner bracket marks framing a target area. The letter 'N' appears in the left-center. A small dark blurred object with a faint reddish-brown spot is visible near the bottom center. Numerous solid black rectangular boxes of various sizes are overlaid across the image, obscuring content, particularly along the top, left side, right side, and bottom. The entire image is bordered by black margins.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is predominantly grayscale with a lighter upper area and darker lower area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction boxes are overlaid across the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central crosshair/reticle marking is present in the middle of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket marks frame a target region in the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is visible in the left-center portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright diagonal streak crosses the lower-middle of the frame resembling a horizon or contrail",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small dark blurred object with a faint reddish spot is near the bottom center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image has a black border surrounding the display area",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "bd3f5269c3f123b90db76c9496f8ddbb145184c66b0c11cd3cfd9e54f5b683b6"
+    },
+    {
+      "image_type": "black-and-white video still / targeting-pod display frame with redactions",
+      "description": "A grainy grayscale image resembling a sensor or targeting-pod display showing a largely featureless gray field, likely sky or water. A central cross-hair reticle sits near the middle, with additional L-shaped and corner bracket markers arranged around the frame. A thin bright diagonal streak runs across the lower portion of the frame from left toward a dark cross-shaped blurry object in the lower right, which appears to be a distant aircraft or similar shape. The letter 'N' is visible left of center. Numerous solid black rectangular redaction blocks of varying sizes cover portions of the top, sides, and bottom of the display, obscuring readouts. The whole display is framed by a thick black border.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A central cross-hair reticle is present near the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction blocks obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright diagonal streak crosses the lower part of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark blurry cross-shaped object is in the lower right area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is grayscale and grainy, consistent with a video display capture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "L-shaped bracket markers appear at several positions around the display",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "bd3f5269c3f123b90db76c9496f8ddbb145184c66b0c11cd3cfd9e54f5b683b6"
+    },
+    {
+      "image_type": "black-and-white video or sensor screen capture with redactions",
+      "description": "A grayscale image resembling a targeting or surveillance display showing a gray sky or hazy field. A crosshair reticle is centered in the middle of the frame, with corner bracket marks framing a region around it. Below the crosshair is a dark star-shaped or blurred object. A faint diagonal light streak or contrail runs across the lower portion of the image. The letter 'N' appears left of center. Numerous black rectangular redaction boxes cover portions of the image along the top, left side, right side, and bottom, obscuring text or data overlays. The entire image is bordered by black framing.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A crosshair reticle is positioned at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes are overlaid across the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is visible left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark blurred star-shaped object appears below the central crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A faint diagonal light streak crosses the lower portion of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is grayscale and surrounded by a black border",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "bd3f5269c3f123b90db76c9496f8ddbb145184c66b0c11cd3cfd9e54f5b683b6"
+    },
+    {
+      "image_type": "black-and-white video or sensor screen capture with redactions",
+      "description": "A grayscale image appearing to be a frame from a targeting or surveillance display showing a largely uniform light-gray sky or background. A central crosshair/reticle is visible near the middle, with corner bracket markers forming a tracking frame. To the right of center is a small dark star-shaped blur, possibly a tracked object. A letter 'N' appears left of center. A diagonal light band crosses the lower portion of the frame, resembling a horizon or contrail. Numerous solid black rectangular bars of varying sizes are placed across the image, concentrated along the top, left, right, and bottom edges, obscuring portions of the display (redactions). The entire scene is framed by a wide black border.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is positioned near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket markers are visible forming a rectangular tracking frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark star-shaped blur appears right of center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The letter 'N' is visible in the left-central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction bars cover parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A diagonal light band crosses the lower part of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is surrounded by a wide black border",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "bd3f5269c3f123b90db76c9496f8ddbb145184c66b0c11cd3cfd9e54f5b683b6"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling a targeting or surveillance sensor display. The frame shows a lighter sky area in the upper portion and a slightly darker lower portion separated by a bright diagonal streak resembling a horizon or contrail. Centered in the frame are crosshair-style reticle markings, including a central cross symbol and corner bracket marks framing a target area. The letter 'N' appears in the left-center. A small dark blurred object with a faint reddish-brown spot is visible near the bottom center. Numerous solid black rectangular boxes of various sizes are overlaid across the image, obscuring content, particularly along the top, left side, right side, and bottom. The entire image is bordered by black margins.\n\n35% into the clip: A grainy grayscale image resembling a sensor or targeting-pod display showing a largely featureless gray field, likely sky or water. A central cross-hair reticle sits near the middle, with additional L-shaped and corner bracket markers arranged around the frame. A thin bright diagonal streak runs across the lower portion of the frame from left toward a dark cross-shaped blurry object in the lower right, which appears to be a distant aircraft or similar shape. The letter 'N' is visible left of center. Numerous solid black rectangular redaction blocks of varying sizes cover portions of the top, sides, and bottom of the display, obscuring readouts. The whole display is framed by a thick black border.\n\n60% into the clip: A grayscale image resembling a targeting or surveillance display showing a gray sky or hazy field. A crosshair reticle is centered in the middle of the frame, with corner bracket marks framing a region around it. Below the crosshair is a dark star-shaped or blurred object. A faint diagonal light streak or contrail runs across the lower portion of the image. The letter 'N' appears left of center. Numerous black rectangular redaction boxes cover portions of the image along the top, left side, right side, and bottom, obscuring text or data overlays. The entire image is bordered by black framing.\n\n85% into the clip: A grayscale image appearing to be a frame from a targeting or surveillance display showing a largely uniform light-gray sky or background. A central crosshair/reticle is visible near the middle, with corner bracket markers forming a tracking frame. To the right of center is a small dark star-shaped blur, possibly a tracked object. A letter 'N' appears left of center. A diagonal light band crosses the lower portion of the frame, resembling a horizon or contrail. Numerous solid black rectangular bars of varying sizes are placed across the image, concentrated along the top, left, right, and bottom edges, obscuring portions of the display (redactions). The entire scene is framed by a wide black border.\n\nVisible text:\nN"
+    }
+  ]
+}

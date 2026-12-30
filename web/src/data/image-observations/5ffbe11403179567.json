@@ -1,0 +1,196 @@
+{
+  "card_id": "5ffbe11403179567",
+  "title": "DOW-UAP-PR028, Unresolved UAP Report, Greece, January 2024",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:05:48.054328+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "composite of two grayscale aerial/sensor video frames with redacted overlays",
+      "description": "A side-by-side pair of grayscale images showing cloud formations viewed from above, resembling targeting or surveillance camera footage. The left frame shows a smooth gray sky gradient above a layer of textured clouds, with an orange-red crosshair reticle near the center and a small orange-red bracketed marker above and to the right of it containing an indistinct character. The right frame shows a darker gray sky over billowing bright white cumulus clouds, with a similar orange-red crosshair reticle near the center. Multiple black rectangular redaction boxes cover areas along the top edges and corners of both frames, obscuring text or data overlays.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is a composite of two separate grayscale frames placed side by side",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Both frames contain an orange-red crosshair reticle near their centers",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular boxes obscure portions of the image, primarily along the top edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Both frames depict cloud formations seen from above",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small orange-red bracketed marker appears above the left frame's crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The right frame has a darker sky and brighter, more defined clouds than the left frame",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "9aa868828e0b7be178604162a8abc1e11f0ee6e27d9c48eabbee4d032a50fd72"
+    },
+    {
+      "image_type": "grayscale infrared/thermal targeting video frame still",
+      "description": "A grayscale thermal or infrared sensor display showing a hazy sky scene with a bright cloud-like plume in the lower-left to center area against a darker upper background. A small rounded bright object with a darker center appears near the middle-left, just left of a central crosshair reticle. Orange L-shaped bracket markers frame the corners of a central tracking box, and a small orange icon with a numeral appears in the upper-right region. The frame is bordered by gray margins on the left and right sides. Multiple black rectangular redaction boxes obscure areas along the top edge, the left margin, the right margin, and one small box just below the central crosshair.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A central crosshair reticle is present in the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Orange L-shaped corner brackets form a tracking box around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright rounded object is visible left of the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large bright cloud or plume occupies the lower-left and center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several black rectangular redaction boxes cover portions of the top and side margins",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is rendered in grayscale consistent with a thermal/IR sensor",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small orange icon with a numeral is in the upper-right area",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "9aa868828e0b7be178604162a8abc1e11f0ee6e27d9c48eabbee4d032a50fd72"
+    },
+    {
+      "image_type": "grayscale infrared/thermal targeting video still with overlays",
+      "description": "A grayscale image resembling a thermal or infrared sensor display, showing a bright diffuse blob of light in the center against a darker gray background, with a brighter glowing region fading into the surrounding field. Orange/red L-shaped corner brackets form a tracking box around the central area, with an orange crosshair reticle slightly left of center. A small bright white point-like object appears just right of the crosshair. Several black rectangular redaction boxes cover areas along the left side, top, and right side of the frame, obscuring what would be text or data readouts typical of targeting displays. A small orange icon or symbol appears to the upper right of the crosshair.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a bright central glowing blob",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Orange L-shaped corner brackets frame a central tracking area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange crosshair reticle is located near the center-left",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white dot appears right of the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes cover the edges of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "9aa868828e0b7be178604162a8abc1e11f0ee6e27d9c48eabbee4d032a50fd72"
+    },
+    {
+      "image_type": "grayscale targeting/sensor display screenshot with redacted overlays",
+      "description": "A grayscale image resembling a targeting or surveillance sensor feed showing a gradient sky, darker at upper left and lighter toward the lower right, with a bright cloud formation in the upper right portion. Overlaid on the image are orange-red tracking brackets: an L-shaped corner near the upper left center, a corner in the upper right, an L-shape in the lower left, a corner in the lower right, and a small X or box marker in the center-right area. A central reticle or crosshair with tick marks surrounds a small bright white dot near the middle of the frame. Numerous solid black rectangles appear to be redaction boxes placed over the image, including several along the left side, a vertical gray border strip on each side, and multiple boxes at top and in the right portion, obscuring any text or data that may have been displayed.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is predominantly grayscale with a gradient from dark to light",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Orange-red tracking brackets appear at multiple corner positions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central crosshair reticle surrounds a small bright white dot",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles cover parts of the image, consistent with redactions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright cloud-like formation is visible in the upper right",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "9aa868828e0b7be178604162a8abc1e11f0ee6e27d9c48eabbee4d032a50fd72"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A side-by-side pair of grayscale images showing cloud formations viewed from above, resembling targeting or surveillance camera footage. The left frame shows a smooth gray sky gradient above a layer of textured clouds, with an orange-red crosshair reticle near the center and a small orange-red bracketed marker above and to the right of it containing an indistinct character. The right frame shows a darker gray sky over billowing bright white cumulus clouds, with a similar orange-red crosshair reticle near the center. Multiple black rectangular redaction boxes cover areas along the top edges and corners of both frames, obscuring text or data overlays.\n\n35% into the clip: A grayscale thermal or infrared sensor display showing a hazy sky scene with a bright cloud-like plume in the lower-left to center area against a darker upper background. A small rounded bright object with a darker center appears near the middle-left, just left of a central crosshair reticle. Orange L-shaped bracket markers frame the corners of a central tracking box, and a small orange icon with a numeral appears in the upper-right region. The frame is bordered by gray margins on the left and right sides. Multiple black rectangular redaction boxes obscure areas along the top edge, the left margin, the right margin, and one small box just below the central crosshair.\n\n60% into the clip: A grayscale image resembling a thermal or infrared sensor display, showing a bright diffuse blob of light in the center against a darker gray background, with a brighter glowing region fading into the surrounding field. Orange/red L-shaped corner brackets form a tracking box around the central area, with an orange crosshair reticle slightly left of center. A small bright white point-like object appears just right of the crosshair. Several black rectangular redaction boxes cover areas along the left side, top, and right side of the frame, obscuring what would be text or data readouts typical of targeting displays. A small orange icon or symbol appears to the upper right of the crosshair.\n\n85% into the clip: A grayscale image resembling a targeting or surveillance sensor feed showing a gradient sky, darker at upper left and lighter toward the lower right, with a bright cloud formation in the upper right portion. Overlaid on the image are orange-red tracking brackets: an L-shaped corner near the upper left center, a corner in the upper right, an L-shape in the lower left, a corner in the lower right, and a small X or box marker in the center-right area. A central reticle or crosshair with tick marks surrounds a small bright white dot near the middle of the frame. Numerous solid black rectangles appear to be redaction boxes placed over the image, including several along the left side, a vertical gray border strip on each side, and multiple boxes at top and in the right portion, obscuring any text or data that may have been displayed."
+    }
+  ]
+}

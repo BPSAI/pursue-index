@@ -1,0 +1,196 @@
+{
+  "card_id": "d8944e2bc6627e5d",
+  "title": "DOW-UAP-PR083, \"7 October 2020 [CALLSIGN] observes UAP\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:32:55.447423+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white aerial surveillance still",
+      "description": "A high-altitude, oblique black-and-white aerial view of a sprawling settlement with numerous low rectangular buildings and walled compounds arranged in rows, separated by fields and roads. The terrain rises toward the upper portion of the frame into open hillsides and tracks. A small crosshair or reticle marker with the letter 'N' appears near the center of the image. Several solid black rectangular boxes (redaction or masking blocks) are placed over portions of the image in the corners and edges. The image has a grainy, low-resolution appearance consistent with surveillance or reconnaissance footage.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dense cluster of low rectangular buildings and walled compounds is visible",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair/reticle marker with the letter 'N' appears near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The view is an oblique aerial perspective over hilly terrain",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image has a grainy, low-resolution texture",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "1b3bb6c3d5e98557c3e7b963a1dfcf683006c1039e7f401a921cbae3c988a126"
+    },
+    {
+      "image_type": "grayscale aerial/surveillance video still with redaction overlays",
+      "description": "A low-contrast grayscale image resembling a targeting or surveillance camera feed showing a hazy terrain surface with diagonal lighter and darker streaks. A central white crosshair/reticle marks the middle of the frame, with corner bracket markers forming a rectangular tracking box around it. The letter 'N' appears left of center, likely a compass or directional indicator. A small round blurred object or spot is visible left of center. Several solid black rectangular boxes of varying sizes are overlaid across the image, including along the top center, upper left, upper right, left side, lower left, and lower right corners, appearing to be redactions covering text or data.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with low contrast",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central white crosshair reticle is present in the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is visible left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction boxes are overlaid across the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket markers form a tracking box around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small round blurred object appears left of center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The background shows diagonal streaks suggesting terrain or ground surface",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "1b3bb6c3d5e98557c3e7b963a1dfcf683006c1039e7f401a921cbae3c988a126"
+    },
+    {
+      "image_type": "grayscale targeting/sensor display screenshot",
+      "description": "A grayscale image resembling a targeting or surveillance sensor feed with a mostly uniform gray mottled background suggesting clouds or atmospheric haze. In the center is a crosshair reticle made of four small white tick marks forming a cross, with a small faint bright dot above and to the right of center. Corner bracket markers frame a central rectangular field of view. The letter 'N' appears left of center. Several solid black rectangular blocks obscure areas along the top, left side, right side, and bottom, consistent with redaction overlays covering onscreen text or data readouts.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A white crosshair reticle appears near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks cover portions of the edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is visible left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray resembling clouds or haze",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket markers frame a central rectangular region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small faint bright spot is above and right of the crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is monochrome/grayscale",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "1b3bb6c3d5e98557c3e7b963a1dfcf683006c1039e7f401a921cbae3c988a126"
+    },
+    {
+      "image_type": "digital targeting/surveillance display screenshot with redaction boxes",
+      "description": "A blue-toned screen resembling a video or sensor display with a central crosshair reticle formed by small tick marks and corner brackets outlining a central tracking box. The letter 'N' appears near the center-left. Multiple solid black rectangles of varying sizes are overlaid across the image at the top center, upper-left, upper-right, left side, lower-right, and bottom-left corner, appearing to redact or obscure portions of the display. The background is a uniform medium blue.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A central crosshair reticle with tick marks is present in the middle of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is displayed left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular boxes overlay the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a uniform blue color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket markers frame a central tracking area",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "1b3bb6c3d5e98557c3e7b963a1dfcf683006c1039e7f401a921cbae3c988a126"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A high-altitude, oblique black-and-white aerial view of a sprawling settlement with numerous low rectangular buildings and walled compounds arranged in rows, separated by fields and roads. The terrain rises toward the upper portion of the frame into open hillsides and tracks. A small crosshair or reticle marker with the letter 'N' appears near the center of the image. Several solid black rectangular boxes (redaction or masking blocks) are placed over portions of the image in the corners and edges. The image has a grainy, low-resolution appearance consistent with surveillance or reconnaissance footage.\n\n35% into the clip: A low-contrast grayscale image resembling a targeting or surveillance camera feed showing a hazy terrain surface with diagonal lighter and darker streaks. A central white crosshair/reticle marks the middle of the frame, with corner bracket markers forming a rectangular tracking box around it. The letter 'N' appears left of center, likely a compass or directional indicator. A small round blurred object or spot is visible left of center. Several solid black rectangular boxes of varying sizes are overlaid across the image, including along the top center, upper left, upper right, left side, lower left, and lower right corners, appearing to be redactions covering text or data.\n\n60% into the clip: A grayscale image resembling a targeting or surveillance sensor feed with a mostly uniform gray mottled background suggesting clouds or atmospheric haze. In the center is a crosshair reticle made of four small white tick marks forming a cross, with a small faint bright dot above and to the right of center. Corner bracket markers frame a central rectangular field of view. The letter 'N' appears left of center. Several solid black rectangular blocks obscure areas along the top, left side, right side, and bottom, consistent with redaction overlays covering onscreen text or data readouts.\n\n85% into the clip: A blue-toned screen resembling a video or sensor display with a central crosshair reticle formed by small tick marks and corner brackets outlining a central tracking box. The letter 'N' appears near the center-left. Multiple solid black rectangles of varying sizes are overlaid across the image at the top center, upper-left, upper-right, left side, lower-right, and bottom-left corner, appearing to redact or obscure portions of the display. The background is a uniform medium blue.\n\nVisible text:\nN"
+    }
+  ]
+}

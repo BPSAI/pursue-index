@@ -1,0 +1,206 @@
+{
+  "card_id": "44209964c97d2c53",
+  "title": "DOW-UAP-PR082, \"16 OCT 2020 [CALLSIGN] views UAP\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:32:21.128532+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white video still / targeting-style display frame",
+      "description": "A grayscale image resembling an infrared or thermal camera display showing diffuse, cloud-like gray textures with lighter and darker patches across the frame. A crosshair with corner brackets and a small central cross is positioned near the center. Several solid black rectangular blocks of varying sizes are overlaid across the image, likely covering portions of the frame (upper center, upper left, left side, lower left, upper right, and lower right). A small letter appears below the central crosshair. The entire image is framed by thick black borders on the left and right sides.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale with cloud-like gray textures",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair with corner brackets is located near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks are overlaid on the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A letter resembling 'N' appears below the central crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Thick black vertical borders frame the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "409452a0b1efd5cee604ea3674a342bc609e956f86f6509a84a8f84313cf661a"
+    },
+    {
+      "image_type": "black-and-white aerial/overhead surveillance image with redaction boxes",
+      "description": "A grayscale overhead or aerial view of a terrain area showing clusters of trees or vegetation, dirt tracks or paths, and several light-toned rectangular structures or buildings. In the upper portion are two small bright rectangular roofs, and the lower center-right shows a long dark elongated structure or compound with lighter buildings near its lower-left end. Dirt roads wind through the scene. Multiple solid black rectangular redaction boxes of varying sizes obscure portions along the top, left, and bottom of the frame. The image is bordered by wide black bands on the left and right sides. A small bright white marker appears on the right edge.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in black and white (grayscale)",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction boxes are present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene appears to be an overhead or aerial view of terrain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several light-toned rectangular structures are visible",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A long dark elongated structure runs diagonally in the lower center-right",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Dirt paths or roads are visible crossing the vegetated area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Wide black vertical bands border the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "409452a0b1efd5cee604ea3674a342bc609e956f86f6509a84a8f84313cf661a"
+    },
+    {
+      "image_type": "black-and-white aerial/overhead surveillance image with redaction boxes",
+      "description": "A grayscale overhead surveillance image, likely from an aircraft or drone, showing a landscape with scattered vegetation, dirt paths, and several structures. Near the center-right there is a long rectangular building or structure with a bright white rectangular object at its lower end. Other smaller buildings and roofs are visible across the frame. A small crosshair or targeting reticle appears near the center of the image, and another small marker symbol is visible to the upper right of center. Numerous black rectangular redaction boxes cover portions of the image along the top, corners, and edges. The entire frame is bordered by black bars on the left and right sides.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in black and white (grayscale)",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes are placed over parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair or targeting reticle is visible near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A long rectangular structure is present in the center-right of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white rectangular object appears at the lower end of the long structure",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image shows an overhead/aerial view of terrain with vegetation and paths",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black vertical bars border the left and right edges of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "409452a0b1efd5cee604ea3674a342bc609e956f86f6509a84a8f84313cf661a"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance/targeting video still",
+      "description": "A grayscale overhead image, likely from an aircraft or drone targeting system, showing a smoky, hazy scene with billowing plumes of smoke or dust obscuring the ground. A central crosshair or aiming reticle is positioned in the middle of the frame over a darker area. Corner bracket markers appear near the edges, and a small 'N' compass indicator sits near the top center. Several black rectangular redaction boxes have been overlaid across the image, including large ones at the top center, upper right, left side, lower left, and lower right corners, obscuring portions of the scene. The surrounding border of the frame is solid black.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in black and white / grayscale",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair or targeting reticle appears near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes are overlaid on the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears near the top center as a compass or orientation marker",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Smoke or haze plumes obscure much of the ground scene",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket markers appear at the frame edges",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image resembles aerial surveillance or targeting footage",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "409452a0b1efd5cee604ea3674a342bc609e956f86f6509a84a8f84313cf661a"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling an infrared or thermal camera display showing diffuse, cloud-like gray textures with lighter and darker patches across the frame. A crosshair with corner brackets and a small central cross is positioned near the center. Several solid black rectangular blocks of varying sizes are overlaid across the image, likely covering portions of the frame (upper center, upper left, left side, lower left, upper right, and lower right). A small letter appears below the central crosshair. The entire image is framed by thick black borders on the left and right sides.\n\n35% into the clip: A grayscale overhead or aerial view of a terrain area showing clusters of trees or vegetation, dirt tracks or paths, and several light-toned rectangular structures or buildings. In the upper portion are two small bright rectangular roofs, and the lower center-right shows a long dark elongated structure or compound with lighter buildings near its lower-left end. Dirt roads wind through the scene. Multiple solid black rectangular redaction boxes of varying sizes obscure portions along the top, left, and bottom of the frame. The image is bordered by wide black bands on the left and right sides. A small bright white marker appears on the right edge.\n\n60% into the clip: A grayscale overhead surveillance image, likely from an aircraft or drone, showing a landscape with scattered vegetation, dirt paths, and several structures. Near the center-right there is a long rectangular building or structure with a bright white rectangular object at its lower end. Other smaller buildings and roofs are visible across the frame. A small crosshair or targeting reticle appears near the center of the image, and another small marker symbol is visible to the upper right of center. Numerous black rectangular redaction boxes cover portions of the image along the top, corners, and edges. The entire frame is bordered by black bars on the left and right sides.\n\n85% into the clip: A grayscale overhead image, likely from an aircraft or drone targeting system, showing a smoky, hazy scene with billowing plumes of smoke or dust obscuring the ground. A central crosshair or aiming reticle is positioned in the middle of the frame over a darker area. Corner bracket markers appear near the edges, and a small 'N' compass indicator sits near the top center. Several black rectangular redaction boxes have been overlaid across the image, including large ones at the top center, upper right, left side, lower left, and lower right corners, obscuring portions of the scene. The surrounding border of the frame is solid black.\n\nVisible text:\nN"
+    }
+  ]
+}

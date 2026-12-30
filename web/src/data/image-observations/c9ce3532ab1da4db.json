@@ -1,0 +1,196 @@
+{
+  "card_id": "c9ce3532ab1da4db",
+  "title": "DOW-UAP-PR118, Unresolved UAP Report, Gulf of Oman, 2021",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:52:16.789811+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "color photograph of a reticle or crosshair display",
+      "description": "A grainy, tan-and-beige toned image dominated by a crosshair reticle pattern consisting of a vertical line and a horizontal line crossing near the center. Both lines have perpendicular tick marks (hash marks) spaced along their length, resembling a scope or targeting reticle with mil-dot style graduations. The left edge of the frame is bordered by a solid black vertical band. The background has a mottled, noisy texture with lighter and darker patches. In the lower right portion of the image are two small ring or circle shapes. A small white arrow or cursor appears in the upper right corner.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A vertical and horizontal crosshair line intersect near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Tick marks or hash marks appear along both the vertical and horizontal lines",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A solid black vertical band borders the left edge of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall image has a tan/beige color with a grainy, noisy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small ring-shaped objects are visible in the lower right area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small white arrow or cursor is present in the upper right corner",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "2e092911f97f11ee3f59ff20d1a6085e8cad60aaabeefe916cf39be22e16d608"
+    },
+    {
+      "image_type": "color photograph of a reticle or graduated scale overlay",
+      "description": "The image shows a grainy, tan/beige textured surface with a crosshair-style reticle pattern overlaid. A vertical line runs from top to bottom through the right-center, and a horizontal line runs across the lower-middle portion. Both lines have evenly spaced perpendicular tick marks forming small cross or plus shapes along their length, resembling a mil-dot scope reticle or a measurement scale. A left vertical black band borders the frame. Near the lower-center-right there is a small circular ring shape and a small dot. The surface has a mottled, speckled texture suggestive of paper or a wall, with lighting appearing brighter toward the upper center and darker at the edges.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A vertical line with evenly spaced tick marks runs down the right-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A horizontal line with tick marks crosses the lower-middle portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small circular ring shape is visible in the lower center-right area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A solid black vertical band borders the left edge of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background surface has a grainy, speckled tan texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The tick marks form small plus/cross shapes resembling a reticle scale",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "2e092911f97f11ee3f59ff20d1a6085e8cad60aaabeefe916cf39be22e16d608"
+    },
+    {
+      "image_type": "color photograph through an optical reticle (telescopic sight view)",
+      "description": "A grainy, tan-and-beige photograph showing a crosshair reticle overlaid on an out-of-focus surface. A vertical line and a horizontal line intersect slightly left of center, each marked with evenly spaced tick marks (stadia/mil-dot style hash marks) extending outward. A thick black vertical bar occupies the left edge of the frame. In the lower portion, two small ring or circular shapes are visible against the mottled beige background. A faint arrow-like mark appears in the upper right corner. The overall texture is speckled and noisy, suggesting low light or high ISO.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A crosshair reticle with a vertical and horizontal line is present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The reticle lines have evenly spaced tick/hash marks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A black vertical bar occupies the left edge of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small ring-shaped objects appear in the lower portion of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled tan/beige with heavy grain or noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "2e092911f97f11ee3f59ff20d1a6085e8cad60aaabeefe916cf39be22e16d608"
+    },
+    {
+      "image_type": "color photograph (close-up of a reticle or calibration grid)",
+      "description": "A close-up photograph showing a tan or beige grainy surface marked with thin pale lines forming a reticle-like crosshair pattern. A vertical line runs near the center-left with evenly spaced tick marks (short perpendicular crosses), and a horizontal line runs across the middle of the frame also bearing regularly spaced tick marks. The lines intersect near the center. Two small circles (ring shapes) are visible in the lower portion of the image, one near the lower center-right and another at the bottom edge. A solid black vertical bar occupies the left edge of the frame. The surface shows uneven lighting with a brighter diffuse highlight toward the upper area and darker shading at the edges.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A vertical line with evenly spaced tick marks runs near the center-left of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A horizontal line with evenly spaced tick marks crosses the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small ring/circle shapes appear in the lower part of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A solid black vertical bar borders the left edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background surface is tan/beige and grainy",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "2e092911f97f11ee3f59ff20d1a6085e8cad60aaabeefe916cf39be22e16d608"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy, tan-and-beige toned image dominated by a crosshair reticle pattern consisting of a vertical line and a horizontal line crossing near the center. Both lines have perpendicular tick marks (hash marks) spaced along their length, resembling a scope or targeting reticle with mil-dot style graduations. The left edge of the frame is bordered by a solid black vertical band. The background has a mottled, noisy texture with lighter and darker patches. In the lower right portion of the image are two small ring or circle shapes. A small white arrow or cursor appears in the upper right corner.\n\n35% into the clip: The image shows a grainy, tan/beige textured surface with a crosshair-style reticle pattern overlaid. A vertical line runs from top to bottom through the right-center, and a horizontal line runs across the lower-middle portion. Both lines have evenly spaced perpendicular tick marks forming small cross or plus shapes along their length, resembling a mil-dot scope reticle or a measurement scale. A left vertical black band borders the frame. Near the lower-center-right there is a small circular ring shape and a small dot. The surface has a mottled, speckled texture suggestive of paper or a wall, with lighting appearing brighter toward the upper center and darker at the edges.\n\n60% into the clip: A grainy, tan-and-beige photograph showing a crosshair reticle overlaid on an out-of-focus surface. A vertical line and a horizontal line intersect slightly left of center, each marked with evenly spaced tick marks (stadia/mil-dot style hash marks) extending outward. A thick black vertical bar occupies the left edge of the frame. In the lower portion, two small ring or circular shapes are visible against the mottled beige background. A faint arrow-like mark appears in the upper right corner. The overall texture is speckled and noisy, suggesting low light or high ISO.\n\n85% into the clip: A close-up photograph showing a tan or beige grainy surface marked with thin pale lines forming a reticle-like crosshair pattern. A vertical line runs near the center-left with evenly spaced tick marks (short perpendicular crosses), and a horizontal line runs across the middle of the frame also bearing regularly spaced tick marks. The lines intersect near the center. Two small circles (ring shapes) are visible in the lower portion of the image, one near the lower center-right and another at the bottom edge. A solid black vertical bar occupies the left edge of the frame. The surface shows uneven lighting with a brighter diffuse highlight toward the upper area and darker shading at the edges."
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "card_id": "bb61c203319b4b25",
+  "title": "DOW-UAP-PR075, \"09JUN2021 [Platform] observed UAP in the ECS\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:28:32.840029+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white video or sensor display screenshot with redactions",
+      "description": "A grayscale image resembling a targeting or sensor display showing a cloudy sky. A bright diagonal streak, possibly a contrail or cloud band, runs from lower left to upper right across the frame. Overlay reticle markers are visible, including a central crosshair with bracket lines, a letter 'N' near center-left with a small tick mark, and corner-style bracket markers in several positions. The frame is bordered by gray margins, and multiple black rectangular redaction boxes cover areas along the top, left side, and bottom of the image, obscuring text or data fields.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright diagonal streak crosses the sky from lower-left to upper-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is present near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears as overlay text left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes cover portions of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The main scene depicts a cloudy sky",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Corner bracket markers appear at several positions framing the view",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "78d12929a2b4ef4bc95ed1799e90322729599989f6e3f5d5d43f08979a5715c9"
+    },
+    {
+      "image_type": "black-and-white grainy surveillance/sensor still with redaction bars",
+      "description": "A grainy grayscale image resembling a thermal or infrared sensor frame showing a cloudy or hazy sky over a lighter, textured lower region that could be terrain or a sea surface. Lighter wispy cloud bands stretch horizontally across the middle. A crosshair or reticle mark appears near the center of the frame, and a smaller letter-like marking ('N') is visible to the left of center. Multiple solid black rectangular redaction bars cover portions of the frame, including areas along the top edge, upper-left and upper-right corners, left side, and lower areas. The image is framed by a lighter gray border on the left and right edges where several black bars overlay the margins.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale and grainy, consistent with a sensor or thermal camera still",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction bars are present at the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair or reticle marking appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Lighter cloud-like bands stretch horizontally across the middle of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A letter resembling 'N' is visible left of center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Gray vertical border panels frame the left and right sides of the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "78d12929a2b4ef4bc95ed1799e90322729599989f6e3f5d5d43f08979a5715c9"
+    },
+    {
+      "image_type": "green-tinted video frame with redaction blocks",
+      "description": "A landscape-oriented frame rendered in a monochrome green palette, resembling a targeting or surveillance display. The center shows a crosshair reticle formed by two horizontal tick marks and two short vertical bars, with corner brackets framing a central region. A small boxed letter 'N' appears left of center. Multiple solid black rectangles of varying sizes obscure areas along the top edge, upper-left, left side, upper-right, and bottom edge, consistent with redaction. The background is a smooth gradient of green with lighter and darker bands.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image has an overall green monochrome tint",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is present at the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small boxed letter 'N' is visible left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several solid black rectangles cover portions of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket markers frame a central area",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "78d12929a2b4ef4bc95ed1799e90322729599989f6e3f5d5d43f08979a5715c9"
+    },
+    {
+      "image_type": "black-and-white surveillance or sensor video still with redaction bars",
+      "description": "A grainy, low-resolution grayscale image resembling a thermal or infrared sensor/video frame. The scene shows a horizontally banded, textured surface fading from darker tones at the top to lighter, streaky areas toward the bottom, suggestive of clouds, water, or terrain. A small crosshair or reticle marker is visible near the center of the frame, and a smaller marker appears to the left of center. Several solid black rectangular bars of varying sizes overlay the edges and corners of the image, apparently covering or redacting portions, including the top center, upper left and right corners, left middle, and bottom corners.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair or reticle marker is present near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular bars overlay the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, low-resolution, pixelated texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The surface shows horizontal banding fading from dark to light bottom",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "78d12929a2b4ef4bc95ed1799e90322729599989f6e3f5d5d43f08979a5715c9"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling a targeting or sensor display showing a cloudy sky. A bright diagonal streak, possibly a contrail or cloud band, runs from lower left to upper right across the frame. Overlay reticle markers are visible, including a central crosshair with bracket lines, a letter 'N' near center-left with a small tick mark, and corner-style bracket markers in several positions. The frame is bordered by gray margins, and multiple black rectangular redaction boxes cover areas along the top, left side, and bottom of the image, obscuring text or data fields.\n\n35% into the clip: A grainy grayscale image resembling a thermal or infrared sensor frame showing a cloudy or hazy sky over a lighter, textured lower region that could be terrain or a sea surface. Lighter wispy cloud bands stretch horizontally across the middle. A crosshair or reticle mark appears near the center of the frame, and a smaller letter-like marking ('N') is visible to the left of center. Multiple solid black rectangular redaction bars cover portions of the frame, including areas along the top edge, upper-left and upper-right corners, left side, and lower areas. The image is framed by a lighter gray border on the left and right edges where several black bars overlay the margins.\n\n60% into the clip: A landscape-oriented frame rendered in a monochrome green palette, resembling a targeting or surveillance display. The center shows a crosshair reticle formed by two horizontal tick marks and two short vertical bars, with corner brackets framing a central region. A small boxed letter 'N' appears left of center. Multiple solid black rectangles of varying sizes obscure areas along the top edge, upper-left, left side, upper-right, and bottom edge, consistent with redaction. The background is a smooth gradient of green with lighter and darker bands.\n\n85% into the clip: A grainy, low-resolution grayscale image resembling a thermal or infrared sensor/video frame. The scene shows a horizontally banded, textured surface fading from darker tones at the top to lighter, streaky areas toward the bottom, suggestive of clouds, water, or terrain. A small crosshair or reticle marker is visible near the center of the frame, and a smaller marker appears to the left of center. Several solid black rectangular bars of varying sizes overlay the edges and corners of the image, apparently covering or redacting portions, including the top center, upper left and right corners, left middle, and bottom corners.\n\nVisible text:\nN"
+    }
+  ]
+}

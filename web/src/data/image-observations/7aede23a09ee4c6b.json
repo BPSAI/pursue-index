@@ -1,0 +1,231 @@
+{
+  "card_id": "7aede23a09ee4c6b",
+  "title": "DOW-UAP-PR043, Unresolved UAP Report, Africa, 2025",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:11:03.381134+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white aerial surveillance still (likely thermal/infrared sensor video frame)",
+      "description": "A high-altitude oblique aerial view in grayscale showing a hazy horizon with scattered clouds in the upper portion and a flat, arid terrain below. A large curved black area occupies the upper-left region, likely an obscuration or part of an aircraft structure, with the horizon arcing from upper-right down toward the center-left. The ground shows winding dry riverbeds or wadis, faint field patterns, and what appears to be a small cluster of structures or a compound in the lower-center. Cyan-colored overlay graphics are present: a crosshair/reticle in the center, an 'N' indicator to its right, and L-shaped corner brackets marking a framed region. Several solid black rectangular boxes (redactions or display masking) appear along the edges and corners of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is positioned near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets mark a rectangular region on the ground",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The upper-left area is a large curved black region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles appear at the image edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Winding dry riverbed or wadi channels are visible in the terrain",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small cluster of structures or compound is visible in the lower-center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Scattered clouds appear along the hazy horizon",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "1847cfc831b0a2299b070c958234a1679ebc719489a0eabe032b667eac65588f"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance still with cyan overlay graphics",
+      "description": "A grayscale aerial oblique view of a wide, flat landscape seen from high altitude, likely captured by an airborne camera. The upper-left portion of the frame is obscured by a large black curved region (possibly a cockpit or aperture obstruction), with the horizon and sky visible in the upper right showing patchy clouds. The ground below shows arid terrain with winding dark lines resembling dry riverbeds or drainage channels and faint road or track patterns. Near the lower center-left is a cluster of small rectangular structures and a walled compound. Cyan heads-up-display graphics are overlaid, including a crosshair/reticle near the center, corner bracket markers at several positions, and a 'N' letter indicating north direction. Several solid black rectangular bars (redactions) appear in the corners of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is present near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular bars appear in the corners, resembling redactions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The upper-left area is covered by a large black curved region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The terrain shows winding dark channel-like lines resembling dry riverbeds",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A cluster of small structures and a walled compound is visible in the lower center-left",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Clouds and a horizon are visible in the upper right of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is rendered in grayscale with cyan HUD graphics",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "1847cfc831b0a2299b070c958234a1679ebc719489a0eabe032b667eac65588f"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance still with cyan HUD overlay",
+      "description": "A grayscale oblique aerial view of a wide, flat landscape seen from high altitude, with the curved dark edge of the sky or a lens vignette occupying the upper-left portion of the frame. Below the horizon, clouds are visible in a hazy band, and the terrain shows a meandering river or dry drainage channel winding across arid plains. Near the lower center is a cluster of small rectangular structures resembling a compound, with scattered dots nearby suggesting buildings or vehicles. Cyan targeting-reticle graphics are overlaid: a crosshair in the center-left, corner brackets in several positions, and a letter 'N' near the center-right likely indicating a compass bearing. Several solid black rectangular boxes (apparent redactions) are placed over areas in the corners and edges of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is located near the center-left of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular boxes obscure portions of the corners and edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A meandering river or drainage channel crosses the lower portion of the terrain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cluster of small rectangular structures appears in the lower center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The upper-left area is a large dark region consistent with sky or lens vignette",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is monochrome except for the cyan overlay graphics",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "1847cfc831b0a2299b070c958234a1679ebc719489a0eabe032b667eac65588f"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance/sensor video still",
+      "description": "A grayscale oblique aerial image appearing to be from an airborne reconnaissance or targeting sensor, looking down and toward a hazy horizon with scattered clouds. The upper-left portion of the frame is a large black curved region (possibly the aircraft fuselage or sensor obstruction). The terrain below is flat, arid-looking ground crossed by branching dark lines resembling dry riverbeds or wadis. Near the lower-center-left is a rectangular walled compound or enclosure with small structures inside, and nearby clusters of small objects. Cyan-colored sensor overlay graphics are present, including a crosshair/reticle near the center, corner bracket markers, and the letter 'N' near the center-right. Several black rectangular blocks (redactions) are placed along the edges in the top-right, left, and bottom-right/bottom-left corners.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan to the right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large black curved region occupies the upper-left of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks (redactions) are along the edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A walled rectangular compound with structures is visible in the lower-center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Branching dark lines across the terrain resemble dry riverbeds",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is monochrome (grayscale) with cyan overlay graphics",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Scattered clouds appear near the horizon",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "1847cfc831b0a2299b070c958234a1679ebc719489a0eabe032b667eac65588f"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A high-altitude oblique aerial view in grayscale showing a hazy horizon with scattered clouds in the upper portion and a flat, arid terrain below. A large curved black area occupies the upper-left region, likely an obscuration or part of an aircraft structure, with the horizon arcing from upper-right down toward the center-left. The ground shows winding dry riverbeds or wadis, faint field patterns, and what appears to be a small cluster of structures or a compound in the lower-center. Cyan-colored overlay graphics are present: a crosshair/reticle in the center, an 'N' indicator to its right, and L-shaped corner brackets marking a framed region. Several solid black rectangular boxes (redactions or display masking) appear along the edges and corners of the frame.\n\n35% into the clip: A grayscale aerial oblique view of a wide, flat landscape seen from high altitude, likely captured by an airborne camera. The upper-left portion of the frame is obscured by a large black curved region (possibly a cockpit or aperture obstruction), with the horizon and sky visible in the upper right showing patchy clouds. The ground below shows arid terrain with winding dark lines resembling dry riverbeds or drainage channels and faint road or track patterns. Near the lower center-left is a cluster of small rectangular structures and a walled compound. Cyan heads-up-display graphics are overlaid, including a crosshair/reticle near the center, corner bracket markers at several positions, and a 'N' letter indicating north direction. Several solid black rectangular bars (redactions) appear in the corners of the frame.\n\n60% into the clip: A grayscale oblique aerial view of a wide, flat landscape seen from high altitude, with the curved dark edge of the sky or a lens vignette occupying the upper-left portion of the frame. Below the horizon, clouds are visible in a hazy band, and the terrain shows a meandering river or dry drainage channel winding across arid plains. Near the lower center is a cluster of small rectangular structures resembling a compound, with scattered dots nearby suggesting buildings or vehicles. Cyan targeting-reticle graphics are overlaid: a crosshair in the center-left, corner brackets in several positions, and a letter 'N' near the center-right likely indicating a compass bearing. Several solid black rectangular boxes (apparent redactions) are placed over areas in the corners and edges of the image.\n\n85% into the clip: A grayscale oblique aerial image appearing to be from an airborne reconnaissance or targeting sensor, looking down and toward a hazy horizon with scattered clouds. The upper-left portion of the frame is a large black curved region (possibly the aircraft fuselage or sensor obstruction). The terrain below is flat, arid-looking ground crossed by branching dark lines resembling dry riverbeds or wadis. Near the lower-center-left is a rectangular walled compound or enclosure with small structures inside, and nearby clusters of small objects. Cyan-colored sensor overlay graphics are present, including a crosshair/reticle near the center, corner bracket markers, and the letter 'N' near the center-right. Several black rectangular blocks (redactions) are placed along the edges in the top-right, left, and bottom-right/bottom-left corners.\n\nVisible text:\nN"
+    }
+  ]
+}

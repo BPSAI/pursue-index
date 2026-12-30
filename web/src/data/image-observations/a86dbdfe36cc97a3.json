@@ -1,0 +1,196 @@
+{
+  "card_id": "a86dbdfe36cc97a3",
+  "title": "DOW-UAP-PR140, Unresolved UAP Report, Middle East, 2022",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:59:50.597527+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "color surveillance or targeting video still frame",
+      "description": "A grainy, low-quality video frame showing a hazy gray and tan textured surface that resembles clouds, smoke, or terrain viewed through an optical sensor. Green digital overlay graphics are present, including a small crosshair reticle near the center and L-shaped corner brackets at four points framing a central region. Several solid black rectangular blocks obscure parts of the image, notably at the top edge, center-right, and lower-center, as well as black borders along the left, top, and bottom edges. The lower-left area contains darker patches. The overall image is pixelated with compression artifacts and digital noise.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A green crosshair reticle is visible near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Green L-shaped corner brackets appear framing a region of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure portions of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a hazy gray and tan textured surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grainy with visible compression and pixelation artifacts",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Darker patches appear in the lower-left portion of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "a3bdbabd9014bb65c6a84c60adcf62326b6c6200388768408280edfab883f588"
+    },
+    {
+      "image_type": "grayscale targeting/surveillance video still frame",
+      "description": "A grainy, low-contrast grayscale image resembling a thermal or electro-optical sensor feed. The frame has a mottled gray background with diagonal streaking and texture. A cyan crosshair reticle is positioned near the center, with cyan corner bracket markers at the four corners of a tracking box area. A small dark blurred object is visible to the left of center. Several solid black rectangular blocks appear around the edges and overlapping the center, partially obscuring portions of the scene. A faint cyan character resembling 'N' appears near the bottom center.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets appear at four points framing a region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks overlay parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a grainy, mottled texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark blurred object is visible left of center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A cyan character resembling 'N' appears near the bottom center",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "a3bdbabd9014bb65c6a84c60adcf62326b6c6200388768408280edfab883f588"
+    },
+    {
+      "image_type": "color targeting/surveillance screen capture with overlay reticle",
+      "description": "A grainy color image dominated by warm tan, peach, and orange hues with a yellowish-green cast toward the left edge, suggesting a sensor or infrared/electro-optical camera view. A green crosshair reticle made of four short line segments is centered in the frame, with teal L-shaped corner brackets positioned near the four corners of a central framing box. Several solid black rectangular blocks appear scattered around the edges and interior of the image, including two black squares near the center, and larger black regions at the corners and top edge, likely redactions or obscured areas. The overall texture is noisy and speckled, and a small dark speck is visible left of center.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A green crosshair reticle of four separate line segments is at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Teal L-shaped corner brackets frame a rectangular area in the central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear at the edges and interior of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background has warm tan and orange tones with a yellow-green gradient on the left",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is heavily grainy and speckled",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark speck is visible left of center",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "a3bdbabd9014bb65c6a84c60adcf62326b6c6200388768408280edfab883f588"
+    },
+    {
+      "image_type": "grayscale targeting/surveillance video still",
+      "description": "A low-contrast, grainy grayscale image resembling a targeting or sensor camera feed. The frame shows a mottled gray surface with streaky horizontal textures and scattered darker and lighter patches, giving a cloudy or terrain-like appearance. A central teal crosshair reticle marks the middle of the frame, with four teal L-shaped corner brackets positioned near the image corners forming a tracking box. Several solid black rectangular blocks of varying sizes interrupt the image along the top edge, left side, and center-lower areas, appearing as redactions or data dropouts. No distinct objects, vehicles, or people are clearly identifiable.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A teal crosshair reticle is present at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four teal L-shaped corner brackets form a bounding box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale and grainy with low contrast",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The surface shows streaky horizontal textures with light and dark patches",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "a3bdbabd9014bb65c6a84c60adcf62326b6c6200388768408280edfab883f588"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy, low-quality video frame showing a hazy gray and tan textured surface that resembles clouds, smoke, or terrain viewed through an optical sensor. Green digital overlay graphics are present, including a small crosshair reticle near the center and L-shaped corner brackets at four points framing a central region. Several solid black rectangular blocks obscure parts of the image, notably at the top edge, center-right, and lower-center, as well as black borders along the left, top, and bottom edges. The lower-left area contains darker patches. The overall image is pixelated with compression artifacts and digital noise.\n\n35% into the clip: A grainy, low-contrast grayscale image resembling a thermal or electro-optical sensor feed. The frame has a mottled gray background with diagonal streaking and texture. A cyan crosshair reticle is positioned near the center, with cyan corner bracket markers at the four corners of a tracking box area. A small dark blurred object is visible to the left of center. Several solid black rectangular blocks appear around the edges and overlapping the center, partially obscuring portions of the scene. A faint cyan character resembling 'N' appears near the bottom center.\n\n60% into the clip: A grainy color image dominated by warm tan, peach, and orange hues with a yellowish-green cast toward the left edge, suggesting a sensor or infrared/electro-optical camera view. A green crosshair reticle made of four short line segments is centered in the frame, with teal L-shaped corner brackets positioned near the four corners of a central framing box. Several solid black rectangular blocks appear scattered around the edges and interior of the image, including two black squares near the center, and larger black regions at the corners and top edge, likely redactions or obscured areas. The overall texture is noisy and speckled, and a small dark speck is visible left of center.\n\n85% into the clip: A low-contrast, grainy grayscale image resembling a targeting or sensor camera feed. The frame shows a mottled gray surface with streaky horizontal textures and scattered darker and lighter patches, giving a cloudy or terrain-like appearance. A central teal crosshair reticle marks the middle of the frame, with four teal L-shaped corner brackets positioned near the image corners forming a tracking box. Several solid black rectangular blocks of varying sizes interrupt the image along the top edge, left side, and center-lower areas, appearing as redactions or data dropouts. No distinct objects, vehicles, or people are clearly identifiable.\n\nVisible text:\nN"
+    }
+  ]
+}

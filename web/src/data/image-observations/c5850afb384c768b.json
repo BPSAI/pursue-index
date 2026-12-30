@@ -1,0 +1,206 @@
+{
+  "card_id": "c5850afb384c768b",
+  "title": "DOW-UAP-PR048, Unresolved UAP Report, INDOPACOM, 2024",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:13:55.668157+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale digital imaging/sensor frame with magenta overlay graphics",
+      "description": "A grainy, grayscale image resembling a night-vision or astronomical sensor display, showing a noisy field that gradates from lighter gray at top to darker gray toward the bottom. Scattered small bright and dark speckles appear throughout, consistent with image noise or faint point sources. Magenta overlay graphics are superimposed: a crosshair reticle near the center, four right-angle corner brackets forming a rectangular framing region, and the letter 'N' in the upper-middle area. Several solid black rectangles of varying sizes appear in the corners and along the top edge, resembling redaction blocks or cropped/masked regions. A thin partial frame or border is visible at the edges.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A magenta crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The magenta letter 'N' appears in the upper-middle portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four magenta right-angle corner brackets frame a rectangular region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear in the corners and top edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, noisy grayscale texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background brightness gradates from lighter at top to darker at bottom",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "bd1f002f45052b12ee067455a0a4b589b0bdaed40d75874d8da8fbf64eae8dd1"
+    },
+    {
+      "image_type": "grayscale astronomical or surveillance-style image with magenta overlay markings",
+      "description": "A mostly grayscale image showing a mottled, grainy field that brightens from darker tones at lower left to a bright glowing region at upper right, with scattered small bright specks resembling stars or noise. Overlaid in magenta are a central crosshair reticle, four corner L-shaped bracket markers forming a rectangular frame, the letter 'N' near the upper center, and a partially visible character at the left edge. Several solid black rectangular blocks of varying sizes appear in the corners and along the top edge, apparently masking or redacting portions of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A magenta crosshair reticle is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four magenta L-shaped corner brackets form a rectangular boundary",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The magenta letter 'N' appears in the upper center portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles are present in the corners and top edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background brightens toward the upper right corner",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Numerous small bright dots are scattered across the grainy background",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is predominantly grayscale with magenta-colored overlays",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "bd1f002f45052b12ee067455a0a4b589b0bdaed40d75874d8da8fbf64eae8dd1"
+    },
+    {
+      "image_type": "grainy black-and-white surveillance or thermal-style still with overlaid targeting graphics",
+      "description": "A high-contrast, noisy monochrome image showing multiple three-bladed wind turbines rising from a hazy surface, likely over water or flat terrain. At least six turbine towers with rotor blades are visible across the frame, appearing in silhouette against a lighter grey background. The image has a video-feed appearance with magenta reticle brackets forming a rectangular frame, a central crosshair marker, and a magenta letter 'N' near the upper-center. Several solid black rectangles of varying sizes are placed over the corners and edges, apparently redacting or masking portions of the image. The surface below shows mottled grey textures and scattered bright speckles consistent with sensor noise.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "Multiple wind turbines with three blades are visible in the scene",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta crosshair/reticle is present near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta letter 'N' appears in the upper-center area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks mask several corners and edges of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grainy with high sensor noise and bright speckles",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Magenta corner bracket markers form a rectangular overlay frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall image is monochrome grey apart from the magenta graphics",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "bd1f002f45052b12ee067455a0a4b589b0bdaed40d75874d8da8fbf64eae8dd1"
+    },
+    {
+      "image_type": "grayscale sensor or telescope display with overlay graphics",
+      "description": "A grainy black-and-white image resembling an electro-optical or astronomical sensor display showing a mottled gray field that brightens toward the upper left and darkens toward the center and lower right. Several small bright points are scattered across the frame, with one notably bright dot near the center-right. Magenta overlay graphics appear over the image: a crosshair reticle (four tick marks forming a cross) near the center-left, four right-angle corner brackets framing a rectangular region, and the letter 'N' in the upper-center area. Faint dark streaks or scratch-like lines appear in the lower and right portions. Multiple solid black rectangular blocks are overlaid at the corners and edges, apparently masking or redacting regions of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a grainy, noisy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta crosshair reticle is positioned near the center-left of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Magenta right-angle corner brackets frame a region of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in magenta in the upper-center area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several solid black rectangular blocks are present at the corners and edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright point of light appears near the center-right of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Faint dark linear streaks appear in the lower and right portions",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "bd1f002f45052b12ee067455a0a4b589b0bdaed40d75874d8da8fbf64eae8dd1"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy, grayscale image resembling a night-vision or astronomical sensor display, showing a noisy field that gradates from lighter gray at top to darker gray toward the bottom. Scattered small bright and dark speckles appear throughout, consistent with image noise or faint point sources. Magenta overlay graphics are superimposed: a crosshair reticle near the center, four right-angle corner brackets forming a rectangular framing region, and the letter 'N' in the upper-middle area. Several solid black rectangles of varying sizes appear in the corners and along the top edge, resembling redaction blocks or cropped/masked regions. A thin partial frame or border is visible at the edges.\n\n35% into the clip: A mostly grayscale image showing a mottled, grainy field that brightens from darker tones at lower left to a bright glowing region at upper right, with scattered small bright specks resembling stars or noise. Overlaid in magenta are a central crosshair reticle, four corner L-shaped bracket markers forming a rectangular frame, the letter 'N' near the upper center, and a partially visible character at the left edge. Several solid black rectangular blocks of varying sizes appear in the corners and along the top edge, apparently masking or redacting portions of the frame.\n\n60% into the clip: A high-contrast, noisy monochrome image showing multiple three-bladed wind turbines rising from a hazy surface, likely over water or flat terrain. At least six turbine towers with rotor blades are visible across the frame, appearing in silhouette against a lighter grey background. The image has a video-feed appearance with magenta reticle brackets forming a rectangular frame, a central crosshair marker, and a magenta letter 'N' near the upper-center. Several solid black rectangles of varying sizes are placed over the corners and edges, apparently redacting or masking portions of the image. The surface below shows mottled grey textures and scattered bright speckles consistent with sensor noise.\n\n85% into the clip: A grainy black-and-white image resembling an electro-optical or astronomical sensor display showing a mottled gray field that brightens toward the upper left and darkens toward the center and lower right. Several small bright points are scattered across the frame, with one notably bright dot near the center-right. Magenta overlay graphics appear over the image: a crosshair reticle (four tick marks forming a cross) near the center-left, four right-angle corner brackets framing a rectangular region, and the letter 'N' in the upper-center area. Faint dark streaks or scratch-like lines appear in the lower and right portions. Multiple solid black rectangular blocks are overlaid at the corners and edges, apparently masking or redacting regions of the image.\n\nVisible text:\nN"
+    }
+  ]
+}

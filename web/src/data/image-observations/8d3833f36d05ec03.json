@@ -1,0 +1,186 @@
+{
+  "card_id": "8d3833f36d05ec03",
+  "title": "DOW-UAP-PR049, Unresolved UAP Report, Department of the Army, 2026",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:14:31.703713+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "dark surveillance/night-vision style photograph with overlay markings",
+      "description": "A predominantly black frame suggesting a nighttime scene captured through an optical or electro-optical sensor. White L-shaped corner brackets mark a central framing region. A crosshair reticle made of four small line segments appears near the center. A single white letter 'N' is positioned right of center. In the right-middle portion of the frame are two bright white point-light blobs with a faint horizontal glow or reflection streak extending to the left, standing out against the dark background. The rest of the image is near-uniform darkness with slight sensor noise.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is almost entirely black/dark",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White L-shaped corner brackets frame a central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is visible near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two bright white light sources appear in the right-middle region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint horizontal glow extends left from the bright lights",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "dbf0b1a061cc741f88818ac9c938d6752fb5d1c0a3e729b1e6b42f4e859f472f"
+    },
+    {
+      "image_type": "black-and-white video or sensor display frame with redactions",
+      "description": "A dark gray, low-contrast rectangular frame resembling a targeting or surveillance sensor display. Near the center is a crosshair reticle formed by short tick marks, with a small cluster of light and dark dots just above and to the right of it. The letter 'N' appears in white to the right of center. Corner bracket markers frame an inner rectangular region. Numerous solid black rectangular blocks, apparently redactions or overlays, are positioned along the top, left, right edges, and lower corners, obscuring portions where text or readouts would normally appear.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A crosshair reticle is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in white right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the image edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket markers frame an inner region of the display",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall image is dark gray and low contrast",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small cluster of light and dark dots is near the center crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "dbf0b1a061cc741f88818ac9c938d6752fb5d1c0a3e729b1e6b42f4e859f472f"
+    },
+    {
+      "image_type": "dark surveillance/targeting display screenshot with redactions",
+      "description": "A very dark, nearly black image resembling an electro-optical or infrared targeting display. Near the center is a white crosshair reticle made of four tick marks forming a cross with a gap at the center. Just to the left of the crosshair are two small bright white dots. The letter 'N' appears in white to the right of center, roughly mid-frame. Thin white corner brackets mark a rectangular tracking box or frame region (upper-left, upper-right, lower-left, lower-right corners visible). Several solid black rectangles of various sizes are overlaid at the edges and corners, appearing to be redaction blocks, including large ones at upper-left, mid-left, top-center, right side, and bottom corners. Faint grayish cloud-like or noise texture is visible in the darker background, especially toward the upper left.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A white crosshair reticle with a central gap is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small bright white dots appear just left of the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is displayed in white to the right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White corner brackets mark a rectangular frame region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction blocks are present at the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall background is very dark, nearly black",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "dbf0b1a061cc741f88818ac9c938d6752fb5d1c0a3e729b1e6b42f4e859f472f"
+    },
+    {
+      "image_type": "black-and-white abstract graphic with solid rectangles",
+      "description": "A white background scattered with several solid black rectangles of varying sizes and proportions. In the upper-left area is a small vertical rectangle, with a larger vertical rectangle below it near the left edge. At the top center is a wide horizontal rectangle with a smaller rectangle protruding below its center, forming a T-like or stepped shape. On the right side near the top is a horizontal rectangle with a smaller vertical rectangle attached below its right portion. The lower-right contains two stacked horizontal bars. Near the bottom-left are two small horizontal rectangles side by side. The shapes resemble redacted or blacked-out blocks on an otherwise blank page.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image contains multiple solid black rectangular shapes on a white background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A wide horizontal black bar is positioned at the top center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small horizontal rectangles appear near the bottom-left corner",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two stacked horizontal bars appear in the lower-right region",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "dbf0b1a061cc741f88818ac9c938d6752fb5d1c0a3e729b1e6b42f4e859f472f"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A predominantly black frame suggesting a nighttime scene captured through an optical or electro-optical sensor. White L-shaped corner brackets mark a central framing region. A crosshair reticle made of four small line segments appears near the center. A single white letter 'N' is positioned right of center. In the right-middle portion of the frame are two bright white point-light blobs with a faint horizontal glow or reflection streak extending to the left, standing out against the dark background. The rest of the image is near-uniform darkness with slight sensor noise.\n\n35% into the clip: A dark gray, low-contrast rectangular frame resembling a targeting or surveillance sensor display. Near the center is a crosshair reticle formed by short tick marks, with a small cluster of light and dark dots just above and to the right of it. The letter 'N' appears in white to the right of center. Corner bracket markers frame an inner rectangular region. Numerous solid black rectangular blocks, apparently redactions or overlays, are positioned along the top, left, right edges, and lower corners, obscuring portions where text or readouts would normally appear.\n\n60% into the clip: A very dark, nearly black image resembling an electro-optical or infrared targeting display. Near the center is a white crosshair reticle made of four tick marks forming a cross with a gap at the center. Just to the left of the crosshair are two small bright white dots. The letter 'N' appears in white to the right of center, roughly mid-frame. Thin white corner brackets mark a rectangular tracking box or frame region (upper-left, upper-right, lower-left, lower-right corners visible). Several solid black rectangles of various sizes are overlaid at the edges and corners, appearing to be redaction blocks, including large ones at upper-left, mid-left, top-center, right side, and bottom corners. Faint grayish cloud-like or noise texture is visible in the darker background, especially toward the upper left.\n\n85% into the clip: A white background scattered with several solid black rectangles of varying sizes and proportions. In the upper-left area is a small vertical rectangle, with a larger vertical rectangle below it near the left edge. At the top center is a wide horizontal rectangle with a smaller rectangle protruding below its center, forming a T-like or stepped shape. On the right side near the top is a horizontal rectangle with a smaller vertical rectangle attached below its right portion. The lower-right contains two stacked horizontal bars. Near the bottom-left are two small horizontal rectangles side by side. The shapes resemble redacted or blacked-out blocks on an otherwise blank page.\n\nVisible text:\nN"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "card_id": "a0c6bbafa1b45010",
+  "title": "DOW-UAP-PR024, Unresolved UAP Report, Middle East, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:05:18.739190+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white grayscale image with crosshair overlay",
+      "description": "A grayscale image appearing as a rotated/tilted frame set against a solid black background, giving it a diamond or skewed quadrilateral shape. The central area shows a smooth, grainy gray gradient that is lighter toward the bottom and darker toward the top, resembling a textured or cloudy surface. A thin crosshair (reticle) made of two intersecting lines forms a cross near the center of the image. Near the lower portion are three black rectangular shapes: a small square on the left, a larger square in the center-left, and a small rectangle on the right. There is no legible text visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A crosshair/reticle marking is present near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image frame is tilted, forming a diamond-like shape over a black background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Three black rectangular blocks appear in the lower portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The gray area shows a gradient, lighter at the bottom and darker at the top",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, noisy texture",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "24bc367775b993de6bc35e4d31b3d97a9b48b50ddf6c92c31176182c9ee43435"
+    },
+    {
+      "image_type": "black-and-white image (grayscale, possibly a sensor or telescope frame)",
+      "description": "A grayscale image on a black background showing a rotated, roughly rectangular gray field that fills most of the frame. The gray surface has a mottled, cloudy or textured appearance with subtle horizontal banding and varying brightness, lighter toward the lower portion. Near the center is a thin crosshair (reticle) formed by intersecting horizontal and vertical lines. In the lower-left to lower-center area there are three solid black geometric shapes: a larger black square, a smaller black square to its left, and another small black square to the right. The corners of the frame are black where the rotated gray field does not reach.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A thin crosshair/reticle is present near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Three solid black square shapes appear in the lower portion of the gray field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The gray field is rotated relative to the frame, leaving black triangular corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The gray surface has a mottled, cloudy texture with horizontal banding",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "24bc367775b993de6bc35e4d31b3d97a9b48b50ddf6c92c31176182c9ee43435"
+    },
+    {
+      "image_type": "black-and-white grainy image (possibly sensor or surveillance imagery)",
+      "description": "A grayscale, grainy image showing a mottled gray field with diffuse wavy or cloud-like texture, rotated slightly so that black triangular borders frame the corners against a solid black background. Near the center is a crosshair-style reticle with horizontal and vertical lines and a small rectangular box above the intersection. In the lower portion of the frame are three solid black geometric shapes: a small square on the left, a larger square just to its right, and a small horizontal rectangle toward the right side.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is predominantly grayscale with a grainy, noisy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle with a small rectangular box is positioned near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Three solid black geometric shapes appear in the lower half of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The gray field is rotated, creating black triangular corners against a black background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The gray area shows diffuse wavy or cloud-like tonal variation",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "24bc367775b993de6bc35e4d31b3d97a9b48b50ddf6c92c31176182c9ee43435"
+    },
+    {
+      "image_type": "black-and-white grayscale image with targeting overlay",
+      "description": "A grayscale image, rotated slightly so its edges form a tilted rectangle against a black background. The central area shows a mottled, grainy gray texture resembling clouds or a hazy surface. Near the center is a crosshair reticle consisting of intersecting horizontal and vertical lines with a small rectangular box at the center enclosing a tiny shape. In the lower portion of the frame are several solid black rectangular shapes of varying sizes, including a larger square and two smaller rectangles. No legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A crosshair reticle with a central box is positioned near the middle of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, mottled gray texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image frame is rotated at an angle within a black border",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several solid black rectangular shapes appear in the lower part of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "24bc367775b993de6bc35e4d31b3d97a9b48b50ddf6c92c31176182c9ee43435"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image appearing as a rotated/tilted frame set against a solid black background, giving it a diamond or skewed quadrilateral shape. The central area shows a smooth, grainy gray gradient that is lighter toward the bottom and darker toward the top, resembling a textured or cloudy surface. A thin crosshair (reticle) made of two intersecting lines forms a cross near the center of the image. Near the lower portion are three black rectangular shapes: a small square on the left, a larger square in the center-left, and a small rectangle on the right. There is no legible text visible.\n\n35% into the clip: A grayscale image on a black background showing a rotated, roughly rectangular gray field that fills most of the frame. The gray surface has a mottled, cloudy or textured appearance with subtle horizontal banding and varying brightness, lighter toward the lower portion. Near the center is a thin crosshair (reticle) formed by intersecting horizontal and vertical lines. In the lower-left to lower-center area there are three solid black geometric shapes: a larger black square, a smaller black square to its left, and another small black square to the right. The corners of the frame are black where the rotated gray field does not reach.\n\n60% into the clip: A grayscale, grainy image showing a mottled gray field with diffuse wavy or cloud-like texture, rotated slightly so that black triangular borders frame the corners against a solid black background. Near the center is a crosshair-style reticle with horizontal and vertical lines and a small rectangular box above the intersection. In the lower portion of the frame are three solid black geometric shapes: a small square on the left, a larger square just to its right, and a small horizontal rectangle toward the right side.\n\n85% into the clip: A grayscale image, rotated slightly so its edges form a tilted rectangle against a black background. The central area shows a mottled, grainy gray texture resembling clouds or a hazy surface. Near the center is a crosshair reticle consisting of intersecting horizontal and vertical lines with a small rectangular box at the center enclosing a tiny shape. In the lower portion of the frame are several solid black rectangular shapes of varying sizes, including a larger square and two smaller rectangles. No legible text is present."
+    }
+  ]
+}

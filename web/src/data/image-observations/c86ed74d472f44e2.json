@@ -1,0 +1,196 @@
+{
+  "card_id": "c86ed74d472f44e2",
+  "title": "DOW-UAP-PR104, Unresolved UAP Report, Yellow Sea, 2025",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:44:47.704336+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale infrared/thermal targeting video still",
+      "description": "A grayscale thermal or infrared surveillance image showing a hazy, grainy flat field of view with a mottled gray texture resembling ground or water. In the center is a dark cross-shaped object with radiating arms, bracketed by cyan targeting reticle corner marks and a crosshair with tick marks. Additional cyan L-shaped corner brackets frame a larger rectangular field-of-view box across the image. A cyan letter 'N' appears right of center, likely a directional/north indicator. Several solid black rectangular boxes (redactions or overlay masks) are placed along the top, left, and bottom-right edges. A faint 'N' or similar marking is partly visible in the top-right corner.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale with a grainy thermal/infrared appearance",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan targeting reticle with crosshair brackets is centered on a dark cross-shaped object",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' is displayed to the right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular boxes appear along the edges of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets frame a larger field-of-view region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central object has radiating arms forming a star or X shape",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "013f24dad51789b230866806524bdf406f7d06a5528754f9bdb3609c28d84507"
+    },
+    {
+      "image_type": "grayscale infrared/thermal targeting video still",
+      "description": "A grayscale thermal or infrared sensor image showing a wide, hazy gray field of view divided roughly into lighter upper and darker lower bands, suggesting a horizon or terrain gradient. In the center is a dark star-shaped or spider-like thermal signature with radiating streaks and a vertical line extending downward, enclosed by cyan targeting brackets forming a reticle. Additional cyan corner brackets mark the four corners of an inner rectangular frame, and a cyan letter 'N' appears to the right of center. Numerous black rectangular redaction or overlay boxes cover portions of the image along the top edge, corners, left side, and lower areas, obscuring display text or markings.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale consistent with thermal/IR imagery",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan targeting reticle with brackets is centered on a dark thermal signature",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular boxes obscure areas along the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets mark an inner rectangular frame boundary",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central object shows radiating streaks forming a star/spider shape",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "013f24dad51789b230866806524bdf406f7d06a5528754f9bdb3609c28d84507"
+    },
+    {
+      "image_type": "grayscale infrared/thermal targeting video still with overlay graphics",
+      "description": "A low-contrast grayscale image resembling a thermal or infrared sensor feed. The frame shows a hazy, textured gray field with a bright elongated hot spot near the center, surrounded by dark radiating streaks forming a star or cross-like diffraction pattern. Cyan-colored overlay graphics include corner brackets at the four edges of a central reticle, a crosshair tracking box over the central hot spot, and a cyan letter 'N' on the right-center. Several solid black rectangular boxes of varying sizes are placed around the edges and corners of the frame, appearing to redact or mask portions of the image. A thin gray border frames the entire image, and faint text appears in the upper-right corner.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale with a hazy, low-contrast appearance typical of thermal imaging",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright hot spot with radiating dark streaks is located at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets and a crosshair targeting box are overlaid on the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears at the right-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles cover portions of the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin gray rectangular border frames the entire image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Faint illegible text is present in the upper-right corner",
+          "kind": "observation",
+          "confidence": "low"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "013f24dad51789b230866806524bdf406f7d06a5528754f9bdb3609c28d84507"
+    },
+    {
+      "image_type": "grayscale surveillance/targeting video still with overlay graphics",
+      "description": "A grayscale image resembling a thermal or electro-optical sensor feed showing a flat, textured surface in shades of gray. Near the center is a dark, star-shaped or spider-like object with radiating thin dark lines extending outward in several directions. Cyan targeting reticle brackets surround this central dark feature, and additional cyan corner brackets mark a larger rectangular frame area in the scene. A cyan letter 'N' appears in the right-center region, likely a compass or directional indicator. Several black rectangular redaction boxes of varying sizes are placed over the top edge, left side, lower-right corner, and lower-left corner of the image, obscuring content. A partial redaction near the top-right corner partly covers overlay text.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale tones.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark star- or spider-shaped object with radiating lines is located near the center.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan targeting reticle brackets surround the central object.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears in the right-center area.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes cover portions of the image edges and corners.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets outline a larger rectangular region in the frame.",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "013f24dad51789b230866806524bdf406f7d06a5528754f9bdb3609c28d84507"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale thermal or infrared surveillance image showing a hazy, grainy flat field of view with a mottled gray texture resembling ground or water. In the center is a dark cross-shaped object with radiating arms, bracketed by cyan targeting reticle corner marks and a crosshair with tick marks. Additional cyan L-shaped corner brackets frame a larger rectangular field-of-view box across the image. A cyan letter 'N' appears right of center, likely a directional/north indicator. Several solid black rectangular boxes (redactions or overlay masks) are placed along the top, left, and bottom-right edges. A faint 'N' or similar marking is partly visible in the top-right corner.\n\n35% into the clip: A grayscale thermal or infrared sensor image showing a wide, hazy gray field of view divided roughly into lighter upper and darker lower bands, suggesting a horizon or terrain gradient. In the center is a dark star-shaped or spider-like thermal signature with radiating streaks and a vertical line extending downward, enclosed by cyan targeting brackets forming a reticle. Additional cyan corner brackets mark the four corners of an inner rectangular frame, and a cyan letter 'N' appears to the right of center. Numerous black rectangular redaction or overlay boxes cover portions of the image along the top edge, corners, left side, and lower areas, obscuring display text or markings.\n\n60% into the clip: A low-contrast grayscale image resembling a thermal or infrared sensor feed. The frame shows a hazy, textured gray field with a bright elongated hot spot near the center, surrounded by dark radiating streaks forming a star or cross-like diffraction pattern. Cyan-colored overlay graphics include corner brackets at the four edges of a central reticle, a crosshair tracking box over the central hot spot, and a cyan letter 'N' on the right-center. Several solid black rectangular boxes of varying sizes are placed around the edges and corners of the frame, appearing to redact or mask portions of the image. A thin gray border frames the entire image, and faint text appears in the upper-right corner.\n\n85% into the clip: A grayscale image resembling a thermal or electro-optical sensor feed showing a flat, textured surface in shades of gray. Near the center is a dark, star-shaped or spider-like object with radiating thin dark lines extending outward in several directions. Cyan targeting reticle brackets surround this central dark feature, and additional cyan corner brackets mark a larger rectangular frame area in the scene. A cyan letter 'N' appears in the right-center region, likely a compass or directional indicator. Several black rectangular redaction boxes of varying sizes are placed over the top edge, left side, lower-right corner, and lower-left corner of the image, obscuring content. A partial redaction near the top-right corner partly covers overlay text.\n\nVisible text:\nN"
+    }
+  ]
+}

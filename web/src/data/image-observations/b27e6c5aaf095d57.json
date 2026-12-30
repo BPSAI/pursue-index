@@ -1,0 +1,181 @@
+{
+  "card_id": "b27e6c5aaf095d57",
+  "title": "DOW-UAP-PR030, Unresolved UAP Report, Middle East, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:06:54.675198+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale aerial/surveillance video still with overlay",
+      "description": "A grayscale overhead surveillance-style image showing a mottled light-gray terrain surface with scattered dark spots and textured patches. A green crosshair/reticle targeting marker is centered on the image, framing a small dark object near the center. Numerous black rectangular redaction boxes cover areas along the top edge, left side, bottom, and lower-right corner where overlay text or data would normally appear. No legible text remains visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A green crosshair targeting reticle is positioned at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark object is located within the crosshair at the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction blocks cover the top, sides, and bottom of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background depicts a textured gray terrain with scattered dark marks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is in grayscale with no legible text visible",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "4bed987d27b35fb805f12c1180dba8014f61d7eb7a227e2d2d6dda3e23252a50"
+    },
+    {
+      "image_type": "black-and-white aerial/targeting surveillance still with overlay graphics",
+      "description": "A grayscale overhead view of a textured ground surface showing mottled light and dark patches, possibly dirt, debris, or terrain. In the center is a green targeting reticle consisting of a vertical and horizontal crosshair with tick marks, surrounding a small red dot marker. Numerous black rectangular redaction boxes of varying sizes are placed along the top edge, left edge, bottom edge, and lower-right corner, obscuring portions of the image that likely contained overlay text or data. The surface near the center shows darker smudges and scattered small specks against the predominantly gray background.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A green crosshair/reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red dot marker is located at the center near the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale except for the green and red overlay graphics",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes cover the edges of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a textured ground surface with light and dark patches",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "4bed987d27b35fb805f12c1180dba8014f61d7eb7a227e2d2d6dda3e23252a50"
+    },
+    {
+      "image_type": "black-and-white aerial/surveillance video still with overlay graphics",
+      "description": "A grayscale aerial or overhead surveillance view of a flat, textured ground surface showing mottled light and dark patches, scattered dark spots, and faint streak marks. At the center is a green targeting reticle consisting of crosshairs with tick marks, surrounding a small red dot and tiny green markers. Numerous solid black rectangular redaction bars of varying sizes are placed around the edges and lower portion of the frame, obscuring parts of the image. No text is legible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A green crosshair targeting reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small red dot appears near the center of the reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is predominantly grayscale depicting a ground surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction bars are present along the edges and bottom",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The ground shows scattered dark spots and mottled texture",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "4bed987d27b35fb805f12c1180dba8014f61d7eb7a227e2d2d6dda3e23252a50"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance/targeting still with redaction bars",
+      "description": "A grayscale overhead image showing a mottled, dusty terrain with scattered dark spots, debris, and lighter patches. At the center is a green targeting crosshair reticle with tick marks, surrounding a small area that includes a faint orange/brown discoloration suggesting heat or a disturbance. Numerous solid black rectangular redaction bars of varying sizes are overlaid across the top edge, left side, and bottom portions of the frame, obscuring parts of the image. No text or numerical overlays are legible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A green crosshair targeting reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction bars cover edges and corners of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is predominantly grayscale depicting textured ground terrain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small orange/brown colored spot appears near the center of the reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text or numeric overlays are visible",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "4bed987d27b35fb805f12c1180dba8014f61d7eb7a227e2d2d6dda3e23252a50"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale overhead surveillance-style image showing a mottled light-gray terrain surface with scattered dark spots and textured patches. A green crosshair/reticle targeting marker is centered on the image, framing a small dark object near the center. Numerous black rectangular redaction boxes cover areas along the top edge, left side, bottom, and lower-right corner where overlay text or data would normally appear. No legible text remains visible.\n\n35% into the clip: A grayscale overhead view of a textured ground surface showing mottled light and dark patches, possibly dirt, debris, or terrain. In the center is a green targeting reticle consisting of a vertical and horizontal crosshair with tick marks, surrounding a small red dot marker. Numerous black rectangular redaction boxes of varying sizes are placed along the top edge, left edge, bottom edge, and lower-right corner, obscuring portions of the image that likely contained overlay text or data. The surface near the center shows darker smudges and scattered small specks against the predominantly gray background.\n\n60% into the clip: A grayscale aerial or overhead surveillance view of a flat, textured ground surface showing mottled light and dark patches, scattered dark spots, and faint streak marks. At the center is a green targeting reticle consisting of crosshairs with tick marks, surrounding a small red dot and tiny green markers. Numerous solid black rectangular redaction bars of varying sizes are placed around the edges and lower portion of the frame, obscuring parts of the image. No text is legible.\n\n85% into the clip: A grayscale overhead image showing a mottled, dusty terrain with scattered dark spots, debris, and lighter patches. At the center is a green targeting crosshair reticle with tick marks, surrounding a small area that includes a faint orange/brown discoloration suggesting heat or a disturbance. Numerous solid black rectangular redaction bars of varying sizes are overlaid across the top edge, left side, and bottom portions of the frame, obscuring parts of the image. No text or numerical overlays are legible."
+    }
+  ]
+}

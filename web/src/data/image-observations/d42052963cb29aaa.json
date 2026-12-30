@@ -1,0 +1,211 @@
+{
+  "card_id": "d42052963cb29aaa",
+  "title": "DOW-UAP-PR084, \"17 Sept 2020 [CALLSIGN] observes UAP\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:33:27.533998+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white aerial/surveillance still frame",
+      "description": "A grayscale aerial surveillance frame set against a black background. The imagery shows a terrain largely obscured by billowing clouds or smoke that occupy most of the center and lower portions of the frame. In the upper-left quadrant there is a cluster of rectangular structures and buildings with geometric rooftops and darker surrounding ground. A circular compass indicator marked with the letter 'N' and a pointer appears at the right-center edge. Two black redaction bars obscure overlay text: a large horizontal bar across the top portion and a smaller rectangular bar in the lower-right corner.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/black-and-white.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A circular compass marker with the letter 'N' and a pointer is present at the right edge.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large black redaction bar covers the top portion of the frame.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A smaller black redaction bar is located in the lower-right corner.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Rectangular building structures are visible in the upper-left area.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Billowing cloud or smoke patterns cover much of the central and lower areas.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image frame is surrounded by a solid black border.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "b16384e303d84078473bcb2d8a852415b87c410ae126c1a635ce831b4427ad79"
+    },
+    {
+      "image_type": "black-and-white aerial/surveillance video still",
+      "description": "A grayscale aerial or drone surveillance frame set against a black background. The imagery shows an overhead view of terrain with a cloudy or smoky lower portion obscuring the ground, while the upper-right area reveals a built-up region with geometric shapes resembling buildings, roads, and city blocks. A circular compass indicator marked 'N' with a downward-pointing marker is located on the right side of the frame. Two black rectangular boxes (overlays that appear to redact or cover onscreen text) are present\u2014one spanning the top of the image and a smaller one in the lower-right corner. The image is grainy and low-contrast, typical of thermal or monochrome video footage.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is in black and white (grayscale).",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A circular compass indicator with the letter 'N' is on the right side.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A black rectangular bar covers the top portion of the imagery.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A smaller black rectangle is in the lower-right corner.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The upper-right area shows geometric structures resembling buildings or city blocks.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The lower portion of the image appears cloudy or smoky, obscuring the ground.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is framed by a large black border.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "b16384e303d84078473bcb2d8a852415b87c410ae126c1a635ce831b4427ad79"
+    },
+    {
+      "image_type": "black-and-white grayscale video or surveillance still frame",
+      "description": "A grayscale image centered on a black background showing what appears to be an aerial or overhead view of a cloud-covered or textured terrain field with mottled light and dark lumpy formations resembling clouds. Along the left edge are several vertical light and dark stripes suggesting a calibration or scan-line artifact. A black rectangular redaction or overlay bar spans the upper portion of the image, and a smaller black rectangle occupies the lower-right area. On the right side is a small circular compass-style icon containing the letter 'N' with a pointer, indicating a north orientation marker.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A circular icon with the letter 'N' appears on the right side",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The main area shows lumpy cloud-like or terrain-like texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A black rectangular bar covers the upper portion of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A smaller black rectangle is present in the lower-right corner",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Vertical stripe artifacts are visible along the left edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image sits on a large solid black background",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "b16384e303d84078473bcb2d8a852415b87c410ae126c1a635ce831b4427ad79"
+    },
+    {
+      "image_type": "black-and-white aerial/surveillance photograph",
+      "description": "A grainy grayscale image, likely an aerial or overhead reconnaissance view, set against a large black background. The frame is dominated by billowing clouds of smoke or dust obscuring much of the ground. Faint traces of ground features, possibly structures, roads, or terrain, are visible around the edges, particularly in the lower-left and upper-left areas. A compass-style circular icon labeled 'N' (indicating north) appears on the right side of the image. There are two solid black rectangular redaction or overlay bars, one across the top and a smaller one in the lower-right corner. A small bright white spot is visible in the lower-central portion of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A circular compass icon with the letter 'N' appears on the right side",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Large plumes of smoke or dust obscure much of the scene",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A solid black rectangular bar spans the top of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A smaller black rectangular bar is in the lower-right corner",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint ground features are visible in the lower-left and upper-left corners",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small bright white spot is visible in the lower-central area",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "b16384e303d84078473bcb2d8a852415b87c410ae126c1a635ce831b4427ad79"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale aerial surveillance frame set against a black background. The imagery shows a terrain largely obscured by billowing clouds or smoke that occupy most of the center and lower portions of the frame. In the upper-left quadrant there is a cluster of rectangular structures and buildings with geometric rooftops and darker surrounding ground. A circular compass indicator marked with the letter 'N' and a pointer appears at the right-center edge. Two black redaction bars obscure overlay text: a large horizontal bar across the top portion and a smaller rectangular bar in the lower-right corner.\n\n35% into the clip: A grayscale aerial or drone surveillance frame set against a black background. The imagery shows an overhead view of terrain with a cloudy or smoky lower portion obscuring the ground, while the upper-right area reveals a built-up region with geometric shapes resembling buildings, roads, and city blocks. A circular compass indicator marked 'N' with a downward-pointing marker is located on the right side of the frame. Two black rectangular boxes (overlays that appear to redact or cover onscreen text) are present\u2014one spanning the top of the image and a smaller one in the lower-right corner. The image is grainy and low-contrast, typical of thermal or monochrome video footage.\n\n60% into the clip: A grayscale image centered on a black background showing what appears to be an aerial or overhead view of a cloud-covered or textured terrain field with mottled light and dark lumpy formations resembling clouds. Along the left edge are several vertical light and dark stripes suggesting a calibration or scan-line artifact. A black rectangular redaction or overlay bar spans the upper portion of the image, and a smaller black rectangle occupies the lower-right area. On the right side is a small circular compass-style icon containing the letter 'N' with a pointer, indicating a north orientation marker.\n\n85% into the clip: A grainy grayscale image, likely an aerial or overhead reconnaissance view, set against a large black background. The frame is dominated by billowing clouds of smoke or dust obscuring much of the ground. Faint traces of ground features, possibly structures, roads, or terrain, are visible around the edges, particularly in the lower-left and upper-left areas. A compass-style circular icon labeled 'N' (indicating north) appears on the right side of the image. There are two solid black rectangular redaction or overlay bars, one across the top and a smaller one in the lower-right corner. A small bright white spot is visible in the lower-central portion of the image.\n\nVisible text:\nN"
+    }
+  ]
+}

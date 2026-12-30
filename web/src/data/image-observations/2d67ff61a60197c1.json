@@ -1,0 +1,206 @@
+{
+  "card_id": "2d67ff61a60197c1",
+  "title": "DOW-UAP-PR103, Unresolved UAP Report, East China Sea, 2024",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:44:11.715415+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale aerial/targeting sensor screenshot with magenta overlay graphics",
+      "description": "A grayscale image resembling an infrared or electro-optical targeting display, showing a diffuse sky with diagonal cloud bands sweeping from the upper left toward the right. The lower portion is a smooth gray gradient. Magenta-colored overlay graphics are present: a central square reticle with a crosshair in the middle, four L-shaped corner brackets forming a larger frame around the scene, and the letter 'N' at left of center. A small light-colored smudge or object appears to the upper right of the central reticle. Several opaque black rectangular blocks obscure areas along the top edge, the left side, the lower left corner, and the lower right corner, appearing to redact or mask on-screen text or data readouts.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is predominantly grayscale depicting sky and clouds",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta square reticle with a crosshair is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four magenta L-shaped corner brackets frame the central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in magenta left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks obscure regions along the top, left, and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small light-colored object or smudge is visible upper-right of the reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Diagonal cloud bands run from upper left toward the right",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "29345d63c73b0f2ea5be34062429b682a8adc9c88c145b2ef9b7ec98988b8805"
+    },
+    {
+      "image_type": "grayscale targeting/surveillance screen capture with overlay graphics",
+      "description": "A grayscale image resembling a sensor or targeting display showing a hazy, cloudy field with smooth gradients of gray ranging from lighter tones at top to darker tones at bottom, suggesting sky or atmospheric haze. Magenta-colored overlay graphics are superimposed on the scene, including a central crosshair reticle made of four short line segments, four L-shaped corner brackets framing a rectangular tracking area, a small target box near the center-left, and the letter 'N'. Several solid black rectangular blocks of varying sizes are positioned around the edges of the frame (corners and sides), appearing to obscure or mask portions of the display.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is predominantly grayscale depicting a hazy gradient field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four magenta L-shaped corner brackets form a rectangular frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta letter 'N' appears left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks mask areas along the image edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small magenta target box is positioned center-left",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "29345d63c73b0f2ea5be34062429b682a8adc9c88c145b2ef9b7ec98988b8805"
+    },
+    {
+      "image_type": "grayscale targeting/sensor display frame with overlay graphics",
+      "description": "A near-monochrome gray image resembling a sensor or targeting camera feed, with a smooth gradient from lighter gray at the upper left to darker gray at the lower portion and no clearly defined objects in the scene. Magenta (pink) overlay graphics are present: a crosshair reticle made of four separated tick marks near the center-right, four L-shaped corner brackets forming a large rectangular tracking box, a small square bracket near the center with a tiny white dot, and the letter 'N' to the left of center. Multiple solid black rectangular blocks (appearing to be redactions or masking) are placed along the top edge, upper corners, left edge, lower-right, and lower-left corners of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is predominantly grayscale with a gradient from light to dark",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta crosshair reticle of separated ticks appears near the center-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four magenta L-shaped corner brackets form a large rectangle in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta letter 'N' is visible left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several solid black rectangular blocks cover portions of the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small magenta square bracket with a white dot is near the center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No distinct objects or figures are discernible in the gray field",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "29345d63c73b0f2ea5be34062429b682a8adc9c88c145b2ef9b7ec98988b8805"
+    },
+    {
+      "image_type": "grayscale targeting/sensor video still with overlay graphics",
+      "description": "A grayscale image resembling a thermal or infrared sensor display showing a hazy, streaky gray field that gradually darkens from top to bottom, suggestive of clouds or sky. Magenta (pink) overlay graphics are present: four corner brackets forming a large tracking box frame, a central crosshair reticle with tick marks, a small bracketed box left of center containing a tiny oval shape, and the letter 'N' to the left. Several solid black rectangular blocks of varying sizes obscure areas along the top edge, left edge, and lower-right corner, appearing to redact overlaid text or data. A couple of faint small dots appear near the top of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale with a gradient from lighter gray at top to near-black at bottom",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Magenta corner brackets form a rectangular frame around the central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta crosshair reticle with tick marks is near the center-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' in magenta appears left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small magenta bracketed box containing a tiny oval shape is left of the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles obscure portions of the top, left, and lower-right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background has horizontal streaky texture resembling clouds",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "29345d63c73b0f2ea5be34062429b682a8adc9c88c145b2ef9b7ec98988b8805"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling an infrared or electro-optical targeting display, showing a diffuse sky with diagonal cloud bands sweeping from the upper left toward the right. The lower portion is a smooth gray gradient. Magenta-colored overlay graphics are present: a central square reticle with a crosshair in the middle, four L-shaped corner brackets forming a larger frame around the scene, and the letter 'N' at left of center. A small light-colored smudge or object appears to the upper right of the central reticle. Several opaque black rectangular blocks obscure areas along the top edge, the left side, the lower left corner, and the lower right corner, appearing to redact or mask on-screen text or data readouts.\n\n35% into the clip: A grayscale image resembling a sensor or targeting display showing a hazy, cloudy field with smooth gradients of gray ranging from lighter tones at top to darker tones at bottom, suggesting sky or atmospheric haze. Magenta-colored overlay graphics are superimposed on the scene, including a central crosshair reticle made of four short line segments, four L-shaped corner brackets framing a rectangular tracking area, a small target box near the center-left, and the letter 'N'. Several solid black rectangular blocks of varying sizes are positioned around the edges of the frame (corners and sides), appearing to obscure or mask portions of the display.\n\n60% into the clip: A near-monochrome gray image resembling a sensor or targeting camera feed, with a smooth gradient from lighter gray at the upper left to darker gray at the lower portion and no clearly defined objects in the scene. Magenta (pink) overlay graphics are present: a crosshair reticle made of four separated tick marks near the center-right, four L-shaped corner brackets forming a large rectangular tracking box, a small square bracket near the center with a tiny white dot, and the letter 'N' to the left of center. Multiple solid black rectangular blocks (appearing to be redactions or masking) are placed along the top edge, upper corners, left edge, lower-right, and lower-left corners of the frame.\n\n85% into the clip: A grayscale image resembling a thermal or infrared sensor display showing a hazy, streaky gray field that gradually darkens from top to bottom, suggestive of clouds or sky. Magenta (pink) overlay graphics are present: four corner brackets forming a large tracking box frame, a central crosshair reticle with tick marks, a small bracketed box left of center containing a tiny oval shape, and the letter 'N' to the left. Several solid black rectangular blocks of varying sizes obscure areas along the top edge, left edge, and lower-right corner, appearing to redact overlaid text or data. A couple of faint small dots appear near the top of the frame.\n\nVisible text:\nN"
+    }
+  ]
+}

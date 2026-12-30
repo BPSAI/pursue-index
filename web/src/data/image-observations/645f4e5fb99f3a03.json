@@ -1,0 +1,201 @@
+{
+  "card_id": "645f4e5fb99f3a03",
+  "title": "DOW-UAP-PR100, Unresolved UAP Report, Yellow Sea, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:42:27.194617+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale infrared/thermal sensor still frame with overlay graphics",
+      "description": "A low-contrast grayscale image resembling a thermal or infrared sensor view, showing a hazy, mottled gray field with faint diagonal streaking textures suggestive of clouds, water, or terrain. In the center is a cyan crosshair reticle made of four short tick marks forming a cross with a small gap in the middle. Cyan corner brackets mark the four corners of a central framing box, and the letter 'N' appears in cyan to the upper right of center. Several black rectangular blocks (apparent redactions or masks) are placed along the top edge, along the left edge, in the bottom corners, and just below the center crosshair. A few small bright spots and smudges are visible scattered across the gray field.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is predominantly grayscale with a mottled, hazy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is positioned near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' in cyan appears to the upper right of the central crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets mark a central rectangular framing region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear along edges and corners, consistent with redactions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small black rectangle sits directly below the center crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint bright spots and smudges are scattered across the gray background",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "f484ac75e60137cdc54f5b5639960ed9fd5e1c7d4469ae03ba5ff9f280f64412"
+    },
+    {
+      "image_type": "grayscale infrared/thermal surveillance video still with overlay graphics",
+      "description": "A grayscale infrared or thermal camera frame showing a mottled, cloudy or water-like textured background with a brighter horizontal band through the center. In the middle of the frame is a cyan square targeting reticle with a central crosshair composed of four tick marks. A small bright cluster of pixels sits just to the left of the reticle. Cyan corner brackets mark a wider rectangular region at the four corners of a central area, and a cyan letter 'N' appears to the right of the reticle, likely a compass or direction indicator. Several solid black rectangular blocks obscure portions of the image along the top edge, corners, and left and right sides, apparently redactions or overlay bars.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan rectangular targeting reticle with a crosshair is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is rendered in grayscale consistent with thermal/infrared imaging",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan to the right of the reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles cover areas along the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets mark a wider frame around the central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright pixel cluster is visible just left of the reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "f484ac75e60137cdc54f5b5639960ed9fd5e1c7d4469ae03ba5ff9f280f64412"
+    },
+    {
+      "image_type": "grayscale infrared/thermal surveillance video still",
+      "description": "A grayscale thermal or low-light surveillance frame showing a mottled gray textured surface resembling open water with wave patterns. In the center is a teal targeting reticle consisting of four short tick marks forming a crosshair, surrounded by corner brackets at the four edges of a central tracking box. A teal letter 'N' appears right of center. A small bright white object with an irregular shape is visible in the lower-right-center area below the 'N' marker. Several smaller bright spots are scattered across the surface. Multiple solid black rectangular redaction or overlay blocks obscure portions of the top edge, left edge, and the two bottom corners of the frame. A small black rectangle also sits just below the central crosshair.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a mottled texture resembling water.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal crosshair reticle is positioned near the center.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Teal corner brackets frame a central tracking region.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal letter 'N' is visible right of center.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white irregular object appears in the lower-right-center.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks obscure the edges and corners.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small black rectangle sits below the central crosshair.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "f484ac75e60137cdc54f5b5639960ed9fd5e1c7d4469ae03ba5ff9f280f64412"
+    },
+    {
+      "image_type": "black-and-white surveillance/targeting video still (infrared or low-light sensor)",
+      "description": "A grayscale sensor image showing a textured, mottled surface resembling open water with numerous small bright specks and streaks suggesting waves or wakes. In the center is a teal/cyan square reticle containing a crosshair marking a target point. Additional cyan corner brackets frame a larger area of interest, and a cyan letter 'N' appears below the center. Several black rectangular blocks obscure portions of the image along the top edge, left side, and bottom-right corner, likely redactions or overlay bars. A brighter diffuse cloud-like blob appears in the upper right area.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A central cyan square reticle with a crosshair marks a target",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears below the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background texture resembles rippled water with bright specks",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Cyan corner brackets frame a larger region around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright diffuse blob is visible in the upper right",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "f484ac75e60137cdc54f5b5639960ed9fd5e1c7d4469ae03ba5ff9f280f64412"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A low-contrast grayscale image resembling a thermal or infrared sensor view, showing a hazy, mottled gray field with faint diagonal streaking textures suggestive of clouds, water, or terrain. In the center is a cyan crosshair reticle made of four short tick marks forming a cross with a small gap in the middle. Cyan corner brackets mark the four corners of a central framing box, and the letter 'N' appears in cyan to the upper right of center. Several black rectangular blocks (apparent redactions or masks) are placed along the top edge, along the left edge, in the bottom corners, and just below the center crosshair. A few small bright spots and smudges are visible scattered across the gray field.\n\n35% into the clip: A grayscale infrared or thermal camera frame showing a mottled, cloudy or water-like textured background with a brighter horizontal band through the center. In the middle of the frame is a cyan square targeting reticle with a central crosshair composed of four tick marks. A small bright cluster of pixels sits just to the left of the reticle. Cyan corner brackets mark a wider rectangular region at the four corners of a central area, and a cyan letter 'N' appears to the right of the reticle, likely a compass or direction indicator. Several solid black rectangular blocks obscure portions of the image along the top edge, corners, and left and right sides, apparently redactions or overlay bars.\n\n60% into the clip: A grayscale thermal or low-light surveillance frame showing a mottled gray textured surface resembling open water with wave patterns. In the center is a teal targeting reticle consisting of four short tick marks forming a crosshair, surrounded by corner brackets at the four edges of a central tracking box. A teal letter 'N' appears right of center. A small bright white object with an irregular shape is visible in the lower-right-center area below the 'N' marker. Several smaller bright spots are scattered across the surface. Multiple solid black rectangular redaction or overlay blocks obscure portions of the top edge, left edge, and the two bottom corners of the frame. A small black rectangle also sits just below the central crosshair.\n\n85% into the clip: A grayscale sensor image showing a textured, mottled surface resembling open water with numerous small bright specks and streaks suggesting waves or wakes. In the center is a teal/cyan square reticle containing a crosshair marking a target point. Additional cyan corner brackets frame a larger area of interest, and a cyan letter 'N' appears below the center. Several black rectangular blocks obscure portions of the image along the top edge, left side, and bottom-right corner, likely redactions or overlay bars. A brighter diffuse cloud-like blob appears in the upper right area.\n\nVisible text:\nN"
+    }
+  ]
+}
