@@ -34,9 +34,24 @@ def test_each_kind_is_its_item_count_times_the_per_item_rate() -> None:
     assert [(line.kind, line.cards, line.items) for line in lines] == [
         ("img_card", 1, 1), (VIDEO_KEYFRAME, 1, 4),
     ]
-    rate = estimate.estimate_cost_usd(1)
-    assert [line.typical_usd for line in lines] == pytest.approx([rate, 4 * rate])
+    image_rate = estimate.estimate_cost_usd(1, kind="img_card")
+    frame_rate = estimate.estimate_cost_usd(1, kind=VIDEO_KEYFRAME)
+    assert [line.typical_usd for line in lines] == pytest.approx([image_rate, 4 * frame_rate])
+    assert frame_rate < image_rate
     assert lines[1].worst_case_usd == pytest.approx(4 * worst_case_call_usd(VISION_MODEL))
+
+
+def test_typical_output_is_pinned_per_kind() -> None:
+    assert estimate._TYPICAL_OUTPUT_TOKENS_BY_KIND[VIDEO_KEYFRAME] == 575
+    assert estimate._TYPICAL_INPUT_TOKENS == 1_600
+    assert estimate._TYPICAL_OUTPUT_TOKENS == 800
+    assert estimate.typical_list_call_usd(kind=VIDEO_KEYFRAME) == pytest.approx(
+        (1600 * 5 + 575 * 25) / 1e6
+    )
+    assert estimate.typical_list_call_usd(kind="img_card") == pytest.approx(
+        (1600 * 5 + 800 * 25) / 1e6
+    )
+    assert estimate.typical_list_call_usd(kind=None) == estimate.typical_list_call_usd()
 
 
 def test_the_list_price_is_the_same_tokens_at_list_rates() -> None:
@@ -45,7 +60,7 @@ def test_the_list_price_is_the_same_tokens_at_list_rates() -> None:
     assert estimate.typical_list_call_usd("unlisted-model") is None
 
 
-def _preview(tmp_path: Path, monkeypatch) -> str:
+def _preview(tmp_path: Path, monkeypatch, *, with_image: bool = True) -> str:
     def refuse(*_a, **_kw):
         raise AssertionError("the preview must not reach the client")
 
@@ -60,7 +75,16 @@ def _preview(tmp_path: Path, monkeypatch) -> str:
     manifest.write_text(Manifest(
         source_url="https://www.war.gov/uap-csv.csv",
         fetched_at=datetime.now(UTC), csv_sha256="0" * 64,
-        cards=[CardMetadata(card_id="v1", title="Clip", asset_type="VID", agency="DOW")],
+        cards=[
+            CardMetadata(card_id="v1", title="Clip", asset_type="VID", agency="DOW"),
+            *(
+                [CardMetadata(
+                    card_id="i1", title="Photo", asset_type="IMG", agency="FBI",
+                    asset_url="https://media.defense.gov/x.jpg", asset_filename="i1.jpg",
+                )]
+                if with_image else []
+            ),
+        ],
     ).model_dump_json(by_alias=True))
     result = CliRunner().invoke(
         app, ["vision", "run", "--manifest", str(manifest), "--out", str(tmp_path / "obs")]
@@ -72,8 +96,19 @@ def test_the_preview_lists_the_keyframes_and_the_estimate(tmp_path: Path, monkey
     output = _preview(tmp_path, monkeypatch)
     assert output.startswith("exit 1\n")  # still a shortfall
     assert all(f"v1 p{n}" in output for n in (1, 2, 3, 4))
-    assert "video keyframes: 4 item(s) on 1 card(s) x $0.0840 = $0.34" in output
-    assert "total: 4 item(s), $0.34 typical" in output
+    frame = estimate.estimate_cost_usd(1, kind=VIDEO_KEYFRAME)
+    image = estimate.estimate_cost_usd(1, kind="img_card")
+    assert frame != image
+    assert (
+        f"video keyframes: 4 item(s) on 1 card(s) x ${frame:.4f} = ${4 * frame:.2f}" in output
+    )
+    assert f"image cards: 1 item(s) on 1 card(s) x ${image:.4f} = ${image:.2f}" in output
+    assert f"total: 5 item(s), ${image + 4 * frame:.2f} typical" in output
+    listed = (
+        estimate.typical_list_call_usd(kind="img_card")
+        + 4 * estimate.typical_list_call_usd(kind=VIDEO_KEYFRAME)
+    )
+    assert f"≈ ${listed:.2f} at list price" in output
     assert "no calls made" in output
 
 
@@ -82,6 +117,6 @@ def test_described_items_are_not_estimated(tmp_path: Path, monkeypatch) -> None:
         _items()[1:], tmp_path / "obs", load_image_fn=lambda i: i,
         examine_fn=lambda _i: {"description": "x"},
     )
-    output = _preview(tmp_path, monkeypatch)
+    output = _preview(tmp_path, monkeypatch, with_image=False)
     assert output.startswith("exit 0\n")
     assert "estimate" not in output

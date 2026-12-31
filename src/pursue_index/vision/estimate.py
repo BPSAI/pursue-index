@@ -22,9 +22,13 @@ from pursue_index.vision.spend import (
     worst_case_call_usd,
 )
 
-# A typical call: one image (<= ~1,600 input tokens) and a ~800-token description.
+# A typical call: one image (<= ~1,600 input tokens) and a description. Measured
+# on real video-keyframe runs: input averaged about 1,600 tokens (confirming the
+# figure below) and output averaged about 575 tokens. Other kinds keep the
+# 800-token default output.
 _TYPICAL_INPUT_TOKENS = 1_600
 _TYPICAL_OUTPUT_TOKENS = 800
+_TYPICAL_OUTPUT_TOKENS_BY_KIND = {VIDEO_KEYFRAME: 575}
 
 KIND_LABELS = {
     "img_card": "image cards",
@@ -33,23 +37,24 @@ KIND_LABELS = {
 }
 
 
-def _typical_call_usd(r: ModelRates) -> float:
-    return (_TYPICAL_INPUT_TOKENS * r.input + _TYPICAL_OUTPUT_TOKENS * r.output) / 1_000_000
+def _typical_call_usd(r: ModelRates, kind: str | None = None) -> float:
+    out = _TYPICAL_OUTPUT_TOKENS_BY_KIND.get(kind, _TYPICAL_OUTPUT_TOKENS)
+    return (_TYPICAL_INPUT_TOKENS * r.input + out * r.output) / 1_000_000
 
 
-def estimate_cost_usd(page_count: int, model: str = VISION_MODEL) -> float:
+def estimate_cost_usd(page_count: int, model: str = VISION_MODEL, kind: str | None = None) -> float:
     """Typical-call cost of ``page_count`` pages (an estimate, not a cap)."""
-    return page_count * _typical_call_usd(rates_for(model))
+    return page_count * _typical_call_usd(rates_for(model), kind)
 
 
 def worst_case_usd(page_count: int, model: str = VISION_MODEL) -> float:
     return page_count * worst_case_call_usd(model)
 
 
-def typical_list_call_usd(model: str = VISION_MODEL) -> float | None:
+def typical_list_call_usd(model: str = VISION_MODEL, kind: str | None = None) -> float | None:
     """One typical call at list price; None when the model has no list rate."""
     listed = LIST_RATES_BY_MODEL.get(model)
-    return None if listed is None else _typical_call_usd(listed)
+    return None if listed is None else _typical_call_usd(listed, kind)
 
 
 @dataclass(frozen=True)
@@ -66,7 +71,7 @@ class EstimateLine:
 
     @property
     def typical_usd(self) -> float:
-        return estimate_cost_usd(self.items)
+        return estimate_cost_usd(self.items, kind=self.kind)
 
     @property
     def worst_case_usd(self) -> float:
