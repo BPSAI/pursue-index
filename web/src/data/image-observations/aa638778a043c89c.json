@@ -1,0 +1,201 @@
+{
+  "card_id": "aa638778a043c89c",
+  "title": "DOW-UAP-PR029, Unresolved UAP Report, United Arab Emirates, June 2024",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:06:22.941670+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale surveillance/targeting video still with colored overlay graphics",
+      "description": "A grayscale thermal or low-light sensor image showing a textured surface resembling open water with ripples and waves. Overlaid cyan corner brackets mark the four corners of a central viewing area, and a cyan letter 'N' appears in the lower-left-center region. A cyan square reticle with a central crosshair is positioned in the middle of the frame. Above and slightly left of the reticle, an orange rectangular tracking box surrounds a small bright blob. A black rectangular bar covers the top-center edge of the image. A faint bright reflection or glare spreads across the central water area.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan square reticle with a crosshair is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange rectangular bounding box frames a small bright object above the reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The cyan letter 'N' appears in the lower central-left portion of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets mark the four corners of a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a textured surface resembling rippled water",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A black rectangular bar is present along the top-center edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is rendered in grayscale with colored overlay graphics",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "4e1882dcb2a3bd0253a29fce2bb415fdb2f1196e694a3185c31a82e3a8127ba8"
+    },
+    {
+      "image_type": "black-and-white infrared/surveillance video still (maritime)",
+      "description": "A grayscale aerial or infrared surveillance frame showing a textured expanse resembling rippled ocean water. Cyan-colored overlay graphics are present: corner brackets near the four corners of the frame, a crosshair-style targeting reticle slightly left of center, and the letter 'N' near the lower-left (likely a compass/north indicator). A small bright squarish object floats on the water surface to the right of center. A solid black rectangular bar occupies the top-center edge of the frame, likely a redaction or masked overlay.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The scene depicts a wide area of rippled water filling most of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner bracket graphics appear near all four corners of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair/targeting reticle is positioned slightly left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The cyan letter 'N' is visible in the lower-left portion of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright object is floating on the water to the right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A black rectangular bar is present at the top-center edge of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is rendered in grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "4e1882dcb2a3bd0253a29fce2bb415fdb2f1196e694a3185c31a82e3a8127ba8"
+    },
+    {
+      "image_type": "grayscale aerial/surveillance video still with overlay graphics",
+      "description": "A grayscale image appears to show a textured surface resembling open water with ripples or waves, rendered in shades of gray with a brighter illuminated area near the center-right. Cyan-colored overlay graphics are superimposed: four corner brackets framing the field of view, a central targeting reticle (a small square with crosshair lines) that encloses a small light-colored object, and the letter 'N' near the lower-center-left, likely indicating a compass direction. A solid black rectangular box occupies the top-center edge of the frame, possibly masking text.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is in grayscale with a textured water-like surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan targeting reticle (square with crosshairs) is centered on a small object",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan corner brackets frame the central field of view",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The cyan letter 'N' appears in the lower-center-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A solid black rectangular box is at the top-center edge of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A brighter illuminated area is visible near the center-right of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "4e1882dcb2a3bd0253a29fce2bb415fdb2f1196e694a3185c31a82e3a8127ba8"
+    },
+    {
+      "image_type": "grayscale aerial/surveillance video still with overlay graphics",
+      "description": "A monochrome overhead view of a rippled open water surface, likely captured by an infrared or electro-optical sensor. The scene shows textured waves with a brighter reflective area toward the center-right. Teal/cyan overlay graphics are present: a square targeting reticle with tick marks near the center of the frame, four L-shaped corner brackets framing the field of view, and a letter 'N' lower-center-left indicating direction. A small bright object with a faint trailing streak appears on the water just left of the central reticle. A solid black rectangular bar occupies the top-center edge of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale showing a water surface with waves",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan square reticle with tick marks is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan L-shaped corner brackets frame the view",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears in the lower-center-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright object with a faint trail is visible left of center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A solid black rectangle is present at the top-center edge",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "4e1882dcb2a3bd0253a29fce2bb415fdb2f1196e694a3185c31a82e3a8127ba8"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale thermal or low-light sensor image showing a textured surface resembling open water with ripples and waves. Overlaid cyan corner brackets mark the four corners of a central viewing area, and a cyan letter 'N' appears in the lower-left-center region. A cyan square reticle with a central crosshair is positioned in the middle of the frame. Above and slightly left of the reticle, an orange rectangular tracking box surrounds a small bright blob. A black rectangular bar covers the top-center edge of the image. A faint bright reflection or glare spreads across the central water area.\n\n35% into the clip: A grayscale aerial or infrared surveillance frame showing a textured expanse resembling rippled ocean water. Cyan-colored overlay graphics are present: corner brackets near the four corners of the frame, a crosshair-style targeting reticle slightly left of center, and the letter 'N' near the lower-left (likely a compass/north indicator). A small bright squarish object floats on the water surface to the right of center. A solid black rectangular bar occupies the top-center edge of the frame, likely a redaction or masked overlay.\n\n60% into the clip: A grayscale image appears to show a textured surface resembling open water with ripples or waves, rendered in shades of gray with a brighter illuminated area near the center-right. Cyan-colored overlay graphics are superimposed: four corner brackets framing the field of view, a central targeting reticle (a small square with crosshair lines) that encloses a small light-colored object, and the letter 'N' near the lower-center-left, likely indicating a compass direction. A solid black rectangular box occupies the top-center edge of the frame, possibly masking text.\n\n85% into the clip: A monochrome overhead view of a rippled open water surface, likely captured by an infrared or electro-optical sensor. The scene shows textured waves with a brighter reflective area toward the center-right. Teal/cyan overlay graphics are present: a square targeting reticle with tick marks near the center of the frame, four L-shaped corner brackets framing the field of view, and a letter 'N' lower-center-left indicating direction. A small bright object with a faint trailing streak appears on the water just left of the central reticle. A solid black rectangular bar occupies the top-center edge of the frame.\n\nVisible text:\nN"
+    }
+  ]
+}

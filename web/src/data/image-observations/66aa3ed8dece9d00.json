@@ -1,0 +1,186 @@
+{
+  "card_id": "66aa3ed8dece9d00",
+  "title": "DOW-UAP-PR117, Unresolved UAP Report, Gulf of Oman, 2021",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:51:44.686979+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grainy monochrome targeting or reticle display image",
+      "description": "A noisy, low-resolution grayscale image resembling a sensor or optical sight display with reticle markings. White cross-hatch marks form a horizontal line across the middle of the frame and a vertical line down the center, each punctuated by small plus-shaped tick marks at regular intervals. The background is a mottled, grainy gray texture with a warmer tan-toned region in the lower-left corner and darker areas toward the edges. A small ring or circular feature is visible in the center-right of the frame, and another partial circular shape appears at the bottom-right edge. The overall appearance is heavily pixelated and blurred.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image contains a horizontal reticle line with evenly spaced plus-shaped tick marks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A vertical reticle line runs down the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, pixelated texture consistent with a low-quality sensor display",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small circular ring shape is visible in the center-right area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The lower-left corner has a warmer tan tone compared to the gray background",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "2182e7f3baa527cab0f11e70bce2d8cca78fa352e4136977ba2c26196bf35b2e"
+    },
+    {
+      "image_type": "grainy targeting/surveillance display image with crosshair reticle",
+      "description": "A low-resolution, grainy image dominated by a muted sepia-to-gray gradient background, lighter and warmer toward the lower-left and darker toward the upper-right. Overlaid on the image is a white crosshair reticle consisting of a vertical line and a horizontal line that intersect left of center, each marked with evenly spaced graduation tick marks. Near the center of the frame is a small dark ring-shaped or doughnut-shaped object. The overall texture is noisy and speckled, consistent with a digital or optical sensor feed photographed off a screen.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A white crosshair with graduated tick marks is overlaid on the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark ring-shaped object appears near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a gradient from warm tan at lower-left to darker gray at upper-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grainy and low resolution",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "2182e7f3baa527cab0f11e70bce2d8cca78fa352e4136977ba2c26196bf35b2e"
+    },
+    {
+      "image_type": "monochrome targeting/sensor display screenshot",
+      "description": "A grainy, low-contrast image resembling a thermal or optical targeting display. White crosshair reticle lines run vertically and horizontally, intersecting left of center, with evenly spaced tick marks (mil-dot style gradations) along both axes. The background shows a mottled, textured surface that transitions from warmer/lighter tones on the left to darker gray tones on the right, consistent with heavy image noise. Near the lower center-right is a small dark circular or ring-shaped mark on the surface. No clearly identifiable objects, vehicles, or people are visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A white crosshair with horizontal and vertical lines is present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Evenly spaced tick marks appear along the reticle lines",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grainy with heavy noise texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The crosshair intersection is left of the image center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small dark ring-shaped mark appears in the lower center-right",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "2182e7f3baa527cab0f11e70bce2d8cca78fa352e4136977ba2c26196bf35b2e"
+    },
+    {
+      "image_type": "grainy color image resembling a targeting reticle or optical crosshair overlay",
+      "description": "A noisy, grainy image dominated by muted tan, gray, and bluish tones with a brighter warm glow in the lower-left area and darker shading in the upper-right corner. Overlaid on the image is a white crosshair reticle: a vertical line descending from the top center and a horizontal line extending across the frame, each marked with evenly spaced perpendicular tick marks (mil-dot style graduations). Near the lower center-right there is a small circular ring shape. The overall texture is heavily speckled, suggesting a photographed or digitally captured screen with sensor noise.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A white vertical line runs from the top center downward with tick marks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A white horizontal line crosses the image with evenly spaced tick marks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small circular ring shape appears in the lower center-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has heavy grain or speckle noise throughout",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower-left region is brighter and warmer in tone than the upper-right",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "2182e7f3baa527cab0f11e70bce2d8cca78fa352e4136977ba2c26196bf35b2e"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A noisy, low-resolution grayscale image resembling a sensor or optical sight display with reticle markings. White cross-hatch marks form a horizontal line across the middle of the frame and a vertical line down the center, each punctuated by small plus-shaped tick marks at regular intervals. The background is a mottled, grainy gray texture with a warmer tan-toned region in the lower-left corner and darker areas toward the edges. A small ring or circular feature is visible in the center-right of the frame, and another partial circular shape appears at the bottom-right edge. The overall appearance is heavily pixelated and blurred.\n\n35% into the clip: A low-resolution, grainy image dominated by a muted sepia-to-gray gradient background, lighter and warmer toward the lower-left and darker toward the upper-right. Overlaid on the image is a white crosshair reticle consisting of a vertical line and a horizontal line that intersect left of center, each marked with evenly spaced graduation tick marks. Near the center of the frame is a small dark ring-shaped or doughnut-shaped object. The overall texture is noisy and speckled, consistent with a digital or optical sensor feed photographed off a screen.\n\n60% into the clip: A grainy, low-contrast image resembling a thermal or optical targeting display. White crosshair reticle lines run vertically and horizontally, intersecting left of center, with evenly spaced tick marks (mil-dot style gradations) along both axes. The background shows a mottled, textured surface that transitions from warmer/lighter tones on the left to darker gray tones on the right, consistent with heavy image noise. Near the lower center-right is a small dark circular or ring-shaped mark on the surface. No clearly identifiable objects, vehicles, or people are visible.\n\n85% into the clip: A noisy, grainy image dominated by muted tan, gray, and bluish tones with a brighter warm glow in the lower-left area and darker shading in the upper-right corner. Overlaid on the image is a white crosshair reticle: a vertical line descending from the top center and a horizontal line extending across the frame, each marked with evenly spaced perpendicular tick marks (mil-dot style graduations). Near the lower center-right there is a small circular ring shape. The overall texture is heavily speckled, suggesting a photographed or digitally captured screen with sensor noise."
+    }
+  ]
+}

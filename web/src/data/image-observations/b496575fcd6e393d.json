@@ -1,0 +1,176 @@
+{
+  "card_id": "b496575fcd6e393d",
+  "title": "DOW-UAP-PR126, Unresolved UAP Report, Pacific Ocean, 2019",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:56:40.696504+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "dark, grainy color photograph (night or low-light)",
+      "description": "A very dark, heavily grained image dominated by greenish and reddish digital noise suggesting a low-light or night scene. Vertical black bands frame the left and right edges. Near the center, slightly right and below the midline, there is a small bright white elongated spot. A fainter, dimmer smudge of light appears higher up and to the left of the bright spot. No clear objects, horizon, or background features are discernible through the noise.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is predominantly black with green and red speckled noise.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "There are vertical black borders on the left and right sides.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white elongated point of light is near the center of the frame.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A fainter dim light smudge appears above and left of the bright spot.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No text is visible in the image.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "e811290294e0454ea46e9949a41c7b852d40a5358e1c95d2c104ea26f9c1569c"
+    },
+    {
+      "image_type": "dark low-light color video still with heavy noise",
+      "description": "A very dark, grainy image with wide black vertical bars on the left and right sides. The central area shows a noisy field of dark greenish and bluish speckled texture typical of amplified low-light or infrared video. Two small, bright reddish-orange elongated streaks are visible: one near the left-center of the frame and another at the top-right edge, both appearing as glowing vertical marks against the dark background. No clear subjects or shapes are otherwise discernible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has black vertical borders on both left and right sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central area is dominated by dark green and blue digital noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright reddish-orange streak appears near the left-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A second reddish-orange streak appears at the top-right edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "e811290294e0454ea46e9949a41c7b852d40a5358e1c95d2c104ea26f9c1569c"
+    },
+    {
+      "image_type": "dark, grainy color image with high noise",
+      "description": "A very dark, heavily grained image framed by solid black vertical bars on the left and right sides. The central area shows dim mottled green, blue, and reddish digital noise consistent with a low-light or high-ISO capture. Two small bright white blobs are visible: one near the center-right and a smaller one in the lower-left quadrant. The rest of the frame is nearly featureless darkness with speckled color noise.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has solid black bars on the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central portion contains heavy grainy digital noise in green and blue tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white cluster appears near the center-right of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A smaller bright white spot appears in the lower-left quadrant",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The overall scene is very dark, suggesting a low-light capture",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "e811290294e0454ea46e9949a41c7b852d40a5358e1c95d2c104ea26f9c1569c"
+    },
+    {
+      "image_type": "dark, grainy color video still (night vision or low-light footage)",
+      "description": "A very dark, heavily noise-filled image with black vertical bars on the left and right edges framing a central rectangular frame. The central area is dominated by dense green and reddish-purple digital noise/grain typical of amplified low-light or night-vision footage. A few small bright white/pinkish points of light are visible: a cluster of two near the center, a pair near the lower-left, and a single faint point near the right edge. No discernible shapes, figures, or structures can be identified in the noise.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "Black vertical bars frame both the left and right sides of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central frame is filled with green and reddish digital noise/grain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small bright white dots appear near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A pair of small bright dots appears in the lower-left region",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A single faint bright dot appears near the right edge",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No identifiable objects, figures, or text are present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "e811290294e0454ea46e9949a41c7b852d40a5358e1c95d2c104ea26f9c1569c"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A very dark, heavily grained image dominated by greenish and reddish digital noise suggesting a low-light or night scene. Vertical black bands frame the left and right edges. Near the center, slightly right and below the midline, there is a small bright white elongated spot. A fainter, dimmer smudge of light appears higher up and to the left of the bright spot. No clear objects, horizon, or background features are discernible through the noise.\n\n35% into the clip: A very dark, grainy image with wide black vertical bars on the left and right sides. The central area shows a noisy field of dark greenish and bluish speckled texture typical of amplified low-light or infrared video. Two small, bright reddish-orange elongated streaks are visible: one near the left-center of the frame and another at the top-right edge, both appearing as glowing vertical marks against the dark background. No clear subjects or shapes are otherwise discernible.\n\n60% into the clip: A very dark, heavily grained image framed by solid black vertical bars on the left and right sides. The central area shows dim mottled green, blue, and reddish digital noise consistent with a low-light or high-ISO capture. Two small bright white blobs are visible: one near the center-right and a smaller one in the lower-left quadrant. The rest of the frame is nearly featureless darkness with speckled color noise.\n\n85% into the clip: A very dark, heavily noise-filled image with black vertical bars on the left and right edges framing a central rectangular frame. The central area is dominated by dense green and reddish-purple digital noise/grain typical of amplified low-light or night-vision footage. A few small bright white/pinkish points of light are visible: a cluster of two near the center, a pair near the lower-left, and a single faint point near the right edge. No discernible shapes, figures, or structures can be identified in the noise."
+    }
+  ]
+}

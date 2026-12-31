@@ -1,0 +1,201 @@
+{
+  "card_id": "99c19cd85911e400",
+  "title": "DOW-UAP-PR109, Unresolved UAP Report, Eastern United States, 2015",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:47:37.655946+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white video still / targeting-sensor frame",
+      "description": "A grayscale image with black vertical bars on the left and right edges, framing a monochrome scene that appears to show diagonal streaked or cloud-like textures running from upper right to lower left. The upper portion is darker with bright irregular wispy highlights, while the lower-left portion fades to a lighter gray. Overlaid in white are targeting reticle elements: a horizontal bracket line near the top center, another horizontal line near the lower center, two vertical bracket lines on the left and right of the central area, and a small cross/crosshair with dashed tick marks in the center. No distinct object is clearly identifiable within the brackets.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black vertical bars frame the left and right sides of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White reticle brackets form a box-like targeting frame around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central crosshair with dashed tick marks is present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Diagonal streaked textures run from upper right toward lower left",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "348bac644cf215c67ac5bd2eb3c06620497b449e10d8ccca980002f7381ef144"
+    },
+    {
+      "image_type": "black-and-white video frame with targeting reticle overlay",
+      "description": "A grainy monochrome frame, likely from a targeting or surveillance camera, showing a sky-and-cloud scene with horizontal bands of lighter and darker gray suggesting layered clouds or a horizon. The image is bordered by black bars on the left and right sides. Overlaid on the center is a reticle composed of a dashed cross (short white line segments forming crosshairs), two vertical white bracket lines on the left and right, and two horizontal white bracket lines at top and bottom, framing a central aiming box. A small bright white dot appears near the top center of the frame above a faint bright blur. No people, text labels, or distinct objects are clearly identifiable.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Vertical black bars border the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dashed crosshair/reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two vertical white bracket lines appear on the left and right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Horizontal white bracket lines appear near the top and bottom of the central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Horizontal bands suggest clouds or a layered sky",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small bright white dot is visible near the top center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image has a grainy, low-resolution appearance",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "348bac644cf215c67ac5bd2eb3c06620497b449e10d8ccca980002f7381ef144"
+    },
+    {
+      "image_type": "black-and-white video frame with targeting reticle",
+      "description": "A grainy monochrome image, likely a still from targeting or surveillance video, bordered by black bars on the left and right sides. The scene shows diagonal streaky bands of light and dark gray resembling clouds or sky with motion blur. In the center is a crosshair reticle composed of four short dashes forming a box around a central gap, flanked by two tall vertical white bracket lines on the left and right. A horizontal white bar appears in the upper-center portion and another near the lower-center. A small bright white dot is near the top-center edge of the frame.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has solid black vertical borders on left and right sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central crosshair made of four dashes is present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two tall vertical white bracket lines flank the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Diagonal streaky gray bands suggest clouds or motion-blurred sky",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small bright white dot appears near the top-center edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "348bac644cf215c67ac5bd2eb3c06620497b449e10d8ccca980002f7381ef144"
+    },
+    {
+      "image_type": "black-and-white sensor/video still image",
+      "description": "A grainy monochrome image bordered by black bands on the left and right, showing a hazy sky scene with layered clouds or atmospheric bands. In the center is a targeting or tracking reticle composed of white bracket marks: two short vertical line segments at left and right, two horizontal dash marks and small vertical ticks forming a cross-hair in the middle, and two short horizontal bars at top and bottom. Near the center of the reticle is a small dark rounded object or blob. The upper portion shows a bright elongated cloud formation, while the lower portion shows darker banded sky. The image resembles an infrared or electro-optical camera display.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with vertical black borders on both sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A targeting reticle with bracket and cross-hair marks is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark rounded object is near the center of the reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A bright elongated cloud-like formation appears in the upper portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene shows horizontal banding consistent with sky and cloud layers",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "348bac644cf215c67ac5bd2eb3c06620497b449e10d8ccca980002f7381ef144"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image with black vertical bars on the left and right edges, framing a monochrome scene that appears to show diagonal streaked or cloud-like textures running from upper right to lower left. The upper portion is darker with bright irregular wispy highlights, while the lower-left portion fades to a lighter gray. Overlaid in white are targeting reticle elements: a horizontal bracket line near the top center, another horizontal line near the lower center, two vertical bracket lines on the left and right of the central area, and a small cross/crosshair with dashed tick marks in the center. No distinct object is clearly identifiable within the brackets.\n\n35% into the clip: A grainy monochrome frame, likely from a targeting or surveillance camera, showing a sky-and-cloud scene with horizontal bands of lighter and darker gray suggesting layered clouds or a horizon. The image is bordered by black bars on the left and right sides. Overlaid on the center is a reticle composed of a dashed cross (short white line segments forming crosshairs), two vertical white bracket lines on the left and right, and two horizontal white bracket lines at top and bottom, framing a central aiming box. A small bright white dot appears near the top center of the frame above a faint bright blur. No people, text labels, or distinct objects are clearly identifiable.\n\n60% into the clip: A grainy monochrome image, likely a still from targeting or surveillance video, bordered by black bars on the left and right sides. The scene shows diagonal streaky bands of light and dark gray resembling clouds or sky with motion blur. In the center is a crosshair reticle composed of four short dashes forming a box around a central gap, flanked by two tall vertical white bracket lines on the left and right. A horizontal white bar appears in the upper-center portion and another near the lower-center. A small bright white dot is near the top-center edge of the frame.\n\n85% into the clip: A grainy monochrome image bordered by black bands on the left and right, showing a hazy sky scene with layered clouds or atmospheric bands. In the center is a targeting or tracking reticle composed of white bracket marks: two short vertical line segments at left and right, two horizontal dash marks and small vertical ticks forming a cross-hair in the middle, and two short horizontal bars at top and bottom. Near the center of the reticle is a small dark rounded object or blob. The upper portion shows a bright elongated cloud formation, while the lower portion shows darker banded sky. The image resembles an infrared or electro-optical camera display."
+    }
+  ]
+}

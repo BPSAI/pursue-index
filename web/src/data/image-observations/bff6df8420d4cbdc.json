@@ -1,0 +1,176 @@
+{
+  "card_id": "bff6df8420d4cbdc",
+  "title": "DOW-UAP-PR070, \"IIR 1 655 S0301 23/Eglin AFB Aircrew Observed Unidentified Aerial Phenomena (UAP) on 13 Feb 23\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:26:13.761504+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grainy black-and-white image resembling targeting or sensor imagery",
+      "description": "A noisy, grainy grayscale frame with a mottled gray background texture. At the center is a crosshair/reticle with intersecting thin lines and a small square box surrounding a bright white blob or object. Several solid black rectangular bars of varying sizes are positioned along the top edge, lower-left, lower-right, and bottom edge of the frame, appearing to be redaction or masking blocks. The image has a thin border on the left side.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A central crosshair or reticle is present with a small square box around a bright white spot",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular bars appear at the top, bottom, and lower corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall background has a grainy, noisy gray texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "113ab5f5d33aa726e7c487c8357cd134aed9b91d9755b5b201c4b2c3732d3ceb"
+    },
+    {
+      "image_type": "grainy grayscale image with redaction-like black bars",
+      "description": "A noisy, low-contrast grayscale image dominated by a mottled light gray field with faint blocky texture. Several solid black rectangular bars are positioned around the image: a wide horizontal bar at the top center, a medium rectangle at the lower left, a smaller rectangle at the lower right, and a long horizontal bar at the bottom center. Near the center of the frame is a small, faint light-and-dark marking that resembles a tiny shape or artifact against the gray background. No legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A wide black horizontal bar is at the top center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A long black horizontal bar runs along the bottom center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A black rectangle appears in the lower left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A smaller black rectangle appears in the lower right area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled light gray with grainy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small faint marking is near the center of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "113ab5f5d33aa726e7c487c8357cd134aed9b91d9755b5b201c4b2c3732d3ceb"
+    },
+    {
+      "image_type": "black-and-white photograph with redaction bars",
+      "description": "A square grayscale image showing a uniform mottled gray surface resembling textured material or a grainy background. Several solid black rectangular bars appear to redact or obscure portions of the image: one along the top edge, two near the bottom (a larger one at bottom-left and a smaller one at bottom-right), and one at the bottom center edge. Near the center of the image is a small rectangular object outlined with a lighter border, appearing darker inside. White margins frame the left and right sides of the photograph.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The background is a mottled, grainy gray texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "There are multiple solid black rectangular bars at the top and bottom of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small rectangular object with a light outline is located near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has white vertical margins on the left and right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "113ab5f5d33aa726e7c487c8357cd134aed9b91d9755b5b201c4b2c3732d3ceb"
+    },
+    {
+      "image_type": "grayscale noise image with black rectangular bars",
+      "description": "A square grayscale field filled with fine, random granular noise resembling television static or film grain. Several solid black rectangular bars of varying sizes are overlaid: one near the top center, one at the lower-left, one at the lower-right, and a long horizontal bar across the bottom edge. Near the center of the image there is a small thin-outlined square. No legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The background consists of random grayscale granular noise.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "There are four solid black rectangular bars of differing sizes.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small empty square outline is located near the center of the image.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text or characters are visible.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall image area is roughly square with a thin border.",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "113ab5f5d33aa726e7c487c8357cd134aed9b91d9755b5b201c4b2c3732d3ceb"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A noisy, grainy grayscale frame with a mottled gray background texture. At the center is a crosshair/reticle with intersecting thin lines and a small square box surrounding a bright white blob or object. Several solid black rectangular bars of varying sizes are positioned along the top edge, lower-left, lower-right, and bottom edge of the frame, appearing to be redaction or masking blocks. The image has a thin border on the left side.\n\n35% into the clip: A noisy, low-contrast grayscale image dominated by a mottled light gray field with faint blocky texture. Several solid black rectangular bars are positioned around the image: a wide horizontal bar at the top center, a medium rectangle at the lower left, a smaller rectangle at the lower right, and a long horizontal bar at the bottom center. Near the center of the frame is a small, faint light-and-dark marking that resembles a tiny shape or artifact against the gray background. No legible text is present.\n\n60% into the clip: A square grayscale image showing a uniform mottled gray surface resembling textured material or a grainy background. Several solid black rectangular bars appear to redact or obscure portions of the image: one along the top edge, two near the bottom (a larger one at bottom-left and a smaller one at bottom-right), and one at the bottom center edge. Near the center of the image is a small rectangular object outlined with a lighter border, appearing darker inside. White margins frame the left and right sides of the photograph.\n\n85% into the clip: A square grayscale field filled with fine, random granular noise resembling television static or film grain. Several solid black rectangular bars of varying sizes are overlaid: one near the top center, one at the lower-left, one at the lower-right, and a long horizontal bar across the bottom edge. Near the center of the image there is a small thin-outlined square. No legible text is present."
+    }
+  ]
+}

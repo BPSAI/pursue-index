@@ -1,0 +1,181 @@
+{
+  "card_id": "7c49f1a10e1d45ec",
+  "title": "DOW-UAP-PR056, \"Spherical UAP pulsing over water [CALLSIGN]\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:18:13.237433+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white video still with black masking panels",
+      "description": "A grainy, low-resolution grayscale image showing a textured surface resembling rippled water or waves occupying the upper-left and lower-left portions. The right side and lower-center are covered by solid black rectangular areas, creating an L-shaped or stepped frame of visible imagery. Near the center-right of the water area is a small bright oval or disc-shaped object with a darker outline, and just below-left of it is a smaller faint white streak or mark. A small blue angular bracket-like mark appears at the far left edge near the middle.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image contains large solid black rectangular regions on the right and lower portions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A textured gray surface resembling rippled water fills the left portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright oval object is visible near the center-right of the gray area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small faint white streak appears below-left of the oval object",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small blue angular mark is present at the far left edge",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is low-resolution and grainy",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "398bf09456e5f315973352e13f79b6e6aaf5990f04fbe761819a6fbe2301d499"
+    },
+    {
+      "image_type": "grainy black-and-white aerial/surveillance photograph of water surface",
+      "description": "A low-contrast, grainy monochrome image showing a textured water surface with visible ripples and waves across the entire frame. Near the center is a small bright white rounded object floating on or near the surface. To the lower-left of center there is a blue capital letter 'N' overlaid on the image, appearing to be a compass or directional marker. The water shows lighter streaks, possibly wake or foam, and the overall scene is dim and slightly blurry.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is in black and white with a grainy, low-contrast texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene shows a rippled water surface filling the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white rounded object is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue letter 'N' is overlaid in the lower-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Lighter streaks resembling foam or wake appear on the water",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "398bf09456e5f315973352e13f79b6e6aaf5990f04fbe761819a6fbe2301d499"
+    },
+    {
+      "image_type": "grayscale aerial/surveillance video still with blue overlay markings",
+      "description": "A grainy, high-contrast grayscale image appears to show a textured surface resembling open water or waves with varying tones of light and dark gray. Near the center is a small bright white object with a darker outline, possibly floating on the surface. Overlaid in blue are several interface graphics: a crosshair reticle in the upper right corner, a letter 'N' near the center, and short tick marks or bracket lines at the left side and lower left. Faint thin lines extend from the central white object. The overall appearance suggests a camera targeting or tracking display.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A letter 'N' is displayed in blue near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue crosshair reticle is located in the upper right corner",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white object is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background has a wavy, water-like grayscale texture",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Blue tick marks or bracket lines appear at the left and lower-left edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grainy and low resolution",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "398bf09456e5f315973352e13f79b6e6aaf5990f04fbe761819a6fbe2301d499"
+    },
+    {
+      "image_type": "grainy black-and-white aerial or surveillance video still",
+      "description": "A low-resolution, grainy monochrome frame appearing to show a textured surface resembling choppy or rippled water seen from above, with streaks of lighter gray and darker patches. Near the center is a small bright white blob standing out against the darker surroundings. In the lower-right portion of the frame are small blue overlay characters, including what appears to be the letter 'N'. Small blue specks also appear near the left edge. The overall image is noisy and lacks sharp detail.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale except for small blue overlay text",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white blob is located near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The surface texture resembles rippled water or clouds",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Blue characters including an 'N' appear in the lower-right area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is low-resolution and grainy",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "398bf09456e5f315973352e13f79b6e6aaf5990f04fbe761819a6fbe2301d499"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy, low-resolution grayscale image showing a textured surface resembling rippled water or waves occupying the upper-left and lower-left portions. The right side and lower-center are covered by solid black rectangular areas, creating an L-shaped or stepped frame of visible imagery. Near the center-right of the water area is a small bright oval or disc-shaped object with a darker outline, and just below-left of it is a smaller faint white streak or mark. A small blue angular bracket-like mark appears at the far left edge near the middle.\n\n35% into the clip: A low-contrast, grainy monochrome image showing a textured water surface with visible ripples and waves across the entire frame. Near the center is a small bright white rounded object floating on or near the surface. To the lower-left of center there is a blue capital letter 'N' overlaid on the image, appearing to be a compass or directional marker. The water shows lighter streaks, possibly wake or foam, and the overall scene is dim and slightly blurry.\n\n60% into the clip: A grainy, high-contrast grayscale image appears to show a textured surface resembling open water or waves with varying tones of light and dark gray. Near the center is a small bright white object with a darker outline, possibly floating on the surface. Overlaid in blue are several interface graphics: a crosshair reticle in the upper right corner, a letter 'N' near the center, and short tick marks or bracket lines at the left side and lower left. Faint thin lines extend from the central white object. The overall appearance suggests a camera targeting or tracking display.\n\n85% into the clip: A low-resolution, grainy monochrome frame appearing to show a textured surface resembling choppy or rippled water seen from above, with streaks of lighter gray and darker patches. Near the center is a small bright white blob standing out against the darker surroundings. In the lower-right portion of the frame are small blue overlay characters, including what appears to be the letter 'N'. Small blue specks also appear near the left edge. The overall image is noisy and lacks sharp detail.\n\nVisible text:\nN"
+    }
+  ]
+}

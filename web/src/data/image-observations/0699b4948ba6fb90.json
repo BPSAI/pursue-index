@@ -1,0 +1,191 @@
+{
+  "card_id": "0699b4948ba6fb90",
+  "title": "DOW-UAP-PR069, \"F/A-18 FLIR UAP\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:25:43.830900+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white video still (targeting/sensor display)",
+      "description": "A grainy grayscale image resembling a targeting camera or forward-looking infrared display, showing a cloudy sky with varying tones of gray clouds. A central reticle with a small circle and crosshair-style brackets is positioned near the middle of the frame, with additional tracking marks and corner-style bracket lines surrounding it. A small bright dot appears near the top center. Numerous solid black rectangular blocks of varying sizes obscure portions of the image along the top, left, right, and bottom edges, consistent with redaction or missing display data. The entire display is framed by a large black border filling the rest of the image.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central circular reticle with crosshair brackets is present near the middle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene depicts cloud formations against a sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the frame edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright dot appears near the top center of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image appears pixelated and low resolution",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "a3c9be43904de9f082620db210be606391533932c91e1164742249c0b5e84fc4"
+    },
+    {
+      "image_type": "black-and-white video or sensor display still frame",
+      "description": "A grayscale image centered within a black border showing what appears to be a sensor or targeting display. The frame contains cloud-like formations in varying shades of gray, with darker clouds concentrated in the center and lower-middle portion. Overlaid on the center is a reticle with a small circle in the middle, bracket-like tracking marks, and tick marks forming a crosshair or targeting indicator. Several rectangular black boxes of varying sizes are placed over different areas of the image, appearing to redact or obscure portions along the edges and corners. No numerical readouts or labels are legible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a black surrounding border",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A targeting reticle with a central circle is overlaid near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cloud-like formations appear in the background in shades of gray",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular boxes obscure portions along the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text or numerals are visible in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "a3c9be43904de9f082620db210be606391533932c91e1164742249c0b5e84fc4"
+    },
+    {
+      "image_type": "black-and-white image with redaction blocks on a grainy gray background",
+      "description": "A roughly square grayscale image set against a black border. The central field is a mottled, grainy gray texture. Near the center is a white reticle consisting of a small open circle with a vertical tick above it and two horizontal lines extending left and right, each ending in a small bracket shape. Below the reticle is a small dark dot flanked by two short vertical white tick marks. Numerous solid black rectangular blocks of varying sizes are scattered across the image, particularly along the top edge, right side, lower-left, and bottom, resembling redaction or masking marks. A faint darker smudge appears near the top center.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A white reticle with a central open circle and horizontal lines is near the image center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy, mottled gray texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark dot flanked by two vertical tick marks appears below the reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The gray image is surrounded by a black border",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "a3c9be43904de9f082620db210be606391533932c91e1164742249c0b5e84fc4"
+    },
+    {
+      "image_type": "black-and-white video or sensor display still",
+      "description": "A square grayscale image centered on a black background, resembling a targeting or sensor display screen. The image shows a grainy, scan-line textured scene with diffuse light and dark cloud-like or smoke-like patterns. In the center is a targeting reticle consisting of a small circle with crosshair marks, flanked by horizontal bracket lines on either side and two short vertical marks below. Several solid black rectangular blocks of varying sizes are positioned around the edges and corners of the frame, appearing to obscure or redact portions of the display, including areas that might contain text or data readouts.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A targeting reticle with a central circle and crosshairs is in the middle of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has horizontal scan lines consistent with a video display",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure areas around the frame edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene shows grainy gray cloud-like or smoke-like patterns",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The grayscale display is set against a large black border",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "a3c9be43904de9f082620db210be606391533932c91e1164742249c0b5e84fc4"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy grayscale image resembling a targeting camera or forward-looking infrared display, showing a cloudy sky with varying tones of gray clouds. A central reticle with a small circle and crosshair-style brackets is positioned near the middle of the frame, with additional tracking marks and corner-style bracket lines surrounding it. A small bright dot appears near the top center. Numerous solid black rectangular blocks of varying sizes obscure portions of the image along the top, left, right, and bottom edges, consistent with redaction or missing display data. The entire display is framed by a large black border filling the rest of the image.\n\n35% into the clip: A grayscale image centered within a black border showing what appears to be a sensor or targeting display. The frame contains cloud-like formations in varying shades of gray, with darker clouds concentrated in the center and lower-middle portion. Overlaid on the center is a reticle with a small circle in the middle, bracket-like tracking marks, and tick marks forming a crosshair or targeting indicator. Several rectangular black boxes of varying sizes are placed over different areas of the image, appearing to redact or obscure portions along the edges and corners. No numerical readouts or labels are legible.\n\n60% into the clip: A roughly square grayscale image set against a black border. The central field is a mottled, grainy gray texture. Near the center is a white reticle consisting of a small open circle with a vertical tick above it and two horizontal lines extending left and right, each ending in a small bracket shape. Below the reticle is a small dark dot flanked by two short vertical white tick marks. Numerous solid black rectangular blocks of varying sizes are scattered across the image, particularly along the top edge, right side, lower-left, and bottom, resembling redaction or masking marks. A faint darker smudge appears near the top center.\n\n85% into the clip: A square grayscale image centered on a black background, resembling a targeting or sensor display screen. The image shows a grainy, scan-line textured scene with diffuse light and dark cloud-like or smoke-like patterns. In the center is a targeting reticle consisting of a small circle with crosshair marks, flanked by horizontal bracket lines on either side and two short vertical marks below. Several solid black rectangular blocks of varying sizes are positioned around the edges and corners of the frame, appearing to obscure or redact portions of the display, including areas that might contain text or data readouts."
+    }
+  ]
+}

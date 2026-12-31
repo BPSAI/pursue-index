@@ -1,0 +1,216 @@
+{
+  "card_id": "ea2e2a6496bbdbb1",
+  "title": "DOW-UAP-PR068, \"IIR 1 666 S0151 23/Video Footage of Unidentified Aerial Phenomenon (UAP) captured by fifth generation aircraft on 20 Jan 23\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:25:06.686033+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "digital composite graphic with overlay elements",
+      "description": "A composite image on a mottled gray background flanked by vertical red-orange bands on the left and right edges, with thin green lines and small green triangular corner markers near the top. Numerous solid black rectangular blocks of varying sizes are scattered across the gray field, resembling redaction bars. In the center is a red circle surrounded by a black crosshair reticle formed by a horizontal and vertical line. A thin magenta circle arcs across the upper and lower portions of the image, and a small solid magenta square appears in the upper-center area. A faint white smudge or wispy mark with a horizontal streak is visible to the right of center. No legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A red circle is at the center of the image enclosed by a crosshair of intersecting horizontal and vertical lines",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Vertical red-orange bands run along the left and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles of varying sizes are distributed across a gray background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin magenta circular arc spans much of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small magenta square is located in the upper-center region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small green triangular markers appear at the top corners of the gray field",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A faint white smudge with a horizontal streak is present right of center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "4c5d8977dff7d333b632113eff1cb40b80bf798f04f463ce7d60e3fc0193a65b"
+    },
+    {
+      "image_type": "digital composite with colored borders over a gray background",
+      "description": "A central gray rectangular panel is bordered on the left and right by solid red-orange vertical bars, with small green accents at the top corners and thin green vertical lines bracketing the gray area. The gray field is overlaid with numerous solid black rectangles and squares of varying sizes scattered across it, including two larger vertical black rectangles in the lower half and a tall one at upper left. Near the center-right there is a small bright white blob with a faint horizontal white streak extending to the right. No legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "Red-orange vertical bars frame the left and right sides of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central area is a gray textured background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles of various sizes are placed over the gray field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white blob with a faint horizontal streak appears near the center-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Green accents appear at the top corners and as thin vertical lines",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "4c5d8977dff7d333b632113eff1cb40b80bf798f04f463ce7d60e3fc0193a65b"
+    },
+    {
+      "image_type": "annotated grayscale surveillance/targeting image with colored overlays",
+      "description": "A grayscale noisy image (resembling a sensor or microscope/radar frame) is surrounded on three sides by a red border, with thin green vertical lines running down the inner left and right edges. Numerous solid black rectangular blocks of varying sizes are overlaid across the frame, appearing to redact or mask portions of the image. In the center is a crosshair/reticle consisting of a thin black horizontal line and vertical line intersecting at a small red circle. A faint magenta/purple curved line forms a large circular arc through the middle of the gray area. A small magenta square is visible in the upper-middle region. A small bright white elongated smudge appears left of center. The gray background has a grainy, speckled texture.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A red circle is at the center of a crosshair reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction blocks cover parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red border surrounds the top, left, and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Thin green vertical lines run along the inner left and right sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta/purple circular arc passes through the gray central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small magenta square is in the upper-middle area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central area has a grainy grayscale texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "4c5d8977dff7d333b632113eff1cb40b80bf798f04f463ce7d60e3fc0193a65b"
+    },
+    {
+      "image_type": "digital composite / annotated grayscale image with colored overlays",
+      "description": "A roughly square grayscale field occupies the center of the image, surrounded on the left, top, and right by a bright red-orange border; thin green vertical lines run along the left and right inner edges of the gray area. Numerous solid black rectangles of varying sizes are scattered across the gray field and overlap into the red border, obscuring portions of the content. Near the center is a crosshair reticle: intersecting thin black horizontal and vertical lines with a red circle at their intersection point. A faint magenta/pink curved line forms an arc or partial ellipse across the gray area. A small bright magenta square appears in the upper-center region, and a small white reflective blob is visible to its left. No legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A red circle sits at the intersection of a black crosshair near the image center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright red-orange border frames the top, left, and right sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles cover parts of the gray field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint magenta curved line arcs across the gray area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small magenta square appears in the upper-center region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Thin green vertical lines run along the inner left and right edges",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "4c5d8977dff7d333b632113eff1cb40b80bf798f04f463ce7d60e3fc0193a65b"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A composite image on a mottled gray background flanked by vertical red-orange bands on the left and right edges, with thin green lines and small green triangular corner markers near the top. Numerous solid black rectangular blocks of varying sizes are scattered across the gray field, resembling redaction bars. In the center is a red circle surrounded by a black crosshair reticle formed by a horizontal and vertical line. A thin magenta circle arcs across the upper and lower portions of the image, and a small solid magenta square appears in the upper-center area. A faint white smudge or wispy mark with a horizontal streak is visible to the right of center. No legible text is present.\n\n35% into the clip: A central gray rectangular panel is bordered on the left and right by solid red-orange vertical bars, with small green accents at the top corners and thin green vertical lines bracketing the gray area. The gray field is overlaid with numerous solid black rectangles and squares of varying sizes scattered across it, including two larger vertical black rectangles in the lower half and a tall one at upper left. Near the center-right there is a small bright white blob with a faint horizontal white streak extending to the right. No legible text is present.\n\n60% into the clip: A grayscale noisy image (resembling a sensor or microscope/radar frame) is surrounded on three sides by a red border, with thin green vertical lines running down the inner left and right edges. Numerous solid black rectangular blocks of varying sizes are overlaid across the frame, appearing to redact or mask portions of the image. In the center is a crosshair/reticle consisting of a thin black horizontal line and vertical line intersecting at a small red circle. A faint magenta/purple curved line forms a large circular arc through the middle of the gray area. A small magenta square is visible in the upper-middle region. A small bright white elongated smudge appears left of center. The gray background has a grainy, speckled texture.\n\n85% into the clip: A roughly square grayscale field occupies the center of the image, surrounded on the left, top, and right by a bright red-orange border; thin green vertical lines run along the left and right inner edges of the gray area. Numerous solid black rectangles of varying sizes are scattered across the gray field and overlap into the red border, obscuring portions of the content. Near the center is a crosshair reticle: intersecting thin black horizontal and vertical lines with a red circle at their intersection point. A faint magenta/pink curved line forms an arc or partial ellipse across the gray area. A small bright magenta square appears in the upper-center region, and a small white reflective blob is visible to its left. No legible text is present."
+    }
+  ]
+}

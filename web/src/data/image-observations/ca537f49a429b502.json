@@ -1,0 +1,171 @@
+{
+  "card_id": "ca537f49a429b502",
+  "title": "DOW-UAP-PR115, Unresolved UAP Report, Gulf of America, 2019",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:50:47.148225+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale surveillance/sensor video still with redaction bars and overlay graphics",
+      "description": "A grainy, noisy black-and-white image resembling a video frame from a targeting or surveillance sensor. The center of the frame contains a teal/green crosshair reticle formed by four short line segments arranged as a cross. In the upper-left area there is a teal north-pointing arrow with the letter 'N' beside a short angled line. A small dark spot appears just left of the crosshair. Several solid black rectangular redaction bars are placed along the top edge, the lower center, the lower-left, and the left side of the frame, obscuring portions of the image. The lower-right corner shows a lighter diffuse cloud-like or terrain-like gradient. The background is uniformly speckled gray noise.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A teal cross-shaped crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal north arrow with the letter 'N' appears in the upper-left",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction bars cover parts of the image edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has heavy grayscale noise/graininess typical of sensor imagery",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark spot is visible just to the left of the crosshair center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A lighter cloud-like or terrain gradient appears in the lower-right corner",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "9b83bba2d730f29a8b528ba35e4841fdfc16311e09769221b91d3d14f7430399"
+    },
+    {
+      "image_type": "black-and-white video surveillance still with overlay graphics and redaction blocks",
+      "description": "A grainy grayscale image showing a mottled, cloud-like or textured gray field filling most of the frame. In the center is a targeting reticle made of green crosshair marks forming a cross with a small pink/magenta horizontal line through the middle. In the upper-left area there is a teal-green north indicator consisting of an arrow pointing up-left, the letter 'N', and a short diagonal tick mark. Numerous solid black rectangular blocks (redactions) are placed along the top edge, left side, and bottom edge of the image, obscuring portions of what appear to be overlaid data readouts. The overall image is noisy and low-resolution, consistent with thermal or infrared sensor footage.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A green crosshair/reticle is centered in the image with a pink horizontal line segment",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal north indicator with an arrow and the letter 'N' appears in the upper left",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black redaction blocks are positioned along the top, left, and bottom edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy, mottled gray texture resembling clouds or sensor noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image appears to be a still frame from thermal or infrared video footage",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "9b83bba2d730f29a8b528ba35e4841fdfc16311e09769221b91d3d14f7430399"
+    },
+    {
+      "image_type": "grayscale surveillance or reconnaissance image with graphic overlays and redactions",
+      "description": "A grainy grayscale image showing a mottled gray textured surface with diagonal streaking patterns suggestive of terrain, water, or sky. Numerous solid black rectangular blocks (redaction or masking boxes) are placed along the top, left, and bottom edges of the frame. A green crosshair or reticle marker is centered in the image. In the upper-left area, a green arrow points up and to the left with the letter 'N' beside it, indicating a north direction indicator, accompanied by a short green bar below it.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A green crosshair/reticle is positioned at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A green directional arrow labeled 'N' appears in the upper-left portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction blocks line the top edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background has a grainy, textured grayscale appearance with diagonal streaks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks also appear along the left and bottom edges",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "9b83bba2d730f29a8b528ba35e4841fdfc16311e09769221b91d3d14f7430399"
+    },
+    {
+      "image_type": "grainy grayscale sensor/video screen capture with overlay graphics and black redaction boxes",
+      "description": "A noisy, grainy grayscale image resembling a targeting or surveillance sensor display, with a lighter gradient in the upper right and darker tones toward the lower left. A teal crosshair reticle (a cross with a gap at the center) is positioned near the center of the frame. In the upper-left area a teal north-indicator arrow with the letter 'N' points up and to the left. Numerous solid black rectangular boxes of varying sizes obscure portions of the image along the top edge, left side, and bottom, consistent with redactions.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A teal crosshair reticle with a central gap is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal arrow with the letter 'N' indicating north appears in the upper-left region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular boxes obscure areas along the top, left, and bottom",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grainy and grayscale with a lighter upper-right and darker lower-left gradient",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "9b83bba2d730f29a8b528ba35e4841fdfc16311e09769221b91d3d14f7430399"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy, noisy black-and-white image resembling a video frame from a targeting or surveillance sensor. The center of the frame contains a teal/green crosshair reticle formed by four short line segments arranged as a cross. In the upper-left area there is a teal north-pointing arrow with the letter 'N' beside a short angled line. A small dark spot appears just left of the crosshair. Several solid black rectangular redaction bars are placed along the top edge, the lower center, the lower-left, and the left side of the frame, obscuring portions of the image. The lower-right corner shows a lighter diffuse cloud-like or terrain-like gradient. The background is uniformly speckled gray noise.\n\n35% into the clip: A grainy grayscale image showing a mottled, cloud-like or textured gray field filling most of the frame. In the center is a targeting reticle made of green crosshair marks forming a cross with a small pink/magenta horizontal line through the middle. In the upper-left area there is a teal-green north indicator consisting of an arrow pointing up-left, the letter 'N', and a short diagonal tick mark. Numerous solid black rectangular blocks (redactions) are placed along the top edge, left side, and bottom edge of the image, obscuring portions of what appear to be overlaid data readouts. The overall image is noisy and low-resolution, consistent with thermal or infrared sensor footage.\n\n60% into the clip: A grainy grayscale image showing a mottled gray textured surface with diagonal streaking patterns suggestive of terrain, water, or sky. Numerous solid black rectangular blocks (redaction or masking boxes) are placed along the top, left, and bottom edges of the frame. A green crosshair or reticle marker is centered in the image. In the upper-left area, a green arrow points up and to the left with the letter 'N' beside it, indicating a north direction indicator, accompanied by a short green bar below it.\n\n85% into the clip: A noisy, grainy grayscale image resembling a targeting or surveillance sensor display, with a lighter gradient in the upper right and darker tones toward the lower left. A teal crosshair reticle (a cross with a gap at the center) is positioned near the center of the frame. In the upper-left area a teal north-indicator arrow with the letter 'N' points up and to the left. Numerous solid black rectangular boxes of varying sizes obscure portions of the image along the top edge, left side, and bottom, consistent with redactions.\n\nVisible text:\nN"
+    }
+  ]
+}

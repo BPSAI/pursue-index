@@ -1,0 +1,206 @@
+{
+  "card_id": "6c65ac68d3cf00f3",
+  "title": "DOW-UAP-PR168, Unresolved UAP Report, Middle East, 2026",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:06:29.323193+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale infrared/sensor video still frame",
+      "description": "A grayscale image resembling a thermal or infrared sensor display showing a hazy, mottled gray field with no clear terrain features. In the center is a targeting reticle consisting of a central crosshair surrounded by four L-shaped corner brackets forming a square frame. The letter 'N' appears in white to the upper left of the reticle, likely indicating a compass or orientation marker. Several small bright dots are scattered across the frame, including points at upper right, right edge, lower center, lower left, and lower right. The image has solid black rectangular blocks around the edges, apparently masking areas such as data readouts in the corners and along the top. A faint diffuse bright region is visible near the center-right of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A targeting reticle with a central crosshair and four L-shaped corner brackets is in the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in white near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a hazy, mottled gray background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several solid black rectangular blocks mask the edges and corners of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small bright dots are scattered across the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image appears to be from a thermal or infrared sensor display",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "ebee37b8182c997ecdcd315f65c59d4cd73fee258e319c0c3d68f7b905f75bb4"
+    },
+    {
+      "image_type": "grayscale targeting/sensor video frame (infrared or electro-optical)",
+      "description": "A monochrome image showing a mostly uniform gray field with a lighter, diffuse bright region near the center-right, resembling a featureless sky or sensor view. Overlaid tracking graphics include a central crosshair reticle made of four short tick marks forming a cross, and L-shaped corner brackets marking a rectangular tracking box. The letter 'N' appears near the top center, likely a directional or compass indicator. Several solid black rectangular blocks frame the edges and corners of the image (top, left, and right), suggesting masked or cropped areas. Faint pixelated artifacts appear on the right side of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A central crosshair reticle composed of four short line segments is present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears near the top center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "L-shaped corner brackets form a rectangular tracking box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks appear along the top, left, and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A lighter diffuse bright region is visible near the center-right",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Faint pixelated artifacts appear on the right side of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "ebee37b8182c997ecdcd315f65c59d4cd73fee258e319c0c3d68f7b905f75bb4"
+    },
+    {
+      "image_type": "grayscale infrared/thermal sensor still frame",
+      "description": "A grainy monochrome infrared-style image showing a largely uniform gray field with a brighter, diffuse glowing region toward the lower-center. Overlaid graphics include a central crosshair/reticle made of small bracket marks and tick lines, four L-shaped corner brackets framing a central tracking box, and the letter 'N' with a small box near the top center (likely a compass/north indicator). Several small bright specks or dots appear scattered across the frame. Multiple solid black rectangular blocks occupy the corners and edges of the image, consistent with redaction or sensor border masking.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is present at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four L-shaped corner brackets form a tracking box around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' in a small box appears near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A diffuse brighter glowing area is visible in the lower-center region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks occupy several corners and edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small bright dots or specks are scattered across the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "ebee37b8182c997ecdcd315f65c59d4cd73fee258e319c0c3d68f7b905f75bb4"
+    },
+    {
+      "image_type": "grayscale infrared/targeting sensor display frame",
+      "description": "A grayscale image resembling an infrared or thermal targeting sensor view, with a cloudy or hazy gradient of light and dark gray tones filling the center. Black rectangular blocks or masked regions appear along the top, left, right, and bottom edges, giving a boxed-in or cropped appearance. Four L-shaped corner bracket markers frame a central rectangular area, and a crosshair reticle made of four short tick marks surrounds a center point in the middle of the frame. The letter 'N' appears near the upper center, likely a compass or orientation indicator. A few small faint bright specks are scattered in the upper left and lower portions of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is in grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle of four tick marks is located at the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four L-shaped corner brackets frame a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is displayed near the upper center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks occupy portions of the top, left, right, and bottom edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small faint bright specks appear in the upper and lower areas",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The central area shows a hazy or cloudy gray gradient",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "ebee37b8182c997ecdcd315f65c59d4cd73fee258e319c0c3d68f7b905f75bb4"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling a thermal or infrared sensor display showing a hazy, mottled gray field with no clear terrain features. In the center is a targeting reticle consisting of a central crosshair surrounded by four L-shaped corner brackets forming a square frame. The letter 'N' appears in white to the upper left of the reticle, likely indicating a compass or orientation marker. Several small bright dots are scattered across the frame, including points at upper right, right edge, lower center, lower left, and lower right. The image has solid black rectangular blocks around the edges, apparently masking areas such as data readouts in the corners and along the top. A faint diffuse bright region is visible near the center-right of the frame.\n\n35% into the clip: A monochrome image showing a mostly uniform gray field with a lighter, diffuse bright region near the center-right, resembling a featureless sky or sensor view. Overlaid tracking graphics include a central crosshair reticle made of four short tick marks forming a cross, and L-shaped corner brackets marking a rectangular tracking box. The letter 'N' appears near the top center, likely a directional or compass indicator. Several solid black rectangular blocks frame the edges and corners of the image (top, left, and right), suggesting masked or cropped areas. Faint pixelated artifacts appear on the right side of the frame.\n\n60% into the clip: A grainy monochrome infrared-style image showing a largely uniform gray field with a brighter, diffuse glowing region toward the lower-center. Overlaid graphics include a central crosshair/reticle made of small bracket marks and tick lines, four L-shaped corner brackets framing a central tracking box, and the letter 'N' with a small box near the top center (likely a compass/north indicator). Several small bright specks or dots appear scattered across the frame. Multiple solid black rectangular blocks occupy the corners and edges of the image, consistent with redaction or sensor border masking.\n\n85% into the clip: A grayscale image resembling an infrared or thermal targeting sensor view, with a cloudy or hazy gradient of light and dark gray tones filling the center. Black rectangular blocks or masked regions appear along the top, left, right, and bottom edges, giving a boxed-in or cropped appearance. Four L-shaped corner bracket markers frame a central rectangular area, and a crosshair reticle made of four short tick marks surrounds a center point in the middle of the frame. The letter 'N' appears near the upper center, likely a compass or orientation indicator. A few small faint bright specks are scattered in the upper left and lower portions of the frame.\n\nVisible text:\nN"
+    }
+  ]
+}

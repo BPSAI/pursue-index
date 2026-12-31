@@ -1,0 +1,221 @@
+{
+  "card_id": "e924a48f55719a0d",
+  "title": "DOW-UAP-PR039, Unresolved UAP Report, Middle East, 2020",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:08:40.607600+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white aerial/surveillance video still with redactions",
+      "description": "A grayscale overhead surveillance image, likely a frame from a targeting or reconnaissance video, showing a terrain area with scattered low structures, roads, and flat ground. The scene is viewed at an oblique angle with lighter and darker patches indicating buildings, pathways, and open land. Several blue L-shaped bracket markers frame a central region of interest, and a blue crosshair reticle is positioned left of center. Near the top-center-right there is a red arrow/wedge graphic next to a small compass indicator with the letter 'N'. Multiple solid black rectangular boxes overlay the image at the top, upper-left, upper-right, left side, and lower-right corners, obscuring portions of the frame (redactions). Faint vertical lines and video grain are visible across the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles overlay parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue crosshair reticle appears near the center-left",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue L-shaped corner brackets frame a central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red arrow graphic is present near the top center-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears beside a compass indicator",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene shows an overhead view of terrain with scattered structures and roads",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Vertical banding and grain consistent with video footage are visible",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "b0975d88681b2d0afb31cf83c43d4e63fedef67fec5687795bdec257decb0825"
+    },
+    {
+      "image_type": "black-and-white aerial/surveillance video still with redacted overlay blocks",
+      "description": "A grayscale aerial reconnaissance or targeting-pod image showing a flat landscape with scattered low buildings, structures, and dirt roads or tracks crossing the terrain. Several blue L-shaped corner brackets frame a central area, and a blue crosshair reticle is positioned near the middle of the frame. In the upper-central-right area there is a red arrow pointer and a small compass indicator marked 'N'. Multiple solid black rectangular blocks (redactions) cover portions of the image along the top, left side, and lower-right corner. Faint vertical and horizontal grid or scan lines are visible across the scene. The lower portion shows what appears to be open ground or water with a lighter tone.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/black-and-white.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction blocks cover parts of the image.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue crosshair reticle is present near the center of the frame.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue L-shaped corner brackets frame a central region.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red arrow and the letter 'N' appear in the upper-right area indicating a compass direction.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene shows low buildings and dirt tracks consistent with an aerial view.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Faint grid or scan lines run across the image.",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "b0975d88681b2d0afb31cf83c43d4e63fedef67fec5687795bdec257decb0825"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance/reconnaissance video still with overlay graphics",
+      "description": "A grainy grayscale aerial image, apparently a frame from targeting or surveillance video, showing an elevated oblique view of a flat landscape with scattered buildings, structures, and what appear to be vehicles or equipment. Roads or tracks cut across the terrain, and the ground transitions to a lighter, possibly water or open area in the lower portion. Overlay graphics include blue bracket corner markers framing the central field of view, a blue crosshair/reticle near the center-left, a red triangular arrow, and a small compass indicator with the letter 'N' at upper center-right. Several solid black redaction rectangles obscure areas along the top, left, and lower-right of the frame. A wide black border surrounds the entire image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome with low resolution and visible grain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles cover portions of the image, consistent with redaction",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue crosshair reticle appears near the center-left of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue right-angle bracket markers frame the central portion of the view",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red triangular arrow and the letter 'N' with a compass marker appear in the upper center-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene shows an oblique aerial view of flat terrain with buildings and roads",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower portion shows a lighter-toned area that may be water or open ground",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A black border surrounds the entire image frame",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "b0975d88681b2d0afb31cf83c43d4e63fedef67fec5687795bdec257decb0825"
+    },
+    {
+      "image_type": "black-and-white aerial/surveillance video still with redaction overlays",
+      "description": "A grainy monochrome aerial or surveillance image showing an oblique overhead view of a landmass or peninsula surrounded by darker water. The terrain contains numerous small structures, buildings, roads, and what appear to be vehicles or equipment scattered across the ground. Blue L-shaped corner brackets frame a central region of interest, and a blue crosshair reticle is positioned near the center of the frame. A red arrow with a blue 'N' label (north indicator) appears in the upper-middle-right area. Multiple solid black rectangular boxes of varying sizes are overlaid across the image, obscuring portions of the scene, likely redactions. Faint vertical and horizontal grid or scan lines are visible across the frame. A thin black border surrounds the entire image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is in grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue L-shaped corner brackets frame a central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue crosshair reticle is positioned near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red arrow with a blue letter 'N' appears in the upper right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene shows a landmass with buildings surrounded by darker water",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image has a grainy texture with faint grid lines",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "b0975d88681b2d0afb31cf83c43d4e63fedef67fec5687795bdec257decb0825"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale overhead surveillance image, likely a frame from a targeting or reconnaissance video, showing a terrain area with scattered low structures, roads, and flat ground. The scene is viewed at an oblique angle with lighter and darker patches indicating buildings, pathways, and open land. Several blue L-shaped bracket markers frame a central region of interest, and a blue crosshair reticle is positioned left of center. Near the top-center-right there is a red arrow/wedge graphic next to a small compass indicator with the letter 'N'. Multiple solid black rectangular boxes overlay the image at the top, upper-left, upper-right, left side, and lower-right corners, obscuring portions of the frame (redactions). Faint vertical lines and video grain are visible across the image.\n\n35% into the clip: A grayscale aerial reconnaissance or targeting-pod image showing a flat landscape with scattered low buildings, structures, and dirt roads or tracks crossing the terrain. Several blue L-shaped corner brackets frame a central area, and a blue crosshair reticle is positioned near the middle of the frame. In the upper-central-right area there is a red arrow pointer and a small compass indicator marked 'N'. Multiple solid black rectangular blocks (redactions) cover portions of the image along the top, left side, and lower-right corner. Faint vertical and horizontal grid or scan lines are visible across the scene. The lower portion shows what appears to be open ground or water with a lighter tone.\n\n60% into the clip: A grainy grayscale aerial image, apparently a frame from targeting or surveillance video, showing an elevated oblique view of a flat landscape with scattered buildings, structures, and what appear to be vehicles or equipment. Roads or tracks cut across the terrain, and the ground transitions to a lighter, possibly water or open area in the lower portion. Overlay graphics include blue bracket corner markers framing the central field of view, a blue crosshair/reticle near the center-left, a red triangular arrow, and a small compass indicator with the letter 'N' at upper center-right. Several solid black redaction rectangles obscure areas along the top, left, and lower-right of the frame. A wide black border surrounds the entire image.\n\n85% into the clip: A grainy monochrome aerial or surveillance image showing an oblique overhead view of a landmass or peninsula surrounded by darker water. The terrain contains numerous small structures, buildings, roads, and what appear to be vehicles or equipment scattered across the ground. Blue L-shaped corner brackets frame a central region of interest, and a blue crosshair reticle is positioned near the center of the frame. A red arrow with a blue 'N' label (north indicator) appears in the upper-middle-right area. Multiple solid black rectangular boxes of varying sizes are overlaid across the image, obscuring portions of the scene, likely redactions. Faint vertical and horizontal grid or scan lines are visible across the frame. A thin black border surrounds the entire image.\n\nVisible text:\nN"
+    }
+  ]
+}

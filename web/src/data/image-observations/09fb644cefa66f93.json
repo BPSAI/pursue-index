@@ -1,0 +1,196 @@
+{
+  "card_id": "09fb644cefa66f93",
+  "title": "DOW-UAP-PR149, Unresolved UAP Report, Middle East, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:03:23.050388+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale thermal/infrared surveillance video still",
+      "description": "A grainy grayscale image appearing to be a thermal or low-light surveillance video frame of an open water or sea surface. The scene is dominated by a mottled gray texture with diagonal streaks suggesting water surface or wake patterns. Magenta-colored targeting overlays are present: a central crosshair reticle, four L-shaped corner brackets forming a tracking box, and the letter 'N' to the left of the crosshair. In the lower right corner, a bright white object resembling a small boat or vessel is visible, trailing a faint light-colored wake across the water toward the left. Several solid black rectangular blocks are overlaid along the top edge, upper right, left side, lower right, and lower left corners, obscuring portions of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale with a grainy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta crosshair reticle is positioned near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in magenta to the left of the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four magenta L-shaped corner brackets form a rectangular tracking box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white object resembling a vessel is visible in the lower right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint light-colored wake trail extends from the bright object across the water",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks overlay edges and corners of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "c4258089bf48feb62c718ea19d37bf457538dfcf643f8307f5287d99c38c7d92"
+    },
+    {
+      "image_type": "grayscale infrared/electro-optical sensor still image with overlay graphics",
+      "description": "A monochrome, grainy sensor image showing a hazy, textured field of gray tones with streaky diagonal patterns suggesting clouds or atmospheric interference. A bright, diffuse luminous region appears near the center. Magenta overlay graphics are present: a crosshair reticle slightly right of center with four tick marks (two vertical, two horizontal), four L-shaped corner brackets framing a central rectangular region, the letter 'N' to the left of center, and a small circular marker above the crosshair. Several solid black rectangular blocks (redaction-style or masked areas) appear at the top edge, left edge, upper-right corner, lower-right corner, and lower-left corner of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome with a grainy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta crosshair reticle is positioned slightly right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in magenta to the left of the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four magenta L-shaped corner brackets frame a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright diffuse glowing area appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks mask portions along the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small circular marker is visible just above the crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "c4258089bf48feb62c718ea19d37bf457538dfcf643f8307f5287d99c38c7d92"
+    },
+    {
+      "image_type": "black-and-white photograph (low-contrast, grainy)",
+      "description": "A grainy grayscale image dominated by a diffuse bright glow in the center that fades toward darker edges, giving a cloudy or hazy textured appearance with faint diagonal streaks. A small dark ring-shaped dot or marker is visible near the center of the frame. Several solid black rectangular blocks of varying sizes are positioned along the edges and corners of the image, appearing to be redaction or masking blocks overlaid on the picture.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a bright central region fading to darker edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small circular ring-shaped mark is near the center of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Multiple solid black rectangles are placed along the top, sides, and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The surface shows faint diagonal streaks and a grainy texture",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "c4258089bf48feb62c718ea19d37bf457538dfcf643f8307f5287d99c38c7d92"
+    },
+    {
+      "image_type": "black-and-white photograph",
+      "description": "A grainy grayscale image showing a hazy, cloud-like or textured field with a bright diffuse glow near the upper-center that fades to darker gray toward the edges and corners. Faint horizontal streaks run across the frame. A small circular object with a dark center appears near the middle of the image. Several solid black rectangular blocks of varying sizes are positioned along the top edge, left side, and bottom corners, appearing as redactions or masked regions.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright diffuse light area is present near the upper center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small circular object with a darker center is visible near the middle of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular shapes appear along the top edge, left side, and bottom corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, hazy texture with faint horizontal streaking",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "c4258089bf48feb62c718ea19d37bf457538dfcf643f8307f5287d99c38c7d92"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy grayscale image appearing to be a thermal or low-light surveillance video frame of an open water or sea surface. The scene is dominated by a mottled gray texture with diagonal streaks suggesting water surface or wake patterns. Magenta-colored targeting overlays are present: a central crosshair reticle, four L-shaped corner brackets forming a tracking box, and the letter 'N' to the left of the crosshair. In the lower right corner, a bright white object resembling a small boat or vessel is visible, trailing a faint light-colored wake across the water toward the left. Several solid black rectangular blocks are overlaid along the top edge, upper right, left side, lower right, and lower left corners, obscuring portions of the frame.\n\n35% into the clip: A monochrome, grainy sensor image showing a hazy, textured field of gray tones with streaky diagonal patterns suggesting clouds or atmospheric interference. A bright, diffuse luminous region appears near the center. Magenta overlay graphics are present: a crosshair reticle slightly right of center with four tick marks (two vertical, two horizontal), four L-shaped corner brackets framing a central rectangular region, the letter 'N' to the left of center, and a small circular marker above the crosshair. Several solid black rectangular blocks (redaction-style or masked areas) appear at the top edge, left edge, upper-right corner, lower-right corner, and lower-left corner of the frame.\n\n60% into the clip: A grainy grayscale image dominated by a diffuse bright glow in the center that fades toward darker edges, giving a cloudy or hazy textured appearance with faint diagonal streaks. A small dark ring-shaped dot or marker is visible near the center of the frame. Several solid black rectangular blocks of varying sizes are positioned along the edges and corners of the image, appearing to be redaction or masking blocks overlaid on the picture.\n\n85% into the clip: A grainy grayscale image showing a hazy, cloud-like or textured field with a bright diffuse glow near the upper-center that fades to darker gray toward the edges and corners. Faint horizontal streaks run across the frame. A small circular object with a dark center appears near the middle of the image. Several solid black rectangular blocks of varying sizes are positioned along the top edge, left side, and bottom corners, appearing as redactions or masked regions.\n\nVisible text:\nN"
+    }
+  ]
+}

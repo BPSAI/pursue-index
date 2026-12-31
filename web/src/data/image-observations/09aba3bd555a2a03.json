@@ -1,0 +1,196 @@
+{
+  "card_id": "09aba3bd555a2a03",
+  "title": "DOW-UAP-PR107, Unresolved UAP Report, Eastern United States, 2020",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:46:30.773156+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "dark monochrome video screen capture with targeting overlay",
+      "description": "A very dark, grainy image dominated by black borders surrounding a central dim gray field with a mottled, cloud-like or textured background. Overlaid in white are targeting reticle elements typical of a sensor or heads-up display: a central small circle with crosshair brackets to its left and right, horizontal tick marks above and below center, a lower crosshair made of vertical and horizontal line segments, and vertical line markers flanking the center. The number '-3\u00b0' appears in white on the left side. A small bright dot is near the top. The overall scene is low-contrast and heavily pixelated, with blocky dark regions at the edges suggesting partial masking or image artifacts.",
+      "visible_text": "- 3\u00b0",
+      "observations": [
+        {
+          "claim": "A white circle with crosshair brackets is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The text '-3\u00b0' appears in white on the left portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has thick black borders around a central dim gray field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background field has a mottled, textured appearance",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small bright dot is visible near the top of the gray field",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is low-contrast, grainy, and pixelated",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "899138e08ce4240f1a1dbe7ad2d1903283b5d3e49f237c430a05da1d0a0fe94f"
+    },
+    {
+      "image_type": "dark low-resolution video still with targeting overlay",
+      "description": "A very dark, low-contrast image appearing to be a frame from a sensor or targeting display, surrounded by large black borders with irregular rectangular blocks obscuring portions near the edges. The central area shows a faint gray background with mottled, cloud-like or textured patterns. Overlaid graphics include a tall rectangular reticle outline in the center-left, a central aiming reticle consisting of a small circle with a vertical tick above and horizontal lines extending to small bracket-like markers on each side, and a small symbol on the left side near a short horizontal line. The overall imagery is grainy and indistinct, consistent with an infrared or electro-optical display capture.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is predominantly black with a smaller gray central display area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central circular reticle with crosshair-like lines is present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A tall rectangular outline overlay appears in the center-left region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Angled bracket markers extend to the left and right of the central reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Irregular black rectangular blocks obscure parts of the frame edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows faint mottled gray textures",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "899138e08ce4240f1a1dbe7ad2d1903283b5d3e49f237c430a05da1d0a0fe94f"
+    },
+    {
+      "image_type": "dark monochrome video display frame (screen capture)",
+      "description": "A very dark, low-contrast image showing what appears to be a targeting or heads-up display screen framed by irregular black borders. In the center is a bracket-style reticle with a small circle and crosshair at its middle, flanked by horizontal bracket marks and corner brackets. Additional white tick marks and vertical line segments appear around the central reticle. On the left side is the value '- 6\u00b0' in white digits. The background is a mottled dark gray field with faint cloud-like or textured tones and a darker oval smudge near the lower right of the display area.",
+      "visible_text": "- 6\u00b0",
+      "observations": [
+        {
+          "claim": "A central crosshair reticle with a small circle is displayed",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The value '- 6\u00b0' appears in white on the left side",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is very dark with low contrast",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central content is surrounded by irregular black border regions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A darker oval shape is visible in the lower right of the display area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The display resembles a sensor or targeting pod readout",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "899138e08ce4240f1a1dbe7ad2d1903283b5d3e49f237c430a05da1d0a0fe94f"
+    },
+    {
+      "image_type": "dark low-resolution video still with heads-up display overlay",
+      "description": "A very dark, grainy image on a black background showing what appears to be a targeting or heads-up display (HUD). Near the center is a small circle flanked by horizontal bracket markings forming a reticle, with additional cross-shaped crosshair marks below it and vertical and horizontal tick lines framing the view. To the left of center there is a small dark oval or elliptical shape. Text reading '8\u00b0' with a dash appears on the left-center area. The overall scene is murky gray with heavy black masking around the irregular edges of the frame.",
+      "visible_text": "8\u00b0",
+      "observations": [
+        {
+          "claim": "The image is predominantly black and very dark gray",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central circular reticle with bracket marks is present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The text '8\u00b0' is visible on the left-center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark oval shape appears left of the center reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Crosshair marks appear below the central circle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The frame has irregular black masking around its edges",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "899138e08ce4240f1a1dbe7ad2d1903283b5d3e49f237c430a05da1d0a0fe94f"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A very dark, grainy image dominated by black borders surrounding a central dim gray field with a mottled, cloud-like or textured background. Overlaid in white are targeting reticle elements typical of a sensor or heads-up display: a central small circle with crosshair brackets to its left and right, horizontal tick marks above and below center, a lower crosshair made of vertical and horizontal line segments, and vertical line markers flanking the center. The number '-3\u00b0' appears in white on the left side. A small bright dot is near the top. The overall scene is low-contrast and heavily pixelated, with blocky dark regions at the edges suggesting partial masking or image artifacts.\n\n35% into the clip: A very dark, low-contrast image appearing to be a frame from a sensor or targeting display, surrounded by large black borders with irregular rectangular blocks obscuring portions near the edges. The central area shows a faint gray background with mottled, cloud-like or textured patterns. Overlaid graphics include a tall rectangular reticle outline in the center-left, a central aiming reticle consisting of a small circle with a vertical tick above and horizontal lines extending to small bracket-like markers on each side, and a small symbol on the left side near a short horizontal line. The overall imagery is grainy and indistinct, consistent with an infrared or electro-optical display capture.\n\n60% into the clip: A very dark, low-contrast image showing what appears to be a targeting or heads-up display screen framed by irregular black borders. In the center is a bracket-style reticle with a small circle and crosshair at its middle, flanked by horizontal bracket marks and corner brackets. Additional white tick marks and vertical line segments appear around the central reticle. On the left side is the value '- 6\u00b0' in white digits. The background is a mottled dark gray field with faint cloud-like or textured tones and a darker oval smudge near the lower right of the display area.\n\n85% into the clip: A very dark, grainy image on a black background showing what appears to be a targeting or heads-up display (HUD). Near the center is a small circle flanked by horizontal bracket markings forming a reticle, with additional cross-shaped crosshair marks below it and vertical and horizontal tick lines framing the view. To the left of center there is a small dark oval or elliptical shape. Text reading '8\u00b0' with a dash appears on the left-center area. The overall scene is murky gray with heavy black masking around the irregular edges of the frame.\n\nVisible text:\n- 3\u00b0\n- 6\u00b0\n8\u00b0"
+    }
+  ]
+}

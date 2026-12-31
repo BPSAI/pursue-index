@@ -1,0 +1,201 @@
+{
+  "card_id": "59bb7a090a1c8af6",
+  "title": "DOW-UAP-PR148, Unresolved UAP Report, East China Sea, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:02:49.257542+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white aerial/surveillance video still (infrared or low-light electro-optical)",
+      "description": "A grayscale overhead surveillance image showing an expanse of open water with a textured, rippled sea surface filling the frame. Near the center is a small elongated vessel or boat creating a bright white wake or splash trailing behind it, suggesting motion. Crosshair-style targeting reticle marks and small tick marks are visible around the center of the frame, including bracket marks near the boat and corner registration ticks. A small character resembling a '2' appears to the lower left of the vessel. Several solid black rectangular blocks (masking or redaction/overlay boxes) appear along the edges and corners of the image, including the top center, top right, left side, lower left, and lower right.",
+      "visible_text": "2",
+      "observations": [
+        {
+          "claim": "The image is monochrome (grayscale).",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small boat or vessel is near the center of the frame.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white wake or splash trails from the vessel.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is an open water surface with ripple texture.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Crosshair/reticle and tick marks are overlaid on the image.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear along the edges and corners.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A character resembling the digit '2' is visible left of the vessel.",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "5a3507ee8b6ac2c57ef098d2669dd7e638366b0bb71267633c6506c1f33bd61f"
+    },
+    {
+      "image_type": "black-and-white infrared/thermal sensor video frame",
+      "description": "A grainy grayscale image resembling a targeting or surveillance sensor display showing a mottled, cloudy or textured surface (possibly clouds or water) in shades of gray. In the center is a crosshair reticle formed by black dash marks and thin white tick marks. Four L-shaped corner brackets mark a central framing box. A small dark spot appears below the center. Black rectangular blocks obscure portions of the edges and corners. Faint characters are visible near the lower-left area.",
+      "visible_text": "RI",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central crosshair reticle made of dashes and tick marks is present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four L-shaped corner brackets frame the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks obscure parts of the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background has a mottled cloud-like or textured appearance",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small dark spot is visible below the center reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "5a3507ee8b6ac2c57ef098d2669dd7e638366b0bb71267633c6506c1f33bd61f"
+    },
+    {
+      "image_type": "black-and-white sensor or targeting imagery frame",
+      "description": "A grayscale image showing a mottled, cloud-like textured field of light and dark gray patches resembling an overcast sky or terrain viewed from above. At the center is a crosshair reticle made of dark horizontal and faint vertical tick marks. Four L-shaped corner bracket markers (two at upper left/right and two at lower left/right) frame a central tracking area. A small dark speck appears to the left of center. The image has irregular black rectangular blocks or redactions along the top, left, and right edges, and the overall frame is dark toward the corners.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A crosshair reticle with horizontal dark marks is at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four L-shaped corner bracket markers frame a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray cloud-like texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Irregular black rectangular blocks appear along the top, left, and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark speck is visible to the left of the central crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is monochrome (grayscale)",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "5a3507ee8b6ac2c57ef098d2669dd7e638366b0bb71267633c6506c1f33bd61f"
+    },
+    {
+      "image_type": "black-and-white infrared/thermal targeting video still",
+      "description": "A grayscale image showing a mottled, cloudy or hazy sky-like field with soft streaks of lighter and darker gray tones. Overlaid in the center is a crosshair reticle composed of white and black tick marks forming a plus sign. White corner brackets mark the inner frame boundaries at four positions. A small dark oval/blob appears in the lower-left-center area. A small symbol or character resembling the letter 'N' or a numeral is visible left of center. The edges of the frame have irregular black blocks obscuring parts of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is positioned at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White corner brackets appear at four interior locations",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark oval blob appears in the lower-center-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background resembles a cloudy or hazy textured field",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Black rectangular blocks obscure parts of the frame edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small character resembling 'N' is visible left of center",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "5a3507ee8b6ac2c57ef098d2669dd7e638366b0bb71267633c6506c1f33bd61f"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale overhead surveillance image showing an expanse of open water with a textured, rippled sea surface filling the frame. Near the center is a small elongated vessel or boat creating a bright white wake or splash trailing behind it, suggesting motion. Crosshair-style targeting reticle marks and small tick marks are visible around the center of the frame, including bracket marks near the boat and corner registration ticks. A small character resembling a '2' appears to the lower left of the vessel. Several solid black rectangular blocks (masking or redaction/overlay boxes) appear along the edges and corners of the image, including the top center, top right, left side, lower left, and lower right.\n\n35% into the clip: A grainy grayscale image resembling a targeting or surveillance sensor display showing a mottled, cloudy or textured surface (possibly clouds or water) in shades of gray. In the center is a crosshair reticle formed by black dash marks and thin white tick marks. Four L-shaped corner brackets mark a central framing box. A small dark spot appears below the center. Black rectangular blocks obscure portions of the edges and corners. Faint characters are visible near the lower-left area.\n\n60% into the clip: A grayscale image showing a mottled, cloud-like textured field of light and dark gray patches resembling an overcast sky or terrain viewed from above. At the center is a crosshair reticle made of dark horizontal and faint vertical tick marks. Four L-shaped corner bracket markers (two at upper left/right and two at lower left/right) frame a central tracking area. A small dark speck appears to the left of center. The image has irregular black rectangular blocks or redactions along the top, left, and right edges, and the overall frame is dark toward the corners.\n\n85% into the clip: A grayscale image showing a mottled, cloudy or hazy sky-like field with soft streaks of lighter and darker gray tones. Overlaid in the center is a crosshair reticle composed of white and black tick marks forming a plus sign. White corner brackets mark the inner frame boundaries at four positions. A small dark oval/blob appears in the lower-left-center area. A small symbol or character resembling the letter 'N' or a numeral is visible left of center. The edges of the frame have irregular black blocks obscuring parts of the image.\n\nVisible text:\n2\nRI\nN"
+    }
+  ]
+}

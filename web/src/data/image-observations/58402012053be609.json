@@ -1,0 +1,206 @@
+{
+  "card_id": "58402012053be609",
+  "title": "DOW-UAP-PR076, \"03 January 2021 [CALLSIGN] (Mission) observes UAP\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:29:04.964996+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white aerial surveillance still with targeting overlay and redactions",
+      "description": "A grayscale aerial or elevated view of an open rural landscape showing fields, dirt tracks or roads, and scattered trees and bushes. A central targeting crosshair rendered in orange is positioned over a light-toned open area. Several small orange bracket and marker symbols appear across the frame, typical of a sensor or targeting display. Multiple solid black rectangular redaction boxes cover portions of the image along the top, left side, and lower-right corner, obscuring parts of the scene. The terrain includes lighter plowed or bare fields and darker vegetated areas, with winding paths crossing the land.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "An orange crosshair/reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes cover parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale except for orange overlay symbols",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene shows open fields with scattered trees and dirt tracks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small orange bracket markers appear at several locations in the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "35f1f082f4eba703e249529291623568c358d812c1097d91c76421f8e6355b9d"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance video still",
+      "description": "An overhead aerial reconnaissance view of an agricultural landscape divided into rectangular fields separated by hedgerows, tree lines, and tracks. A road or berm runs horizontally across the middle of the frame. Dark plumes, consistent with rising smoke, appear at the left edge and near the center where a diffuse dark cloud obscures part of the terrain. Small orange targeting reticle marks and corner brackets are overlaid on the image, including a crosshair near the center and an orange 'N' with a tick mark at mid-right. Multiple solid black rectangular redaction boxes cover portions of the image along the top, left, and right edges and corners. The image has horizontal scan-line texture typical of video footage.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is a grayscale aerial view of farmland with field patterns",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Dark smoke-like plumes are visible at the left edge and center of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Orange targeting reticle and corner bracket overlays are present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An orange 'N' marker appears at mid-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several black rectangular redaction boxes cover edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A horizontal road or track crosses the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Horizontal scan lines indicate the image is a video frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "35f1f082f4eba703e249529291623568c358d812c1097d91c76421f8e6355b9d"
+    },
+    {
+      "image_type": "black-and-white aerial/overhead surveillance image with redaction boxes",
+      "description": "A grayscale overhead view of a rural landscape showing a patchwork of agricultural fields divided by hedgerows, tree lines, and winding paths. A road or track runs diagonally through the center of the frame, with clusters of small buildings and structures scattered along it, particularly in the central and lower portions. Several small orange-colored targeting or reticle markers appear near the center of the image. Numerous solid black rectangular redaction boxes of varying sizes cover portions of the image along the top, left, right edges, and bottom corners.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is a black-and-white overhead view of fields and buildings",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small orange/colored marker symbols appear near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A diagonal road or track crosses the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Clusters of small buildings are visible along the central road",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The terrain consists of a patchwork of agricultural fields with hedgerows",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "35f1f082f4eba703e249529291623568c358d812c1097d91c76421f8e6355b9d"
+    },
+    {
+      "image_type": "black-and-white aerial/overhead surveillance still",
+      "description": "A grayscale overhead surveillance image showing rural terrain with cultivated fields on the left exhibiting parallel plowed furrows and a row of bare trees along the top-left edge. The right and lower portions show lighter open ground with curving vehicle tracks or paths converging across the center. An orange crosshair/reticle marker is positioned near the center of the frame, with several additional small orange L-shaped bracket markers and an orange 'N' orientation indicator scattered across the scene. Multiple black rectangular redaction boxes cover portions of the image along the top, left edge, upper-right corner, and lower-right corner. The image has a grainy, low-contrast quality typical of a video surveillance feed.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "An orange crosshair reticle is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The left portion shows fields with parallel furrow lines",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A row of bare trees runs along the top-left edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Curving track-like lines cross the lower-center of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "An orange letter 'N' marker appears in the center-right area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is grayscale with a grainy, low-contrast appearance",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "35f1f082f4eba703e249529291623568c358d812c1097d91c76421f8e6355b9d"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale aerial or elevated view of an open rural landscape showing fields, dirt tracks or roads, and scattered trees and bushes. A central targeting crosshair rendered in orange is positioned over a light-toned open area. Several small orange bracket and marker symbols appear across the frame, typical of a sensor or targeting display. Multiple solid black rectangular redaction boxes cover portions of the image along the top, left side, and lower-right corner, obscuring parts of the scene. The terrain includes lighter plowed or bare fields and darker vegetated areas, with winding paths crossing the land.\n\n35% into the clip: An overhead aerial reconnaissance view of an agricultural landscape divided into rectangular fields separated by hedgerows, tree lines, and tracks. A road or berm runs horizontally across the middle of the frame. Dark plumes, consistent with rising smoke, appear at the left edge and near the center where a diffuse dark cloud obscures part of the terrain. Small orange targeting reticle marks and corner brackets are overlaid on the image, including a crosshair near the center and an orange 'N' with a tick mark at mid-right. Multiple solid black rectangular redaction boxes cover portions of the image along the top, left, and right edges and corners. The image has horizontal scan-line texture typical of video footage.\n\n60% into the clip: A grayscale overhead view of a rural landscape showing a patchwork of agricultural fields divided by hedgerows, tree lines, and winding paths. A road or track runs diagonally through the center of the frame, with clusters of small buildings and structures scattered along it, particularly in the central and lower portions. Several small orange-colored targeting or reticle markers appear near the center of the image. Numerous solid black rectangular redaction boxes of varying sizes cover portions of the image along the top, left, right edges, and bottom corners.\n\n85% into the clip: A grayscale overhead surveillance image showing rural terrain with cultivated fields on the left exhibiting parallel plowed furrows and a row of bare trees along the top-left edge. The right and lower portions show lighter open ground with curving vehicle tracks or paths converging across the center. An orange crosshair/reticle marker is positioned near the center of the frame, with several additional small orange L-shaped bracket markers and an orange 'N' orientation indicator scattered across the scene. Multiple black rectangular redaction boxes cover portions of the image along the top, left edge, upper-right corner, and lower-right corner. The image has a grainy, low-contrast quality typical of a video surveillance feed.\n\nVisible text:\nN"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "card_id": "83de7afa55d15b09",
+  "title": "DOW-UAP-PR134, Unresolved UAP Report, Middle East, 2025",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:58:08.181083+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale aerial surveillance/infrared still",
+      "description": "A grayscale aerial view, likely from an airborne surveillance or targeting sensor, showing a wide expanse of terrain with scattered low structures, roads or tracks crossing diagonally, and open fields. Near the center is a crosshair reticle with corner bracket markers surrounding a cluster of buildings. A cyan letter 'N' appears left of center, likely indicating a north direction or point of interest marker. Several small bright spots appear, including a cluster of bright points at the right edge and a bright spot near the lower-right. Solid black rectangular blocks mask portions of the corners and edges of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A targeting crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner bracket markers surround an area near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' is displayed left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale except for the cyan overlay symbols",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks mask parts of the corners and edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Bright spots appear along the right edge and lower-right of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The scene shows an aerial view of terrain with roads and scattered structures",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "df74c4259c07ed16d07ca52b5e74336f59073ad86f935a76ac68b6acbe6728da"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance still",
+      "description": "An overhead grayscale aerial view of an urban area bisected diagonally by a dark river or waterway running from lower-left to upper-right. On both sides of the water are dense built-up areas with blocks of buildings, streets, and open fields. Green targeting overlay graphics appear near the center of the frame, including a cross-shaped reticle, several bracket marks, and the letter 'N' with faint green annotation marks. Black rectangular masking blocks obscure portions along the top, left, bottom edges, and lower-right corner of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is a grayscale/monochrome aerial view",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark diagonal waterway crosses the frame from lower-left to upper-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Green targeting reticle and bracket overlays appear near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A green letter 'N' is visible left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular masking blocks are present along several edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Dense urban blocks and streets are visible on both sides of the water",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "df74c4259c07ed16d07ca52b5e74336f59073ad86f935a76ac68b6acbe6728da"
+    },
+    {
+      "image_type": "aerial surveillance still with blue color cast",
+      "description": "An oblique aerial view of a densely built urban area rendered in strong blue tones, suggesting a night-vision or filtered surveillance feed. The frame is dominated by tightly packed low- and mid-rise buildings with flat rooftops forming an irregular grid of streets. A wide roadway or divided highway runs diagonally across the lower-right portion of the scene, lined with what appear to be parked or moving vehicles. In the right-center there is a large open lighter-colored lot or field. A small bright point of light glows near the center of the image. Faint teal graphic markings and a tiny character appear overlaid near the middle. The corners of the frame are cropped with irregular black blocks, and a small green indicator dot sits at the lower right edge.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has an overall blue color cast consistent with night-vision or filtered imagery",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dense urban area with many flat-roofed buildings fills most of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A wide diagonal roadway runs across the lower-right portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single bright point of light appears near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint teal overlay markings are present near the center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image corners contain irregular black cropping blocks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small green indicator dot is visible at the lower right edge",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "df74c4259c07ed16d07ca52b5e74336f59073ad86f935a76ac68b6acbe6728da"
+    },
+    {
+      "image_type": "aerial surveillance/targeting video still with blue tint",
+      "description": "A blue-tinted aerial view, likely from an airborne reconnaissance or targeting camera, showing a wide river or water body running diagonally across the frame. The upper portion shows a shoreline with a road, scattered buildings, trees, and cultivated plots. The lower portion shows a developed riverbank with roads, rectangular buildings, agricultural or walled plots, and a distinct rectangular pond or basin of darker water. Green targeting overlay graphics are present near the center: a crosshair reticle, corner brackets forming a box, and a small 'N' marker. A bright white circular spot appears slightly left of center over the water. Black rectangular masking blocks are present at several edges and corners of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image has an overall blue color tint",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A green crosshair reticle is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Green corner brackets form a box around the center area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A letter 'N' in green appears in the lower-center portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white circular spot is visible over the water left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A wide body of water runs diagonally across the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Buildings and roads are visible along both shorelines",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark rectangular pond or basin is visible in the lower portion",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Black masking rectangles appear at multiple edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "df74c4259c07ed16d07ca52b5e74336f59073ad86f935a76ac68b6acbe6728da"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale aerial view, likely from an airborne surveillance or targeting sensor, showing a wide expanse of terrain with scattered low structures, roads or tracks crossing diagonally, and open fields. Near the center is a crosshair reticle with corner bracket markers surrounding a cluster of buildings. A cyan letter 'N' appears left of center, likely indicating a north direction or point of interest marker. Several small bright spots appear, including a cluster of bright points at the right edge and a bright spot near the lower-right. Solid black rectangular blocks mask portions of the corners and edges of the frame.\n\n35% into the clip: An overhead grayscale aerial view of an urban area bisected diagonally by a dark river or waterway running from lower-left to upper-right. On both sides of the water are dense built-up areas with blocks of buildings, streets, and open fields. Green targeting overlay graphics appear near the center of the frame, including a cross-shaped reticle, several bracket marks, and the letter 'N' with faint green annotation marks. Black rectangular masking blocks obscure portions along the top, left, bottom edges, and lower-right corner of the image.\n\n60% into the clip: An oblique aerial view of a densely built urban area rendered in strong blue tones, suggesting a night-vision or filtered surveillance feed. The frame is dominated by tightly packed low- and mid-rise buildings with flat rooftops forming an irregular grid of streets. A wide roadway or divided highway runs diagonally across the lower-right portion of the scene, lined with what appear to be parked or moving vehicles. In the right-center there is a large open lighter-colored lot or field. A small bright point of light glows near the center of the image. Faint teal graphic markings and a tiny character appear overlaid near the middle. The corners of the frame are cropped with irregular black blocks, and a small green indicator dot sits at the lower right edge.\n\n85% into the clip: A blue-tinted aerial view, likely from an airborne reconnaissance or targeting camera, showing a wide river or water body running diagonally across the frame. The upper portion shows a shoreline with a road, scattered buildings, trees, and cultivated plots. The lower portion shows a developed riverbank with roads, rectangular buildings, agricultural or walled plots, and a distinct rectangular pond or basin of darker water. Green targeting overlay graphics are present near the center: a crosshair reticle, corner brackets forming a box, and a small 'N' marker. A bright white circular spot appears slightly left of center over the water. Black rectangular masking blocks are present at several edges and corners of the frame.\n\nVisible text:\nN"
+    }
+  ]
+}

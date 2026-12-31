@@ -1,0 +1,186 @@
+{
+  "card_id": "804d5367a7e29ee0",
+  "title": "DOW-UAP-PR095, \"May 05 2020 Gulf of Arabia [CALLSIGN] (Platform) Dual UAP\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:39:38.814443+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale aerial or sensor still image with overlay graphics and redaction blocks",
+      "description": "A grayscale image resembling a surveillance or targeting sensor display showing a mottled, textured gray surface with no clearly identifiable terrain features. A central blue crosshair reticle is positioned near the middle of the frame, with blue corner bracket markers arranged around a rectangular tracking box. A small blue letter 'N' (possibly a heading indicator) appears in the upper-right-center area. A small bright white blob or spot is visible in the lower-right portion of the gray field. Several solid black rectangular blocks of varying sizes obscure portions of the image along the top center, left side, upper-right, and lower-right, consistent with redaction. The edges of the frame are darker, vignetting toward black.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A blue crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue corner bracket markers frame a central tracking box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A blue letter 'N' appears in the upper-center-right area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray textured surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white spot is visible in the lower-right area",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "030af85f601ea617a8432d3e4024bd32fe9a1e2da5c7af9d106752891f26024a"
+    },
+    {
+      "image_type": "grayscale image with overlay graphics and black redaction blocks",
+      "description": "A grayscale, textured background that appears mottled and grainy, resembling a surveillance or thermal/optical display. Overlaid are cyan-blue graphics: a central crosshair reticle, four right-angle corner brackets forming a rectangular framing box, and a small letter 'N' near the upper right. Several solid black rectangular blocks of varying sizes are positioned along the left edge, top center, upper right, and lower right, resembling masked or redacted regions. The overall appearance mimics a video feed or targeting display with a central aiming marker.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan right-angle corner brackets frame a rectangular area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small cyan letter 'N' appears in the upper-right region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks occlude portions of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy grayscale texture",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "030af85f601ea617a8432d3e4024bd32fe9a1e2da5c7af9d106752891f26024a"
+    },
+    {
+      "image_type": "black-and-white video or sensor still frame with overlay graphics",
+      "description": "A grayscale, grainy image resembling a surveillance or targeting sensor display showing a mottled, textured surface that could be an ocean or terrain viewed from above. Overlaid on the image are cyan-colored graphic elements: a central crosshair reticle, four L-shaped bracket corners forming a framing box around the center, and a small cyan letter 'N' to the right of center. Several opaque black rectangular blocks of varying sizes are placed over portions of the image, appearing to redact or mask areas along the top, left side, bottom-left, and right edges. The overall scene is dark and low-contrast with no clearly identifiable objects.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan L-shaped corner brackets frame the central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears to the right of the center crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks overlay portions of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy grayscale textured surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is low-contrast with no clearly identifiable objects",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "030af85f601ea617a8432d3e4024bd32fe9a1e2da5c7af9d106752891f26024a"
+    },
+    {
+      "image_type": "grayscale infrared/thermal-style video still with overlay graphics and redaction blocks",
+      "description": "A grayscale image resembling a thermal or infrared camera view showing a mottled gray field with lighter edges and a darker central region. Cyan-colored overlay graphics are present, including a central crosshair reticle, four corner brackets framing a target area, and the letter 'N' at mid-right. Several solid black rectangular blocks obscure portions of the frame along the top center, upper right, left side, lower left, and lower right, appearing as redaction or masking boxes. No clearly identifiable objects are visible in the gray field.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a mottled gray texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets frame a central target region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan at the right-center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A darker blob-like region is present near the center of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "030af85f601ea617a8432d3e4024bd32fe9a1e2da5c7af9d106752891f26024a"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling a surveillance or targeting sensor display showing a mottled, textured gray surface with no clearly identifiable terrain features. A central blue crosshair reticle is positioned near the middle of the frame, with blue corner bracket markers arranged around a rectangular tracking box. A small blue letter 'N' (possibly a heading indicator) appears in the upper-right-center area. A small bright white blob or spot is visible in the lower-right portion of the gray field. Several solid black rectangular blocks of varying sizes obscure portions of the image along the top center, left side, upper-right, and lower-right, consistent with redaction. The edges of the frame are darker, vignetting toward black.\n\n35% into the clip: A grayscale, textured background that appears mottled and grainy, resembling a surveillance or thermal/optical display. Overlaid are cyan-blue graphics: a central crosshair reticle, four right-angle corner brackets forming a rectangular framing box, and a small letter 'N' near the upper right. Several solid black rectangular blocks of varying sizes are positioned along the left edge, top center, upper right, and lower right, resembling masked or redacted regions. The overall appearance mimics a video feed or targeting display with a central aiming marker.\n\n60% into the clip: A grayscale, grainy image resembling a surveillance or targeting sensor display showing a mottled, textured surface that could be an ocean or terrain viewed from above. Overlaid on the image are cyan-colored graphic elements: a central crosshair reticle, four L-shaped bracket corners forming a framing box around the center, and a small cyan letter 'N' to the right of center. Several opaque black rectangular blocks of varying sizes are placed over portions of the image, appearing to redact or mask areas along the top, left side, bottom-left, and right edges. The overall scene is dark and low-contrast with no clearly identifiable objects.\n\n85% into the clip: A grayscale image resembling a thermal or infrared camera view showing a mottled gray field with lighter edges and a darker central region. Cyan-colored overlay graphics are present, including a central crosshair reticle, four corner brackets framing a target area, and the letter 'N' at mid-right. Several solid black rectangular blocks obscure portions of the frame along the top center, upper right, left side, lower left, and lower right, appearing as redaction or masking boxes. No clearly identifiable objects are visible in the gray field.\n\nVisible text:\nN"
+    }
+  ]
+}

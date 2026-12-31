@@ -1,0 +1,176 @@
+{
+  "card_id": "2a9f746d66a05666",
+  "title": "DOW-UAP-PR072, \"ADMINISTRATIVE REVISION: IIR 1777 J0032 22 Kazakhstan - UAP in the vicinity of Karaganda International Airport\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:27:05.133612+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "solid black image",
+      "description": "The image is entirely black with no visible subjects, text, shapes, or discernible features. It appears to be a blank or underexposed frame with a uniform dark field filling the entire rectangular area.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The entire image is uniformly black",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No text or lettering is visible",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No people, objects, or shapes are discernible",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a wider-than-tall landscape orientation",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "33ee001ef65a21144cf700ace556418baf24a6209edc85ee967a661e9e05e8af"
+    },
+    {
+      "image_type": "color nighttime photograph",
+      "description": "A very dark, low-light nighttime scene dominated by a black sky in the upper portion. Near the center-horizon there is a diffuse pale bluish-white glow radiating outward, resembling a plume or light burst against the dark sky. Along the horizon are several small scattered points of light, including reddish and white dots that appear to be distant lights. The lower third of the image shows a blurred, brownish-tan foreground, possibly ground or pavement with motion blur. A solid black horizontal rectangular bar is present in the lower-right area of the frame.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The upper portion of the image is nearly solid black sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A diffuse pale bluish-white glow appears near the center horizon",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small scattered points of light, some reddish, appear along the horizon",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The lower third shows a blurred brownish-tan foreground",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A solid black horizontal bar is present in the lower-right of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image contains no legible text",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "33ee001ef65a21144cf700ace556418baf24a6209edc85ee967a661e9e05e8af"
+    },
+    {
+      "image_type": "color nighttime photograph",
+      "description": "A very dark, grainy nighttime scene dominated by a near-black sky with a faint bluish glow in the center where a small bright white point of light appears, resembling a distant light source or celestial object surrounded by a soft halo. Faint diagonal streaks of lighter gray-blue extend outward from the central glow. In the lower portion, a dimly lit brownish horizontal band suggests ground or a roadway. A small reddish-orange light is visible toward the lower right. A solid black horizontal bar is overlaid near the bottom right of the frame, possibly redacting content.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A small bright white point of light appears near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The upper portion of the image is predominantly black sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint bluish glow surrounds the central light source",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A brownish, dimly lit horizontal band occupies the lower portion",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A reddish-orange light is visible in the lower right area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A solid black rectangular bar is overlaid in the lower right of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grainy, consistent with low-light photography",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "33ee001ef65a21144cf700ace556418baf24a6209edc85ee967a661e9e05e8af"
+    },
+    {
+      "image_type": "solid black image",
+      "description": "The image is entirely black with no discernible subjects, text, shapes, or variations in tone. It appears to be a blank or underexposed frame with a uniform dark field filling the entire rectangular area.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The entire image is uniformly black.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No text is visible in the image.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No figures, objects, or shapes are discernible.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is in a wide landscape orientation.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "33ee001ef65a21144cf700ace556418baf24a6209edc85ee967a661e9e05e8af"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: The image is entirely black with no visible subjects, text, shapes, or discernible features. It appears to be a blank or underexposed frame with a uniform dark field filling the entire rectangular area.\n\n35% into the clip: A very dark, low-light nighttime scene dominated by a black sky in the upper portion. Near the center-horizon there is a diffuse pale bluish-white glow radiating outward, resembling a plume or light burst against the dark sky. Along the horizon are several small scattered points of light, including reddish and white dots that appear to be distant lights. The lower third of the image shows a blurred, brownish-tan foreground, possibly ground or pavement with motion blur. A solid black horizontal rectangular bar is present in the lower-right area of the frame.\n\n60% into the clip: A very dark, grainy nighttime scene dominated by a near-black sky with a faint bluish glow in the center where a small bright white point of light appears, resembling a distant light source or celestial object surrounded by a soft halo. Faint diagonal streaks of lighter gray-blue extend outward from the central glow. In the lower portion, a dimly lit brownish horizontal band suggests ground or a roadway. A small reddish-orange light is visible toward the lower right. A solid black horizontal bar is overlaid near the bottom right of the frame, possibly redacting content.\n\n85% into the clip: The image is entirely black with no discernible subjects, text, shapes, or variations in tone. It appears to be a blank or underexposed frame with a uniform dark field filling the entire rectangular area."
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "card_id": "4af74afe8dc054bc",
+  "title": "DOW-UAP-PR091, \"21 AUG [CALLSIGN] Observes UAP in Persian Gulf\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:37:21.021054+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "digital screenshot with gray background and black redaction blocks",
+      "description": "A gray rectangular frame contains several solid black rectangular blocks of varying sizes placed around the edges: one large block at upper-left, a wide block at top-center, a square block at upper-right, a large square block at lower-right, and several smaller blocks at the lower-left. In the center is a cyan-colored crosshair or targeting reticle composed of a central cross flanked by four corner bracket markers. Below the reticle is a small cyan letter 'N' on a highlighted background.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan corner bracket marks surround the central crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears below the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks are distributed around the frame edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a uniform medium gray",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "2f47e64e0cb4211c6f366c27cb802fbc093ceddb32a6711be3bb4258cc56708f"
+    },
+    {
+      "image_type": "grayscale infrared/sensor video still frame with overlay graphics",
+      "description": "A grayscale image resembling an infrared or targeting camera frame with a grainy gradient background ranging from lighter gray at top to darker gray at bottom. Multiple solid black rectangles of varying sizes are positioned around the edges, appearing to redact or obscure portions of the frame (top center, upper left, upper right, lower left, and lower right). In the center is a cyan/teal targeting reticle consisting of a central crosshair surrounded by four corner brackets forming a box. Below the center is a cyan letter 'N'. To the right of center are several small dark objects with white outlines, including boxed point markers and small blob-like shapes. A single small boxed marker with white outline appears in the upper portion near the top black rectangle.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle with corner brackets is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears below the center reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles obscure areas along the edges of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a grainy, gradient background typical of infrared sensor imagery",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several small dark objects with white outlines appear to the right of the center reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small boxed point marker appears near the top black rectangle",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "2f47e64e0cb4211c6f366c27cb802fbc093ceddb32a6711be3bb4258cc56708f"
+    },
+    {
+      "image_type": "black-and-white aerial/overhead surveillance video still (grayscale infrared or electro-optical)",
+      "description": "A grayscale overhead surveillance frame showing a large vessel or structure entering from the upper-left corner against a mottled dark gray background resembling water or terrain. The object has bright reflective sections and a dark, angular hull-like form with a pointed lower end near the center. Blue-green targeting overlay graphics are visible, including a central crosshair reticle, four L-shaped corner brackets framing the view, and a small cardinal 'N' indicator near the top center. Several solid black rectangular redaction boxes are overlaid on the image: one large box at top center, one at upper right, one at middle left, several small ones at lower left, and one large box at lower right.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with no color except blue-green overlay graphics",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central crosshair reticle is present near the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four L-shaped corner brackets frame the central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small 'N' cardinal direction marker appears near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes are overlaid on the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An angular vessel or structure enters from the upper-left corner with bright and dark sections",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The background has a mottled texture resembling water or rough terrain",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "2f47e64e0cb4211c6f366c27cb802fbc093ceddb32a6711be3bb4258cc56708f"
+    },
+    {
+      "image_type": "grayscale targeting/surveillance screen capture with overlay graphics",
+      "description": "A grayscale image resembling a targeting or surveillance display with a grainy gray background that is brighter toward the upper center and darkens toward the edges. Cyan-colored overlay graphics appear across the frame: a central crosshair reticle, L-shaped corner bracket markers forming a rectangular field-of-view frame, and a small cyan letter 'N' near the lower-center left. Several solid black rectangular blocks of varying sizes cover portions of the image along the top, left side, bottom-left, and right side, appearing as redaction or occlusion boxes. The image has rounded corners and a thin dark border.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is located at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets form a rectangular frame around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears in the lower-center-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks cover parts of the image at top, left, bottom-left, and right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy grayscale gradient, brightest at upper center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has rounded corners and a thin border",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "2f47e64e0cb4211c6f366c27cb802fbc093ceddb32a6711be3bb4258cc56708f"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A gray rectangular frame contains several solid black rectangular blocks of varying sizes placed around the edges: one large block at upper-left, a wide block at top-center, a square block at upper-right, a large square block at lower-right, and several smaller blocks at the lower-left. In the center is a cyan-colored crosshair or targeting reticle composed of a central cross flanked by four corner bracket markers. Below the reticle is a small cyan letter 'N' on a highlighted background.\n\n35% into the clip: A grayscale image resembling an infrared or targeting camera frame with a grainy gradient background ranging from lighter gray at top to darker gray at bottom. Multiple solid black rectangles of varying sizes are positioned around the edges, appearing to redact or obscure portions of the frame (top center, upper left, upper right, lower left, and lower right). In the center is a cyan/teal targeting reticle consisting of a central crosshair surrounded by four corner brackets forming a box. Below the center is a cyan letter 'N'. To the right of center are several small dark objects with white outlines, including boxed point markers and small blob-like shapes. A single small boxed marker with white outline appears in the upper portion near the top black rectangle.\n\n60% into the clip: A grayscale overhead surveillance frame showing a large vessel or structure entering from the upper-left corner against a mottled dark gray background resembling water or terrain. The object has bright reflective sections and a dark, angular hull-like form with a pointed lower end near the center. Blue-green targeting overlay graphics are visible, including a central crosshair reticle, four L-shaped corner brackets framing the view, and a small cardinal 'N' indicator near the top center. Several solid black rectangular redaction boxes are overlaid on the image: one large box at top center, one at upper right, one at middle left, several small ones at lower left, and one large box at lower right.\n\n85% into the clip: A grayscale image resembling a targeting or surveillance display with a grainy gray background that is brighter toward the upper center and darkens toward the edges. Cyan-colored overlay graphics appear across the frame: a central crosshair reticle, L-shaped corner bracket markers forming a rectangular field-of-view frame, and a small cyan letter 'N' near the lower-center left. Several solid black rectangular blocks of varying sizes cover portions of the image along the top, left side, bottom-left, and right side, appearing as redaction or occlusion boxes. The image has rounded corners and a thin dark border.\n\nVisible text:\nN"
+    }
+  ]
+}

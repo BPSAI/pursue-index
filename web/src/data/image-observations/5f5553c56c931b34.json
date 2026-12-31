@@ -1,0 +1,206 @@
+{
+  "card_id": "5f5553c56c931b34",
+  "title": "DOW-UAP-PR136, Unresolved UAP Report, Middle East, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:59:18.379539+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale targeting/surveillance video still with overlay graphics",
+      "description": "A grayscale image resembling a thermal or infrared targeting display showing a largely featureless gray field that gradients from darker on the left to lighter on the right, with faint terrain-like textures in the upper right corner. Cyan-colored overlay graphics include a central crosshair with tick marks, four corner brackets forming a tracking box, and a letter 'N' near the top center. Several solid black rectangular blocks (likely redactions or masked areas) appear at the corners and edges: top-left, top-center, left-middle, bottom-right, and a small one at bottom-left. A small light-colored smudge or mark is visible near the lower left.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is located at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan corner brackets form a rectangular tracking box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears near the top center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular areas are present along the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grayscale gradient, darker on the left and lighter on the right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint terrain-like textures appear in the upper right portion",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small light-colored smudge is visible in the lower left area",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "44cbcd0a5f922771b02391306377e9aec97e3091b780781e47ced8074aa66d8f"
+    },
+    {
+      "image_type": "grayscale aerial/surveillance video still with targeting overlay",
+      "description": "A black-and-white overhead view of rugged, mountainous or hilly terrain showing ridges, slopes, and shadowed gullies. The frame has black rectangular masked areas at the corners and along the edges. Overlaid graphics include a central crosshair reticle, four cyan corner brackets forming a bounding box, a cyan letter 'N' near the upper-center-left, and a small magenta/pink box with an indicator near the center-right of the image. The lighting is uneven with brighter central terrain fading to darker areas toward the edges.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale (black and white)",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central crosshair reticle is present in the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan corner brackets form a rectangular boundary around the terrain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears in the upper-center-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small magenta/pink box marker is located right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The terrain shows rugged mountainous or hilly features with ridges and gullies",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Black masked rectangles are present at the image corners and edges",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "44cbcd0a5f922771b02391306377e9aec97e3091b780781e47ced8074aa66d8f"
+    },
+    {
+      "image_type": "grayscale aerial/surveillance video still with targeting overlay",
+      "description": "A monochrome overhead surveillance image showing rugged terrain with ridges, slopes, and textured ground resembling hilly or mountainous landscape. The scene is dominated by light-gray diagonal slopes and darker valley areas. Cyan-colored overlay graphics are present: a crosshair reticle near the center, four L-shaped corner brackets framing a central region, and the letter 'N' in the upper-central area. A small dark object with a brighter spot appears in the upper-right-center portion of the frame. Several solid black rectangular blocks obscure the corners and edges of the image, likely redactions or masking.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is in grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan L-shaped corner brackets frame a central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan in the upper-central portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The terrain shows ridges and sloping ground consistent with hilly or mountainous landscape",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Multiple black rectangular blocks cover the corners and edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark object with a bright spot is visible in the upper-right-center",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "44cbcd0a5f922771b02391306377e9aec97e3091b780781e47ced8074aa66d8f"
+    },
+    {
+      "image_type": "grayscale infrared/thermal sensor video still",
+      "description": "A grayscale image resembling a thermal or infrared camera feed showing a hazy, textured field of gray tones with lighter and darker cloud-like or terrain-like areas. Cyan overlay graphics are superimposed: a central crosshair/reticle made of four small line segments, four corner bracket marks framing a central region, and the letter 'N' near the top center. A small dark spot or object appears slightly right of center. The frame has solid black rectangular masked regions along the top and sides, including large black blocks in the corners.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan corner bracket marks frame a central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark spot is visible to the right of the central reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Black rectangular masked areas are present along the top edge and corners",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "44cbcd0a5f922771b02391306377e9aec97e3091b780781e47ced8074aa66d8f"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling a thermal or infrared targeting display showing a largely featureless gray field that gradients from darker on the left to lighter on the right, with faint terrain-like textures in the upper right corner. Cyan-colored overlay graphics include a central crosshair with tick marks, four corner brackets forming a tracking box, and a letter 'N' near the top center. Several solid black rectangular blocks (likely redactions or masked areas) appear at the corners and edges: top-left, top-center, left-middle, bottom-right, and a small one at bottom-left. A small light-colored smudge or mark is visible near the lower left.\n\n35% into the clip: A black-and-white overhead view of rugged, mountainous or hilly terrain showing ridges, slopes, and shadowed gullies. The frame has black rectangular masked areas at the corners and along the edges. Overlaid graphics include a central crosshair reticle, four cyan corner brackets forming a bounding box, a cyan letter 'N' near the upper-center-left, and a small magenta/pink box with an indicator near the center-right of the image. The lighting is uneven with brighter central terrain fading to darker areas toward the edges.\n\n60% into the clip: A monochrome overhead surveillance image showing rugged terrain with ridges, slopes, and textured ground resembling hilly or mountainous landscape. The scene is dominated by light-gray diagonal slopes and darker valley areas. Cyan-colored overlay graphics are present: a crosshair reticle near the center, four L-shaped corner brackets framing a central region, and the letter 'N' in the upper-central area. A small dark object with a brighter spot appears in the upper-right-center portion of the frame. Several solid black rectangular blocks obscure the corners and edges of the image, likely redactions or masking.\n\n85% into the clip: A grayscale image resembling a thermal or infrared camera feed showing a hazy, textured field of gray tones with lighter and darker cloud-like or terrain-like areas. Cyan overlay graphics are superimposed: a central crosshair/reticle made of four small line segments, four corner bracket marks framing a central region, and the letter 'N' near the top center. A small dark spot or object appears slightly right of center. The frame has solid black rectangular masked regions along the top and sides, including large black blocks in the corners.\n\nVisible text:\nN"
+    }
+  ]
+}

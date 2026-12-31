@@ -1,0 +1,196 @@
+{
+  "card_id": "f3ef3a248b605aa0",
+  "title": "DOW-UAP-PR098, \"UFOs in formation over Persian Gulf?\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:41:18.837457+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white video or sensor display still with redactions",
+      "description": "A grayscale image resembling a targeting or surveillance display with a mottled gray background. In the center is a small crosshair reticle formed by short tick marks. Corner-bracket markers partially frame a central area, and the letter 'N' appears in the upper-left region beside a bracket. Toward the right of center there is a small bright elongated white spot against the gray field. Numerous solid black rectangular blocks of varying sizes overlay the image at the top, sides, and bottom, appearing to be redactions or masking, and the entire frame is bordered by black.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is visible in the upper-left portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles overlay the image like redactions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white spot appears right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray tone typical of a sensor display",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Corner bracket markers partially frame a central region",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "0c1e018255ba28845baefa96680d63c932a34a5921258ccb45d5c6bd9a3618cb"
+    },
+    {
+      "image_type": "black-and-white image with heavy redaction blocks",
+      "description": "A grainy grayscale image bordered in black, showing a mottled gray field reminiscent of a video or sensor display. Numerous solid black rectangular blocks of varying sizes cover portions of the image along the top, left, right, and bottom edges, appearing to be redactions. Near the center is a crosshair or reticle marker formed by short perpendicular lines. Bracket-shaped corner markers (resembling framing or targeting brackets) appear in the upper-left, upper-right, and lower-left areas. A small faint bright spot is visible left of center. The letter 'N' appears above a black block in the lower-center portion. The overall appearance resembles a redacted surveillance or targeting display frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image contains multiple solid black rectangular redaction blocks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair or reticle marker is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Bracket-shaped corner markers appear in the upper-left, upper-right, and lower-left regions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is visible above a black block in the lower-center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The background is a mottled gray with a grainy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small faint bright spot appears left of the center crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "0c1e018255ba28845baefa96680d63c932a34a5921258ccb45d5c6bd9a3618cb"
+    },
+    {
+      "image_type": "black-and-white video still with overlay graphics and redaction blocks",
+      "description": "A grainy grayscale frame resembling a targeting or sensor display set against a black border. The central area shows a mottled gray field with a crosshair reticle near the center and L-shaped corner brackets framing a region of interest. In the upper-middle portion are three small bright white dots or blobs appearing close together. Numerous solid black rectangular blocks of varying sizes are superimposed across the frame, likely redactions, located along the top, left side, right side, and bottom. A letter 'N' is visible in the mid-right area, possibly a compass or orientation marker.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cross-shaped reticle is present near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Three small bright dots appear in the upper-central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "L-shaped corner brackets frame the central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears on the right side of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale and grainy",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The frame is surrounded by a black border",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "0c1e018255ba28845baefa96680d63c932a34a5921258ccb45d5c6bd9a3618cb"
+    },
+    {
+      "image_type": "black-and-white video still / targeting-sensor screen capture",
+      "description": "A grayscale image resembling a surveillance or targeting camera display showing a mottled, cloudy or textured gray background suggestive of sky or an aerial view. In the center is a small cross-hair reticle aiming at a faint light-colored object. Bracket corner markers frame the central field of view at the upper-left, upper-right, and lower-left. Numerous solid black rectangular blocks of varying sizes are overlaid across the frame, apparently redacting or obscuring portions of the screen, including what may be data readouts along the edges. A small partial character resembling 'N' is visible above a black block near the bottom center. The image has a thin outer border framing the screen.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cross-hair reticle is located at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Bracket corner markers frame a central region of the display",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small light-colored object appears near the center reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A partial letter 'N' is visible near the bottom center",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "0c1e018255ba28845baefa96680d63c932a34a5921258ccb45d5c6bd9a3618cb"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling a targeting or surveillance display with a mottled gray background. In the center is a small crosshair reticle formed by short tick marks. Corner-bracket markers partially frame a central area, and the letter 'N' appears in the upper-left region beside a bracket. Toward the right of center there is a small bright elongated white spot against the gray field. Numerous solid black rectangular blocks of varying sizes overlay the image at the top, sides, and bottom, appearing to be redactions or masking, and the entire frame is bordered by black.\n\n35% into the clip: A grainy grayscale image bordered in black, showing a mottled gray field reminiscent of a video or sensor display. Numerous solid black rectangular blocks of varying sizes cover portions of the image along the top, left, right, and bottom edges, appearing to be redactions. Near the center is a crosshair or reticle marker formed by short perpendicular lines. Bracket-shaped corner markers (resembling framing or targeting brackets) appear in the upper-left, upper-right, and lower-left areas. A small faint bright spot is visible left of center. The letter 'N' appears above a black block in the lower-center portion. The overall appearance resembles a redacted surveillance or targeting display frame.\n\n60% into the clip: A grainy grayscale frame resembling a targeting or sensor display set against a black border. The central area shows a mottled gray field with a crosshair reticle near the center and L-shaped corner brackets framing a region of interest. In the upper-middle portion are three small bright white dots or blobs appearing close together. Numerous solid black rectangular blocks of varying sizes are superimposed across the frame, likely redactions, located along the top, left side, right side, and bottom. A letter 'N' is visible in the mid-right area, possibly a compass or orientation marker.\n\n85% into the clip: A grayscale image resembling a surveillance or targeting camera display showing a mottled, cloudy or textured gray background suggestive of sky or an aerial view. In the center is a small cross-hair reticle aiming at a faint light-colored object. Bracket corner markers frame the central field of view at the upper-left, upper-right, and lower-left. Numerous solid black rectangular blocks of varying sizes are overlaid across the frame, apparently redacting or obscuring portions of the screen, including what may be data readouts along the edges. A small partial character resembling 'N' is visible above a black block near the bottom center. The image has a thin outer border framing the screen.\n\nVisible text:\nN"
+    }
+  ]
+}

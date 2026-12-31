@@ -1,0 +1,186 @@
+{
+  "card_id": "fa01f053b19d1511",
+  "title": "DOW-UAP-PR124, Unresolved UAP Report, Pacific Ocean, 2019",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:55:38.306902+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white grainy sensor/video still frame on a black background",
+      "description": "A horizontally oriented, slightly skewed rectangular grayscale image set against a solid black field. The frame shows a grainy, noisy texture resembling an infrared or low-resolution sensor image, with a lighter upper region and a darker mottled lower region suggesting a horizon or surface. Near the center-left is a small dark roundish object enclosed by a white tracking bracket or reticle box. White crosshair-style targeting marks extend from the center: a vertical tick above, a vertical tick below, a horizontal line with an end bracket to the left, and a horizontal line with an end bracket to the right, forming a targeting overlay around the dark object. No legible text is visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is a grainy grayscale rectangle on a black background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark round object is centered within a white bracket box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White crosshair/targeting reticle marks surround the central object",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The grayscale frame is tilted slightly (not perfectly horizontal)",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The lower portion of the frame is darker and more mottled than the upper portion",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text appears in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "fdfa90936a8b9c15b58937babd3ac5c1136e4839f6a67f9dda8ee645d8db9fd3"
+    },
+    {
+      "image_type": "black-and-white video/sensor still frame",
+      "description": "A grainy, low-resolution black-and-white frame set against a solid black background. The imagery appears to be from a targeting or surveillance sensor display, showing a mottled gray field that could be sky over water or a horizon, with a lighter upper area and darker lower area suggesting a horizon line. White reticle or crosshair markings frame the center-left, including horizontal and vertical tick marks and a small rectangular tracking box. Within the tracking box is a small dark rounded object. The image is heavily pixelated and noisy.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a black border/background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White crosshair/reticle markings are present around the center-left",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark object sits inside a rectangular tracking box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The imagery is grainy and low-resolution",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A horizon-like division separates lighter and darker gray regions",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "fdfa90936a8b9c15b58937babd3ac5c1136e4839f6a67f9dda8ee645d8db9fd3"
+    },
+    {
+      "image_type": "black-and-white grainy video or sensor still frame",
+      "description": "A horizontal rectangular grayscale image set against a solid black background. The image is extremely grainy and low-contrast, showing a mottled texture that could be clouds, terrain, or sensor noise with a lighter upper region and darker lower region. Overlaid on the image are several thin white measurement or reticle markers: a short vertical tick near the top center, two horizontal bracket-like markers with end caps in the middle-left and middle-center areas, and a vertical bracket marker in the lower-center. No discernible objects or subjects are clearly identifiable within the noisy field.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome with heavy grain or noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image sits within a larger black rectangular frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "There are thin white reticle or measurement markers overlaid on the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two horizontal bracket markers with end caps appear in the central portion",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "fdfa90936a8b9c15b58937babd3ac5c1136e4839f6a67f9dda8ee645d8db9fd3"
+    },
+    {
+      "image_type": "black-and-white grainy surveillance/targeting still image",
+      "description": "A horizontal, wide rectangular grayscale image set against a solid black background. The image is low-resolution and grainy, showing an indistinct scene with a lighter upper area fading to darker tones in the lower and central portions. Overlaid on the image is a crosshair or reticle made of white tick marks: a vertical mark at the top center, horizontal marks on the left and right of center, and a vertical mark at the bottom center, framing a central aiming point. A small dark elongated shape is visible near the center of the frame. The overall texture appears mottled and noisy, consistent with a thermal or long-range optical sensor feed.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale and grainy",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A black border surrounds the central rectangular image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White crosshair/reticle marks are positioned at top, left, right, and bottom of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark elongated shape appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The upper portion of the image is lighter than the lower portion",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "fdfa90936a8b9c15b58937babd3ac5c1136e4839f6a67f9dda8ee645d8db9fd3"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A horizontally oriented, slightly skewed rectangular grayscale image set against a solid black field. The frame shows a grainy, noisy texture resembling an infrared or low-resolution sensor image, with a lighter upper region and a darker mottled lower region suggesting a horizon or surface. Near the center-left is a small dark roundish object enclosed by a white tracking bracket or reticle box. White crosshair-style targeting marks extend from the center: a vertical tick above, a vertical tick below, a horizontal line with an end bracket to the left, and a horizontal line with an end bracket to the right, forming a targeting overlay around the dark object. No legible text is visible.\n\n35% into the clip: A grainy, low-resolution black-and-white frame set against a solid black background. The imagery appears to be from a targeting or surveillance sensor display, showing a mottled gray field that could be sky over water or a horizon, with a lighter upper area and darker lower area suggesting a horizon line. White reticle or crosshair markings frame the center-left, including horizontal and vertical tick marks and a small rectangular tracking box. Within the tracking box is a small dark rounded object. The image is heavily pixelated and noisy.\n\n60% into the clip: A horizontal rectangular grayscale image set against a solid black background. The image is extremely grainy and low-contrast, showing a mottled texture that could be clouds, terrain, or sensor noise with a lighter upper region and darker lower region. Overlaid on the image are several thin white measurement or reticle markers: a short vertical tick near the top center, two horizontal bracket-like markers with end caps in the middle-left and middle-center areas, and a vertical bracket marker in the lower-center. No discernible objects or subjects are clearly identifiable within the noisy field.\n\n85% into the clip: A horizontal, wide rectangular grayscale image set against a solid black background. The image is low-resolution and grainy, showing an indistinct scene with a lighter upper area fading to darker tones in the lower and central portions. Overlaid on the image is a crosshair or reticle made of white tick marks: a vertical mark at the top center, horizontal marks on the left and right of center, and a vertical mark at the bottom center, framing a central aiming point. A small dark elongated shape is visible near the center of the frame. The overall texture appears mottled and noisy, consistent with a thermal or long-range optical sensor feed."
+    }
+  ]
+}

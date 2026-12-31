@@ -1,0 +1,181 @@
+{
+  "card_id": "f101096677191bf4",
+  "title": "DOW-UAP-PR112, Unresolved UAP Report, Eastern United States, 2019",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:49:12.326043+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white sensor or surveillance video still with redaction boxes",
+      "description": "A grainy grayscale image resembling a thermal or infrared video frame showing a textured surface, possibly water or terrain, with horizontal streaking patterns. A white crosshair reticle is positioned near the center of the frame. A white letter 'N' appears in the upper center area, likely a directional or display indicator. Numerous solid black rectangles of varying sizes obscure portions of the image, appearing to be redactions; they are located at the top center, upper right, left side, and bottom. A small bright spot is visible near the center-left of the image above the crosshair. The overall texture is noisy with visual grain.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A white crosshair reticle is visible near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in white in the upper center portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes cover parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a grainy, noisy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The surface shows horizontal streaking patterns suggesting water or terrain",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small bright spot is visible above and left of the crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "10438b45758f7b008a2286e96db1c05e18c2b438724a95a3eae3ce04ef9b1f3d"
+    },
+    {
+      "image_type": "black-and-white sensor/thermal imagery frame with redaction boxes",
+      "description": "A grainy, grayscale image resembling infrared or electro-optical sensor footage showing a mottled gray textured background. In the center-left is a white crosshair or targeting reticle composed of four tick marks surrounding a gap. To the right of the reticle is a small dark rounded shape or object. A white letter 'N' appears in the upper center-right area. Numerous solid black rectangular redaction bars of varying sizes are overlaid across the frame, including large blocks at top-center, upper-left, upper-right, lower-left, and bottom-center, obscuring portions of the image and any text or data overlays.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A white crosshair/reticle is positioned near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark rounded object appears to the right of the crosshair",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The letter 'N' is visible in white in the upper central portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction bars cover parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background has a grainy, mottled grayscale texture typical of sensor imagery",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "10438b45758f7b008a2286e96db1c05e18c2b438724a95a3eae3ce04ef9b1f3d"
+    },
+    {
+      "image_type": "redacted document page (image-only)",
+      "description": "A predominantly white page bordered by a thin gray frame, covered with multiple solid black rectangular redaction blocks of varying sizes. A large vertical black rectangle appears on the left side, a wide horizontal black bar sits at the top center, two stacked black blocks are at the upper right, and several smaller black bars appear along the lower portion and right side. Near the center there is a faint, barely visible light gray mark. No legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image contains several solid black rectangular redaction blocks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large vertical black rectangle is located on the left side of the page",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A wide horizontal black bar is positioned at the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background of the page is white with a thin gray border",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is visible anywhere in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint light gray smudge is present near the center of the page",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "10438b45758f7b008a2286e96db1c05e18c2b438724a95a3eae3ce04ef9b1f3d"
+    },
+    {
+      "image_type": "grainy black-and-white image with black redaction boxes",
+      "description": "A noisy, grainy grayscale image resembling a sensor or infrared/thermal display, overlaid with numerous solid black rectangular redaction boxes of varying sizes positioned at the top, left, right, and bottom. Near the center-right is a small white letter 'N'. Below and left of center is a white crosshair or targeting reticle. The background shows mottled gray texture with faint diagonal streaks, possibly a terrain or surface view. The large black boxes obscure much of the imagery.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale and heavily grained/noisy",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction boxes are present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A white letter 'N' appears in the upper-center-right area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A white crosshair/reticle appears near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background resembles a thermal or sensor display view",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "10438b45758f7b008a2286e96db1c05e18c2b438724a95a3eae3ce04ef9b1f3d"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy grayscale image resembling a thermal or infrared video frame showing a textured surface, possibly water or terrain, with horizontal streaking patterns. A white crosshair reticle is positioned near the center of the frame. A white letter 'N' appears in the upper center area, likely a directional or display indicator. Numerous solid black rectangles of varying sizes obscure portions of the image, appearing to be redactions; they are located at the top center, upper right, left side, and bottom. A small bright spot is visible near the center-left of the image above the crosshair. The overall texture is noisy with visual grain.\n\n35% into the clip: A grainy, grayscale image resembling infrared or electro-optical sensor footage showing a mottled gray textured background. In the center-left is a white crosshair or targeting reticle composed of four tick marks surrounding a gap. To the right of the reticle is a small dark rounded shape or object. A white letter 'N' appears in the upper center-right area. Numerous solid black rectangular redaction bars of varying sizes are overlaid across the frame, including large blocks at top-center, upper-left, upper-right, lower-left, and bottom-center, obscuring portions of the image and any text or data overlays.\n\n60% into the clip: A predominantly white page bordered by a thin gray frame, covered with multiple solid black rectangular redaction blocks of varying sizes. A large vertical black rectangle appears on the left side, a wide horizontal black bar sits at the top center, two stacked black blocks are at the upper right, and several smaller black bars appear along the lower portion and right side. Near the center there is a faint, barely visible light gray mark. No legible text is present.\n\n85% into the clip: A noisy, grainy grayscale image resembling a sensor or infrared/thermal display, overlaid with numerous solid black rectangular redaction boxes of varying sizes positioned at the top, left, right, and bottom. Near the center-right is a small white letter 'N'. Below and left of center is a white crosshair or targeting reticle. The background shows mottled gray texture with faint diagonal streaks, possibly a terrain or surface view. The large black boxes obscure much of the imagery.\n\nVisible text:\nN"
+    }
+  ]
+}

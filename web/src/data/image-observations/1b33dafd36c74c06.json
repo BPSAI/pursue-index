@@ -1,0 +1,201 @@
+{
+  "card_id": "1b33dafd36c74c06",
+  "title": "LLE-UAP-PR001, Unresolved UAP Report, Colorado, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:11:01.305491+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "blurry color night photograph (vertical orientation)",
+      "description": "A very dark, out-of-focus nighttime image dominated by black sky. Near the top center is a horizontal row of four small bright points of light. A single faint bluish-white point of light appears near the center of the frame. On the right side, a warm orange-yellow glowing light source (resembling a street lamp) is visible, bright and diffuse. On the left edge there is a small orange glow and a faint vertical lighter streak. Along the lower portion of the image are blurry pale shapes and a diffuse yellowish-tan ground or surface, with indistinct light-colored forms that could be objects or structures.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is heavily out of focus and dark.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "There is a horizontal row of four small bright points of light near the top center.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single faint bluish-white point of light is near the center of the frame.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright warm orange-yellow glowing light source is on the right side.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small orange glow is visible on the left edge.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Pale blurry shapes and a tan surface appear across the lower part of the image.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "78f775c8a313af62bbeb439d7c72abe4570dc0d7dd4a6133b67f019caadf2151"
+    },
+    {
+      "image_type": "blurry color night photograph (vertical orientation)",
+      "description": "A very dark, out-of-focus nighttime image dominated by a near-black upper area that transitions to deep blue-gray. In the upper-left quadrant there are several small bright points of light, including a row of three or four tiny greenish-white dots and a slightly larger whitish blur below them. The lower portion of the frame shows blurred brownish and gray tones suggesting ground or a surface, with a cluster of out-of-focus white and pale smudges of light near the lower-right and left edges. The entire image lacks sharp focus, making specific objects indistinct.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The upper portion of the image is nearly black",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several small bright points of light appear in the upper-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A row of three or four tiny greenish dots is visible in the upper-left",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A larger whitish blur of light sits below the row of dots",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The lower portion shows blurred brown and gray tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The entire image is out of focus",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is in vertical (portrait) orientation",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "78f775c8a313af62bbeb439d7c72abe4570dc0d7dd4a6133b67f019caadf2151"
+    },
+    {
+      "image_type": "color nighttime photograph (vertical orientation)",
+      "description": "A very dark, mostly black frame dominated by a deep navy-black sky. Near the upper-center is a small, blurry out-of-focus point of light with a faint bluish halo, resembling a distant light source or star. Along the bottom edge there are several indistinct, blurred lights, including a bluish glow on the lower left, a larger pale/white smeared light patch at the lower right, and faint reddish specks at the very bottom. The overall image is low-resolution and out of focus with heavy darkness throughout.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The majority of the image is near-black dark sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small blurry point of light with a faint halo appears near the upper-center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blurred lights are present along the bottom edge of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A pale/white blurred light patch is in the lower right area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Faint reddish specks appear at the very bottom of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is out of focus and low in detail",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "78f775c8a313af62bbeb439d7c72abe4570dc0d7dd4a6133b67f019caadf2151"
+    },
+    {
+      "image_type": "color night photograph",
+      "description": "A predominantly black, vertically oriented image that appears to be a dark night sky. Near the upper-center there is a small, out-of-focus pale bluish-white glowing point of light with a faint halo around it. The rest of the frame is nearly uniformly dark, with extremely faint lighter smudges along the bottom edge. No clear objects, horizon, or structures are distinguishable.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The overall image is almost entirely black/very dark",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single small blurry point of light appears near the upper-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The point of light has a pale bluish-white color with a faint surrounding glow",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Faint lighter patches are visible along the bottom edge of the image",
+          "kind": "observation",
+          "confidence": "low"
+        },
+        {
+          "claim": "The image is in a vertical (portrait) orientation",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "78f775c8a313af62bbeb439d7c72abe4570dc0d7dd4a6133b67f019caadf2151"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A very dark, out-of-focus nighttime image dominated by black sky. Near the top center is a horizontal row of four small bright points of light. A single faint bluish-white point of light appears near the center of the frame. On the right side, a warm orange-yellow glowing light source (resembling a street lamp) is visible, bright and diffuse. On the left edge there is a small orange glow and a faint vertical lighter streak. Along the lower portion of the image are blurry pale shapes and a diffuse yellowish-tan ground or surface, with indistinct light-colored forms that could be objects or structures.\n\n35% into the clip: A very dark, out-of-focus nighttime image dominated by a near-black upper area that transitions to deep blue-gray. In the upper-left quadrant there are several small bright points of light, including a row of three or four tiny greenish-white dots and a slightly larger whitish blur below them. The lower portion of the frame shows blurred brownish and gray tones suggesting ground or a surface, with a cluster of out-of-focus white and pale smudges of light near the lower-right and left edges. The entire image lacks sharp focus, making specific objects indistinct.\n\n60% into the clip: A very dark, mostly black frame dominated by a deep navy-black sky. Near the upper-center is a small, blurry out-of-focus point of light with a faint bluish halo, resembling a distant light source or star. Along the bottom edge there are several indistinct, blurred lights, including a bluish glow on the lower left, a larger pale/white smeared light patch at the lower right, and faint reddish specks at the very bottom. The overall image is low-resolution and out of focus with heavy darkness throughout.\n\n85% into the clip: A predominantly black, vertically oriented image that appears to be a dark night sky. Near the upper-center there is a small, out-of-focus pale bluish-white glowing point of light with a faint halo around it. The rest of the frame is nearly uniformly dark, with extremely faint lighter smudges along the bottom edge. No clear objects, horizon, or structures are distinguishable."
+    }
+  ]
+}

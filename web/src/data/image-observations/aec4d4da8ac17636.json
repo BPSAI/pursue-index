@@ -1,0 +1,196 @@
+{
+  "card_id": "aec4d4da8ac17636",
+  "title": "DOW-UAP-PR087, \"05 September 2020 [CALLSIGN] UAP\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:35:05.358171+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale aerial surveillance/targeting pod still image",
+      "description": "A monochrome overhead surveillance image, likely from an infrared or electro-optical targeting sensor, showing a rectangular structure or vessel at the center against a mottled gray background. The central object appears bright/light-toned with several darker rectangular features on its surface and faint linear extensions or protrusions on its edges. A targeting reticle (crosshair) composed of small cyan tick marks is centered on the lower portion of the object. Cyan corner brackets frame the central field of view, and a cyan letter 'N' appears near the lower center, likely a directional or compass indicator. Multiple solid black rectangular redaction or overlay boxes obscure portions of the image along the top, left, and right edges and corners.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome consistent with an infrared or electro-optical sensor feed",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair/reticle is positioned near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright rectangular object is centered in the frame against a darker mottled background",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several solid black rectangular boxes cover areas along the top and side edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears near the lower center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner bracket markers frame the central area",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "457d45d1ea4d6b88a0a98c483185c2effba401e71bda291f9e514eecbf39ab05"
+    },
+    {
+      "image_type": "grayscale targeting/sensor display screenshot with redactions",
+      "description": "A grainy grayscale image resembling a targeting or sensor camera display, showing a smooth gradient background from lighter gray at the upper left to darker gray/black toward the lower right, with no clearly discernible objects. Teal-colored heads-up display overlay elements are visible: a central crosshair reticle, four corner brackets forming a rectangular tracking box, and the letter 'N' near the right side. Several solid black rectangular blocks obscure portions of the frame, including a wide horizontal block at the top center, blocks along the left edge, and blocks in the upper-right and lower-right corners, consistent with redaction.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A teal crosshair reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four teal corner brackets form a rectangular tracking box around the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal letter 'N' appears to the right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A wide black rectangular block covers the top center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks obscure the left edge, upper-right corner, and lower-right corner",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy grayscale gradient without clearly visible objects",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "457d45d1ea4d6b88a0a98c483185c2effba401e71bda291f9e514eecbf39ab05"
+    },
+    {
+      "image_type": "black-and-white thermal/infrared aerial surveillance image with overlay markers",
+      "description": "A grayscale thermal or infrared aerial view, apparently captured from above, showing an offshore structure or industrial platform surrounded by water-like textured surface. In the center is a rectangular platform with multiple elongated structures, pipes or tanks, and a tall vertical element rising toward the upper right. To the lower right is a separate structure with a bright circular dome and a surrounding darker platform with several small dark spots. Teal-colored HUD overlay elements appear: bracket-style corner reticles near the frame edges, crosshair-like markers near the center, and a letter 'N' indicator in the upper middle-right area. Several solid black rectangular blocks are present along the top edge, the left side, and the right side, appearing to be redactions or masking over portions of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is a grayscale thermal/infrared view",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central platform structure with pipes or tanks is visible",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright circular dome structure appears in the lower right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Teal HUD corner reticle markers appear near the frame edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal letter 'N' is displayed in the upper middle-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Teal crosshair markers are near the center of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "457d45d1ea4d6b88a0a98c483185c2effba401e71bda291f9e514eecbf39ab05"
+    },
+    {
+      "image_type": "grayscale aerial/surveillance thermal or infrared video still",
+      "description": "A grayscale overhead surveillance image showing a watercraft or small vessel on a textured gray water surface. The vessel is centered in the frame, with a flat round deck area at its right end and an elevated superstructure or platform at its left, appearing to trail a wake or plume. Cyan L-shaped corner brackets mark the central field of view, and cyan crosshair-style aiming ticks are near the vessel. A small cyan letter 'N' with a bracket appears to the right of center, likely a compass or tracking indicator. Several solid black rectangular redaction blocks obscure portions of the top edge, the left side, and the lower-right corner, where overlay text or data would typically appear. The image has a vignette with darker edges.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A vessel-like object is centered on a water surface",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets frame the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' with a bracket is present right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction blocks cover the top, left, and lower-right areas",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a darkened vignette around the edges",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "457d45d1ea4d6b88a0a98c483185c2effba401e71bda291f9e514eecbf39ab05"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A monochrome overhead surveillance image, likely from an infrared or electro-optical targeting sensor, showing a rectangular structure or vessel at the center against a mottled gray background. The central object appears bright/light-toned with several darker rectangular features on its surface and faint linear extensions or protrusions on its edges. A targeting reticle (crosshair) composed of small cyan tick marks is centered on the lower portion of the object. Cyan corner brackets frame the central field of view, and a cyan letter 'N' appears near the lower center, likely a directional or compass indicator. Multiple solid black rectangular redaction or overlay boxes obscure portions of the image along the top, left, and right edges and corners.\n\n35% into the clip: A grainy grayscale image resembling a targeting or sensor camera display, showing a smooth gradient background from lighter gray at the upper left to darker gray/black toward the lower right, with no clearly discernible objects. Teal-colored heads-up display overlay elements are visible: a central crosshair reticle, four corner brackets forming a rectangular tracking box, and the letter 'N' near the right side. Several solid black rectangular blocks obscure portions of the frame, including a wide horizontal block at the top center, blocks along the left edge, and blocks in the upper-right and lower-right corners, consistent with redaction.\n\n60% into the clip: A grayscale thermal or infrared aerial view, apparently captured from above, showing an offshore structure or industrial platform surrounded by water-like textured surface. In the center is a rectangular platform with multiple elongated structures, pipes or tanks, and a tall vertical element rising toward the upper right. To the lower right is a separate structure with a bright circular dome and a surrounding darker platform with several small dark spots. Teal-colored HUD overlay elements appear: bracket-style corner reticles near the frame edges, crosshair-like markers near the center, and a letter 'N' indicator in the upper middle-right area. Several solid black rectangular blocks are present along the top edge, the left side, and the right side, appearing to be redactions or masking over portions of the image.\n\n85% into the clip: A grayscale overhead surveillance image showing a watercraft or small vessel on a textured gray water surface. The vessel is centered in the frame, with a flat round deck area at its right end and an elevated superstructure or platform at its left, appearing to trail a wake or plume. Cyan L-shaped corner brackets mark the central field of view, and cyan crosshair-style aiming ticks are near the vessel. A small cyan letter 'N' with a bracket appears to the right of center, likely a compass or tracking indicator. Several solid black rectangular redaction blocks obscure portions of the top edge, the left side, and the lower-right corner, where overlay text or data would typically appear. The image has a vignette with darker edges.\n\nVisible text:\nN"
+    }
+  ]
+}

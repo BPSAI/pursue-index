@@ -1,0 +1,211 @@
+{
+  "card_id": "2b6de60628336eb8",
+  "title": "DOW-UAP-PR045, Unresolved UAP Report, Middle East, 2020",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:12:18.644126+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "digital composite graphic with crosshair overlay",
+      "description": "A gray rectangular field bordered on the left and top edges by a bright green line. The image is covered by numerous solid black rectangles of various sizes, apparently redaction or masking blocks, scattered across the frame. A thin pink/magenta ellipse outline is drawn across the central area. In the center is a crosshair reticle consisting of intersecting thin horizontal and vertical lines, with a red oval ring surrounding a small white rectangle at the intersection. A red letter 'L' appears just below the central reticle, and a small solid magenta/pink square sits in the upper central portion of the image.",
+      "visible_text": "L",
+      "observations": [
+        {
+          "claim": "A green line runs along the left and top edges of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks cover parts of the gray field",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A pink/magenta elliptical outline spans the central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle with a red oval and white center is at the image center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red letter 'L' is visible below the central reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small magenta square appears in the upper central area",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "30d4ecc8af56475042a65e52e5910be9d95e3cb08e397293fb52885ba23e9b6e"
+    },
+    {
+      "image_type": "digital screen capture / graphical interface display",
+      "description": "A dark, nearly black screen displaying a graphical overlay. In the center is a crosshair reticle formed by thin white horizontal and vertical lines, with a red oval ring surrounding a small white rectangular box at the intersection. A short red vertical tick appears just below the center reticle. A large irregular magenta/purple outlined loop or blob shape encircles much of the central area. A small bright magenta rectangle sits near the upper center. Numerous solid black rectangular blocks of varying sizes are scattered across the frame, appearing to redact or mask portions of the image. A thick bright green vertical bar runs along the entire left edge, and a thin green line borders the top.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A central crosshair with a red oval ring and white box is present at the middle of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta/purple irregular closed curve outlines a large central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles of varying sizes are distributed across the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright green vertical bar runs along the left edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright magenta rectangle appears near the upper center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall background is black or very dark",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "30d4ecc8af56475042a65e52e5910be9d95e3cb08e397293fb52885ba23e9b6e"
+    },
+    {
+      "image_type": "annotated grayscale surveillance/targeting still image",
+      "description": "A grayscale image with a bright green border on the left and top edges, showing a gradient gray field resembling a hazy or washed-out scene. Overlaid graphics include a black crosshair/reticle with a red oval at its center enclosing a small white rounded shape, located near the middle of the frame. A thin magenta curved line forms a large rough oval loop across the image, and a small magenta glowing dot appears above and right of center. A red character resembling the letter 'L' or '1' is below the reticle. Numerous solid black rectangular redaction blocks of varying sizes are scattered across the image, obscuring portions of the scene.",
+      "visible_text": "L",
+      "observations": [
+        {
+          "claim": "A green border runs along the left and top edges of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle with a red oval sits near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction blocks are present throughout the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta curved line forms an oval loop across the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small magenta glowing dot appears above and right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red character resembling 'L' is below the reticle",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The background is a gray gradient with no clearly identifiable objects",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "30d4ecc8af56475042a65e52e5910be9d95e3cb08e397293fb52885ba23e9b6e"
+    },
+    {
+      "image_type": "digital composite screenshot with redaction overlays",
+      "description": "A grayscale image with a bright green border along the left and top edges. The background is a mottled gray field. Multiple black rectangular blocks of varying sizes are scattered across the frame, appearing to be redaction boxes. Near the center is a crosshair reticle formed by a thin horizontal and vertical line, with a red ellipse and a white rectangular box outlining a small light-colored object at the intersection. A thin magenta/pink curved line loops across much of the image forming an irregular oval shape. A small magenta square dot appears in the upper-center area. A red letter 'L' is visible just below the crosshair center.",
+      "visible_text": "L",
+      "observations": [
+        {
+          "claim": "A bright green border runs along the left and top edges of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Numerous black rectangular blocks are distributed across the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle with horizontal and vertical lines is near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red ellipse surrounds a small object at the crosshair center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A thin magenta curved line forms an irregular loop across the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red letter 'L' appears below the crosshair center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small magenta square dot is in the upper-center region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray field",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "30d4ecc8af56475042a65e52e5910be9d95e3cb08e397293fb52885ba23e9b6e"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A gray rectangular field bordered on the left and top edges by a bright green line. The image is covered by numerous solid black rectangles of various sizes, apparently redaction or masking blocks, scattered across the frame. A thin pink/magenta ellipse outline is drawn across the central area. In the center is a crosshair reticle consisting of intersecting thin horizontal and vertical lines, with a red oval ring surrounding a small white rectangle at the intersection. A red letter 'L' appears just below the central reticle, and a small solid magenta/pink square sits in the upper central portion of the image.\n\n35% into the clip: A dark, nearly black screen displaying a graphical overlay. In the center is a crosshair reticle formed by thin white horizontal and vertical lines, with a red oval ring surrounding a small white rectangular box at the intersection. A short red vertical tick appears just below the center reticle. A large irregular magenta/purple outlined loop or blob shape encircles much of the central area. A small bright magenta rectangle sits near the upper center. Numerous solid black rectangular blocks of varying sizes are scattered across the frame, appearing to redact or mask portions of the image. A thick bright green vertical bar runs along the entire left edge, and a thin green line borders the top.\n\n60% into the clip: A grayscale image with a bright green border on the left and top edges, showing a gradient gray field resembling a hazy or washed-out scene. Overlaid graphics include a black crosshair/reticle with a red oval at its center enclosing a small white rounded shape, located near the middle of the frame. A thin magenta curved line forms a large rough oval loop across the image, and a small magenta glowing dot appears above and right of center. A red character resembling the letter 'L' or '1' is below the reticle. Numerous solid black rectangular redaction blocks of varying sizes are scattered across the image, obscuring portions of the scene.\n\n85% into the clip: A grayscale image with a bright green border along the left and top edges. The background is a mottled gray field. Multiple black rectangular blocks of varying sizes are scattered across the frame, appearing to be redaction boxes. Near the center is a crosshair reticle formed by a thin horizontal and vertical line, with a red ellipse and a white rectangular box outlining a small light-colored object at the intersection. A thin magenta/pink curved line loops across much of the image forming an irregular oval shape. A small magenta square dot appears in the upper-center area. A red letter 'L' is visible just below the crosshair center.\n\nVisible text:\nL"
+    }
+  ]
+}

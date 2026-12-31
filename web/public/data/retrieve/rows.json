@@ -1,6 +1,6 @@
 {
  "schema": "pursue-retrieve-rows/1",
- "n": 14969,
+ "n": 15094,
  "shards": [
   {
    "start": 0,
@@ -166,13 +166,19 @@
   },
   {
    "start": 14371,
-   "count": 598,
-   "path": "rows-14371-c9b7fb05d1ef.json",
-   "size": 1027270
+   "count": 605,
+   "path": "rows-14371-6c8c6a52e2d0.json",
+   "size": 1046145
+  },
+  {
+   "start": 14976,
+   "count": 118,
+   "path": "rows-14976-536f0dd4c743.json",
+   "size": 323712
   }
  ],
  "titles": {
-  "path": "titles-0-0104ae2dbe0c.json",
-  "size": 38909
+  "path": "titles-0-f3dea3382761.json",
+  "size": 49710
  }
 }

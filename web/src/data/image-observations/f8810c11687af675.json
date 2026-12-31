@@ -1,0 +1,191 @@
+{
+  "card_id": "f8810c11687af675",
+  "title": "DOW-UAP-PR060, \"Spherical UAP [CALLSIGN] 2021/04/12 obj 2\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:20:53.565148+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "aerial or surveillance video still (color, low-light)",
+      "description": "An overhead surveillance-style frame showing rugged, textured terrain with ridges, slopes, and shadowed depressions in muted blue-gray and tan tones. A central crosshair/reticle marker is present near the middle of the frame, with small corner bracket markers positioned at several points around the scene. A cyan letter 'N' (likely a compass/north indicator) appears in the upper-left-center area. Multiple solid black rectangular redaction boxes obscure portions of the image along the top, left side, and lower-right corner, hiding any overlay text or data that would normally appear in those regions.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A crosshair/reticle targeting marker is visible near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears in the upper-left portion of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several solid black rectangular redaction boxes cover parts of the top, left edge, and lower-right corner",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene depicts rugged terrain with ridges and shadows viewed from above",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Small cyan L-shaped corner bracket markers are placed at multiple points in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a low-light, desaturated blue-gray and tan color palette",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "70e818cc7fcbce17d90df90990ce89d36c6772a96aefaae71f0dfef7d9fc6c17"
+    },
+    {
+      "image_type": "aerial or surveillance still with overlaid targeting graphics and redactions",
+      "description": "An overhead view of a mottled brown and tan terrain resembling a desert or arid landscape with irregular dark patches and lighter sandy areas. A diagonal darker band runs across the upper right corner. Overlaid on the image are cyan graphic elements: a crosshair-style reticle near the center, L-shaped corner brackets marking a frame, and the letter 'N' in the upper-middle area indicating a north marker. Multiple solid black rectangular redaction blocks cover portions of the image, concentrated along the left edge and lower-left, across the top center, and in the upper-right and lower-right corners.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is located near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan in the upper-middle portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction blocks are present",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The terrain appears mottled brown and tan, consistent with an arid or desert landscape",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets mark a framed area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A darker diagonal band crosses the upper right corner",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "70e818cc7fcbce17d90df90990ce89d36c6772a96aefaae71f0dfef7d9fc6c17"
+    },
+    {
+      "image_type": "aerial/overhead surveillance video still (grayscale terrain)",
+      "description": "A high-altitude aerial or drone surveillance frame showing rugged, barren terrain in grayscale tones ranging from dark gray to pale white. The landscape appears to be mountainous or hilly desert with visible ridges, slopes, and textured rocky surfaces; a large rounded light-colored landform dominates the right side. The image has overlay graphics typical of targeting or reconnaissance displays: a small crosshair/reticle marker near the center, several small L-shaped corner brackets, and a letter 'N' (likely a north indicator) in teal near the upper center. Multiple solid black rectangular boxes are overlaid across the frame (top, upper-right, left, lower-left, and lower-right), appearing to be redactions or censored areas obscuring portions of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is a grayscale overhead view of rocky terrain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal crosshair/reticle marker is present near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in teal in the upper-center area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles overlay the image as apparent redactions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small L-shaped corner brackets are visible at several points in the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A large rounded light-colored landform occupies the right side",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "70e818cc7fcbce17d90df90990ce89d36c6772a96aefaae71f0dfef7d9fc6c17"
+    },
+    {
+      "image_type": "aerial or surveillance still with redaction blocks",
+      "description": "A high-altitude or aerial view of rugged, mountainous terrain rendered in blue-gray and white tones, showing ridges, gullies, and striated rock or sediment patterns. The surface has wavy, layered textures suggesting eroded slopes and valleys. Several teal-colored targeting markers are overlaid: a central crosshair reticle with tick marks near the middle of the frame, small corner brackets scattered around the image, and a teal letter 'N' indicating a compass or direction near center-right. Multiple solid black rectangular boxes (redactions) cover portions of the frame along the top, left edge, right side, and bottom-left, obscuring parts of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image shows rugged terrain with ridges and gullies",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal crosshair reticle is positioned near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal letter 'N' appears near center-right of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction blocks cover parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small teal corner bracket markers are overlaid at several points",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is rendered in blue-gray and white monochromatic tones",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "70e818cc7fcbce17d90df90990ce89d36c6772a96aefaae71f0dfef7d9fc6c17"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: An overhead surveillance-style frame showing rugged, textured terrain with ridges, slopes, and shadowed depressions in muted blue-gray and tan tones. A central crosshair/reticle marker is present near the middle of the frame, with small corner bracket markers positioned at several points around the scene. A cyan letter 'N' (likely a compass/north indicator) appears in the upper-left-center area. Multiple solid black rectangular redaction boxes obscure portions of the image along the top, left side, and lower-right corner, hiding any overlay text or data that would normally appear in those regions.\n\n35% into the clip: An overhead view of a mottled brown and tan terrain resembling a desert or arid landscape with irregular dark patches and lighter sandy areas. A diagonal darker band runs across the upper right corner. Overlaid on the image are cyan graphic elements: a crosshair-style reticle near the center, L-shaped corner brackets marking a frame, and the letter 'N' in the upper-middle area indicating a north marker. Multiple solid black rectangular redaction blocks cover portions of the image, concentrated along the left edge and lower-left, across the top center, and in the upper-right and lower-right corners.\n\n60% into the clip: A high-altitude aerial or drone surveillance frame showing rugged, barren terrain in grayscale tones ranging from dark gray to pale white. The landscape appears to be mountainous or hilly desert with visible ridges, slopes, and textured rocky surfaces; a large rounded light-colored landform dominates the right side. The image has overlay graphics typical of targeting or reconnaissance displays: a small crosshair/reticle marker near the center, several small L-shaped corner brackets, and a letter 'N' (likely a north indicator) in teal near the upper center. Multiple solid black rectangular boxes are overlaid across the frame (top, upper-right, left, lower-left, and lower-right), appearing to be redactions or censored areas obscuring portions of the image.\n\n85% into the clip: A high-altitude or aerial view of rugged, mountainous terrain rendered in blue-gray and white tones, showing ridges, gullies, and striated rock or sediment patterns. The surface has wavy, layered textures suggesting eroded slopes and valleys. Several teal-colored targeting markers are overlaid: a central crosshair reticle with tick marks near the middle of the frame, small corner brackets scattered around the image, and a teal letter 'N' indicating a compass or direction near center-right. Multiple solid black rectangular boxes (redactions) cover portions of the frame along the top, left edge, right side, and bottom-left, obscuring parts of the image.\n\nVisible text:\nN"
+    }
+  ]
+}

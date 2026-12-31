@@ -1,0 +1,176 @@
+{
+  "card_id": "034173b3a4641614",
+  "title": "DOW-UAP-PR065, \"USCG C-144 Tyndall UAP 2 TIC TAC IR hot 24 April 2024\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:23:35.918445+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "color photograph of sky",
+      "description": "A hazy, low-contrast photograph showing an overcast sky with diffuse clouds. The upper portion contains darker gray and bluish cloud masses with some lighter, warmer-toned patches near the top center and right. The lower portion fades to a flat, pale grayish-green haze with no clearly defined objects, horizon line, or foreground. The overall tone is muted and soft-focus.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is dominated by sky and clouds",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The upper region contains darker gray cloud formations",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Some lighter, warm-toned cloud patches appear near the top center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The lower half is a flat, pale hazy area without distinct detail",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is low in contrast and appears soft or out of focus",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "83490320e370e2e930923cd3cc172e1d43880692cd49963f885529a5ade9ab97"
+    },
+    {
+      "image_type": "color photograph of sky",
+      "description": "A hazy, overcast sky fills the entire frame with muted blue-gray and pale tan tones. Diffuse clouds are scattered across the upper and middle portions, with lighter, warmer-colored cloud patches in the upper center and darker gray banding toward the left and right edges. The lower portion of the image is a smooth, featureless gradient of grayish-blue. The overall image appears soft, low-contrast, and slightly grainy, with no clearly defined objects, horizon, or ground visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image depicts a cloudy sky with no ground or horizon visible",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The color palette is dominated by muted blue-gray and pale tan tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Lighter, warmer-colored cloud patches appear in the upper center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower portion of the frame is a smooth, featureless gradient",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No text or distinct objects are visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "83490320e370e2e930923cd3cc172e1d43880692cd49963f885529a5ade9ab97"
+    },
+    {
+      "image_type": "color photograph",
+      "description": "A hazy sky filling the entire frame, showing muted gray-blue tones with scattered clouds. Darker gray cloud formations appear along the upper portion of the image, while lighter, wispy clouds with faint pinkish or cream highlights are visible in the central and right areas. The overall image is soft, low-contrast, and slightly grainy, with no landscape, horizon, or objects visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image shows a sky with clouds",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The dominant colors are muted gray and blue tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Darker clouds appear in the upper portion of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No ground, horizon, or structures are visible",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is soft-focus and low in contrast",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "83490320e370e2e930923cd3cc172e1d43880692cd49963f885529a5ade9ab97"
+    },
+    {
+      "image_type": "color photograph of sky",
+      "description": "A hazy, overcast sky fills the entire frame with muted grayish and pale blue-green tones. Diffuse, soft cloud layers are visible, with slightly darker and lighter patches scattered across the upper and middle portions. The lower portion appears lighter and smoother. There are no clearly defined objects, horizon, or ground features visible; the image is low in contrast and somewhat blurry.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image shows a cloudy, overcast sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The overall color palette is muted gray and pale blue-green",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No distinct objects or figures are visible in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has low contrast and appears blurry",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Darker cloud patches appear in the upper portion of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "83490320e370e2e930923cd3cc172e1d43880692cd49963f885529a5ade9ab97"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A hazy, low-contrast photograph showing an overcast sky with diffuse clouds. The upper portion contains darker gray and bluish cloud masses with some lighter, warmer-toned patches near the top center and right. The lower portion fades to a flat, pale grayish-green haze with no clearly defined objects, horizon line, or foreground. The overall tone is muted and soft-focus.\n\n35% into the clip: A hazy, overcast sky fills the entire frame with muted blue-gray and pale tan tones. Diffuse clouds are scattered across the upper and middle portions, with lighter, warmer-colored cloud patches in the upper center and darker gray banding toward the left and right edges. The lower portion of the image is a smooth, featureless gradient of grayish-blue. The overall image appears soft, low-contrast, and slightly grainy, with no clearly defined objects, horizon, or ground visible.\n\n60% into the clip: A hazy sky filling the entire frame, showing muted gray-blue tones with scattered clouds. Darker gray cloud formations appear along the upper portion of the image, while lighter, wispy clouds with faint pinkish or cream highlights are visible in the central and right areas. The overall image is soft, low-contrast, and slightly grainy, with no landscape, horizon, or objects visible.\n\n85% into the clip: A hazy, overcast sky fills the entire frame with muted grayish and pale blue-green tones. Diffuse, soft cloud layers are visible, with slightly darker and lighter patches scattered across the upper and middle portions. The lower portion appears lighter and smoother. There are no clearly defined objects, horizon, or ground features visible; the image is low in contrast and somewhat blurry."
+    }
+  ]
+}

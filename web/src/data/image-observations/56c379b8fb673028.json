@@ -1,0 +1,201 @@
+{
+  "card_id": "56c379b8fb673028",
+  "title": "FBI-UAP-PR004, \u201cNortheastern Orb Sighting,\u201d 2025",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:09:01.220960+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "color nighttime photograph (vertical frame with black side bars)",
+      "description": "A dark outdoor nighttime scene showing a deep blue-gray sky at upper portion with silhouetted trees spanning the frame. Tall deciduous trees are darkly outlined against the faintly lit sky. In the mid-sky area between the trees there appear to be one or two small reddish point-like lights. In the lower foreground there is a wooden fence, a grassy lawn area, and at the lower right edge a small warm-colored light source near what may be a dark vehicle or structure. The image is underexposed with most details obscured in shadow. Black vertical bars frame the left and right sides.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The scene is photographed at night with low light levels",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Silhouetted trees are visible against a dark blue-gray sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small reddish point of light appears in the sky between the trees",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A wooden fence is visible in the lower foreground",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A warm-colored light source appears at the lower right edge",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The central image is bordered by black vertical bars on both sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A grassy lawn area is visible in the lower portion",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "89f99552bb7859d7e2827d314fe4fbe111d0921669dcf73f228b0f83cc3be607"
+    },
+    {
+      "image_type": "color nighttime photograph (vertical frame with black side borders)",
+      "description": "A dark, blurry nighttime photograph oriented vertically with black bars on the left and right sides. A grayish twilight sky fills the upper portion, partly obscured by the dark silhouettes of tree branches, foliage, and a vertical tree trunk running down the center-left of the frame. Two small orange-red glowing points of light appear against the sky: one higher and slightly left, roughly rectangular in shape, and one lower and to the right, more rounded and diffuse. The lower part of the image is almost entirely black with indistinct dark tree foliage. The image is out of focus and shows motion blur.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is very dark, taken at night or dusk",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black vertical bars border the left and right of the central image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two orange-red glowing lights are visible against the sky",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A vertical tree trunk is silhouetted in the center-left of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Dark tree foliage silhouettes fill the lower and upper portions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is blurry and out of focus",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "89f99552bb7859d7e2827d314fe4fbe111d0921669dcf73f228b0f83cc3be607"
+    },
+    {
+      "image_type": "blurry color photograph taken in low light",
+      "description": "A dark, out-of-focus nighttime image flanked by wide black bars on the left and right sides. The central vertical strip shows an extremely dim and blurry scene dominated by near-black tones. In the upper portion there are indistinct lighter gray and whitish smudges that could be sky, clouds, or motion-blurred light sources. A few faint bright spots appear in the middle and lower areas. The overall image is grainy, motion-blurred, and lacks any sharply defined objects.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image has large black bands occupying the left and right portions of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The central area is very dark and out of focus",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "There are lighter grayish-white blurry patches in the upper central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright spot appears near the lower central portion of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image appears to be taken at night or in very low light",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "89f99552bb7859d7e2827d314fe4fbe111d0921669dcf73f228b0f83cc3be607"
+    },
+    {
+      "image_type": "blurry low-light color photograph (vertical frame with black side bars)",
+      "description": "A dark, out-of-focus nighttime photograph centered in a vertical frame bordered by wide black bars on each side. The upper portion shows a faintly lit gray-blue sky partly obscured by dark masses resembling tree foliage or clouds. Two small vertical reddish-orange glowing marks appear in the upper-middle area, one higher and one lower. A diffuse pale bluish-gray patch sits in the mid-right area. Near the lower left there is a soft, out-of-focus warm-yellow blob of light. The overall scene is grainy, dim, and largely indistinct.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is very dark and blurry with low detail",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Wide solid black bars border the left and right of the central image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small reddish-orange vertical glowing marks are visible in the upper-middle region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A soft out-of-focus yellow light blob appears in the lower-left area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The upper area shows a dim grayish sky partly blocked by dark shapes",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "89f99552bb7859d7e2827d314fe4fbe111d0921669dcf73f228b0f83cc3be607"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A dark outdoor nighttime scene showing a deep blue-gray sky at upper portion with silhouetted trees spanning the frame. Tall deciduous trees are darkly outlined against the faintly lit sky. In the mid-sky area between the trees there appear to be one or two small reddish point-like lights. In the lower foreground there is a wooden fence, a grassy lawn area, and at the lower right edge a small warm-colored light source near what may be a dark vehicle or structure. The image is underexposed with most details obscured in shadow. Black vertical bars frame the left and right sides.\n\n35% into the clip: A dark, blurry nighttime photograph oriented vertically with black bars on the left and right sides. A grayish twilight sky fills the upper portion, partly obscured by the dark silhouettes of tree branches, foliage, and a vertical tree trunk running down the center-left of the frame. Two small orange-red glowing points of light appear against the sky: one higher and slightly left, roughly rectangular in shape, and one lower and to the right, more rounded and diffuse. The lower part of the image is almost entirely black with indistinct dark tree foliage. The image is out of focus and shows motion blur.\n\n60% into the clip: A dark, out-of-focus nighttime image flanked by wide black bars on the left and right sides. The central vertical strip shows an extremely dim and blurry scene dominated by near-black tones. In the upper portion there are indistinct lighter gray and whitish smudges that could be sky, clouds, or motion-blurred light sources. A few faint bright spots appear in the middle and lower areas. The overall image is grainy, motion-blurred, and lacks any sharply defined objects.\n\n85% into the clip: A dark, out-of-focus nighttime photograph centered in a vertical frame bordered by wide black bars on each side. The upper portion shows a faintly lit gray-blue sky partly obscured by dark masses resembling tree foliage or clouds. Two small vertical reddish-orange glowing marks appear in the upper-middle area, one higher and one lower. A diffuse pale bluish-gray patch sits in the mid-right area. Near the lower left there is a soft, out-of-focus warm-yellow blob of light. The overall scene is grainy, dim, and largely indistinct."
+    }
+  ]
+}

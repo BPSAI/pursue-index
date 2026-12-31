@@ -1,0 +1,226 @@
+{
+  "card_id": "6e05a612ac25118f",
+  "title": "DOW-UAP-PR119, Unresolved UAP Report, Gulf of Oman, 2021",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:52:51.089260+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "photograph of a display screen showing a graph or grid",
+      "description": "A grainy, slightly tilted photograph showing a beige or tan screen with a graph-like reticle. A horizontal axis runs across the upper portion with evenly spaced vertical tick marks, and a vertical axis descends from near the center with horizontal tick marks. Several small drawn symbols appear near the intersection: two small circles (rings) in the upper-center area, a small triangle below them, and a single smaller circle on the right side of the image. The lower-left corner is dark/black. The overall image is blurry and appears to be a close-up taken of a monitor or printed chart.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A horizontal line with multiple vertical tick marks runs across the upper part of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A vertical line with horizontal tick marks descends from the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small circle shapes are visible in the upper-center area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A triangle shape is visible below the two circles",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single smaller circle is visible on the right side",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower-left corner of the image is black",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is blurry and grainy",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a beige or tan color",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "e8a0e2cefafbb1c4b343e778962a4ee09814fc5cb79da2724186e2ab85ab08d6"
+    },
+    {
+      "image_type": "photograph of a display screen or reticle overlay",
+      "description": "A grainy, tan-toned image, apparently photographed off a monitor or scope, showing a light-colored crosshair or grid overlay. A horizontal line runs across the upper portion with evenly spaced tick marks, and a vertical line descends from near the center with its own tick marks. Scattered across the central and right areas are several small dark ring/circle symbols and a small triangle outline, resembling targeting or tracking markers. The background is a mottled gradient from darker at the lower left to lighter in the center, with no legible text visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A horizontal line with tick marks spans the upper portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A vertical line with tick marks descends from near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple small dark circle/ring symbols are visible near the center and right side",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small triangle outline appears in the center-left area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image has a grainy, tan/sepia tone consistent with a photographed screen",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "e8a0e2cefafbb1c4b343e778962a4ee09814fc5cb79da2724186e2ab85ab08d6"
+    },
+    {
+      "image_type": "blurry photograph of a display screen with reticle markings",
+      "description": "A soft-focus, grainy image showing what appears to be a display or scope screen with a tan-to-gray gradient background, darkening toward the top and right edges. A horizontal white line with evenly spaced tick marks runs across the middle of the frame, and a vertical white line with tick marks runs down the left-center, forming a crosshair or measurement grid. Near the center are two small dark circles and a small dark triangle clustered together. A single additional small dark circle appears in the lower-right portion of the image. A narrow black vertical band is visible along the right edge. No legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A horizontal white line with regularly spaced tick marks spans the width of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A vertical white line with tick marks runs through the left-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small dark circles appear near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark triangle is located near the center-left",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "An additional dark circle appears in the lower-right area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is blurry and out of focus",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a gradient from lighter tan to darker gray",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A black vertical band runs along the right edge",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "e8a0e2cefafbb1c4b343e778962a4ee09814fc5cb79da2724186e2ab85ab08d6"
+    },
+    {
+      "image_type": "monochrome display screen photograph (targeting/reticle view)",
+      "description": "A photograph of a grayscale display showing a crosshair-style reticle with a vertical and horizontal line crossing near the center. Both lines have evenly spaced tick marks (graduations). The background is a smooth gradient from lighter at bottom-left to darker toward the upper area, with a solid dark vertical band along the right edge. Near the center are several small dark shapes: two open circles and a small triangle clustered together just below and around the crosshair intersection, plus a single smaller open circle located lower-right of center. The image is slightly blurred and lacks sharp detail.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A vertical and horizontal line intersect to form a crosshair/reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The reticle lines have regularly spaced tick marks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two open circle shapes appear near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small triangle shape is present below the crosshair center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single smaller open circle appears in the lower-right area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark vertical band runs along the right edge of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grayscale gradient",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is out of focus/blurred",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "e8a0e2cefafbb1c4b343e778962a4ee09814fc5cb79da2724186e2ab85ab08d6"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy, slightly tilted photograph showing a beige or tan screen with a graph-like reticle. A horizontal axis runs across the upper portion with evenly spaced vertical tick marks, and a vertical axis descends from near the center with horizontal tick marks. Several small drawn symbols appear near the intersection: two small circles (rings) in the upper-center area, a small triangle below them, and a single smaller circle on the right side of the image. The lower-left corner is dark/black. The overall image is blurry and appears to be a close-up taken of a monitor or printed chart.\n\n35% into the clip: A grainy, tan-toned image, apparently photographed off a monitor or scope, showing a light-colored crosshair or grid overlay. A horizontal line runs across the upper portion with evenly spaced tick marks, and a vertical line descends from near the center with its own tick marks. Scattered across the central and right areas are several small dark ring/circle symbols and a small triangle outline, resembling targeting or tracking markers. The background is a mottled gradient from darker at the lower left to lighter in the center, with no legible text visible.\n\n60% into the clip: A soft-focus, grainy image showing what appears to be a display or scope screen with a tan-to-gray gradient background, darkening toward the top and right edges. A horizontal white line with evenly spaced tick marks runs across the middle of the frame, and a vertical white line with tick marks runs down the left-center, forming a crosshair or measurement grid. Near the center are two small dark circles and a small dark triangle clustered together. A single additional small dark circle appears in the lower-right portion of the image. A narrow black vertical band is visible along the right edge. No legible text is present.\n\n85% into the clip: A photograph of a grayscale display showing a crosshair-style reticle with a vertical and horizontal line crossing near the center. Both lines have evenly spaced tick marks (graduations). The background is a smooth gradient from lighter at bottom-left to darker toward the upper area, with a solid dark vertical band along the right edge. Near the center are several small dark shapes: two open circles and a small triangle clustered together just below and around the crosshair intersection, plus a single smaller open circle located lower-right of center. The image is slightly blurred and lacks sharp detail."
+    }
+  ]
+}

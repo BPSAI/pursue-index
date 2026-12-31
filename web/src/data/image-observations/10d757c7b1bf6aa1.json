@@ -1,0 +1,206 @@
+{
+  "card_id": "10d757c7b1bf6aa1",
+  "title": "DOW-UAP-PR090, \"24 AUG 2020 [CALLSIGN] (Mission) Observes UAP\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:36:46.816579+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white thermal or infrared video still frame",
+      "description": "A grainy monochrome image resembling a thermal or infrared camera feed showing an outdoor landscape with a lighter-toned open area and darker regions resembling terrain or a field divided by a diagonal line. In the center is a crosshair or reticle overlay with small tick marks, and a letter 'N' appears to the right of it. Two small dark rounded shapes are visible in the lower-left-central area of the frame. The top of the image is dark, suggesting a sky or horizon. Several solid black rectangular shapes (redaction or masking blocks) are positioned over the top-center of the image and around the left, bottom-left, and right edges against a gray border background.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair/reticle overlay is present near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears to the right of the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several solid black rectangular blocks obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small dark rounded shapes appear in the lower-central area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A diagonal line divides lighter and darker terrain regions",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image has a grainy texture consistent with thermal/IR imaging",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "d3e03144e151419199a078c983d0c7c9c58f52b41ae86b0ad1c0a562271314c2"
+    },
+    {
+      "image_type": "black-and-white aerial or surveillance image with redaction boxes",
+      "description": "A grainy grayscale image appearing to show a terrain or surface viewed from above or at an angle, divided diagonally into regions with different textures: the left-center area shows parallel striped or ridged patterns while the right side shows a mottled, speckled texture. A dark diagonal line or trough runs through the center of the frame. Small crosshair-like reticle marks and a faint letter marking are visible near the center. Several solid black rectangles of varying sizes are overlaid on the image, covering portions of the upper-left, top-center, upper-right, lower-left, and lower-right areas, apparently redacting content.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in black-and-white/grayscale tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction boxes are overlaid on the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A diagonal line or trough divides the frame into two differently textured regions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The left-center region shows parallel striped or ridged patterns",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Crosshair or reticle marks appear near the center of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A faint letter 'N' is visible in the center-right area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image has a grainy, low-resolution appearance",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "d3e03144e151419199a078c983d0c7c9c58f52b41ae86b0ad1c0a562271314c2"
+    },
+    {
+      "image_type": "black-and-white aerial reconnaissance photograph",
+      "description": "A grayscale aerial or oblique overhead image showing a patchwork landscape of rectangular and irregular agricultural fields separated by linear boundaries, rows of trees or hedgerows, and what appear to be roads or tracks running diagonally across the frame. The terrain shows varied tonal textures suggesting cultivated plots, with dense dark striations likely representing tree lines or rows of vegetation. The central and right areas feature long linear features resembling roads. Several solid black rectangular redaction blocks obscure portions of the image: one large block near the top center, vertical bars along the left and right edges, and smaller blocks in the lower corners. A faint small marking resembling a letter is visible near the center-right of the image. The surrounding border areas are medium gray.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in black-and-white/grayscale tones",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene depicts a patchwork of rectangular agricultural fields",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction blocks cover parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Diagonal linear features resembling roads cross the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Dark striated lines resembling tree rows or hedgerows separate the fields",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small faint marking resembling the letter 'N' appears near the center-right",
+          "kind": "observation",
+          "confidence": "low"
+        },
+        {
+          "claim": "The image has a gray border surrounding the central photographic area",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "d3e03144e151419199a078c983d0c7c9c58f52b41ae86b0ad1c0a562271314c2"
+    },
+    {
+      "image_type": "black-and-white scanned image with redaction marks",
+      "description": "A predominantly white, washed-out image framed by gray borders on the left and right sides. Several solid black rectangles of varying sizes appear along the left edge, upper-center, and right edge, resembling redaction blocks. Near the center of the image is a small crosshair or plus-shaped registration mark. The background shows faint vertical streaks and a gradient of light gray shading toward the lower and right portions, giving a smudged or faded appearance. A small indistinct symbol appears slightly right and below center. No clearly legible text is present.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image contains multiple solid black rectangular shapes resembling redactions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair or plus-shaped mark is located near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is mostly white with faint gray gradient shading",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Gray vertical borders frame the left and right sides of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint vertical streaks appear across the central portion of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "d3e03144e151419199a078c983d0c7c9c58f52b41ae86b0ad1c0a562271314c2"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy monochrome image resembling a thermal or infrared camera feed showing an outdoor landscape with a lighter-toned open area and darker regions resembling terrain or a field divided by a diagonal line. In the center is a crosshair or reticle overlay with small tick marks, and a letter 'N' appears to the right of it. Two small dark rounded shapes are visible in the lower-left-central area of the frame. The top of the image is dark, suggesting a sky or horizon. Several solid black rectangular shapes (redaction or masking blocks) are positioned over the top-center of the image and around the left, bottom-left, and right edges against a gray border background.\n\n35% into the clip: A grainy grayscale image appearing to show a terrain or surface viewed from above or at an angle, divided diagonally into regions with different textures: the left-center area shows parallel striped or ridged patterns while the right side shows a mottled, speckled texture. A dark diagonal line or trough runs through the center of the frame. Small crosshair-like reticle marks and a faint letter marking are visible near the center. Several solid black rectangles of varying sizes are overlaid on the image, covering portions of the upper-left, top-center, upper-right, lower-left, and lower-right areas, apparently redacting content.\n\n60% into the clip: A grayscale aerial or oblique overhead image showing a patchwork landscape of rectangular and irregular agricultural fields separated by linear boundaries, rows of trees or hedgerows, and what appear to be roads or tracks running diagonally across the frame. The terrain shows varied tonal textures suggesting cultivated plots, with dense dark striations likely representing tree lines or rows of vegetation. The central and right areas feature long linear features resembling roads. Several solid black rectangular redaction blocks obscure portions of the image: one large block near the top center, vertical bars along the left and right edges, and smaller blocks in the lower corners. A faint small marking resembling a letter is visible near the center-right of the image. The surrounding border areas are medium gray.\n\n85% into the clip: A predominantly white, washed-out image framed by gray borders on the left and right sides. Several solid black rectangles of varying sizes appear along the left edge, upper-center, and right edge, resembling redaction blocks. Near the center of the image is a small crosshair or plus-shaped registration mark. The background shows faint vertical streaks and a gradient of light gray shading toward the lower and right portions, giving a smudged or faded appearance. A small indistinct symbol appears slightly right and below center. No clearly legible text is present.\n\nVisible text:\nN"
+    }
+  ]
+}

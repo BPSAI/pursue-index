@@ -1,0 +1,196 @@
+{
+  "card_id": "d7c07f24a96f8bac",
+  "title": "DOW-UAP-PR050, \"4 UAP Formation Iran 26 Aug 2022 over water [CALLSIGN]\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:15:03.283562+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white thermal/infrared surveillance video still",
+      "description": "A grayscale aerial infrared image showing an expanse of water with diagonal wake trails crossing the frame. Three small dark objects, consistent with watercraft, are visible in the lower portion, each leaving a bright V-shaped wake behind it. Blue digital reticle marks, crosshairs, and tracking brackets are overlaid at several points, including a central targeting crosshair and smaller bracket symbols. Several solid black rectangular blocks obscure areas along the top edge and the four corners of the frame, appearing to be redaction or masking blocks. The water surface shows mottled light and dark texture typical of thermal imagery.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "Three small dark objects each with a bright wake are visible on the water",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue crosshair and bracket targeting overlays appear across the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks obscure the top edge and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale, consistent with thermal or infrared imaging",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Diagonal wake trails cross the water surface",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible alphanumeric text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "039c57dd760a42ead373b94ec67b168896ef83fb1b61b9804f634d54e7136838"
+    },
+    {
+      "image_type": "grayscale infrared/thermal surveillance video still",
+      "description": "A grainy black-and-white thermal or infrared image appearing to show a water surface or terrain viewed from above or at an angle. Several bright streak-like trails run diagonally across the frame, resembling wakes left by moving objects on water. Multiple small bright blobs are visible, likely representing heat signatures of watercraft or objects, each trailing a wake. A central crosshair reticle and several small blue and green marker symbols are overlaid at various points, consistent with a targeting or tracking system. Black rectangular blocks frame the edges of the image, likely obscuring or masking portions of the display. The overall texture is noisy and low-contrast.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is overlaid near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several diagonal bright streaks resembling wakes cross the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple small bright blobs appear along the streaks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small blue and green marker symbols are overlaid at multiple points",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks appear along the top, left, and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a grainy, low-contrast texture typical of thermal imaging",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "039c57dd760a42ead373b94ec67b168896ef83fb1b61b9804f634d54e7136838"
+    },
+    {
+      "image_type": "black-and-white aerial/thermal surveillance still frame",
+      "description": "A grainy grayscale thermal or infrared image showing an expansive textured surface, likely water, with diagonal streak patterns running from lower-left to upper-right. Three distinct dark elongated shapes, each trailing a lighter wake, appear to move across the surface, suggesting watercraft creating wakes. Small blue cross-hair and bracket markers are overlaid at several points across the frame, including a central reticle. Black rectangular blocks and bars occlude portions along the top edge and corners of the image, possibly redactions or interface elements. The overall texture is noisy and streaked.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale consistent with thermal or infrared imaging",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Three dark elongated shapes each have a lighter trailing wake",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue cross-hair and bracket overlay markers appear at multiple locations",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central reticle marker is present near the middle of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks occlude areas along the top edge and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Diagonal streak textures run from lower-left to upper-right",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "039c57dd760a42ead373b94ec67b168896ef83fb1b61b9804f634d54e7136838"
+    },
+    {
+      "image_type": "grayscale aerial/thermal surveillance video still",
+      "description": "A black-and-white, grainy overhead surveillance image showing a body of water with several dark watercraft moving across the surface, each leaving a bright V-shaped wake trailing behind it. Three main vessels are visible in the lower and middle portion of the frame, with the wakes extending diagonally from lower-left toward upper-right. Blue bracket-style targeting markers and a central crosshair reticle are overlaid on the scene. Black rectangular blocks or masks appear along the top edge and corners of the frame, partially obscuring portions of the image. The water surface shows mottled light and dark tones suggesting surface texture and movement.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "Three dark watercraft with bright trailing wakes are visible on the water",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Blue targeting brackets and a crosshair reticle are overlaid on the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale and grainy, consistent with surveillance or thermal footage",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular masks appear along the top edge and corners of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The wakes extend diagonally from lower-left toward upper-right",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "039c57dd760a42ead373b94ec67b168896ef83fb1b61b9804f634d54e7136838"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale aerial infrared image showing an expanse of water with diagonal wake trails crossing the frame. Three small dark objects, consistent with watercraft, are visible in the lower portion, each leaving a bright V-shaped wake behind it. Blue digital reticle marks, crosshairs, and tracking brackets are overlaid at several points, including a central targeting crosshair and smaller bracket symbols. Several solid black rectangular blocks obscure areas along the top edge and the four corners of the frame, appearing to be redaction or masking blocks. The water surface shows mottled light and dark texture typical of thermal imagery.\n\n35% into the clip: A grainy black-and-white thermal or infrared image appearing to show a water surface or terrain viewed from above or at an angle. Several bright streak-like trails run diagonally across the frame, resembling wakes left by moving objects on water. Multiple small bright blobs are visible, likely representing heat signatures of watercraft or objects, each trailing a wake. A central crosshair reticle and several small blue and green marker symbols are overlaid at various points, consistent with a targeting or tracking system. Black rectangular blocks frame the edges of the image, likely obscuring or masking portions of the display. The overall texture is noisy and low-contrast.\n\n60% into the clip: A grainy grayscale thermal or infrared image showing an expansive textured surface, likely water, with diagonal streak patterns running from lower-left to upper-right. Three distinct dark elongated shapes, each trailing a lighter wake, appear to move across the surface, suggesting watercraft creating wakes. Small blue cross-hair and bracket markers are overlaid at several points across the frame, including a central reticle. Black rectangular blocks and bars occlude portions along the top edge and corners of the image, possibly redactions or interface elements. The overall texture is noisy and streaked.\n\n85% into the clip: A black-and-white, grainy overhead surveillance image showing a body of water with several dark watercraft moving across the surface, each leaving a bright V-shaped wake trailing behind it. Three main vessels are visible in the lower and middle portion of the frame, with the wakes extending diagonally from lower-left toward upper-right. Blue bracket-style targeting markers and a central crosshair reticle are overlaid on the scene. Black rectangular blocks or masks appear along the top edge and corners of the frame, partially obscuring portions of the image. The water surface shows mottled light and dark tones suggesting surface texture and movement."
+    }
+  ]
+}

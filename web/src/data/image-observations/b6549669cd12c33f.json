@@ -1,0 +1,191 @@
+{
+  "card_id": "b6549669cd12c33f",
+  "title": "DOW-UAP-PR064, \"AFSOC Kabul UAP Jul 2017\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:23:07.618039+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white aerial surveillance image",
+      "description": "A grayscale overhead oblique aerial view of a dense urban or compound area showing several flat-roofed buildings, courtyards, and narrow passageways. A large rectangular building with a flat roof dominates the lower-center of the frame, with smaller structures and walls surrounding it. A targeting crosshair or reticle marker appears near the center of the image. Several purple-colored alphanumeric markers (letters and symbols) are overlaid on various buildings. Multiple solid black rectangular boxes of differing sizes are placed across the image, apparently redacting or obscuring portions of the scene, including areas along the top, left edge, and lower right. The lighting and texture suggest an infrared or low-contrast sensor image.",
+      "visible_text": "P N L D",
+      "observations": [
+        {
+          "claim": "The image is a grayscale aerial view of buildings and courtyards",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair or reticle marker is visible near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Purple letter markers including 'P', 'N', 'L', and 'D' are overlaid on the scene",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A large flat-roofed rectangular building is in the lower-center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image resembles an infrared or sensor surveillance capture",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "2b1b02d769020e200a9b7962f1dd5ae5727ce673af4cd93ec84a145e783da748"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance still",
+      "description": "A grainy grayscale aerial or overhead view of a dense urban area showing the rooftops of several large rectangular buildings and smaller structures with visible interior wall divisions. Streets or alleys separate the building blocks. A crosshair reticle with surrounding magenta/pink markers (small bracket shapes and symbols) is overlaid near the center and at various points across the image. Several black rectangular redaction or masking blocks appear along the left edge, top, and corners of the frame. The image has a low-resolution, high-contrast appearance typical of a video feed or sensor imagery.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is in grayscale/black-and-white.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central crosshair reticle is present near the middle of the frame.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple magenta/pink colored markers are overlaid on the image.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene shows an overhead view of buildings and rooftops.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Solid black rectangular blocks appear along the left edge and corners.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has a low-resolution, grainy quality.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "2b1b02d769020e200a9b7962f1dd5ae5727ce673af4cd93ec84a145e783da748"
+    },
+    {
+      "image_type": "black-and-white aerial/surveillance thermal-style video still",
+      "description": "A grayscale overhead surveillance image showing a flat landscape with faint rectangular structures and linear features resembling buildings, roads, or field boundaries. A central crosshair/reticle marker is visible in purple at the middle of the frame, with purple corner-bracket markers positioned at the upper-left, upper-right, lower-left, and lower-right of the central area, and a small purple symbol near the top center. Several black rectangular redaction boxes of varying sizes obscure portions of the image along the top edge, left side, and lower-right corner.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A purple crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Purple corner-bracket markers appear around the central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint rectangular structures and linear features are visible across the terrain",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The viewpoint appears to be from above, like an aerial or overhead view",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "2b1b02d769020e200a9b7962f1dd5ae5727ce673af4cd93ec84a145e783da748"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance/infrared video still",
+      "description": "A grayscale overhead aerial view of an urban area showing numerous rectangular building rooftops, roads, and open lots arranged in a dense grid pattern. The image appears to be an infrared or low-light surveillance frame with a grainy texture. A crosshair or targeting reticle is visible near the center of the frame. Several small magenta/pink markers or symbols are scattered across the scene, including one resembling the letter 'N'. Multiple solid black rectangular boxes, likely redactions, are placed over various parts of the image along the edges and corners. The overall scene has low contrast with light-gray buildings against darker streets and shadowed areas.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is a grayscale aerial view of an urban area with many rectangular buildings",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair/targeting reticle is present near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several magenta colored markers are visible on the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular boxes appear across the image, consistent with redactions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A marker resembling the letter 'N' appears in the upper portion of the image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image has a grainy, low-contrast texture consistent with infrared or surveillance footage",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "2b1b02d769020e200a9b7962f1dd5ae5727ce673af4cd93ec84a145e783da748"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale overhead oblique aerial view of a dense urban or compound area showing several flat-roofed buildings, courtyards, and narrow passageways. A large rectangular building with a flat roof dominates the lower-center of the frame, with smaller structures and walls surrounding it. A targeting crosshair or reticle marker appears near the center of the image. Several purple-colored alphanumeric markers (letters and symbols) are overlaid on various buildings. Multiple solid black rectangular boxes of differing sizes are placed across the image, apparently redacting or obscuring portions of the scene, including areas along the top, left edge, and lower right. The lighting and texture suggest an infrared or low-contrast sensor image.\n\n35% into the clip: A grainy grayscale aerial or overhead view of a dense urban area showing the rooftops of several large rectangular buildings and smaller structures with visible interior wall divisions. Streets or alleys separate the building blocks. A crosshair reticle with surrounding magenta/pink markers (small bracket shapes and symbols) is overlaid near the center and at various points across the image. Several black rectangular redaction or masking blocks appear along the left edge, top, and corners of the frame. The image has a low-resolution, high-contrast appearance typical of a video feed or sensor imagery.\n\n60% into the clip: A grayscale overhead surveillance image showing a flat landscape with faint rectangular structures and linear features resembling buildings, roads, or field boundaries. A central crosshair/reticle marker is visible in purple at the middle of the frame, with purple corner-bracket markers positioned at the upper-left, upper-right, lower-left, and lower-right of the central area, and a small purple symbol near the top center. Several black rectangular redaction boxes of varying sizes obscure portions of the image along the top edge, left side, and lower-right corner.\n\n85% into the clip: A grayscale overhead aerial view of an urban area showing numerous rectangular building rooftops, roads, and open lots arranged in a dense grid pattern. The image appears to be an infrared or low-light surveillance frame with a grainy texture. A crosshair or targeting reticle is visible near the center of the frame. Several small magenta/pink markers or symbols are scattered across the scene, including one resembling the letter 'N'. Multiple solid black rectangular boxes, likely redactions, are placed over various parts of the image along the edges and corners. The overall scene has low contrast with light-gray buildings against darker streets and shadowed areas.\n\nVisible text:\nP N L D\nN"
+    }
+  ]
+}

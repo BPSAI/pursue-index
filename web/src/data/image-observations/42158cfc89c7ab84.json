@@ -1,0 +1,211 @@
+{
+  "card_id": "42158cfc89c7ab84",
+  "title": "DOW-UAP-PR044, Unresolved UAP Report, Middle East, 2020",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:11:43.875410+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale surveillance/targeting video still with overlay graphics",
+      "description": "A grayscale image resembling a thermal or targeting camera feed showing a mottled gray textured surface with a darker circular or crater-like feature in the center. A cyan crosshair reticle is positioned at the center of the frame, with cyan L-shaped corner brackets marking a rectangular field of view. A red arrow or wedge shape points left near a cyan letter 'N' (likely a north indicator) in the center-left area. The frame has irregular black borders and masked-out areas, including a large solid black rectangle at the top center and blocky black regions along the left and right edges. The upper-left portion shows a dark plume or shadow-like formation.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red arrow/wedge shape is present left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan near the red arrow",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets frame a rectangular region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large solid black rectangle masks the upper center area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A darker circular feature appears in the center of the gray surface",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is predominantly grayscale with black borders",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "9db22223a0384d0439235fe6583cb5be5e7fd38f0d040fec8402ba2edbedd883"
+    },
+    {
+      "image_type": "grayscale surveillance/sensor-style imagery with HUD overlays",
+      "description": "A low-contrast grayscale image showing cloudy, mottled gray and white textures with a dark circular region near the center resembling a storm eye or dark hole. The frame is bordered irregularly by solid black blocks, including a rectangular black bar near the top center that appears to redact overlaid text. Cyan HUD elements are visible: an L-shaped bracket in each of the four corners of the viewing area, and a central crosshair reticle with small gaps. A red arrow symbol points toward the upper left near the center, with a cyan letter 'N' beside it indicating a north direction marker. Small bright specks appear scattered in the upper-left and central regions.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is predominantly grayscale with cloud-like mottled texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark circular region appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is positioned near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan L-shaped corner brackets appear in the four corners of the viewing area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red arrow and the cyan letter 'N' indicate a directional/north marker",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A solid black rectangular bar near the top center appears to cover text",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The viewing area is framed by irregular solid black borders",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "9db22223a0384d0439235fe6583cb5be5e7fd38f0d040fec8402ba2edbedd883"
+    },
+    {
+      "image_type": "grayscale infrared/thermal sensor display frame with overlay markings",
+      "description": "A black-and-white thermal or infrared sensor image showing a cloudy, mottled gray field. Near the center-right there is a large dark circular region with a small bright white dot inside it, near which a cyan crosshair reticle is centered. Four cyan L-shaped corner brackets form a rectangular tracking frame around the central area. To the left of center is a red triangular arrow pointing right, with a red letter 'N' beside it. Several black rectangular redaction or masking blocks appear along the top edge and right side, and the image is surrounded by a black border. Faint bright specks and darker smudges are scattered across the gray field.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan L-shaped corner brackets form a rectangular tracking box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A red right-pointing arrow and red letter 'N' appear left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large dark circular area with a small bright dot is near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular masking blocks appear along the top and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a mottled cloud-like texture",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "9db22223a0384d0439235fe6583cb5be5e7fd38f0d040fec8402ba2edbedd883"
+    },
+    {
+      "image_type": "grayscale infrared/thermal sensor video frame with overlay graphics",
+      "description": "A monochrome thermal or infrared sensor image showing a mottled grayscale field with lighter and darker gray cloud-like or textured regions, including a notably dark circular area near the center-right. Overlaid targeting graphics appear in cyan: a central box reticle with crosshair marks, corner brackets forming an outer frame at four positions, and the label '9M' to the right of the central box. A red triangular arrow marker points left near a cyan letter 'N' at the left-center. A dark rectangular redaction or blanking block sits near the top center. The image has black masked/blacked-out borders and irregular black step-shaped areas along the left, right, and corners, suggesting cropping or masking. Two small bright spots appear in the upper-left-center area.",
+      "visible_text": "N 9M",
+      "observations": [
+        {
+          "claim": "The image is grayscale with cyan and red overlay graphics",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan box reticle with a crosshair is near the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The text '9M' appears to the right of the central reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' with a red arrow marker is at the left-center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark rectangular block appears near the top center, possibly a redaction",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A dark circular region is located near the center-right of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black masked borders and step-shaped black areas frame the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets appear at four outer positions",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "9db22223a0384d0439235fe6583cb5be5e7fd38f0d040fec8402ba2edbedd883"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling a thermal or targeting camera feed showing a mottled gray textured surface with a darker circular or crater-like feature in the center. A cyan crosshair reticle is positioned at the center of the frame, with cyan L-shaped corner brackets marking a rectangular field of view. A red arrow or wedge shape points left near a cyan letter 'N' (likely a north indicator) in the center-left area. The frame has irregular black borders and masked-out areas, including a large solid black rectangle at the top center and blocky black regions along the left and right edges. The upper-left portion shows a dark plume or shadow-like formation.\n\n35% into the clip: A low-contrast grayscale image showing cloudy, mottled gray and white textures with a dark circular region near the center resembling a storm eye or dark hole. The frame is bordered irregularly by solid black blocks, including a rectangular black bar near the top center that appears to redact overlaid text. Cyan HUD elements are visible: an L-shaped bracket in each of the four corners of the viewing area, and a central crosshair reticle with small gaps. A red arrow symbol points toward the upper left near the center, with a cyan letter 'N' beside it indicating a north direction marker. Small bright specks appear scattered in the upper-left and central regions.\n\n60% into the clip: A black-and-white thermal or infrared sensor image showing a cloudy, mottled gray field. Near the center-right there is a large dark circular region with a small bright white dot inside it, near which a cyan crosshair reticle is centered. Four cyan L-shaped corner brackets form a rectangular tracking frame around the central area. To the left of center is a red triangular arrow pointing right, with a red letter 'N' beside it. Several black rectangular redaction or masking blocks appear along the top edge and right side, and the image is surrounded by a black border. Faint bright specks and darker smudges are scattered across the gray field.\n\n85% into the clip: A monochrome thermal or infrared sensor image showing a mottled grayscale field with lighter and darker gray cloud-like or textured regions, including a notably dark circular area near the center-right. Overlaid targeting graphics appear in cyan: a central box reticle with crosshair marks, corner brackets forming an outer frame at four positions, and the label '9M' to the right of the central box. A red triangular arrow marker points left near a cyan letter 'N' at the left-center. A dark rectangular redaction or blanking block sits near the top center. The image has black masked/blacked-out borders and irregular black step-shaped areas along the left, right, and corners, suggesting cropping or masking. Two small bright spots appear in the upper-left-center area.\n\nVisible text:\nN\nN 9M"
+    }
+  ]
+}

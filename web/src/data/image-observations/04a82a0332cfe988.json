@@ -1,0 +1,191 @@
+{
+  "card_id": "04a82a0332cfe988",
+  "title": "DOW-UAP-PR166, Unresolved UAP Report, Middle East, 2020",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:05:59.018392+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grainy black-and-white video still or infrared/surveillance frame",
+      "description": "A noisy, low-resolution grayscale image resembling a surveillance or targeting camera frame. The central area shows a mottled gray field with heavy grain and faint lighter streaks. Four white L-shaped corner brackets form a rectangular reticle framing the center, with a small cross-hair or crosshair mark near the middle. Several solid black rectangular blocks of varying sizes are positioned around the edges and corners of the frame, appearing as redacted or masked regions. The overall surface is textured with static-like noise.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with heavy grain/noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four white L-shaped corner brackets form a central reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small cross-hair mark is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear along the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint lighter streaks are visible in the central gray field",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "4c1b065372a84803a900815bbd668816681d466c416d16f20c8f3126350109d7"
+    },
+    {
+      "image_type": "grainy grayscale surveillance or thermal-style video still with black rectangular overlays",
+      "description": "A noisy, low-resolution grayscale image with heavy grain, resembling a video or sensor screen capture. The central area shows a mottled gray field with a brighter irregular cluster of light pixels near the center-left. Several black rectangular blocks of varying sizes are overlaid around the edges and corners, obscuring parts of the frame, particularly along the left side, top, and bottom-right. White corner reticle brackets suggesting a targeting or tracking frame are visible, with a small crosshair-like marker in the center. Faint diagonal streaks run across the lower portion of the image.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale and heavily grainy",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks overlay parts of the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White L-shaped corner brackets form a frame suggestive of a targeting display",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small crosshair marker appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A bright cluster of light pixels is near the center-left",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "4c1b065372a84803a900815bbd668816681d466c416d16f20c8f3126350109d7"
+    },
+    {
+      "image_type": "black-and-white video/surveillance-style still frame",
+      "description": "A grainy grayscale image resembling a targeting or surveillance camera display. The background is a uniform gray, textured with noise. In the center is a small cross/crosshair reticle, and the four corners of a framed viewing area are marked with L-shaped bracket corners. A small bright spot appears slightly right of center. Several rectangular black blocks of varying sizes obscure portions of the top edge, the left side, upper right, and lower right, resembling redactions. Thick black bands run across the top and bottom edges of the frame.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A cross-shaped reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "L-shaped corner brackets mark a framed area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright spot is located right of center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy, textured gray",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "4c1b065372a84803a900815bbd668816681d466c416d16f20c8f3126350109d7"
+    },
+    {
+      "image_type": "grainy black-and-white video still or thermal/night-vision frame",
+      "description": "A noisy, low-resolution grayscale image with a mottled gray background texture that appears like static or sensor grain. The frame is bordered by black bands at the top and bottom. Several solid black rectangular blocks of varying sizes are scattered across the image, appearing to mask or obscure portions of the view, located along the left edge, upper center, upper right, far right, and lower right. Thin white corner brackets form a rectangular framing reticle, and a small white crosshair or targeting marker is positioned near the center of the image. A faint whitish smudge or streak appears on the right side. No distinct objects, people, or scenery are clearly discernible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with heavy grain or noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small white crosshair marker is near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White corner brackets form a rectangular reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black bands border the top and bottom of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "4c1b065372a84803a900815bbd668816681d466c416d16f20c8f3126350109d7"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A noisy, low-resolution grayscale image resembling a surveillance or targeting camera frame. The central area shows a mottled gray field with heavy grain and faint lighter streaks. Four white L-shaped corner brackets form a rectangular reticle framing the center, with a small cross-hair or crosshair mark near the middle. Several solid black rectangular blocks of varying sizes are positioned around the edges and corners of the frame, appearing as redacted or masked regions. The overall surface is textured with static-like noise.\n\n35% into the clip: A noisy, low-resolution grayscale image with heavy grain, resembling a video or sensor screen capture. The central area shows a mottled gray field with a brighter irregular cluster of light pixels near the center-left. Several black rectangular blocks of varying sizes are overlaid around the edges and corners, obscuring parts of the frame, particularly along the left side, top, and bottom-right. White corner reticle brackets suggesting a targeting or tracking frame are visible, with a small crosshair-like marker in the center. Faint diagonal streaks run across the lower portion of the image.\n\n60% into the clip: A grainy grayscale image resembling a targeting or surveillance camera display. The background is a uniform gray, textured with noise. In the center is a small cross/crosshair reticle, and the four corners of a framed viewing area are marked with L-shaped bracket corners. A small bright spot appears slightly right of center. Several rectangular black blocks of varying sizes obscure portions of the top edge, the left side, upper right, and lower right, resembling redactions. Thick black bands run across the top and bottom edges of the frame.\n\n85% into the clip: A noisy, low-resolution grayscale image with a mottled gray background texture that appears like static or sensor grain. The frame is bordered by black bands at the top and bottom. Several solid black rectangular blocks of varying sizes are scattered across the image, appearing to mask or obscure portions of the view, located along the left edge, upper center, upper right, far right, and lower right. Thin white corner brackets form a rectangular framing reticle, and a small white crosshair or targeting marker is positioned near the center of the image. A faint whitish smudge or streak appears on the right side. No distinct objects, people, or scenery are clearly discernible."
+    }
+  ]
+}

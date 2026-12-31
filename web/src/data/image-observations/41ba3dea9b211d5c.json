@@ -1,0 +1,186 @@
+{
+  "card_id": "41ba3dea9b211d5c",
+  "title": "FBI-UAP-PR006, Digital Recreation, Narrative Statement 3-2, Western United States Event, 2023",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:10:07.641312+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "color photograph (twilight landscape)",
+      "description": "A wide twilight or dawn landscape showing the silhouette of a large mountain or volcano against a gradient sky. The sky transitions from deep blue at the top, scattered with white points of light resembling stars, to a warm orange-yellow glow near the horizon behind the mountain. The dark mountain has a prominent peak slightly left of center. At the base of the mountain is a flat dark foreground dotted with small yellow and white lights suggesting a town or settlement. Two small red dots appear in the sky toward the right side of the image.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A dark silhouetted mountain dominates the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The sky has an orange-yellow glow near the horizon fading to dark blue above",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Numerous small white points of light appear in the upper sky resembling stars",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Clusters of small yellow and white lights are visible along the dark foreground",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small red dots are present in the right portion of the sky",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "d377b6c92f8d4d825d75f3efcb951392102c14dd970b8286d094f0e43e6ba517"
+    },
+    {
+      "image_type": "color nighttime photograph",
+      "description": "A nighttime landscape showing a large dark mountain silhouette with a twin-peaked summit against a gradient sky transitioning from deep blue at the top to purplish hues near the horizon. The sky is scattered with numerous small white stars. Arranged in a roughly horizontal line above and across the mountain are several small red glowing dots, with one fainter reddish circle at far right. At the base of the mountain is a flat plain with clusters of small yellow and white lights suggesting a distant town or settlement, and a brighter yellow light source in the lower-left foreground.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A dark mountain with two adjacent peaks is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple small red glowing dots appear in a horizontal arrangement across the sky and mountain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The sky contains numerous small white star-like points",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Clusters of small yellow and white lights appear at the base of the mountain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The sky shows a gradient from deep blue to purple near the horizon",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A brighter yellow light appears in the lower-left foreground",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "d377b6c92f8d4d825d75f3efcb951392102c14dd970b8286d094f0e43e6ba517"
+    },
+    {
+      "image_type": "color nighttime landscape photograph",
+      "description": "A nighttime scene showing a dark silhouetted mountain range beneath a deep blue sky scattered with small white stars. The mountain forms a broad massif with several peaks against the horizon. At the base of the mountain, a band of scattered yellow and white lights suggests a town or populated valley in the distance. The foreground is very dark and mostly featureless. A horizontal row of small circular reddish-orange dots or markers appears across the left-center of the image, positioned over the sky and mountain ridge area.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A dark mountain silhouette occupies the center and lower portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The sky is a gradient of deep blue with numerous small white star points",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A band of yellow and white lights appears at the base of the mountain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A horizontal row of about eight small reddish-orange circular dots appears in the left-center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The foreground is very dark with little visible detail",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "d377b6c92f8d4d825d75f3efcb951392102c14dd970b8286d094f0e43e6ba517"
+    },
+    {
+      "image_type": "color nighttime landscape photograph",
+      "description": "A dark nighttime scene showing a star-filled sky graduating from deep blue at the top to a lighter purplish-blue near the horizon. On the left side, a jagged, rocky mountain or crag forms a dark silhouette against the sky, with two glowing orange-yellow orbs of light positioned on its lower slope. On the right side, a smoother dark hill or ridge slopes down toward a low horizon. Along the lower right, a faint cluster of small point lights suggests distant settlement lights. Two small reddish dots appear in the sky near the right edge. Numerous white stars are scattered across the sky.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The sky contains numerous small white star-like points",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark jagged mountain silhouette is on the left side",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two glowing orange-yellow orbs appear on the left mountain slope",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small reddish points are visible in the sky near the right edge",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A row of faint small lights appears along the lower right horizon",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The sky transitions from dark blue at top to lighter purple near the horizon",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "d377b6c92f8d4d825d75f3efcb951392102c14dd970b8286d094f0e43e6ba517"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A wide twilight or dawn landscape showing the silhouette of a large mountain or volcano against a gradient sky. The sky transitions from deep blue at the top, scattered with white points of light resembling stars, to a warm orange-yellow glow near the horizon behind the mountain. The dark mountain has a prominent peak slightly left of center. At the base of the mountain is a flat dark foreground dotted with small yellow and white lights suggesting a town or settlement. Two small red dots appear in the sky toward the right side of the image.\n\n35% into the clip: A nighttime landscape showing a large dark mountain silhouette with a twin-peaked summit against a gradient sky transitioning from deep blue at the top to purplish hues near the horizon. The sky is scattered with numerous small white stars. Arranged in a roughly horizontal line above and across the mountain are several small red glowing dots, with one fainter reddish circle at far right. At the base of the mountain is a flat plain with clusters of small yellow and white lights suggesting a distant town or settlement, and a brighter yellow light source in the lower-left foreground.\n\n60% into the clip: A nighttime scene showing a dark silhouetted mountain range beneath a deep blue sky scattered with small white stars. The mountain forms a broad massif with several peaks against the horizon. At the base of the mountain, a band of scattered yellow and white lights suggests a town or populated valley in the distance. The foreground is very dark and mostly featureless. A horizontal row of small circular reddish-orange dots or markers appears across the left-center of the image, positioned over the sky and mountain ridge area.\n\n85% into the clip: A dark nighttime scene showing a star-filled sky graduating from deep blue at the top to a lighter purplish-blue near the horizon. On the left side, a jagged, rocky mountain or crag forms a dark silhouette against the sky, with two glowing orange-yellow orbs of light positioned on its lower slope. On the right side, a smoother dark hill or ridge slopes down toward a low horizon. Along the lower right, a faint cluster of small point lights suggests distant settlement lights. Two small reddish dots appear in the sky near the right edge. Numerous white stars are scattered across the sky."
+    }
+  ]
+}

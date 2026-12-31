@@ -1,0 +1,176 @@
+{
+  "card_id": "09fef4b135f48798",
+  "title": "DOW-UAP-PR054, \"Spherical UAP Erratic movement [CALLSIGN] (Mission) 2022\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:17:14.236205+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "blurry black-and-white photograph",
+      "description": "A heavily blurred, grainy grayscale image dominated by a large diffuse light-gray to white region occupying the lower-left and center portions, resembling fog, haze, or an out-of-focus bright mass. The upper-right area is darker gray with mottled, speckled texture. Near the center is a small, brighter concentrated spot or flare. There are no sharp edges or identifiable objects, and the overall image is low in detail and contrast.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is in grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large diffuse white or light-gray area fills the lower-left and center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The upper-right region is darker gray with a speckled texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright spot appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is heavily blurred with no sharp or identifiable objects",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "859088b7bd14bf5bb3cc62beab349bf3fc9ef43b77f1837479cc801a6498a334"
+    },
+    {
+      "image_type": "grainy black-and-white photograph",
+      "description": "A low-resolution, grainy monochrome image dominated by a dark, mottled gray background with visible noise. Near the center-left is a bright, roughly oval-shaped luminous blob that is the brightest point in the frame. A diffuse, lighter plume or streak extends from the lower-left corner upward and trails diagonally toward the lower-right, giving the impression of a hazy trail or smoke. The overall image is blurry and lacks sharp detail or defined edges.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright oval blob is located near the center-left of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A diffuse lighter streak runs diagonally across the lower portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has heavy grain and noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "859088b7bd14bf5bb3cc62beab349bf3fc9ef43b77f1837479cc801a6498a334"
+    },
+    {
+      "image_type": "grainy black-and-white image (likely a video still)",
+      "description": "A low-resolution, noisy grayscale image showing a mottled gray field with no clear detail. Near the center-right is a bright white blob with soft edges, the brightest feature in the frame. The upper-left corner is covered by a solid black rectangular bar. The rest of the frame is heavily pixelated and blurry, with scattered darker and lighter patches that lack definition.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A solid black rectangular bar occupies the upper-left corner",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright white blurred blob is located near the center-right of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale and heavily grainy or pixelated",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background consists of indistinct mottled gray tones",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "859088b7bd14bf5bb3cc62beab349bf3fc9ef43b77f1837479cc801a6498a334"
+    },
+    {
+      "image_type": "blurry black-and-white image (possibly a video frame)",
+      "description": "A hazy, low-contrast grayscale image showing cloudy or smoky textures across the frame, with lighter gray regions in the upper portion and darker gray tones toward the bottom. Near the top center there is a small bright white blob. In the lower right quadrant there is a small vertical white rectangular outline resembling a cursor or marker. The overall image is heavily blurred with no sharp detail.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white spot appears near the top center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small vertical white rectangular outline is present in the lower right area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is heavily blurred with cloud-like or smoke-like textures",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower portion of the image is darker than the upper portion",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "859088b7bd14bf5bb3cc62beab349bf3fc9ef43b77f1837479cc801a6498a334"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A heavily blurred, grainy grayscale image dominated by a large diffuse light-gray to white region occupying the lower-left and center portions, resembling fog, haze, or an out-of-focus bright mass. The upper-right area is darker gray with mottled, speckled texture. Near the center is a small, brighter concentrated spot or flare. There are no sharp edges or identifiable objects, and the overall image is low in detail and contrast.\n\n35% into the clip: A low-resolution, grainy monochrome image dominated by a dark, mottled gray background with visible noise. Near the center-left is a bright, roughly oval-shaped luminous blob that is the brightest point in the frame. A diffuse, lighter plume or streak extends from the lower-left corner upward and trails diagonally toward the lower-right, giving the impression of a hazy trail or smoke. The overall image is blurry and lacks sharp detail or defined edges.\n\n60% into the clip: A low-resolution, noisy grayscale image showing a mottled gray field with no clear detail. Near the center-right is a bright white blob with soft edges, the brightest feature in the frame. The upper-left corner is covered by a solid black rectangular bar. The rest of the frame is heavily pixelated and blurry, with scattered darker and lighter patches that lack definition.\n\n85% into the clip: A hazy, low-contrast grayscale image showing cloudy or smoky textures across the frame, with lighter gray regions in the upper portion and darker gray tones toward the bottom. Near the top center there is a small bright white blob. In the lower right quadrant there is a small vertical white rectangular outline resembling a cursor or marker. The overall image is heavily blurred with no sharp detail."
+    }
+  ]
+}

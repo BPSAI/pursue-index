@@ -1,0 +1,181 @@
+{
+  "card_id": "0cccf7db865c827c",
+  "title": "DOW-UAP-PR062, \"Spherical UAP [CALLSIGN] 2021/04/12 vid 1\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:22:03.820290+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "aerial/overhead surveillance video still",
+      "description": "A grainy, low-resolution overhead view of terrain in muted brown, gray, and dark tones, resembling an infrared or targeting camera feed of ground with scattered light and dark patches. Cyan crosshair-style reticle markings appear near the center and corners of the frame, with a bracket-shaped marker in each quadrant and a center crosshair. A cyan letter 'N' appears near the lower center, possibly indicating a compass direction. Multiple black rectangular redaction boxes of varying sizes cover portions of the image along the top, left side, bottom-left, and right side, obscuring content. A small dark circular spot is visible in the lower-center area.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is a grainy overhead/aerial view of ground terrain",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan crosshair and bracket reticle markings overlay the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' is visible near the lower center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes cover parts of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is in muted brown and gray tones consistent with a monochrome or thermal camera feed",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A small dark circular spot appears in the lower-center area",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "86b5fef21f4736b16aa067e56cc3ae901837bd0f6a6002104f2548edef0dd793"
+    },
+    {
+      "image_type": "aerial/surveillance video still with overlay graphics and redaction bars",
+      "description": "A dark, grainy overhead or oblique aerial view showing a textured terrain of mottled gray, blue-gray, and tan tones resembling rocky or uneven ground with shadows. Teal-colored targeting graphics are overlaid: a central crosshair reticle, corner bracket marks framing the field of view, and a small 'N' marker (likely a north indicator) near the center-left. Numerous solid black rectangular redaction bars cover portions of the image along the top, left side, and lower-right corner, obscuring text or data that would normally appear in the overlay.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A teal crosshair reticle is positioned near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A letter 'N' in teal appears left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction bars cover parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Teal corner bracket markers frame the field of view",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows mottled gray and tan terrain-like texture",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is dark and low-resolution with a grainy quality",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "86b5fef21f4736b16aa067e56cc3ae901837bd0f6a6002104f2548edef0dd793"
+    },
+    {
+      "image_type": "color video or sensor still frame with redactions",
+      "description": "A dark, grainy image dominated by cloudy or hazy gray-blue tones resembling an aerial or sensor view of clouds. A cyan crosshair reticle is positioned near the center of the frame, and a cyan letter 'N' appears to the left of center. Multiple black rectangular redaction boxes cover portions of the image, concentrated along the top edge, the upper-left and upper-right corners, and the left and lower-left areas. A small dark circular spot is visible in the lower-left-center region of the cloudy field.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair/reticle is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black redaction boxes obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows gray-blue cloudy or hazy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark circular spot is visible in the lower-left-center",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "86b5fef21f4736b16aa067e56cc3ae901837bd0f6a6002104f2548edef0dd793"
+    },
+    {
+      "image_type": "aerial surveillance or reconnaissance still frame (grayscale/blue-tinted)",
+      "description": "A grainy, low-resolution overhead view of terrain with mottled light and dark patches suggesting ground features, possibly dirt, rock, or sparse landscape. A cyan crosshair reticle is centered in the middle of the frame, and a cyan letter 'N' (likely a north indicator) appears in the upper-left-center area. Multiple black rectangular redaction boxes obscure portions of the frame along the top edge, left side, and right side, covering what would typically be overlay telemetry or textual data.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair/reticle is positioned at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears in the upper-center-left region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several black rectangular redaction boxes cover areas at the top, left, and right edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image shows terrain from an overhead/aerial perspective",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is grainy and low in resolution with a blue-gray tint",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "86b5fef21f4736b16aa067e56cc3ae901837bd0f6a6002104f2548edef0dd793"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy, low-resolution overhead view of terrain in muted brown, gray, and dark tones, resembling an infrared or targeting camera feed of ground with scattered light and dark patches. Cyan crosshair-style reticle markings appear near the center and corners of the frame, with a bracket-shaped marker in each quadrant and a center crosshair. A cyan letter 'N' appears near the lower center, possibly indicating a compass direction. Multiple black rectangular redaction boxes of varying sizes cover portions of the image along the top, left side, bottom-left, and right side, obscuring content. A small dark circular spot is visible in the lower-center area.\n\n35% into the clip: A dark, grainy overhead or oblique aerial view showing a textured terrain of mottled gray, blue-gray, and tan tones resembling rocky or uneven ground with shadows. Teal-colored targeting graphics are overlaid: a central crosshair reticle, corner bracket marks framing the field of view, and a small 'N' marker (likely a north indicator) near the center-left. Numerous solid black rectangular redaction bars cover portions of the image along the top, left side, and lower-right corner, obscuring text or data that would normally appear in the overlay.\n\n60% into the clip: A dark, grainy image dominated by cloudy or hazy gray-blue tones resembling an aerial or sensor view of clouds. A cyan crosshair reticle is positioned near the center of the frame, and a cyan letter 'N' appears to the left of center. Multiple black rectangular redaction boxes cover portions of the image, concentrated along the top edge, the upper-left and upper-right corners, and the left and lower-left areas. A small dark circular spot is visible in the lower-left-center region of the cloudy field.\n\n85% into the clip: A grainy, low-resolution overhead view of terrain with mottled light and dark patches suggesting ground features, possibly dirt, rock, or sparse landscape. A cyan crosshair reticle is centered in the middle of the frame, and a cyan letter 'N' (likely a north indicator) appears in the upper-left-center area. Multiple black rectangular redaction boxes obscure portions of the frame along the top edge, left side, and right side, covering what would typically be overlay telemetry or textual data.\n\nVisible text:\nN"
+    }
+  ]
+}

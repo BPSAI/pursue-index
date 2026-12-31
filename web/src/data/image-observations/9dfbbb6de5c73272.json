@@ -1,0 +1,171 @@
+{
+  "card_id": "9dfbbb6de5c73272",
+  "title": "DOW-UAP-PR092, \"08 AUG 2020 [CALLSIGN] [CALLSIGN] UAP observation\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:37:55.616454+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white photograph with black redaction boxes",
+      "description": "A grainy grayscale image showing a textured surface resembling rippled water or a mottled terrain filling the frame. Several solid black rectangular redaction blocks of varying sizes are overlaid: one large horizontal rectangle at the top center, a medium rectangle at the upper right, a cluster of rectangles along the left edge, and a large rectangle at the lower right corner. A small faint letter or symbol appears near the lower center of the image. The background has a uniform speckled, noisy texture.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "Multiple solid black rectangular redaction blocks are present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a mottled, rippled grayscale texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A large black horizontal rectangle is located at the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint letter resembling 'N' appears near the lower center",
+          "kind": "observation",
+          "confidence": "low"
+        },
+        {
+          "claim": "The image is rendered in black and white",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "ccc25b3fc889d2eaad7730055e11b5ac12bf67b3013fac7fb5b9747b9c7294da"
+    },
+    {
+      "image_type": "grayscale targeting/surveillance display frame with redactions",
+      "description": "A grayscale image resembling a targeting or sensor camera display, showing a mostly featureless gray field with subtle gradient shading from lighter at the top to darker toward the bottom. In the center is a crosshair marked by a small plus sign surrounded by four L-shaped corner brackets forming a square reticle. A small white boxed letter 'N' appears above and slightly left of center. Several solid black rectangular blocks, appearing to be redactions, are positioned around the frame: one large horizontal block at the top center, a smaller block at the upper right, a vertical cluster of blocks along the left edge, and a large block at the lower right. A few faint speckles or dots are scattered across the field.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A crosshair with corner brackets is at the image center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A boxed letter 'N' appears above the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks are present, consistent with redactions",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a smooth gray gradient with no identifiable objects",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is in grayscale",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "ccc25b3fc889d2eaad7730055e11b5ac12bf67b3013fac7fb5b9747b9c7294da"
+    },
+    {
+      "image_type": "grayscale targeting/sensor display screenshot with redactions",
+      "description": "A grayscale image resembling a targeting or surveillance sensor display with a mottled gray background. In the center is a crosshair reticle formed by a plus sign surrounded by four corner brackets forming a square frame. The upper right area contains a small boxed letter 'N'. Several solid black rectangles of varying sizes are positioned around the edges, appearing to cover or redact portions of the image: one large rectangle at top center, a square at top right, a tall rectangle at left, a large rectangle at bottom right, and several smaller black blocks at the lower left. A few faint light and dark specks are scattered across the gray field.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A crosshair reticle with a central plus and four corner brackets is in the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A boxed letter 'N' appears in the upper right portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure areas near the image edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray gradient",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "ccc25b3fc889d2eaad7730055e11b5ac12bf67b3013fac7fb5b9747b9c7294da"
+    },
+    {
+      "image_type": "black-and-white surveillance or targeting display still",
+      "description": "A grainy grayscale image resembling a targeting or sensor display showing a textured, mottled gray surface that could be water or terrain. At the center is a crosshair reticle with a small plus sign surrounded by four corner brackets forming a square targeting box. A small letter 'N' appears below and right of center. Several solid black rectangular shapes, likely redaction or overlay blocks, are positioned around the edges: a horizontal bar at the top center, a square at the upper right, a large rectangle at the lower right, and multiple rectangles of varying sizes along the left side. The overall tone is dark gray with subtle noise and texture throughout.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A crosshair reticle with corner brackets appears at the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the image edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small letter 'N' is visible below and right of the center crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background surface is a mottled, grainy gray texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is rendered in grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "ccc25b3fc889d2eaad7730055e11b5ac12bf67b3013fac7fb5b9747b9c7294da"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy grayscale image showing a textured surface resembling rippled water or a mottled terrain filling the frame. Several solid black rectangular redaction blocks of varying sizes are overlaid: one large horizontal rectangle at the top center, a medium rectangle at the upper right, a cluster of rectangles along the left edge, and a large rectangle at the lower right corner. A small faint letter or symbol appears near the lower center of the image. The background has a uniform speckled, noisy texture.\n\n35% into the clip: A grayscale image resembling a targeting or sensor camera display, showing a mostly featureless gray field with subtle gradient shading from lighter at the top to darker toward the bottom. In the center is a crosshair marked by a small plus sign surrounded by four L-shaped corner brackets forming a square reticle. A small white boxed letter 'N' appears above and slightly left of center. Several solid black rectangular blocks, appearing to be redactions, are positioned around the frame: one large horizontal block at the top center, a smaller block at the upper right, a vertical cluster of blocks along the left edge, and a large block at the lower right. A few faint speckles or dots are scattered across the field.\n\n60% into the clip: A grayscale image resembling a targeting or surveillance sensor display with a mottled gray background. In the center is a crosshair reticle formed by a plus sign surrounded by four corner brackets forming a square frame. The upper right area contains a small boxed letter 'N'. Several solid black rectangles of varying sizes are positioned around the edges, appearing to cover or redact portions of the image: one large rectangle at top center, a square at top right, a tall rectangle at left, a large rectangle at bottom right, and several smaller black blocks at the lower left. A few faint light and dark specks are scattered across the gray field.\n\n85% into the clip: A grainy grayscale image resembling a targeting or sensor display showing a textured, mottled gray surface that could be water or terrain. At the center is a crosshair reticle with a small plus sign surrounded by four corner brackets forming a square targeting box. A small letter 'N' appears below and right of center. Several solid black rectangular shapes, likely redaction or overlay blocks, are positioned around the edges: a horizontal bar at the top center, a square at the upper right, a large rectangle at the lower right, and multiple rectangles of varying sizes along the left side. The overall tone is dark gray with subtle noise and texture throughout.\n\nVisible text:\nN"
+    }
+  ]
+}

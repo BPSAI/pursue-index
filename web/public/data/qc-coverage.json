@@ -19,8 +19,8 @@
     "asr_verified": 6,
     "review": 13,
     "operator_reviewed_vision": 30,
-    "unverified_vision": 0,
-    "no_text": 125,
+    "unverified_vision": 125,
+    "no_text": 0,
     "unverified_other": 78
   },
   "unverified_other": [
@@ -237,7 +237,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "036bef3a429ef20f",
@@ -251,7 +251,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "042b3e178a68a19c",
@@ -265,14 +265,14 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "04a82a0332cfe988",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "04b9179a7637d6ad",
@@ -311,7 +311,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "06c5cecc4018786c",
@@ -347,7 +347,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "0824ea3832738511",
@@ -368,7 +368,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "09001c140b97a5db",
@@ -396,21 +396,21 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "09fb644cefa66f93",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "09fef4b135f48798",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "0a239f61280c04b7",
@@ -445,14 +445,14 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "0cccf7db865c827c",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "0d7a23b29e6de1bf",
@@ -515,7 +515,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "1112b7dd6ccb2120",
@@ -536,7 +536,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "12a7f37083cf2b87",
@@ -550,7 +550,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "12fdfdceb484077d",
@@ -623,7 +623,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "17a8cc07fd8c694f",
@@ -679,7 +679,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "1b4f11abb8ce89e0",
@@ -735,7 +735,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "1e63919cc6c3daf4",
@@ -780,7 +780,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "218d3c1b9029790f",
@@ -829,7 +829,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "239d049dab8c81d5",
@@ -843,7 +843,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "247e6e1bd6da7377",
@@ -927,21 +927,21 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "2b6de60628336eb8",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "2b80b41d1b25a46f",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "2b947223739f5bd4",
@@ -983,14 +983,14 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "2fde9a0c4dee513c",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "2fecc4f3b434e64d",
@@ -1232,7 +1232,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "40fedc1b5ac50804",
@@ -1253,7 +1253,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "419ad0ffefd1343c",
@@ -1274,14 +1274,14 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "42158cfc89c7ab84",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "433ebf23b076025b",
@@ -1317,7 +1317,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "4555d94dd6067f57",
@@ -1339,14 +1339,14 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "4649af95e88b6643",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "464f81c988dcee9e",
@@ -1384,7 +1384,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "47785325ca6c118d",
@@ -1398,7 +1398,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "4825c416e6afe557",
@@ -1444,7 +1444,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "4afde1c0cbccf94e",
@@ -1458,7 +1458,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "4b68726be4af8ff9",
@@ -1510,7 +1510,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "519c181f4a5aede0",
@@ -1555,7 +1555,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "57b9d4711a5ad034",
@@ -1576,7 +1576,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "5847028ebb855cf8",
@@ -1590,7 +1590,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "5a1026673150b72f",
@@ -1619,7 +1619,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "5ecebc7c28a8d8c7",
@@ -1643,21 +1643,21 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "5f5553c56c931b34",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "5f5e3ee158c91a63",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "5fbd5b0ec3a9e370",
@@ -1678,7 +1678,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "6058b5fa79221835",
@@ -1721,7 +1721,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "63c47bad93af4c92",
@@ -1735,7 +1735,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "64b4b5770a796616",
@@ -1781,7 +1781,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "6725cb67436e0bcc",
@@ -1882,7 +1882,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "6cc5027c781c0bd3",
@@ -1910,7 +1910,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "6f5beb626837fa74",
@@ -1973,7 +1973,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "774ebdca92c34892",
@@ -2001,7 +2001,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "78312c1c607632c6",
@@ -2078,7 +2078,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "7ae45b701d61a023",
@@ -2092,7 +2092,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "7b0ca66a91c704d1",
@@ -2134,14 +2134,14 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "7c5da8ac3a325589",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "7d1b50162c29378a",
@@ -2165,7 +2165,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "7e0b4624ee81788e",
@@ -2200,7 +2200,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "80a9cebcdb90ed02",
@@ -2221,7 +2221,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "8156067f7ff4b983",
@@ -2278,7 +2278,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "83aa439781e60e7b",
@@ -2299,7 +2299,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "852224ee097b52cf",
@@ -2341,7 +2341,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "8771b0cad094e949",
@@ -2450,7 +2450,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "8d0b85ce46109d06",
@@ -2464,7 +2464,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "8dea6e96b1264f65",
@@ -2506,7 +2506,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "9058a0beb511042d",
@@ -2598,7 +2598,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "954d1e1944bc6d17",
@@ -2693,7 +2693,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "9a0a2d62e9f47eb8",
@@ -2735,7 +2735,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "9e2c2621d67dde12",
@@ -2763,21 +2763,21 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "9fedb1373b50d856",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "a021a640e3108c35",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "a08f8ff7dabf1c94",
@@ -2798,7 +2798,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "a0ec63eff6d4d643",
@@ -2882,7 +2882,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "a814dead4ae07667",
@@ -2903,7 +2903,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "a86f79c3de423c13",
@@ -2917,7 +2917,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "a8ec637d35fd011e",
@@ -2959,7 +2959,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "aaafecbc47103f4b",
@@ -3039,7 +3039,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "ae790d0f8fc88afb",
@@ -3053,7 +3053,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "aef933642db8134a",
@@ -3130,7 +3130,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "b246c782b16be168",
@@ -3151,14 +3151,14 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "b2a7526ec9774d17",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "b3cb1b38bffcb4eb",
@@ -3186,14 +3186,14 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "b4dc3f79f7616313",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "b60b84a66715204a",
@@ -3214,7 +3214,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "b73a7101dc25e2ad",
@@ -3228,7 +3228,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "b77560f5f255a661",
@@ -3292,7 +3292,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "bb81ab5c42366f38",
@@ -3313,14 +3313,14 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "bbed279533fca922",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "bcb9232007cbebf4",
@@ -3345,7 +3345,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "bd9411951868bc3e",
@@ -3394,7 +3394,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "bf08008b8a1aa79e",
@@ -3408,7 +3408,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "c094d943b5fcf8a2",
@@ -3444,7 +3444,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "c1c59236394f7b14",
@@ -3487,14 +3487,14 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "c50be3b65e2340d6",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "c529da40cb35cf7f",
@@ -3515,7 +3515,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "c74e8c14ce4b579a",
@@ -3537,7 +3537,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "c8d89f235e487961",
@@ -3565,7 +3565,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "ca4a3d21010eda4b",
@@ -3586,7 +3586,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "ca69163315f5ff40",
@@ -3607,7 +3607,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "cc33e8c352fc80ce",
@@ -3621,7 +3621,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "ccaf880f1cf8f2ac",
@@ -3656,7 +3656,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "cdf2768e98015cd8",
@@ -3684,21 +3684,21 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "cf5c53c84485c70d",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "d02f9eac223b1525",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "d14e0371a5bf0f5e",
@@ -3733,7 +3733,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "d475abc8d21599f4",
@@ -3768,7 +3768,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "d7538e35ff11c7d3",
@@ -3782,7 +3782,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "d7db401d52ec0bfc",
@@ -3810,7 +3810,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "d8e5687dc870892d",
@@ -3853,7 +3853,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "db390eba790bd5cd",
@@ -3923,21 +3923,21 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "e07aead6d20b2925",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "e07c4debd3995e21",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "e17f6bbdcf28f734",
@@ -4049,7 +4049,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "e93f6997811954dc",
@@ -4092,7 +4092,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "eb1994590aeb9b89",
@@ -4166,7 +4166,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "f10bcb3062d81418",
@@ -4187,7 +4187,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "f2ddd70dd412e9a6",
@@ -4201,7 +4201,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "f42c11ca158aeffc",
@@ -4236,14 +4236,14 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "f634a8f291eb0280",
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "f6935b10dea56aa5",
@@ -4264,7 +4264,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "f85532f0514320be",
@@ -4278,7 +4278,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "f8bd1f11b7a2ae48",
@@ -4292,7 +4292,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "fa24eb58219a8dff",
@@ -4348,7 +4348,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "fd342b7508668b0e",
@@ -4400,7 +4400,7 @@
       "asset_types": [
         "VID"
       ],
-      "status": "no_text"
+      "status": "unverified_vision"
     },
     {
       "card_id": "ff30c985595153f3",

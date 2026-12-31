@@ -1,0 +1,191 @@
+{
+  "card_id": "814d0aa44e632c73",
+  "title": "DOW-UAP-PR079, \"29 October 2020 [CALLSIGN] (Mission) observes 3 fast moving UAP's\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:30:45.638427+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale video display frame with redaction blocks",
+      "description": "A grainy, grayscale image resembling a sensor or targeting display with a mottled gray background. In the center is a cyan crosshair reticle consisting of a plus-sign shape. Faint cyan corner brackets appear at upper-left, upper-right, lower-left, and lower-right positions framing a central area. A cyan letter is visible near the bottom center. Multiple solid black rectangular blocks of varying sizes overlay the image along the left edge, top center, upper right, and lower right, appearing to obscure or redact portions of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray with visible grain or noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks overlay the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan letter 'N' appears near the bottom center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Faint cyan corner brackets frame a central region",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Black blocks are concentrated on the left edge and corners of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "df63a8ebeb6a9a744d8f429f197ecf504594db088b8d9dbfcb8c53218690e437"
+    },
+    {
+      "image_type": "grayscale surveillance/targeting video still with digital overlay and redactions",
+      "description": "A grayscale image resembling a targeting or surveillance camera feed showing a flat, featureless gray surface with subtle mottled texture. In the center is a cyan crosshair reticle formed by horizontal and vertical tick marks surrounding a central point. Cyan corner brackets mark a rectangular field-of-view region. A small cyan letter 'N' appears in a box in the lower center, likely indicating a compass direction. Numerous solid black rectangles of various sizes are overlaid on the left side, center-top, and right side of the frame, appearing to be redactions obscuring portions of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan inside a box in the lower center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction blocks cover parts of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets outline a rectangular region of interest",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a flat gray surface with faint texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale except for the cyan overlay elements",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "df63a8ebeb6a9a744d8f429f197ecf504594db088b8d9dbfcb8c53218690e437"
+    },
+    {
+      "image_type": "digital video still with redaction overlays",
+      "description": "A grayscale image resembling a targeting or surveillance display with a mottled gray background. In the center is a cyan crosshair reticle formed by four short tick marks around an empty center, with a small cyan letter below it. Four cyan L-shaped corner brackets frame a central region of the screen. Numerous solid black rectangular blocks of varying sizes obscure portions of the image, concentrated along the left edge, the top center, the upper right, and the lower right corner.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A cyan crosshair reticle is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A single cyan letter 'N' appears below the center crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four cyan L-shaped corner brackets frame a central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a mottled gray with horizontal streaking",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The largest black blocks are in the lower right and left areas",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "df63a8ebeb6a9a744d8f429f197ecf504594db088b8d9dbfcb8c53218690e437"
+    },
+    {
+      "image_type": "digital graphic / redacted composite image",
+      "description": "A light gray background displaying several solid black rectangular blocks of varying sizes positioned along the left side, top center, upper right, and lower right edges, resembling redaction bars. In the center is a teal/cyan crosshair reticle composed of four short dashes forming a plus sign, surrounded by four corner brackets (framing marks) at the upper-left, upper-right, lower-left, and lower-right. Below the center crosshair is a small teal symbol that appears to be a stylized character or icon.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The background is a light gray gradient.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "There are multiple solid black rectangular shapes resembling redaction bars.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A teal crosshair with a plus-shaped reticle is at the image center.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four teal corner brackets frame the central area.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small teal symbol appears below the central crosshair.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "df63a8ebeb6a9a744d8f429f197ecf504594db088b8d9dbfcb8c53218690e437"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy, grayscale image resembling a sensor or targeting display with a mottled gray background. In the center is a cyan crosshair reticle consisting of a plus-sign shape. Faint cyan corner brackets appear at upper-left, upper-right, lower-left, and lower-right positions framing a central area. A cyan letter is visible near the bottom center. Multiple solid black rectangular blocks of varying sizes overlay the image along the left edge, top center, upper right, and lower right, appearing to obscure or redact portions of the frame.\n\n35% into the clip: A grayscale image resembling a targeting or surveillance camera feed showing a flat, featureless gray surface with subtle mottled texture. In the center is a cyan crosshair reticle formed by horizontal and vertical tick marks surrounding a central point. Cyan corner brackets mark a rectangular field-of-view region. A small cyan letter 'N' appears in a box in the lower center, likely indicating a compass direction. Numerous solid black rectangles of various sizes are overlaid on the left side, center-top, and right side of the frame, appearing to be redactions obscuring portions of the image.\n\n60% into the clip: A grayscale image resembling a targeting or surveillance display with a mottled gray background. In the center is a cyan crosshair reticle formed by four short tick marks around an empty center, with a small cyan letter below it. Four cyan L-shaped corner brackets frame a central region of the screen. Numerous solid black rectangular blocks of varying sizes obscure portions of the image, concentrated along the left edge, the top center, the upper right, and the lower right corner.\n\n85% into the clip: A light gray background displaying several solid black rectangular blocks of varying sizes positioned along the left side, top center, upper right, and lower right edges, resembling redaction bars. In the center is a teal/cyan crosshair reticle composed of four short dashes forming a plus sign, surrounded by four corner brackets (framing marks) at the upper-left, upper-right, lower-left, and lower-right. Below the center crosshair is a small teal symbol that appears to be a stylized character or icon.\n\nVisible text:\nN"
+    }
+  ]
+}

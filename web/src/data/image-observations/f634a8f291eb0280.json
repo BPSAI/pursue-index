@@ -1,0 +1,176 @@
+{
+  "card_id": "f634a8f291eb0280",
+  "title": "FBI-UAP-PR007, \u201cSlow-moving Objects,\u201d 2026",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T20:10:36.461250+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white photograph",
+      "description": "A grainy, grayscale image dominated by an expanse of light gray sky or haze across most of the frame. Along the upper portion, darker gray cloud-like masses extend from the top center toward the upper right corner. A few small dark specks or dots are faintly visible against the lighter background, one near the left edge and one toward the right of center. The overall image is low in contrast and lacks sharp detail.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is in black and white (grayscale).",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Darker cloud-like masses appear along the top of the frame.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower two-thirds of the image is a nearly uniform light gray.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small dark specks are visible against the lighter background.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is grainy with low contrast.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "56f0a2691dc2f2c9a23139b7aab119dc4f9f213db9c2f6d05f7cda727b904d54"
+    },
+    {
+      "image_type": "black-and-white photograph",
+      "description": "A grainy, low-contrast grayscale image dominated by a large expanse of pale gray sky. A dark, billowing cloud or smoke-like formation occupies the upper portion of the frame, extending from the top edge and curving down toward the right side. The lower two-thirds of the image is a smooth, featureless light gray gradient with faint texture and a few small specks. No distinct ground, horizon, or objects are clearly visible.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is in black and white (grayscale).",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark cloud or smoke-like mass appears along the top of the frame.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower portion of the image is a uniform pale gray area.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has visible grain and low contrast.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image.",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "56f0a2691dc2f2c9a23139b7aab119dc4f9f213db9c2f6d05f7cda727b904d54"
+    },
+    {
+      "image_type": "black-and-white photograph",
+      "description": "A grainy grayscale image dominated by a hazy, light-gray sky in the lower and central portions. Across the upper part of the frame is a dark, billowing cloud or plume of smoke with irregular, rounded edges extending from the left to the right side. The lower two-thirds is a relatively featureless, smooth gradient of gray. Two small dark specks are faintly visible against the sky, one in the mid-left area and one on the right side.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A dark billowing cloud or smoke plume occupies the top portion of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is in black and white (grayscale)",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower portion of the image is a largely uniform light-gray area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two small dark specks are visible against the gray background",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is grainy and low in detail",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "56f0a2691dc2f2c9a23139b7aab119dc4f9f213db9c2f6d05f7cda727b904d54"
+    },
+    {
+      "image_type": "black-and-white photograph",
+      "description": "A grainy, low-contrast monochrome image dominated by a light gray, speckled field that fills most of the frame. Along the top edge, a darker gray diffuse region with soft, irregular edges spans from the upper center toward the right, resembling a cloud-like or out-of-focus mass. A small dark dot is visible in the left-center area, and a faint tiny mark appears near the right edge. The overall texture is uniformly noisy/grainy with no sharp details or discernible objects.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with heavy grain or noise throughout",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A darker diffuse mass occupies the top portion of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark spot is present in the left-center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower two-thirds of the image is a fairly uniform light gray tone",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is visible in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "56f0a2691dc2f2c9a23139b7aab119dc4f9f213db9c2f6d05f7cda727b904d54"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy, grayscale image dominated by an expanse of light gray sky or haze across most of the frame. Along the upper portion, darker gray cloud-like masses extend from the top center toward the upper right corner. A few small dark specks or dots are faintly visible against the lighter background, one near the left edge and one toward the right of center. The overall image is low in contrast and lacks sharp detail.\n\n35% into the clip: A grainy, low-contrast grayscale image dominated by a large expanse of pale gray sky. A dark, billowing cloud or smoke-like formation occupies the upper portion of the frame, extending from the top edge and curving down toward the right side. The lower two-thirds of the image is a smooth, featureless light gray gradient with faint texture and a few small specks. No distinct ground, horizon, or objects are clearly visible.\n\n60% into the clip: A grainy grayscale image dominated by a hazy, light-gray sky in the lower and central portions. Across the upper part of the frame is a dark, billowing cloud or plume of smoke with irregular, rounded edges extending from the left to the right side. The lower two-thirds is a relatively featureless, smooth gradient of gray. Two small dark specks are faintly visible against the sky, one in the mid-left area and one on the right side.\n\n85% into the clip: A grainy, low-contrast monochrome image dominated by a light gray, speckled field that fills most of the frame. Along the top edge, a darker gray diffuse region with soft, irregular edges spans from the upper center toward the right, resembling a cloud-like or out-of-focus mass. A small dark dot is visible in the left-center area, and a faint tiny mark appears near the right edge. The overall texture is uniformly noisy/grainy with no sharp details or discernible objects."
+    }
+  ]
+}

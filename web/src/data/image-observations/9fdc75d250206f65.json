@@ -1,0 +1,176 @@
+{
+  "card_id": "9fdc75d250206f65",
+  "title": "DOW-UAP-PR046, Unresolved UAP Report, INDOPACOM, 2024",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:12:51.301706+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white electro-optical/infrared surveillance video frame",
+      "description": "A grainy grayscale image resembling a targeting or sensor camera display with a uniform gray background. Centered is a small dark, blurry elongated object positioned within a crosshair/reticle marked by corner bracket lines forming a central tracking box, with additional corner brackets at the outer corners of the field of view. A small boxed letter 'N' appears to the upper right of the center reticle. Several black rectangular redaction or overlay blocks obscure areas along the top edge, left side, and bottom-left and lower-right corners of the frame. The overall texture is noisy with scattered light speckles.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a grainy, noisy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central reticle with corner brackets frames a small dark blurry object",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A boxed letter 'N' is visible to the upper right of the center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks obscure portions of the frame edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The layout resembles a targeting or sensor camera display",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "34ffb5ae5fe4f85871d41579767e4e37bc5c8cbba47fb63a40b8a4e4f39d613d"
+    },
+    {
+      "image_type": "black-and-white surveillance/targeting video still frame",
+      "description": "A grainy grayscale image resembling a targeting or sensor camera display showing a mostly uniform gray field of view with visible noise texture. In the center is a crosshair reticle with tick marks surrounding a small dark elongated blob-shaped object that is being tracked. Corner brackets frame the central tracking box, and additional small bracket markers appear at the frame corners. The letter 'N' appears at the right of center. Several black rectangular blocks (redaction-style bars) are overlaid along the top edge, upper-left and left side, and right and bottom corners, obscuring portions of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with a grainy noise texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central crosshair reticle targets a small dark elongated object",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is visible right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular bars obscure parts of the frame edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket markers frame a central tracking box",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "34ffb5ae5fe4f85871d41579767e4e37bc5c8cbba47fb63a40b8a4e4f39d613d"
+    },
+    {
+      "image_type": "black-and-white video still / targeting-sensor frame",
+      "description": "A grainy grayscale image resembling a sensor or targeting camera frame against a hazy gray background. Centered is a bracket/reticle made of corner marks with a small crosshair in the middle, over which sits a small irregular dark-and-light blurry object. The letter 'N' appears near the center-right, likely indicating a compass or orientation marker. Several solid black rectangular blocks (redactions or overlay bars) are placed along the top edge, upper-left corner, left side, upper-right corner, and lower-right corner. The overall scene is noisy and lacks clear detail beyond the central tracked object.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A targeting-style reticle with corner brackets and a crosshair is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small blurry dark-and-light object sits at the center of the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is displayed near the center-right of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the image edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale and grainy with a hazy background",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "34ffb5ae5fe4f85871d41579767e4e37bc5c8cbba47fb63a40b8a4e4f39d613d"
+    },
+    {
+      "image_type": "black-and-white video/sensor still frame with targeting overlay",
+      "description": "A grainy grayscale image resembling a targeting or surveillance display against a mottled gray background. In the center is a small dark, irregular blob with a wispy lighter streak, positioned over crosshair tick marks. Around the central area are corner bracket markers forming a rectangular tracking box, with additional smaller corner marks near the frame edges. The letter 'N' appears to the right of center. Several solid black rectangular bars of varying sizes are placed along the top edge and left/right sides, appearing as redactions or masking blocks. The background shows fine noise/speckle texture.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A single letter 'N' is visible right of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grainy gray field with speckle noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner bracket markers form a central tracking rectangle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark blob with a lighter streak sits at the center over crosshair marks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular bars appear along the top and sides",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is monochrome (black and white)",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "34ffb5ae5fe4f85871d41579767e4e37bc5c8cbba47fb63a40b8a4e4f39d613d"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy grayscale image resembling a targeting or sensor camera display with a uniform gray background. Centered is a small dark, blurry elongated object positioned within a crosshair/reticle marked by corner bracket lines forming a central tracking box, with additional corner brackets at the outer corners of the field of view. A small boxed letter 'N' appears to the upper right of the center reticle. Several black rectangular redaction or overlay blocks obscure areas along the top edge, left side, and bottom-left and lower-right corners of the frame. The overall texture is noisy with scattered light speckles.\n\n35% into the clip: A grainy grayscale image resembling a targeting or sensor camera display showing a mostly uniform gray field of view with visible noise texture. In the center is a crosshair reticle with tick marks surrounding a small dark elongated blob-shaped object that is being tracked. Corner brackets frame the central tracking box, and additional small bracket markers appear at the frame corners. The letter 'N' appears at the right of center. Several black rectangular blocks (redaction-style bars) are overlaid along the top edge, upper-left and left side, and right and bottom corners, obscuring portions of the frame.\n\n60% into the clip: A grainy grayscale image resembling a sensor or targeting camera frame against a hazy gray background. Centered is a bracket/reticle made of corner marks with a small crosshair in the middle, over which sits a small irregular dark-and-light blurry object. The letter 'N' appears near the center-right, likely indicating a compass or orientation marker. Several solid black rectangular blocks (redactions or overlay bars) are placed along the top edge, upper-left corner, left side, upper-right corner, and lower-right corner. The overall scene is noisy and lacks clear detail beyond the central tracked object.\n\n85% into the clip: A grainy grayscale image resembling a targeting or surveillance display against a mottled gray background. In the center is a small dark, irregular blob with a wispy lighter streak, positioned over crosshair tick marks. Around the central area are corner bracket markers forming a rectangular tracking box, with additional smaller corner marks near the frame edges. The letter 'N' appears to the right of center. Several solid black rectangular bars of varying sizes are placed along the top edge and left/right sides, appearing as redactions or masking blocks. The background shows fine noise/speckle texture.\n\nVisible text:\nN"
+    }
+  ]
+}

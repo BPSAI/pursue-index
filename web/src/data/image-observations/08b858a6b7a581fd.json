@@ -1,0 +1,191 @@
+{
+  "card_id": "08b858a6b7a581fd",
+  "title": "DOW-UAP-PR133, Unresolved UAP Report, Middle East, 2025",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:57:34.199893+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale infrared/sensor video still frame",
+      "description": "A grainy monochrome frame resembling targeting or surveillance sensor imagery, dominated by a uniform gray field with subtle gradient shading (lighter toward the left edge). A central crosshair reticle made of four tick marks surrounds a small bright white dot slightly right of center. White corner bracket markers frame a wide central region. Several solid black rectangular blocks obscure areas along the top edge, left edge, bottom-left, and bottom-right corners. A single letter 'N' appears in a small box in the lower-central portion of the frame.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A bright white point of light is near the center of the frame just right of the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle with four tick marks is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is displayed inside a small box in the lower center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear along the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a grainy, noisy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White corner bracket markers frame a central region of the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "6a77b1443c577c35cfee260aacba919ae4b98a90002b0e4afb962aeed3df7608"
+    },
+    {
+      "image_type": "grainy black-and-white infrared/thermal sensor still frame",
+      "description": "A low-contrast grayscale image resembling a thermal or infrared surveillance camera feed, showing a mostly uniform gray field with faint horizontal banding suggestive of sky or distant terrain. Black rectangular blocks obscure portions near the corners and top edge, likely redactions or overlay masks. A targeting reticle made of small white bracket marks forms a rectangular frame around the scene, with a central crosshair composed of tick marks slightly right and above center. A small bright white blob appears left of center at mid-height. The letter 'N' is visible near the bottom center. The image contains visible noise and grain throughout.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale with heavy grain and low contrast",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks mask areas in the top-left, top-center, top-right, mid-left, bottom-left, and bottom-right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central crosshair/reticle marking is present slightly right of the image center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "White corner bracket marks form a rectangular targeting frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright blob is visible left of center at mid-height",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The letter 'N' appears near the bottom-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "6a77b1443c577c35cfee260aacba919ae4b98a90002b0e4afb962aeed3df7608"
+    },
+    {
+      "image_type": "black-and-white infrared/thermal video frame",
+      "description": "A grayscale thermal or infrared imaging frame showing a mottled, cloudy or wispy background with diagonal streaks of lighter and darker gray tones. In the center is a targeting reticle made of white brackets forming a square with corner marks and short crosshair lines. A small bright white dot appears below and to the right of the reticle. Corner bracket markers (L-shaped tracking gates) are visible at the upper-left, upper-right, lower-left, and lower-right of the central field. Black rectangular blocks of varying sizes border the frame at the top center, top right, upper left, left side, lower left corner, and lower right corner, appearing as overlay or masked areas. A single character 'N' is visible near the lower center-right. A faint small ring-shaped mark appears in the upper-left-center area.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A white targeting reticle with corner brackets and crosshairs is located at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white dot is visible below and right of the central reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears near the lower center-right of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background consists of mottled gray tones with diagonal wispy streaks",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Black rectangular blocks border multiple edges and corners of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "L-shaped bracket markers appear at four points around the central area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is rendered in grayscale, consistent with thermal/IR imaging",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "6a77b1443c577c35cfee260aacba919ae4b98a90002b0e4afb962aeed3df7608"
+    },
+    {
+      "image_type": "grayscale aerial/surveillance-style thermal or infrared imagery frame",
+      "description": "A low-contrast grayscale image resembling targeting or surveillance footage showing an indistinct terrain surface with mottled light and dark patches suggesting ground features, possibly rocks, vegetation, or structures. A white targeting reticle with a crosshair and corner brackets is centered in the frame. The letter 'N' appears near the top center, likely indicating north orientation. Several solid black rectangular blocks are placed along the edges and corners of the image, appearing as redactions or overlay masks. The overall scene is blurry and grainy with no clearly identifiable objects or people.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A white square targeting reticle with crosshair is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is visible near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks appear along the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale and low-contrast with a grainy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The scene shows mottled terrain with no clearly identifiable objects",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "6a77b1443c577c35cfee260aacba919ae4b98a90002b0e4afb962aeed3df7608"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy monochrome frame resembling targeting or surveillance sensor imagery, dominated by a uniform gray field with subtle gradient shading (lighter toward the left edge). A central crosshair reticle made of four tick marks surrounds a small bright white dot slightly right of center. White corner bracket markers frame a wide central region. Several solid black rectangular blocks obscure areas along the top edge, left edge, bottom-left, and bottom-right corners. A single letter 'N' appears in a small box in the lower-central portion of the frame.\n\n35% into the clip: A low-contrast grayscale image resembling a thermal or infrared surveillance camera feed, showing a mostly uniform gray field with faint horizontal banding suggestive of sky or distant terrain. Black rectangular blocks obscure portions near the corners and top edge, likely redactions or overlay masks. A targeting reticle made of small white bracket marks forms a rectangular frame around the scene, with a central crosshair composed of tick marks slightly right and above center. A small bright white blob appears left of center at mid-height. The letter 'N' is visible near the bottom center. The image contains visible noise and grain throughout.\n\n60% into the clip: A grayscale thermal or infrared imaging frame showing a mottled, cloudy or wispy background with diagonal streaks of lighter and darker gray tones. In the center is a targeting reticle made of white brackets forming a square with corner marks and short crosshair lines. A small bright white dot appears below and to the right of the reticle. Corner bracket markers (L-shaped tracking gates) are visible at the upper-left, upper-right, lower-left, and lower-right of the central field. Black rectangular blocks of varying sizes border the frame at the top center, top right, upper left, left side, lower left corner, and lower right corner, appearing as overlay or masked areas. A single character 'N' is visible near the lower center-right. A faint small ring-shaped mark appears in the upper-left-center area.\n\n85% into the clip: A low-contrast grayscale image resembling targeting or surveillance footage showing an indistinct terrain surface with mottled light and dark patches suggesting ground features, possibly rocks, vegetation, or structures. A white targeting reticle with a crosshair and corner brackets is centered in the frame. The letter 'N' appears near the top center, likely indicating north orientation. Several solid black rectangular blocks are placed along the edges and corners of the image, appearing as redactions or overlay masks. The overall scene is blurry and grainy with no clearly identifiable objects or people.\n\nVisible text:\nN"
+    }
+  ]
+}

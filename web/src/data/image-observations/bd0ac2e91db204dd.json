@@ -1,0 +1,186 @@
+{
+  "card_id": "bd0ac2e91db204dd",
+  "title": "DOW-UAP-PR102, Unresolved UAP Report, East China Sea, 2024",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:43:38.385793+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grayscale infrared/sensor video still with overlay graphics and black redaction boxes",
+      "description": "A grayscale image resembling an infrared or thermal sensor feed showing a textured, horizontally streaked gray field suggestive of clouds or sky/water. In the center is a magenta crosshair reticle (a plus sign formed by four short tick marks) surrounding a small bright elongated object. Magenta corner brackets form a wider framing rectangle at four points, and a magenta letter 'N' appears left of center. Multiple solid black rectangular boxes cover portions of the image along the top edge, the left middle, the lower right, and the bottom left corner, apparently obscuring overlay data. A darker border frames the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A magenta crosshair reticle appears near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright elongated object is centered within the crosshair",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' in magenta appears left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several solid black rectangles obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grayscale horizontally streaked texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Magenta L-shaped corner brackets mark a framing area",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "cc36d683e6dbf74fb3f7188b3578b641b295cb247f387d5ae5e470d1f549acb7"
+    },
+    {
+      "image_type": "grayscale surveillance/targeting video still with overlay graphics",
+      "description": "A grayscale image showing a textured gray field resembling a horizontal expanse with streaky, cloud-like or water-like banding. Magenta-colored overlay graphics are present: a central crosshair/reticle made of four tick marks forming a cross near the middle, four L-shaped corner brackets forming a tracking box, and a letter 'N' on the left-center. A small bright white dot appears in the upper-center portion. Several solid black rectangular blocks are placed along the top, left, lower-left, and lower-right edges, appearing to redact or mask portions of the frame. The overall look suggests a sensor or targeting pod display.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A magenta crosshair reticle is near the center of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta letter 'N' appears left of center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four magenta L-shaped corner brackets form a box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white dot is in the upper-center area",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure parts of the edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background is a grayscale streaky texture",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "cc36d683e6dbf74fb3f7188b3578b641b295cb247f387d5ae5e470d1f549acb7"
+    },
+    {
+      "image_type": "grayscale surveillance/targeting video frame with overlay graphics",
+      "description": "A grayscale image showing an indistinct, textured expanse of grays resembling a body of water or cloud surface with horizontal streaking. Overlaid in magenta/pink are targeting reticle elements: a central crosshair with dashes and tick marks near the middle, four L-shaped corner brackets forming a rectangular tracking box, and a small boxed letter 'N' in the left-central area. Several solid black rectangular blocks of varying sizes obscure portions of the frame, located along the top edge, upper-left corner, upper-right corner, left side, lower-right corner, and lower-left corner, appearing to be redactions or masks.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The background is a grayscale textured surface with horizontal streaking",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A magenta crosshair with tick marks appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Four magenta L-shaped corner brackets form a rectangular tracking box",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small boxed letter 'N' in magenta is in the left-central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure portions of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has the appearance of a targeting or surveillance video display",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "cc36d683e6dbf74fb3f7188b3578b641b295cb247f387d5ae5e470d1f549acb7"
+    },
+    {
+      "image_type": "grayscale aerial/surveillance video frame with overlay graphics",
+      "description": "A black-and-white image showing a textured surface resembling open water or ocean with rippled wave patterns, lighter in the upper-left and darker toward the lower-right corners. In the center there is a purple/magenta targeting reticle composed of corner brackets forming a box and a crosshair with tick marks at its center. A purple letter 'N' is positioned to the lower-left of the reticle. Several solid black rectangles of varying sizes are placed around the edges and corners of the frame, appearing to be redaction blocks obscuring portions of the image.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A purple targeting reticle with corner brackets and a crosshair is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in purple near the lower-left of the reticle",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a rippled textured surface resembling water",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Multiple solid black rectangular blocks obscure areas around the edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale except for the colored overlay graphics",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "cc36d683e6dbf74fb3f7188b3578b641b295cb247f387d5ae5e470d1f549acb7"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image resembling an infrared or thermal sensor feed showing a textured, horizontally streaked gray field suggestive of clouds or sky/water. In the center is a magenta crosshair reticle (a plus sign formed by four short tick marks) surrounding a small bright elongated object. Magenta corner brackets form a wider framing rectangle at four points, and a magenta letter 'N' appears left of center. Multiple solid black rectangular boxes cover portions of the image along the top edge, the left middle, the lower right, and the bottom left corner, apparently obscuring overlay data. A darker border frames the image.\n\n35% into the clip: A grayscale image showing a textured gray field resembling a horizontal expanse with streaky, cloud-like or water-like banding. Magenta-colored overlay graphics are present: a central crosshair/reticle made of four tick marks forming a cross near the middle, four L-shaped corner brackets forming a tracking box, and a letter 'N' on the left-center. A small bright white dot appears in the upper-center portion. Several solid black rectangular blocks are placed along the top, left, lower-left, and lower-right edges, appearing to redact or mask portions of the frame. The overall look suggests a sensor or targeting pod display.\n\n60% into the clip: A grayscale image showing an indistinct, textured expanse of grays resembling a body of water or cloud surface with horizontal streaking. Overlaid in magenta/pink are targeting reticle elements: a central crosshair with dashes and tick marks near the middle, four L-shaped corner brackets forming a rectangular tracking box, and a small boxed letter 'N' in the left-central area. Several solid black rectangular blocks of varying sizes obscure portions of the frame, located along the top edge, upper-left corner, upper-right corner, left side, lower-right corner, and lower-left corner, appearing to be redactions or masks.\n\n85% into the clip: A black-and-white image showing a textured surface resembling open water or ocean with rippled wave patterns, lighter in the upper-left and darker toward the lower-right corners. In the center there is a purple/magenta targeting reticle composed of corner brackets forming a box and a crosshair with tick marks at its center. A purple letter 'N' is positioned to the lower-left of the reticle. Several solid black rectangles of varying sizes are placed around the edges and corners of the frame, appearing to be redaction blocks obscuring portions of the image.\n\nVisible text:\nN"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "card_id": "bec4cc1e81a258eb",
+  "title": "DOW-UAP-PR113, Unresolved UAP Report, Western United States, 1996",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:49:42.999630+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white video still with redaction overlays",
+      "description": "A grainy, low-resolution grayscale image, apparently a frame from video surveillance or targeting footage, with visible horizontal scan-line texture. Several solid black rectangles of varying sizes are overlaid across the frame, appearing to redact or mask portions of the image: two in the upper-left and upper-center, one large rectangle on the right side, a vertical rectangle in the center-left, and a smaller one at the bottom-left. A small white cross or crosshair mark is visible near the upper-center. The lighter background suggests terrain or ground surface with some darker shapes along the left edge. Faint white symbols and numerals are scattered across the lower and right portions of the frame, oriented at angles, resembling overlaid measurement or tracking markers.",
+      "visible_text": "101 161 01 015 020 025",
+      "observations": [
+        {
+          "claim": "Multiple solid black rectangles are overlaid across the image, consistent with redaction masking",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with visible horizontal scan-line texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small white cross/crosshair mark appears near the upper-center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Faint white numerals and symbols are positioned at angles in the lower and right portions",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The background appears to show a ground or terrain surface",
+          "kind": "observation",
+          "confidence": "low"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "0754c6e374e23d3ae6f9fbb99e29c9b85e54871e6d377ce8a19f0ea844e42f19"
+    },
+    {
+      "image_type": "black-and-white photograph with black redaction boxes",
+      "description": "A grainy, low-contrast grayscale image, possibly a photographic reproduction or video still, showing a textured gray field with cloudy or mottled areas in the lower portion. A faint horizontal line runs across the upper-middle of the frame with several small bright specks along it. Scattered across the central and lower areas are faint markings resembling numbers with small lines or leader marks pointing to them. Several large solid black rectangular boxes obscure portions of the image: one in the upper-left corner, one across the top-center, a tall one in the center-left, a large one on the right side, and a small one in the lower-left corner. The overall quality is blurry and indistinct.",
+      "visible_text": "30 28 30 30 30 35 45",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale (black and white).",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangular redaction boxes cover portions of the image.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint horizontal line with bright specks crosses the upper-middle of the frame.",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Faint numeric labels with leader lines appear scattered across the image.",
+          "kind": "observation",
+          "confidence": "low"
+        },
+        {
+          "claim": "The image has a grainy, blurry, low-contrast appearance.",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The lower portion shows cloudy or mottled gray textures.",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "0754c6e374e23d3ae6f9fbb99e29c9b85e54871e6d377ce8a19f0ea844e42f19"
+    },
+    {
+      "image_type": "black-and-white low-resolution image with irregular cropping on black background",
+      "description": "A grainy, pixelated grayscale image set against a black background, with the visible content appearing in irregular rectangular fragments. The central portion shows blurry gray tones with a diagonal lighter streak or line running from upper left toward lower right. Faint light-colored characters or numerals are visible overlaid on the gray area, including what appears to be partial digits near the middle and bottom. A small lighter fragment appears in the top-right corner. The overall image is heavily degraded, blurred, and low in detail.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is predominantly black with a central gray fragmented region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A diagonal light-colored streak runs across the central gray area",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Faint light-colored numeral-like characters appear overlaid on the gray region",
+          "kind": "observation",
+          "confidence": "low"
+        },
+        {
+          "claim": "The image is heavily pixelated and blurred",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The visible content has stepped, irregular rectangular borders",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "0754c6e374e23d3ae6f9fbb99e29c9b85e54871e6d377ce8a19f0ea844e42f19"
+    },
+    {
+      "image_type": "black-and-white photograph with redaction boxes",
+      "description": "A grainy, low-resolution grayscale image showing a textured, blurry surface in shades of gray. The image contains several solid black rectangular boxes of varying sizes that appear to be redactions, positioned at the top-left corner, top-center, upper-left-center, right-center, and bottom-left corner. Between and around the black boxes, lighter irregular streaks and smudges are visible, including a bright diagonal line in the upper-right area and curved light-colored marks in the lower-center and left areas. Two darker blurry blob-like shapes appear near the center of the image.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is in grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "There are five solid black rectangular shapes resembling redaction boxes",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is blurry and low-resolution with grainy texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A bright diagonal streak appears in the upper-right portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two darker blurry blob shapes are visible near the center",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "0754c6e374e23d3ae6f9fbb99e29c9b85e54871e6d377ce8a19f0ea844e42f19"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grainy, low-resolution grayscale image, apparently a frame from video surveillance or targeting footage, with visible horizontal scan-line texture. Several solid black rectangles of varying sizes are overlaid across the frame, appearing to redact or mask portions of the image: two in the upper-left and upper-center, one large rectangle on the right side, a vertical rectangle in the center-left, and a smaller one at the bottom-left. A small white cross or crosshair mark is visible near the upper-center. The lighter background suggests terrain or ground surface with some darker shapes along the left edge. Faint white symbols and numerals are scattered across the lower and right portions of the frame, oriented at angles, resembling overlaid measurement or tracking markers.\n\n35% into the clip: A grainy, low-contrast grayscale image, possibly a photographic reproduction or video still, showing a textured gray field with cloudy or mottled areas in the lower portion. A faint horizontal line runs across the upper-middle of the frame with several small bright specks along it. Scattered across the central and lower areas are faint markings resembling numbers with small lines or leader marks pointing to them. Several large solid black rectangular boxes obscure portions of the image: one in the upper-left corner, one across the top-center, a tall one in the center-left, a large one on the right side, and a small one in the lower-left corner. The overall quality is blurry and indistinct.\n\n60% into the clip: A grainy, pixelated grayscale image set against a black background, with the visible content appearing in irregular rectangular fragments. The central portion shows blurry gray tones with a diagonal lighter streak or line running from upper left toward lower right. Faint light-colored characters or numerals are visible overlaid on the gray area, including what appears to be partial digits near the middle and bottom. A small lighter fragment appears in the top-right corner. The overall image is heavily degraded, blurred, and low in detail.\n\n85% into the clip: A grainy, low-resolution grayscale image showing a textured, blurry surface in shades of gray. The image contains several solid black rectangular boxes of varying sizes that appear to be redactions, positioned at the top-left corner, top-center, upper-left-center, right-center, and bottom-left corner. Between and around the black boxes, lighter irregular streaks and smudges are visible, including a bright diagonal line in the upper-right area and curved light-colored marks in the lower-center and left areas. Two darker blurry blob-like shapes appear near the center of the image.\n\nVisible text:\n101 161 01 015 020 025\n30 28 30 30 30 35 45"
+    }
+  ]
+}

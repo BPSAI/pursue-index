@@ -1,0 +1,206 @@
+{
+  "card_id": "46d871c93e4585fd",
+  "title": "DOW-UAP-PR037, Unresolved UAP Report, Middle East, 2020",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:07:26.484496+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white aerial surveillance/thermal video still",
+      "description": "A grayscale overhead aerial view of open water showing a single small boat near the center-bottom of the frame, moving and leaving a faint wake trailing behind it. The water surface displays a mottled, rippled texture. Overlaid graphics include a cyan crosshair reticle centered in the frame, cyan corner brackets framing a central region, and a cyan letter 'N' with a tick mark near the top center indicating a compass heading. Several black rectangular redaction/overlay boxes are placed around the edges of the image, including at the top center, upper right, left side, and lower right, obscuring portions of the view and any text or data that may have been present.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A single small boat is visible near the center-bottom of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint wake trails behind the boat",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A cyan crosshair reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' with a tick mark appears near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes appear along the image edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is grayscale with a rippled water surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets frame a central region of the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "5d60cc99eda2223d7509c9ac801aa1b66200ac24572256d306b1cdb754c0ad8a"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance/thermal video still",
+      "description": "A grayscale overhead surveillance image, apparently from an aircraft or drone sensor, showing an expanse of water with a textured, mottled surface. Near the center of the frame a small boat or vessel is visible, leaving a faint wake trailing behind it. A targeting reticle (crosshair) is centered over the vessel, and cyan-colored corner brackets frame the central tracking area. A cyan letter 'N' appears near the top center, likely indicating a north heading marker. Multiple black rectangular redaction boxes of varying sizes cover portions of the image along the top edge, both upper corners, the left side, and the lower-right corner, obscuring overlay text or data.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A single small vessel is visible near the center of the water surface",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A targeting crosshair/reticle is centered on the vessel",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner brackets frame the central portion of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is displayed in cyan near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several black rectangular redaction boxes obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The vessel leaves a faint trailing wake in the water",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image is monochrome/grayscale consistent with thermal or low-light surveillance imagery",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "5d60cc99eda2223d7509c9ac801aa1b66200ac24572256d306b1cdb754c0ad8a"
+    },
+    {
+      "image_type": "black-and-white aerial/surveillance infrared video still",
+      "description": "A grayscale overhead surveillance image, likely from an aircraft or drone infrared sensor, showing open water with a rippled surface. Near the center a small boat is moving, leaving a long V-shaped wake trailing toward the lower portion of the frame. A cyan crosshair/reticle is centered on the boat, and cyan corner-bracket markers frame the field of view. The letter 'N' in cyan appears near the top center, indicating a compass/orientation marker. Several black rectangular redaction boxes of varying sizes are overlaid across the image, including a large one at top center, two on the right side, and multiple on the left side. The frame has a thin border around the edges.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is a grayscale infrared-style surveillance view of water",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small boat is near the center with a trailing wake",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A cyan crosshair reticle is centered on the boat",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes overlay the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner bracket markers frame the central field of view",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "5d60cc99eda2223d7509c9ac801aa1b66200ac24572256d306b1cdb754c0ad8a"
+    },
+    {
+      "image_type": "black-and-white aerial surveillance/infrared video still with overlay graphics",
+      "description": "A grayscale aerial surveillance frame appears to show an open body of water with a textured, rippled surface. Near the center of the image is a small dark vessel leaving a wake that trails toward the lower portion of the frame. Cyan targeting overlay graphics are present: a crosshair reticle centered on the vessel, four corner brackets framing the central area, and the letter 'N' near the top center likely indicating a compass heading. Multiple black rectangular redaction boxes of various sizes cover portions of the image along the top, left side, and lower right corner. The frame has a dark border around its edges.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is grayscale/monochrome",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central cyan crosshair reticle is overlaid on a small dark object",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small vessel with a trailing wake is visible near the center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The letter 'N' appears in cyan near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes cover parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Cyan corner bracket markers frame the central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background shows a textured water-like surface",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "5d60cc99eda2223d7509c9ac801aa1b66200ac24572256d306b1cdb754c0ad8a"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale overhead aerial view of open water showing a single small boat near the center-bottom of the frame, moving and leaving a faint wake trailing behind it. The water surface displays a mottled, rippled texture. Overlaid graphics include a cyan crosshair reticle centered in the frame, cyan corner brackets framing a central region, and a cyan letter 'N' with a tick mark near the top center indicating a compass heading. Several black rectangular redaction/overlay boxes are placed around the edges of the image, including at the top center, upper right, left side, and lower right, obscuring portions of the view and any text or data that may have been present.\n\n35% into the clip: A grayscale overhead surveillance image, apparently from an aircraft or drone sensor, showing an expanse of water with a textured, mottled surface. Near the center of the frame a small boat or vessel is visible, leaving a faint wake trailing behind it. A targeting reticle (crosshair) is centered over the vessel, and cyan-colored corner brackets frame the central tracking area. A cyan letter 'N' appears near the top center, likely indicating a north heading marker. Multiple black rectangular redaction boxes of varying sizes cover portions of the image along the top edge, both upper corners, the left side, and the lower-right corner, obscuring overlay text or data.\n\n60% into the clip: A grayscale overhead surveillance image, likely from an aircraft or drone infrared sensor, showing open water with a rippled surface. Near the center a small boat is moving, leaving a long V-shaped wake trailing toward the lower portion of the frame. A cyan crosshair/reticle is centered on the boat, and cyan corner-bracket markers frame the field of view. The letter 'N' in cyan appears near the top center, indicating a compass/orientation marker. Several black rectangular redaction boxes of varying sizes are overlaid across the image, including a large one at top center, two on the right side, and multiple on the left side. The frame has a thin border around the edges.\n\n85% into the clip: A grayscale aerial surveillance frame appears to show an open body of water with a textured, rippled surface. Near the center of the image is a small dark vessel leaving a wake that trails toward the lower portion of the frame. Cyan targeting overlay graphics are present: a crosshair reticle centered on the vessel, four corner brackets framing the central area, and the letter 'N' near the top center likely indicating a compass heading. Multiple black rectangular redaction boxes of various sizes cover portions of the image along the top, left side, and lower right corner. The frame has a dark border around its edges.\n\nVisible text:\nN"
+    }
+  ]
+}

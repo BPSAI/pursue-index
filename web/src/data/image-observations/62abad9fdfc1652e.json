@@ -1,0 +1,196 @@
+{
+  "card_id": "62abad9fdfc1652e",
+  "title": "DOW-UAP-PR080, \"20 October 2020 [CALLSIGN] [CALLSIGN] Observes UAP\"",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:31:16.144832+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "black-and-white infrared or thermal surveillance video frame",
+      "description": "A grayscale image showing a textured surface resembling rippled water or waves, with varying light and dark gradients across the frame. A central crosshair or targeting reticle is positioned in the middle of the image, and a small 'N' marker appears in the upper-center area. Faint corner-bracket markers are visible at various points, suggesting a tracking overlay. Several black rectangular blocks of varying sizes obscure portions of the image, located at the top-center, upper-left, left side, upper-right, lower-right, and lower-left corners, consistent with redaction. The overall appearance is that of a monochrome sensor or camera feed with a subtle vignette around the edges.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair reticle is centered in the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' appears in the upper-center portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular blocks obscure parts of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The background texture resembles rippled water or waves",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Faint corner-bracket tracking markers are present",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "38efce1e11e19dcf784a10886695b03c8107703adcb0a7b5e76cd60d6c6872d6"
+    },
+    {
+      "image_type": "black-and-white thermal/infrared aerial surveillance still",
+      "description": "A grayscale aerial thermal imaging frame showing a textured ground surface with mottled light and dark patterning suggestive of terrain. Near the center is a small figure-like shape with a bright (hot) head area and darker body, positioned within crosshair-style targeting brackets. A targeting reticle made of corner-bracket marks and a central cross is overlaid on the scene. The letter 'N' appears to the upper-left of the central object, likely indicating north. Several solid black rectangular blocks of varying sizes are overlaid around the edges and top of the frame, appearing to redact or mask portions of the image, including a large horizontal bar across the top. A faint diagonal line or track runs across the lower portion of the terrain.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The image is rendered in grayscale consistent with thermal or infrared imaging",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A central object has a bright upper portion and darker lower portion",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Corner-bracket targeting markers and a central crosshair are overlaid",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The letter 'N' is visible near the center-left",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple solid black rectangles overlay the edges and top of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The ground surface shows mottled textured patterning",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A faint diagonal line crosses the lower part of the terrain",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "38efce1e11e19dcf784a10886695b03c8107703adcb0a7b5e76cd60d6c6872d6"
+    },
+    {
+      "image_type": "black-and-white aerial/surveillance infrared image with redaction boxes",
+      "description": "A grayscale overhead surveillance image, likely thermal or infrared, showing a single ship or vessel viewed from above on a large expanse of water in the upper-left portion of the frame. The vessel's superstructure appears bright white (indicating heat signature), with a darker open deck or cargo area toward the stern. The surrounding water is medium gray with faint streaks or wake patterns. A crosshair or reticle marker is centered in the middle of the image with small tick marks and bracket symbols distributed around the frame. Several solid black rectangular redaction boxes of varying sizes cover portions of the image along the top, left side, upper-right, and lower-right corners. A small letter 'N' with a marker appears near the vessel.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "A single ship or vessel is visible in the upper-left area of the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is in grayscale/black-and-white",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Multiple black rectangular redaction boxes are present along edges and corners",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A crosshair/reticle marker appears near the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The vessel's superstructure appears bright, suggesting a thermal/infrared image",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The letter 'N' with a directional marker is visible near the vessel",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "38efce1e11e19dcf784a10886695b03c8107703adcb0a7b5e76cd60d6c6872d6"
+    },
+    {
+      "image_type": "grayscale video or sensor display frame with overlay markings",
+      "description": "A grayscale image with a flat, mottled gray background resembling a video or thermal/sensor feed. Multiple solid black rectangular blocks of varying sizes are placed around the edges: one wide horizontal bar at the top center, several along the left side, and two larger squares on the right side. Overlay graphics include a central crosshair or reticle composed of dashed line segments, small L-shaped corner brackets positioned at four points framing the center area, and a small boxed letter 'N' near the top center just above the crosshair, suggesting a directional/compass indicator.",
+      "visible_text": "N",
+      "observations": [
+        {
+          "claim": "The background is a uniform mottled gray texture",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A boxed letter 'N' appears near the top center",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dashed crosshair/reticle is centered in the image",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Several solid black rectangular blocks obscure areas along the edges",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Small L-shaped corner brackets frame the central region",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image appears to be a single frame from a video or sensor display",
+          "kind": "observation",
+          "confidence": "medium"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "38efce1e11e19dcf784a10886695b03c8107703adcb0a7b5e76cd60d6c6872d6"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A grayscale image showing a textured surface resembling rippled water or waves, with varying light and dark gradients across the frame. A central crosshair or targeting reticle is positioned in the middle of the image, and a small 'N' marker appears in the upper-center area. Faint corner-bracket markers are visible at various points, suggesting a tracking overlay. Several black rectangular blocks of varying sizes obscure portions of the image, located at the top-center, upper-left, left side, upper-right, lower-right, and lower-left corners, consistent with redaction. The overall appearance is that of a monochrome sensor or camera feed with a subtle vignette around the edges.\n\n35% into the clip: A grayscale aerial thermal imaging frame showing a textured ground surface with mottled light and dark patterning suggestive of terrain. Near the center is a small figure-like shape with a bright (hot) head area and darker body, positioned within crosshair-style targeting brackets. A targeting reticle made of corner-bracket marks and a central cross is overlaid on the scene. The letter 'N' appears to the upper-left of the central object, likely indicating north. Several solid black rectangular blocks of varying sizes are overlaid around the edges and top of the frame, appearing to redact or mask portions of the image, including a large horizontal bar across the top. A faint diagonal line or track runs across the lower portion of the terrain.\n\n60% into the clip: A grayscale overhead surveillance image, likely thermal or infrared, showing a single ship or vessel viewed from above on a large expanse of water in the upper-left portion of the frame. The vessel's superstructure appears bright white (indicating heat signature), with a darker open deck or cargo area toward the stern. The surrounding water is medium gray with faint streaks or wake patterns. A crosshair or reticle marker is centered in the middle of the image with small tick marks and bracket symbols distributed around the frame. Several solid black rectangular redaction boxes of varying sizes cover portions of the image along the top, left side, upper-right, and lower-right corners. A small letter 'N' with a marker appears near the vessel.\n\n85% into the clip: A grayscale image with a flat, mottled gray background resembling a video or thermal/sensor feed. Multiple solid black rectangular blocks of varying sizes are placed around the edges: one wide horizontal bar at the top center, several along the left side, and two larger squares on the right side. Overlay graphics include a central crosshair or reticle composed of dashed line segments, small L-shaped corner brackets positioned at four points framing the center area, and a small boxed letter 'N' near the top center just above the crosshair, suggesting a directional/compass indicator.\n\nVisible text:\nN"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "card_id": "a878d3e7a9cae5be",
+  "title": "DOW-UAP-PR116, Unresolved UAP Report, Atlantic Ocean, 2020",
+  "schema_version": 1,
+  "operator": "primary",
+  "decided_at": "2026-12-30T19:51:16.703817+00:00",
+  "our_pass": {
+    "model": "claude-opus-4-8",
+    "method": "direct-vision-examination-via-pursue-vision",
+    "context": "vision-observation-generator"
+  },
+  "pages": [
+    {
+      "image_type": "grainy black-and-white video still / low-resolution image frame",
+      "description": "A heavily pixelated, low-contrast grayscale image showing a uniform gray field resembling sky or a plain background. At the center is a small dark object flanked on left and right by two short vertical bright bars, suggesting targeting or tracking brackets. Near the top center of the frame is a small bright spot. The overall image is noisy with visible compression and scanline artifacts.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with no color",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small dark object is located at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two short vertical white bars flank the central object",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright spot appears near the top center edge",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The image shows heavy pixelation and noise artifacts",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 1,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.1,
+      "source_sha256": "46d9c11e3675c690cf9be67b0b877f314f6ed2cb7d87710d03cc8817e9e8cb29"
+    },
+    {
+      "image_type": "grainy black-and-white video still / targeting-style imagery",
+      "description": "A low-resolution, grainy grayscale frame dominated by a flat, mottled gray background with visible pixelation and horizontal banding artifacts. Near the center of the frame is a small dark irregular blob flanked by two short vertical white bars (bracket or reticle marks) on its left and right sides. A small bright white rectangular mark appears near the top-center edge of the frame. The overall image is noisy and lacks clear detail or horizon.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The background is a uniform mottled gray with heavy pixelation",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark irregular blob is located at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two short vertical white bars flank the central dark object",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white rectangle appears near the top-center edge",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image has horizontal banding and video-noise artifacts",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 2,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.35,
+      "source_sha256": "46d9c11e3675c690cf9be67b0b877f314f6ed2cb7d87710d03cc8817e9e8cb29"
+    },
+    {
+      "image_type": "grainy black-and-white video still / surveillance frame",
+      "description": "A low-resolution, grainy grayscale image dominated by a mottled gray background suggestive of sky or an open field of view. Near the center is a dark, irregular blob-shaped object flanked on its left and right by two short vertical white bars or bracket marks resembling targeting or tracking reticle indicators. A small bright white spot appears near the top center edge of the frame. The overall image is noisy and pixelated with no sharp detail.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "The image is grayscale with heavy grain/noise",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A dark irregular object is located at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two vertical white bars flank the central object on left and right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white spot appears near the top center edge",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 3,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.6,
+      "source_sha256": "46d9c11e3675c690cf9be67b0b877f314f6ed2cb7d87710d03cc8817e9e8cb29"
+    },
+    {
+      "image_type": "grainy black-and-white video still (low-resolution surveillance or sensor imagery)",
+      "description": "A low-resolution, heavily noisy grayscale frame showing a uniform mid-gray background filling most of the field. Near the center is a dark, irregular blob with some lighter speckled spots, flanked on both left and right by two short vertical white bars that appear to be targeting or tracking bracket markers. A small bright white speck is visible near the top center of the frame. The overall image is pixelated and indistinct, making the central object's exact shape unclear.",
+      "visible_text": "",
+      "observations": [
+        {
+          "claim": "A dark irregular blob is located at the center of the frame",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "Two short vertical white bars flank the central object on left and right",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "A small bright white speck appears near the top center",
+          "kind": "observation",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The background is a uniform noisy mid-gray",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "The image is low-resolution and pixelated",
+          "kind": "observation",
+          "confidence": "high"
+        },
+        {
+          "claim": "No legible text is present in the image",
+          "kind": "observation",
+          "confidence": "high"
+        }
+      ],
+      "page": 4,
+      "row_key": "",
+      "kind": "video_keyframe",
+      "frame_fraction": 0.85,
+      "source_sha256": "46d9c11e3675c690cf9be67b0b877f314f6ed2cb7d87710d03cc8817e9e8cb29"
+    }
+  ],
+  "kind": "video-keyframes",
+  "reviewed": false,
+  "clips": [
+    {
+      "clip": 1,
+      "row_key": "",
+      "text": "Video clip described from 4 of 4 sampled frames.\n\n10% into the clip: A heavily pixelated, low-contrast grayscale image showing a uniform gray field resembling sky or a plain background. At the center is a small dark object flanked on left and right by two short vertical bright bars, suggesting targeting or tracking brackets. Near the top center of the frame is a small bright spot. The overall image is noisy with visible compression and scanline artifacts.\n\n35% into the clip: A low-resolution, grainy grayscale frame dominated by a flat, mottled gray background with visible pixelation and horizontal banding artifacts. Near the center of the frame is a small dark irregular blob flanked by two short vertical white bars (bracket or reticle marks) on its left and right sides. A small bright white rectangular mark appears near the top-center edge of the frame. The overall image is noisy and lacks clear detail or horizon.\n\n60% into the clip: A low-resolution, grainy grayscale image dominated by a mottled gray background suggestive of sky or an open field of view. Near the center is a dark, irregular blob-shaped object flanked on its left and right by two short vertical white bars or bracket marks resembling targeting or tracking reticle indicators. A small bright white spot appears near the top center edge of the frame. The overall image is noisy and pixelated with no sharp detail.\n\n85% into the clip: A low-resolution, heavily noisy grayscale frame showing a uniform mid-gray background filling most of the field. Near the center is a dark, irregular blob with some lighter speckled spots, flanked on both left and right by two short vertical white bars that appear to be targeting or tracking bracket markers. A small bright white speck is visible near the top center of the frame. The overall image is pixelated and indistinct, making the central object's exact shape unclear."
+    }
+  ]
+}
