@@ -44,6 +44,27 @@ it does check that the task resolves (see "Plan-task exemptions" below). The
 task id is read from inside the fence and must be 1-64 characters of
 `[A-Za-z0-9._#/-]`.
 
+### Fix briefs carry a baseline
+
+A dispatch is a fix when its task type is `bugfix` or its name starts with
+`fix`. A fix brief's contract block also carries one more line,
+`baseline: <what was observed, where, when>`: the commit sha, plus the command
+or lookup that shows the defect is still present at that sha. It keeps a fix
+from being dispatched for a defect that has already been fixed.
+
+The gate sees only the prompt text, so on that side a brief is a fix when it asks for one:
+an imperative `fix <thing>` (at the start of a sentence or line, or after `to`, `please` or
+`and`), `bugfix`, or `defect|regression|bug in`. A negated mention ("do not fix"), a noun
+use ("the parser fix") and look-alikes ("fixtures", "prefix") do not make a brief a fix.
+
+```
+baseline: 3fd97f87f :: pytest tools/cli/tests/x.py::test_y fails (2026-12-23 19:40Z)
+```
+
+The dispatch gate now enforces this: a fix-shaped brief without a
+`baseline: <sha> :: <command>` line gets a `baseline` gap in the gate's message,
+a warning while `arming` is `warn` and a refusal once it is `refuse`.
+
 ## Producer Half
 
 Every standard PairCoder flow that authors an Agent-tool implementation
@@ -294,6 +315,31 @@ anywhere from the repo root down to it is refused before anything is created, so
 are dropped with a stderr line (a swap between the check and the open is out of scope). A table that lacks a
 row's keys skips that row. The gate does not validate that the referenced
 task's acceptance criteria exist.
+
+### Findings state their basis
+
+A finding a driver or executor reports back carries `basis: measured`,
+`cited` or `inferred`:
+
+- `measured` — a direct lookup or query against the live system.
+- `cited` — a quoted source, with its reference.
+- `inferred` — concluded from absence, from correlation, or from a peer's
+  relayed result.
+
+Rules:
+
+- A state (registered or unregistered, present or absent) is reported as fact
+  only when it was looked up directly, never from absence (no log rows is not
+  proof that nothing happened).
+- An inferred cause is checked before a task is built on it.
+- A relayed finding keeps its `basis:` marker: an `inferred` finding is never
+  restated as `measured`.
+
+```
+basis: inferred :: no registration rows in the log, so reported unregistered; not yet looked up directly
+```
+
+Like `baseline:`, this is not enforced by any gate yet.
 
 ## Coordinator Corrections (STOP Orders)
 
