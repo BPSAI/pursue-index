@@ -291,3 +291,23 @@ def test_load_history_turns_an_unreadable_path_into_a_cost_record_error(tmp_path
     for path in (tmp_path, bad):  # a directory; invalid UTF-8
         with pytest.raises(CostRecordError, match="Bypass"):
             load_history(path)
+
+
+def test_a_probe_item_that_fails_or_comes_back_empty_is_tried_once_per_run(
+    tmp_path: Path,
+) -> None:
+    items = _imgs(6)
+    seen: dict[str, int] = {}
+
+    def examine(item):
+        seen[item.card_id] = seen.get(item.card_id, 0) + 1
+        if item.card_id == "c0":
+            raise RuntimeError("boom")
+        if item.card_id == "c1":
+            return {"description": "", "_usage": dict(USAGE)}
+        return _result()
+
+    report, _ = _run(items, tmp_path, examine)
+    assert seen == {f"c{k}": 1 for k in range(6)}
+    assert len(report.failures) == 1
+    assert len(report.empty) == 1

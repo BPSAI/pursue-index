@@ -13,6 +13,7 @@ from collections import OrderedDict
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from pursue_index.vendor.cost_estimate import CostRecordError, Estimate, Plan, plan, read_records
 from pursue_index.vision.client import VISION_MODEL
@@ -101,7 +102,7 @@ def prior_per_item_usd(kind: str | None, model: str = VISION_MODEL) -> float | N
     return typical_list_call_usd(model, kind)
 
 
-def load_history(path: Path) -> list[dict]:
+def load_history(path: Path) -> list[dict[str, Any]]:
     """Every record in the cost history; a missing file means no history."""
     if not path.exists():
         return []
@@ -116,7 +117,7 @@ def load_history(path: Path) -> list[dict]:
 
 
 def plan_kind(
-    kind: str, items: int, history: list[dict], model: str = VISION_MODEL
+    kind: str, items: int, history: list[dict[str, Any]], model: str = VISION_MODEL
 ) -> Plan | None:
     """The estimate and probe decision for ``items`` of ``kind``; None for a model with no list rate.
 

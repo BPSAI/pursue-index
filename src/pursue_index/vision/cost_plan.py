@@ -13,6 +13,7 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from pursue_index import get_logger
 from pursue_index.vendor.cost_estimate import Estimate, estimate_from_probe, record
@@ -52,7 +53,7 @@ class KindPlan:
 
 
 def plans_for(
-    items: Iterable[EligibleItem], history: list[dict], model: str
+    items: Iterable[EligibleItem], history: list[dict[str, Any]], model: str
 ) -> dict[str, KindPlan]:
     """A plan per kind, in order of first appearance; empty for a model with no list rate."""
     plans: dict[str, KindPlan] = {}

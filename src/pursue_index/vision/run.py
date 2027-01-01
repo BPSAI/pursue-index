@@ -185,6 +185,7 @@ def _examine_new_pages(
     writer: PageWriter,
     empty: list[CoverageKey],
     budget: SpendBudget | None,
+    attempted: set[CoverageKey] | None = None,
 ) -> bool:
     """Examine and commit every not-yet-produced item of one card.
 
@@ -199,13 +200,18 @@ def _examine_new_pages(
     still fits under the cap; otherwise it is left unexamined (also
     outstanding) and the return value is True, telling the caller to stop the
     run rather than start the next card.
+
+    ``attempted`` holds the keys already tried this run (the probe's); they are
+    skipped so no item is paid for twice, and every item tried is added to it.
     """
     for item in card_items:
         key = item.coverage_key
-        if key in produced:
+        if key in produced or (attempted is not None and key in attempted):
             continue
         if budget is not None and not budget.can_start():
             return True
+        if attempted is not None:
+            attempted.add(key)
         try:
             result = _examine_one(item, examine_fn, load_image_fn, budget)
             result.update(page=item.page, row_key=item.row_key, **keyframe_fields(item))
@@ -239,6 +245,7 @@ def _probe_first(
     empty: list[CoverageKey],
     budget: SpendBudget,
     say: Callable[[str], None],
+    attempted: set[CoverageKey],
 ) -> str | None:
     """Describe each prior kind's first few pending items, then re-estimate from them.
 
@@ -254,7 +261,9 @@ def _probe_first(
         probe = [i for i in pending if i.kind == kp.kind][: kp.probe_items]
         tally = budget.by_kind.get(kp.kind)
         start = len(tally.list_costs) if tally else 0
-        if _examine_new_pages(probe, produced, examine_fn, load_image_fn, writer, empty, budget):
+        if _examine_new_pages(
+            probe, produced, examine_fn, load_image_fn, writer, empty, budget, attempted
+        ):
             return ""
         costs = budget.by_kind.get(kp.kind)
         try:
@@ -287,16 +296,20 @@ def _examine_cards(
     """
     examine_fn, load_image_fn = seams
     cost_log, say = costing
+    attempted: set[CoverageKey] = set()
     if budget is not None and cost_log is not None:
         pending = [i for i in items if i.coverage_key not in produced]
         plans.update(plans_from_log(pending, cost_log, budget.model))
         halt = _probe_first(
-            plans, pending, produced, examine_fn, load_image_fn, writer, empty, budget, say
+            plans, pending, produced, examine_fn, load_image_fn, writer, empty, budget, say,
+            attempted,
         )
         if halt is not None:
             return halt or None  # the probe ended the run before the rest
     for card_items in cards.values():
-        if _examine_new_pages(card_items, produced, examine_fn, load_image_fn, writer, empty, budget):
+        if _examine_new_pages(
+            card_items, produced, examine_fn, load_image_fn, writer, empty, budget, attempted
+        ):
             break
     return None
 
