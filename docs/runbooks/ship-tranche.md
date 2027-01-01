@@ -189,7 +189,37 @@ $ARGUMENTS
      for anyone — it never spends. Run it first; the missing list is the exact
      backfill worklist.
      A video with no text counts as four keyframe items. The preflight ends
-     with an itemised cost estimate for whatever is outstanding.
+     with an itemised cost estimate for whatever is outstanding, and for each
+     kind of item it prints **two numbers, never blended**:
+     - `expected $X (from N runs, list rates; $lo-$hi)`, with its
+       `expected_basis` and `history_n`: what the run should cost at list
+       prices, the median of the last runs of that kind times the items, with
+       the 10th-90th percentile as the interval. It reads
+       `{data_root}/logs/cost-records.jsonl` (a missing file is no history).
+       With fewer than 3 usable runs the basis is `prior` (a formula of 1,600
+       input and 575 output tokens per video keyframe, 800 for the other kinds,
+       at list prices, with a 0.5x-2x interval) and the line adds
+       `probe first: 3 item(s)`.
+     - `cap $Y (hard stop, ceiling rates)`: the worst case at the ceiling rates
+       `--budget-usd` is metered at. It is what the run may book, not a forecast.
+   - **Probe first.** A capped run (`--live`) whose basis is `prior` describes
+     the first 3 pending items of that kind, measures each call's cost from its
+     reported usage, then prints the full-run estimate (`expected_basis probe`)
+     before it continues. The probe goes through the same cap as the rest. If no
+     probe item reported usage, the run stops before the rest. There is no
+     `--no-probe`: a run on a prior always probes.
+   - **Every capped run leaves a cost record.** Each `--live` (and confirmed
+     `--redescribe`) run appends one `cost-record/v1` line per kind to
+     `{data_root}/logs/cost-records.jsonl`: the estimate made before it, the
+     metered token counts, and the cost at list and metered rates. A count the
+     responses never reported is `null`, never `0`, and the billed cost is
+     `null`. That history is what the next preview's `expected` reads. It is
+     separate from the spend ledger, which is unchanged.
+   - **`--redescribe` preflight** compares the top of the expected interval
+     (`expected_hi`, at list rates) **converted to the meter's rates** with
+     `--budget-usd`, because the cap charges at the ceiling rates, not list. It
+     prints both: `expected high $X at list = $Y at the meter's rates vs
+     --budget-usd $Z`, and refuses when $Y exceeds $Z. Not the cap, not the midpoint.
    - **The spend is operator-attended and never automatic.** `--live-smoke
      <card_id>` examines one image or document card via the pinned vision model
      (`claude-opus-4-8`, a code constant) and writes its sidecar: the smoke that

@@ -160,6 +160,8 @@ packages = ["src/pursue_index"]
 line-length = 100
 target-version = "py312"
 src = ["src", "tests"]
+# Vendored byte-identical and pinned by its manifest; never edited here.
+extend-exclude = ["src/pursue_index/vendor/cost_estimate"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "N", "SIM", "RUF"]
@@ -182,6 +184,10 @@ extend-immutable-calls = ["typer.Option", "typer.Argument"]
 python_version = "3.12"
 strict = true
 files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["pursue_index.vendor.cost_estimate.*"]
+ignore_errors = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

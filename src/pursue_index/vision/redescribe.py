@@ -21,6 +21,7 @@ another card is paid for.
 from __future__ import annotations
 
 import json
+import sys
 from collections import OrderedDict
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -32,6 +33,7 @@ from pursue_index import get_logger
 from pursue_index.download.downloader import asset_path_for
 from pursue_index.scrape.types import Manifest
 from pursue_index.vision.client import VISION_MODEL
+from pursue_index.vision.cost_plan import append_records, new_run_id, plans_from_log
 from pursue_index.vision.eligibility import CoverageKey, EligibleItem, keyed_rows
 from pursue_index.vision.img_source import expected_sha_for, load_registry, resolve_img_path
 from pursue_index.vision.redescribe_card import examine_card
@@ -63,6 +65,10 @@ class RedescribePlan:
     @property
     def page_count(self) -> int:
         return sum(len(v) for v in self.items_by_card.values())
+
+    @property
+    def items(self) -> list[EligibleItem]:
+        return [i for v in self.items_by_card.values() for i in v]
 
     @property
     def keys(self) -> list[CoverageKey]:
@@ -201,6 +207,24 @@ def _write_card(
         raise ObservationsWriteError(path, exc) from exc
 
 
+def _finish_card(
+    plan: RedescribePlan, card_id: str, path: Path, pages: list[dict[str, Any]],
+    model: str, now: str, failures: list[tuple[CoverageKey, str]], produced: list[CoverageKey],
+) -> str | None:
+    """Write one fully re-described card; a sidecar that cannot be written stops the run."""
+    card_items = plan.items_by_card[card_id]
+    try:
+        _write_card(plan, card_id, path, pages, model, now)
+    except Exception as exc:  # a refused card is its own trouble; a failed write is not
+        reason = f"{type(exc).__name__}: {exc}"
+        failures.extend((i.coverage_key, reason) for i in card_items)
+        log.warning("vision.redescribe.not_written", card_id=card_id, error=str(exc))
+        return str(exc) if isinstance(exc, ObservationsWriteError) else None
+    produced.extend(i.coverage_key for i in card_items)
+    log.info("vision.redescribe.written", card_id=card_id, pages=len(pages))
+    return None
+
+
 def redescribe_vision(
     plan: RedescribePlan,
     out_dir: Path,
@@ -211,13 +235,18 @@ def redescribe_vision(
     budget_usd: float,
     worst_case_item_usd: float | None = None,
     clock: Callable[[], datetime] = lambda: datetime.now(UTC),
+    cost_log: Path | None = None,
 ) -> VisionRunReport:
     """Re-examine every planned page and supersede each fully-described card.
 
     Each card is stamped with the time its own examination finished (``clock``),
     and is refused for free, by name, if its sidecar can no longer be superseded.
+    ``cost_log``, when given, receives one ``cost-record/v1`` line per kind of page
+    examined; a re-describe is never probed (its preflight already compared the
+    top of the expected interval with the budget).
     """
     budget = SpendBudget(budget_usd, model, worst_case_item_usd)
+    plans = plans_from_log(plan.items, cost_log, model) if cost_log is not None else {}
     failures: list[tuple[CoverageKey, str]] = []
     empty: list[CoverageKey] = []
     produced: list[CoverageKey] = []
@@ -236,20 +265,15 @@ def redescribe_vision(
             card_items, examine_fn, load_image_fn, budget, failures, empty
         )
         if pages is not None:
-            now = clock().isoformat()
-            try:
-                _write_card(plan, card_id, path, pages, model, now)
-            except Exception as exc:  # a refused card is its own trouble; a failed write is not
-                if isinstance(exc, ObservationsWriteError):
-                    stopped = str(exc)
-                reason = f"{type(exc).__name__}: {exc}"
-                failures.extend((i.coverage_key, reason) for i in card_items)
-                log.warning("vision.redescribe.not_written", card_id=card_id, error=str(exc))
-            else:
-                produced.extend(i.coverage_key for i in card_items)
-                log.info("vision.redescribe.written", card_id=card_id, pages=len(pages))
+            stopped = _finish_card(
+                plan, card_id, path, pages, model, clock().isoformat(), failures, produced
+            ) or stopped
         if exhausted or stopped:
             break
+    if cost_log is not None:
+        note = append_records(cost_log, plans, budget, new_run_id(), "vision redescribe")
+        if note:  # bookkeeping, not a reason to fail a run that completed
+            print(f"warning: {note}", file=sys.stderr)
     return VisionRunReport(
         eligible=plan.keys, produced=produced, failures=failures, empty=empty,
         spent_usd=budget.spent_usd,

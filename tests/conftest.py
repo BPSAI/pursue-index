@@ -108,6 +108,18 @@ def _empty_keyring() -> Iterator[None]:
     keyring.set_keyring(previous)
 
 
+@pytest.fixture(autouse=True)
+def _cost_log_in_tmp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """No test reads or appends the checkout's own cost history: each starts
+    with an empty one under its own ``tmp_path``. A test that wants a history
+    writes to the returned path (or patches ``cost_log_path`` itself)."""
+    from pursue_index.cli import cost_log
+
+    path = tmp_path / "cost-history" / cost_log.COST_LOG_NAME
+    monkeypatch.setattr(cost_log, "cost_log_path", lambda: path)
+    return path
+
+
 @pytest.fixture
 def pursue_data_root(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> Path:
     """An existing, empty data root exported as ``PURSUE_DATA_ROOT``, for

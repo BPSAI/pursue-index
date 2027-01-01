@@ -29,7 +29,9 @@ def invoke(tmp_path: Path, monkeypatch):
 
     def examine(item, **_kw) -> dict:
         calls.append((item.card_id, item.page))
-        return _examination(item)
+        # A real response reports its usage; a run on a prior probes first and
+        # stops before the rest if the probe measured nothing.
+        return {**_examination(item), "_usage": {"input_tokens": 1_600, "output_tokens": 500}}
 
     _patch_seams(monkeypatch, examine)
     manifest = tmp_path / "m.json"

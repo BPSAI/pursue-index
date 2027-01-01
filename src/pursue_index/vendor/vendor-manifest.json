@@ -1,0 +1,46 @@
+{
+  "schema": "cost-estimate-vendor-manifest/v1",
+  "record_schema": "cost-record/v1",
+  "files": [
+    {
+      "path": "cost_estimate/__init__.py",
+      "source": "src/model_console/cost_estimate/__init__.py",
+      "sha256": "9c50e6bb7c6c50e04943bc5d2d4bfd5c85bfb9fff7a90d1eff6942eb193bae0e"
+    },
+    {
+      "path": "cost_estimate/__main__.py",
+      "source": "src/model_console/cost_estimate/__main__.py",
+      "sha256": "eaee496cd352a4f48534a7d361935eb73d8b8229bb7a7f4cb868e9af44524083"
+    },
+    {
+      "path": "cost_estimate/calibrate.py",
+      "source": "src/model_console/cost_estimate/calibrate.py",
+      "sha256": "826cdc0f6f2fd8c66942a5d803fce3f395e3e437b2b99051574462895c384a68"
+    },
+    {
+      "path": "cost_estimate/cli.py",
+      "source": "src/model_console/cost_estimate/cli.py",
+      "sha256": "a0895322656c399821734ad5b165c731d3162b870b2a5750d07cfa9ed4a3a43d"
+    },
+    {
+      "path": "cost_estimate/estimator.py",
+      "source": "src/model_console/cost_estimate/estimator.py",
+      "sha256": "4f2c3041632aefd6c0cfaadfddace43cdce6c2e33e2c36cb5e5fb6e4a2cd0783"
+    },
+    {
+      "path": "cost_estimate/records.py",
+      "source": "src/model_console/cost_estimate/records.py",
+      "sha256": "116ecfa3bdc59b20a4953562d998a7296205761b13bc63d2d0e54a99c38c0387"
+    },
+    {
+      "path": "cost_estimate/schema.py",
+      "source": "src/model_console/cost_estimate/schema.py",
+      "sha256": "4f4a9c57e7676cb6d1d7c55c5140f076d810e73aae048f377bb26d821198bbf7"
+    },
+    {
+      "path": "cost_estimate/cost-record.schema.json",
+      "source": "src/model_console/cost_estimate/cost-record.schema.json",
+      "sha256": "7d03538e97be5c6d7d365c39e0a002be45c98b08b3aecafe229313d9d5618654"
+    }
+  ]
+}

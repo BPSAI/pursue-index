@@ -137,6 +137,30 @@ def list_usage_cost_usd(model: str, usage: Mapping[str, object] | None) -> float
     return None if listed is None or totals is None else totals.cost_usd(listed)
 
 
+_USAGE_FIELDS = {
+    "input_tokens": "plain",
+    "cache_creation_input_tokens": "cache_write",
+    "cache_read_input_tokens": "cache_read",
+    "output_tokens": "output",
+}
+
+
+@dataclass
+class KindTally:
+    """What one kind of item really used, from the responses that reported usage.
+
+    A call with no usable report is charged its worst case by the cap, but it
+    adds nothing here: a cost history built from worst-case stand-ins would
+    overstate every later estimate. ``reported`` names the token classes some
+    response carried, so a class none did is absent (null), never zero.
+    """
+
+    tokens: _TokenTotals = field(default_factory=_TokenTotals)
+    calls: int = 0  # responses that reported usage
+    reported: set[str] = field(default_factory=set)
+    list_costs: list[float | None] = field(default_factory=list)  # per settled call, in order
+
+
 @dataclass
 class SpendBudget(CheckedCap):
     """Spend against a hard cap: reserve before a call, settle after it."""
@@ -148,6 +172,7 @@ class SpendBudget(CheckedCap):
     reserved_usd: float = 0.0  # the part of spent_usd held for the call in flight
     tokens: _TokenTotals = field(default_factory=_TokenTotals)  # metered, for list pricing
     max_call_usd: float = 0.0
+    by_kind: dict[str, KindTally] = field(default_factory=dict)  # reporting only
 
     def _worst(self) -> float:
         """The modeled worst case, or the dearest call seen if that was higher.
@@ -170,17 +195,34 @@ class SpendBudget(CheckedCap):
         self.reserved_usd = self._worst()
         self.spent_usd += self.reserved_usd
 
-    def settle(self, usage: Mapping[str, object] | None, *, unbilled: bool = False) -> None:
+    def settle(
+        self, usage: Mapping[str, object] | None, *, unbilled: bool = False,
+        kind: str | None = None,
+    ) -> None:
         """Replace the reservation with the response's real cost.
 
         ``None`` (a failed call, or no usage reported) keeps the worst case.
         ``unbilled`` (the API refused the call) gives the reservation back.
+        ``kind`` only files the response's usage under its kind for the cost
+        record; it never touches the cap.
         """
         if unbilled:
             self.spent_usd -= self.reserved_usd
             self.reserved_usd = 0.0
             return
         totals = _usage_tokens(usage)
+        if kind is not None:
+            tally = self.by_kind.setdefault(kind, KindTally())
+            listed = LIST_RATES_BY_MODEL.get(self.model)
+            if totals is None or usage is None:
+                tally.list_costs.append(None)
+            else:
+                tally.tokens.add(totals)
+                tally.calls += 1
+                tally.reported |= {
+                    name for key, name in _USAGE_FIELDS.items() if isinstance(usage.get(key), int)
+                }
+                tally.list_costs.append(None if listed is None else totals.cost_usd(listed))
         if totals is None:
             # No usable report: the cap charges the worst case, and so do the tokens.
             totals = _TokenTotals(

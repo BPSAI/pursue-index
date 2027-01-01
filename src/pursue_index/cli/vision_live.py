@@ -14,12 +14,15 @@ import typer
 from rich.console import Console
 from rich.markup import escape
 
+from pursue_index.cli import cost_log
 from pursue_index.cli.vision_exceptions import check_method_exceptions
 from pursue_index.cli.vision_report import print_report, spend_line
 from pursue_index.scrape.types import Manifest
+from pursue_index.vendor.cost_estimate import CostRecordError
 from pursue_index.vision import client, render
+from pursue_index.vision.cost_plan import metered_over_list, plans_from_log
 from pursue_index.vision.eligibility import VIDEO_KEYFRAME, EligibleItem
-from pursue_index.vision.estimate import estimate_cost_usd, worst_case_usd
+from pursue_index.vision.estimate import cap_line, expected_line
 from pursue_index.vision.redescribe import RedescribePlan, plan_redescribe, redescribe_vision
 from pursue_index.vision.run import VisionRunReport, preflight_coverage, run_vision
 from pursue_index.vision.run_lock import RunLockError, run_lock
@@ -51,8 +54,12 @@ def _examine(
                 examine_fn=client.examine_image,
                 load_image_fn=render.load_image_for,
                 budget_usd=budget_usd,
+                cost_log=cost_log.cost_log_path() if budget_usd is not None else None,
+                announce=lambda message: console.print(f"[cyan]cost plan:[/cyan] {escape(message)}"),
             )
-    except (RunLockError, ObservationsWriteError, UnreadableObservationsError) as exc:
+    except (
+        RunLockError, ObservationsWriteError, UnreadableObservationsError, CostRecordError,
+    ) as exc:
         console.print(f"[red]error:[/red] {escape(str(exc))}", soft_wrap=True)
         raise typer.Exit(code=1) from exc
 
@@ -189,9 +196,9 @@ def _redescribe(plan: RedescribePlan, out: Path, budget_usd: float) -> VisionRun
             return redescribe_vision(
                 plan, out,
                 examine_fn=client.examine_image, load_image_fn=render.load_image_for,
-                budget_usd=budget_usd,
+                budget_usd=budget_usd, cost_log=cost_log.cost_log_path(),
             )
-    except RunLockError as exc:
+    except (RunLockError, CostRecordError) as exc:
         console.print(f"[red]error:[/red] {escape(str(exc))}", soft_wrap=True)
         raise typer.Exit(code=1) from exc
 
@@ -211,18 +218,32 @@ def _run_redescribe(
         for reason in plan.refusals:
             console.print(f"  [red]-[/red] {reason}")
         raise typer.Exit(code=2)
-    estimate = estimate_cost_usd(plan.page_count)
-    ceiling = worst_case_usd(plan.page_count)
     console.print(
         f"[cyan]vision redescribe:[/cyan] {plan.card_count} card(s) / "
         f"{plan.page_count} page(s) with {client.VISION_MODEL}"
     )
+    try:
+        kinds = plans_from_log(
+            plan.items, cost_log.cost_log_path(), client.VISION_MODEL,
+        )
+    except CostRecordError as exc:
+        console.print(f"[red]error:[/red] {escape(str(exc))}", soft_wrap=True)
+        raise typer.Exit(code=1) from exc
+    expected_hi = 0.0
+    for kp in kinds.values():
+        expected_hi += kp.estimate.expected_hi_usd
+        console.print(f"  {kp.label}: {kp.items} item(s), {expected_line(kp.estimate)}; "
+                      f"{cap_line(kp.estimate)}")
+    metered_hi = expected_hi * metered_over_list(client.VISION_MODEL)
     console.print(
-        f"[cyan]estimated cost:[/cyan] ${estimate:.2f} typical "
-        f"(worst-case ceiling ${ceiling:.2f}) against a ${budget_usd:.2f} budget"
+        f"[cyan]estimated cost:[/cyan] expected high ${expected_hi:.2f} at list = "
+        f"${metered_hi:.2f} at the meter's rates vs --budget-usd ${budget_usd:.2f}; "
+        "the cap is a hard stop, not compared here"
     )
-    if estimate > budget_usd:
-        console.print("[red]error:[/red] the estimate exceeds --budget-usd.")
+    if metered_hi > budget_usd:
+        console.print(
+            "[red]error:[/red] the expected high at the meter's rates exceeds --budget-usd."
+        )
         raise typer.Exit(code=1)
     if not confirm_live:
         console.print("[yellow]preflight only:[/yellow] no calls made; add --confirm-live to spend.")

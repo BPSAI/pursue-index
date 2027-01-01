@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.bpsai.example/cost-record/v1",
+  "title": "cost-record/v1",
+  "description": "One JSONL line per paid run: the estimate made before it and the actuals after. Flat, USD floats. A token count not captured is null, never 0. There is no bare actual_usd and no cost_estimate_usd.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "run_id", "task_type", "model", "expected_basis"],
+  "properties": {
+    "schema": {"const": "cost-record/v1"},
+    "recorded_at": {"type": ["string", "null"]},
+    "run_id": {"type": "string"},
+    "task_type": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "model": {"type": "string"},
+    "items": {"type": ["integer", "null"]},
+    "expected_usd": {"type": ["number", "null"], "minimum": 0},
+    "expected_lo_usd": {"type": ["number", "null"], "minimum": 0},
+    "expected_hi_usd": {"type": ["number", "null"], "minimum": 0},
+    "expected_basis": {"enum": ["history", "probe", "prior", "backfill"]},
+    "history_n": {"type": ["integer", "null"]},
+    "cap_usd": {"type": ["number", "null"], "minimum": 0},
+    "actual_list_usd": {"type": ["number", "null"], "minimum": 0},
+    "actual_metered_usd": {"type": ["number", "null"], "minimum": 0},
+    "actual_billed_usd": {"type": ["number", "null"], "minimum": 0},
+    "tokens_in": {"type": ["integer", "null"], "minimum": 0},
+    "tokens_out": {"type": ["integer", "null"], "minimum": 0},
+    "tokens_cache_read": {"type": ["integer", "null"], "minimum": 0},
+    "tokens_cache_write": {"type": ["integer", "null"], "minimum": 0},
+    "source": {"type": ["string", "null"]},
+    "note": {"type": ["string", "null"]}
+  },
+  "if": {"properties": {"expected_basis": {"enum": ["history", "probe", "prior"]}}},
+  "then": {
+    "required": ["items", "expected_usd", "expected_lo_usd", "expected_hi_usd", "history_n", "cap_usd"],
+    "properties": {
+      "items": {"type": "integer"},
+      "expected_usd": {"type": "number"},
+      "expected_lo_usd": {"type": "number"},
+      "expected_hi_usd": {"type": "number"},
+      "history_n": {"type": "integer"},
+      "cap_usd": {"type": "number"}
+    }
+  }
+}

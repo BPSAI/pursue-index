@@ -165,7 +165,15 @@ architecture:
   max_function_lines: 50
   max_functions_per_file: 15
   max_imports: 20
-  exclude_patterns: []
+  # The vendored cost estimator is a byte-identical copy, sha256-pinned in
+  # src/pursue_index/vendor/vendor-manifest.json and checked by
+  # tests/unit/test_vendored_cost_estimate.py, so it is never edited here.
+  # plan() (56 lines) is split upstream, shipping with the estimator's next
+  # schema bump. Drop these patterns once that version is re-vendored.
+  # Path.match reads ** as one segment, so each depth has its own glob.
+  exclude_patterns:
+    - src/pursue_index/vendor/*
+    - src/pursue_index/vendor/*/*
   enforce_on_commit: true
   enforce_on_pr: true
   enforce_on_ci: true
