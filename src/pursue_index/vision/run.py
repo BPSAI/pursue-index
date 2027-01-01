@@ -45,8 +45,17 @@ from pathlib import Path
 from typing import Any
 
 from pursue_index import get_logger
+from pursue_index.vendor.cost_estimate import CostEstimateRefusal
 from pursue_index.vision.client import VISION_MODEL, refused_unbilled
 from pursue_index.vision.clips import describes_clip, keyframe_fields
+from pursue_index.vision.cost_plan import (
+    KindPlan,
+    announce_plan,
+    append_records,
+    finish_probe,
+    new_run_id,
+    plans_from_log,
+)
 from pursue_index.vision.eligibility import VIDEO_KEYFRAME, CoverageKey, EligibleItem
 from pursue_index.vision.persist import PageWriter, list_finished, require_usable
 from pursue_index.vision.sidecar import (
@@ -158,12 +167,12 @@ def _examine_one(
         result = dict(examine_fn(image))
     except Exception as exc:
         if budget is not None:
-            budget.settle(None, unbilled=refused_unbilled(exc))
+            budget.settle(None, unbilled=refused_unbilled(exc), kind=item.kind)
         raise
     usage = result.pop("_usage", None)
     result.pop("_stop_reason", None)
     if budget is not None:
-        budget.settle(usage)
+        budget.settle(usage, kind=item.kind)
     result["observations"] = normalize_observations(result.get("observations"))
     return result
 
@@ -220,6 +229,75 @@ def _examine_new_pages(
     return False
 
 
+def _probe_first(
+    plans: dict[str, KindPlan],
+    pending: list[EligibleItem],
+    produced: set[CoverageKey],
+    examine_fn: Callable[[Any], dict[str, Any]],
+    load_image_fn: Callable[[EligibleItem], Any],
+    writer: PageWriter,
+    empty: list[CoverageKey],
+    budget: SpendBudget,
+    say: Callable[[str], None],
+) -> str | None:
+    """Describe each prior kind's first few pending items, then re-estimate from them.
+
+    Returns why the run must stop before the rest: the budget cut the probe short
+    (an empty string, nothing to add), or a probe that measured nothing, which
+    ``CostEstimateRefusal`` words. ``None`` means carry on.
+    """
+    for kp in plans.values():
+        announce_plan(kp, say)
+    for kp in plans.values():
+        if not kp.probe_items:
+            continue
+        probe = [i for i in pending if i.kind == kp.kind][: kp.probe_items]
+        tally = budget.by_kind.get(kp.kind)
+        start = len(tally.list_costs) if tally else 0
+        if _examine_new_pages(probe, produced, examine_fn, load_image_fn, writer, empty, budget):
+            return ""
+        costs = budget.by_kind.get(kp.kind)
+        try:
+            finish_probe(kp, costs.list_costs[start:] if costs else [], say)
+        except CostEstimateRefusal as exc:
+            if all(i.coverage_key in produced or i in probe for i in pending):
+                continue  # nothing is left to run on an estimate
+            return str(exc)
+    return None
+
+
+def _examine_cards(
+    items: list[EligibleItem],
+    cards: OrderedDict[str, list[EligibleItem]],
+    produced: set[CoverageKey],
+    seams: tuple[Callable[[Any], dict[str, Any]], Callable[[EligibleItem], Any]],
+    writer: PageWriter,
+    empty: list[CoverageKey],
+    budget: SpendBudget | None,
+    costing: tuple[Path | None, Callable[[str], None]],
+    plans: dict[str, KindPlan],
+) -> str | None:
+    """Probe the kinds that need it (when costed), then examine every card.
+
+    Returns why the run ended early besides a file or budget stop, if it did.
+    ``plans`` is filled for the cost record the caller appends afterwards.
+    """
+    examine_fn, load_image_fn = seams
+    cost_log, say = costing
+    if budget is not None and cost_log is not None:
+        pending = [i for i in items if i.coverage_key not in produced]
+        plans.update(plans_from_log(pending, cost_log, budget.model))
+        halt = _probe_first(
+            plans, pending, produced, examine_fn, load_image_fn, writer, empty, budget, say
+        )
+        if halt is not None:
+            return halt or None  # the probe ended the run before the rest
+    for card_items in cards.values():
+        if _examine_new_pages(card_items, produced, examine_fn, load_image_fn, writer, empty, budget):
+            break
+    return None
+
+
 def run_vision(
     items: list[EligibleItem],
     out_dir: Path,
@@ -230,6 +308,8 @@ def run_vision(
     session_id: str | None = None,
     budget_usd: float | None = None,
     worst_case_item_usd: float | None = None,
+    cost_log: Path | None = None,
+    announce: Callable[[str], None] | None = None,
 ) -> VisionRunReport:
     """Produce/extend sidecars for eligible ``items``, then report coverage.
 
@@ -252,6 +332,12 @@ def run_vision(
     rates (``vision.spend``), and the run stops before any call whose worst
     case (``worst_case_item_usd``, default derived from the model) would not
     fit in what is left, leaving it (and everything after it) outstanding.
+
+    ``cost_log``, with a budget, turns on the cost plan: each kind's history is
+    read from it, a kind with too little history is probed first (its first
+    three pending items, then a re-estimate said through ``announce`` before the
+    rest), and one ``cost-record/v1`` line per kind run is appended to it at the
+    end. It raises ``CostRecordError`` before any call if the history is unreadable.
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     cards = _group_by_card(items)
@@ -265,15 +351,18 @@ def run_vision(
         if budget_usd is not None else None
     )
     stopped: str | None = None
+    plans: dict[str, KindPlan] = {}
+    run_id = new_run_id()
     try:
-        for card_items in cards.values():
-            if _examine_new_pages(
-                card_items, produced, examine_fn, load_image_fn, writer, empty, budget
-            ):
-                break
+        stopped = _examine_cards(
+            items, cards, produced, (examine_fn, load_image_fn), writer, empty, budget,
+            (cost_log, announce or (lambda _m: None)), plans,
+        )
     except (ObservationsWriteError, UnreadableObservationsError) as exc:
         stopped = str(exc)
         log.error("vision.run.stopped", error=stopped)
+    if budget is not None and cost_log is not None:
+        stopped = stopped or append_records(cost_log, plans, budget, run_id, "vision run")
     report = preflight_coverage(items, out_dir)
     report.stopped = stopped
     report.failures = writer.failures
