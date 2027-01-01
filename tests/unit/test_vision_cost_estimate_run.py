@@ -13,6 +13,7 @@ from pursue_index.cli import cost_log, vision_live
 from pursue_index.cli.commands import app
 from pursue_index.vendor.cost_estimate import read_records, records
 from pursue_index.vision.client import VISION_MODEL
+from pursue_index.vision.cost_plan import metered_over_list
 from pursue_index.vision.eligibility import EligibleItem
 from pursue_index.vision.redescribe import RedescribePlan
 from pursue_index.vision.run import run_vision
@@ -203,16 +204,90 @@ def test_redescribe_preflight_refuses_when_the_interval_top_exceeds_the_budget(
         vision_live._run_redescribe(object(), set(), tmp_path / "o", 4.0, False)
     assert exc.value.exit_code == 1
     out = capsys.readouterr().out
-    assert "expected_hi" in out and "exceeds --budget-usd" in out
+    assert "expected high" in out and "exceeds --budget-usd" in out
 
 
 def test_redescribe_preflight_admits_a_run_only_the_cap_exceeds(
     monkeypatch, tmp_path: Path, capsys
 ) -> None:
-    _plan_100(monkeypatch)
-    budget = 8.0
-    assert 5.6 < budget < 100 * worst_case_call_usd(VISION_MODEL)
+    _plan_100(monkeypatch)  # expected_hi $5.60 at list
+    ratio = metered_over_list(VISION_MODEL)
+    budget = 5.6 * ratio + 1.0  # fits at the meter's rates
+    assert budget < 100 * worst_case_call_usd(VISION_MODEL)
     vision_live._run_redescribe(object(), set(), tmp_path / "o", budget, False)  # no exit
     out = capsys.readouterr().out
     assert "preflight only" in out
     assert "typical" not in out.lower()
+
+
+def test_redescribe_preflight_refuses_when_only_the_list_figure_fits(
+    monkeypatch, tmp_path: Path, capsys
+) -> None:
+    _plan_100(monkeypatch)
+    ratio = metered_over_list(VISION_MODEL)
+    assert ratio > 1.0
+    budget = 5.6 * (1 + ratio) / 2  # above the list figure, below the metered one
+    assert 5.6 < budget < 5.6 * ratio
+    with pytest.raises(typer.Exit) as exc:
+        vision_live._run_redescribe(object(), set(), tmp_path / "o", budget, False)
+    assert exc.value.exit_code == 1
+    out = capsys.readouterr().out
+    assert "at list" in out and "at the meter's rates" in out
+    assert f"${5.6 * ratio:.2f}" in out and f"${budget:.2f}" in out
+
+
+def test_a_probe_that_measures_nothing_stops_only_its_own_kind(tmp_path: Path) -> None:
+    pages = [
+        EligibleItem(f"p{k}", 2, "image_only_page", Path("a.pdf"), "Doc") for k in range(3)
+    ]
+    ran: list[str] = []
+
+    def examine(item):
+        ran.append(item.kind)
+        return _result(usage=None) if item.kind == "image_only_page" else _result()
+
+    run_vision(
+        [*pages, *_imgs(6)], tmp_path / "obs", load_image_fn=lambda i: i,
+        examine_fn=examine, budget_usd=50.0, cost_log=tmp_path / "h.jsonl",
+        announce=lambda _m: None,
+    )
+    assert ran.count("img_card") == 6  # the other kind still ran in full
+
+
+def test_an_exception_mid_run_still_writes_the_record(tmp_path: Path) -> None:
+    calls: list[int] = []
+
+    def examine(_i):
+        calls.append(1)
+        if len(calls) > 4:
+            raise KeyboardInterrupt  # an interrupt is not caught per item
+        return _result()
+
+    with pytest.raises(KeyboardInterrupt):
+        _run(_imgs(8), tmp_path, examine)
+    rows = read_records(tmp_path / "history" / "cost-records.jsonl")
+    assert rows and rows[0]["tokens_in"] is not None
+
+
+def test_a_failed_record_append_does_not_fail_the_run(tmp_path: Path, monkeypatch) -> None:
+    from pursue_index.vendor.cost_estimate import CostRecordError
+    from pursue_index.vision import cost_plan
+
+    def boom(*_a, **_k):
+        raise CostRecordError("bad")
+
+    monkeypatch.setattr(cost_plan, "write_records", boom)
+    report, events = _run(_imgs(4), tmp_path, lambda _i: _result())
+    assert report.stopped is None and report.ok
+    assert any("warning" in m and "not appended" in m for k, m in events if k == "say")
+
+
+def test_load_history_turns_an_unreadable_path_into_a_cost_record_error(tmp_path: Path) -> None:
+    from pursue_index.vendor.cost_estimate import CostRecordError
+    from pursue_index.vision.estimate import load_history
+
+    bad = tmp_path / "bad.jsonl"
+    bad.write_bytes(b"\xff\xfe\x00")
+    for path in (tmp_path, bad):  # a directory; invalid UTF-8
+        with pytest.raises(CostRecordError, match="Bypass"):
+            load_history(path)

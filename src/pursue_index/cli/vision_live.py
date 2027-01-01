@@ -20,7 +20,7 @@ from pursue_index.cli.vision_report import print_report, spend_line
 from pursue_index.scrape.types import Manifest
 from pursue_index.vendor.cost_estimate import CostRecordError
 from pursue_index.vision import client, render
-from pursue_index.vision.cost_plan import plans_from_log
+from pursue_index.vision.cost_plan import metered_over_list, plans_from_log
 from pursue_index.vision.eligibility import VIDEO_KEYFRAME, EligibleItem
 from pursue_index.vision.estimate import cap_line, expected_line
 from pursue_index.vision.redescribe import RedescribePlan, plan_redescribe, redescribe_vision
@@ -234,13 +234,16 @@ def _run_redescribe(
         expected_hi += kp.estimate.expected_hi_usd
         console.print(f"  {kp.label}: {kp.items} item(s), {expected_line(kp.estimate)}; "
                       f"{cap_line(kp.estimate)}")
+    metered_hi = expected_hi * metered_over_list(client.VISION_MODEL)
     console.print(
-        f"[cyan]estimated cost:[/cyan] expected_hi (the top of the expected interval) "
-        f"${expected_hi:.2f} against a ${budget_usd:.2f} budget; the cap is a hard stop, "
-        "not compared here"
+        f"[cyan]estimated cost:[/cyan] expected high ${expected_hi:.2f} at list = "
+        f"${metered_hi:.2f} at the meter's rates vs --budget-usd ${budget_usd:.2f}; "
+        "the cap is a hard stop, not compared here"
     )
-    if expected_hi > budget_usd:
-        console.print("[red]error:[/red] the expected_hi estimate exceeds --budget-usd.")
+    if metered_hi > budget_usd:
+        console.print(
+            "[red]error:[/red] the expected high at the meter's rates exceeds --budget-usd."
+        )
         raise typer.Exit(code=1)
     if not confirm_live:
         console.print("[yellow]preflight only:[/yellow] no calls made; add --confirm-live to spend.")

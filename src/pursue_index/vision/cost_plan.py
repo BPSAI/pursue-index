@@ -31,6 +31,7 @@ from pursue_index.vision.spend import (
     SpendBudget,
     rates_for,
     worst_case_call_usd,
+    worst_case_list_usd,
 )
 
 log = get_logger(__name__)
@@ -67,6 +68,12 @@ def plans_from_log(
 ) -> dict[str, KindPlan]:
     """``plans_for`` with the history read from ``cost_log`` (a missing file is none)."""
     return plans_for(items, load_history(cost_log), model)
+
+
+def metered_over_list(model: str) -> float:
+    """How much dearer a call is at the meter's (ceiling) rates than at list rates."""
+    listed = worst_case_list_usd(model)
+    return worst_case_call_usd(model) / listed if listed else 1.0
 
 
 def new_run_id() -> str:
@@ -151,14 +158,14 @@ def write_records(
 def append_records(
     path: Path, plans: dict[str, KindPlan], budget: SpendBudget, run_id: str, source: str
 ) -> str | None:
-    """``write_records``, but a file that cannot be written comes back as a note, not a crash.
+    """``write_records``, but a record that cannot be written comes back as a note, not a crash.
 
-    The run's own outputs and its spend are already settled; the note goes in the
-    report so the lost record is named, not silent.
+    The run's own outputs and its spend are already settled; the note is for the
+    caller to print, so the lost record is named, not silent. It is not a run failure.
     """
     try:
         write_records(path, plans, budget, run_id, source)
-    except OSError as exc:
+    except (OSError, ValueError) as exc:  # ValueError: the vendored CostRecordError
         log.error("vision.cost_record.failed", error=str(exc))
         return f"the cost record was not appended ({type(exc).__name__})"
     return None

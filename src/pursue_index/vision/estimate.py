@@ -14,7 +14,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
-from pursue_index.vendor.cost_estimate import Estimate, Plan, plan, read_records
+from pursue_index.vendor.cost_estimate import CostRecordError, Estimate, Plan, plan, read_records
 from pursue_index.vision.client import VISION_MODEL
 from pursue_index.vision.eligibility import VIDEO_KEYFRAME, EligibleItem
 from pursue_index.vision.spend import (
@@ -103,7 +103,16 @@ def prior_per_item_usd(kind: str | None, model: str = VISION_MODEL) -> float | N
 
 def load_history(path: Path) -> list[dict]:
     """Every record in the cost history; a missing file means no history."""
-    return read_records(path) if path.exists() else []
+    if not path.exists():
+        return []
+    try:
+        return read_records(path)
+    except (OSError, UnicodeDecodeError) as exc:
+        raise CostRecordError(
+            f"{path} cannot be read as a cost history ({type(exc).__name__}). Why: a "
+            "history is a readable UTF-8 JSONL file. Fix: repair the path or remove it. "
+            "Bypass: none -- a history that cannot be read is not guessed at."
+        ) from exc
 
 
 def plan_kind(

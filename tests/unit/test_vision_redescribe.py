@@ -192,6 +192,8 @@ def test_budget_is_enforced_and_a_cut_off_card_is_left_untouched(tmp_path, monke
     # longer fits under $0.25 and the run must stop before making it.
     dear = _Spy()
     dear.output_tokens = 2000
+    # The preflight would refuse this budget first; pass it so the hard stop is what is tested.
+    monkeypatch.setattr("pursue_index.cli.vision_live.metered_over_list", lambda _m: 1.0)
     result, spy = _invoke(tmp_path, monkeypatch, [_pdf_card("c3c3c3c3c3c3c3c3")], ["c3c3c3c3c3c3c3c3"],
                           ["--confirm-live"], dear, budget="0.25")
     assert result.exit_code == 1, result.output

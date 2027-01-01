@@ -260,7 +260,10 @@ def _probe_first(
         try:
             finish_probe(kp, costs.list_costs[start:] if costs else [], say)
         except CostEstimateRefusal as exc:
-            if all(i.coverage_key in produced or i in probe for i in pending):
+            if all(
+                i.coverage_key in produced or i in probe
+                for i in pending if i.kind == kp.kind
+            ):
                 continue  # nothing is left to run on an estimate
             return str(exc)
     return None
@@ -353,16 +356,20 @@ def run_vision(
     stopped: str | None = None
     plans: dict[str, KindPlan] = {}
     run_id = new_run_id()
+    say = announce or (lambda _m: None)
     try:
         stopped = _examine_cards(
             items, cards, produced, (examine_fn, load_image_fn), writer, empty, budget,
-            (cost_log, announce or (lambda _m: None)), plans,
+            (cost_log, say), plans,
         )
     except (ObservationsWriteError, UnreadableObservationsError) as exc:
         stopped = str(exc)
         log.error("vision.run.stopped", error=stopped)
-    if budget is not None and cost_log is not None:
-        stopped = stopped or append_records(cost_log, plans, budget, run_id, "vision run")
+    finally:
+        if budget is not None and cost_log is not None:
+            note = append_records(cost_log, plans, budget, run_id, "vision run")
+            if note:
+                say(f"warning: {note}")  # bookkeeping, not a reason to fail the run
     report = preflight_coverage(items, out_dir)
     report.stopped = stopped
     report.failures = writer.failures

@@ -21,6 +21,7 @@ another card is paid for.
 from __future__ import annotations
 
 import json
+import sys
 from collections import OrderedDict
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -271,7 +272,8 @@ def redescribe_vision(
             break
     if cost_log is not None:
         note = append_records(cost_log, plans, budget, new_run_id(), "vision redescribe")
-        stopped = stopped or note
+        if note:  # bookkeeping, not a reason to fail a run that completed
+            print(f"warning: {note}", file=sys.stderr)
     return VisionRunReport(
         eligible=plan.keys, produced=produced, failures=failures, empty=empty,
         spent_usd=budget.spent_usd,

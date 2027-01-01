@@ -216,7 +216,10 @@ $ARGUMENTS
      `null`. That history is what the next preview's `expected` reads. It is
      separate from the spend ledger, which is unchanged.
    - **`--redescribe` preflight** compares the top of the expected interval
-     (`expected_hi`) with `--budget-usd`, not the cap and not the midpoint.
+     (`expected_hi`, at list rates) **converted to the meter's rates** with
+     `--budget-usd`, because the cap charges at the ceiling rates, not list. It
+     prints both: `expected high $X at list = $Y at the meter's rates vs
+     --budget-usd $Z`, and refuses when $Y exceeds $Z. Not the cap, not the midpoint.
    - **The spend is operator-attended and never automatic.** `--live-smoke
      <card_id>` examines one image or document card via the pinned vision model
      (`claude-opus-4-8`, a code constant) and writes its sidecar: the smoke that
