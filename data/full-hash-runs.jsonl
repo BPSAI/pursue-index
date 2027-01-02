@@ -2,3 +2,8 @@
 {"bytes_hashed": 5449353490, "cards_hashed": 380, "completed_at": "2026-11-22T02:19:55.289310+00:00", "drift_count": 0, "no_upstream_url": 141, "schema": "pursue-full-hash-run/v1"}
 {"bytes_hashed": 5449353490, "cards_hashed": 380, "completed_at": "2026-11-22T03:35:33.681958+00:00", "drift_count": 0, "no_upstream_url": 141, "schema": "pursue-full-hash-run/v1"}
 {"bytes_hashed": 5449353490, "cards_hashed": 380, "completed_at": "2026-11-29T03:39:28.839424+00:00", "drift_count": 0, "no_upstream_url": 141, "schema": "pursue-full-hash-run/v1", "started_at": "2026-11-29T03:31:17.920380+00:00"}
+{"bytes_hashed": 5449353490, "cards_hashed": 380, "completed_at": "2026-12-06T03:35:02.956552+00:00", "drift_count": 0, "no_upstream_url": 141, "schema": "pursue-full-hash-run/v1", "started_at": "2026-12-06T03:30:32.345476+00:00"}
+{"bytes_hashed": 5449353490, "cards_hashed": 380, "completed_at": "2026-12-06T17:32:21.916707+00:00", "drift_count": 0, "no_upstream_url": 141, "schema": "pursue-full-hash-run/v1", "started_at": "2026-12-06T17:24:58.796061+00:00"}
+{"bytes_hashed": 5449353490, "cards_hashed": 380, "completed_at": "2026-12-13T03:44:24.951239+00:00", "drift_count": 0, "no_upstream_url": 141, "schema": "pursue-full-hash-run/v1", "started_at": "2026-12-13T03:36:46.545436+00:00"}
+{"bytes_hashed": 5838518045, "cards_hashed": 458, "completed_at": "2026-12-20T03:34:12.377026+00:00", "drift_count": 0, "no_upstream_url": 144, "schema": "pursue-full-hash-run/v1", "started_at": "2026-12-20T03:28:25.287858+00:00"}
+{"bytes_hashed": 5838518045, "cards_hashed": 458, "completed_at": "2026-12-27T03:54:35.017223+00:00", "drift_count": 0, "no_upstream_url": 144, "schema": "pursue-full-hash-run/v1", "started_at": "2026-12-27T03:30:24.689116+00:00"}
